@@ -1,0 +1,305 @@
+{
+  "question_id": "ishi-2025-annual-mondai-a-q71",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "54 歳の女性。右前額部から鼻背にかけての疼痛を伴う皮疹を主訴に来院した。2 日前から右前額部のピリピリする疼痛を自覚していた。昨夜から、前額部から右上眼瞼および鼻背に水疱を伴う集簇した皮疹が出現した。\n患者への説明で正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「眼科の受診が必要です」"
+      },
+      {
+        "label_official": "b",
+        "text": "「水疱を破る必要があります」"
+      },
+      {
+        "label_official": "c",
+        "text": "「昔かかった麻疹によるものです」"
+      },
+      {
+        "label_official": "d",
+        "text": "「シャワーを浴びるのは控えましょう」"
+      },
+      {
+        "label_official": "e",
+        "text": "「皮疹から他人に感染する可能性があります」"
+      }
+    ],
+    "answer_official_label": "a・e"
+  },
+  "ask": {
+    "text": "2 つ選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。医師国家試験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "54歳の女性。右前額部から鼻背にかけての疼痛を伴う皮疹を主訴に来院した。2日前から右前額部のピリピリする疼痛を自覚していた。昨夜から、前額部から右上眼瞼および鼻背に水疱を伴う集簇した皮疹が出現した。。患者への説明で正しいのはどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。眼科の受診が必要です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。水疱を破る必要があります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。昔かかった麻疹によるものです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。シャワーを浴びるのは控えましょう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。皮疹から他人に感染する可能性があります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": [
+        "choices[a]",
+        "choices[e]"
+      ],
+      "say": "正解は、エー、眼科の受診が必要です。イー、皮疹から他人に感染する可能性がありますです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは、眼科の受診が必要です、という内容でした。前額部と鼻背の片側性の帯状疱疹では、眼合併症に注意する。水疱には感染性のウイルスが含まれ得る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは、皮疹から他人に感染する可能性があります、という内容でした。前額部と鼻背の片側性の帯状疱疹では、眼合併症に注意する。水疱には感染性のウイルスが含まれ得る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは、水疱を破る必要があります、という内容でした。水疱を破る必要がありますは設問の条件に当てはまる2肢に含まれない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは、昔かかった麻疹によるものです、という内容でした。昔かかった麻疹によるものですは設問の条件に当てはまる2肢に含まれない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは、シャワーを浴びるのは控えましょう、という内容でした。シャワーを浴びるのは控えましょうは設問の条件に当てはまる2肢に含まれない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[a]",
+      "say": "水疱には感染性のウイルスが含まれ得る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "「眼科の受診が必要です」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "「皮疹から他人に感染する可能性があります」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「水疱を破る必要があります」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "「昔かかった麻疹によるものです」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "「シャワーを浴びるのは控えましょう」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字ラベル",
+      "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-5",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "医師国家試験",
+      "rows": [
+        [
+          "「眼科の受診が必要です」",
+          "前額部と鼻背の片側性の帯状疱疹では、眼合併症に注意する"
+        ],
+        [
+          "「皮疹から他人に感染する可能性があります」",
+          "前額部と鼻背の片側性の帯状疱疹では、眼合併症に注意する"
+        ],
+        [
+          "「水疱を破る必要があります」",
+          "「「水疱を破る必要があります」」は設問の条件に当てはまる2肢に含まれない"
+        ],
+        [
+          "「昔かかった麻疹によるものです」",
+          "「「昔かかった麻疹によるものです」」は設問の条件に当てはまる2肢に含まれない"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-5": 1,
+        "reason-2": 2,
+        "reason-3": 3
+      }
+    }
+  ]
+}

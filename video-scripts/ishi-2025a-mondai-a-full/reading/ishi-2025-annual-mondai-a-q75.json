@@ -1,0 +1,194 @@
+{
+  "question_id": "ishi-2025-annual-mondai-a-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "体重50 kg、飲水量1,200 mL/日、食事からの水分摂取量1,000 mL/日、尿量1,000 mL/日、不感蒸泄15 mL/kg/日、代謝水5 mL/kg/日、便中水分量100 mL/日、輸液なし、として水分出納〈イン・アウト〉バランスを求めよ。\n解答：①②③mL/日",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "600"
+  },
+  "ask": {
+    "text": "水分出納について、当てはまるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。水分出納。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体重50キログラム、飲水量1200ミリリットル毎日、食事からの水分摂取量1000ミリリットル毎日、尿量1000ミリリットル毎日、不感蒸泄151キログラム当たり1日につきミリリットル、代謝水51キログラム当たり1日につきミリリットル、便中水分量100ミリリットル毎日、輸液なし、として水分出納、イン・アウト、バランスを求めよ。。解答、空欄1空欄2空欄3mLと日。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水分出納について、当てはまるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は、600ミリリットル毎日です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-number",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記入する答えは600です。条件を整理します。体重は50キログラム。飲水と食事は1200ミリリットル毎日、1000ミリリットル毎日。尿と便は1000ミリリットル毎日、100ミリリットル毎日。体重当たりは不感蒸泄15、代謝水51キログラム当たり1日につきミリリットル。入る水分は、1200たす1000たす5かける50イコール2450ミリリットル毎日。出る水分は、1000たす100たす15かける50イコール1850ミリリットル毎日。水分出納は、2450ひく1850イコール600ミリリットル毎日。インは1200たす1000たす5かける50イコール2450ミリリットル毎日。アウトは1000たす15かける50たす100イコール1850ミリリットル毎日。差は600ミリリットル毎日となる。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体重当たりの値は全身分にしてから、入る水分と出る水分の差を求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "mL/kg/日",
+      "meaning": "単位",
+      "reading": "1キログラム当たり1日につきミリリットル"
+    },
+    {
+      "literal": "mL/日",
+      "meaning": "単位",
+      "reading": "ミリリットル毎日"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "①",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "②",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "③",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "〈",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    },
+    {
+      "literal": ":",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・対応を示す記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・対応を示す記号",
+      "reading": "ひく"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・対応を示す記号",
+      "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-number",
+      "kind": "calc",
+      "title": "水分出納",
+      "rows": [
+        [
+          "入る水分",
+          "1,200 + 1,000 + 5 × 50 = 2,450 mL/日"
+        ],
+        [
+          "出る水分",
+          "1,000 + 100 + 15 × 50 = 1,850 mL/日"
+        ],
+        [
+          "水分出納",
+          "2,450 − 1,850 = 600 mL/日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "体重",
+          "50 kg"
+        ],
+        [
+          "飲水と食事",
+          "1,200 mL/日、1,000 mL/日"
+        ],
+        [
+          "尿と便",
+          "1,000 mL/日、100 mL/日"
+        ],
+        [
+          "体重当たり",
+          "不感蒸泄15、代謝水5 mL/kg/日"
+        ]
+      ]
+    }
+  ]
+}
