@@ -1,0 +1,195 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "健常な妊婦において、妊娠初期に比し妊娠末期で生理的に低下するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "PaCO2"
+      },
+      {
+        "label_official": "b",
+        "text": "心拍出量"
+      },
+      {
+        "label_official": "c",
+        "text": "腎血流量"
+      },
+      {
+        "label_official": "d",
+        "text": "インスリン抵抗性"
+      },
+      {
+        "label_official": "e",
+        "text": "血漿フィブリノゲン"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "健常な妊婦において、妊娠初期に比し妊娠末期で生理的に低下するのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。妊娠末期の生理的変化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健常な妊婦において、妊娠初期に比し妊娠末期で生理的に低下するのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、ピーエーシーオーツー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、心拍出量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、腎血流量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、インスリン抵抗性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、血漿フィブリノゲン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健常な妊婦において、妊娠初期に比し妊娠末期で生理的に低下するのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。ピーエーシーオーツーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "妊娠に伴い換気量が増えるため、動脈血二酸化炭素分圧は低下する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊娠に伴い換気量が増えるため、動脈血二酸化炭素分圧は低下する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "PaCO2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "心拍出量",
+      "error_span": "心拍出量",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "腎血流量",
+      "error_span": "腎血流量",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "インスリン抵抗性",
+      "error_span": "インスリン抵抗性",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "血漿フィブリノゲン",
+      "error_span": "血漿フィブリノゲン",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PaCO2",
+      "meaning": "用語または略号",
+      "reading": "ピーエーシーオーツー"
+    }
+  ]
+}

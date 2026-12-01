@@ -1,0 +1,212 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "22 歳の女性。職場の健診で尿糖陽性を指摘され来院した。身長147 cm、体重42 kg。脈拍72/分、整。血圧98/60　mmHg。身体所見に異常を認めない。\n 　次に行うべきことで、誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "妊娠の除外"
+      },
+      {
+        "label_official": "b",
+        "text": "家族歴の聴取"
+      },
+      {
+        "label_official": "c",
+        "text": "血糖値の測定"
+      },
+      {
+        "label_official": "d",
+        "text": "尿沈渣の確認"
+      },
+      {
+        "label_official": "e",
+        "text": "食事療法の開始"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "次に行うべきことで、誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。健診で尿糖が陽性の患者。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "22歳の女性。職場の健診で尿糖陽性を指摘され来院した。身長147センチメートル、体重42キログラム。脈拍72毎分、整。血圧上が98、下が60ミリメートル水銀柱。身体所見に異常を認めない。次に行うべきことで、誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、妊娠の除外。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、家族歴の聴取。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、血糖値の測定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、尿沈渣の確認。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、食事療法の開始。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次に行うべきことで、誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。食事療法の開始です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "尿糖陽性の段階では原因を評価する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "診断のための確認をせずに食事療法を始めるのは適切でない。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "妊娠の除外",
+      "error_span": "妊娠の除外",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "家族歴の聴取",
+      "error_span": "家族歴の聴取",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "血糖値の測定",
+      "error_span": "血糖値の測定",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "尿沈渣の確認",
+      "error_span": "尿沈渣の確認",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "食事療法の開始",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "98/60 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が98、下が60ミリメートル水銀柱"
+    },
+    {
+      "literal": "147 cm",
+      "meaning": "数値と単位",
+      "reading": "147センチメートル"
+    },
+    {
+      "literal": "42 kg",
+      "meaning": "数値と単位",
+      "reading": "42キログラム"
+    },
+    {
+      "literal": "72/分",
+      "meaning": "数値と単位",
+      "reading": "72毎分"
+    }
+  ]
+}

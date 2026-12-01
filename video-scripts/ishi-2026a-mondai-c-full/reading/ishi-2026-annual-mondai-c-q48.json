@@ -1,0 +1,197 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "34 歳の男性。疲労感を主訴に妻とともに来院した。2 か月前に上司に仕事上のミスを指摘されてから、ぐっすり眠れず疲労感が残るようになった。気分は落ち込み、趣味の釣りに行くのも億劫になり、食事も何となく美味しくなく体重が1 か月で3 kg 減少した。過去に同様の症状で短期間休職したことが複数回ある。血液所見と血液生化学所見に異常を認めない。患者は、今回は仕事を休みたくないと言っている。\n 　適切な治療はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "芸術療法"
+      },
+      {
+        "label_official": "b",
+        "text": "森田療法"
+      },
+      {
+        "label_official": "c",
+        "text": "遊戯療法"
+      },
+      {
+        "label_official": "d",
+        "text": "精神分析療法"
+      },
+      {
+        "label_official": "e",
+        "text": "認知行動療法"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "適切な治療はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。不眠と気分の落ち込み。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "34歳の男性。疲労感を主訴に妻とともに来院した。2か月前に上司に仕事上のミスを指摘されてから、ぐっすり眠れず疲労感が残るようになった。気分は落ち込み、趣味の釣りに行くのも億劫になり、食事も何となく美味しくなく体重が1か月で3キログラム減少した。過去に同様の症状で短期間休職したことが複数回ある。血液所見と血液生化学所見に異常を認めない。患者は、今回は仕事を休みたくないと言っている。適切な治療はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、芸術療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、森田療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、遊戯療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、精神分析療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、認知行動療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な治療はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。認知行動療法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "睡眠や気分の変化が続く症例で、提示された治療から認知行動療法を選ぶ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "睡眠や気分の変化が続く症例で、提示された治療から認知行動療法を選ぶ。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "芸術療法",
+      "error_span": "芸術療法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "森田療法",
+      "error_span": "森田療法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "遊戯療法",
+      "error_span": "遊戯療法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "精神分析療法",
+      "error_span": "精神分析療法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "認知行動療法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3 kg",
+      "meaning": "数値と単位",
+      "reading": "3キログラム"
+    }
+  ]
+}

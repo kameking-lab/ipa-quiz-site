@@ -1,0 +1,205 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "36 歳の初産婦。妊娠32 週。前置胎盤と診断され、妊娠37 週で帝王切開分娩を予定している。過去に大きな手術歴や輸血歴はない。高血圧症で内服治療中である。術中に出血が予測されるため、術前に自己血輸血を計画し、患者に説明した。\n 　この患者への説明で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「7 日間連続して貯血します」"
+      },
+      {
+        "label_official": "b",
+        "text": "「同種輸血に比べて輸血に伴う感染症のリスクは低いです」"
+      },
+      {
+        "label_official": "c",
+        "text": "「術中に使用しなかった自己血は術後に返血することがあります」"
+      },
+      {
+        "label_official": "d",
+        "text": "「他人の免疫細胞によって自分の体が攻撃されるリスクはありません」"
+      },
+      {
+        "label_official": "e",
+        "text": "「保存期間が限られているため、手術の4 週間程度前から準備します」"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "この患者への説明で誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。分娩前の自己血貯血。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "36歳の初産婦。妊娠32週。前置胎盤と診断され、妊娠37週で帝王切開分娩を予定している。過去に大きな手術歴や輸血歴はない。高血圧症で内服治療中である。術中に出血が予測されるため、術前に自己血輸血を計画し、患者に説明した。この患者への説明で誤っているのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、7日間連続して貯血します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、同種輸血に比べて輸血に伴う感染症のリスクは低いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、術中に使用しなかった自己血は術後に返血することがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、他人の免疫細胞によって自分の体が攻撃されるリスクはありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、保存期間が限られているため、手術の4週間程度前から準備します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者への説明で誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。7日間連続して貯血します、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "自己血貯血は採血後の回復や保存期間を踏まえて日程を組み、7日間連続で採血する方法は適切でない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "自己血貯血は採血後の回復や保存期間を踏まえて日程を組み、7日間連続で採血する方法は適切でない。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "「7 日間連続して貯血します」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「同種輸血に比べて輸血に伴う感染症のリスクは低いです」",
+      "error_span": "「同種輸血に比べて輸血に伴う感染症のリスクは低いです」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "「術中に使用しなかった自己血は術後に返血することがあります」",
+      "error_span": "「術中に使用しなかった自己血は術後に返血することがあります」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "「他人の免疫細胞によって自分の体が攻撃されるリスクはありません」",
+      "error_span": "「他人の免疫細胞によって自分の体が攻撃されるリスクはありません」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "「保存期間が限られているため、手術の4 週間程度前から準備します」",
+      "error_span": "「保存期間が限られているため、手術の4 週間程度前から準備します」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

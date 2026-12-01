@@ -1,0 +1,247 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "1 か月の男児。1 か月健診のため両親に連れられて来院した。在胎39 週、出生体重3,300 g。完全母乳栄養である。ぐずるため1 ～2 時間おきに母乳を与えており、1 回の授乳時間に30～40 分かかっている。母親は育児不安と寝不足とを訴えている。身長55 cm、体重3,400 g。体温37.0 ℃。脈拍116/分、整。呼吸数30/分。身体所見に異常を認めない。\n 　両親への説明で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「糖水を与えましょう」"
+      },
+      {
+        "label_official": "b",
+        "text": "「お母さんの愛情不足です」"
+      },
+      {
+        "label_official": "c",
+        "text": "「人工乳を追加しましょう」"
+      },
+      {
+        "label_official": "d",
+        "text": "「授乳回数を増やしましょう」"
+      },
+      {
+        "label_official": "e",
+        "text": "「授乳時間を延ばしましょう」"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "両親への説明で適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。乳児健診と授乳。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1か月の男児。1か月健診のため両親に連れられて来院した。在胎39週、出生体重3300グラム。完全母乳栄養である。ぐずるため1から2時間おきに母乳を与えており、1回の授乳時間に30から40分かかっている。母親は育児不安と寝不足とを訴えている。身長55センチメートル、体重3400グラム。体温37.0度。脈拍116毎分、整。呼吸数30毎分。身体所見に異常を認めない。両親への説明で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、糖水を与えましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、お母さんの愛情不足です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、人工乳を追加しましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、授乳回数を増やしましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、授乳時間を延ばしましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "両親への説明で適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。人工乳を追加しましょうです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "授乳の頻度や長さに加えて体重の推移を確認する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この症例では人工乳を追加する。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "「糖水を与えましょう」",
+      "error_span": "「糖水を与えましょう」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「お母さんの愛情不足です」",
+      "error_span": "「お母さんの愛情不足です」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "「人工乳を追加しましょう」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "「授乳回数を増やしましょう」",
+      "error_span": "「授乳回数を増やしましょう」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "「授乳時間を延ばしましょう」",
+      "error_span": "「授乳時間を延ばしましょう」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3300 g",
+      "meaning": "数値と単位",
+      "reading": "3300グラム"
+    },
+    {
+      "literal": "55 cm",
+      "meaning": "数値と単位",
+      "reading": "55センチメートル"
+    },
+    {
+      "literal": "3400 g",
+      "meaning": "数値と単位",
+      "reading": "3400グラム"
+    },
+    {
+      "literal": "37.0  °C",
+      "meaning": "数値と単位",
+      "reading": "37.0度"
+    },
+    {
+      "literal": "116/分",
+      "meaning": "数値と単位",
+      "reading": "116毎分"
+    },
+    {
+      "literal": "30/分",
+      "meaning": "数値と単位",
+      "reading": "30毎分"
+    },
+    {
+      "literal": " ~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

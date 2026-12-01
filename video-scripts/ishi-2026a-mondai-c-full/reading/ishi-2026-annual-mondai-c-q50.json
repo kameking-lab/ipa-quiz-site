@@ -1,0 +1,218 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "1 歳2 か月の女児。予防接種の相談のため母親に連れられて来院した。1 週間前に転入したばかりだった。母子健康手帳を確認すると、予防接種は順調に接種され、最終のワクチン接種は来院10 日前に麻疹・風疹混合ワクチンと水痘ワクチンのそれぞれ1 回目を接種していた。体温36.3 ℃。活気は良好で、咽頭の発赤を認めず、聴診で異常所見を認めない。\n 　受診当日に接種可能で、かつ定期接種のワクチンはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "水痘ワクチン2 回目"
+      },
+      {
+        "label_official": "b",
+        "text": "おたふくかぜワクチン1 回目"
+      },
+      {
+        "label_official": "c",
+        "text": "インフルエンザワクチン1 回目"
+      },
+      {
+        "label_official": "d",
+        "text": "小児用肺炎球菌ワクチン4 回目"
+      },
+      {
+        "label_official": "e",
+        "text": "ヒトパピローマウイルス〈HPV〉ワクチン1 回目"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "受診当日に接種可能で、かつ定期接種のワクチンはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。小児の予防接種歴。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1歳2か月の女児。予防接種の相談のため母親に連れられて来院した。1週間前に転入したばかりだった。母子健康手帳を確認すると、予防接種は順調に接種され、最終のワクチン接種は来院10日前に麻疹、風疹混合ワクチンと水痘ワクチンのそれぞれ1回目を接種していた。体温36.3度。活気は良好で、咽頭の発赤を認めず、聴診で異常所見を認めない。受診当日に接種可能で、かつ定期接種のワクチンはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、水痘ワクチン2回目。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、おたふくかぜワクチン1回目。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、インフルエンザワクチン1回目。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、小児用肺炎球菌ワクチン4回目。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、ヒトパピローマウイルス、エイチピーブイ、ワクチン1回目。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受診当日に接種可能で、かつ定期接種のワクチンはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。小児用肺炎球菌ワクチン4回目です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "母子健康手帳の接種歴と月齢を照合すると、次の接種は小児用肺炎球菌ワクチンの4回目です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "母子健康手帳の接種歴と月齢を照合すると、次の接種は小児用肺炎球菌ワクチンの4回目です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "水痘ワクチン2 回目",
+      "error_span": "水痘ワクチン2 回目",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "おたふくかぜワクチン1 回目",
+      "error_span": "おたふくかぜワクチン1 回目",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "インフルエンザワクチン1 回目",
+      "error_span": "インフルエンザワクチン1 回目",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "小児用肺炎球菌ワクチン4 回目",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "ヒトパピローマウイルス〈HPV〉ワクチン1 回目",
+      "error_span": "ヒトパピローマウイルス〈HPV〉ワクチン1 回目",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "36.3  °C",
+      "meaning": "数値と単位",
+      "reading": "36.3度"
+    },
+    {
+      "literal": "HPV",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチピーブイ"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "AED〈自動体外式除細動器〉の使用で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "死戦期呼吸を認める場合は使用しない。"
+      },
+      {
+        "label_official": "b",
+        "text": "胸が濡れている場合は拭いてからパッドを貼る。"
+      },
+      {
+        "label_official": "c",
+        "text": "衣服の上からパッドを貼る。"
+      },
+      {
+        "label_official": "d",
+        "text": "ショックは不要との音声が流れたらパッドを外す。"
+      },
+      {
+        "label_official": "e",
+        "text": "意識が回復したら電源を切る。"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "エーイーディー、自動体外式除細動器の使用で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。自動体外式除細動器の使用。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーイーディー、自動体外式除細動器の使用で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、死戦期呼吸を認める場合は使用しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、胸が濡れている場合は拭いてからパッドを貼る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、衣服の上からパッドを貼る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、ショックは不要との音声が流れたらパッドを外す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、意識が回復したら電源を切る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーイーディー、自動体外式除細動器の使用で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。胸が濡れている場合は拭いてからパッドを貼るです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "胸が濡れている場合は水分を拭き、その後でパッドを素肌に貼ります。濡れたままでは密着しにくく、電流が胸の表面を伝わるおそれがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーについて、死戦期呼吸は正常な呼吸に含めず、心停止を疑って対応します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーについて、ショック不要の指示が出ても、パッドは付けたまま音声指示に従います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "パッドは水分を拭き取った胸の皮膚に直接貼ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "死戦期呼吸を認める場合は使用しない。",
+      "error_span": "死戦期呼吸を認める場合は使用しない。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "胸が濡れている場合は拭いてからパッドを貼る。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "衣服の上からパッドを貼る。",
+      "error_span": "衣服の上からパッドを貼る。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "ショックは不要との音声が流れたらパッドを外す。",
+      "error_span": "ショックは不要との音声が流れたらパッドを外す。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "意識が回復したら電源を切る。",
+      "error_span": "意識が回復したら電源を切る。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AED",
+      "meaning": "文字、略号または型番",
+      "reading": "エーイーディー"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}
