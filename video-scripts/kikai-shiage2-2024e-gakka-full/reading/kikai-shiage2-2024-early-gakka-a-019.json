@@ -1,0 +1,157 @@
+{
+  "question_id": "kikai-shiage2-2024-early-gakka-a-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "周波数50 Hzで回転速度1500 min⁻¹(rpm)の4極誘導電動機を、周波数60 Hzで使用した場合、回転速度は1500 min⁻¹(rpm)よりも低くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "五十ヘルツから六十ヘルツに変えると、四極誘導電動機は毎分千五百回転よりも低速になりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問十九。誘導電動機の回転速度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数五十ヘルツで回転速度が毎分千五百回転の四極誘導電動機を、周波数六十ヘルツで使用した場合、回転速度は毎分千五百回転よりも低くなる。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "五十ヘルツから六十ヘルツに変えると、四極誘導電動機は毎分千五百回転よりも低速になりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "極数が同じなら回転速度は電源周波数が高いほど高くなる方向に変化します。六十ヘルツで低くなるとする記述は誤りです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "極数が同じ場合、電源周波数が上がると回転速度も上がる方向です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "1500 min⁻¹(rpm)よりも低くなる",
+      "error_span": "1500 min⁻¹(rpm)よりも低くなる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "1500 min⁻¹(rpm)よりも低くなる",
+      "error_span": "1500 min⁻¹(rpm)よりも低くなる",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "min⁻¹(rpm)",
+      "meaning": "一分当たりの回転数を表す同義の単位表記",
+      "reading": "回転毎分"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "長さ、面積、体積、周波数、度または割合の単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "正しい（○）",
+      "meaning": "真偽法の解答記号",
+      "reading": "まる、正しい。"
+    },
+    {
+      "literal": "誤り（×）",
+      "meaning": "真偽法の解答記号",
+      "reading": "ばつ、誤り。"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "question_id": "kikai-shiage2-2024-early-gakka-a-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B32-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次の記号は、いずれも方向制御弁である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "説明した三つの記号は、いずれも方向制御弁ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問十七。油圧と空気圧の図記号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "diagram-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "diagram-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "配管の回路記号が三つあります。エーは丸と受けを組み合わせた形、ビーは二つの四角に押しボタンとばねを添えた形、シーは中央に破線を引いたひし形です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明したエー、ビー、シーの記号は、いずれも方向制御弁である。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "説明した三つの記号は、いずれも方向制御弁ですか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーは逆止弁、ビーは方向切換弁です。シーの中央に破線を引いたひし形はフィルタを表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "回路図の記号は、弁とフィルタなどの機器の役割を見分けるために使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "いずれも方向制御弁",
+      "error_span": "いずれも方向制御弁",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "いずれも方向制御弁",
+      "error_span": "いずれも方向制御弁",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a)、(b)、(c)",
+      "meaning": "三つの記号のラベル",
+      "reading": "エー、ビー、シー"
+    },
+    {
+      "literal": "正しい（○）",
+      "meaning": "真偽法の解答記号",
+      "reading": "まる、正しい。"
+    },
+    {
+      "literal": "誤り（×）",
+      "meaning": "真偽法の解答記号",
+      "reading": "ばつ、誤り。"
+    }
+  ]
+}
