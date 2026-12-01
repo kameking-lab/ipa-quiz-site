@@ -1,0 +1,330 @@
+{
+  "question_id": "ap-2025h-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf",
+    "transcription": "official-paper"
+  },
+  "original": {
+    "prompt": "0≦x≦1の範囲で単調に増加する連続関数 f(x) が f(0)＜0≦f(1) を満たすときに、区間内で f(x)＝0 である x の値を近似的に求めるアルゴリズムにおいて、(2)は何回実行されるか。",
+    "conditions": [
+      "〔アルゴリズム〕(1) x₀←0、x₁←1 とする。(2) x←(x₀＋x₁)/2 とする。(3) x₁−x＜0.001 ならば x の値を近似値として終了する。(4) f(x)≧0 ならば x₁←x として、そうでなければ x₀←x とする。(5) (2) に戻る。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "20"
+      },
+      {
+        "label_official": "ウ",
+        "text": "100"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,000"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "手順2は何回実行されますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。区間を半分にする手順。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスが0以上1以下の範囲で単調に増加する連続関数エフのエックスが、エフの0は0未満、エフの1は0以上という条件を満たします。区間内でエフのエックスが0であるエックスの値を、近似的に求めるアルゴリズムにおいて、手順2は何回実行されるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "アルゴリズム。手順1。エックスゼロに0、エックスイチに1を代入する。手順2。エックスゼロとエックスイチの和を2で割った値を、エックスに代入する。手順3。エックスイチからエックスを引いた値が0.001未満ならば、エックスの値を近似値として終了する。手順4。エフのエックスが0以上ならばエックスイチにエックスを代入する。そうでなければエックスゼロにエックスを代入する。手順5。手順2に戻る。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。10。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。20。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。100。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1000。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手順2は何回実行されますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。10です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、下の端が0、上の端が1です。上の端から中点までの差が0.001未満で止めます。中点は両端のちょうど真ん中です。その中点で次に探す範囲を半分にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、10という内容でした。最初の差は2分の1です。手順2を繰り返すたび、差は半分になります。9回目は512分の1で、まだ0.001を下回りません。10回目は1024分の1で、初めて0.001未満です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、20という内容でした。10回目で差が基準を下回るので、20回まで続けません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、100という内容でした。差は一定の長さずつ減るのではなく、毎回半分です。100回より前に止まります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、1000という内容でした。1000は0.001の逆数です。1回ごとに区間が半分になるため、1000回はかかりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の長さが1なら、手順2のたびに差を半分にし、0.001未満になった回を数えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    },
+    {
+      "literal": "x₀",
+      "meaning": "区間の下端",
+      "reading": "エックスゼロ"
+    },
+    {
+      "literal": "x₁",
+      "meaning": "区間の上端",
+      "reading": "エックスイチ"
+    },
+    {
+      "literal": "←",
+      "meaning": "右の値を左の変数へ代入",
+      "reading": "代入する"
+    },
+    {
+      "literal": "＜",
+      "meaning": "左の値は右の値未満",
+      "reading": "未満"
+    },
+    {
+      "literal": "≧",
+      "meaning": "左の値は右の値以上",
+      "reading": "以上"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "中点で区間を半分にする",
+      "rows": [
+        [
+          "1回目の差",
+          "1/2"
+        ],
+        [
+          "9回目の差",
+          "1/512 ≈ 0.001953"
+        ],
+        [
+          "10回目の差",
+          "1/1,024 ≈ 0.000977"
+        ]
+      ],
+      "pinned_numbers": [
+        "初期区間 0〜1",
+        "終了条件 x₁−x < 0.001"
+      ],
+      "progressive": true,
+      "caption": "上端と中点の差が0.001未満になる回"
+    }
+  ]
+}

@@ -1,0 +1,275 @@
+{
+  "question_id": "ap-2025h-am-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "fact (n)は、非負の整数nに対してnの階乗を返す。fact (n) の再帰的な定義はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "if n=0 then return 0 else return n×fact (n-1)"
+      },
+      {
+        "label_official": "イ",
+        "text": "if n=0 then return 0 else return n×fact (n+1)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "if n=0 then return 1 else return n×fact (n-1)"
+      },
+      {
+        "label_official": "エ",
+        "text": "if n=0 then return 1 else return n×fact (n+1)"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "fact 、n、 の再帰的な定義はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。階乗の再帰定義。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ファクト・エヌは、非負の整数エヌに対してエヌの階乗を返す。ファクト・エヌの再帰的な定義はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エヌが0なら0を返す。それ以外なら、エヌから1を引いた値でファクトを呼び、その結果にエヌを掛けて返す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エヌが0なら0を返す。それ以外なら、エヌに1を足した値でファクトを呼び、その結果にエヌを掛けて返す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エヌが0なら1を返す。それ以外なら、エヌから1を引いた値でファクトを呼び、その結果にエヌを掛けて返す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エヌが0なら1を返す。それ以外なら、エヌに1を足した値でファクトを呼び、その結果にエヌを掛けて返す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "fact 、n、 の再帰的な定義はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。0なら1を返し、それ以外では引数を1減らすです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "階乗は、1からその数までを順に掛けた積です。例えば3の階乗は、3掛ける2掛ける1です。再帰は、自分と同じ処理を数を変えてもう一度呼ぶ方法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、0なら1を返し、それ以外では引数を1減らすという内容でした。エヌを1ずつ減らすと0に届きます。最後に1を返せば、掛け算の結果を変えません。例えば3なら、3掛ける2掛ける1掛ける1で6です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0なら0を返し、それ以外では引数を1減らすという内容でした。0の階乗は1です。0を返すと、それを掛けた結果も0になってしまいます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、0なら0を返し、それ以外では引数を1増やすという内容でした。0の階乗は1です。さらに正の整数から始めると、1ずつ増えるため、0に届きません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、0なら1を返し、それ以外では引数を1増やすという内容でした。0で返す値は正しいですが、正の整数から1ずつ増やしても0には届きません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "階乗を再帰で求めるには、数を1ずつ減らし、0で1を返します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "if n=0 then return 0 else return n×fact (n-1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "if n=0 then return 0 else return n×fact (n+1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "if n=0 then return 1 else return n×fact (n-1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "if n=0 then return 1 else return n×fact (n+1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "階乗を小さい数の階乗に分ける",
+      "rows": [
+        [
+          "3",
+          "3 × fact(2)"
+        ],
+        [
+          "2",
+          "2 × fact(1)"
+        ],
+        [
+          "1",
+          "1 × fact(0)"
+        ],
+        [
+          "0",
+          "1を返す"
+        ]
+      ],
+      "caption": "0に近づく呼び出しと、0のときの終了条件"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "question_id": "ap-2025h-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "論理式P, Qがいずれも真であるとき、論理式Rの真偽にかかわらず真になる式はどれか。ここで、¬は否定（公式原本では上線）、∨は論理和、∧は論理積、→は含意（真→偽となるときに限り偽となる演算）を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "((P→Q)∧(Q→P))→(R→¬Q)"
+      },
+      {
+        "label_official": "イ",
+        "text": "((P→Q)∧¬(Q→¬P))→(Q→R)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "((P→¬Q)∨(Q→P))→(R→¬Q)"
+      },
+      {
+        "label_official": "エ",
+        "text": "((P→¬Q)∨(Q→¬P))→(Q→R)"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "アールの真偽にかかわらず真になる式はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。論理式の真偽。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "論理式ピー、キューがいずれも真であるとき、論理式アールの真偽にかかわらず真になる式はどれか。ここで、上線は否定、論理和の記号は論理和、論理積の記号は論理積を表します。矢印は含意、つまり真から偽となるときに限り偽となる演算を表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。前のまとまりは、ピーならばキュー、と、キューならばピー、の論理積です。その前のまとまりならば、後ろのまとまり、アールならばキューの否定、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。前のまとまりは、ピーならばキュー、と、キューならばピーの否定、をひとまとまりにして否定した式との論理積です。その前のまとまりならば、後ろのまとまり、キューならばアール、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。前のまとまりは、ピーならばキューの否定、と、キューならばピー、の論理和です。その前のまとまりならば、後ろのまとまり、アールならばキューの否定、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。前のまとまりは、ピーならばキューの否定、と、キューならばピーの否定、の論理和です。その前のまとまりならば、後ろのまとまり、キューならばアール、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールの真偽にかかわらず真になる式はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。前半が、ピーならばキューの否定と、キューならばピーの否定の論理和という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "真は成り立つ、偽は成り立たない、という意味です。論理積は両方が真なら真です。論理和は少なくとも片方が真なら真です。含意は前半が真で後半が偽のときだけ偽になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、前半が、ピーならばキューの否定と、キューならばピーの否定の論理和という内容でした。2つとも真ならば偽、という形なので、両方とも偽です。論理和も偽になります。前半が偽なら、アールで後半が変わっても、式全体は真です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、前半が、ピーならばキューと、キューならばピーの論理積という内容でした。ピーもキューも真なので、前半の論理積は真です。アールが真だと、後半の、アールならばキューの否定、は真から偽になります。式全体も偽です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、前半に、キューならばピーの否定、をまとめて否定する部分があるという内容でした。キューならばピーの否定、は真から偽なので偽です。これをまとめて否定するため前半は真です。アールが偽のとき、後半のキューならばアールは偽です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、前半に、キューならばピー、を含む論理和という内容でした。キューならばピーは、真から真なので真です。前半の論理和は真です。アールが真のとき、後半のアールならばキューの否定は偽です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "含意の前半が偽なら、後半の真偽にかかわらず式全体は真です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "((P→Q)∧(Q→P))→(R→¬Q)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "((P→Q)∧¬(Q→¬P))→(Q→R)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "((P→¬Q)∨(Q→P))→(R→¬Q)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "((P→¬Q)∨(Q→¬P))→(Q→R)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¬",
+      "meaning": "公式原本の上線。対象の式の真と偽を逆にする",
+      "reading": "否定"
+    },
+    {
+      "literal": "∨",
+      "meaning": "論理和",
+      "reading": "論理和"
+    },
+    {
+      "literal": "∧",
+      "meaning": "論理積",
+      "reading": "論理積"
+    },
+    {
+      "literal": "→",
+      "meaning": "含意",
+      "reading": "ならば"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "含意の前半を判定",
+      "rows": [
+        [
+          "P・Q",
+          "どちらも真"
+        ],
+        [
+          "¬P・¬Q",
+          "どちらも偽"
+        ],
+        [
+          "エの前半",
+          "偽 または 偽 → 偽"
+        ],
+        [
+          "エの式全体",
+          "前半が偽なので真"
+        ]
+      ],
+      "caption": "含意が偽になるのは前半が真で後半が偽のとき"
+    }
+  ]
+}
