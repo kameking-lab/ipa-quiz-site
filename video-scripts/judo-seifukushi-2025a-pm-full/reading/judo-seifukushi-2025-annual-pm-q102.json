@@ -1,0 +1,212 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-pm-q102",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gogo.pdf#page=32",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=2",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "障害と好発の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "強剛母趾 ― 20～30歳"
+      },
+      {
+        "label_official": "2",
+        "text": "セーバー（Sever）病 ― 女子"
+      },
+      {
+        "label_official": "3",
+        "text": "有痛性外脛骨 ― 10～15歳"
+      },
+      {
+        "label_official": "4",
+        "text": "第2ケーラー（Köhler）病 ― 男子"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "障害と好発の組合せで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問102。足部障害と好発傾向。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "障害と好発の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、強剛母趾、20から30歳。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、セーバー病、女子。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、有痛性外脛骨、10から15歳。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、第2ケーラー、ケーラー、病、男子。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "障害と好発の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。有痛性外脛骨、10から15歳です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "有痛性外脛骨は骨化、運動量が変わる10から15歳頃に発症しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "有痛性外脛骨は骨化、運動量が変わる10から15歳頃に発症しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "強剛母趾 ― 20～30歳",
+      "error_span": "強剛母趾 ― 20～30歳",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "セーバー（Sever）病 ― 女子",
+      "error_span": "セーバー（Sever）病 ― 女子",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "有痛性外脛骨 ― 10～15歳",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "第2ケーラー（Köhler）病 ― 男子",
+      "error_span": "第2ケーラー（Köhler）病 ― 男子",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-9"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "-",
+      "meaning": "項目・型番の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "セーバー(Sever)",
+      "meaning": "同じ用語の併記",
+      "reading": "セーバー"
+    },
+    {
+      "literal": "Köhler",
+      "meaning": "略語・用語の読み",
+      "reading": "ケーラー"
+    }
+  ]
+}

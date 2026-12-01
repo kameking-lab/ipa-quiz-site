@@ -1,0 +1,220 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-pm-q120",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gogo.pdf#page=41",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=2",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "25歳の男性。サッカーの練習中、ダッシュした際に左下腿内側に「ブチッ」という音とともに強い痛みを自覚したため直ちに来所した。患部に腫脹と圧痛がみられ、疼痛のためつま先立ちが不能である。来所時の対応で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "温熱モードの超音波療法を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "他動的に軽度足関節を動かす。"
+      },
+      {
+        "label_official": "3",
+        "text": "患部を冷却し、圧迫と挙上を行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "患部に低周波通電療法を行う。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "来所時の対応で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問120。下腿の急性外傷。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "25歳の男性。サッカーの練習中、ダッシュした際に左下腿内側にブチッという音とともに強い痛みを自覚したため直ちに来所した。患部に腫脹と圧痛がみられ、疼痛のためつま先立ちが不能である。来所時の対応で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、温熱モードの超音波療法を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、他動的に軽度足関節を動かす。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、患部を冷却し、圧迫と挙上を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、患部に低周波通電療法を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "来所時の対応で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。患部を冷却し、圧迫と挙上を行うです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "急性筋損傷では冷却、圧迫、挙上で腫脹と出血を抑える。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。急性損傷直後の温熱は出血、腫脹を増やすおそれがある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。急性期の他動運動は損傷部を引き伸ばし再出血を招き得る。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。低周波通電は初期の出血、炎症管理の優先策ではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "急性筋損傷では冷却、圧迫、挙上で腫脹と出血を抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "温熱モードの超音波療法を行う。",
+      "error_span": "温熱モードの超音波療法を行う。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "他動的に軽度足関節を動かす。",
+      "error_span": "他動的に軽度足関節を動かす。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "患部を冷却し、圧迫と挙上を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "患部に低周波通電療法を行う。",
+      "error_span": "患部に低周波通電療法を行う。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}

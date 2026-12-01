@@ -1,0 +1,237 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-pm-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gogo.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=2",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "40歳の女性。頸椎捻挫の施術中に前頸部の腫れに気が付いた。本人から話を聞いたところ、半年ほど前から仕事をする気力がなくなり、3か月ほど前から皮膚の乾燥と便秘が続いており、寒がりになっているとのことであった。脈拍は46/分・整。下腿前面に指圧痕の残らない浮腫がみられる。考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "うつ病"
+      },
+      {
+        "label_official": "2",
+        "text": "心不全"
+      },
+      {
+        "label_official": "3",
+        "text": "橋本病"
+      },
+      {
+        "label_official": "4",
+        "text": "バセドウ(Basedow)病"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "考えられるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。前頸部の腫れの症例。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "40歳の女性。頸椎捻挫の施術中に前頸部の腫れに気が付いた。本人から話を聞いたところ、半年ほど前から仕事をする気力がなくなり、3か月ほど前から皮膚の乾燥と便秘が続いており、寒がりになっているとのことであった。脈拍は46回毎分、整。下腿前面に指圧痕の残らない浮腫がみられる。考えられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、うつ病。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、心不全。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、橋本病。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、バセドウ、ビーエーエスイーディーオーダブリュー、病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "考えられるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。橋本病です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "橋本病による甲状腺機能低下なら徐脈、寒がり、便秘、非圧痕性浮腫を説明できる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。意欲低下だけならうつ病も考えるが、徐脈、寒がり、便秘、粘液水腫を一括して説明しにくい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。心不全の浮腫は通常圧痕性で、寒がり、乾燥肌を中心症状としない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。バセドウ病は甲状腺機能亢進による頻脈、暑がり、体重減少が典型である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "橋本病による甲状腺機能低下なら徐脈、寒がり、便秘、非圧痕性浮腫を説明できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "うつ病",
+      "error_span": "うつ病",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "心不全",
+      "error_span": "心不全",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "橋本病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "バセドウ(Basedow)病",
+      "error_span": "バセドウ(Basedow)病",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/分",
+      "meaning": "頻度の単位",
+      "reading": "回毎分"
+    },
+    {
+      "literal": "Basedow",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビーエーエスイーディーオーダブリュー"
+    }
+  ]
+}
