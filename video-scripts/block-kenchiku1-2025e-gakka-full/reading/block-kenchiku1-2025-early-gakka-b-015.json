@@ -1,0 +1,227 @@
+{
+  "question_id": "block-kenchiku1-2025-early-gakka-b-015",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B65-%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%BB%BA%E7%AF%89%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B65-%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%BB%BA%E7%AF%89%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E3%83%96%E3%83%AD%E3%83%83%E3%82%AF%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本建築学会建築工事標準仕様書(JASS)によれば、ブロック塀に使用する鉄筋の加工及び組立てに関する記述として、適切でないものはどれか。ただし、dは、異形鉄筋で呼び名に用いた数値(mm)を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "鉄筋の折曲げは、冷間加工とする。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "有害な曲がり又は損傷のある鉄筋は、用いてはならない。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "組み立てる時は、鉄筋に付着した浮きさび、油類、ごみ、泥等のコンクリートとの付着を妨げるおそれのあるものは除去する。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "鉄筋末端部の折曲げ角度135°における余長は、4dとする。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "日本建築学会建築工事標準仕様書による鉄筋の加工と組立てで、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。鉄筋の末端加工。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本建築学会建築工事標準仕様書、ジャス、によれば、ブロック塀に使用する鉄筋の加工及び組立てに関する記述として、適切でないものはどれか。ただし、ディーは、異形鉄筋で呼び名に用いた数値、ミリメートル、を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。鉄筋の折曲げは、冷間加工とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。有害な曲がり又は損傷のある鉄筋は、用いてはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。組み立てる時は、鉄筋に付着した浮きさび、油類、ごみ、泥等のコンクリートとの付着を妨げるおそれのあるものは除去する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。鉄筋末端部の折曲げ角度135度における余長は、ディーの4倍とする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本建築学会建築工事標準仕様書による鉄筋の加工と組立てで、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。鉄筋末端部の折曲げ角度135度における余長は、ディーの4倍とするという選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "鉄筋の先端を折り曲げて定着させるときは、曲げの角度によって必要な余長が異なります。135度でディーの4倍とするのは、本問の規準に合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。冷間加工で折り曲げる記述は適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。有害な曲がりや損傷のある鉄筋を使用しない記述は適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。付着を妨げる汚れなどを除去する記述は適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄筋の末端は、折曲げ角度に対応した余長を確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋の折曲げは、冷間加工とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "有害な曲がり又は損傷のある鉄筋は、用いてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "組み立てる時は、鉄筋に付着した浮きさび、油類、ごみ、泥等のコンクリートとの付着を妨げるおそれのあるものは除去する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "鉄筋末端部の折曲げ角度135°における余長は、4dとする。",
+      "error_span": "鉄筋末端部の折曲げ角度135°における余長は、4dとする。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4d",
+      "meaning": "鉄筋の呼び名に用いた数値の4倍",
+      "reading": "ディーの4倍"
+    },
+    {
+      "literal": "JASS",
+      "meaning": "日本建築学会の建築工事標準仕様書の略号",
+      "reading": "ジャス"
+    },
+    {
+      "literal": "mm",
+      "meaning": "長さの単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の記号、型番、または略号",
+      "reading": "ディー"
+    }
+  ]
+}
