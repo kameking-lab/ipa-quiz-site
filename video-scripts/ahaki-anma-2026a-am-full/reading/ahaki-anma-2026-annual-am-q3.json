@@ -1,0 +1,209 @@
+{
+  "question_id": "ahaki-anma-2026-annual-am-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html"
+  },
+  "original": {
+    "prompt": "我が国における2022 年度の診療種類別国民医療費で最も多いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "療養費"
+      },
+      {
+        "label_official": "2",
+        "text": "薬局調剤医療費"
+      },
+      {
+        "label_official": "3",
+        "text": "医科診療医療費"
+      },
+      {
+        "label_official": "4",
+        "text": "訪問看護医療費"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "我が国の二千二十二年度の診療種類別国民医療費で最も多いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。診療種類別国民医療費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国における二千二十二年度の診療種類別国民医療費で最も多いのはどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。療養費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。薬局調剤医療費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。医科診療医療費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。訪問看護医療費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の二千二十二年度の診療種類別国民医療費で最も多いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。医科診療医療費です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "医科診療医療費が最も多い。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この年度の診療種類別の集計では、医科診療医療費が最大です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "療養費",
+      "error_span": "療養費",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "薬局調剤医療費",
+      "error_span": "薬局調剤医療費",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "医科診療医療費",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "訪問看護医療費",
+      "error_span": "訪問看護医療費",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "令和四年度の診療種類別国民医療費",
+      "source": "https://www.mhlw.go.jp/toukei/saikin/hw/k-iryohi/22/index.html"
+    }
+  ]
+}
