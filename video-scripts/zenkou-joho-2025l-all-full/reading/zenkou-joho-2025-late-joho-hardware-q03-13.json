@@ -1,0 +1,163 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q03-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=25",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "各命令のCPIはAが3、Bが8、Cが10、Dが2である。A→A→C→A→A→B→B→C→A→C→A→Cの順に実行する。CPUのクロックを4 GHzとすると、このプログラムのCPU実効時間は何nsか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "18.5 ns"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各命令のシーピーアイはエーが3、ビーが8、シーが10、ディーが2である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからエーからシーからエーからエーからビーからビーからシーからエーからシーからエーからシーの順に実行する。シーピーユーのクロックを4 GHzとすると、このプログラムのシーピーユー実効時間は何nsか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、18点5ナノ秒。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは18点5ナノ秒です。シーピーアイは命令1回に必要なクロックの回数です。エーは3回、ビーは8回、シーは10回です。ディーは2回ですが、実行の列にありません。列を数えるとエーが6回、ビーが2回、シーが4回です。それぞれを掛けて足すと74回です。4ギガヘルツでは1ナノ秒に4回のクロックが来ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な全サイクル数を、1ナノ秒あたりの4回で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q13.06",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "命令1回のサイクル",
+          "Aは3、Bは8、Cは10、Dは2"
+        ],
+        [
+          "クロック",
+          "4 GHz"
+        ],
+        [
+          "命令の回数",
+          "Aは6、Bは2、Cは4"
+        ]
+      ],
+      "rows": [
+        [
+          "全サイクル数",
+          "6 × 3 + 2 × 8 + 4 × 10 = 74"
+        ],
+        [
+          "クロックの換算",
+          "4 GHz = 4回／ns"
+        ],
+        [
+          "時間",
+          "74 ÷ 4 = 18.5 ns"
+        ]
+      ],
+      "progressive": true,
+      "caption": "必要な全サイクル数を、1ナノ秒あたりの4回で割ります"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

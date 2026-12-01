@@ -1,0 +1,143 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q01-02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "関数int(x)は、実数xを超えない最大の整数値を返す。yが正の整数、zが正の小数（0＜z＜1）で、x＝－(y＋z)であるとき、x－int(x)をzを用いた式で表しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1－z"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関数インティーは、実数エックスを超えない最大の整数値を返します。ワイが正の整数、ゼットがゼロより大きく1より小さい正の小数とします。エックスが、ワイとゼットを足した値のマイナスである場合、エックスからインティーで求めた値を引くとどうなりますか。ゼットを用いた式で表しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q2.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、1引くゼット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは、1引くゼットです。ワイは正の整数で、ゼットはゼロより大きく1より小さい数です。エックスはワイとゼットの和に負の符号を付けた値です。インティーは、元の数を超えない整数の中で最大のものです。負のワイの方がエックスより大きいので選べません。もう1小さい整数を選んで引くと、1引くゼットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "負の小数の切り下げは、数直線で左側の整数を取ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q2.05",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "変数",
+          "yは正の整数"
+        ],
+        [
+          "小数部分",
+          "0 < z < 1"
+        ],
+        [
+          "x",
+          "−(y + z)"
+        ]
+      ],
+      "rows": [
+        [
+          "xが入る範囲",
+          "−(y + 1) < x < −y"
+        ],
+        [
+          "int(x)",
+          "−(y + 1)"
+        ],
+        [
+          "差",
+          "x − int(x) = 1 − z"
+        ]
+      ],
+      "progressive": true,
+      "caption": "負の小数の切り下げは、数直線で左側の整数を取ります"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ]
+}
