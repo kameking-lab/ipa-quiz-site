@@ -133,7 +133,7 @@
       "id": "q20-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。混信を受けないで目的の電波を選びだす能力が選択度、という記述です。",
+      "say": "正解は3番。周波数が違う電波の中から、目的の電波を選び出せる力が選択度です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q20-09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "選択度は、多数の周波数の電波の中から、目的とする電波を混信を受けないで選び出す能力です。3番はこの意味に一致しています。",
+      "say": "3番は、違う周波数の電波の中から、目当ての電波を混信を受けずに選ぶ、でした。たとえば、別の放送局が近い周波数にあっても、聞きたい局を選びやすい力です。これが選択度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q20-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の感度は、どれだけ弱い電波を受信できるかの能力です。強い電波まで、という説明は逆です。",
+      "say": "1番は、どれだけ強い電波まで受信できるか、でした。感度は、どれだけ弱い電波を受信できるかを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q20-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の忠実度は、受信すべき信号を出力側でどれだけ忠実に再現できるかです。入力側とする部分が違います。",
+      "say": "2番は、受信した信号を入力側で再現する、でした。忠実度では、音などを出す出力側で、元の信号をどれだけ正確に再現できたかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "q20-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の安定度は、入力が一定のときに、再調整を行わず一定の出力を長時間保つ能力です。再調整をすることによって、という部分が違います。",
+      "say": "4番は、再調整して一定の出力を得る、でした。安定度では、条件が同じなら、調整し直さずに出力を保てるかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "q20-13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "受信機の性能は、選択度、感度、忠実度、安定度の意味を押さえます。",
+      "say": "選択度は選び分け、感度は弱い電波、忠実度は再現、安定度は調整せずに保つ力です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,8 +201,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "感度は、どれだけ強い電波まで受信できるかの 能力を表す。",
-      "error_span": "強い電波",
+      "judgement_span": "どれだけ強い電波まで",
+      "error_span": "どれだけ強い電波まで",
       "reason_mode": "detailed",
       "covered_by": [
         "q20-10-reason"
@@ -211,8 +211,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "忠実度は、受信すべき信号が受信機の入力側で、 どれだけ忠実に再現できるかの能力を表す。",
-      "error_span": "入力側",
+      "judgement_span": "受信機の入力側",
+      "error_span": "受信機の入力側",
       "reason_mode": "detailed",
       "covered_by": [
         "q20-11-reason"
@@ -221,7 +221,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "選択度は、多数の異なる周波数の電波の中から、 混信を受けないで、目的とする電波を選びだすこ とができるかの能力を表す。",
+      "judgement_span": "目的とする電波を選びだす",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -231,7 +231,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "安定度は、周波数及び強さが一定の電波を受信 したとき、再調整をすることによって、どれだけ 長時間にわたって、一定の出力が得られるかの能 力を表す。",
+      "judgement_span": "再調整をすることによって",
       "error_span": "再調整をすることによって",
       "reason_mode": "detailed",
       "covered_by": [
@@ -273,6 +273,37 @@
     {
       "claim": "主催団体の公式正答",
       "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-kogaku-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20-09-reason",
+        "q20-10-reason",
+        "q20-11-reason",
+        "q20-12-reason"
+      ],
+      "kind": "term_list",
+      "title": "受信機の性能を表す4つの用語",
+      "rows": [
+        [
+          "選択度",
+          "目的の電波を選び分ける"
+        ],
+        [
+          "感度",
+          "弱い電波を受信する"
+        ],
+        [
+          "忠実度",
+          "元の信号を出力で再現する"
+        ],
+        [
+          "安定度",
+          "再調整せず出力を保つ"
+        ]
+      ],
+      "caption": "どの能力の話かを区別する"
     }
   ]
 }

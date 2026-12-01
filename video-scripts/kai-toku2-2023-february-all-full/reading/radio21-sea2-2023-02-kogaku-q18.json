@@ -133,7 +133,7 @@
       "id": "q18-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。オームズです。",
+      "say": "正解は3番。抵抗を測るオームズのレンジです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q18-09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "オームズは抵抗を測るレンジです。ヒューズ単体の両端の抵抗を調べると、正常なら小さく、断線していれば導通せず大きくなるので、断線を確かめられます。",
+      "say": "3番は、オームズ、つまり抵抗を測る設定でした。抵抗は、電気の通りにくさです。ヒューズ単体の両端を測ると、つながっていれば抵抗は小さく、切れていれば電気が通らず大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q18-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番のディーシーボルツは直流電圧、2番のエーシーボルツは交流電圧、4番のディーシーミリアンペアズは直流電流を測るレンジです。単体のヒューズの抵抗を調べる用途とは異なります。",
+      "say": "1番は直流の電圧、2番は交流の電圧、4番は直流の電流を測る設定でした。外したヒューズの内部がつながっているかを調べるには、端子と端子の間の抵抗を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q18-11-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ヒューズ単体の断線確認には、抵抗を測るオームズを選びます。",
+      "say": "電源から外したヒューズ単体の断線は、両端子間の抵抗で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "DC VOLTS",
       "error_span": "DC VOLTS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q18-10-reason"
       ]
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "AC VOLTS",
       "error_span": "AC VOLTS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q18-10-reason"
       ]
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "DC MILLI AMPERES",
       "error_span": "DC MILLI AMPERES",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q18-10-reason"
       ]
@@ -275,6 +275,35 @@
     {
       "claim": "抵抗レンジによるヒューズの断線確認と測定レンジの区別",
       "source": "https://www.hioki.co.jp/file/cmw/hdInstructionManual/91325/pdf/?action=browser&log=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18-09-reason",
+        "q18-10-reason"
+      ],
+      "kind": "table",
+      "title": "回路計の4つの測定レンジ",
+      "rows": [
+        [
+          "OHMS",
+          "抵抗を測る。単体のヒューズに使用"
+        ],
+        [
+          "DC VOLTS",
+          "直流電圧"
+        ],
+        [
+          "AC VOLTS",
+          "交流電圧"
+        ],
+        [
+          "DC MILLI AMPERES",
+          "直流電流"
+        ]
+      ],
+      "caption": "断線の確認は抵抗レンジ"
     }
   ]
 }

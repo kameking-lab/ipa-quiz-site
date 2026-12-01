@@ -137,7 +137,7 @@
       "id": "q19-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。帯幅はエフエスの2倍、上側波はエフシー足すエフエスです。",
+      "say": "正解は4番。帯幅は信号の周波数の2倍で、上側波は搬送波の周波数に信号の周波数を足した値です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "q19-09-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "振幅変調で生じる下側波はエフシー引くエフエス、上側波はエフシー足すエフエスです。両側の差が占有周波数帯幅なので、エフエスの2倍になります。上側波は搬送波より高い側なので、足し算です。",
+      "say": "4番は、帯幅がエフエスの2倍で、上側波がエフシー足すエフエス、でした。条件は、搬送波の周波数がエフシー、伝えたい信号の周波数がエフエスです。振幅変調は、運ぶ側の波の大きさを信号に合わせて変える方法です。両側波では、中心よりエフエス高い波と、エフエス低い波ができます。高い側から低い側を引くと、中心のエフシーが相殺されます。エフエスが2つ分残るため、帯幅はエフエスの2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "q19-10-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "帯幅は信号周波数の2倍で、上側波は搬送波周波数に信号周波数を足した値です。",
+      "say": "上側波は中心に信号の周波数を足し、帯幅は中心から上下へのずれを足した幅です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,8 +182,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "2fS fC－fS",
-      "error_span": "2fS fC－fS",
+      "judgement_span": "fC－fS",
+      "error_span": "fC－fS",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "q19-09-reason"
@@ -278,6 +278,33 @@
     {
       "claim": "振幅変調の上下側波と占有帯幅",
       "source": "https://www.keysight.com/us/en/assets/7018-06742/application-notes/5954-9130.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19-09-reason",
+      "kind": "calc",
+      "title": "上下の側波から帯幅を求める",
+      "rows": [
+        [
+          "上側波",
+          "fC ＋ fS"
+        ],
+        [
+          "下側波",
+          "fC − fS"
+        ],
+        [
+          "占有周波数帯幅",
+          "(fC ＋ fS) − (fC − fS) ＝ 2fS"
+        ]
+      ],
+      "caption": "中心からのずれは左右ともfS",
+      "pinned_numbers": [
+        "搬送波の周波数 fC",
+        "信号波の周波数 fS"
+      ],
+      "progressive": true
     }
   ]
 }

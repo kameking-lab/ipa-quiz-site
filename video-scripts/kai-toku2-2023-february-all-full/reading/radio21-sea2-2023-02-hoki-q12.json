@@ -134,7 +134,7 @@
       "id": "q12-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。自局に関係のないことを確認するまで安全通信を受信することです。",
+      "say": "正解は2番。自局に関係がないと確認するまで、安全通信を受信します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "q12-09-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "安全信号を受信したら、その安全通信が自局に関係のないことを確認するまで受信する義務があります。関係がないと確認した後まで、一律に終了まで受信するという規定ではありません。2分間などの固定時間でもありません。",
+      "say": "2番は、自局に関係のないことが分かるまで受信する、でした。自局とは、自分が使っている無線局です。安全信号を受けたら、自分の船にも関係する情報かを聞いて確かめます。1番と3番は終了まで聞くという基準、4番は少なくとも2分間という基準でした。規則で見るのは、時間の長さや放送の終わりより、自局に関係するかが確認できたかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "q12-10-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "安全通信は、自局に関係のないことを確認するまで受信します。",
+      "say": "安全通信を受けたら、自分の局に関係のないことを確認するまで聞きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,9 +169,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "その通信が自局に関係がないものであってもそ の安全通信が終了するまで受信する。",
-      "error_span": "関係がないものであっても",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "安全通信が終了するまで",
+      "error_span": "安全通信が終了するまで",
+      "reason_mode": "brief",
       "covered_by": [
         "q12-09-reason"
       ]
@@ -179,7 +179,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "その通信が自局に関係のないことを確認するま でその安全通信を受信する。",
+      "judgement_span": "自局に関係のないことを確認するま で",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -189,9 +189,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "できる限りその安全通信が終了するまで受信す る。",
-      "error_span": "できる限り",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "できる限りその安全通信が終了するまで",
+      "error_span": "できる限りその安全通信が終了するまで",
+      "reason_mode": "brief",
       "covered_by": [
         "q12-09-reason"
       ]
@@ -199,9 +199,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "少なくとも２分間はその安全通信を受信する。",
+      "judgement_span": "少なくとも２分間",
       "error_span": "少なくとも２分間",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q12-09-reason"
       ]

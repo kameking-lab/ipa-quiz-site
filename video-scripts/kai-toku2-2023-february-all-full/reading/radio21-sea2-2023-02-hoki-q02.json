@@ -134,7 +134,7 @@
       "id": "q2-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。周波数の偏差及び幅、高調波の強度等です。",
+      "say": "正解は2番。周波数の偏差及び幅、高調波の強度等が入ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "q2-09-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "電波法第28条の列記に合わせます。電波の質として挙がるのは、周波数の偏差及び幅、高調波の強度等です。空中線電力の偏差を入れたり、周波数の幅を抜いたりすると、この条文の空欄に合いません。",
+      "say": "2番は、周波数の偏差と幅、それに高調波の強度でした。周波数の偏差は、予定した周波数からのずれです。幅は、発射した電波が使う周波数の広がりです。高調波は、元の周波数の整数倍に現れる成分です。電波法の第28条は、これらを電波の質の例として挙げています。空中線電力、つまりアンテナへ送る電力の偏差を挙げる1番と3番や、安定度を挙げる4番は、条文の列記と一致しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "q2-10-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "電波の質の列記は、周波数の偏差及び幅、高調波の強度等です。",
+      "say": "電波法第28条の列記では、周波数のずれと広がり、高調波の強さに着目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,9 +169,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "周波数の偏差及び幅、空中線電力の偏差等",
+      "judgement_span": "空中線電力の偏差等",
       "error_span": "空中線電力の偏差等",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ]
@@ -189,9 +189,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "周波数の偏差、空中線電力の偏差等",
-      "error_span": "周波数の偏差、空中線電力の偏差等",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "空中線電力の偏差等",
+      "error_span": "空中線電力の偏差等",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ]
@@ -199,9 +199,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "周波数の偏差及び安定度等",
-      "error_span": "周波数の偏差及び安定度等",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "安定度等",
+      "error_span": "安定度等",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ]
@@ -250,6 +250,28 @@
     {
       "claim": "当該手続・要件の法令上の根拠、第28条。試験時点の判断は問題データ及び当該公式問題・正答に従う。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131#Mp-At_28"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2-09-reason",
+      "kind": "term_list",
+      "title": "電波法第28条に挙がる電波の質",
+      "rows": [
+        [
+          "周波数の偏差",
+          "基準の周波数からのずれ"
+        ],
+        [
+          "周波数の幅",
+          "使う周波数の広がり"
+        ],
+        [
+          "高調波の強度",
+          "整数倍の周波数に現れる成分の強さ"
+        ]
+      ],
+      "caption": "設問は条文に並ぶ項目を問う"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "q14-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。大容量、かつ高速な信号処理回路が作れない、という記述です。",
+      "say": "正解は3番。大容量で高速な信号処理回路が作れない、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q14-09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "誤っている記述を選びます。集積回路では多数の素子を集積し、大容量で高速な信号処理回路を作ることができます。3番の、作れない、という断定が逆になっています。",
+      "say": "3番は、集積回路では大容量で高速な信号処理回路を作れない、でした。集積回路は、たくさんの電子部品を小さな板の上にまとめた回路です。多数の部品を短い配線でつなげるので、大容量で高速な回路も作れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q14-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の小型化ができるという記述は正しいものです。多数の素子と配線を小さくまとめられるためです。",
+      "say": "1番は、複雑な回路を小さくできる、でした。部品を別々に並べる場合より、狭いところに多くの部品をまとめられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q14-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番も正しいものです。内部の配線が短いと、配線による余分な容量やインダクタンスを小さくでき、高周波特性の改善につながります。",
+      "say": "2番は、内部の配線が短く、高い周波数で使いやすい、でした。配線が短いと、配線そのものが急な信号の変化に与える影響を抑えやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "q14-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番も正しいものです。個別部品を組む場合より外部の接続箇所を減らせることが、一般に信頼性の向上につながります。",
+      "say": "4番は、個別の部品をつないだ回路より信頼性が高い、でした。一般に、外で配線をつなぐ箇所が減るため、接続で故障する機会を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "q14-13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "集積回路では、大容量かつ高速な信号処理回路を実現できます。",
+      "say": "集積回路は、部品をまとめて配線を短くし、小型で高速な回路を作れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "複雑な電子回路が小型化できる。",
+      "judgement_span": "小型化できる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -211,7 +211,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "IC 内部の配線が短く、高周波特性の良い回路が 得られる。",
+      "judgement_span": "内部の配線が短く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -221,8 +221,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "大容量、かつ高速な信号処理回路が作れない。",
-      "error_span": "作れない",
+      "judgement_span": "高速な信号処理回路が作れない",
+      "error_span": "高速な信号処理回路が作れない",
       "reason_mode": "detailed",
       "covered_by": [
         "q14-09-reason"
@@ -231,7 +231,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "個別の部品を組み合わせた回路に比べて信頼性 が高い。",
+      "judgement_span": "信頼性 が高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -282,6 +282,33 @@
     {
       "claim": "集積回路による小型化、高速回路の実現",
       "source": "https://toshiba.semicon-storage.com/jp/semiconductor/product/general-purpose-logic-ics.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14-09-reason",
+        "q14-10-reason",
+        "q14-11-reason",
+        "q14-12-reason"
+      ],
+      "kind": "compare",
+      "title": "部品を集積する効果",
+      "rows": [
+        [
+          "小型化",
+          "多数の部品を狭い範囲に集める"
+        ],
+        [
+          "高速化",
+          "短い配線で信号への影響を減らす"
+        ],
+        [
+          "信頼性",
+          "外部の接続箇所が減る"
+        ]
+      ],
+      "caption": "大容量・高速な信号処理回路を作れる"
     }
   ]
 }

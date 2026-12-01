@@ -159,7 +159,7 @@
       "id": "q13-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。15マイクロファラドです。",
+      "say": "正解は4番。端子エーとビーの間の合成静電容量は、15マイクロファラドです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "q13-11-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "まず、並列の20マイクロファラドと40マイクロファラドを足し、60マイクロファラドにします。その60マイクロファラドと、端子エー側の20マイクロファラドが直列です。直列2個の合成容量は、積を和で割るので、20掛ける60を、20足す60で割り、15マイクロファラドになります。",
+      "say": "条件は、端子エー側の容量が20マイクロファラド、その先の2本の枝が20と40マイクロファラドです。コンデンサは電気をためる部品です。両端がそれぞれ同じ点につながる並列では、容量を足します。枝の20と40を足して、60マイクロファラドです。エー側の20と、枝をまとめた60は、1列につながる直列です。直列の2個は、20掛ける60を、20足す60で割ります。1200を80で割って15なので、4番です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "q13-12-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "並列を先に合成し、残る直列部分を計算すると15マイクロファラドです。",
+      "say": "枝の並列を先に足し、残った直列の2個は、積を和で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -292,5 +292,35 @@
       "claim": "主催団体の公式正答",
       "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13-11-reason",
+      "kind": "calc",
+      "title": "並列をまとめてから直列を計算",
+      "rows": [
+        [
+          "枝は並列",
+          "20 ＋ 40 ＝ 60 μF"
+        ],
+        [
+          "入口側と枝は直列",
+          "(20 × 60) ÷ (20 ＋ 60)"
+        ],
+        [
+          "計算結果",
+          "1,200 ÷ 80 ＝ 15 μF"
+        ]
+      ],
+      "caption": "端子aとbの間は15 μF",
+      "pinned_numbers": [
+        "端子a側 20 μF",
+        "並列の枝 20 μF・40 μF"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kai-toku2/radio21-sea2-2023-02-kogaku-q13-original.png"
   ]
 }

@@ -133,7 +133,7 @@
       "id": "q23-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。雨や雪による反射のため、物標の識別が困難なときです。",
+      "say": "正解は1番。雨や雪から返る電波で、捉えたい物が見分けにくいときです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q23-09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エフティーシーは、雨や雪からの反射の影響を抑えるために調整します。降水の反射に物標の映像が埋もれて識別しにくい場合が、1番の条件です。",
+      "say": "1番は、雨や雪からの反射で船などの物標が見分けにくい、でした。レーダーの電波は雨粒などからも返ります。エフティーシーは、雨や雪による広がった反射を抑えるための調整です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q23-10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番のような中心付近の明るい映像が近距離の海面反射による場合は、エスティーシーで抑えるのが基本です。雨や雪の反射を抑えるエフティーシーと区別します。",
+      "say": "3番は、画面の中心付近が明るい、でした。近くの海面からの反射が原因なら、近距離の海面反射を抑えるエスティーシーの対象です。2番の画面が暗いことや、4番の掃引線が見えないことだけでは、雨や雪による反射とは判断できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q23-11-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エフティーシーは、雨や雪による反射を抑える調整です。",
+      "say": "エフティーシーは、雨や雪の反射で物標が見分けにくいときに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "雨や雪による反射のため、物標の識別が困難な とき。",
+      "judgement_span": "雨や雪による反射",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -189,18 +189,18 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "映像が暗いため、物標の識別が困難なとき。",
-      "error_span": "映像が暗いため、物標の識別が困難なとき。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "映像が暗い",
+      "error_span": "映像が暗い",
+      "reason_mode": "brief",
       "covered_by": [
-        "q23-09-reason"
+        "q23-10-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "画面の中心付近が明るいため、物標の識別が困 難なとき。",
-      "error_span": "画面の中心付近が明るいため、物標の識別が困 難なとき。",
+      "judgement_span": "画面の中心付近が明るい",
+      "error_span": "画面の中心付近が明るい",
       "reason_mode": "detailed",
       "covered_by": [
         "q23-10-reason"
@@ -209,11 +209,11 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "掃引線が見えないため、物標の識別が困難なと き。",
-      "error_span": "掃引線が見えないため、物標の識別が困難なと き。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "掃引線が見えない",
+      "error_span": "掃引線が見えない",
+      "reason_mode": "brief",
       "covered_by": [
-        "q23-09-reason"
+        "q23-10-reason"
       ]
     }
   ],
@@ -260,6 +260,27 @@
     {
       "claim": "FTCは降雨・降雪反射、STCは海面反射を抑制する",
       "source": "https://www.furunousa.com/-/media/sites/furuno/document_library/documents/manuals/public_manuals/1622_operators_manual.pdf#page=13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23-09-reason",
+        "q23-10-reason"
+      ],
+      "kind": "compare",
+      "title": "雨雪の反射と近距離の海面反射",
+      "rows": [
+        [
+          "FTC",
+          "雨や雪からの反射を抑える"
+        ],
+        [
+          "STC",
+          "近距離の海面反射を抑える"
+        ]
+      ],
+      "caption": "妨げになっている反射の原因を見分ける"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "q9-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。お待ちください、及び分で表す概略の待つべき時間です。",
+      "say": "正解は3番。お待ちください、に続けて、待ってもらうおよその時間を分で伝えます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "q9-09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "すぐに受信できないときは、お待ちください、と伝え、分で表す概略の待つべき時間を送信します。受信できない理由を述べるだけでは、必要な待ち時間が伝わりません。",
+      "say": "3番は、お待ちください、に続けて、およその待ち時間を分で伝える、でした。相手は、いつ送信を始められそうかを判断できます。1番は、受信できない理由を伝える、でした。理由だけでは、待つ長さが分かりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "q9-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番と4番の、どうぞ、は、直ちに受信できるときに相手へ送信を促す語です。待ってもらう場面とは使い分けます。",
+      "say": "2番と4番には、どうぞ、が入っていました。どうぞ、は、すぐに受信できるときに相手に送信を促す語です。今は受信できない場面なので、お待ちください、と伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "q9-11-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "受信を待ってもらうときは、お待ちくださいと、分で表す概略の待ち時間を送ります。",
+      "say": "すぐには受信できないときは、お待ちください、と、およその待ち時間を分で伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,9 +180,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "「お待ちください」及び通報を受信することが できない理由",
-      "error_span": "できない理由",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "受信することが できない理由",
+      "error_span": "受信することが できない理由",
+      "reason_mode": "brief",
       "covered_by": [
         "q9-09-reason"
       ]
@@ -190,9 +190,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "「どうぞ」及び通報を受信することができない 理由",
+      "judgement_span": "「どうぞ」",
       "error_span": "「どうぞ」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q9-10-reason"
       ]
@@ -200,7 +200,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "「お待ちください」及び分で表す概略の待つべ き時間",
+      "judgement_span": "分で表す概略の待つべ き時間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -210,9 +210,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "「どうぞ」及び分で表す概略の待つべき時間",
+      "judgement_span": "「どうぞ」",
       "error_span": "「どうぞ」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q9-10-reason"
       ]
@@ -256,6 +256,27 @@
     {
       "claim": "当該手続・要件の法令上の根拠、第18条。試験時点の判断は問題データ及び当該公式問題・正答に従う。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000017#Mp-At_18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9-09-reason",
+        "q9-10-reason"
+      ],
+      "kind": "compare",
+      "title": "無線電話での応答の使い分け",
+      "rows": [
+        [
+          "すぐに受信できる",
+          "「どうぞ」で送信を促す"
+        ],
+        [
+          "すぐには受信できない",
+          "「お待ちください」と概略時間を分で伝える"
+        ]
+      ],
+      "caption": "待ってもらうときは理由より時間を伝える"
     }
   ]
 }

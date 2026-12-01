@@ -134,7 +134,7 @@
       "id": "q11-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。3回です。",
+      "say": "正解は1番。遭難船舶局の呼出名称は、3回送信します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "q11-09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "遭難呼出しは、メーデー、又は遭難を3回、こちらはを1回、遭難船舶局の呼出名称を3回、の順に送ります。空欄は呼出名称の回数なので3回です。3回以下では、1回や2回も含んでしまいます。",
+      "say": "1番は、船の呼出名称を3回送信する、でした。呼出名称は、どの局が呼び出しているかを示す名前です。無線局運用規則では、メーデー又は遭難を3回、こちらはを1回、続いて呼出名称を3回送ります。2番の1回と4番の2回は少なく、3番の3回以下では、1回や2回も含まれてしまいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "q11-10-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "遭難呼出しの送信回数は、順に3回、1回、3回です。",
+      "say": "遭難呼出しは、遭難を示す語が3回、こちらはが1回、局の呼出名称が3回です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "１回",
       "error_span": "１回",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q11-09-reason"
       ]
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "３回以下",
       "error_span": "３回以下",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q11-09-reason"
       ]
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "２回",
       "error_span": "２回",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q11-09-reason"
       ]
@@ -265,6 +265,28 @@
     {
       "claim": "当該手続・要件の法令上の根拠、第76条。試験時点の判断は問題データ及び当該公式問題・正答に従う。",
       "source": "https://laws.e-gov.go.jp/law/325M50080000017#Mp-At_76"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11-09-reason",
+      "kind": "steps",
+      "title": "遭難呼出しで送る語と回数",
+      "rows": [
+        [
+          "メーデー又は遭難",
+          "3回"
+        ],
+        [
+          "こちらは",
+          "1回"
+        ],
+        [
+          "遭難船舶局の呼出名称",
+          "3回"
+        ]
+      ],
+      "caption": "呼出名称は最後に3回"
     }
   ]
 }

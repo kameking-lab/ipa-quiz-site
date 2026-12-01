@@ -134,7 +134,7 @@
       "id": "q3-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。発見した日から10日以内に、発見した免許証を総務大臣に返納することです。",
+      "say": "正解は3番。見つけた古い免許証を、発見から10日以内に総務大臣へ返納します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "q3-09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "返納する免許証と期限を押さえます。返納するのは、後から発見した古い免許証です。発見した日から10日以内に総務大臣に返納します。自分で廃棄したり、発見した旨を届け出たりするだけでは足りません。",
+      "say": "3番は、発見した古い免許証を10日以内に返す、でした。返納とは、発行した側へ返すことです。期限の起点は再交付を受けた日ではなく、古い免許証を発見した日です。1番は古い免許証を捨てる、2番は発見したことを知らせるだけでした。どちらも返納にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "q3-10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "返納するのは発見した旧免許証で、再交付を受けた免許証ではありません。再交付後も有効に使う免許証を取り違えないようにします。",
+      "say": "4番は、再交付を受けた新しい免許証を返す、でした。返す対象は、後から見つかった古い免許証です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "q3-11-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "発見した古い免許証を、発見した日から10日以内に返納します。",
+      "say": "再交付後に旧免許証を見つけたら、発見した日から10日以内にその証を返します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,9 +180,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "速やかに発見した免許証を廃棄する。",
+      "judgement_span": "廃棄する",
       "error_span": "廃棄する",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-09-reason"
       ]
@@ -190,9 +190,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "発見した日から１０日以内にその旨を総務大臣 に届け出る。",
+      "judgement_span": "その旨を総務大臣 に届け出る",
       "error_span": "その旨を総務大臣 に届け出る",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-09-reason"
       ]
@@ -200,7 +200,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "発見した日から１０日以内に発見した免許証を 総務大臣に返納する。",
+      "judgement_span": "発見した免許証を 総務大臣に返納する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -210,9 +210,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "発見した日から１０日以内に再交付を受けた免 許証を総務大臣に返納する。",
+      "judgement_span": "再交付を受けた免 許証",
       "error_span": "再交付を受けた免 許証",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-10-reason"
       ]
@@ -256,6 +256,31 @@
     {
       "claim": "当該手続・要件の法令上の根拠、第51条。試験時点の判断は問題データ及び当該公式問題・正答に従う。",
       "source": "https://laws.e-gov.go.jp/law/402M50001000018#Mp-At_51"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3-09-reason",
+        "q3-10-reason"
+      ],
+      "kind": "timeline",
+      "title": "古い免許証が見つかったとき",
+      "rows": [
+        [
+          "紛失",
+          "免許証をなくす"
+        ],
+        [
+          "再交付",
+          "新しい免許証を受け取る"
+        ],
+        [
+          "発見から10日以内",
+          "見つけた古い免許証を返納する"
+        ]
+      ],
+      "caption": "発見した日から期限を数える"
     }
   ]
 }
