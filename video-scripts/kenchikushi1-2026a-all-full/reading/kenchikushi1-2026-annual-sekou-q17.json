@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。セルフレベリング材塗り後の養生について、施工した直後から硬化するまでの期間は、開口部を開放して通風を確保した。",
+      "say": "答えは4番です。床を平らにする材料が固まるまで、窓を開けて風を通すのは不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "セルフレベリング材の施工直後に通風を強めると急激な乾燥・表面のひび割れ等を招く。",
+      "say": "4番のセルフレベリング材は、床に流すと表面が自然に平らになる材料です。固まる前に風を当てると、表面が急に乾いて、ひび割れやむらが生じます。開口部を閉めて硬化を待ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、著しい不陸は目荒し・水洗いの後にモルタル補修し、十分な放置期間を設けて乾燥収縮等を落ち着かせる。14日間は設問の所定期間となる。",
+      "say": "1番は床の大きなでこぼこの補修です。表面を粗くして洗い、モルタルで直して14日置くと、乾燥による縮みが落ち着きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、外壁乾式石張りではファスナーの調整範囲を考慮し、下地コンクリートの位置の許容差を、プラスマイナス、10ミリメートルとして管理する。",
+      "say": "2番は金具で外壁の石を留める工法です。金具で前後に調整できるよう、下地のコンクリートのずれをプラスマイナス10ミリメートルに管理します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、外壁のポリマーセメントモルタル下塗りは、厚塗りによるだれ・剥離を避けるため一回の塗厚を管理する。6ミリメートルは所定の範囲である。",
+      "say": "3番はモルタルの下塗りです。1回を6ミリメートルに抑えると、厚塗りでたれたり、はがれたりしにくくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬化まで窓等を閉じ、通風を避けて養生する。",
+      "say": "流したばかりのセルフレベリング材は、急に乾かないようにして固まるのを待ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "コンクリートの床の下地処理において、ひずみ、不陸等の著しい箇所は、目荒し、水洗い等のうえ、モルタルで補修し、14 日間放置した。",
+      "judgement_span": "14 日間放置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -178,7 +178,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "張り石工事における外壁乾式工法において、石材取付け用ファスナーの面外調整機構を考慮して、下地となるコンクリート部材の位置の許容差を±10 mmとした。",
+      "judgement_span": "許容差を±10 mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -186,7 +186,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋コンクリート造の外壁へのモルタル塗りにおいて、下塗りとしてポリマーセメントモルタルを塗り付ける際の１回の塗厚については、６mmとした。",
+      "judgement_span": "６mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -194,8 +194,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "セルフレベリング材塗り後の養生について、施工した直後から硬化するまでの期間は、開口部を開放して通風を確保した。",
-      "error_span": "セルフレベリング材塗り後の養生について、施工した直後から硬化するまでの期間は、開口部を開放して通風を確保した",
+      "judgement_span": "開口部を開放して通風を確保",
+      "error_span": "開口部を開放して通風を確保",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -225,6 +225,29 @@
       "literal": "10mm",
       "meaning": "数値・単位",
       "reading": "10ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "床のセルフレベリング材の養生",
+      "rows": [
+        [
+          "流した直後",
+          "開口部を閉じる"
+        ],
+        [
+          "固まるまで",
+          "風が当たらないようにする"
+        ],
+        [
+          "風が当たった場合",
+          "表面の急乾燥でひび割れやむら"
+        ]
+      ],
+      "progressive": true,
+      "caption": "固まるまで急な乾燥を防ぐ"
     }
   ]
 }

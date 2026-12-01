@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。風圧力の計算に用いる基準風速ブイの添字ゼロは、極めて稀に発生する暴風時、再現期間が概ね500年、を想定して定められている。",
+      "say": "答えは4番。基準風速が想定する再現期間は、およそ50年です。",
       "transform_codes": [
         "formula",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "基準風速ブイゼロは再現期間およそ50年の風速を基本としている。",
+      "say": "4番は、基準風速が、およそ500年に一度の強い風を想定しているとしています。再現期間とは、同じ強さ以上の自然現象がどれほどの間隔で起きるかを表す平均的な目安です。基準風速は、およそ50年の風速をもとにしています。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ある層の層せん断力はその層以上の各階の地震力の合計である。最下層では全ての上階の地震力を負担するため最大となる。",
+      "say": "1番は、建物の下の層が、上の各階にかかった地震の横向きの力をまとめて負担するという話です。最下層が最も大きくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、床の局所的な最大載荷、柱・大梁の広範囲の載荷、地震時の重量評価では想定が異なる。所定の用途の表の値では設問の順となる。",
+      "say": "2番は、床に載る人や物の重さの基準を比較しています。地震力の計算、大梁などの計算、床の計算の順に大きく見込みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、速度圧はキュー、イコール、0.6イーブイゼロの2乗で表される。その他の条件が同じなら基準風速の二乗に比例する。",
+      "say": "3番は、風の速さと、風が生む圧力の関係です。ほかの条件が同じなら、基準風速の2乗に比例します。",
       "transform_codes": [
         "formula"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "極めて稀な500年程度の暴風をそのまま定義とするものではない。",
+      "say": "基準風速を定める再現期間と、風速の2乗に比例する速度圧を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "建築物の地上部分における各層の地震層せん断力Q_iは、最下層の値が最も大きくなる。",
+      "judgement_span": "最下層の値が最も大きくなる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -179,7 +179,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "単位床面積当たりの積載荷重の大小関係は、建築物の実況に応じて計算しない場合、「地震力を計算する場合」＜「大梁、柱又は基礎の構造計算をする場合」＜「床の構造計算をする場合」である。",
+      "judgement_span": "「地震力を計算する場合」＜",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -187,7 +187,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "風圧力の計算に用いる速度圧qは、その地方について定められている基準風速V_0の２乗に比例する。",
+      "judgement_span": "基準風速V_0の２乗に比例",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -195,9 +195,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "風圧力の計算に用いる基準風速V_0は、極めて稀に発生する暴風時（再現期間が概ね500 年）を想定して定められている。",
-      "error_span": "風圧力の計算に用いる基準風速V_0は、極めて稀に発生する暴風時（再現期間が概ね500 年）を想定して定められている",
-      "reason_mode": "brief",
+      "judgement_span": "再現期間が概ね500 年",
+      "error_span": "再現期間が概ね500 年",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -241,6 +241,29 @@
       "literal": "=",
       "meaning": "式または演算",
       "reading": "、イコール、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "地震と風の計算で使う量",
+      "rows": [
+        [
+          "基準風速",
+          "再現期間がおよそ50年の風速をもとに設定"
+        ],
+        [
+          "速度圧",
+          "基準風速の2乗に比例"
+        ],
+        [
+          "地震層せん断力",
+          "その層より上の各階の地震力を合計"
+        ]
+      ],
+      "progressive": true,
+      "caption": "風速の想定と、計算で使う関係を分ける"
     }
   ]
 }

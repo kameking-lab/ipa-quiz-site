@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。一戸建て住宅において、大壁造の構造用面材による耐力壁を、1階と2階の上下同位置に設けたので、胴差部の上下の構造用面材の相互間に隙間がないように釘留めとした。",
+      "say": "答えは1番。上下の階の耐力壁に張る面材の間には、すき間を設けます。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "上下階の構造用面材の間は木材の収縮等を見込み所定の隙間を設ける。",
+      "say": "1番は、1階と2階で同じ位置に板の耐力壁を作り、階の境で上下の板を密着させています。木の骨組みが乾くと寸法が変わります。板をぴったりつなげると押し合って変形するおそれがあるので、所定のすき間を取ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、木部のボルト孔は所定の範囲でボルト径より大きくする。径16ミリメートルに対する2.0ミリメートルの加算は設問の標準的な孔径の範囲に入る。",
+      "say": "2番は、径16ミリメートルのボルト用の穴を、2ミリメートル広げます。穴の径を18ミリメートルにする所定の方法です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、根太張りフローリングは釘留めに所定の接着剤を併用し、接触部の動きによる床鳴りを抑える。ウレタン樹脂系接着剤はその方法の一つである。",
+      "say": "3番は、床板を釘で留めるときに、ウレタン系の接着剤も使います。床板がこすれて鳴るのを抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、設問の真壁耐力壁の面材厚さ・釘種類・150ミリメートル間隔は、壁倍率2.5の所定仕様として扱われる。大壁の釘種類と混同しない。",
+      "say": "4番は、厚さ9ミリメートルの合板を張る真壁です。指定の釘を150ミリメートル間隔で打つと、所定の壁倍率2.5の仕様に合います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胴差を挟んで面材を密着させると、収縮時に突き上げ等を生じ得る。",
+      "say": "木の骨組みは乾くと寸法が変わるため、上下階の板が押し合わないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,15 +168,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "一戸建て住宅において、大壁造の構造用面材による耐力壁を、１階と２階の上下同位置に設けたので、胴差部の上下の構造用面材の相互間に隙間がないように釘留めとした。",
-      "error_span": "一戸建て住宅において、大壁造の構造用面材による耐力壁を、１階と２階の上下同位置に設けたので、胴差部の上下の構造用面材の相互間に隙間がないように釘留めとした",
-      "reason_mode": "brief",
+      "judgement_span": "構造用面材の相互間に隙間がない",
+      "error_span": "構造用面材の相互間に隙間がない",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ボルト径が16 mmの孔あけ加工は、特記がなかったので、ボルトが木部のボルト孔に密着するように、ボルト孔の径をボルト径に2.0 mmを加えた大きさとした。",
+      "judgement_span": "ボルト径に2.0 mmを加えた大きさ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -184,7 +184,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "釘留め工法の根太張り工法において、根太張り用フローリングの留付けには、床鳴り防止のため、ウレタン樹脂系接着剤を併用した。",
+      "judgement_span": "ウレタン樹脂系接着剤を併用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -192,7 +192,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "厚さ９mmの構造用合板による壁倍率2.5 の真壁耐力壁において、緊結の方法は、NZ50 釘を用いて、釘の間隔を150 mmとした。",
+      "judgement_span": "釘の間隔を150 mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -238,6 +238,29 @@
       "literal": "150mm",
       "meaning": "数値・単位",
       "reading": "150ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "木造の板と接合部の納め方",
+      "rows": [
+        [
+          "上下階の耐力壁の面材",
+          "階の境に所定のすき間を設ける"
+        ],
+        [
+          "ボルト径16 mmの穴",
+          "16 + 2.0 = 18 mm"
+        ],
+        [
+          "床板の固定",
+          "釘と接着剤で床鳴りを抑える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "木の乾燥による寸法の変化を見込む"
     }
   ]
 }

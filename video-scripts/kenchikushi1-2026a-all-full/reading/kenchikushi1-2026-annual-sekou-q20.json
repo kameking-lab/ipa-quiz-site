@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。消防用水の設置場所は、消防ポンプ自動車が3メートルまで接近できる位置とした。",
+      "say": "答えは4番です。消防ポンプ自動車が消防用水の3メートル手前までしか近づけない場所では、基準を満たしません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "消防用水は消防ポンプ自動車が2メートル以内に接近できる位置等の条件が必要である。",
+      "say": "4番は消防車が消火用の水を吸い上げる場所です。消防ポンプ自動車が2メートル以内まで近づけるようにします。3メートルまででは離れすぎです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、埋設配管を掘削で損傷しないよう、所定の浅い位置に埋設表示用テープを敷設する。土被り150ミリメートル程度の位置とする設問は適切である。",
+      "say": "1番は埋まった給水管の目印です。地面から150ミリメートルほどに表示テープを置くと、掘ったとき管を傷つける前に気付けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、スリーブは管の外径だけでなく保温材の厚さと施工余裕を見込み、保温を含む外径より40ミリメートル程度大きくする。",
+      "say": "2番は配管を通すために先に入れておく筒の径です。保温材を含めた外径より40ミリメートル程度大きくして、通す余裕を取ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、屋外で雨水管を汚水管に接続する場合は、汚水系統の臭気が雨水側へ侵入しないようトラップます等で封水を確保する。",
+      "say": "3番は屋外で雨水管と汚水管をつなぐ場合です。トラップますにためた水で、汚水のにおいが雨水側へ戻るのを防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3メートルまでしか近づけない計画では基準を満たさない。",
+      "say": "消防用水は水を貯めることに加え、消防車が吸水できる位置まで近づけるか確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "給水管を埋め戻すに当たり、土被り150 mm程度の深さに埋設表示用アルミテープを埋設した。",
+      "judgement_span": "土被り150 mm程度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -181,7 +181,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "配管工事におけるスリーブの径は、保温材の厚さを含む管の外径よりも40 mm程度大きなものとした。",
+      "judgement_span": "保温材の厚さを含む管の外径よりも40 mm程度大きな",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -189,7 +189,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "屋外の雨水排水管と汚水排水管とを接続させるに当たり、臭気の侵入を防ぐため、雨水排水系統にトラップますを設置した。",
+      "judgement_span": "雨水排水系統にトラップます",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -197,9 +197,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "消防用水の設置場所は、消防ポンプ自動車が３mまで接近できる位置とした。",
-      "error_span": "消防用水の設置場所は、消防ポンプ自動車が３mまで接近できる位置とした",
-      "reason_mode": "brief",
+      "judgement_span": "３mまで接近",
+      "error_span": "３mまで接近",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -233,6 +233,29 @@
       "literal": "40mm",
       "meaning": "数値・単位",
       "reading": "40ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "設備工事の距離と寸法",
+      "rows": [
+        [
+          "給水管の表示テープ",
+          "地表から約150 mm"
+        ],
+        [
+          "管を通すスリーブ",
+          "保温後の管の外径より約40 mm大きい"
+        ],
+        [
+          "消防用水と消防車",
+          "2 m以内まで接近できること"
+        ]
+      ],
+      "progressive": true,
+      "caption": "どこから測るかも確認"
     }
   ]
 }

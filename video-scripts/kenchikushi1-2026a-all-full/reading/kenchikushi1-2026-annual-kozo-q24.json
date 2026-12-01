@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。免震構造において、免震層に設置するダンパーの減衰力を大きくすると、上部構造の地震時応答せん断力は単調に小さくなる。",
+      "say": "答えは1番。免震層のダンパーを強くしても、上の建物に伝わる力が下がり続けるとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ダンパーの減衰力が過大になると上部構造へ伝達する力が増すことがある。",
+      "say": "1番は、揺れを抑えるダンパーを強くするほど、上の建物に伝わる横向きの力が減り続けるとしています。ダンパーは揺れのエネルギーを吸収しますが、動きを強く押さえすぎると、その力が建物に伝わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、一次形状係数はゴム層の受圧面積と自由表面積の比で、ゴムの横膨張の拘束を通じて鉛直剛性・曲げ剛性に影響する。",
+      "say": "2番の形状係数は、ゴムの荷重を受ける面と、自由に変形できる側面の面積の比です。ゴムが上下に縮んだり曲がったりする硬さに関係します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、外周部に配置したダンパーは回転中心からの距離が大きく、ねじれに対して有効な減衰モーメントを発揮しやすい。",
+      "say": "3番は、建物の外側にダンパーを設けます。回転の中心から離れているため、ねじれを抑える効果が得られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、天然ゴム系積層ゴムは水平変形後の復元力を持つが、単体のエネルギー吸収は小さい。通常は別のダンパー等で減衰を補う。",
+      "say": "4番の天然ゴムの積層ゴムは、横にずれたあと元へ戻る力があります。揺れを吸収する力は小さいので、別のダンパーなどを使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上部応答せん断力が常に単調に小さくなるとは限らず、適切な減衰量がある。",
+      "say": "免震では、元へ戻す部品と、揺れを吸収する部品の働きを組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,15 +162,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "免震構造において、免震層に設置するダンパーの減衰力を大きくすると、上部構造の地震時応答せん断力は単調に小さくなる。",
-      "error_span": "免震構造において、免震層に設置するダンパーの減衰力を大きくすると、上部構造の地震時応答せん断力は単調に小さくなる",
-      "reason_mode": "brief",
+      "judgement_span": "上部構造の地震時応答せん断力は単調に小さくなる",
+      "error_span": "上部構造の地震時応答せん断力は単調に小さくなる",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "免震構造に用いられる、積層ゴムのアイソレータの１次形状係数S₁（ゴム１層の自由表面積（側面積）に対するゴムの拘束面積（受圧面積）の比）は、主に積層ゴムの鉛直剛性及び曲げ剛性に関係する。",
+      "judgement_span": "鉛直剛性及び曲げ剛性に関係",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -178,7 +178,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "免震構造に用いられるオイルダンパーは、免震層平面の外周部に設置すると、免震層のねじれ変形を抑制する効果がある。",
+      "judgement_span": "ねじれ変形を抑制",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -186,7 +186,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "免震構造で用いられる天然ゴム系積層ゴムのアイソレータには、復元機能はあるが、減衰機能はほとんどない。",
+      "judgement_span": "減衰機能はほとんどない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -202,6 +202,29 @@
       "literal": "S",
       "meaning": "ラベルまたは略号",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "免震層で使う部品の役割",
+      "rows": [
+        [
+          "天然ゴム系積層ゴム",
+          "水平に変形し、元の位置へ戻す"
+        ],
+        [
+          "ダンパー",
+          "揺れのエネルギーを吸収する"
+        ],
+        [
+          "外周に設けるダンパー",
+          "免震層のねじれを抑える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "減衰力を過度に増すと、上の建物に伝わる力が増えることがある"
     }
   ]
 }

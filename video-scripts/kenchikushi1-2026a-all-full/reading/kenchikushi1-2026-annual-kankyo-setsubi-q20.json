@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。我が国における、ゼットイービー Ready、とは、再生可能エネルギーによる削減分を含めて、基準となる一次エネルギー消費量から50パーセント以上のエネルギー消費量の削減を達成した建築物と定義されている。",
+      "say": "答えは3番。ゼブレディは、再生可能エネルギーの分を除いて、基準から50パーセント以上の省エネを達成した建物です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ゼットイービー Readyは再生可能エネルギーによる削減を除いて、基準一次エネルギー消費量から50パーセント以上を削減することが要件である。",
+      "say": "3番は、太陽光発電などの再生可能エネルギーも含めて50パーセント削減すればよいとしています。ゼブレディが見るのは、建物の断熱や設備の効率などで、使うエネルギーそのものを基準からどれだけ減らしたかです。発電などで補った分は入れません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、コミッショニングは発注者の要求を基準に設計・施工等の各段階を検証し、その結果を記録する性能検証のプロセスである。完成時の単発の試運転だけをいうものではない。",
+      "say": "1番のコミッショニングは、建物を頼んだ人の求める性能を決め、設計や工事がそれを満たすか確かめ、記録する取り組みです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーイーアイは基準となる一次エネルギー消費量に対する設計消費量の比で、小さいほど省エネ性能が高い。ビーイーエルエスの星による評価もこの性能の向上に対応する。",
+      "say": "2番のビーイーアイは、標準的な建物に対する設計のエネルギー消費量の割合です。この値が小さいほど、省エネ性能表示の星が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イーエスジー不動産投資は環境、社会、ガバナンスの要素を投資・運用判断へ組み込み、省エネ性能等の向上を中長期の資産価値やリスク管理と結び付ける。",
+      "say": "4番のイーエスジー投資は、環境や社会、組織の管理の観点も不動産の投資に取り入れます。長い目で資産の価値を考える枠組みです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "創エネ分を含めて50パーセントとする説明が誤りである。",
+      "say": "ゼブレディの50パーセント削減は、建物そのものの省エネで達成します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -172,7 +172,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "新築建物のコミッショニングとは、発注者の要求事項を明確にし、その要求に基づいて設計・施工等が適切に実施されていることを検証し、その過程を文書化するプロセスである。",
+      "judgement_span": "その過程を文書化するプロセス",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -180,7 +180,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "建築物省エネルギー性能表示制度（BELS）における星マークは、BEIの値が小さいほど星の数が増える。",
+      "judgement_span": "BEIの値が小さいほど星の数が増える",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -188,15 +188,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "我が国における「ZEB Ready」とは、再生可能エネルギーによる削減分を含めて、基準となる一次エネルギー消費量から50 %以上のエネルギー消費量の削減を達成した建築物と定義されている。",
-      "error_span": "我が国における「ZEB Ready」とは、再生可能エネルギーによる削減分を含めて、基準となる一次エネルギー消費量から50 %以上のエネルギー消費量の削減を達成した建築物と定義されている",
+      "judgement_span": "再生可能エネルギーによる削減分を含めて",
+      "error_span": "再生可能エネルギーによる削減分を含めて",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ESG不動産投資とは、環境・社会・ガバナンスの観点を不動産の開発・運用・投資に組み込むことで、建築物の省エネルギー性能等の向上を促進し、中長期的な資産価値の向上を目指す投資の枠組みのことである。",
+      "judgement_span": "環境・社会・ガバナンスの観点",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -242,6 +242,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.env.go.jp/earth/zeb/wish/04.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ZEB Readyの50%削減の考え方",
+      "rows": [
+        [
+          "建物の省エネ",
+          "断熱や設備で基準から50%以上削減"
+        ],
+        [
+          "再生可能エネルギー",
+          "発電等で補う分は、この50%に入れない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "建物が使うエネルギーをどこまで減らせるか"
     }
   ]
 }

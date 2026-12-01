@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。壁の遮音性能は、壁の音響透過率の大小で決まり、一般に、遮音性能の高い壁は吸音性能も高くなる。",
+      "say": "答えは4番。壁が音を通しにくくても、音をよく吸収するとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "遮音は透過する音を減らす性能、吸音は反射する音を減らす性能であり、両者は同じではない。",
+      "say": "4番は、遮音性能が高ければ吸音性能も高いとしています。遮音は向こう側に通る音を減らすことです。吸音は部屋に跳ね返る音を減らすことです。たとえば重いコンクリート壁は音を通しにくくても、表面では音を反射します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、多孔質吸音材を厚くすると低い周波数に対しても音のエネルギーを損失させやすくなり、吸音率の高い範囲が低周波側へ広がる。",
+      "say": "1番は、細かい穴のある吸音材を厚くすると、低い音も吸いやすくなるという説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、せっこうボードの背後に空気層を設けると板振動による吸音が生じ、共振する低周波数帯で吸音率が高くなる。",
+      "say": "2番は、ボードの後ろに空気の層を取る方法です。ボードが振動することで、特定の低い音のエネルギーが失われます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、吸音率は入射音に対して反射されずに失われる割合であり、材料内部の損失に加えて透過する成分も含めて扱う。遮音を表す透過率とは区別する。",
+      "say": "3番は、壁に当たった音のうち、反射しない部分を吸音率に数えます。壁に吸われる分と、壁を通り抜けた分を合わせます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "重く硬い壁は遮音性が高くても音を強く反射する場合がある。",
+      "say": "遮音は透過する音、吸音は反射して戻る音で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "剛壁に密着させて設置する多孔質吸音材料を厚くすると、吸音率の高い領域が低周波数域まで広がる。",
+      "judgement_span": "低周波数域まで広がる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "せっこうボードを剛壁に取り付ける場合、せっこうボードの背後に空気層を設けると、低周波数域で吸音率が高くなる。",
+      "judgement_span": "背後に空気層を設ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "吸音率は、「壁の内部に吸収される音のエネルギー」と「壁を透過する音のエネルギー」の和を、「壁に入射する音のエネルギー」で除したものである。",
+      "judgement_span": "壁を透過する音のエネルギー",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -185,10 +185,29 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "壁の遮音性能は、壁の音響透過率の大小で決まり、一般に、遮音性能の高い壁は吸音性能も高くなる。",
-      "error_span": "壁の遮音性能は、壁の音響透過率の大小で決まり、一般に、遮音性能の高い壁は吸音性能も高くなる",
+      "judgement_span": "遮音性能の高い壁は吸音性能も高くなる",
+      "error_span": "遮音性能の高い壁は吸音性能も高くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "遮音と吸音に関わる音の方向",
+      "rows": [
+        [
+          "遮音性能",
+          "向こう側へ通る音を減らす"
+        ],
+        [
+          "吸音性能",
+          "部屋に跳ね返る音を減らす"
+        ]
+      ],
+      "progressive": true,
+      "caption": "硬い壁は、音を通さず反射することがある"
     }
   ]
 }

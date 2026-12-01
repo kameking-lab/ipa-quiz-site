@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。直接基礎の極限鉛直支持力は、一般に、根入れ深さが深いほど小さくなる。",
+      "say": "答えは3番。直接基礎は、一般に深く埋めるほど、支えられる鉛直の荷重が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直接基礎の根入れを深くすると、一般に周囲の上載圧等の効果で極限鉛直支持力は大きくなる。",
+      "say": "3番は、建物の重さを地面に直接伝える基礎が、地中に深く入ると弱くなるとしています。深くすると周囲の土の押さえが増えるため、地盤が壊れずに支えられる最大の荷重は一般に大きくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、地下外壁は通常側方変形が拘束されるため静止土圧を用い、地下水位以下では水圧も別途考慮する。水中単位体積重量との組合せに注意する。",
+      "say": "1番は、地下の壁が地下水より下にある場合です。横向きに土が押す力に加え、水の圧力も見込みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地表面の等分布荷重による水平土圧の増分は、一般に静止土圧係数とその荷重度の積として加える。",
+      "say": "2番は、地上の地面全体に同じ荷重がかかる場合です。通常の土圧に、その荷重に静止土圧係数を掛けた分を足します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正規圧密粘土は過去の圧密降伏応力を超える載荷となりやすく、同程度の荷重増分では過圧密粘土より大きな圧密沈下を生じやすい。",
+      "say": "4番は、過去に強く押し固められた粘土と、現在までで最も強く押されている粘土の比較です。後者は、追加の荷重で水が抜けるときに大きく沈みやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小さくなるという記述は逆である。",
+      "say": "基礎がどれだけ支えられるかと、地下の壁が横から受ける土圧や水圧を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "地下外壁の設計において、地下水以深の部分は、一般に、静止土圧と水圧を考慮する。",
+      "judgement_span": "静止土圧と水圧",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,26 +169,27 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "地下外壁に作用する土圧は、地表面全面に等しく荷重度が作用する場合、一般に、｢地表面荷重がない場合の土圧｣に｢地表面の荷重度に静止土圧係数を乗じた値｣を加えたものとする。",
+      "judgement_span": "地表面の荷重度に静止土圧係数を乗じた値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "直接基礎の極限鉛直支持力は、一般に、根入れ深さが深いほど小さくなる。",
-      "error_span": "直接基礎の極限鉛直支持力は、一般に、根入れ深さが深いほど小さくなる",
+      "judgement_span": "根入れ深さが深いほど小さく",
+      "error_span": "根入れ深さが深いほど小さく",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "粘性土地盤に建築物を建築する場合、過圧密粘土の地盤よりも正規圧密粘土の地盤のほうが、大きな圧密沈下が発生する可能性が高い。",
+      "judgement_span": "正規圧密粘土の地盤のほうが、大きな圧密沈下",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

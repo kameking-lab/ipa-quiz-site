@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。建築構造用圧延鋼材エスエヌよんきゅうゼロビーの板厚を25ミリメートルから50ミリメートルに変更しても、許容引張応力度は変わらない。",
+      "say": "答えは3番。同じ鋼種でも、板厚が25ミリメートルから50ミリメートルに変わると、許容引張応力度が変わります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "SN490Bの基準強度は板厚によって異なり、25ミリメートルから50ミリメートルでは強度区分が変わる。",
+      "say": "3番は、エスエヌ490ビーの鋼板を、25ミリメートルから50ミリメートルにしても、引っ張る力の許容値は同じとしています。鋼の基準強度は種類だけでなく板厚で区分されます。この変更では板厚の区分が変わります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶接継手等の疲労強度は継手形式や繰返し数等に強く支配される。鋼種の静的強度を上げるだけで許容疲労強さが同様に増すとはならない。",
+      "say": "1番は、同じ継手に同じ回数の繰り返しの力がかかる場合です。疲労への強さは、継手の形や回数に左右されます。鋼の静的な強度を上げるだけでは変わりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、弾性座屈が支配する大きな細長比では許容圧縮応力度は主としてイーと細長比で決まる。同断面・同長さでイーが同じなら鋼種変更の効果はない。",
+      "say": "2番は、特に細長い柱が横に曲がって不安定になる場合です。断面などが同じなら、同程度の変形しにくさをもつ鋼材へ替えても、許容値は変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、弾性たわみは主として荷重、スパン、イー、アイで決まる。同断面で鋼材のイーはほぼ同じなので、基準強度の高い鋼種への変更だけではたわみは減らない。",
+      "say": "4番は、同じ断面の梁で鋼材の種類を変える場合です。弾性のたわみは、長さや断面の形、材料の変形しにくさで決まり、基準強度を上げても変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "許容引張応力度を同じとすることはできない。",
+      "say": "鋼材を選ぶときは、引張の強さに使う板厚区分と、疲労やたわみを決める条件を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "多数回の繰返し応力を受ける梁フランジを建築構造用圧延鋼材SN400 Bから同一断面のSN490 Bに変更しても、継手などの形式及び総繰返し数が同じであれば、許容疲労強さは変わらない。",
+      "judgement_span": "許容疲労強さは変わらない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -177,7 +177,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "柱を建築構造用圧延鋼材SN400 Bから同一断面のSN490 Bに変更しても、細長比がSN400 Bの限界細長比より大きければ、許容圧縮応力度は変わらない。",
+      "judgement_span": "細長比がSN400 Bの限界細長比より大きければ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -185,15 +185,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "建築構造用圧延鋼材SN490 Bの板厚を25 mmから50 mmに変更しても、許容引張応力度は変わらない。",
-      "error_span": "建築構造用圧延鋼材SN490 Bの板厚を25 mmから50 mmに変更しても、許容引張応力度は変わらない",
+      "judgement_span": "板厚を25 mmから50 mmに変更しても、許容引張応力度は変わらない",
+      "error_span": "板厚を25 mmから50 mmに変更しても、許容引張応力度は変わらない",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "大スパンの梁部材を建築構造用圧延鋼材SN400 Bから同一断面のSN490 Bに変更しても、鉛直荷重による梁の弾性たわみは変わらない。",
+      "judgement_span": "梁の弾性たわみは変わらない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -244,6 +244,29 @@
       "literal": "I",
       "meaning": "ラベルまたは略号",
       "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "鋼材の性能を決める主な条件",
+      "rows": [
+        [
+          "許容引張応力度",
+          "鋼材の種類と板厚区分"
+        ],
+        [
+          "継手の許容疲労強さ",
+          "継手の形式、繰り返し数など"
+        ],
+        [
+          "梁の弾性たわみ",
+          "荷重、長さ、断面の形、変形しにくさ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "鋼種を変えるだけですべての性能が増すわけではない"
     }
   ]
 }

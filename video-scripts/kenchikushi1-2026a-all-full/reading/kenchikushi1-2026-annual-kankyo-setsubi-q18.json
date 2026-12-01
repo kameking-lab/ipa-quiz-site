@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。屋外消火栓を、建築物の各部分が屋外消火栓を中心とした半径50メートルの円で包含できるように配置した。",
+      "say": "答えは3番。屋外消火栓は、対象となる部分から水平距離40メートル以内に配置します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -125,7 +125,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "屋外消火栓は建築物の各部分からホース接続口までの水平距離が40メートル以下となるよう配置する。",
+      "say": "3番は、消火栓を中心に半径50メートルで建物をカバーしています。ホースをつなぐ口までの水平距離は、各部分から40メートル以内にする必要があります。50メートルで計画すると、遠い部分が基準から外れます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、複数の防煙区画を一つの排煙ファンで扱う場合、最大区画の必要排煙量の2倍以上と最低120立方メートル毎分の双方を満たす容量を確保する。",
+      "say": "1番は、複数の防煙区画に1つのファンを使う場合です。最大の区画に必要な量の2倍と、毎分120立方メートルの両方を下回らないようにします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、鉄板ダクトと所定の厚さ・密度のロックウール被覆を組み合わせることで、火災時にも排煙機能を維持するための耐火仕様となる。",
+      "say": "2番は、排煙ダクトに厚さ1.6ミリメートルの鉄板を使い、ロックウールを巻いています。火災時にも煙を外へ出せるようにする耐火仕様です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、補助散水栓はスプリンクラー設備で警戒しない部分を補完するため、対象部分が水平距離15メートル以内に入るよう配置する。",
+      "say": "4番は、スプリンクラーが守らない部分を補助散水栓で補います。対象の部分から水平距離15メートル以内に設けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "半径50メートルで包含する計画では必要な範囲をカバーできない。",
+      "say": "屋外消火栓は40メートル以内、補助散水栓は15メートル以内です。設備の種類と距離を合わせて覚えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -174,7 +174,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "複数の防煙区画を対象とする排煙ファンの容量を、最大防煙区画の必要排煙量の２倍以上、かつ、120 m³／min以上とした。",
+      "judgement_span": "最大防煙区画の必要排煙量の２倍以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -182,7 +182,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "厚さ1.6 mmの鉄板ダクトに厚さ25 mmのロックウール（密度120 kg／m³）を被覆した耐火仕様ダクトを、排煙ダクトに使用した。",
+      "judgement_span": "厚さ25 mmのロックウール",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -190,15 +190,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "屋外消火栓を、建築物の各部分が屋外消火栓を中心とした半径50 mの円で包含できるように配置した。",
-      "error_span": "屋外消火栓を、建築物の各部分が屋外消火栓を中心とした半径50 mの円で包含できるように配置した",
+      "judgement_span": "半径50 m",
+      "error_span": "半径50 m",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "補助散水栓を、スプリンクラー設備で警戒しない部分が補助散水栓を中心とした半径15 mの円で包含できるように配置した。",
+      "judgement_span": "半径15 m",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -245,6 +245,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.fdma.go.jp/singi_kento/kento/items/post-137/01/sankou1-3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "消火設備と排煙設備の数値",
+      "rows": [
+        [
+          "屋外消火栓",
+          "ホース接続口まで水平40 m以内"
+        ],
+        [
+          "補助散水栓",
+          "対象部分から水平15 m以内"
+        ],
+        [
+          "複数区画の排煙ファン",
+          "最大区画の2倍以上かつ120 m³/min以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水平距離と風量を分けて確認する"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。受水槽のオーバーフロー管及び水抜き管において、虫の侵入及び臭気の逆流を防ぐため、トラップを設けて排水管に直接接続した。",
+      "say": "答えは2番。受水槽からの排水は、排水管に直接つながない間接排水にします。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "受水槽のオーバーフロー管と水抜き管は、排水の逆流等による汚染を防ぐため間接排水とする。",
+      "say": "2番は、水があふれたときの管と、水を抜く管を、排水管に直接つないでいます。途中に水で臭いを止めるトラップを置いても、排水の逆流から受水槽を完全には守れません。出口を排水先から離して空間を開けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、受水槽の気相部は塩素の影響を受けるため、内部金属部には腐食しにくい材料や樹脂被覆などを用いて衛生性と耐久性を確保する。",
+      "say": "1番は、水槽の水面より上の金属部品を、樹脂で覆っています。水から出る塩素の影響でさびやすいためです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、地震で下流配管が破損した際に受水槽の水が流失しないよう、感震式の緊急遮断弁を設けて災害時の水を確保する。",
+      "say": "3番は、地震を感じると水を止める弁です。下流の管が壊れても水槽に水を残し、災害時に使えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、バキュームブレーカーは給水側が負圧になったときに空気を導入し、逆サイホン作用によって汚水が給水系へ戻ることを防ぐ。",
+      "say": "4番は、便器を洗う水が給水管に逆流するのを防ぐ部品です。管の圧力が下がると空気を入れ、汚水を吸い戻す力を弱めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "トラップを付けても排水管への直接接続は適切でない。",
+      "say": "受水槽からの排水管の出口と、排水を受ける場所の間に空間を設け、逆流で水が汚れるのを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "FRP製の受水槽内部の気相部（水面上部）は、揮発した塩素の影響で組立ボルト・ナットが錆びやすいので、耐食性の高い樹脂被覆ボルト・ナットを使用した。",
+      "judgement_span": "樹脂被覆ボルト・ナット",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,15 +169,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "受水槽のオーバーフロー管及び水抜き管において、虫の侵入及び臭気の逆流を防ぐため、トラップを設けて排水管に直接接続した。",
-      "error_span": "受水槽のオーバーフロー管及び水抜き管において、虫の侵入及び臭気の逆流を防ぐため、トラップを設けて排水管に直接接続した",
+      "judgement_span": "排水管に直接接続",
+      "error_span": "排水管に直接接続",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "災害応急対策活動に必要な施設において、地震災害時に使用できる給水を確保するため、受水槽に地震の感知により作動する緊急遮断弁を設けた。",
+      "judgement_span": "地震の感知により作動する緊急遮断弁",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -185,7 +185,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "大便器洗浄弁には、逆サイホン作用による汚物の給水管への逆流を防ぐため、バキュームブレーカーを設けた。",
+      "judgement_span": "バキュームブレーカーを設けた",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -202,6 +202,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mlit.go.jp/common/830001047.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "受水槽を排水の逆流から守る",
+      "rows": [
+        [
+          "直接つなぐ場合",
+          "排水が戻って水槽が汚れるおそれ"
+        ],
+        [
+          "間接排水",
+          "管の出口と、排水を受ける場所を離す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "オーバーフロー管と水抜き管を間接排水にする"
     }
   ]
 }

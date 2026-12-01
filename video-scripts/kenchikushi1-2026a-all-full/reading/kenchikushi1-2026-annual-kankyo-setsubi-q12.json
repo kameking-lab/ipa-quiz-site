@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。全熱交換器を用いずに外気を直接利用するバイパス運転を行うため、温湿度センサーティーエイチ2と温湿度センサーティーエイチ3で計測した温度・湿度を用いて、ダンパー1番とダンパー2番の開閉制御を行った。",
+      "say": "答えは4番。外気を直接使う判断では、排気ではなく、室内から戻る空気と外気を比べます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バイパス運転の判断には室内から戻る還気の状態ティーエイチ1と外気の状態ティーエイチ3を比較する。",
+      "say": "4番は、外気のティーエイチ3と、熱交換後の排気のティーエイチ2を比べています。全熱交換器は、室内から出す空気と取り入れる外気の間で、熱や湿気を移す装置です。外気を直接使うべきかは、交換前に室内から戻るティーエイチ1と、外気のティーエイチ3を比べて決めます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、室内の温度センサーティー1に応じてブイエーブイの給気風量を変えれば、室の負荷に応じた空調と送風動力の削減を図ることができる。",
+      "say": "1番は、室内のティー1の温度を使い、室に送る風の量を変えます。必要な量だけ送ることで、無駄な送風を減らします。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、給気側の温度センサーティー2を用いて冷温水コイルの流量を調節し、設定した給気温度を維持する。室内側の風量制御と組み合わせて温度を調整する。",
+      "say": "2番は、給気のティー2の温度を使い、コイルを流れる冷水や温水の量を変えます。室へ送る空気の温度を調整できます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、還気側の温湿度センサーティーエイチ1によって室の湿度を把握し、加湿器の出力を制御する構成である。温度制御と湿度制御を分けて考える。",
+      "say": "3番は、室内から戻った空気のティーエイチ1で湿度を測り、加湿器を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全熱交換器を通った排気側のティーエイチ2と外気ティーエイチ3を比較するという記述は、比較するセンサーの位置が誤っている。",
+      "say": "外気をそのまま使うかを決めるときは、熱交換より前の外気と還気を比べます。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "省エネルギー化を図るため、温度センサーT①で計測した温度が設定値となるように、VAVユニットの給気風量制御を行った。",
+      "judgement_span": "温度センサーT①",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -200,7 +200,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "事務室内の温度調整をするため、温度センサーT②で計測した温度が設定値となるように、冷温水コイルの流量制御を行った。",
+      "judgement_span": "温度センサーT②",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -208,7 +208,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "事務室内の湿度調整をするため、温湿度センサーTH①で計測した湿度が設定値となるように、加湿器の制御を行った。",
+      "judgement_span": "温湿度センサーTH①",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -216,8 +216,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "全熱交換器を用いずに外気を直接利用するバイパス運転を行うため、温湿度センサーTH②と温湿度センサーTH③で計測した温度・湿度を用いて、ダンパー①とダンパー②の開閉制御を行った。",
-      "error_span": "全熱交換器を用いずに外気を直接利用するバイパス運転を行うため、温湿度センサーTH②と温湿度センサーTH③で計測した温度・湿度を用いて、ダンパー①とダンパー②の開閉制御を行った",
+      "judgement_span": "温湿度センサーTH②と温湿度センサーTH③",
+      "error_span": "温湿度センサーTH②と温湿度センサーTH③",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -273,6 +273,29 @@
       "source_images": [
         "/images/questions/batch2/348ace4d40a182af86460abb686709ffa674808966df5bf7d75402b10fd42772.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "熱交換を通さない運転の判断",
+      "rows": [
+        [
+          "TH①・還気側",
+          "事務室から戻る空気の温度と湿度"
+        ],
+        [
+          "TH③・外気側",
+          "取り入れる前の空気の温度と湿度"
+        ],
+        [
+          "TH②・排気側",
+          "すでに熱交換を通った後の空気"
+        ]
+      ],
+      "progressive": true,
+      "caption": "比べるのは熱交換器へ入る前の2つの空気"
     }
   ]
 }

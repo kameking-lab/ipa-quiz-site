@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。プレキャスト柱部材の組立精度の検査は、プラスマイナス、10ミリメートルを判定基準として行った。",
+      "say": "答えは4番。工場で作った柱を現場で組み立てるとき、位置の誤差を一律にプラスマイナス10ミリメートルとはできません。",
       "transform_codes": [
         "formula",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プレキャスト柱部材の組立精度は、所定の位置の精度として、プラスマイナス、5ミリメートル等の厳しい基準で管理する。",
+      "say": "4番は、プレキャスト柱の組立精度を、位置などにかかわらずプラスマイナス10ミリメートルで判定しています。プレキャストは、工場で作った部材を現場で組み立てる方法です。柱の所定の位置は、プラスマイナス5ミリメートルなどの、より厳しい基準で管理します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、所定の供用期間・部材厚・セメントの条件では、脱型後の湿潤養生を部材同一養生供試体が10ニュートン毎平方ミリメートルに達するまで行う扱いがある。",
+      "say": "1番は、型を外したあともコンクリートに水分を保たせます。同じ条件で固めた試験片が1平方ミリメートルあたり10ニュートンに達するまで続けます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、出荷日所要強度には、プレキャスト部材の品質基準強度を採る。脱型時や取扱い時の必要強度だけを満たせば出荷できるわけではない。",
+      "say": "2番は、部材を工場から出す日に必要な強さです。品質の基準となる強さに達するかを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、屋外面のひび割れでも、性能上支障のない0.10ミリメートル以下のものについて所定の製造要領書に従って初期補修し、合格とする扱いがある。",
+      "say": "3番は、屋外側のひびが0.10ミリメートル以下で、外壁の性能に支障がない場合です。決められた方法で補修してから合格にできます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プラスマイナス、10ミリメートルを一律の合格基準とすることはできない。",
+      "say": "プレキャスト部材は、工場での強度や表面の検査と、現場での組立位置の検査を確認します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -177,7 +177,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "計画供用期間の級が「標準」で、普通ポルトランドセメントを用いた厚さが20 cmのプレキャスト部材コンクリートにおいて、脱型後は、プレキャスト部材同一養生した供試体の圧縮強度が10 N／mm²に達するまで湿潤養生を行った。",
+      "judgement_span": "圧縮強度が10 N／mm²に達するまで",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -185,7 +185,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "プレキャスト部材コンクリートの出荷日所要強度については、品質基準強度を採用した。",
+      "judgement_span": "品質基準強度を採用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -193,7 +193,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "プレキャスト部材の製造工場における製品検査において、外壁のプレキャスト部材の屋外に面する部分に、外壁の性能上支障がない幅0.10 mm以下のひび割れがあったので、プレキャスト部材製造要領書に従って、初期補修用プレミックスポリマーセメントペーストによる補修を行ったうえで、合格とした。",
+      "judgement_span": "幅0.10 mm以下のひび割れ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -201,8 +201,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "プレキャスト柱部材の組立精度の検査は、±10 mmを判定基準として行った。",
-      "error_span": "プレキャスト柱部材の組立精度の検査は、±10 mmを判定基準として行った",
+      "judgement_span": "±10 mmを判定基準",
+      "error_span": "±10 mmを判定基準",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -252,6 +252,29 @@
       "literal": "10mm",
       "meaning": "数値・単位",
       "reading": "10ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "プレキャスト部材の検査と管理",
+      "rows": [
+        [
+          "型を外したあと",
+          "所定の条件で、10 N/mm²に達するまで湿潤養生"
+        ],
+        [
+          "出荷日",
+          "品質基準強度に達したか確認"
+        ],
+        [
+          "柱の組立",
+          "位置などに応じた精度で判定"
+        ]
+      ],
+      "progressive": true,
+      "caption": "製造、出荷、組立の段階に分ける"
     }
   ]
 }

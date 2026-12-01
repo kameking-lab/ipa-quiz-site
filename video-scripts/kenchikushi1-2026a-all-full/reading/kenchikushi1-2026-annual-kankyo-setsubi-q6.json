@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。昼光率は、窓外に見える建築物や樹木の有無にかかわらず、室中央では一定の値となる。",
+      "say": "答えは4番。昼光率は、窓の外の建物や樹木にも影響されます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "昼光率は窓から見える天空の範囲や外部の遮蔽物・反射面の影響を受ける。",
+      "say": "4番は、窓の外に何があっても、部屋の中央の昼光率が同じだとしています。昼光率は、屋外に対する室内の自然な明るさの割合です。建物や木が空を遮れば、窓から入る光が変わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、南面は太陽高度に応じた水平ルーバーが有効で、西面の低い角度からの日射には垂直ルーバーを用いるのが一般的である。",
+      "say": "1番は、窓の方角で日差しをさえぎる羽根の向きを変えます。高い角度から来る南の光には水平、西の低い光には垂直のルーバーが使われます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同じ窓面積で中心位置が同じ場合、縦長窓は窓上端が高くなり、室の中心線上では奥まで天空光を取り入れやすい。",
+      "say": "2番は、同じ面積の縦長窓と横長窓を比べます。縦長のほうが上端が高くなり、部屋の奥まで光が届きやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、大気透過率が大きいほど大気中で散乱される成分が少なくなるため、水平面に達する天空日射量は小さくなる。直達日射量と区別する。",
+      "say": "3番の天空日射は、空気中で散らされた光です。直接通り抜ける割合が大きいほど、散らされて届く量は小さくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建物や樹木の有無によらず室中央で一定になるとはいえない。",
+      "say": "採光を考えるときは、窓の高さや向きと、窓から見える空を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "窓面における日照・日射の調整のために設けるルーバーは、一般に、南向き窓面には水平のものが、西向き窓面には垂直のものが有効である。",
+      "judgement_span": "南向き窓面には水平",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "鉛直壁面の中心に設けられる同一面積の窓からの採光においては、横長窓より縦長窓のほうが、窓面の中心線上にある床面について、室の奥まで光が届く。",
+      "judgement_span": "縦長窓のほうが",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "水平面天空日射量は、大気透過率が大きいほど、小さくなる。",
+      "judgement_span": "大気透過率が大きいほど、小さく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -185,10 +185,33 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "昼光率は、窓外に見える建築物や樹木の有無にかかわらず、室中央では一定の値となる。",
-      "error_span": "昼光率は、窓外に見える建築物や樹木の有無にかかわらず、室中央では一定の値となる",
-      "reason_mode": "brief",
+      "judgement_span": "建築物や樹木の有無にかかわらず",
+      "error_span": "建築物や樹木の有無にかかわらず",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "窓から入る昼の光を変える条件",
+      "rows": [
+        [
+          "外に建物や樹木がある",
+          "空が隠れ、昼光率が変わる"
+        ],
+        [
+          "同じ面積で窓を縦長にする",
+          "上端が高く、奥まで光が入りやすい"
+        ],
+        [
+          "大気の透過率が大きい",
+          "散乱して届く天空日射は少なくなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "窓の位置だけでなく、外側の環境も影響する"
     }
   ]
 }

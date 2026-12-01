@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コンクリートの圧縮強度は、一般に、コンクリート供試体の形状が相似の場合、供試体寸法が大きいほど大きくなる。",
+      "say": "答えは3番。形が相似なら、一般に大きい試験片のほうが、測った圧縮強度は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "相似供試体では、寸法が大きいほど欠陥等の影響を受ける寸法効果により、一般に得られる圧縮強度は小さくなる。",
+      "say": "3番は、形が相似のコンクリート試験片で、大きいほど測った強さが増すとしています。大きい試験片ではひび割れや弱い部分の影響を受けやすく、測った圧縮への強さは一般に小さくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、等方弾性体の関係ジー、イコール、イー割る括弧2掛ける括弧1、プラス、ニュー括弧閉じ括弧閉じから、コンクリートのポアソン比を0.2前後とすればジーはイーの約0.4倍となる。",
+      "say": "1番は、横にずらす変形への硬さと、押し引きする変形への硬さの比です。横ひずみの比を0.2とすると、1を、2掛ける1.2で割った約0.42で、約0.4倍です。",
       "transform_codes": [
         "format",
         "formula"
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、圧縮強度の増加とともに引張強度も一般に増す。ただし比例的に同じ割合だけ大きくなるわけではない。",
+      "say": "2番は、押される力に強いコンクリートの引張強度です。圧縮強度が高いほど、一般に引張強度も大きくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、軽量コンクリートは単位容積質量が小さいため、同じ設計基準強度でも普通コンクリートよりヤング係数が小さくなる。",
+      "say": "4番は、設計上の圧縮強度が同じ軽量コンクリートと普通のものの比較です。軽量のほうが、一般に押し引きに対する硬さが小さくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相似供試体では、寸法が大きいほど欠陥等の影響を受ける寸法効果により、一般に得られる圧縮強度は小さくなる。",
+      "say": "試験片の大きさは測定した圧縮強度に影響します。形が同じ割合で大きくなると、一般に測定値は下がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "コンクリートのせん断弾性係数は、一般に、ヤング係数の0.4 倍程度である。",
+      "judgement_span": "ヤング係数の0.4 倍程度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -172,7 +172,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "コンクリートの引張強度は、一般に、コンクリートの圧縮強度が大きいほど大きくなる。",
+      "judgement_span": "圧縮強度が大きいほど大きく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -180,15 +180,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "コンクリートの圧縮強度は、一般に、コンクリート供試体の形状が相似の場合、供試体寸法が大きいほど大きくなる。",
-      "error_span": "コンクリートの圧縮強度は、一般に、コンクリート供試体の形状が相似の場合、供試体寸法が大きいほど大きくなる",
+      "judgement_span": "供試体寸法が大きいほど大きく",
+      "error_span": "供試体寸法が大きいほど大きく",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "軽量コンクリート１種のヤング係数は、一般に、同じ設計基準強度の普通コンクリートのヤング係数に比べて小さい。",
+      "judgement_span": "ヤング係数に比べて小さい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -234,6 +234,35 @@
       "literal": "]",
       "meaning": "式または演算",
       "reading": "括弧閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "せん断弾性係数が約0.4倍になる計算",
+      "rows": [
+        [
+          "せん断弾性係数とヤング係数の比",
+          "G/E = 1/[2 × (1 + ν)]"
+        ],
+        [
+          "νに約0.2を使う",
+          "1/[2 × 1.2] ≈ 0.42"
+        ]
+      ],
+      "progressive": true,
+      "caption": "押し引きの硬さと、横にずらす硬さを比べる",
+      "pinned_numbers": [
+        [
+          "代表的なポアソン比",
+          "ν ≈ 0.2"
+        ],
+        [
+          "ヤング係数",
+          "E"
+        ]
+      ]
     }
   ]
 }

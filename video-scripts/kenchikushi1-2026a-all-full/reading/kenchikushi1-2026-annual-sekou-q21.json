@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10ミリメートルとした。",
+      "say": "答えは4番です。外壁の押出成形セメント板は、短辺の継ぎ目を10ミリメートルにすると狭すぎます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "外壁の押出成形セメント板は短辺目地に15ミリメートル以上が必要となり、両辺10ミリメートルでは足りない。",
+      "say": "4番は外壁の板どうしのすき間です。板の幅が900ミリメートル以下なら、長辺は10ミリメートル以上、短辺は15ミリメートル以上にします。幅が900ミリメートルを超えるなら、両辺とも15ミリメートル以上です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ナット回転量が不足するものは、他に異常がなければ所定量まで追締めする。過大な回転量のものと同じ再使用扱いにしない。",
+      "say": "1番はナットの回転量が足りないボルトです。他に異常がなければ、決められた回転量まで追加で締めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、溶融亜鉛めっき高力ボルト接合には特有の施工管理が必要であり、所定の施工管理技術者を配置して締付けを管理する。",
+      "say": "2番は溶融亜鉛めっき高力ボルトの締付けです。この接合に必要な施工の管理をする技術者を配置します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、180度フックの余長は所定の4d以上とし、設問のエスディーさんよんご・ディーにきゅうでもこれを確保する。折曲げ内法直径の条件とは別に確認する。",
+      "say": "3番は鉄筋を180度折り返した先の長さです。この鉄筋では直径を表すディーの4倍以上を、曲げた先の直線部分に取ります。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公共建築工事標準仕様書では、幅900ミリメートル以下のパネルは長辺10ミリメートル以上・短辺15ミリメートル以上、幅900ミリメートルを超える場合は両辺15ミリメートル以上とする。",
+      "say": "セメント板の目地幅は、板の幅と長辺、短辺の区別で決まります。短辺はどちらの幅でも15ミリメートル以上です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ナット回転法によるJIS形高力ボルトの締付け後の検査において、ナット回転量が不足していたボルトについては、それ以外に異常がなかったので、所定のナット回転量まで追締めを行った。",
+      "judgement_span": "所定のナット回転量まで追締め",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -178,7 +178,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "鉄骨工事の溶融亜鉛めっき高力ボルトの締付け作業において、施工管理技術者を配置した。",
+      "judgement_span": "施工管理技術者を配置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -186,7 +186,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋に180 度フックを設けるための折曲げ加工において、鉄筋の種類がSD345 、呼び名がD29であったので、その余長は４d以上とした。",
+      "judgement_span": "余長は４d以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -194,8 +194,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10 mmとした。",
-      "error_span": "外壁に使用する押出成形セメント板の相互の目地幅は、特記がなかったので、長辺及び短辺ともに10 mmとした",
+      "judgement_span": "長辺及び短辺ともに10 mm",
+      "error_span": "長辺及び短辺ともに10 mm",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -246,6 +246,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "押出成形セメント板の目地の最小幅",
+      "rows": [
+        [
+          "板幅900 mm以下",
+          "長辺10 mm、短辺15 mm"
+        ],
+        [
+          "板幅900 mm超",
+          "長辺も短辺も15 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "特記がない外壁の仕様"
     }
   ]
 }

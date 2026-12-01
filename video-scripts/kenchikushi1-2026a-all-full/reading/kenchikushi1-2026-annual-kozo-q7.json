@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ピーの添字イーは、正方形断面を保ちながら柱断面積が2倍になると16倍になる。",
+      "say": "答えは2番。正方形の面積を2倍にすると、座屈荷重は4倍です。",
       "transform_codes": [
         "formula",
         "label"
@@ -125,7 +125,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正方形の面積を二倍にすると一辺は、平方根、2倍、断面二次モーメントは四倍になる。",
+      "say": "2番は、柱の断面積を2倍にすると、横に折れ曲がり始める荷重が16倍になるとしています。正方形の面積は辺の2乗なので、面積を2倍にする場合は辺を2の平方根倍にします。曲げに対する断面の強さを表す断面二次モーメントは、辺の4乗に比例します。2の平方根の4乗は4なので、座屈荷重は4倍です。",
       "transform_codes": [
         "formula"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、オイラー座屈荷重はピーイー、イコール、パイの2乗イーアイ、括弧座屈長さ括弧閉じの2乗。長さを半分にすれば、材端条件が同じ場合の座屈荷重は四倍になる。",
+      "say": "1番は、長さを半分にする場合です。座屈荷重は長さの2乗に反比例するので、4倍になります。",
       "transform_codes": [
         "format",
         "formula"
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、弾性座屈荷重はヤング係数イーに比例する。断面・長さ・材端条件が一定ならイーが二倍でピーイーも二倍になる。",
+      "say": "3番は、材料の変形しにくさを表すヤング係数を2倍にする場合です。座屈荷重も比例して2倍です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、一端固定他端自由の座屈長さは2リットル、両端ピンはエルである。両端ピンの座屈荷重のほうが四倍大きい。",
+      "say": "4番は、柱の端を支える条件を比べています。両端をピンで支えると、一端が自由な柱よりも座屈する長さが短くなり、大きな荷重を支えられます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "座屈荷重も四倍であり、16倍ではない。",
+      "say": "正方形の面積から辺の長さへの換算を先に行い、断面二次モーメントは辺の4乗で計算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "P_eは、柱の長さが1/2倍になると４倍になる。",
+      "judgement_span": "柱の長さが1/2倍になると４倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -184,15 +184,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "P_eは、正方形断面を保ちながら柱断面積が２倍になると16 倍になる。",
-      "error_span": "P_eは、正方形断面を保ちながら柱断面積が２倍になると16 倍になる",
-      "reason_mode": "brief",
+      "judgement_span": "16 倍になる",
+      "error_span": "16 倍になる",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "P_eは、柱のヤング係数が２倍になると２倍になる。",
+      "judgement_span": "ヤング係数が２倍になると２倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -200,7 +200,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "P_eは、柱の材端条件が「一端自由他端固定の場合」に比べて「両端ピンの場合」のほうが大きくなる。",
+      "judgement_span": "「両端ピンの場合」のほうが大きく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -271,6 +271,39 @@
       "literal": "L",
       "meaning": "ラベルまたは略号",
       "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "正方形の柱断面を大きくしたときの座屈",
+      "rows": [
+        [
+          "辺の長さの変化",
+          "√2倍"
+        ],
+        [
+          "断面二次モーメントの変化",
+          "(√2)⁴ = 4倍"
+        ],
+        [
+          "座屈荷重",
+          "断面二次モーメントに比例して4倍"
+        ]
+      ],
+      "progressive": true,
+      "caption": "材料と柱の長さ、支え方は同じとする",
+      "pinned_numbers": [
+        [
+          "断面の形",
+          "正方形"
+        ],
+        [
+          "面積の変化",
+          "2倍"
+        ]
+      ]
     }
   ]
 }

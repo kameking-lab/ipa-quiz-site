@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。劇場の客席において、座席の総数に応じて車椅子使用者用客席を設け、その背後に同伴者用の座席を同数以上設けた。",
+      "say": "答えは2番。同伴者用の座席は、車椅子用客席の横に設けます。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同伴者用客席は車椅子使用者用客席の横に隣接して同数以上設けるのが標準である。",
+      "say": "2番は、車椅子用の席の背後に同伴者の席を置いています。横に並べれば、同じ向きに観覧しながら会話できます。建築設計標準は、同伴者用の席を横に、同数以上設けるとしています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、計画の初期から施設利用者や運営者に参加を求めることは、設計者だけでは把握しにくい多様な利用上の課題を計画へ反映する方法である。",
+      "say": "1番は、図書館の計画の早い段階から、利用者と運営者の意見を聞きます。設計者だけでは分かりにくい使いにくさを反映できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、車椅子使用者用区画とは別に、移動に配慮が必要な利用者の優先区画を出入口近くに設ける計画である。車椅子使用者用区画に必要な乗降幅と区別して考える。",
+      "say": "3番は、車椅子用の駐車区画とは別に、出入口に近い幅2.5メートルの優先区画を設けます。高齢者や妊婦などが対象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、踊場を含めた連続手すりと、端部の水平な延長は歩行や昇降の開始・終了時の身体支持に有効である。450ミリメートルの延長を確保している。",
+      "say": "4番は、手すりを踊り場にも続け、端では水平に450ミリメートル延ばします。段差の手前と直後にも体を支えられます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "背後への配置では一緒に観覧し会話する関係を確保しにくい。",
+      "say": "同伴者と一緒に観覧できるよう、車椅子用客席の横に同伴者用の席を確保します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "図書館の基本構想・基本計画段階において、「建築プロジェクトの当事者参画ガイドライン」を基に、ワークショップや類似施設の見学等を通じて施設運営者、施設利用者等と意見交換を行い、多様なニーズを反映した施設整備を行った。",
+      "judgement_span": "多様なニーズを反映",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -173,15 +173,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "劇場の客席において、座席の総数に応じて車椅子使用者用客席を設け、その背後に同伴者用の座席を同数以上設けた。",
-      "error_span": "劇場の客席において、座席の総数に応じて車椅子使用者用客席を設け、その背後に同伴者用の座席を同数以上設けた",
-      "reason_mode": "brief",
+      "judgement_span": "その背後に同伴者用の座席",
+      "error_span": "その背後に同伴者用の座席",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "大規模店舗の駐車場において、車椅子使用者用の駐車区画とは別に高齢者、妊婦、乳幼児連れ、けが人等、移動に配慮が必要な人のために優先駐車区画を建築物の出入口に近い位置に設け、１台当たりの区画の幅を2.5 mとした。",
+      "judgement_span": "区画の幅を2.5 m",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "美術館の階段において、壁に設置する手すりは、踊場にも連続するように設け、階段の端部では段鼻から水平に450 mm延長させた。",
+      "judgement_span": "水平に450 mm延長",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -211,6 +211,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://wwwtb.mlit.go.jp/tohoku/content/000358878.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "利用しやすい施設の配置",
+      "rows": [
+        [
+          "劇場の同伴者席",
+          "車椅子用客席の横に同数以上"
+        ],
+        [
+          "車椅子用とは別の優先駐車区画",
+          "出入口の近くに幅2.5 mの区画"
+        ],
+        [
+          "階段の手すり",
+          "踊り場で連続し、端で水平に450 mm延長"
+        ]
+      ],
+      "progressive": true,
+      "caption": "利用者が操作や移動をする場面を考える"
     }
   ]
 }

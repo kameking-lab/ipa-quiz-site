@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。冷間成形角形鋼管を柱に用いた建築物の、ルート2、の計算において、中間階の各柱梁接合部の梁の全塑性モーメントの和が、柱の全塑性モーメントの和の1.5倍以上となるようにした。",
+      "say": "答えは4番。所定の鋼管柱を使う場合、柱の全塑性モーメントの合計を梁より大きくします。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "冷間成形角形鋼管柱を用いるルート2では、柱の耐力を梁より十分大きくする柱梁耐力比の条件がある。",
+      "say": "4番は、室温で四角く成形した鋼管の柱を使い、梁の曲げへの強さを柱の1.5倍以上にしています。全塑性モーメントは、断面全体で曲げに抵抗するときの強さです。この条件では、梁より柱が先に大きく変形するのを避けるため、柱の合計を梁の合計の1.5倍以上にします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ルート1、マイナス、2の適用範囲には高さ・階数・面積・スパン等の条件がある。設問の高さ9メートル、二階、450平方メートル、スパン9メートルはその範囲内となる。",
+      "say": "1番は、スパン9メートル、高さ9メートル、2階で450平方メートルの建物です。ルート1の2という簡易な計算方法を使える範囲です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ルート1、マイナス、2では標準せん断力係数0.3以上等による割増しを前提に、層間変形角・剛性率の確認を省ける扱いがある。",
+      "say": "2番は、ルート1の2で地震力の係数を0.3としています。所定の条件で、上下の階のずれや階ごとの硬さの確認を省けます。",
       "transform_codes": [
         "formula"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ルート2の筋かい付き鉄骨造では、筋かいが負担する水平力の割合に応じて地震時応力を割り増し、脆性的な挙動に配慮する。",
+      "say": "3番は、ルート2で、斜めの筋かいがどれくらい横の力を負担するかに応じて、地震時の力を割り増します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "梁を柱の1.5倍以上にする設問は関係が逆である。",
+      "say": "柱と梁の曲げへの強さを比べるときは、どちらを先に変形させる考えかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "最大スパンが９mで、高さ９m、延べ面積が450 m²の２階建ての建築物を「ルート１－２」で設計した。",
+      "judgement_span": "「ルート１－２」で設計",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -178,7 +178,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "「ルート１－２」の計算において、標準せん断力係数を0.3 として地震力の算定を行ったので、層間変形角及び剛性率の確認を行わなかった。",
+      "judgement_span": "標準せん断力係数を0.3",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -186,7 +186,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "「ルート２」の計算において、筋かいの水平力分担率の値に応じて、地震時の応力を割り増した。",
+      "judgement_span": "筋かいの水平力分担率",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -194,8 +194,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "冷間成形角形鋼管を柱に用いた建築物の「ルート２」の計算において、中間階の各柱梁接合部の梁の全塑性モーメントの和が、柱の全塑性モーメントの和の1.5 倍以上となるようにした。",
-      "error_span": "冷間成形角形鋼管を柱に用いた建築物の「ルート２」の計算において、中間階の各柱梁接合部の梁の全塑性モーメントの和が、柱の全塑性モーメントの和の1.5 倍以上となるようにした",
+      "judgement_span": "梁の全塑性モーメントの和が、柱の全塑性モーメントの和の1.5 倍以上",
+      "error_span": "梁の全塑性モーメントの和が、柱の全塑性モーメントの和の1.5 倍以上",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -225,6 +225,25 @@
       "literal": "−",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "鋼管柱と梁の耐力の関係",
+      "rows": [
+        [
+          "柱梁接合部",
+          "柱と梁それぞれの全塑性モーメントを合計"
+        ],
+        [
+          "確かめる比",
+          "柱の合計が、梁の合計の1.5倍以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ルート2の所定の条件では、柱の耐力を確保する"
     }
   ]
 }

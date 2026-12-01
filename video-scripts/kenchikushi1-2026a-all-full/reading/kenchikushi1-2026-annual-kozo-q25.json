@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。耐震改修において、そで壁付き柱の耐力の向上を図る方法の一つに、柱とそで壁との間に耐震スリットを設ける方法、がある。",
+      "say": "答えは4番。柱と袖壁の間にすき間を設けるのは、主に柱の粘り強さを改善するためです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "そで壁との間にスリットを入れる方法は、短柱化等を解消して靱性を改善するもので、そで壁付き柱としての耐力を向上させる方法ではない。",
+      "say": "4番は、柱の横の短い壁と柱の間に、耐震スリットというすき間を作って、柱の耐力を高めるとしています。壁が柱の一部を押さえると、柱の動ける長さが短くなり、せん断で急に壊れやすくなります。柱と壁を分けると、柱はより長い部分で曲がって動け、粘りが改善します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、せん断補強筋の強度を安易に割り増すと、せん断破壊に対する安全余裕を過大に見積もる。所定の材料強度を用いて評価する。",
+      "say": "1番は、横にずれる破壊を補う鉄筋の材料強度です。安全の余裕を多く見せないよう、規格品でも基準強度を割り増しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、設計用一次固有周期を精算する所定の条件では、ひび割れ前の初期剛性を用い、基礎・杭の変形を考慮しない。応答解析全般に対する一律の仮定という意味ではない。",
+      "say": "2番は、建物が自然に揺れる周期を詳しく求めるときの仮定です。ひび割れ前の硬さを用い、基礎や杭は変形しないとします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、減築により建物重量が減ると地震慣性力も減る。耐力や靱性を増す方法に加え、作用する地震力を小さくすることも耐震改修となる。",
+      "say": "3番は、階を減らすなどして建物を軽くします。同じ加速度の揺れでも、軽い建物にかかる力を小さくできます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そで壁との間にスリットを入れる方法は、短柱化等を解消して靱性を改善するもので、そで壁付き柱としての耐力を向上させる方法ではない。",
+      "say": "耐震改修には、部材を強くする、壊れるまでに粘り強くする、建物にかかる力を減らすなどの方法があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "耐震設計において、部材のせん断終局耐力を計算する場合のせん断補強筋の材料強度は、JIS規格品の鉄筋であっても、せん断破壊に対する余裕度を確保するために基準強度の割増しはしない。",
+      "judgement_span": "基準強度の割増しはしない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "耐震設計において、設計用一次固有周期Tを固有値解析等の精算によって求める場合には、建築物の振動特性はコンクリートにひび割れのない初期剛性を用い、基礎や基礎杭の変形はないものと仮定する。",
+      "judgement_span": "コンクリートにひび割れのない初期剛性",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -178,7 +178,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "耐震改修には強度補強、靱性改善、損傷集中の回避のほかに、減築等により建築物に作用する地震力を低減する方法もある。",
+      "judgement_span": "減築等により建築物に作用する地震力を低減",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -186,8 +186,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "耐震改修において、そで壁付き柱の耐力の向上を図る方法の一つに、「柱とそで壁との間に耐震スリットを設ける方法」がある。",
-      "error_span": "耐震改修において、そで壁付き柱の耐力の向上を図る方法の一つに、「柱とそで壁との間に耐震スリットを設ける方法」がある",
+      "judgement_span": "そで壁付き柱の耐力の向上",
+      "error_span": "そで壁付き柱の耐力の向上",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -202,6 +202,25 @@
       "literal": "T",
       "meaning": "ラベルまたは略号",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "改修で変える建物の性能",
+      "rows": [
+        [
+          "柱と袖壁の間に耐震スリット",
+          "柱が曲がれる長さを取り、粘りを改善"
+        ],
+        [
+          "減築",
+          "重量を減らし、地震で作用する力を小さくする"
+        ]
+      ],
+      "progressive": true,
+      "caption": "強さと粘り、地震で作用する力を分ける"
     }
   ]
 }

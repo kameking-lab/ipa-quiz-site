@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。屋根の鋼板折板葺きにおいて、雨仕舞いの面から折板の谷の部分で下地、タイトフレーム、と接合した。",
+      "say": "答えは4番。折板屋根を下地に留める基本の位置は、谷ではなく山です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "折板屋根は雨水が流れる谷部への貫通を避け、山部でタイトフレームに固定するのが基本である。",
+      "say": "4番の折板は、鋼の板を山と谷ができるよう折った屋根材です。雨は低い谷に集まって流れます。固定用の穴を谷にあけると雨が入りやすいので、高い山の部分で下地に固定します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、四隅を45度で切って突き合わせる留め加工は、額縁などで木口を見せずに角を納める一般的な方法である。",
+      "say": "1番は、木の額縁を角で45度ずつ切ってつなぎます。木を切った断面が正面に出にくい、留め加工です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、パネル方式では固定部とスライドする取付部を組み合わせ、躯体の層間変位に追従させる。下部固定・上部スライドという構成が成立する。",
+      "say": "2番は、壁のパネルの下を留め、上を動けるようにします。地震などで上下の階が相対的にずれるとき、壁がその動きについていけます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、江戸間は柱心の間隔を基準に一定のグリッドを設ける柱割りの計画である。畳の内法寸法を基準とする京間とは区別する。",
+      "say": "3番は、柱の中心の間隔で和室の基準を決める方法です。江戸間では、柱と柱の中心の間に一定の寸法を使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "谷部での接合は漏水の原因となる。",
+      "say": "折板屋根では、雨が流れる谷への穴を避け、高い山の部分で下地に固定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "外壁の開口部において、室内の大壁枠回りに設ける木製の額縁を四隅で45 度に切り落とし、留め加工で接合した。",
+      "judgement_span": "45 度に切り落とし",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "外壁のカーテンウォールにおいて、下部を固定し、上部のファスナーをスライドさせて層間変位に追従させるパネル方式のメタルカーテンウォールを採用した。",
+      "judgement_span": "上部のファスナーをスライド",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "住宅の和室において、柱心の間隔を一定寸法の整数倍とする江戸間（シングルグリッド）で平面を計画した。",
+      "judgement_span": "柱心の間隔",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -187,8 +187,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "屋根の鋼板折板葺きにおいて、雨仕舞いの面から折板の谷の部分で下地（タイトフレーム）と接合した。",
-      "error_span": "屋根の鋼板折板葺きにおいて、雨仕舞いの面から折板の谷の部分で下地（タイトフレーム）と接合した",
+      "judgement_span": "折板の谷の部分で下地",
+      "error_span": "折板の谷の部分で下地",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -198,6 +198,25 @@
       "literal": "45 度",
       "meaning": "数値・単位",
       "reading": "45度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "折板屋根の山と谷",
+      "rows": [
+        [
+          "谷部",
+          "雨水が集まって流れる"
+        ],
+        [
+          "山部",
+          "下地に固定する位置"
+        ]
+      ],
+      "progressive": true,
+      "caption": "雨が流れるところと、固定するところを分ける"
     }
   ]
 }

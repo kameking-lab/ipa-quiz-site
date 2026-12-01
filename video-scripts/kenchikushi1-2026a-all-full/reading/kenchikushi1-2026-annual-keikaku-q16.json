@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アイシーユー、Intensive Care Unitは、個室を原則とし、人や機器の出入りが多い手術部とは離すなど、集中して治療を行うことができる配置計画が重要である。",
+      "say": "答えは1番。集中治療室は、手術部や救急部から重症患者を運びやすい位置に設けます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アイシーユーは手術部や救急部等と近接し、重症患者を迅速かつ安全に搬送できる配置が望ましい。",
+      "say": "1番は、出入りの多い手術部から集中治療室を離す計画です。集中治療室では、手術後や救急治療中の患者を、短い経路で移せることが重要です。手術部や救急部との連絡がしやすい位置に設けます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、放射線治療室では使用装置に応じた遮蔽を壁・天井等に設け、室外への放射線漏洩を防ぐ計画が必要である。",
+      "say": "2番は、放射線の治療をする部屋です。使う装置に合わせて厚い壁などで遮り、放射線が室外へ漏れないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、空気感染への対策では室内を周囲より陰圧とし、空気が病室から廊下へ流れることを防ぐ。前室は出入りに伴う影響を抑える。",
+      "say": "3番は、空気感染に配慮して、病室の空気の圧力を廊下より低くします。廊下の空気が室内へ向かうので、室の空気が漏れにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、保護室は患者の安全と観察の両立が必要であり、自傷を防ぐ内装や、患者の状態を確認できる観察廊下などを計画する。",
+      "say": "4番は、精神科病棟で患者の安全を確保する部屋です。柔らかい内装などでけがを防ぎ、廊下から状態を見守れるようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "手術部から離すことを基本とする説明は適切でない。",
+      "say": "集中治療室は搬送の時間を短くできる位置を選び、治療室や病室は、それぞれ外に出さないものに合わせて計画します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,15 +163,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ICU（Intensive Care Unit）は、個室を原則とし、人や機器の出入りが多い手術部とは離すなど、集中して治療を行うことができる配置計画が重要である。",
-      "error_span": "ICU（Intensive Care Unit）は、個室を原則とし、人や機器の出入りが多い手術部とは離すなど、集中して治療を行うことができる配置計画が重要である",
+      "judgement_span": "手術部とは離す",
+      "error_span": "手術部とは離す",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "放射線治療部門の照射室は、放射線による治療装置（リニアック等）を使用するので、壁や天井等のコンクリート厚さを確保し、鋼板を組み合わせた遮蔽壁等を設けるなど、放射線の漏洩を防ぐ対策が必要となる。",
+      "judgement_span": "放射線の漏洩を防ぐ対策",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "感染症病室は、個室を原則とし、廊下に対して室内を陰圧に保ち、汚染空気が室外に流出しないよう、出入口に前室を設けるなどの配慮が重要である。",
+      "judgement_span": "室内を陰圧に保ち",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -187,7 +187,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "精神科病院又は総合病院の精神科病棟の保護室は、患者の自傷行為を防ぐため、床や壁に柔らかい材料等を用い、窓側には観察廊下を設けるなどの設えが必要となる。",
+      "judgement_span": "自傷行為を防ぐ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -204,6 +204,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.jsicm.org/publication/pdf/ICU-kijun2022.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "病院の部屋と必要な計画",
+      "rows": [
+        [
+          "集中治療室",
+          "手術部や救急部との搬送経路を短くする"
+        ],
+        [
+          "放射線治療室",
+          "壁や天井で外へ出る放射線を遮る"
+        ],
+        [
+          "空気感染に配慮した病室",
+          "廊下より圧力を低くし、空気の流出を抑える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "搬送、安全、感染対策などの目的に合わせる"
     }
   ]
 }

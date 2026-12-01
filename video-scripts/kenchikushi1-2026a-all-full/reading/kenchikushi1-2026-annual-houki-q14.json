@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。特定行政庁から位置の指定を受けた幅員6メートルの私道を廃止する場合は、特定行政庁の許可を受ける必要がある。",
+      "say": "答えは3番。位置指定を受けた私道の廃止に、建築基準法が一律に許可を求めるわけではありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -123,7 +123,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "私道の変更・廃止について、他の敷地の接道を損なう場合等に特定行政庁が禁止・制限できる規定はあるが、法上常に廃止許可を受ける仕組みではない。",
+      "say": "3番は、幅6メートルの位置指定道路を廃止する場合、必ず特定行政庁の許可が要るとしています。特定行政庁は、廃止で別の敷地が必要な幅で道路に接しなくなる場合などに、廃止を禁止、または制限できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、位置指定道路を袋路状とする場合にも、幅員6メートル以上であることなどによる例外がある。袋路状であることだけを理由に全て禁止とはならない。",
+      "say": "1番は、位置を指定された幅6メートルの道を行き止まりにする場合です。幅6メートル以上なら、行き止まりを認める条件の一つに合います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、道路上空の学校の渡り廊下は、許可に加えて構造方法の条件を満たす必要がある。主要な部分は所定の鉄骨造等、その他は不燃材料とする。",
+      "say": "2番は、学校の渡り廊下を道路の上に作る場合です。許可を得て、主要部は鉄骨造などの所定の構造、それ以外は燃えない材料で造ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、地区計画等の予定道路について、許可により容積率の前面道路とみなす特例がある。指定されただけで自動的に適用されるわけではない。",
+      "say": "4番は、計画上の道路が敷地に接する場合です。特定行政庁の許可を受けると、容積率を求めるときにその道路を前面道路として扱えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "私道の変更・廃止について、他の敷地の接道を損なう場合等に特定行政庁が禁止・制限できる規定はあるが、法上常に廃止許可を受ける仕組みではない。",
+      "say": "私道の廃止では、ほかの敷地が道路に接する条件を失うかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "土地を建築物の敷地として利用するため、道路法等によらないで、特定行政庁からその位置の指定を受けて築造する幅員６mの道は、袋路状道路とすることができる。",
+      "judgement_span": "袋路状道路とすることができる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -174,7 +174,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "特定行政庁の許可を受けて道路の上空に設ける学校の渡り廊下は、構造耐力上主要な部分を、鉄骨造、鉄筋コンクリート造又は鉄骨鉄筋コンクリート造とし、その他の部分は不燃材料で造らなければならない。",
+      "judgement_span": "その他の部分は不燃材料",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -182,15 +182,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "特定行政庁から位置の指定を受けた幅員６mの私道を廃止する場合は、特定行政庁の許可を受ける必要がある。",
-      "error_span": "特定行政庁から位置の指定を受けた幅員６mの私道を廃止する場合は、特定行政庁の許可を受ける必要がある",
+      "judgement_span": "特定行政庁の許可を受ける必要がある",
+      "error_span": "特定行政庁の許可を受ける必要がある",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "地区計画等の区域内において、建築物の敷地に接して予定道路が指定された場合は、特定行政庁の許可を受けることにより、当該予定道路を建築基準法第52 条第２項の前面道路とみなして建築物の容積率の規定を適用することができる。",
+      "judgement_span": "前面道路とみなして建築物の容積率",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -212,5 +212,6 @@
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
     }
-  ]
+  ],
+  "visuals": []
 }
