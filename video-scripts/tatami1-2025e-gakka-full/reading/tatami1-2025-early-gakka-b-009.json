@@ -131,7 +131,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1点四倍。",
+      "say": "正解はハ。4点5畳間のこの配置では、掛け率は1点4倍です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "四畳半の配置を三つに分けるこのかけしみずほうでは、一つ分のしみずをくせに換算する掛け率は1点四倍です。",
+      "say": "ハの1点4倍が、この4点5畳間の掛け率です。しみずは直角からのずれです。条件では部屋全体で3寸、約90ミリメートルあります。それを3等分すると、それぞれ1寸、約30ミリメートルです。各1寸に1点4を掛けると、曲への換算は1寸4分、約42ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。本問の4点五畳間の掛け率ではありません。",
+      "say": "イの1点1倍を使うと1寸は1寸1分になり、この配置に対応する1寸4分より小さくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -157,7 +157,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。本問の条件に対する掛け率ではありません。",
+      "say": "ロの1点25倍では、換算した曲が約37点5ミリメートルになり、この配置の約42ミリメートルに届きません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -165,7 +165,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "しみず1寸に掛け率1点四を掛けると、くせは1寸4分になります。",
+      "say": "部屋全体の歪を割り付けてから、配置に合う掛け率で曲に直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -273,5 +273,36 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "4.5畳間の歪から曲へ",
+      "rows": [
+        [
+          "各区画の歪",
+          "3寸 ÷ 3 = 1寸"
+        ],
+        [
+          "掛け率",
+          "1.4倍"
+        ],
+        [
+          "曲への換算",
+          "1寸 × 1.4 = 1寸4分（約42 mm）"
+        ]
+      ],
+      "caption": "先に3等分し、その後に1.4倍",
+      "progressive": true,
+      "pinned_numbers": [
+        "3寸（約90 mm、全体の歪）",
+        "3等分",
+        "4.5畳間"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/tatami1/tatami1-2025-early-034.png"
   ]
 }

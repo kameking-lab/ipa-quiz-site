@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。10畳間の廻し敷きでは、大枕から敷いて最後に中物を納めます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "本問の10畳間の廻し敷きでは、大枕、両通し、両枕、中物の順です。",
+      "say": "大枕、両通し、両枕、中物の順という記述が合っています。廻し敷きでは、部屋の外側に沿って畳を納めます。大枕から敷き、両通しと両枕を置きます。最後に囲まれた中央へ中物を入れます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "最後に中物を納める順序を確認します。",
+      "say": "10畳間を廻し敷きするときは、外周を先に納めて、中央の中物で仕上げます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "10畳間に廻し敷き（廻り敷き）で新畳を敷き込む場合には、大枕→両通し→両枕→中物の順とする。",
+      "judgement_span": "大枕→両通し→両枕→中物",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -141,6 +141,32 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "timeline",
+      "title": "10畳間の廻し敷き",
+      "rows": [
+        [
+          "1",
+          "大枕"
+        ],
+        [
+          "2",
+          "両通し"
+        ],
+        [
+          "3",
+          "両枕"
+        ],
+        [
+          "4",
+          "中物"
+        ]
+      ],
+      "caption": "先に外側を納め、最後に中物を入れる"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。機械給気、機械排気。",
+      "say": "正解はイ。給気も排気も機械で行うのが第一種換気です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "給気と排気の両方を機械で行うのが第一種換気です。",
+      "say": "イは、空気を入れる給気と、空気を出す排気の両方に機械を使います。例えば、送風機で外の空気を入れ、別の送風機で室内の空気を出す方法です。入口と出口の両方に送風機があるのが第一種換気です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。給気を機械、排気を自然にするのは第二種換気です。",
+      "say": "ロは入口だけ機械で、出口は自然に空気を出す方法なので、第二種換気です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。給気を自然、排気を機械にするのは第三種換気です。",
+      "say": "ハは自然に空気を取り込み、出口だけ機械で排気するので、第三種換気です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。両方が自然であり、第一種換気ではありません。",
+      "say": "ニは入口にも出口にも機械を使わず、自然の風や温度差を利用します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "第一種換気の問いでは、イを選びます。",
+      "say": "換気の種類は、機械が入口、出口、それとも両方にあるかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,6 +211,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "給気と排気の組合せ",
+      "rows": [
+        [
+          "第1種",
+          "機械給気・機械排気"
+        ],
+        [
+          "第2種",
+          "機械給気・自然排気"
+        ],
+        [
+          "第3種",
+          "自然給気・機械排気"
+        ],
+        [
+          "自然換気",
+          "自然給気・自然排気"
+        ]
+      ],
+      "caption": "給気は空気を入れ、排気は空気を出す",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

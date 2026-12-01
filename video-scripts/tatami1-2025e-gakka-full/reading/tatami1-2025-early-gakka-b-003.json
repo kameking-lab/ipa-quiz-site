@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ダブリューアールハイフンエス、24ミリメートル。",
+      "say": "正解はイ。ダブリューアール、エスと横糸24ミリメートルの組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダブリューアールハイフンエスと24ミリメートルの組合せが不適切です。",
+      "say": "イは特級品のダブリューアール、エスに、横糸間隔24ミリメートルを当てています。稲わら畳床は、重ねたわらを糸で留める畳の芯です。日本産業規格では、特級品の横糸間隔は21ミリメートルです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ダブリューアール-1と27ミリメートルは適切な組合せです。",
+      "say": "ロは1級品のダブリューアール、ワンを27ミリメートルとしており、規格の値と一致します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ダブリューアール-2と30ミリメートルは適切な組合せです。",
+      "say": "ハは2級品のダブリューアール、ツーに30ミリメートルを当てており、規格の組合せです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ダブリューアールハイフン3と33ミリメートルは適切な組合せです。",
+      "say": "ニのダブリューアール、スリーは3級品で、横糸間隔33ミリメートルが対応します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "規格の区分と横糸間隔の対応を問う問題です。",
+      "say": "横糸の間隔は、特級で21、1級で27、2級で30、3級で33ミリメートルです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -246,6 +246,49 @@
       "literal": "WR-3",
       "meaning": "原典の記号・用語",
       "reading": "ダブリューアールハイフン3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "稲わら畳床の横糸の間隔",
+      "rows": [
+        [
+          "WR-S（特級）",
+          "21 mm"
+        ],
+        [
+          "WR-1（1級）",
+          "27 mm"
+        ],
+        [
+          "WR-2（2級）",
+          "30 mm"
+        ],
+        [
+          "WR-3（3級）",
+          "33 mm"
+        ]
+      ],
+      "caption": "等級に対応する値を読む",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "JIS A 5901の稲わら畳床の横糸間隔",
+      "source": "https://www.epfa.jp/uses/tatami/information/jis/"
     }
   ]
 }

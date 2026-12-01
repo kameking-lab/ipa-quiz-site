@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。丈方向の両端部及び中間部における幅寸法を測る。",
+      "say": "正解はハ。両端と中間の幅から測り、丈、対角線の差、両側の曲、畳寄せの深さと進みます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "幅、丈、対角線差、上前、下前のくせ、畳寄せの深さを順に測る手順です。",
+      "say": "ハは、まず両端と中間で幅を測る手順です。丈を測り、対角線の差で部屋の角のずれを見ます。次に、ぬき糸というまっすぐな基準の糸を張ります。これで上前と下前、つまり長い両辺の曲がりを調べます。最後に、畳と壁の間にある畳寄せの深さを測ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。中間部の幅と、ぬき糸によるくせの測定が抜けています。",
+      "say": "イは端の幅から測りますが、中間の幅と糸で測る長辺の曲がりが含まれていません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。両端部と中間部の幅を先にそろえて測る手順になっていません。",
+      "say": "ロは中間の幅を先に測り、両端の幅を最後に回しており、幅をそろえてから丈を測る順序が崩れています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。両端部の幅を最後に測り、くせの測定も含まれていません。",
+      "say": "ニは畳寄せの深さの後に両端の幅を測り、基準の糸を使った曲の測定も抜けています。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "一畳間の寸法取りの問いでは、ハを選びます。",
+      "say": "幅と丈を先に押さえ、角のずれ、辺の曲がり、最後に畳寄せの深さを測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,23 +161,23 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "丈方向の両端部における幅寸法を測る。→丈寸法を測る。→対角線寸法の差を測る。→畳寄せの深さを測る。",
-      "error_span": "丈方向の両端部における幅寸法を測る。→丈寸法を測る。→対角線寸法の差を測る。→畳寄せの深さを測る。",
+      "judgement_span": "丈方向の両端部における幅寸法を測る。",
+      "error_span": "丈方向の両端部における幅寸法を測る。",
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "丈方向の中間部における幅寸法を測る。→対角線寸法の差を測る。→丈寸法を測る。→畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
-      "error_span": "丈方向の中間部における幅寸法を測る。→対角線寸法の差を測る。→丈寸法を測る。→畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
+      "judgement_span": "丈方向の中間部における幅寸法を測る。",
+      "error_span": "丈方向の中間部における幅寸法を測る。",
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "丈方向の両端部及び中間部における幅寸法を測る。→丈寸法を測る。→対角線寸法の差を測る。→ぬき糸を張り、上前及び下前の曲を測る。→畳寄せの深さを測る。",
+      "judgement_span": "丈方向の両端部及び中間部における幅寸法を測る。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -185,8 +185,8 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "丈方向の中間部における幅寸法を測る。→丈寸法を測る。→対角線寸法の差を測る。→畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
-      "error_span": "丈方向の中間部における幅寸法を測る。→丈寸法を測る。→対角線寸法の差を測る。→畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
+      "judgement_span": "畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
+      "error_span": "畳寄せの深さを測る。→丈方向の両端部における幅寸法を測る。",
       "reason_mode": "brief",
       "covered_by": "12-reason"
     }
@@ -226,6 +226,32 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "1畳間の寸法取り",
+      "rows": [
+        [
+          "幅",
+          "両端と中間の3か所"
+        ],
+        [
+          "丈と対角線",
+          "長さと角のずれ"
+        ],
+        [
+          "長辺",
+          "ぬき糸で両側の曲を確認"
+        ],
+        [
+          "畳寄せ",
+          "端の深さを測る"
+        ]
+      ],
+      "caption": "寸法だけでなく、角と辺の形も測る"
     }
   ]
 }

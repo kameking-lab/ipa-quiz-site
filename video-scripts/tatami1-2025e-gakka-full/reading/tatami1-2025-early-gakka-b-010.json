@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。丈のくせに0点八を掛けた値と、幅のくせに0点六を掛けた値の和が、しみず。",
+      "say": "正解はニ。丈曲の0点8倍と幅曲の0点6倍を足した値が歪です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "六畳間の本問では丈くせに0点八、幅くせに0点六を掛け、その和をしみずとします。",
+      "say": "ニは、六畳間で丈の曲に0点8、幅の曲に0点6を掛ける式です。曲は、まっすぐな基準から見た辺の曲がりです。丈側と幅側の測定値にそれぞれ別の割合を掛けます。その2つを足すと、角のずれを表すしみずになります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。丈くせ、幅くせの係数が本問の六畳間の条件と異なります。",
+      "say": "イは丈0点1と幅0点2で、この六畳間の丈側と幅側の係数がどちらも小さすぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。丈くせ、幅くせの係数が本問の条件と異なります。",
+      "say": "ロは丈0点2と幅0点4を使っており、六畳間の0点8と0点6の組合せに合いません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。幅くせの係数は合いますが、丈くせの係数が違います。",
+      "say": "ハは幅曲の0点6は合いますが、丈曲には0点4ではなく0点8を掛けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "六畳間の割本法では、丈のくせと幅のくせに異なる消し率を掛けます。",
+      "say": "六畳間の割本法では、丈曲側が0点8、幅曲側が0点6です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,24 +161,24 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "丈曲×0.1＋幅曲×0.2＝歪（シミズ）",
-      "error_span": "丈曲×0.1＋幅曲×0.2＝歪（シミズ）",
+      "judgement_span": "丈曲×0.1＋幅曲×0.2",
+      "error_span": "丈曲×0.1＋幅曲×0.2",
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "丈曲×0.2＋幅曲×0.4＝歪（シミズ）",
-      "error_span": "丈曲×0.2＋幅曲×0.4＝歪（シミズ）",
+      "judgement_span": "丈曲×0.2＋幅曲×0.4",
+      "error_span": "丈曲×0.2＋幅曲×0.4",
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "丈曲×0.4＋幅曲×0.6＝歪（シミズ）",
-      "error_span": "丈曲×0.4＋幅曲×0.6＝歪（シミズ）",
+      "judgement_span": "丈曲×0.4＋幅曲×0.6",
+      "error_span": "丈曲×0.4＋幅曲×0.6",
       "reason_mode": "brief",
       "covered_by": "12-reason"
     },
@@ -256,6 +256,34 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "6畳間の曲を歪へ換算",
+      "rows": [
+        [
+          "丈側",
+          "丈曲 × 0.8"
+        ],
+        [
+          "幅側",
+          "幅曲 × 0.6"
+        ],
+        [
+          "歪",
+          "丈側と幅側を加える"
+        ]
+      ],
+      "caption": "丈と幅で掛ける割合が違う",
+      "progressive": true,
+      "pinned_numbers": [
+        "6畳間",
+        "0.8（丈曲）",
+        "0.6（幅曲）"
+      ]
     }
   ]
 }

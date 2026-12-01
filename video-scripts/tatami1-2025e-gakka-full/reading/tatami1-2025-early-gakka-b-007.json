@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。部屋の中央に設ける直角座標は、東西南北に合致させなければならない。",
+      "say": "正解はイ。部屋の十字の基準を地理上の東西南北に合わせる必要はありません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "基準となる直角座標を、地理的な東西南北と一致させる必要はありません。",
+      "say": "イは、部屋の中央の直角座標を東西南北に合わせるとしています。十字本法は、部屋の中央に直角に交わる基準線を作り、そこから部屋の端までを測る方法です。必要なのは、2本の基準線が正しく直角に交わることです。方角は部屋に合わせられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。部屋の形態によらず基準から採寸できる方法です。",
+      "say": "ロは、異なる形の部屋を同じ考え方で採寸できるという記述で、基準線から各端の距離を取る方法に合います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。中央に基準を設けて測るため、荷物が支障となります。",
+      "say": "ハは、中央に荷物がある場合の話です。十字の基準線を通す場所がふさがると、線を張って距離を測れません。中央を空けてから採寸します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "十字本法の採寸の問いでは、イを選びます。",
+      "say": "十字本法に必要なのは基準線同士の直角で、部屋を地理上の方位に合わせる決まりはありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,15 +153,15 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "部屋の中央に設ける直角座標は、東西南北に合致させなければならない。",
-      "error_span": "部屋の中央に設ける直角座標は、東西南北に合致させなければならない。",
+      "judgement_span": "東西南北に合致させなければならない",
+      "error_span": "東西南北に合致させなければならない",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "正方形間、矩形間、長方形間等の部屋の形態によらず、採寸できる。",
+      "judgement_span": "部屋の形態によらず、採寸できる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
@@ -169,9 +169,9 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "部屋の中央に荷物があると採寸できない。",
+      "judgement_span": "部屋の中央に荷物があると採寸できない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -203,6 +203,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "十字本法の基準",
+      "rows": [
+        [
+          "位置",
+          "部屋の中央に基準を取る"
+        ],
+        [
+          "方向",
+          "2本を直角に交わらせる"
+        ],
+        [
+          "採寸",
+          "基準線から各端まで測る"
+        ]
+      ],
+      "caption": "地理上の方位は条件に含まれない"
     }
   ]
 }

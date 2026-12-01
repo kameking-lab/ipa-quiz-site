@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。2種表の単芯に使うたて糸は128本です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "日本農林規格では、単芯の2種表に使うたて糸は128本です。",
+      "say": "単芯の2種表に128本使う、という記述が合っています。畳表は、い草を横に並べ、たて糸で織ったものです。日本農林規格では、単芯のたて糸は2種表で128本、1種表で134本です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "たて糸の本数は、芯の数と、畳表の種類を確かめて判断します。",
+      "say": "たて糸を数えるときは、単芯という条件と、表の種類の両方を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本農林規格（JAS）によれば、畳表のたて糸の本数は、単芯の場合、2種表では128本とされている。",
+      "judgement_span": "単芯の場合、2種表では128本",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -141,6 +141,30 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "単芯のたて糸本数",
+      "rows": [
+        [
+          "1種表",
+          "134本"
+        ],
+        [
+          "2種表",
+          "128本"
+        ]
+      ],
+      "caption": "日本農林規格の畳表の区分"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "畳表の単芯たて糸の規定本数",
+      "source": "https://www.maff.go.jp/j/jas/jas_standard/attach/pdf/index-330.pdf"
     }
   ]
 }
