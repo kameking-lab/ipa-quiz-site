@@ -1,0 +1,384 @@
+{
+  "question_id": "tohan-2023-tokyo-gakka-q62",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r5mondaipm",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r5kaitou_2"
+  },
+  "original": {
+    "prompt": "次の表は、ある一般用医薬品のかぜ薬（総合感冒薬）に含まれている成分の一覧である。このかぜ薬に関する次の記述のうち、正しいものの組合せはどれか。3錠中グアイフェネシン          60ｍｇジヒドロコデインリン酸塩       8ｍｇdｌ－メチルエフェドリン塩酸塩   20ｍｇアセトアミノフェン        300ｍｇクロルフェニラミンマレイン酸塩  2．5ｍｇ無水カフェイン           25ｍｇリボフラビン             4ｍｇ",
+    "conditions": [
+      "a. グアイフェネシンは、鼻汁分泌やくしゃみを抑えることを目的として配合されている。",
+      "b. ジヒドロコデインリン酸塩は、長期連用や大量摂取によって倦怠感や虚脱感、多幸感等が現れることがある。",
+      "c. アセトアミノフェンは、主として中枢作用によって解熱・鎮痛をもたらすため、末梢における抗炎症作用は期待できない。",
+      "d. クロルフェニラミンマレイン酸塩は、去痰作用を目的として配合されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（a、b）"
+      },
+      {
+        "label_official": "2",
+        "text": "（a、c）"
+      },
+      {
+        "label_official": "3",
+        "text": "（b、c）"
+      },
+      {
+        "label_official": "4",
+        "text": "（b、d）"
+      },
+      {
+        "label_official": "5",
+        "text": "（c、d）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "このかぜ薬に関する次の記述のうち、正しいものの組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q62.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。主な医薬品とその作用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q62.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、ある一般用医薬品のかぜ薬、総合感冒薬、に含まれている成分の一覧である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このかぜ薬に関する次の記述のうち、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3錠中グアイフェネシン 60ミリグラムジヒドロコデインリン酸塩 8mgdl-メチルエフェドリン塩酸塩 20ミリグラムアセトアミノフェン 300ミリグラムクロルフェニラミンマレイン酸塩 2.5ミリグラム無水カフェイン 25ミリグラムリボフラビン 4ミリグラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q62.06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー. グアイフェネシンは、鼻汁分泌やくしゃみを抑えることを目的として配合されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q62.07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー. ジヒドロコデインリン酸塩は、長期連用や大量摂取によって倦怠感や虚脱感、多幸感等が現れることがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q62.08",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー. アセトアミノフェンは、主として中枢作用によって解熱・鎮痛をもたらすため、末梢における抗炎症作用は期待できない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q62.09",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー. クロルフェニラミンマレイン酸塩は、去痰作用を目的として配合されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q62.10",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "主な医薬品とその作用に関する配置や条件が示されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q62.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このかぜ薬に関する次の記述のうち、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q62.17",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、ビー、シーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q62.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビー、シー」という内容でした。正しい記述を拾うと、ビー、シー、の組合せになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q62.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しい記述を拾うと、ビー、シー、の組合せになる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（a、b）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q62.18"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（a、c）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q62.18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "（b、c）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q62.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（b、d）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q62.18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "（c、d）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q62.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q62.18"
+      ],
+      "kind": "term_list",
+      "title": "主な医薬品とその作用",
+      "rows": [
+        [
+          "3番",
+          "正しい記述を拾うと、ビー、シー、の組合せになる"
+        ]
+      ],
+      "active": {
+        "q62.18": 0
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "主な医薬品とその作用に関する配置や条件が示されています。",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/tohan/2023-tokyo-q62.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/questions/tohan/2023-tokyo-q62.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/tohan/2023-tokyo-q62.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "主な医薬品とその作用の出題時点の制度・数値の参照資料",
+      "source": "https://www.hokeniryo.metro.tokyo.lg.jp/anzen/iyaku/tourokushiken/r5shiken"
+    }
+  ]
+}
