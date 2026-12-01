@@ -1,0 +1,168 @@
+{
+  "question_id": "haiden-seigyo3-2023-late-gakka-009",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、はめあい方式には、「すきまばめ」、「中間ばめ」及び「しまりばめ」の3種類がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "はめあいの種類について、記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。はめあいの種類。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、はめあい方式には、すきまばめ、中間ばめ及びしまりばめの3種類がある。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q9.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q9.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "はめあいの種類について、記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q9.c07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述は、すきまばめ、中間ばめ、しまりばめの3種類があるという内容でした。はめあいは、軸を穴に入れたときの寸法の関係です。軸の方が細く、すき間ができるものがすきまばめです。軸の方が太く、締め付け合うものがしまりばめです。中間ばめでは寸法のばらつきによって、すき間が出る場合と締まる場合があります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q9.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "軸と穴の寸法の関係で、はめあいの種類が決まります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q9.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "名称または識別記号",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9.c07",
+      "kind": "compare",
+      "title": "はめあいの種類",
+      "rows": [
+        [
+          "すきまばめ",
+          "すき間ができる"
+        ],
+        [
+          "中間ばめ",
+          "寸法によりすき間か締め付け"
+        ],
+        [
+          "しまりばめ",
+          "締め付け合う"
+        ]
+      ]
+    }
+  ]
+}
