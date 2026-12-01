@@ -1,0 +1,289 @@
+{
+  "question_id": "tohan-chugoku-shikoku-2025-annual-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kagawa.lg.jp/documents/57776/r7touhanshikenam.pdf#page=1",
+    "answer_url": "https://www.pref.kagawa.lg.jp/documents/57776/r7seitou.pdf"
+  },
+  "original": {
+    "prompt": "医薬品の本質に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医薬品は、人の疾病の診断、治療若しくは予防に使用されること、又は人の身体の構造や機能に影響を及ぼすことを目的とする生命関連製品である。"
+      },
+      {
+        "label_official": "2",
+        "text": "医薬品は、人体にとっては異物（外来物）であるため、必ずしも期待される有益な効果（薬効）のみをもたらすとは限らない。"
+      },
+      {
+        "label_official": "3",
+        "text": "一般用医薬品は、医療用医薬品と比較すれば保健衛生上のリスクは相対的に低いと考えられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "医薬品医療機器等法では、健康被害の発生の可能性がある場合のみ、異物等の混入、変質等がある医薬品を販売等してはならない旨を定めている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医薬品の本質について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。医薬品の本質。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品の本質に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医薬品は、人の疾病の診断、治療若しくは予防に使用されること、又は人の身体の構造や機能に影響を及ぼすことを目的とする生命関連製品である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。医薬品は、人体にとっては異物、外来物、であるため、必ずしも期待される有益な効果、薬効、のみをもたらすとは限らない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一般用医薬品は、医療用医薬品と比較すれば保健衛生上のリスクは相対的に低いと考えられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医薬品医療機器等法では、健康被害の発生の可能性がある場合のみ、異物等の混入、変質等がある医薬品を販売等してはならない旨を定めている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品の本質について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。医薬品医療機器等法では、健康被害の発生の可能性がある場合のみ、異物等の混入、変質等がある医薬品を販売等してはならない旨を定めている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "副作用は、薬を使う目的とは別に起こる好ましくない反応です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、医薬品医療機器等法では、健康被害の発生の可能性がある場合のみ、異物等の混入、変質等がある医薬品を販売等してはならない旨を定めているという内容でした。異物混入や変質のある医薬品は健康被害のおそれの有無にかかわらず販売等が禁止される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、医薬品は、人の疾病の診断、治療若しくは予防に使用されること、又は人の身体の構造や機能に影響を及ぼすことを目的とする生命関連製品であるという内容でした。医薬品は疾病の診断、治療、予防や、身体の構造、機能への作用を目的として使われる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、医薬品は、人体にとっては異物、外来物、であるため、必ずしも期待される有益な効果、薬効、のみをもたらすとは限らないという内容でした。医薬品が人体に及ぼす作用には解明されていない部分もあり、期待する薬効に加え副作用が起こり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、一般用医薬品は、医療用医薬品と比較すれば保健衛生上のリスクは相対的に低いと考えられるという内容でした。一般用医薬品の保健衛生上のリスクは、医療用医薬品に比べて相対的に低いとされる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "異物混入や変質のある医薬品は健康被害のおそれの有無にかかわらず販売等が禁止される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品は、人の疾病の診断、治療若しくは予防に使用されること、又は人の身体の構造や機能に影響を及ぼすことを目的とする生命関連製品である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品は、人体にとっては異物（外来物）であるため、必ずしも期待される有益な効果（薬効）のみをもたらすとは限らない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一般用医薬品は、医療用医薬品と比較すれば保健衛生上のリスクは相対的に低いと考えられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "医薬品医療機器等法では、健康被害の発生の可能性がある場合のみ、異物等の混入、変質等がある医薬品を販売等してはならない旨を定めている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "引用・区切り・範囲などの書式",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.11",
+        "q1.12",
+        "q1.13",
+        "q1.14"
+      ],
+      "kind": "compare",
+      "title": "医薬品の本質",
+      "rows": [
+        [
+          "4番",
+          "異物混入や変質のある医薬品は健康被害のおそれの有無にかかわらず販売等が禁止される"
+        ],
+        [
+          "1番",
+          "医薬品は疾病の診断・治療・予防や、身体の構造・機能への作用を目的として使われる"
+        ],
+        [
+          "2番",
+          "医薬品が人体に及ぼす作用には解明されていない部分もあり"
+        ],
+        [
+          "3番",
+          "一般用医薬品の保健衛生上のリスクは、医療用医薬品に比べて相対的に低いとされる"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.11": 1,
+        "q1.12": 2,
+        "q1.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医薬品の本質の解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ]
+}
