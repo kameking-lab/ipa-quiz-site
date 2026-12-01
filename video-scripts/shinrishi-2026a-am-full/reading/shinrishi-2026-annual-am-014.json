@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、エントレインメントです。",
+      "say": "正解は5番。乳児と養育者の声や動きの時機が合う、エントレインメントです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、声、動き、表情のタイミングが相手に同調する現象。設問の養育者と乳児の応答的なやりとりに合う。",
+      "say": "5番はエントレインメントです。例えば赤ちゃんが声を出したとき、世話をする人がその声に合わせてにっこりします。互いの反応のタイミングがそろいます。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、他者と同じ対象に注意を向け、その共有を理解すること。乳児と養育者の時間的な同調全般とは異なります。",
+      "say": "1番は共同注意です。相手と一緒に、同じ物へ注意を向けることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、他者の情動が自分にも伝わる現象。声や身体の動きが互いに同調する相互作用全体を指す語ではありません。",
+      "say": "2番は情動伝染です。他の人の気持ちが自分にも移ったように感じることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、曖昧な場面で養育者の表情などを手掛かりに行動を決めること。生後間もない同調的応答とは異なります。",
+      "say": "3番は社会的参照です。よく分からない場面で、大人の表情を見てどうするか決めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、乳児に向けた高い声や抑揚の大きい話し方。相互に声や動きを合わせる現象全体とは区別する。",
+      "say": "4番はマザリーズです。乳児に向けた、声が高めで抑揚の大きい話し方です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エントレインメントは、乳児と養育者が動きや発声のリズムを同調させる相互作用を指します。",
+      "say": "赤ちゃんと世話をする人は、声や身ぶり、表情で、互いの反応に合わせることがあります。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "共同注意",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "情動伝染",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "社会的参照",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "マザリーズ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -211,6 +211,37 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "乳児と大人のやり取り",
+      "rows": [
+        [
+          "エントレインメント",
+          "声や動きのタイミングを合わせる"
+        ],
+        [
+          "共同注意",
+          "同じ物へ注意を向ける"
+        ],
+        [
+          "社会的参照",
+          "相手の表情を行動の手がかりにする"
+        ],
+        [
+          "マザリーズ",
+          "高めで抑揚の大きい声で話す"
+        ]
+      ]
     }
   ]
 }

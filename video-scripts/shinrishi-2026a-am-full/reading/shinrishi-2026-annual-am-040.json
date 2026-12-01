@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、全ての研究対象者に参加を拒否する機会を保障するです。",
+      "say": "正解は4番。すべての研究対象者に、参加を拒める機会を保障します。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、研究情報を適切に知らせ、データ利用等を拒否できる機会を保障する。倫理審査など他の適用要件も満たす必要がある。",
+      "say": "4番は、対象者が参加を拒否できるようにすることです。研究情報を知らせ、拒むときの連絡方法などを示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、報酬の有無は研究計画による。参加拒否の保障に代わるものではなく、オプトアウトの成立要件ではありません。",
+      "say": "1番は、希望者に報酬を払うという内容です。報酬の有無は、参加を断れることとは別の条件です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、研究情報の公開は必要だが、個別に全員へ研究結果を開示することとは別です。拒否機会の保障が中核となる。",
+      "say": "2番は、全員へ個別に結果を知らせるという内容です。研究の実施を知らせることと、結果の個別開示は別です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、全員から明示的な書面同意を得るのはオプトインの手続。一定条件下のオプトアウトとは区別する。",
+      "say": "3番は、全員から書面で同意を取る内容です。先に参加する意思を示す、オプトインの手続です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、未成年者の同意手続は能力や研究内容に応じて検討する。全研究で本人、保護者の明示同意を得ることが定義ではありません。",
+      "say": "5番は、未成年者なら本人と保護者の両方から同意を取るという内容です。未成年者への手続は研究によって検討し、拒否の機会の保障とは別です。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オプトアウトでは、研究について必要な情報を示し、対象者が参加を拒否できる機会を保障する。",
+      "say": "オプトアウトでは、研究の内容を知ることができ、望まなければデータを使わないよう申し出られる必要があります。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "希望する研究対象者に報酬を支払う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "全ての研究対象者に研究結果を開示する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "全ての研究対象者から書面による同意を得る。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "全ての研究対象者に参加を拒否する機会を保障する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -209,8 +209,31 @@
       "verdict": "incorrect",
       "judgement_span": "未成年の研究対象者から本人と保護者の同意を得る。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "研究への参加意思の示し方",
+      "rows": [
+        [
+          "オプトイン",
+          "参加前に同意を得る"
+        ],
+        [
+          "オプトアウト",
+          "研究を知らせ、拒否の機会を保障"
+        ]
+      ]
     }
   ]
 }

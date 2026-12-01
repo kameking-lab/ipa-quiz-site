@@ -158,7 +158,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、自己調整学習です。",
+      "say": "正解は4番。目標、方法、結果を自分で確かめて学び方を変える、自己調整学習です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、目標設定、方略の実行、結果のモニタリングと計画修正を自ら行います。エーの週ごとの見直しはその循環を示します。",
+      "say": "4番は自己調整学習です。エーさんはミスを1つ以下と決め、印と検算を使います。小テストのたびに結果を数え、方法を見直しています。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、促進焦点と予防焦点など目標追求の方向を説明する概念。目標設定、実行、評価の循環全体を表す本問とは異なります。",
+      "say": "1番は制御焦点です。目標に近づくとき、成果を得ることと失敗を避けることのどちらを意識するかなどに着目します。",
       "transform_codes": [
         "format"
       ],
@@ -188,7 +188,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、強化がなくても成立し、後に行動に現れる学習。エーは意識的に計画、方略を用いて成果を点検している。",
+      "say": "2番は潜在学習です。学んだことが、その場では表れず、後になって行動に出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -199,7 +199,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自ら規則や関係を見いだす学習。エーの中心は数学的規則の発見ではなく、学習方略の実行と自己評価です。",
+      "say": "3番は発見学習です。学ぶ人が規則や関係を自分で見つける方法です。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、外的報酬等により内発的動機づけが下がる現象。エーには報酬による意欲低下はなく、自発的な学習調整がある。",
+      "say": "5番はアンダーマイニング効果です。外からの報酬によって、自分からやりたいという気持ちが弱まる場合です。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "目標を定め、方略を実行し、結果を自己評価して計画を修正する循環は自己調整学習の特徴です。",
+      "say": "自己調整学習では、自分で目標を決め、方法を試し、結果を見て次の計画を直します。",
       "transform_codes": []
     }
   ],
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "制御焦点",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "潜在学習",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "発見学習",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "アンダーマイニング効果",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -270,6 +270,37 @@
       "literal": "A",
       "meaning": "略号・文字・単位の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "steps",
+      "title": "エーさんが学びを調整する流れ",
+      "rows": [
+        [
+          "目標",
+          "小テストのミスを1つ以下にする"
+        ],
+        [
+          "方法",
+          "注意箇所に印を付け検算する"
+        ],
+        [
+          "評価",
+          "毎週、ミスの数と場所を確認"
+        ],
+        [
+          "見直し",
+          "次の学習計画を修正する"
+        ]
+      ]
     }
   ]
 }

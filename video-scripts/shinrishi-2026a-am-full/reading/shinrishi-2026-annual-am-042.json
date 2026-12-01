@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、興味のある活動の開始です。",
+      "say": "正解は5番。興味のある活動を始めること自体は、行動の機能を表しません。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、活動を始めるという行動の形を示すだけでは機能を特定できない。何を得たり避けたりしたかで機能を評価する。",
+      "say": "5番は、興味のある活動を始めることです。活動を始めたという行動の様子だけでは、なぜ繰り返されるか分かりません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、行動の結果として注目を得て、その行動が維持される機能。叱責も本人にとって注目として働く場合がある。",
+      "say": "1番は、人の注目を得ることです。その行動のあと周りの人が反応すると、行動が続くことがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、物や活動を得ることによって行動が維持される機能。結果として何を獲得しているかを調べる。",
+      "say": "2番は、求めた物を得ることです。欲しいものを受け取れると、その行動を繰り返すきっかけになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、不快な課題や状況がなくなることで行動が維持される機能。逃避、回避による負の強化に相当する。",
+      "say": "3番は、嫌なことを避けることです。行動の結果つらい状況を避けられると、その行動が続きやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、行動そのものが感覚刺激を生み、他者を介さず維持される機能。自動強化として整理される。",
+      "say": "4番は、行動自体から感覚の刺激が生まれることです。他の人の反応がなくても、その刺激で続く場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "行動の機能は、注目や事物の獲得、逃避、回避、感覚刺激など、行動を維持する結果から考える。",
+      "say": "行動の機能は、何をしたかだけでなく、その結果、何を得たり避けたりしたかで考えます。",
       "transform_codes": [
         "format"
       ]
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "他者の注目の獲得",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "要求した事物の獲得",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "嫌な場面や活動の回避",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "感覚・自己刺激の随伴",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -212,8 +212,39 @@
       "verdict": "correct",
       "judgement_span": "興味のある活動の開始",
       "error_span": "興味のある活動の開始",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "行動が続く4つの機能",
+      "rows": [
+        [
+          "注目",
+          "人の反応を得る"
+        ],
+        [
+          "要求",
+          "欲しい物や活動を得る"
+        ],
+        [
+          "回避",
+          "嫌な状況や課題を避ける"
+        ],
+        [
+          "感覚刺激",
+          "行動そのものから刺激が得られる"
+        ]
+      ]
     }
   ]
 }

@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、緩衝仮説です。",
+      "say": "正解は1番。上司の支えが、仕事のストレスの悪い影響を和らげたと見る緩衝仮説です。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、上司の情緒的、情報的支援が、難航する仕事のストレスによる悪影響を和らげたと理解できる。社会的支援の緩衝作用です。",
+      "say": "1番は緩衝仮説です。緩衝には衝撃をやわらげるという意味があります。仕事が難航したとき、上司の助言や支えで、心身への負担がやわらぎました。",
       "transform_codes": [
         "format"
       ],
@@ -203,7 +203,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、異なる集団同士の接触が一定条件で偏見を減らすという仮説。上司の支援で心身の不調が改善した経過とは異なります。",
+      "say": "2番は接触仮説です。異なる集団の人が条件を満たして接すると、偏見が弱まると考えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -211,7 +211,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、感情が判断や情報処理に入り込む仕組みを説明する。上司からの援助によるストレス軽減の説明としては間接的です。",
+      "say": "3番は感情混入モデルです。自分の気分が、考え方や判断に入り込むことを説明します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -219,7 +219,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、他者との比較や心理的距離で自己評価を維持するモデル。事例には比較対象の成功による自己評価の変化は示されない。",
+      "say": "4番は自己評価維持モデルです。他人との比較や、その相手との近さが、自分の評価に影響します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -227,7 +227,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、説得情報を中心的、周辺的な経路で処理するモデル。チーム運営への支援と健康回復が焦点の本例とは異なります。",
+      "say": "5番は精緻化見込みモデルです。説得されるとき、話の中身をよく考える場合と、別の手がかりで判断する場合を分けます。",
       "transform_codes": [
         "format"
       ],
@@ -237,7 +237,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "上司からの情緒的、情報的な支援が、強い職務ストレスの悪影響を和らげており、ソーシャルサポートの緩衝仮説で説明できる。",
+      "say": "緩衝仮説では、家族や上司などの支援が、ストレスから受ける負担を小さくすると考えます。",
       "transform_codes": [
         "format"
       ]
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "接触仮説",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "感情混入モデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "自己評価維持モデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -281,7 +281,7 @@
       "verdict": "incorrect",
       "judgement_span": "精緻化見込みモデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -295,6 +295,33 @@
       "literal": "B",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "steps",
+      "title": "事例における緩衝作用",
+      "rows": [
+        [
+          "負担",
+          "担当の仕事が難航する"
+        ],
+        [
+          "支援",
+          "上司が話を聴き、助言する"
+        ],
+        [
+          "変化",
+          "ストレスが心身に与える影響がやわらぐ"
+        ]
+      ]
     }
   ]
 }

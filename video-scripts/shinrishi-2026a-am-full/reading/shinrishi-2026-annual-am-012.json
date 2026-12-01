@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、大脳基底核です。",
+      "say": "正解は5番。不要な動きを抑え、筋肉の緊張を調節する大脳基底核です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、運動の選択と抑制、筋緊張の調節に関わる。黒質線条体系のドパミン遮断は錐体外路症状に関係する。",
+      "say": "5番は大脳基底核です。自分で意識していない動きを抑えるなどの調節を担います。抗精神病薬でこの回路の信号が変わると、動きの症状が出る場合があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、呼吸、循環や覚醒など生命維持に重要な領域。運動調整に関与するが、本問の錐体外路症状の中心ではありません。",
+      "say": "1番は脳幹です。呼吸や目覚めなど、生命の維持に欠かせない働きをします。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、情動や動機づけ、注意などに関わる皮質領域。筋緊張と不随意運動の調整を中心に問う本問とは異なります。",
+      "say": "2番は帯状回です。物事に注意を向けることや、気持ちや意欲に関係します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、内受容感覚や情動、味覚などに関わる。抗精神病薬による運動症状の主要な回路は大脳基底核です。",
+      "say": "3番は島皮質です。体の内側の感覚や味などを感じ取る働きに関係します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、知覚、思考、随意運動などを担う広い領域。選択肢では運動選択、抑制に関わる大脳基底核がより適切。",
+      "say": "4番は大脳皮質です。考える、感じる、自分の意思で動かすなど、広い役割があります。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大脳基底核は運動の調整に関わり、ドーパミン系への薬物作用による錐体外路症状とも関係する。",
+      "say": "大脳基底核は、動きが滑らかになるよう、必要な動きを選び、不要な動きを抑えます。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "脳幹",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "帯状回",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "島皮質",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "大脳皮質",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -213,6 +213,37 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "脳の領域と働きの例",
+      "rows": [
+        [
+          "大脳基底核",
+          "動きを選び、不要な動きを抑える"
+        ],
+        [
+          "脳幹",
+          "呼吸などの生命維持"
+        ],
+        [
+          "帯状回・島皮質",
+          "注意や感情、体の内側の感覚など"
+        ],
+        [
+          "大脳皮質",
+          "知覚、思考、随意運動など"
+        ]
+      ]
     }
   ]
 }

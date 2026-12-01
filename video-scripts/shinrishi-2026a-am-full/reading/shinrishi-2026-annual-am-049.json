@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、面接者自身の表情や声のトーンに配慮し、中立的に聞くです。",
+      "say": "正解は2番。表情や声の調子に気をつけ、どんな答えも中立に聴きます。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、表情や声の調子で特定の答えを期待していると伝わらないようにする。中立性は供述への暗示を減らす。",
+      "say": "2番は、表情や声の調子を中立にすることです。面接者が特定の答えを喜ぶような反応をすると、子どもが合わせて答えるおそれがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、選択肢を示すと、体験していない内容を選ばせるおそれがある。まず自由報告を促し、誘導を避ける。",
+      "say": "1番は、いくつかの答えから選ばせる方法です。選択肢が、実際に体験していないことを答える手がかりになる場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、理由を求める質問は推測や自己非難を招き得る。経験した出来事を具体的に語ってもらう問いを優先する。",
+      "say": "3番は、なぜ起きたかを尋ねる方法です。理由を推測させるより、見たことや聞いたことを具体的に話してもらいます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、沈黙は思い出し言語化する時間にもなる。すぐに質問を重ねると自由な報告を妨げるため待つことが重要。",
+      "say": "4番は、沈黙したら別の質問をする方法です。考えて言葉にする時間を取れるよう、すぐに質問を重ねずに待ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "司法面接では誘導や評価的な反応を避け、中立的な態度で子ども自身の記憶に基づく語りを支える。",
+      "say": "子どもの司法面接では、答えを誘導せず、自分が体験したことを自分の言葉で話せるようにします。",
       "transform_codes": []
     }
   ],
@@ -154,7 +154,7 @@
       "verdict": "incorrect",
       "judgement_span": "答えやすいように、複数の選択肢を提示して選ばせる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "面接者自身の表情や声のトーンに配慮し、中立的に聞く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "出来事の背景を理解するために、「なぜそうなったか」を尋ねる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -178,8 +178,34 @@
       "verdict": "incorrect",
       "judgement_span": "沈黙が生じた場合、別の質問をして会話が途切れないようにする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "子どもが自分の言葉で話せる面接",
+      "rows": [
+        [
+          "尋ねる",
+          "体験を自由に話せる質問"
+        ],
+        [
+          "聴く",
+          "表情や声の調子を中立に保つ"
+        ],
+        [
+          "待つ",
+          "思い出し、言葉にする時間を取る"
+        ]
+      ]
     }
   ]
 }

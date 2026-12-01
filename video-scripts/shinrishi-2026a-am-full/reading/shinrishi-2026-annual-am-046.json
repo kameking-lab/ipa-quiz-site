@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、効果量です。",
+      "say": "正解は1番。ディーで示す、平均の差の大きさを表す効果量です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディーイコール1.359は標準化された平均差を表す効果量です。検定統計量ティーや有意確率ピーとは別に差の大きさを示します。",
+      "say": "1番は効果量です。ディーの1.359が、比べた平均がどのくらい離れているかを、尺度をそろえて示しています。",
       "transform_codes": [
         "formula",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、相関係数は通常アールなどで示される。ここにあるディーは平均差の効果量で、二変数の相関係数ではありません。",
+      "say": "2番は相関係数です。二つの値が一緒に変わる度合いで、通常アールなどで示します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、標準偏差はデータの散らばりを表します。効果量の計算に使われ得るが、記載された値から直接示されてはいない。",
+      "say": "3番は標準偏差です。測った値の散らばりを表す値で、この記載には直接示されていません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ピーイコール0.013は観測結果に対応する有意確率。判定基準として事前に設定する有意水準アルファとは異なります。",
+      "say": "4番は有意水準です。判断に使う基準を事前に決めた値です。ピーの0.013は、検定の結果として得た値です。",
       "transform_codes": [
         "formula",
         "label",
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記載されたディーは標準化された平均差の効果量を表します。",
+      "say": "検定の結果は、検定に使う値、確率の値、差の大きさの値を区別して読みます。",
       "transform_codes": [
         "label"
       ]
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "効果量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "相関係数",
       "error_span": "相関係数",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "標準偏差",
       "error_span": "標準偏差",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -236,6 +236,32 @@
       "literal": "α",
       "meaning": "略号・文字・単位の読み",
       "reading": "アルファ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "t検定の結果を読む",
+      "rows": [
+        [
+          "t(133)＝2.788",
+          "検定統計量。括弧内は自由度"
+        ],
+        [
+          "p＝.013",
+          "検定の結果として得た確率"
+        ],
+        [
+          "d＝1.359",
+          "平均の差の大きさを示す効果量"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、係留と調整ヒューリスティックです。",
+      "say": "正解は3番。最初の数値を基準に推定を直す、係留と調整ヒューリスティックです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、初期値を係留点として推定値を調整する方略。調整が不十分だと最終判断が初期値に引き寄せられる。",
+      "say": "3番は係留と調整です。係留は船をつなぎ止めるという意味です。初めに示された値段を基準にすると、次の値段を高いか安いか判断するときにも影響します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、知っている対象を知らない対象より選びやすい方略。最初に示された数値を基準にする方略とは異なります。",
+      "say": "1番は再認です。名前を知っているものを、知らないものより選びやすい判断です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、典型例との類似性に基づいて確率などを判断する方略。数値を起点に修正する過程とは異なります。",
+      "say": "2番は代表性です。典型的な例に似ているほど、その仲間だと思いやすい判断です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、思い出しやすい事例ほど頻度や確率を高く見積もる方略。初期数値への依存を指すものではありません。",
+      "say": "4番は利用可能性です。思い出しやすい出来事を、よく起きると判断しやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、出来事の過程を想像しやすいかどうかで判断する方略。数値の係留と調整とは判断の手掛かりが異なります。",
+      "say": "5番はシミュレーションです。出来事が起きる様子を頭の中で描きやすいかを手がかりにします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最初の値を係留点としてそこから調整する判断方略が、係留と調整ヒューリスティックです。",
+      "say": "係留と調整では、最初の数字に引きずられ、見積りを十分に修正できないことがあります。",
       "transform_codes": []
     }
   ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "再認ヒューリスティック",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "代表性ヒューリスティック",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "利用可能性ヒューリスティック",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,8 +208,39 @@
       "verdict": "incorrect",
       "judgement_span": "シミュレーション・ヒューリスティック",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "判断の近道に使う手がかり",
+      "rows": [
+        [
+          "係留と調整",
+          "最初の数字"
+        ],
+        [
+          "再認・代表性",
+          "見覚えや典型例との似方"
+        ],
+        [
+          "利用可能性",
+          "思い出しやすさ"
+        ],
+        [
+          "シミュレーション",
+          "想像しやすさ"
+        ]
+      ]
     }
   ]
 }

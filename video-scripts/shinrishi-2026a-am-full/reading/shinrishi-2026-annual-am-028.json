@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、学びの多様化学校、不登校特例校、です。",
+      "say": "正解は5番。不登校の実態に合わせて教育課程を編成できる、学びの多様化学校です。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、文部科学大臣の指定により、不登校児童生徒に配慮した特別の教育課程を編成できる学校です。",
+      "say": "5番は学びの多様化学校です。教育課程とは、授業や学習をどう組み立てるかの計画です。文部科学大臣の指定を受け、児童生徒の状況に応じて組めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、通常の学級に在籍する障害のある児童生徒が、特性に応じた特別の指導を受ける場。不登校対応の学校制度とは異なります。",
+      "say": "1番は通級指導教室です。通常の学級に在籍しながら、障害などに応じた指導を受ける場所です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、障害に応じた教育を行う学校。不登校の実態に配慮した特別の教育課程を指定により実施する制度とは異なります。",
+      "say": "2番は特別支援学校です。障害のある子どもが、状態に応じた教育を受けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、不登校児童生徒の相談や学習等を支える施設。学校として特別の教育課程を編成する制度とは区別する。",
+      "say": "3番は教育支援センターです。不登校の児童生徒の学習や相談を支えますが、ここで問う学校とは制度が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、教育上の悩みへの相談、助言等を担う機関。設問の特別な教育課程を実施する学校の名称ではありません。",
+      "say": "4番は教育相談センターです。学校生活などの悩みを相談し、助言を受ける場所です。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学びの多様化学校は、不登校の児童生徒の実態に配慮した特別の教育課程を編成できる学校です。",
+      "say": "学びの多様化学校では、学校として指定を受け、不登校の児童生徒に合う特別な学びの計画を作れます。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "通級指導教室",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "特別支援学校",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "教育支援センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "教育相談センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -213,6 +213,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "学校と相談の場",
+      "rows": [
+        [
+          "学びの多様化学校",
+          "指定により特別な教育課程を作れる"
+        ],
+        [
+          "教育支援センター",
+          "不登校の児童生徒の学習や相談を支援"
+        ],
+        [
+          "通級指導教室",
+          "通常の学級に在籍しながら利用"
+        ]
+      ]
     }
   ]
 }

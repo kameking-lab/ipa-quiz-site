@@ -204,7 +204,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、片頭痛です。",
+      "say": "正解は2番。片側が脈打つように痛み、吐き気を伴う片頭痛です。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、片側の拍動性頭痛と悪心は片頭痛に典型的。神経学的検査が正常でも起こり得るため、医療的評価を続ける。",
+      "say": "2番は片頭痛です。エーさんは右のこめかみが脈を打つように痛くなり、吐き気もあります。神経の検査で異常がない場合も起こります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -222,7 +222,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、集中困難や不眠は共通するが、片側性、拍動性の頭痛と吐き気が中心。うつ病の中核症状だけでは説明できない。",
+      "say": "1番はうつ病です。集中しにくいことや眠れないことは重なりますが、この事例では頭痛の性質に注目します。",
       "transform_codes": [
         "format"
       ],
@@ -232,7 +232,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、眼窩周囲の激痛と流涙、鼻汁等を特徴とし、一定期間に反復する。エーの拍動性側頭痛と悪心とは典型像が異なります。",
+      "say": "3番は群発頭痛です。目の周りの強い痛みが一定の時期に繰り返し、涙や鼻水を伴うことがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -243,7 +243,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、通常は両側性の締め付けるような痛みで、強い悪心を伴いにくい。エーの片側拍動性の強い痛みとは合いにくい。",
+      "say": "4番は緊張型頭痛です。頭の両側を締め付けるような痛みが典型です。",
       "transform_codes": [
         "label"
       ],
@@ -253,7 +253,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、多領域への過剰な心配が持続する疾患。エーの不安は頭痛による業務への影響に関連し、頭痛の性状の説明にはならない。",
+      "say": "5番は全般不安症です。いくつものことを強く心配する状態が続きます。事例の心配は、頭痛の仕事への影響に結び付いています。",
       "transform_codes": [
         "label"
       ],
@@ -263,7 +263,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "片側の拍動性頭痛と吐き気、反復する発作という特徴は片頭痛に対応する。",
+      "say": "頭痛の種類を考えるときは、痛む場所、痛み方、吐き気や涙など一緒に出る症状を確認します。",
       "transform_codes": []
     }
   ],
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "うつ病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -289,7 +289,7 @@
       "verdict": "incorrect",
       "judgement_span": "群発頭痛",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -297,7 +297,7 @@
       "verdict": "incorrect",
       "judgement_span": "緊張型頭痛",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s24"
     },
     {
@@ -314,6 +314,33 @@
       "literal": "A",
       "meaning": "略号・文字・単位の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25"
+      ],
+      "kind": "compare",
+      "title": "頭痛を区別する症状",
+      "rows": [
+        [
+          "片頭痛",
+          "片側で脈打つ痛み、吐き気"
+        ],
+        [
+          "群発頭痛",
+          "眼の周りの強い痛み、涙など"
+        ],
+        [
+          "緊張型頭痛",
+          "両側を締め付けるような痛み"
+        ]
+      ]
     }
   ]
 }

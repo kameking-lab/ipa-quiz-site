@@ -175,7 +175,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、シングルケース実験デザインです。",
+      "say": "正解は5番。同じ学級で、対応を変える前と変えた後を比べるシングルケース実験デザインです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、同じ対象を繰り返し測り、ベースラインと介入期を比較する。今回はエービー型であり、因果の断定には限界もある。",
+      "say": "5番はシングルケース実験デザインです。同じ学級で、先生の対応を変える前後の私語を繰り返し数えました。違いを調べられますが、それだけで原因を断定はできません。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、日常生活中の経験をその都度報告してもらう測定法。教師の対応を変えて前後の行動を比べる実験計画とは異なります。",
+      "say": "1番は経験サンプリング法です。生活中の経験を、その時々で報告してもらいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -203,7 +203,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対象者等を条件へ無作為に割り付けて比較する。事例は一つの学級の時系列比較で、無作為割付けは示されない。",
+      "say": "2番はランダム化比較試験です。対象を無作為に別々の条件へ振り分けて比較します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -211,7 +211,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、結果の有無で群を分け過去の要因を比較する研究。叱責を控える操作を行い経過を観察する本例とは異なります。",
+      "say": "3番はケースコントロール研究です。ある結果が出た人と出なかった人で、過去の条件を比較します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -219,7 +219,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、基礎研究の知見を実践へ橋渡しする研究の総称。一学級の介入前後を測る具体的デザインの名称ではありません。",
+      "say": "4番はトランスレーショナル研究です。基礎研究で分かったことを、実践に生かす橋渡しをします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -227,7 +227,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ学級で介入前後の行動を継続測定し、働きかけの効果を検討する方法はシングルケース実験デザインに当たります。",
+      "say": "シングルケース実験では、同じ対象を繰り返し測り、働きかけを変えた時期と、その前を比べます。",
       "transform_codes": []
     }
   ],
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "経験サンプリング法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランダム化比較試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "ケースコントロール研究",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "トランスレーショナル研究",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -288,6 +288,33 @@
       "literal": "AB",
       "meaning": "略号・文字・単位の読み",
       "reading": "エービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "steps",
+      "title": "同じ学級の前後を比べる",
+      "rows": [
+        [
+          "介入前",
+          "通常の対応で私語を繰り返し記録"
+        ],
+        [
+          "介入後",
+          "対応を変えて同じように記録"
+        ],
+        [
+          "比較",
+          "前後の私語の変化を見る"
+        ]
+      ]
     }
   ]
 }

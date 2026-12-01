@@ -194,7 +194,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、軽度認知障害です。",
+      "say": "正解は2番。物忘れなどが増えても、日常生活の自立は保たれる軽度認知障害です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、記憶等の低下はある一方、服薬、金銭管理の自立が保たれている。認知症に至らない認知低下という理解に合う。",
+      "say": "2番は軽度認知障害です。エーさんは物忘れや段取りの難しさを示しますが、服薬やお金の管理は自分で行っています。",
       "transform_codes": [
         "format"
       ],
@@ -214,7 +214,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、興味低下はみられるが、睡眠、食欲は保たれ、記憶と段取りの低下が目立つ。気分症状だけで判断せず認知機能を評価する。",
+      "say": "1番はうつ病です。興味の低下はありますが、食欲と眠りは保たれ、記憶と段取りの変化が目立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -224,7 +224,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、慢性的な抑うつ気分を長期間認めることが中心。半年の興味低下と物忘れだけでは必要な経過を支持しない。",
+      "say": "3番は持続性抑うつ障害です。落ち込んだ気分が長く続くことが中心です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -232,7 +232,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、初期から脱抑制、常同行動、共感性低下等が目立つことがある。エーにはその特徴より軽い認知低下と自立保持が示される。",
+      "say": "4番は前頭側頭型認知症です。早くから衝動を抑えにくい、同じ行動を繰り返すなどの変化が出る場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、認知の変動、具体的な幻視、パーキンソニズム等が手掛かり。事例にはこれらの特徴は示されていない。",
+      "say": "5番はレヴィ小体型認知症です。実際にはない物が見える、認知機能の状態が変動するなどの特徴が手がかりです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -250,7 +250,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "認知機能の低下を自覚する一方で、服薬や金銭管理など日常生活の自立はおおむね保たれており、軽度認知障害に対応する。",
+      "say": "記憶などが落ちているかに加え、薬やお金の管理を自分で続けられるかを確認します。",
       "transform_codes": []
     }
   ],
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "うつ病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "correct",
       "judgement_span": "軽度認知障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "持続性抑うつ障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -284,7 +284,7 @@
       "verdict": "incorrect",
       "judgement_span": "前頭側頭型認知症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -292,7 +292,7 @@
       "verdict": "incorrect",
       "judgement_span": "レヴィ小体型認知症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     }
   ],
@@ -306,6 +306,33 @@
       "literal": "B",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "table",
+      "title": "軽度認知障害を考える手がかり",
+      "rows": [
+        [
+          "変化",
+          "物忘れや段取りの困難"
+        ],
+        [
+          "保たれていること",
+          "薬や金銭の管理"
+        ],
+        [
+          "評価",
+          "本人の認知と日常生活を両方見る"
+        ]
+      ]
     }
   ]
 }

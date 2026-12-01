@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1],choices[2]",
-      "say": "正解は1番、クレヨン等で彩色する。そして、2番、人や動物を描き入れるです。",
+      "say": "正解は1番と2番。クレヨンなどで色を塗り、風景に人や動物を描きます。",
       "transform_codes": [
         "label"
       ]
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、所定のアイテムや付加物を描いた後、被検査者が彩色する。色彩も表現の一部として扱い、機械的に意味付けしない。",
+      "say": "1番は、クレヨンなどで色を付けることです。検査を受ける人が、描き終わった風景に色を塗ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、検査者から提示されるアイテムには人や動物が含まれ、被検査者が風景に配置して描く。",
+      "say": "2番は、人や動物を描くことです。検査者から示された物や生き物を、受ける人が一つの風景に描き入れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、用紙に枠を描いて提示するのは検査者の役割。被検査者が最初に自由な枠を決める手続ではありません。",
+      "say": "3番は、画用紙に枠を描くことです。枠を描いて用紙を渡すのは、検査をする側です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アイテムは検査者が定められた順に提示する。被検査者が初めから描画順序を自由に選ぶ方法ではありません。",
+      "say": "4番は、描く順を決めることです。検査者が決められた順に、描く項目を伝えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、川や山などの所定のアイテムを検査者が提示する。被検査者による自由な追加は基本アイテムの描画後に行います。",
+      "say": "5番は、最初に描く物を選ぶことです。まず検査者から項目を聞き、あとで必要なら自由に描き加えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風景構成法では検査者が枠や描画の順序を設定し、被検査者が人や動物などを描き、彩色を行います。",
+      "say": "風景構成法では、検査する側が枠を用意して描く項目を示し、受ける人が風景を描いて色を付けます。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "クレヨン等で彩色する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "人や動物を描き入れる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "画用紙にサインペンで枠を書く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "構成するアイテムを描く順番を決める。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,8 +209,35 @@
       "verdict": "incorrect",
       "judgement_span": "開始時に風景を構成するアイテムを選ぶ。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "風景構成法で誰が何をするか",
+      "rows": [
+        [
+          "準備",
+          "検査者が用紙に枠を描く"
+        ],
+        [
+          "描画",
+          "検査者が項目を伝え、被検査者が描く"
+        ],
+        [
+          "彩色",
+          "被検査者が色を塗る"
+        ]
+      ]
     }
   ]
 }

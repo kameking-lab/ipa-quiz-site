@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、あいまいな喪失です。",
+      "say": "正解は4番。家族が目の前にいても、以前のその人を失ったと感じる、あいまいな喪失です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、身体的存在と心理的存在が一致せず、喪失を確定しにくい状態。本例は身体的存在、心理的不在に当たります。",
+      "say": "4番は、あいまいな喪失です。家族は今も目の前にいますが、以前と同じように心が通じなくなったと感じます。そこにいることと、失った感覚が重なる例です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、死別などが予想される段階で生じる悲嘆。生存する人の心理的な不在をいう概念とは異なります。",
+      "say": "1番は予期悲嘆です。亡くなることなどを予想して、別れの前から悲しむことです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、喪失後の悲嘆が長期に強く持続し生活を妨げる状態。喪失自体のあいまいさを指す概念ではありません。",
+      "say": "2番は複雑性悲嘆です。大切な人を失ったあとの強い悲しみが長く続き、暮らしを妨げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、人や物など外界の対象を失うこと。身体的には存在する家族との心理的な断絶を十分には表さない。",
+      "say": "3番は外的対象喪失です。人や物など、自分の外にある対象を失うことです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、社会的に喪失や悲嘆を認められにくい状態。周囲の承認の問題と、本人の心理的不在とは区別する。",
+      "say": "5番は公認されない悲嘆です。悲しみを周りに分かってもらえず、公に悲しみにくいときに使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "身体はそこにあっても従来の心理的なつながりを感じられない喪失は、あいまいな喪失の一類型に当たります。",
+      "say": "何を失ったかがはっきりせず、心の区切りをつけにくい喪失を、あいまいな喪失と呼びます。",
       "transform_codes": []
     }
   ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "予期悲嘆",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "複雑性悲嘆",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "外的対象喪失",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "公認されない悲嘆",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -226,6 +226,37 @@
       "literal": "Boss",
       "meaning": "略号・文字・単位の読み",
       "reading": "ボス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "喪失や悲嘆の違い",
+      "rows": [
+        [
+          "あいまいな喪失",
+          "何を失ったかを確定しにくい"
+        ],
+        [
+          "予期悲嘆",
+          "別れが起きる前から悲しむ"
+        ],
+        [
+          "複雑性悲嘆",
+          "喪失後の悲しみが長く生活を妨げる"
+        ],
+        [
+          "公認されない悲嘆",
+          "悲しみが周りに認められにくい"
+        ]
+      ]
     }
   ]
 }

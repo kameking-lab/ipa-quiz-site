@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1],choices[4]",
-      "say": "正解は1番、課題。そして、4番、目的です。",
+      "say": "正解は1番と4番。取り組む課題と、支援で達成する目的です。",
       "transform_codes": [
         "label"
       ]
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、治療目標に向けて何に取り組むかという課題への合意は作業同盟の要素。活動の意味を双方が理解することが大切。",
+      "say": "1番は課題です。目的を達成するために、相談者と支援者が何をするか合意します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、支援によって何を達成したいかという目標、目的への合意は作業同盟の要素。支援者だけが目標を決めるものではありません。",
+      "say": "4番は目的です。相談でどんな状態を目指すかについて、双方の理解をそろえます。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、面接時間は契約、枠組みの重要事項だが、ボーディンの三要素である目標、課題、情緒的絆の名称ではありません。",
+      "say": "2番は時間です。面接の条件として決めますが、ボーディンの作業同盟の三要素とは別です。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、面接場所は支援の枠組みに関わる条件。作業同盟の三要素としての合意対象は目標と課題です。",
+      "say": "3番は場所です。安心して相談する条件になりますが、ここでいう合意の二つの対象には入りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、料金の説明と合意は面接契約に必要だが、ボーディンが示す作業同盟の三構成要素に料金自体は含まれません。",
+      "say": "5番は料金です。面接契約で説明すべき事項で、目的や課題への合意とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業同盟は、目標についての合意、課題についての合意、情緒的な絆から構成される。",
+      "say": "作業同盟は、何を目指し、何に取り組むかを話し合い、信頼関係を作ることです。",
       "transform_codes": []
     }
   ],
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "課題",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "場所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "目的",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "料金",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -241,6 +241,33 @@
       "literal": "Bordin",
       "meaning": "略号・文字・単位の読み",
       "reading": "ボーディン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "ボーディンの作業同盟",
+      "rows": [
+        [
+          "目的",
+          "何を達成するかの合意"
+        ],
+        [
+          "課題",
+          "何に取り組むかの合意"
+        ],
+        [
+          "情緒的な絆",
+          "支援者と相談者の信頼関係"
+        ]
+      ]
     }
   ]
 }

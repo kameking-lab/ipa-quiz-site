@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エーに、主治医と相談して再休職の手続をとるように勧めるです。",
+      "say": "正解は2番。不眠が戻った時点で、再休職の手続を勧める対応です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、不眠の再出現だけで再休職へ結論付けるのは早い。主治医との連携、症状、業務、支援実施状況の評価を先に行います。",
+      "say": "2番は、主治医と相談して再休職の手続へ進むよう勧める案です。不眠が戻った段階で決めず、症状や業務を確認し、必要なら主治医とも連携します。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、復帰後の負荷と実際の能力の釣り合いを把握するために必要。本人の了解や情報共有範囲に配慮して確認する。",
+      "say": "1番は、上司に勤務状況や仕事の様子を聞く案です。本人の了解を得るなどして、負担とできる仕事が釣り合うかを確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、同僚の負担は支援の継続可能性と職場環境に関わる。エーへの配慮と併せてチーム全体の状況を確認する意義がある。",
+      "say": "3番は、同僚の負担を聞く案です。支援を続けられるよう、職場のチームの状況も把握します。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、残業禁止だけでなく業務量、内容等の計画が実行されているか確認する。再不調の背景と調整点を把握できる。",
+      "say": "4番は、復帰の計画が実際に守られているか確認する案です。時間外労働をしていないかだけでなく、仕事量などを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -218,7 +218,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、本人の病状理解や主治医の見通しを確認し、医療と職場支援の整合性を検討する。必要な連携への手掛かりとなる。",
+      "say": "5番は、主治医の見通しを本人がどう聞いているか尋ねる案です。本人の理解を確認し、医療側との連携に生かします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -226,7 +226,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不眠が再び出た段階では、勤務状況や支援プラン、病状を確認する必要がある。",
+      "say": "職場復帰のあとに症状が戻ったら、すぐに結論を出さず、体調と実際の働き方を一緒に確認します。",
       "transform_codes": []
     }
   ],
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂに、Ａの勤務状況や業務遂行能力について尋ねる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "correct",
       "judgement_span": "Ａに、主治医と相談して再休職の手続をとるように勧める。",
       "error_span": "Ａに、主治医と相談して再休職の手続をとるように勧める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂに、職場の同僚に過度な負担がかかっていないかを尋ねる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂに、職場復帰支援プランが計画通りに実施されているかを確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａに、病状や今後の見通しについて、主治医からどのように聞いているかを尋ねる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -287,6 +287,33 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "steps",
+      "title": "復職後に不眠が戻ったとき",
+      "rows": [
+        [
+          "本人",
+          "症状と主治医から聞いた見通しを確認"
+        ],
+        [
+          "職場",
+          "勤務状況と復帰計画の実施状況を確認"
+        ],
+        [
+          "調整",
+          "本人の状況と職場の負担を踏まえて対応"
+        ]
+      ]
     }
   ]
 }

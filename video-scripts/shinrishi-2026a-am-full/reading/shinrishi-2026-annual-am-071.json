@@ -184,7 +184,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、軽度知的発達症です。",
+      "say": "正解は2番。学習と生活上の判断に幅広い困難があるため、軽度知的発達症を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、知的機能と適応機能の広い困難が示唆される。運動面の強みも踏まえ、検査と生活情報を合わせて評価する。",
+      "say": "2番は軽度知的発達症です。エーさんは全科目に難しさがあり、お金の貸し借りでも不利益に気づきませんでした。運動など得意なことも含め、検査と日常の情報で評価します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -202,7 +202,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、読み書き計算等の特定領域の困難が中心。エーは全科目の学業、身支度、金銭判断に広く困難がある。",
+      "say": "1番は限局性学習症です。読み書きや計算など、特定の学習に主な難しさが出ます。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脳損傷等による後天的な認知障害。エーには発症契機となる損傷等がなく、小学生からの広範な困難がある。",
+      "say": "3番は高次脳機能障害です。けがや病気で脳が傷ついたあとに起きる認知の困難です。",
       "transform_codes": [
         "label"
       ],
@@ -222,7 +222,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、不注意等でミスや遅刻は生じ得るが、全般的な学習理解と金銭判断の困難を含めた評価が必要です。",
+      "say": "4番は注意欠如多動症です。不注意は遅刻などに関係しますが、この事例の困難は幅広い学習と生活の判断に見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -230,7 +230,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、社会的コミュニケーションの困難と限定、反復的行動が重要。エーにはそれらより広範な知的、適応上の困難が示される。",
+      "say": "5番は自閉スペクトラム症です。人とのやり取りの特徴と、限られた興味や反復などが手がかりです。",
       "transform_codes": [
         "format",
         "label"
@@ -241,7 +241,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学習全般の困難に加えて日常の判断や社会的適応にも課題がみられ、特定領域だけの学習症より軽度知的発達症に対応する。",
+      "say": "知的発達症を考えるときは、学校の成績とともに、身支度や金銭管理など生活での判断を見ます。",
       "transform_codes": []
     }
   ],
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "限局性学習症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "高次脳機能障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "注意欠如多動症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -283,7 +283,7 @@
       "verdict": "incorrect",
       "judgement_span": "自閉スペクトラム症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     }
   ],
@@ -292,6 +292,33 @@
       "literal": "A",
       "meaning": "略号・文字・単位の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "compare",
+      "title": "学習や生活で何を評価するか",
+      "rows": [
+        [
+          "知的発達症",
+          "広い知的機能と日常の適応"
+        ],
+        [
+          "限局性学習症",
+          "読み書きや計算などの特定領域"
+        ],
+        [
+          "高次脳機能障害",
+          "病気やけがの後に生じる認知の困難"
+        ]
+      ]
     }
   ]
 }

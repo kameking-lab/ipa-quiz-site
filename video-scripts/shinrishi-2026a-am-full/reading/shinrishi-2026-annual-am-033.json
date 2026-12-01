@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、全身性エリテマトーデス、エスエルイー、です。",
+      "say": "正解は5番。全身性エリテマトーデスです。",
       "transform_codes": [
         "format",
         "label"
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自己抗体や免疫複合体が関与し、皮膚、関節、腎臓など多臓器に炎症を起こす全身性自己免疫疾患です。",
+      "say": "5番は全身性エリテマトーデスです。自分の体の成分に反応する自己抗体などが関わり、皮膚や関節、腎臓などに炎症が起こります。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、胃内容物の逆流による食道粘膜の炎症。自己の組織に対する免疫反応を主因とする疾患ではありません。",
+      "say": "1番は逆流性食道炎です。胃の中身が食道へ戻り、食道が炎症を起こします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、鉄不足によりヘモグロビン合成が低下する貧血。自己抗体による溶血性貧血とは機序が異なります。",
+      "say": "2番は鉄欠乏性貧血です。赤血球で酸素を運ぶ物質を作るための鉄が不足します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エイチティーティー遺伝子の変化に関連する遺伝性神経変性疾患。免疫が自己組織を攻撃する疾患ではありません。",
+      "say": "3番はハンチントン病です。遺伝子の変化により、神経の働きが徐々に悪くなる病気です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、特定の単一原因を同定できない高血圧で、多因子が関与する。自己免疫疾患には分類されない。",
+      "say": "4番は本態性高血圧症です。一つの原因を特定できない高血圧で、複数の要因が関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全身性エリテマトーデスは、自己免疫の異常により複数の臓器に炎症や障害を生じる疾患です。",
+      "say": "自己免疫疾患では、病原体などから体を守るはずの免疫が、自分の体の成分にも反応します。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "逆流性食道炎",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄欠乏性貧血",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハンチントン病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "本態性高血圧症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "correct",
       "judgement_span": "全身性エリテマトーデス〈SLE〉",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -227,6 +227,37 @@
       "literal": "HTT",
       "meaning": "略号・文字・単位の読み",
       "reading": "エイチティーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "病気の原因を区別する",
+      "rows": [
+        [
+          "SLE",
+          "自分の体に対する免疫反応"
+        ],
+        [
+          "逆流性食道炎",
+          "胃の内容物が食道に戻る"
+        ],
+        [
+          "鉄欠乏性貧血",
+          "鉄不足"
+        ],
+        [
+          "ハンチントン病",
+          "遺伝子の変化"
+        ]
+      ]
     }
   ]
 }

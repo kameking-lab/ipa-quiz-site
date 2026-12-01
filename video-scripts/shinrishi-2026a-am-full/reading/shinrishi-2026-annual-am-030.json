@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、規定日数の年次有給休暇の確実な取得です。",
+      "say": "正解は4番。決められた日数の年次有給休暇を確実に取れるようにすることです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、年10日以上の年休が付与される労働者について、年5日の取得を確保する義務が導入された。",
+      "say": "4番は、年休のうち決められた日数を確実に取るという内容です。年に10日以上の年休が付く人には、使用者が年5日を取らせる義務を負います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、子の看護のための休暇は育児、介護休業法に基づく制度。2018年の働き方改革関連法で導入された措置ではありません。",
+      "say": "1番は子の看護休暇です。子どもの世話のための休暇で、育児・介護休業法に基づきます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地域別最低賃金の決定、改定は最低賃金法の制度。設問の2018年改革による年休確保とは異なります。",
+      "say": "2番は地域別最低賃金の改定手続です。地域ごとの最低額を決める手続で、最低賃金法に基づきます。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ストレスチェックの義務化は2014年の労働安全衛生法改正による。2018年の働き方改革関連法とは時期が異なります。",
+      "say": "3番はストレスチェック制度です。働く人の心の負担を確認する制度で、2014年の労働安全衛生法改正で義務化が定められました。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、パワハラ防止措置の義務化は2019年の労働施策総合推進法改正による。2018年の関連法の内容ではありません。",
+      "say": "5番はパワハラを防ぐ対策です。事業主の義務になった根拠は、2019年の労働施策総合推進法の改正です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "働き方改革関連法では、一定の労働者について年次有給休暇の年5日の確実な取得を図る仕組みが導入された。",
+      "say": "働き方改革関連法による年休の措置では、年10日以上付与される人に、使用者が年5日取得させます。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "子の看護休暇",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域別最低賃金の改定手続",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストレスチェック制度の義務化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "規定日数の年次有給休暇の確実な取得",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -213,8 +213,39 @@
       "verdict": "incorrect",
       "judgement_span": "事業主によるパワーハラスメント防止対策の義務化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "働く人を守る制度",
+      "rows": [
+        [
+          "2018年の働き方改革関連法",
+          "年休10日以上の付与で年5日取得を確保"
+        ],
+        [
+          "子の看護休暇",
+          "育児・介護休業法"
+        ],
+        [
+          "地域別最低賃金",
+          "最低賃金法"
+        ],
+        [
+          "ストレスチェック",
+          "労働安全衛生法"
+        ]
+      ]
     }
   ]
 }

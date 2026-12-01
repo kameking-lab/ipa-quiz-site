@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、キュー分類法です。",
+      "say": "正解は2番。特徴を書いたカードを、自分に当てはまる程度で分けるキュー分類法です。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、記述カードを当てはまりの程度に応じて配置する方法。実際の自己像と理想自己像の比較などにも用います。",
+      "say": "2番はキュー分類法でした。例えば、よく話すなどのカードを、自分に当てはまる群、あまり当てはまらない群といった場所に置きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、カード化した情報を類似性でまとめ構造化する方法。自分への当てはまりを所定の分布に分類する測定ではありません。",
+      "say": "1番はケージェー法です。カードに書いた情報を、内容が似ているもの同士でまとめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、交流分析の自我状態の強さをプロフィール化する方法。特徴カードを所定区分へ配置する方法とは異なります。",
+      "say": "3番はエゴグラムです。交流分析で考えるいくつかの自我状態の強さを図にします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、項目ごとに程度を数段階で回答する方法。カード全体を相対的に分類するキュー分類法とは手続が異なります。",
+      "say": "4番は評定尺度法です。項目ごとに、どのくらい当てはまるかを段階で答えます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、性格を表す自然言語の語彙から特性構造を抽出する立場。カードを自己への適合度で分類する手続ではありません。",
+      "say": "5番は語彙アプローチです。性格を表す言葉を集め、その共通点から性格の特徴を考えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キュー分類法では、人物の特徴を記した項目やカードを、自分への当てはまり方などに沿って分類する。",
+      "say": "キュー分類法は、カードの特徴を互いに比べ、自分への当てはまり方で置き分けます。",
       "transform_codes": [
         "label"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "KJ 法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "Q 分類法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "エゴグラム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "評定尺度法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "語彙アプローチ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -228,6 +228,33 @@
       "literal": "Q",
       "meaning": "略号・文字・単位の読み",
       "reading": "キュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "カードや質問を使う方法",
+      "rows": [
+        [
+          "Q分類法",
+          "カードを当てはまり方で置き分ける"
+        ],
+        [
+          "KJ法",
+          "カードを内容の似方でまとめる"
+        ],
+        [
+          "評定尺度法",
+          "項目ごとに段階で答える"
+        ]
+      ]
     }
   ]
 }

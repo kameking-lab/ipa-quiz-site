@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、エーが座って課題に取り組めているとき、その場で「いいね」と声かけを行うです。",
+      "say": "正解は4番。座って課題に取り組めたときに、その場で肯定的に声をかけます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、既にできている着席、課題遂行に即時の肯定的反応を返し、望ましい行動を強化する。達成可能な行動から増やせる。",
+      "say": "4番は、座って課題をしているときに、いいね、とその場で声をかける支援です。すでにできている行動を見つけ、すぐに認めることで、その行動を増やします。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、離席時に繰り返し注目すると行動を維持する可能性がある。既に注意が効かないため、適切な着席行動への強化を優先する。",
+      "say": "1番は、席を立ったときルールを確認する案です。すでに注意を続けても改善していないので、着席できたときに働きかけます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、課題の分析と家庭連携は有用だが、できなかった内容の伝達だけでは授業中の望ましい行動を増やす支援になりにくい。",
+      "say": "2番は、集中できなかった課題を家庭に知らせる案です。家庭への共有だけでは、その場でよい行動を増やすことにはつながりにくいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、記録は評価に役立つが、授業後の振り返りだけでは行動との時間的間隔が長い。できた直後の働きかけが適する。",
+      "say": "3番は、離席の記録を授業後に振り返る案です。記録は役立ちますが、授業中にできた直後の働きかけとは時間が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、一日中離席しない基準は厳しく、報酬も遅い。短い着席時間など達成可能な基準と即時の強化から始める方が適する。",
+      "say": "5番は、一日離席しなければ下校時に印をもらう案です。基準が高く、行動と結果も時間が離れています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -214,7 +214,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "座って課題に取り組めた直後に肯定的な声掛けを行うことで、望ましい行動を強化する。",
+      "say": "増やしたい行動ができた直後に反応を返すと、何がよかったか本人に伝わりやすくなります。",
       "transform_codes": []
     }
   ],
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａが離席した際には、集団のルールをＡと確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａが集中できなかった課題の内容を記録し、保護者に伝達する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａの離席行動について記録を取り、授業後にＡと一緒に行動を振り返る。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "correct",
       "judgement_span": "Ａが座って課題に取り組めているとき、その場で「いいね」と声かけを行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａと授業中は離席しないよう約束し、離席しなかった日は下校時にスタンプを与える。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -275,6 +275,33 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "steps",
+      "title": "座って取り組む時間を支える",
+      "rows": [
+        [
+          "観察",
+          "座って課題ができる場面を見つける"
+        ],
+        [
+          "声かけ",
+          "できた直後に肯定的に伝える"
+        ],
+        [
+          "継続",
+          "達成しやすい行動を積み重ねる"
+        ]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、慢性閉塞性肺疾患です。",
+      "say": "正解は5番。長い喫煙歴があり、体を動かしたときに息切れする慢性閉塞性肺疾患です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、長期の喫煙等による持続的な気流閉塞があり、労作時息切れを生じる。活動制限や抑うつの併存にも留意する。",
+      "say": "5番は慢性閉塞性肺疾患です。喫煙などで気道や肺が傷むと、息を吐き出しにくくなります。動くと息切れし、抑うつを伴うこともあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、結核菌の感染による疾患で、咳、痰、発熱等を呈する。喫煙を背景とする慢性の気流閉塞を特徴とはしない。",
+      "say": "1番は肺結核です。結核菌の感染で起こり、せきや発熱などが出ます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、気道炎症と変動性の気流制限を特徴とし、喘鳴や発作的呼吸困難を生じる。設問の経過はシーオーピーディーにより合致する。",
+      "say": "2番は気管支ぜんそくです。気道の狭さが変動し、発作的に息苦しくなる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、複数の事柄への過剰な心配が持続する疾患。喫煙歴を背景とした労作時息切れを中心とする身体疾患ではありません。",
+      "say": "3番は全般不安症です。さまざまなことが心配で、強い不安が続く状態です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、過剰な換気により二酸化炭素が低下し、しびれ等が生じる状態。喫煙関連の慢性肺疾患とは機序が異なります。",
+      "say": "4番は過換気症候群です。呼吸をし過ぎて血液の二酸化炭素が減り、手足のしびれなどが起こります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "慢性閉塞性肺疾患は喫煙との関連が強く、労作時呼吸困難を来す。",
+      "say": "慢性閉塞性肺疾患では、空気が通りにくい状態が長く続き、活動と気分の両方に影響する場合があります。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺結核",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "気管支喘息",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "全般不安症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "過換気症候群",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -220,6 +220,33 @@
       "literal": "COPD",
       "meaning": "略号・文字・単位の読み",
       "reading": "シーオーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "息苦しさに関係する状態",
+      "rows": [
+        [
+          "COPD",
+          "喫煙などで空気が通りにくい状態が続く"
+        ],
+        [
+          "気管支ぜんそく",
+          "気道が狭くなる程度が変動する"
+        ],
+        [
+          "過換気",
+          "呼吸をし過ぎ、しびれなどが出る"
+        ]
+      ]
     }
   ]
 }

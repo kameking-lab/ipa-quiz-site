@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、発話語数が増え、文法を扱えるようになるです。",
+      "say": "正解は4番。話す語が増え、言葉を文法に沿って組み合わせることです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、語彙や象徴機能を基盤に、語を組み合わせ文法的に扱う段階が発達する。列挙された過程では最も遅い。",
+      "say": "4番は、発話が増え、文法を扱える段階でした。言葉をいくつも知ったあと、それらを順番やルールに沿って文にまとめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、語彙の急増は一般に幼児期初期にみられる。複数語を組み合わせ文法を使いこなす発達より先行する。",
+      "say": "1番は、語彙が急に増える段階です。覚えた言葉が増えてから、複雑な文の組み立てが発達します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対象を言葉やイメージで表す機能で、幼児期初期に発達する。豊かな文法使用の前提となる。",
+      "say": "2番は象徴機能です。例えば犬を見なくても、犬という言葉で犬を表せる力です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自分、他者、対象を結び付けて理解することで、共同注意などに現れる。文法の発達より早期にみられる。",
+      "say": "3番は三項関係です。自分と相手が、同じ物に注意を向けていると理解します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、母語環境への知覚的調整として乳児期に生じる。語彙急増や文法的発話の発達より早い段階です。",
+      "say": "5番は、母語に使わない音を聞き分けにくくなることです。乳児期に、周りで聞こえる言葉に合わせて変わります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音韻の知覚調整や三項関係、象徴機能などを基盤として語彙が増え、さらに文法を用いた発話が発達する。",
+      "say": "言葉の発達は、音を聞く、注意を共有する、物を言葉で表す、語を文にするという流れで捉えます。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "語彙が急増する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "象徴機能が獲得される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "三項関係の理解ができるようになる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "発話語数が増え、文法を扱えるようになる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -209,8 +209,39 @@
       "verdict": "incorrect",
       "judgement_span": "母語の言葉を聞き分けるのに不要な音素の識別ができなくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "言葉が発達する流れ",
+      "rows": [
+        [
+          "乳児期",
+          "周囲の言葉の音に合った聞き分け"
+        ],
+        [
+          "共同注意",
+          "相手と同じ物に注目"
+        ],
+        [
+          "象徴と語彙",
+          "言葉で物を表し、語を増やす"
+        ],
+        [
+          "文法",
+          "語を組み合わせ文を作る"
+        ]
+      ]
     }
   ]
 }

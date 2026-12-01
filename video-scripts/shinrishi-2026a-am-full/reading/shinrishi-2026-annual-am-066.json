@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、解離性同一症です。",
+      "say": "正解は5番。別の人のように状態が切り替わり、その間の記憶が抜ける解離性同一症です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、同一性の不連続と反復する健忘が特徴。未知の買物記録や面接中の変化の健忘が合致し、身体疾患等も鑑別する。",
+      "say": "5番は解離性同一症です。エーさんは話し方が別人のように変わり、そのときのことを思い出せません。覚えのない買い物の記録もあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、意識や記憶の障害を起こす発作もあり鑑別は必要だが、異なる自己状態への切替えと反復する健忘は解離を示唆する。",
+      "say": "1番はてんかんです。発作で意識や記憶が変わる場合があるので、身体の病気の可能性も確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、重要な自伝的情報の想起困難が中心。本例は健忘だけでなく話し方等の自己状態の不連続も認められる。",
+      "say": "2番は解離性健忘です。自分の体験を思い出せないことが中心で、事例にはそれに加えて自分の状態の切り替わりがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、幻覚、妄想や思考の解体等が中心。本例の記憶の空白と別人のような状態変化だけから統合失調症とは捉えにくい。",
+      "say": "3番は統合失調症です。幻覚や妄想などを確認します。事例では記憶の抜けと自分の状態の変化が目立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -216,7 +216,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、突然の前向性健忘などが一過性に起きる状態。継続的な自己状態の交代とそれに伴う記憶の空白とは異なります。",
+      "say": "4番は一過性全健忘です。突然、新しい出来事を一時的に覚えられなくなるなどの状態です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -224,7 +224,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記憶の空白に加え、別の人格状態のような言動の変化があることから、解離性同一症が最も適合する。",
+      "say": "解離性同一症を考える手がかりは、自分のあり方の不連続と、その間の記憶の空白が重なることです。",
       "transform_codes": []
     }
   ],
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "てんかん",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "解離性健忘",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "一過性全健忘",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -280,6 +280,33 @@
       "literal": "B",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "記憶の空白と併せて見ること",
+      "rows": [
+        [
+          "解離性同一症",
+          "自己の状態の交代と反復する健忘"
+        ],
+        [
+          "解離性健忘",
+          "自分の経験を思い出せないことが中心"
+        ],
+        [
+          "一過性全健忘",
+          "急に記憶できなくなり、一時的に続く"
+        ]
+      ]
     }
   ]
 }

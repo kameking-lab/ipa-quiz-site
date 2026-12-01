@@ -180,7 +180,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、要保護児童対策地域協議会です。",
+      "say": "正解は5番。子どもと養育者への支援を関係機関が話し合う、要保護児童対策地域協議会です。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、要保護、要支援児童等について関係機関が情報共有し支援を調整する。登園、就学が妨げられた母子の継続支援に適する。",
+      "say": "5番は要保護児童対策地域協議会です。母親の不安で登園や就学の準備に支障が出ています。子どもと保護者を支える機関が情報を持ち寄り、次の対応を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、主に高齢者の個別支援と地域の介護課題を検討する場。母子の養育、就学上の問題を扱う本例の中心的協議体とは異なります。",
+      "say": "1番は地域ケア会議です。主に高齢者の支援や地域の介護の課題を扱います。",
       "transform_codes": [
         "format"
       ],
@@ -210,7 +210,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、障害のある子どもの適切な就学先や教育支援等を検討する。エーは年齢相応に発達し、母子の養育支援と連携が中心です。",
+      "say": "2番は教育支援委員会です。障害のある子どもの就学先や教育上の支援を検討するなどの役割があります。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、障害福祉に関する地域の支援体制を協議する場。本例では要支援児童と養育者に関わる機関間調整が優先される。",
+      "say": "3番は自立支援協議会です。地域で障害のある人をどう支えるかなどを話し合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -228,7 +228,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、施設と地域の関係づくり等に用いられる会議。養育上の困難を抱える母子の情報共有、支援調整に特化した場ではありません。",
+      "say": "4番は地域連携推進会議です。施設などと地域の関係づくりなどを図る場です。",
       "transform_codes": [
         "format"
       ],
@@ -238,7 +238,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "子どもと保護者の複合的な支援課題を、保健、福祉、教育などの関係機関で共有し調整する場として要保護児童対策地域協議会が適する。",
+      "say": "養育や就学に困り事が重なるときは、家庭だけに任せず、関係機関が情報を共有して支援します。",
       "transform_codes": [
         "format"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域ケア会議",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "教育支援委員会",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "自立支援協議会",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域連携推進会議",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -301,6 +301,33 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "table",
+      "title": "支援を話し合う場",
+      "rows": [
+        [
+          "要保護児童対策地域協議会",
+          "子どもと養育者の支援を関係機関で調整"
+        ],
+        [
+          "地域ケア会議",
+          "主に高齢者の個別支援と地域課題"
+        ],
+        [
+          "教育支援委員会",
+          "就学や教育上の支援"
+        ]
+      ]
     }
   ]
 }

@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、課題未然防止教育です。",
+      "say": "正解は2番。学校のいじめ防止の方針を全員で学ぶ、課題未然防止教育です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、全ての児童生徒に、いじめの防止に必要な理解や態度を育てる教育。基本方針を学ぶ活動はこの層に当たります。",
+      "say": "2番は、問題が起きる前に防ぐ教育です。クラスや道徳の時間に学校の方針を学ぶのは、全員を対象にいじめを予防する取組です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、いじめの兆候を把握し、問題が深刻化する前に対応する段階。全員への方針理解の授業は未然防止に当たります。",
+      "say": "1番は、兆しを見つけて早く対応する段階です。授業で全員が方針を知る活動とは、対象と時期が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、日常の教育活動全般を通じた成長支援。いじめという特定課題を明示して予防する教育は未然防止に分類する。",
+      "say": "3番は、毎日の教育活動を通して成長を支える段階です。安心して過ごせるよう日常から働きかけます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -137,7 +137,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、深刻な問題を抱える児童生徒へ組織的、専門的に対応する段階。全員向けの方針理解の取組とは対象が異なります。",
+      "say": "4番は、深刻な問題があるときの支援です。学校が組織として対応し、必要に応じて専門機関とも協力します。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "いじめという特定の課題について、全ての児童生徒に予防的な教育を行う取組は課題未然防止教育に当たります。",
+      "say": "いじめへの支援は、全員への予防と、起きそうなときや起きたあとの個別の対応を分けます。",
       "transform_codes": []
     }
   ],
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "課題早期発見対応",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "課題未然防止教育",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "発達支持的生徒指導",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -181,8 +181,38 @@
       "verdict": "incorrect",
       "judgement_span": "困難課題対応的生徒指導",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "いじめ対応の支援の層",
+      "rows": [
+        [
+          "発達支持",
+          "日常の教育を通じて成長を支える"
+        ],
+        [
+          "未然防止",
+          "全員がいじめの方針を学ぶなど"
+        ],
+        [
+          "早期発見",
+          "兆しを把握して早く対応"
+        ],
+        [
+          "困難課題への対応",
+          "深刻な問題へ組織的に対応"
+        ]
+      ]
     }
   ]
 }

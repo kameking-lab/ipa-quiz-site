@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、薬剤師です。",
+      "say": "正解は1番。所定の経験などの条件を満たす薬剤師です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、試験時点の施設基準では、精神医療の経験等を満たす薬剤師が構成員の選択肢に含まれます。",
+      "say": "1番は薬剤師です。リエゾンは連携という意味です。一般病棟で精神面の支援を行うチームに、経験などの条件を満たす薬剤師が加われます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、言語、聴覚、嚥下の機能を支援する職種。本加算の所定のチーム構成職種には列挙されていない。",
+      "say": "2番は言語聴覚士です。話す、聞く、飲み込む機能を支えますが、この加算の所定職種ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、検体検査や生理機能検査を担う職種。本加算の所定の構成員を充足する職種とは異なります。",
+      "say": "3番は臨床検査技師です。血液などの検査を担当する職種です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、生命維持管理装置の操作、保守を担う職種。本加算で指定された構成職種には含まれません。",
+      "say": "4番は臨床工学技士です。人工呼吸器などの医療機器を扱う職種です。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、画像検査や放射線治療を担う職種。本加算の所定のチーム構成要件を満たす職種ではありません。",
+      "say": "5番は診療放射線技師です。画像検査や放射線治療を担当しますが、この加算で問う職種には含まれません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "精神科リエゾンチームの構成要件には薬剤師が含まれます。",
+      "say": "精神科リエゾンチームの加算では、院内の精神面の支援に関わる職員のうち、施設基準に挙がる職種を確認します。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "言語聴覚士",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "臨床検査技師",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "臨床工学技士",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -215,8 +215,39 @@
       "verdict": "incorrect",
       "judgement_span": "診療放射線技師",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "医療職の主な仕事",
+      "rows": [
+        [
+          "薬剤師",
+          "薬に関する支援。所定の条件でチームを構成"
+        ],
+        [
+          "言語聴覚士",
+          "話す・聞く・飲み込む機能の支援"
+        ],
+        [
+          "臨床検査技師",
+          "血液検査など"
+        ],
+        [
+          "臨床工学技士",
+          "生命維持に関わる機器の操作など"
+        ]
+      ]
     }
   ]
 }

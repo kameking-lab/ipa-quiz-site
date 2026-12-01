@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、ディーエスアールエス、シーです。",
+      "say": "正解は3番。子ども自身が抑うつの症状に答える、ディーエスアールエス・シーです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、児童用の抑うつ自己評価尺度で、抑うつ症状の程度を把握する。得点だけで診断を確定するものではありません。",
+      "say": "3番はディーエスアールエス・シーです。子どもが自分の気分などを答える、児童用の抑うつ尺度です。症状の程度を把握するのに使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、自閉症の特性を行動観察等から評価する尺度。児童の抑うつ症状を直接評価する専用尺度ではありません。",
+      "say": "1番はカーズです。観察などをもとに、自閉症の特徴を評価します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、保護者などが子どもの情緒、行動を広く評価する尺度。抑うつ専用の自己評価尺度という本問ではディーエスアールエス、シーが適する。",
+      "say": "2番はシービーシーエルです。保護者などが、子どもの行動や気持ちの問題を幅広く答えます。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、子どもの認知処理能力や習得度を評価する検査。うつ病の症状の程度を測ることを主目的としない。",
+      "say": "4番はケーエービーシー、ツーです。子どもの考える力や学んだことを評価します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、子どものトラウマ関連症状を評価する尺度。抑うつも扱うが、本問では児童用抑うつ尺度がより直接的です。",
+      "say": "5番はティーエスシーシーです。つらい出来事に関連する子どもの症状を評価します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーエスアールエス、シーは児童の抑うつ症状を評価する自己記入式尺度です。",
+      "say": "心理検査は、何を測るかに加えて、誰が答えるかも確認して選びます。",
       "transform_codes": [
         "label"
       ]
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "CARS",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "CBCL",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "KABC-Ⅱ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "TSCC",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -241,6 +241,37 @@
       "literal": "TSCC",
       "meaning": "略号・文字・単位の読み",
       "reading": "ティーエスシーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "児童の心理検査で見ること",
+      "rows": [
+        [
+          "DSRS-C",
+          "本人が答える抑うつ症状"
+        ],
+        [
+          "CARS",
+          "自閉症の特徴"
+        ],
+        [
+          "CBCL",
+          "保護者などが答える行動や情緒"
+        ],
+        [
+          "TSCC",
+          "つらい出来事に関わる症状"
+        ]
+      ]
     }
   ]
 }

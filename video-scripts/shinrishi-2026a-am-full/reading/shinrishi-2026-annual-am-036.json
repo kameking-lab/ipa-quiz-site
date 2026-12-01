@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、緑内障です。",
+      "say": "正解は4番。抗コリン作用で発作の危険があるのは、特に閉塞隅角の緑内障です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、特に閉塞隅角緑内障では散瞳により急性発作が誘発され得る。全ての病型で一律に同じ禁忌とせず確認が必要。",
+      "say": "4番は緑内障です。目の中の液の出口が狭い病型では、薬の影響で瞳孔が広がると、出口が閉じることがあります。目や頭に強い痛みが出る場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、角膜の感染や損傷等による炎症で、痛みを生じ得る。抗コリン作用で隅角が閉塞する機序とは異なります。",
+      "say": "1番は角膜炎です。目の前の透明な膜に炎症が起こり、痛みが出る場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、結膜の炎症で、充血や眼脂などを生じる。激しい頭痛を伴う眼圧上昇発作の代表疾患ではありません。",
+      "say": "2番は結膜炎です。まぶたの内側や白目を覆う膜の炎症で、充血などが起きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、視野に浮遊物が見える症状で、硝子体の変化等で生じる。抗コリン薬による急性眼圧上昇の疾患名ではありません。",
+      "say": "3番は飛蚊症です。視野に小さな点や糸くずが飛ぶように見える症状です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、網膜が剥がれて光視症や視野欠損等を生じる。抗コリン作用による隅角閉塞と眼圧上昇とは別の機序です。",
+      "say": "5番は網膜剥離です。光を受け取る奥の膜がはがれ、見える範囲が欠けることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -165,7 +165,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抗コリン作用による散瞳は、特に閉塞隅角緑内障で眼圧上昇の危険となる。",
+      "say": "目の中の液の出口がふさがりやすい場合、薬で瞳孔が広がると、目の圧が急に高まることがあります。",
       "transform_codes": []
     }
   ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "角膜炎",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "結膜炎",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "飛蚊症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -207,8 +207,35 @@
       "verdict": "incorrect",
       "judgement_span": "網膜剥離",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "目の病気と手がかり",
+      "rows": [
+        [
+          "閉塞隅角緑内障",
+          "液の出口がふさがり、眼圧が急に上がる"
+        ],
+        [
+          "角膜炎・結膜炎",
+          "目の表面の膜の炎症"
+        ],
+        [
+          "網膜剥離",
+          "光を受け取る膜がはがれる"
+        ]
+      ]
     }
   ]
 }

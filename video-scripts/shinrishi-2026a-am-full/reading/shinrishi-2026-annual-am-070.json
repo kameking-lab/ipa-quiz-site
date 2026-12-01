@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、地域包括支援センターです。",
+      "say": "正解は2番。物忘れや暮らしの安全について相談できる、地域包括支援センターです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高齢者の総合相談を受け、認知症の相談、受診や介護認定等につなぐ。ビーの物忘れと安全面への懸念の初期相談に適する。",
+      "say": "2番は地域包括支援センターです。お母さんは食事や入浴を自分で行う一方、火の消し忘れがあります。センターは介護や生活の話を聞き、受診などにつなぎます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、常時介護が必要な人の生活施設。ビーは身辺動作が自立し未評価であり、まず相談、評価につなぐ段階です。",
+      "say": "1番は特別養護老人ホームです。常に介護が必要な人が暮らす施設で、まず必要な支援を相談する場とは役割が違います。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、通い、訪問、宿泊を組み合わせる介護サービス。未認定で支援ニーズも未評価のビーには、まず総合相談が適する。",
+      "say": "3番は小規模多機能型居宅介護です。通い、訪問、宿泊を組み合わせるサービスです。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、専門職が自宅でリハビリを行うサービス。事例には運動機能訓練の必要性より認知機能と生活安全の評価が示される。",
+      "say": "4番は訪問リハビリです。専門職が家を訪れて、生活で使う体の動きなどを支えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -223,7 +223,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、主に要支援者の通所リハビリです。ビーは未認定であり、利用決定より先に状態把握と相談が必要となる。",
+      "say": "5番は介護予防通所リハビリです。主に要支援と認定された人が通って支援を受けます。",
       "transform_codes": [
         "label"
       ],
@@ -233,7 +233,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地域包括支援センターは、要介護認定前でも高齢者や家族の総合相談を受け、必要な支援につなぐ。",
+      "say": "物忘れで生活に危険が出始めたときは、利用するサービスを決める前に、地域で相談して状態を確かめます。",
       "transform_codes": []
     }
   ],
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "特別養護老人ホーム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "小規模多機能型居宅介護",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "訪問リハビリテーション",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "介護予防通所リハビリテーション",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -294,6 +294,33 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "steps",
+      "title": "物忘れと安全の心配があるとき",
+      "rows": [
+        [
+          "相談",
+          "地域包括支援センターへ"
+        ],
+        [
+          "把握",
+          "物忘れと生活上の危険を確認"
+        ],
+        [
+          "接続",
+          "必要に応じ受診や介護認定を検討"
+        ]
+      ]
     }
   ]
 }

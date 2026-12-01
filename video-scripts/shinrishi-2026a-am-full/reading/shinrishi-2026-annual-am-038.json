@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、法務教官です。",
+      "say": "正解は3番。少年院で日常生活の指導などを行う、法務教官です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、少年院で生活指導、教科指導、職業指導などの矯正教育を担う。設問の少年への生活指導に該当する。",
+      "say": "3番は法務教官でした。少年院では、生活の指導、教科の指導、働くための指導などを行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、刑事施設で受刑者等の処遇や保安を担う職種。少年院で矯正教育や生活指導を担う職種とは異なります。",
+      "say": "1番は刑務官です。刑事施設で、受刑者などの生活や施設の安全管理に関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、捜査や公訴提起、維持などを担う司法の職種。少年院の日常生活の指導を担当する職種ではありません。",
+      "say": "2番は検察官です。事件を調べ、裁判にかける手続などを行います。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、保護観察所等で社会内処遇として指導監督、補導援護を担う。少年院内の生活指導担当とは異なります。",
+      "say": "4番は保護観察官です。保護観察所などで、社会の中で立ち直るための指導を行います。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、家庭裁判所で少年や家庭の状況を調査し、審判に資する役割。少年院の矯正教育担当とは異なります。",
+      "say": "5番は家庭裁判所調査官です。少年の生活や家庭環境を調べ、裁判所の判断に役立てます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "少年院の生活指導や矯正教育は、主に法務教官が担当する。",
+      "say": "少年院の中では法務教官が教育を担い、社会に戻ったあとの指導などは保護観察官が担当します。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "刑務官",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "検察官",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "法務教官",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "保護観察官",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -211,8 +211,35 @@
       "verdict": "incorrect",
       "judgement_span": "家庭裁判所調査官",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "少年の支援に関わる職種",
+      "rows": [
+        [
+          "法務教官",
+          "少年院で教育や生活指導"
+        ],
+        [
+          "保護観察官",
+          "社会の中で指導・支援"
+        ],
+        [
+          "家庭裁判所調査官",
+          "状況を調べ審判に役立てる"
+        ]
+      ]
     }
   ]
 }

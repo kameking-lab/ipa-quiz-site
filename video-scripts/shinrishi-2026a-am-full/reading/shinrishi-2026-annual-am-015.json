@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、コホートです。",
+      "say": "正解は2番。同じ年代の生まれなど、共通の特徴を持つ集団であるコホートです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、出生年や経験などを共有する集団。縦断研究では同じコホートを追い、加齢に伴う変化を調べる。",
+      "say": "2番はコホートです。例えば同じ時期に生まれた人を一つの集団とし、その後も調査して成長による変化を調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、自分が所属していると感じる集団。同じ出生年代など研究上の共通属性で定めた集団とは区別される。",
+      "say": "1番は内集団です。自分がその一員だと感じる集団を指します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、判断や行動の基準にする集団。所属の有無を問わず、共通の出生年代による分類とは異なります。",
+      "say": "3番は準拠集団です。何を大事にするかなど、自分の行動や判断の基準にする集団です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、測定手続や研究状況によって人工的に生じた結果。共通属性をもつ対象者集団の名称ではありません。",
+      "say": "4番はアーティファクトです。実際の変化のように見えて、測り方などが原因で生じた結果です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、特定テーマを集団で話し合う調査の参加者集団。出生年代を共有する集団を指す概念ではありません。",
+      "say": "5番はフォーカス・グループです。ある話題について皆で話し、意見を集める調査で使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出生年代など共通の特性をもつ集団をコホートと呼ぶ。",
+      "say": "縦断研究では、同じ年代に生まれた人などを継続して調べ、時間による変化を見ます。",
       "transform_codes": []
     }
   ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "内集団",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "コホート",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "準拠集団",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "アーティファクト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,8 +208,35 @@
       "verdict": "incorrect",
       "judgement_span": "フォーカス・グループ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "集団を分ける基準",
+      "rows": [
+        [
+          "コホート",
+          "生まれた時期や経験を共有"
+        ],
+        [
+          "内集団",
+          "本人が所属していると感じる"
+        ],
+        [
+          "準拠集団",
+          "本人が考えや行動の基準にする"
+        ]
+      ]
     }
   ]
 }

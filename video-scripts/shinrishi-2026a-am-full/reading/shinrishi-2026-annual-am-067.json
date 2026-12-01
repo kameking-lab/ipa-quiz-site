@@ -192,7 +192,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、産じょく期精神病です。",
+      "say": "正解は4番。出産直後に急に混乱や現実とのずれが出る、産じょく期精神病です。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、産後早期に急性の精神病症状や気分症状、混乱を来す。食事、睡眠の欠如もあり母子の安全確保と迅速な医療対応が必要。",
+      "say": "4番は産じょく期精神病です。産じょく期は出産後に体が回復していく時期です。エーさんは産後早くに混乱し、現実と合わない訴えが出て、睡眠や食事も取れていません。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ストレスへの反応だけでは、出産直後に急激に出現した奇異な言動や現実検討の障害の重さを十分に説明できない。",
+      "say": "1番は適応障害です。負担への反応だけでは、出産直後の強い混乱を捉えきれません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -220,7 +220,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、産後の抑うつも検討するが、エーは産後早期に急激な混乱、精神病症状を呈している。緊急性の高い病態として捉える。",
+      "say": "2番は産後うつ病です。気分が落ち込む状態を考えますが、ここでは急な混乱と現実を捉える力の変化が目立ちます。",
       "transform_codes": [
         "format",
         "label"
@@ -231,7 +231,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、精神病症状は重なり得るが、出産後間もない急激な発症という時間的特徴から産じょく期精神病が最も適切です。",
+      "say": "3番は統合失調症です。現実とのずれは重なりますが、この事例では出産から発症までが短いことに注目します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -239,7 +239,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、産後の一過性の涙もろさ等を指すが、強い現実検討障害や著しい行動の混乱は通常の範囲を超えている。",
+      "say": "5番はマタニティー・ブルーズです。産後の涙もろさなどが一時的に出る状態で、事例のような強い混乱とは区別します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -247,7 +247,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出産後間もない時期に急激な奇異な言動や強い混乱が出ており、産じょく期精神病としての理解が適切です。",
+      "say": "産後早期の強い混乱や現実を捉える力の変化は、母子の安全を確かめ、早急に医療で対応します。",
       "transform_codes": []
     }
   ],
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "適応障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "産後うつ病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "統合失調症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -289,7 +289,7 @@
       "verdict": "incorrect",
       "judgement_span": "マタニティー・ブルーズ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     }
   ],
@@ -308,6 +308,33 @@
       "literal": "C",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "compare",
+      "title": "産後の心の状態を考える",
+      "rows": [
+        [
+          "マタニティー・ブルーズ",
+          "一時的な涙もろさなど"
+        ],
+        [
+          "産後うつ",
+          "気分の落ち込みなどが続く"
+        ],
+        [
+          "産じょく期精神病",
+          "産後早期に強い混乱。緊急の対応が必要"
+        ]
+      ]
     }
   ]
 }

@@ -173,7 +173,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、ピーディーエスエスです。",
+      "say": "正解は4番。パニック発作やその心配、生活への支障を測るピーディーエスエスです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、パニック症の重症度尺度で、発作、予期不安、回避や生活への支障を評価する。エーの症状に直接対応する。",
+      "say": "4番はピーディーエスエスです。エーさんは予想しない発作が起き、次の発作も心配しています。発作の重さや、避けている行動を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ピーティーエスディー症状を評価する構造化面接。エーには外傷体験に結び付く再体験等が示されず、突発的発作の評価が優先される。",
+      "say": "1番はキャップスです。心の傷となる出来事のあとに現れる、ピーティーエスディーの症状を面接で測ります。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、抑うつの重症度を評価する尺度。エーの中心症状は予期しない不安発作と発作への恐怖であり、評価対象がずれる。",
+      "say": "2番はハムディーです。抑うつの重さを評価します。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、社交場面の恐怖と回避を評価する尺度。エーの発作は他者からの評価場面に限らず自宅でも生じている。",
+      "say": "3番はエルエスエーエス、ジェーです。他者の前での不安や、そうした場面を避ける程度を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、状態不安と特性不安を測る尺度。広く不安を捉えるが、発作や回避の重症度を詳しく見るにはピーディーエスエスが優先される。",
+      "say": "5番はエスティーエーアイです。その時の不安と、普段不安になりやすい傾向を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -233,7 +233,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "予期しないパニック発作とその再発への不安が中心であるため、パニック症の重症度を評価するピーディーエスエスが優先される。",
+      "say": "不安の検査を選ぶときは、不安一般か、突然の発作の頻度と生活への影響を測るかを分けます。",
       "transform_codes": [
         "label"
       ]
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "CAPS",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "HAM-D",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "LSAS-J",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "STAI",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -316,6 +316,33 @@
       "literal": "PTSD",
       "meaning": "略号・文字・単位の読み",
       "reading": "ピーティーエスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "table",
+      "title": "不安に関する検査の着目点",
+      "rows": [
+        [
+          "PDSS",
+          "パニック発作や予期不安、回避"
+        ],
+        [
+          "LSAS-J",
+          "人前での不安や回避"
+        ],
+        [
+          "STAI",
+          "現在の不安と不安になりやすい傾向"
+        ]
+      ]
     }
   ]
 }

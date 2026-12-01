@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1],choices[5]",
-      "say": "正解は1番、洗濯。そして、5番、食事の準備です。",
+      "say": "正解は1番と5番。洗濯と、食事の準備です。",
       "transform_codes": [
         "label"
       ]
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、衣類を洗い管理する家事活動で、地域で自立した生活を維持するアイエーディーエルに含まれます。身辺の基本動作より複雑です。",
+      "say": "1番は洗濯です。衣類を洗い、乾かして管理するのは、生活を支える家事です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、献立や調理など食事を用意する活動はアイエーディーエルです。用意された食事を口に運ぶ基本的エーディーエルの食事と区別する。",
+      "say": "5番は食事の準備です。用意された物を食べる動作とは違い、献立を考えて調理するなどの家事が含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、身体を洗い清潔を保つ基本的エーディーエルです。買物や調理などの手段的エーディーエルとは区別される。",
+      "say": "2番は入浴です。自分の体を洗う、身の回りの基本動作です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、衣服を着たり脱いだりする基本的エーディーエルです。衣類を洗濯、管理するアイエーディーエルとは活動の水準が異なります。",
+      "say": "3番は衣服の着脱です。服を洗って管理するのと異なり、着たり脱いだりする基本動作です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、身体移動に関する基本的エーディーエルの評価項目です。家事や社会生活上の用事を遂行するアイエーディーエルとは異なります。",
+      "say": "4番は階段を上り下りすることです。体を移動させる基本動作として評価します。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "洗濯や食事の準備は、生活を営むための複雑な活動であるアイエーディーエルに当たります。",
+      "say": "手段的日常生活動作は、洗濯や調理など、生活を自分で続けるための家事や用事を指します。",
       "transform_codes": [
         "label"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "洗濯",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "入浴",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "着脱衣",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "階段昇降",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "食事の準備",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -239,6 +239,29 @@
       "literal": "IADL",
       "meaning": "略号・文字・単位の読み",
       "reading": "アイエーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "基本動作と生活を続けるための動作",
+      "rows": [
+        [
+          "ADL",
+          "入浴、衣服の着脱、階段昇降など"
+        ],
+        [
+          "IADL",
+          "洗濯、食事の準備、買物など"
+        ]
+      ]
     }
   ]
 }

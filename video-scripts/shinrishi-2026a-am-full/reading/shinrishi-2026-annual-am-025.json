@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、国際障害分類です。",
+      "say": "正解は1番。1980年の国際障害分類です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アイシーアイディーエイチは機能障害、能力障害、社会的不利の三つを区別した1980年のダブリューエイチオーの分類です。",
+      "say": "1番は国際障害分類です。体の機能の変化、活動する能力の障害、社会生活で受ける不利を、三つに分けています。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アイシーエフは2001年に採択され、心身機能、活動、参加と環境因子等の相互作用を捉える。1980年の分類とは異なります。",
+      "say": "2番は国際生活機能分類です。心身の機能、活動、社会への参加を、環境との関係も含めて考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、障害を個人の疾病や機能の問題として捉える立場。ダブリューエイチオーが1980年に示した分類体系の正式な名称ではありません。",
+      "say": "3番は医学モデルです。病気や、本人の体や心の機能に注目して障害を捉えます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、障害を社会的障壁との関係で理解する立場。三次元に分類する1980年のアイシーアイディーエイチそのものではありません。",
+      "say": "4番は社会モデルです。設備や制度など、社会の側の障壁に注目して障害を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、本人の希望や主体性、意味のある生活の回復を重視する考え方。障害の三次元分類とは目的が異なります。",
+      "say": "5番はリカバリーモデルです。本人の希望や主体性を支え、自分にとって意味のある生活を送ることを大切にします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アイシーアイディーエイチは機能障害、能力障害、社会的不利の三つを区別した1980年のダブリューエイチオーの分類です。",
+      "say": "1980年の国際障害分類と、2001年の国際生活機能分類では、何をどう整理するかが異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "国際障害分類",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "国際生活機能分類",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "障害の医学モデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "障害の社会モデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "リカバリーモデル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -242,6 +242,29 @@
       "literal": "ICF",
       "meaning": "略号・文字・単位の読み",
       "reading": "アイシーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "障害の2つの国際分類",
+      "rows": [
+        [
+          "1980年・ICIDH",
+          "機能障害、能力障害、社会的不利"
+        ],
+        [
+          "2001年・ICF",
+          "心身機能、活動、参加と環境などの関係"
+        ]
+      ]
     }
   ]
 }

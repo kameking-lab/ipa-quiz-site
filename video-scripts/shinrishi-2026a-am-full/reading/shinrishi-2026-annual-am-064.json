@@ -178,7 +178,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、回避、制限性食物摂取症です。",
+      "say": "正解は5番。食感や不快な体験をきっかけに食物を避ける、回避・制限性食物摂取症です。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、感覚への敏感さや嫌な体験から摂取を避け、体重減少等を来す。やせ願望が示されないエーの経過と整合する。",
+      "say": "5番は回避・制限性食物摂取症です。エーさんは、無理に食べさせられたあと、匂いや食感が気になり、量が減って体重も落ちています。やせたいという情報はありません。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、食欲低下は生じ得るが、エーでは嫌な摂食体験と匂い、食感への敏感さが中心。持続的抑うつ等の情報は乏しい。",
+      "say": "1番はうつ病です。食欲が落ちることもありますが、ここでは食べ物の匂いや食感への反応が目立ちます。",
       "transform_codes": [
         "format",
         "label"
@@ -210,7 +210,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、確認や整頓の傾向はあるが、中心は食物への回避と体重低下です。強迫観念、行為だけでは摂食問題を説明しにくい。",
+      "say": "2番は強迫症です。予定を繰り返し確かめていますが、食べ物の拒否は、嫌だった食事の経験と結び付いています。",
       "transform_codes": [
         "format"
       ],
@@ -220,7 +220,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、他者からの否定的評価への恐怖が中心となる疾患。エーの食物拒否は感覚特性と不快な摂食体験に結び付いている。",
+      "say": "3番は社交不安症です。他者からどう評価されるかへの強い不安が中心です。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、体重増加への強い恐怖や体型へのとらわれが重要。エーにはそれが示されず、食物の感覚や経験に基づく拒否がある。",
+      "say": "4番は神経性やせ症です。体重が増えることへの強い恐れや、体重や体型へのとらわれが手がかりになります。",
       "transform_codes": [
         "label"
       ],
@@ -240,7 +240,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食感への敏感さや不快な体験を契機に食事を避けており、やせ願望を中心とする神経性やせ症より回避、制限性食物摂取症に対応する。",
+      "say": "食べる量が減ったときは、やせたい気持ちによるのか、感覚やつらい食事の体験によるのかを分けて考えます。",
       "transform_codes": [
         "format"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "うつ病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "強迫症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "社交不安症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "神経性やせ症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -298,6 +298,29 @@
       "literal": "B",
       "meaning": "略号・文字・単位の読み",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "compare",
+      "title": "食事量が落ちたときの着目点",
+      "rows": [
+        [
+          "回避・制限性食物摂取症",
+          "食感やつらい経験から食物を避ける"
+        ],
+        [
+          "神経性やせ症",
+          "体重増加への恐れや体型へのとらわれ"
+        ]
+      ]
     }
   ]
 }

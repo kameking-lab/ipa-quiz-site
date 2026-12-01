@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2],choices[4]",
-      "say": "正解は2番、里親委託。そして、4番、児童養護施設の入所です。",
+      "say": "正解は2番と4番。里親への委託と、児童養護施設への入所です。",
       "transform_codes": [
         "label"
       ]
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、児童福祉法に基づき、行政が保護の必要な児童を里親に委託する措置です。家庭での養育環境を確保する。",
+      "say": "2番は里親委託です。保護が必要な子どもの養育を、行政が里親に任せます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、児童福祉法に基づく行政の入所措置で、家庭で適切に養育されにくい児童を保護し養育する。",
+      "say": "4番は児童養護施設の入所です。家庭での養育が難しい場合に、行政の措置で施設に入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、障害福祉サービスとして通常は支給決定を受け、事業者との契約で利用する。行政の保護措置による里親委託とは異なります。",
+      "say": "1番は居宅介護です。この福祉サービスは通常、給付の決定を受けて、事業者と契約して使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、通常の保育所利用は保護者の申込み等による制度。要保護児童の里親委託や施設入所という措置とは区別する。",
+      "say": "3番は保育所の利用です。通常は保護者からの申込みに応じて利用します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、通常は母子の申込みに応じて実施される保護です。里親委託、児童養護施設入所の措置とは法的仕組みを区別する。",
+      "say": "5番は母子生活支援施設の入所です。通常、母子のための支援を本人の申込みなどから行う仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "里親委託と児童養護施設への入所は、児童相談所などの行政判断による措置として行われる。",
+      "say": "行政の措置は、子どもの保護などのため、法律に基づいて行政が支援先を決める仕組みです。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "居宅介護",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "里親委託",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "保育所の利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "児童養護施設の入所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -211,8 +211,31 @@
       "verdict": "incorrect",
       "judgement_span": "母子生活支援施設の入所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "福祉サービスを利用する方法",
+      "rows": [
+        [
+          "行政による措置",
+          "里親委託、児童養護施設への入所"
+        ],
+        [
+          "申込み・契約など",
+          "保育所利用や障害福祉の居宅介護など"
+        ]
+      ]
     }
   ]
 }

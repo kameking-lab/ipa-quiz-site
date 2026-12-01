@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、カヘキシアです。",
+      "say": "正解は3番。慢性の病気で体重や筋肉が減る、カヘキシアです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、悪液質ともいい、慢性疾患に伴う炎症、代謝異常で筋量や体重が減少する。単なる食事不足とは区別する。",
+      "say": "3番はカヘキシアです。がんなどの影響で、体の中で栄養を利用する仕組みが変わり、筋肉や体重が減ります。食事量の低下だけでは説明できません。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、加齢に伴い予備力が低下し、ストレスに弱くなる状態。疾患に伴う代謝異常と筋量減少を特徴とする悪液質とは異なります。",
+      "say": "1番はフレイルです。年齢とともに体や心の余力が減り、負担に弱くなる状態です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、食道下部の弛緩不全などで食物が通りにくくなる疾患。全身性の代謝異常による筋消耗とは異なります。",
+      "say": "2番はアカラシアです。食道と胃の境目が開きにくく、食べ物が通りにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、筋そのものの障害を広く指す名称。末期がん等に伴う食欲低下と全身性の消耗状態の名称ではありません。",
+      "say": "4番はミオパチーです。筋肉そのものの障害をまとめた呼び方です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、外から与えられた姿勢を保ち続けるなどの運動症状。代謝異常による体重、筋量減少とは異なります。",
+      "say": "5番はカタレプシーです。他の人に動かされた姿勢を、そのまま保つなどの運動の症状です。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カヘキシアは、基礎疾患に伴う代謝異常によって筋肉量や体重が減少する消耗状態です。",
+      "say": "カヘキシアは悪液質とも呼ばれ、病気で体が栄養を使う仕組みが変わり、筋肉などが失われる状態です。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "フレイル",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "アカラシア",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミオパチー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -211,8 +211,35 @@
       "verdict": "incorrect",
       "judgement_span": "カタレプシー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "体重や筋肉の変化に関わる用語",
+      "rows": [
+        [
+          "カヘキシア",
+          "慢性疾患などで筋肉や体重が減る"
+        ],
+        [
+          "フレイル",
+          "加齢に伴い体や心の余力が減る"
+        ],
+        [
+          "ミオパチー",
+          "筋肉そのものの障害"
+        ]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、特性論です。",
+      "say": "正解は3番。いくつかの特徴の度合いを組み合わせる、特性論です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、外向性などの連続的な特性の程度を組み合わせて個人を記述する。設問の構成要素という捉え方に合う。",
+      "say": "3番は特性論でした。特性とは、比較的安定して見られる特徴です。例えば人と話すことを好む度合いなどを見て、いくつかの特徴でその人を表します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、生得的、生物学的基盤の強い反応傾向に注目する。観察される諸特性の組合せ全般を記述する立場とは異なります。",
+      "say": "1番は気質論です。生まれつきの影響が大きい、感情や反応の傾向に注目します。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、行動を規定する状況の影響を重視する。個人内で一貫する特徴を構成要素にする説明とは異なります。",
+      "say": "2番は状況論です。どこにいるか、相手が誰かなど、場面が行動に与える影響を重視します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、複数の典型的な型に人を分類する立場。連続的な特徴の組合せで記述する特性論とは区別する。",
+      "say": "4番は類型論です。人をいくつかの典型的な型に分けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、個人の特徴と状況との相互作用から行動を説明する。特徴の組合せによる記述だけを指す立場ではありません。",
+      "say": "5番は相互作用論です。個人の特徴と場面が組み合わさって、行動が変わると考えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特性論は、連続的な行動傾向や特徴の組合せによって個人のパーソナリティを記述する。",
+      "say": "特性論では、人を一つの型に入れず、性格の特徴ごとに、強さの違いを記述します。",
       "transform_codes": []
     }
   ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "気質論",
       "error_span": "気質論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "状況論",
       "error_span": "状況論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "類型論",
       "error_span": "類型論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,8 +209,39 @@
       "verdict": "incorrect",
       "judgement_span": "相互作用論",
       "error_span": "相互作用論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "性格の特徴を表す考え方",
+      "rows": [
+        [
+          "特性論",
+          "複数の特徴を強さで捉える"
+        ],
+        [
+          "類型論",
+          "典型的な型に分ける"
+        ],
+        [
+          "状況論",
+          "場面の影響を重視"
+        ],
+        [
+          "相互作用論",
+          "個人の特徴と場面を合わせて考える"
+        ]
+      ]
     }
   ]
 }

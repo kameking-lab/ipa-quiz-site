@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、時間外労働時間の上限規制です。",
+      "say": "正解は5番。時間外労働の時間の上限です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、労働基準法第36条に時間外労働の限度等が定められる。例外や業種別の取扱いは試験時点の制度で確認する。",
+      "say": "5番は、時間外労働に上限を設ける内容です。仕事をする時間などの最低基準を定める労働基準法にあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、職場の受動喫煙防止措置は労働安全衛生法等に位置付く。労働時間等を定める労働基準法の規定とは異なります。",
+      "say": "1番は受動喫煙の防止です。職場で周りの人のたばこの煙を吸わないようにする措置は、労働安全衛生法などにあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、病者の就業禁止は労働安全衛生法に規定される。労働基準法の時間外労働規制とは根拠法が異なります。",
+      "say": "2番は病気のある人の就業を禁じる場合です。働くことで病気が悪化するなどの場合の規定は、労働安全衛生法にあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、衛生委員会は労働安全衛生法に基づく制度。労働条件の最低基準を定める労働基準法とは区別する。",
+      "say": "3番は衛生委員会です。職場の健康や衛生の取組を話し合う制度で、労働安全衛生法に基づきます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、安全への配慮は労働契約法第5条に明記される。設問が尋ねる労働基準法上の規定とは異なります。",
+      "say": "4番は使用者の安全配慮義務です。働く人の安全に配慮する責任は、労働契約法に示されています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "時間外労働の上限規制は労働基準法に定められる。",
+      "say": "働く時間の上限は労働基準法、職場の衛生管理は労働安全衛生法、安全への配慮義務は労働契約法にあります。",
       "transform_codes": []
     }
   ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "受動喫煙の防止",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "病者の就業禁止",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "衛生委員会の設置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "使用者の安全配慮義務",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -207,8 +207,35 @@
       "verdict": "correct",
       "judgement_span": "時間外労働時間の上限規制",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "職場の規定と根拠法",
+      "rows": [
+        [
+          "労働基準法",
+          "時間外労働の上限"
+        ],
+        [
+          "労働安全衛生法",
+          "受動喫煙、病者の就業禁止、衛生委員会など"
+        ],
+        [
+          "労働契約法",
+          "使用者の安全配慮義務"
+        ]
+      ]
     }
   ]
 }

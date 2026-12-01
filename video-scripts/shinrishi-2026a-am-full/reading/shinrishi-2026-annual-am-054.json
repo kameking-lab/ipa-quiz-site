@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2],choices[5]",
-      "say": "正解は2番、精神保健福祉センター。そして、5番、地域障害者職業センターです。",
+      "say": "正解は2番と5番。精神保健福祉センターと地域障害者職業センターです。",
       "transform_codes": [
         "label"
       ]
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地域の精神保健福祉の専門機関で、一部では復職支援プログラムを行います。実施内容は自治体、施設で異なります。",
+      "say": "2番は精神保健福祉センターです。地域の心の健康を支える機関で、一部では復職を準備するプログラムを実施します。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、本人、事業主、主治医と連携した職場復帰支援を行います。生活リズムや作業への適応を整えるリワークを実施する。",
+      "say": "5番は地域障害者職業センターです。本人、勤め先、主治医と連携して、職場に戻る準備を支えます。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、労働基準関係法令の監督や労災保険業務を担う。休職者へ継続的な復職訓練を実施する機関とは役割が異なります。",
+      "say": "1番は労働基準監督署です。働く条件に関する法令を守っているかを監督し、労災の事務などを行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、主に小規模事業場への産業保健サービスを提供する。設問の公的なリワーク実施機関の代表とは異なります。",
+      "say": "3番は地域産業保健センターです。主に小規模な事業場の働く人の健康管理などを支援します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高齢者の介護予防や総合相談等を担う地域の拠点。会社員の復職訓練を主業務とする施設ではありません。",
+      "say": "4番は地域包括支援センターです。高齢者の介護や生活の相談を広く受ける窓口です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "精神保健福祉センターや地域障害者職業センターには、復職を支えるリワークの取組がある。",
+      "say": "リワークは、休職中の人が生活や仕事へのペースを整え、復職を準備する支援です。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "労働基準監督署",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "精神保健福祉センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域産業保健センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域包括支援センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -213,8 +213,35 @@
       "verdict": "correct",
       "judgement_span": "地域障害者職業センター",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "復職と地域支援の窓口",
+      "rows": [
+        [
+          "精神保健福祉センター",
+          "一部で復職支援プログラムを実施"
+        ],
+        [
+          "地域障害者職業センター",
+          "勤め先や主治医と連携して復職を支援"
+        ],
+        [
+          "地域包括支援センター",
+          "高齢者の介護などの相談"
+        ]
+      ]
     }
   ]
 }

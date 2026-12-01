@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、因子負荷です。",
+      "say": "正解は4番。質問の項目と因子のつながりを表す、因子負荷です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、各項目に対する共通因子の影響を表す係数。絶対値が大きいほど、その項目と因子との結び付きが強い。",
+      "say": "4番は因子負荷でした。因子は、いくつかの項目に共通する特徴です。例えば不安に関する因子と、特定の質問の結びつきの強さを示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ある項目の分散のうち、共通因子全体によって説明される割合。個々の因子の影響を表す係数とは異なります。",
+      "say": "1番は共通性です。一つの項目のばらつきを、共通因子全体でどの程度説明できるかです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、相関行列などの分散構造を要約する値で、因子数検討等に用います。項目ごとの因子の影響ではありません。",
+      "say": "2番は固有値です。分析で取り出す因子の数を検討するときなどに使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、因子が項目群の分散をどれほど説明するかを示す量。特定の一項目への影響とは水準が異なります。",
+      "say": "3番は因子寄与です。因子が、項目全体のばらつきをどの程度説明するかです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、共通因子同士の関連を示します。項目と因子の関連を示す因子負荷とは、関連の対象が異なります。",
+      "say": "5番は因子間相関です。項目との関係でなく、共通因子同士の関係を示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -165,7 +165,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "因子負荷は、各観測項目と共通因子との関係の強さを示します。",
+      "say": "因子分析の指標を読むときは、項目と因子、項目と因子全体、因子同士のどれを比べるかを確認します。",
       "transform_codes": []
     }
   ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "共通性",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "固有値",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "因子寄与",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -207,8 +207,39 @@
       "verdict": "incorrect",
       "judgement_span": "因子間相関",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "因子分析の指標が示す関係",
+      "rows": [
+        [
+          "因子負荷",
+          "項目と個々の因子"
+        ],
+        [
+          "共通性",
+          "項目と共通因子全体"
+        ],
+        [
+          "因子寄与",
+          "因子と項目群のばらつき"
+        ],
+        [
+          "因子間相関",
+          "因子同士"
+        ]
+      ]
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、満18歳に満たない者です。",
+      "say": "正解は4番。児童福祉法の児童は、満18歳に満たない人です。",
       "transform_codes": [
         "format",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、児童福祉法第4条は満18歳に満たない者を児童とする。個別の支援の継続措置とは分けて理解する。",
+      "say": "4番は、満18歳未満でした。満年齢は誕生日ごとに増える年齢です。児童福祉法の児童には、18歳の誕生日を迎える前までが入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、児童福祉法は満18歳未満を児童とする。13歳未満に限定すると、保護対象となる中高生の多くを除いてしまう。",
+      "say": "1番は満13歳未満でした。13歳から17歳までの人も、児童福祉法の対象に含まれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、14歳は刑事責任年齢に関係する境界です。児童福祉法における児童の上限は満18歳未満です。",
+      "say": "2番は満14歳未満でした。14歳は刑事責任に関係する境界で、児童福祉法の定義とは違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、義務教育終了前後の年齢と混同しない。児童福祉法上は15歳以上でも18歳未満なら児童に含まれます。",
+      "say": "3番は満15歳未満でした。義務教育を終える年齢の前後でも、18歳未満は児童に含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、少年法の少年は20歳未満だが、児童福祉法の児童は18歳未満です。法律ごとに年齢範囲が異なります。",
+      "say": "5番は満20歳未満でした。少年法の少年は20歳未満ですが、児童福祉法では18歳未満です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "児童福祉法上の児童は満18歳に満たない者です。",
+      "say": "児童福祉法の年齢は、義務教育が終わる時期や、少年法の年齢とは区別します。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "満 13 歳に満たない者",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "満 14 歳に満たない者",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "満 15 歳に満たない者",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,8 +213,31 @@
       "verdict": "incorrect",
       "judgement_span": "満 20 歳に満たない者",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "法律の名称と年齢",
+      "rows": [
+        [
+          "児童福祉法の児童",
+          "満18歳未満"
+        ],
+        [
+          "少年法の少年",
+          "満20歳未満"
+        ]
+      ]
     }
   ]
 }

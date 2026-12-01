@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、楽しさです。",
+      "say": "正解は3番。課題をしている最中に感じる楽しさです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、課題を行っていること自体への肯定的感情であり、活動関連感情に分類される。",
+      "say": "3番は楽しさです。例えば問題を解く途中で面白いと感じるなら、その活動そのものへの感情です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、成功に他者が寄与したことへの感情で、結果に関連する。活動を行う最中の楽しさとは焦点が異なります。",
+      "say": "1番の感謝は、成功に誰かが力を貸したことなどへの感情です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、これから成功することへの期待を伴う、未来の結果に向けられた感情。活動そのものへの感情ではありません。",
+      "say": "2番の希望は、これからよい結果が得られそうだと期待する気持ちです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、失敗が避けられたなど、結果を受けて生じる安堵に当たります。活動そのものを対象とする感情とは異なります。",
+      "say": "4番の安らぎは、心配した失敗を避けられた場合などの安堵です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、達成した結果を自分の能力や努力に帰属して生じる感情。活動中の体験より結果に関連する。",
+      "say": "5番の誇らしさは、自分で成し遂げた結果について感じる気持ちです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "楽しさは、活動をしている最中の経験に関わる感情です。",
+      "say": "達成に関する感情は、活動をしているときの気持ちと、結果への期待や反応とに分けます。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "感謝",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "希望",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "楽しさ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "安らぎ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "誇らしさ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -227,6 +227,33 @@
       "literal": "Pekrun",
       "meaning": "略号・文字・単位の読み",
       "reading": "ペクラン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "活動と結果をめぐる感情",
+      "rows": [
+        [
+          "活動中",
+          "取り組むこと自体が楽しい"
+        ],
+        [
+          "結果が出る前",
+          "うまくいくかという希望"
+        ],
+        [
+          "結果が出た後",
+          "誇らしさ、感謝、安堵など"
+        ]
+      ]
     }
   ]
 }

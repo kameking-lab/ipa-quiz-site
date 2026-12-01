@@ -188,7 +188,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、概日リズム睡眠、覚醒障害です。",
+      "say": "正解は5番。寝る時刻と仕事で求められる起床時刻が合わない、概日リズム睡眠・覚醒障害です。",
       "transform_codes": [
         "format",
         "label"
@@ -199,7 +199,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、睡眠、覚醒の時刻と生活上求められる時刻が合わず、不眠や眠気が生じる。エーの遅い就寝、起床の経過に合う。",
+      "say": "5番は概日リズム睡眠・覚醒障害です。概日リズムは、およそ1日を周期とする体のリズムです。エーさんは夜遅くまで眠れず、平日は朝起きにくく、休日は昼すぎまで眠ります。",
       "transform_codes": [
         "format",
         "label"
@@ -210,7 +210,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、疲労や集中困難は重なるが、抑うつ気分等は示されない。遅い就寝と社会的起床時刻のずれに注目する必要がある。",
+      "say": "1番はうつ病です。疲れや集中の難しさは重なりますが、この事例では寝る時刻の遅れが目立ちます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -218,7 +218,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、業務ストレスはあるが、睡眠時刻の後退と休日の遅い起床が特徴的。睡眠、覚醒リズムからの理解がより具体的です。",
+      "say": "2番は適応障害です。仕事の負担はありますが、この事例を理解する手がかりは睡眠の時刻のずれです。",
       "transform_codes": [
         "format"
       ],
@@ -228,7 +228,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、十分な睡眠を取っても続く過度の眠気などを評価する疾患。エーは深夜労働と睡眠時刻の後退があり、まずリズムを検討する。",
+      "say": "3番は特発性過眠症です。睡眠を十分取っても昼間の強い眠気が続く場合などを評価します。",
       "transform_codes": [
         "label"
       ],
@@ -238,7 +238,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、睡眠中の異常行動や体験を指します。エーには寝ぼけ行動等は示されず、入眠、起床時刻のずれが中心です。",
+      "say": "4番はパラソムニアです。眠っている間や眠りとの境目で、普段と違う行動などが出る状態です。",
       "transform_codes": [
         "format",
         "label"
@@ -249,7 +249,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "就寝、起床の時刻と社会生活で必要な時刻のずれが目立ち、日中の眠気も生じているため、概日リズムの問題として捉える。",
+      "say": "朝起きられないときは、眠りの長さだけでなく、体が眠くなる時刻と生活上必要な時刻を比べます。",
       "transform_codes": [
         "format"
       ]
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "うつ病",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "適応障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "特発性過眠症",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -285,7 +285,7 @@
       "verdict": "incorrect",
       "judgement_span": "パラソムニア",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -302,6 +302,37 @@
       "literal": "A",
       "meaning": "略号・文字・単位の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "timeline",
+      "title": "事例の平日と休日の眠り",
+      "rows": [
+        [
+          "夜",
+          "深夜まで働き、寝ようとしても眠れない"
+        ],
+        [
+          "平日の朝",
+          "仕事の時刻に合わせて起きにくい"
+        ],
+        [
+          "休日",
+          "昼すぎまで眠る"
+        ],
+        [
+          "日中",
+          "眠気で仕事や運転に支障"
+        ]
+      ]
     }
   ]
 }
