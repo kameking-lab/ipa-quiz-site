@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。デジタル印刷機には、ブランケットを用いるタイプのものが存在する。",
+      "say": "正解は、記号ロ。デジタル印刷機にも、中間転写用のブランケットを使うものがあります。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "デジタル方式でも中間転写にブランケットを用いる機種があります。",
+      "say": "ロはデジタル方式でもブランケットを用いる機種がある、という記述です。ブランケットは、画像をいったん受け取り、次に紙などへ写す面です。画像を作る方式がデジタルでも、この転写方式を使えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。輪転機には連続したロール紙を供給します。",
+      "say": "イは輪転印刷機へ切った紙を供給するという記述です。輪転機ではロールから続いた紙を入れ、必要な長さで後で切ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。水なしという印刷方式と、無処理という製版工程は別の分類です。",
+      "say": "ハは水なし印刷の版はすべて無処理版としています。印刷中に水を使うかどうかと、版の作成後に処理するかは別の区分です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。紙以外の媒体に対応する機種もあります。",
+      "say": "ニはインクジェットが紙以外に刷れないという記述です。フィルムなど、紙以外に印刷できる機種もあります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中間転写の有無だけで、印刷方式がオフセットかデジタルかは決まりません。",
+      "say": "デジタル印刷かどうかと、画像を直接写すかどうかは別の特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,8 +160,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "オフセット輪転印刷機は、ロール紙をカットした状態で、印刷ユニットに供給する。",
-      "error_span": "オフセット輪転印刷機は、ロール紙をカットした状態で、印刷ユニットに供給する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -169,14 +169,14 @@
       "verdict": "correct",
       "judgement_span": "デジタル印刷機には、ブランケットを用いるタイプのものが存在する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "水なし印刷の刷版は、すべてノンプロセスプレート（無処理版）である。",
-      "error_span": "水なし印刷の刷版は、すべてノンプロセスプレート（無処理版）である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -184,8 +184,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "デジタル印刷機に分類されるインクジェットプリンタは、紙（専用紙）以外にはプリントできない。",
-      "error_span": "デジタル印刷機に分類されるインクジェットプリンタは、紙（専用紙）以外にはプリントできない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "印刷方式で確認する特徴",
+      "rows": [
+        [
+          "デジタル印刷",
+          "画像の作り方"
+        ],
+        [
+          "ブランケット",
+          "画像をいったん受けて転写する面"
+        ],
+        [
+          "輪転印刷への給紙",
+          "連続したロール紙"
+        ]
+      ]
     }
   ]
 }

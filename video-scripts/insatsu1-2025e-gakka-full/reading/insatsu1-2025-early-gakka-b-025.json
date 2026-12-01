@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。紙粉の付着です。",
+      "say": "正解は、記号ハ。水なし平版オフセットで最も発生しやすいものは、紙粉の付着です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "紙粉の付着が、この設問の公式正答です。",
+      "say": "ハは紙粉の付着です。紙粉は、紙の繊維などが細かく離れた粉です。水なし平版オフセットでも、紙とゴムの面を押してインキを写すので、紙粉がゴム面などに付くことがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。湿し水を使わないため、その水による乳化は起こりにくくなります。",
+      "say": "イのインキの乳化は、油性インキに水が細かな粒として混じる現象です。湿し水を使わないと、その水からの乳化は起きにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。湿し水による紙の伸縮は抑えられます。",
+      "say": "ニは用紙の伸縮です。湿し水を吸って紙が伸びる影響は、水を使わない方式では抑えられます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水なし平版オフセット印刷では、紙粉の付着という選択肢が答えです。",
+      "say": "湿し水を使わない方式でも、紙に由来する粉は印刷の不具合につながります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,15 +150,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "インキの乳化",
-      "error_span": "インキの乳化",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "網点の太り",
-      "error_span": "網点の太り",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -167,15 +167,15 @@
       "verdict": "correct",
       "judgement_span": "紙粉の付着",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "用紙の伸縮",
-      "error_span": "用紙の伸縮",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -199,6 +199,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "水なしオフセットに残る課題",
+      "rows": [
+        [
+          "紙から出る粉",
+          "ゴム面などへの付着が起こる"
+        ],
+        [
+          "湿し水の影響",
+          "乳化や紙の水による伸びは抑えられる"
+        ]
+      ]
     }
   ]
 }

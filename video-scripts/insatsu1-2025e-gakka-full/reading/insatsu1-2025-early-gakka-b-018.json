@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。版胴をブランケット胴よりも細く仕立てると、印刷画像の天地は短くなる。",
+      "say": "正解は、記号ニ。版胴を細くしたときに、印刷画像の天地が短くなるとした点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この仕立てで天地が短くなるとした方向が逆です。",
+      "say": "ニは、版胴を中間転写の胴より細くすると画像の天地が短くなるとしています。天地は紙を送る方向の画像の長さです。版胴の周りの短い長さが、より太い転写側の胴へ移るため、この条件では画像は長くなる側です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。油を連続相とし、その中に水が分散した型です。",
+      "say": "イのダブリューオー型は、油の中に細かな水の粒が散った状態です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。温度低下による収縮の説明です。",
+      "say": "ロは、ゴムローラが冷えると細くなる説明です。温度が下がり、ゴムが縮みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。湿し水へ分散した色材が非画線部を汚す現象です。",
+      "say": "ハの浮き汚れは、湿し水に入ったインキなどが、絵のない所を薄く汚す現象です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "湿し水とインキの混ざり方、温度による収縮、紙の方向による伸びは、別々の要因です。",
+      "say": "胴の太さの差が画像にどう出るかは、版から転写側へどちらに移るかで考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "W/O型とは、油の中に水が混入してできるエマルジョンのことである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "ゴムローラは、冷えると直径が小さくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキ又はインキ中の顔料が湿し水中に分散、溶出し、非画線部全般に薄色で微細な汚れが発生する現象を、浮き汚れという。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "版胴をブランケット胴よりも細く仕立てると、印刷画像の天地は短くなる。",
       "error_span": "版胴をブランケット胴よりも細く仕立てると、印刷画像の天地は短くなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -223,6 +223,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "胴の太さによる画像の長さ",
+      "rows": [
+        [
+          "版胴",
+          "転写側より細く仕立てる"
+        ],
+        [
+          "転写後の画像",
+          "設問の条件では天地が長くなる"
+        ]
+      ]
     }
   ]
 }

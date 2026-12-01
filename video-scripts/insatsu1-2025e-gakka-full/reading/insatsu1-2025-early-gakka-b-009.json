@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。電子写真方式で対応できるのは、ビー3サイズまでである。",
+      "say": "正解は、記号ニ。電子写真方式はビー3まで、と一律に限定した点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "対応できるサイズをビー3までに限定した点が不適切です。",
+      "say": "ニは、電子写真方式で作れるプルーフをビー3までとしています。プルーフは、本番前に色や仕上がりを確認するための見本です。印刷できる用紙の最大の大きさは機種で違うため、一律にビー3までとは決まりません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。紙へ出力しないソフトプルーフもあります。",
+      "say": "イは画面で確認する方式です。紙に出さずに見本を確認するソフトプルーフがあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。本番の用紙による色や質感を確認します。",
+      "say": "ロは本番で使う紙を用いる本紙プルーフです。紙の色や吸い込み方を含めて仕上がりを見られます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。網点の見え方を再現する校正方式もあります。",
+      "say": "ハはインクジェットでも点の並びを似せて見本を作れるという記述です。網点は色の濃さを表す小さい点のことです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "校正で確認する項目は、表示だけか、実際の用紙や網点の状態まで見るかで異なります。",
+      "say": "プルーフの方式と、その装置で扱える用紙の大きさを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "ディスプレイ画面に表示する方式も用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "本紙プルーフとは、本刷りで使用する用紙に印刷したものをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "インクジェット方式には、擬似的に網点の再現が可能なものがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "電子写真方式で対応できるのは、B3サイズまでである。",
       "error_span": "電子写真方式で対応できるのは、B3サイズまでである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -216,6 +216,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "印刷前の見本で確認するもの",
+      "rows": [
+        [
+          "画面プルーフ",
+          "画面で色や内容を見る"
+        ],
+        [
+          "本紙プルーフ",
+          "本番の用紙で仕上がりを見る"
+        ],
+        [
+          "網点の再現",
+          "点の見え方を確認"
+        ]
+      ]
     }
   ]
 }

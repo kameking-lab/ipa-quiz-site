@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。エースターの絶対値とビースターの絶対値の和が彩度を表しです。",
+      "say": "正解は、記号ニ。赤緑と黄青の値の絶対値をそのまま足す、という計算が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "彩度は、エースターの二乗とビースターの二乗を足し、その和の平方根を取って求めます。絶対値をそのまま足す方法ではありません。",
+      "say": "ニは、色の鮮やかさを表すのにエースターとビースターの絶対値を足すとしています。二つは直角に交わる色みの軸です。色みのない原点からの距離は、二つの値を二乗して足し、平方根を取ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。エルスターは明るさの軸です。",
+      "say": "イのエルスターは明るさです。値が大きいほど明るい色を示します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。エースターは赤と緑の方向を表す軸です。",
+      "say": "ロのエースターは、プラス側が赤、マイナス側が緑です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ビースターは黄と青の方向を表す軸です。",
+      "say": "ハのビースターは、プラス側が黄、マイナス側が青です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "明度はエルスターで表し、彩度はエースターとビースターから求めます。",
+      "say": "色みの原点からの距離は、二つの軸の値で作る直角三角形の斜めの辺です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -235,6 +235,38 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "L*a*b*の色みの原点からの距離",
+      "rows": [
+        [
+          "2つの値を2乗",
+          "a*² と b*²"
+        ],
+        [
+          "足して平方根",
+          "√(a*² + b*²)"
+        ],
+        [
+          "結果",
+          "明度とは別の色みの強さ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "a*",
+          "赤・緑の軸"
+        ],
+        [
+          "b*",
+          "黄・青の軸"
+        ]
+      ]
     }
   ]
 }

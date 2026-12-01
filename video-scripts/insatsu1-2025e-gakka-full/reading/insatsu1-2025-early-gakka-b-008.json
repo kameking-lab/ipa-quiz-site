@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。一部抜きは、印刷機での抜き取りチェックと同じ目的を持っている。",
+      "say": "正解は、記号イ。製本の一部抜きと、印刷の抜き取りチェックを同じ目的とするのが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "一部抜きと印刷機での抜き取り検査では目的が異なります。",
+      "say": "イは、二つの抜き取りの目的が同じだとしています。製本の一部抜きでは、本文や最初に挟む飾りの紙などを1冊分そろえます。それを使ってページ順や別の紙を入れる位置を確かめます。印刷中の見本は、刷りの品質を確かめるためです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。製本の仕上げとして三方を裁ち揃えます。",
+      "say": "ロの三方裁ちは、本のとじ目以外の三辺を切ってそろえる仕上げです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。面付けの構成に応じ、折る前に裁ち分けます。",
+      "say": "ハは、打ち返しで並べた印刷物を折る前に切り分けるという説明です。並んだ同じまとまりを分けてから折ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一部抜きは一冊分を抜き出して確認する工程で、印刷機上で抜き取る検査とは目的が異なります。",
+      "say": "同じ抜き取りでも、製本では本の構成、印刷では刷りの状態に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "verdict": "correct",
       "judgement_span": "一部抜きは、印刷機での抜き取りチェックと同じ目的を持っている。",
       "error_span": "一部抜きは、印刷機での抜き取りチェックと同じ目的を持っている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "並製本の三方裁ちは、最後の工程で行われる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "打ち返しで面付けされた印刷物では、折の前に裁ち割りが必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -199,6 +199,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "紙を抜き取って確認するもの",
+      "rows": [
+        [
+          "製本の一部抜き",
+          "1冊分をそろえ、ページの構成を確認"
+        ],
+        [
+          "印刷中の抜き取り",
+          "刷りの濃さやずれを確認"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "製本着手前に本文、扉、別丁などを1冊分そろえる。",
+      "source": "https://www.fujibi-g.co.jp/hp/hand/hand.html"
     }
   ]
 }

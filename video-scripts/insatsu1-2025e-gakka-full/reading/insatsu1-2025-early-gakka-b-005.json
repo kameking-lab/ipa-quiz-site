@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。ビー6の寸法は、148ミリメートルかける210ミリメートルである。",
+      "say": "正解は、記号ニ。ビー6判を148ミリメートルかける210ミリメートルとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "148ミリメートルかける210ミリメートルはエー5判で、ビー6判ではありません。",
+      "say": "ニは、その大きさをビー6判としています。これはエー5判の仕上寸法です。ビー6判は128ミリメートルかける182ミリメートルです。エー列とビー列を分けて確認します。",
       "transform_codes": [
         "formula",
         "label",
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ビー1判の仕上寸法です。",
+      "say": "イはビー1判を728かける1030ミリメートルとしています。これはビー列の規格の寸法です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。エー0判の仕上寸法です。",
+      "say": "ロはエー0判の841かける1189ミリメートルです。エー列を小さく分けるときの元となる大きさです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。エー2判の仕上寸法です。",
+      "say": "ハはエー2判の420かける594ミリメートルです。エー列では、大きい紙の長辺を半分にして次の判になります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エー列とビー列では、番号だけでなく列の記号も合わせて寸法を確認します。",
+      "say": "番号が似た紙でも、エー列とビー列では仕上寸法が違います。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "B1の寸法は、728mm×1030mmである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "A0の寸法は、841mm×1189mmである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "A2の寸法は、420mm×594mmである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "B6の寸法は、148mm×210mmである。",
       "error_span": "B6の寸法は、148mm×210mmである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -263,6 +263,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "混同しやすい仕上寸法",
+      "rows": [
+        [
+          "A5判",
+          "148 × 210 mm"
+        ],
+        [
+          "B6判",
+          "128 × 182 mm"
+        ]
+      ]
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。シルバープラスです。",
+      "say": "正解は、記号ハ。シルバープラスは、クリオネマークの区分にありません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "シルバープラスは、この設問で扱う認証区分に含まれません。",
+      "say": "ハはシルバープラスでした。クリオネマークには、印刷の環境対応を示す区分があります。現在の設問で使う区分は、ゴールドプラス、ゴールド、シルバーです。プラスが付くのはゴールドだけです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。この設問の認証区分に含まれます。",
+      "say": "イのゴールドプラスは、登録基準の区分にあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。この設問の認証区分に含まれます。",
+      "say": "ロのゴールドは、プラスの付かない区分としてもあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この設問の認証区分に含まれます。",
+      "say": "ニのシルバーは、プラスなしで区分名になります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この試験で挙げられている認証区分と、名称の似た区分を区別しましょう。",
+      "say": "環境対応の区分名は、ゴールドにもシルバーにもプラスが付くと考えず、正式な名称を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "ゴールドプラス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "ゴールド",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "シルバープラス",
       "error_span": "シルバープラス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "シルバー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,33 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "クリオネマークの登録区分",
+      "rows": [
+        [
+          "ゴールドプラス",
+          "登録区分"
+        ],
+        [
+          "ゴールド",
+          "登録区分"
+        ],
+        [
+          "シルバー",
+          "登録区分"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "枚葉オフセット印刷の認証ステータスはゴールドプラス、ゴールド、シルバーの3種。",
+      "source": "https://www.e3pa.com/clione/sheet.php"
     }
   ]
 }

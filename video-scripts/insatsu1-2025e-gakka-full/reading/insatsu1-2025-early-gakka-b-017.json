@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。脆性です。",
+      "say": "正解は、記号ニ。脆性は、この問題でいうインキの流れの特性には当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "固体がもろく壊れる性質で、ここで問うインキの流動特性には該当しません。",
+      "say": "ニの脆性は、物が大きく曲がらずに割れる性質です。印刷する前のインキでは、ローラでどのように流れて広がるかが問題になります。固体が割れやすいかとは別の評価です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。攪拌や流動により粘性が変化する性質です。",
+      "say": "イのチキソトロピーは、かき混ぜると流れやすくなり、置くと徐々に戻る性質です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。インキの流れに対する抵抗に関わります。",
+      "say": "ロの粘性は、流れに対する抵抗です。塗料やインキがどのくらいねばるかに関わります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ローラでの分配や転移に関わる性質です。",
+      "say": "ハの流動性は、インキがどれだけ動き広がるかを表します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インキを分ける力や流れへの抵抗は、印刷時のインキの挙動に関わります。",
+      "say": "インキを配って移すには、液の流れやすさやその変化を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "チキソトロピー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "粘性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "流動性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "脆性",
       "error_span": "脆性",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "インキが流れるときの性質",
+      "rows": [
+        [
+          "チキソトロピー",
+          "かき混ぜると流れやすくなる変化"
+        ],
+        [
+          "粘性",
+          "流れに対する抵抗"
+        ],
+        [
+          "流動性",
+          "流れ広がりやすさ"
+        ],
+        [
+          "脆性",
+          "固体の割れやすさ"
+        ]
+      ]
     }
   ]
 }

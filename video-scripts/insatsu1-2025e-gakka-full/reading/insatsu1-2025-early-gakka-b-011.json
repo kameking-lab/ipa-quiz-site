@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。ベースのアルミニウムに親水性を持たせてあるのは、ポジ型ピーエス版のみである。",
+      "say": "正解は、記号ニ。アルミの土台が水になじむのをポジ型だけとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ネガ型でもアルミニウムの親水性を利用するため、のみ、が誤りです。",
+      "say": "ニは、版のアルミの土台が水になじむのはポジ型だけとしています。水になじむ面には、油性のインキが付きにくくなります。これは印刷しない部分を作るのに必要で、ネガ型の版にも使います。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ポジ型では露光部が除去され、非画線部になります。",
+      "say": "イのポジ型では、光を当てた樹脂が分解して取り除かれます。そこはインキを付けない面になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ネガ型では露光部が残り、インキを受ける画線部になります。",
+      "say": "ロのネガ型では、光を当てた樹脂が固まり、インキを受け取る面として残ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。非画線部の保護は両タイプに必要です。",
+      "say": "ハは、両方で保護用のガムを塗る処理です。印刷しない部分に油が付きにくくし、版面も守ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポジ型、ネガ型は、露光した部分が除去されるか残るかが異なります。",
+      "say": "ポジ型とネガ型が違うのは、光に当てた部分が版の上に残るかどうかです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポジ型PS版では、光が当たった部分の感光性樹脂が、光分解・溶解して非画線部となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ネガ型PS版では、光が当たった部分の感光性樹脂が、光硬化して画線部となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "ベースのアルミニウムに親水性を持たせてあるのは、ポジ型PS版のみである。",
       "error_span": "ベースのアルミニウムに親水性を持たせてあるのは、ポジ型PS版のみである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -238,6 +238,23 @@
       "literal": "」",
       "meaning": "書式上の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "光を当てた樹脂は画線部になるか",
+      "rows": [
+        [
+          "ポジ型PS版",
+          "光が当たった所を除き、非画線部にする"
+        ],
+        [
+          "ネガ型PS版",
+          "光が当たった所を残し、画線部にする"
+        ]
+      ]
     }
   ]
 }

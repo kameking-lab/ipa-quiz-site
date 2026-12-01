@@ -109,7 +109,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。ピーディーエフデータには工程管理のための情報も含まれている。",
+      "say": "正解は、記号ハ。ピーディーエフそのものに工程管理の情報も含まれる、とした説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ピーディーエフ自体に工程管理情報まで含まれるとする説明が不適切です。",
+      "say": "ハは、ページを渡すピーディーエフが工程管理の情報まで持つという説明でした。印刷用ピーディーエフは文字や画像など、出力するページを伝えます。どの機械でいつ作るかなど、作業の指示には別の管理情報を使います。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。フォントを埋め込むことで出力環境による文字の変化を抑えます。",
+      "say": "イは、フォントをファイルに入れられるという説明です。使った文字の形を届け、出力先の違いで文字が変わるのを抑えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。文字をアウトライン化したデータは通常の文字として修正しにくくなります。",
+      "say": "ロは、文字をアウトラインにしたピーディーエフのことです。文字が輪郭の図形になるので、元のように文章を編集するのは難しくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。印刷交換に必要な条件へ制限し、出力の不確実性を減らします。",
+      "say": "ニは、印刷用のピーディーエフエックスについてです。使用方法に制約を設け、異なる出力環境での事故を減らします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -153,7 +153,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "印刷できる内容の記述と、作業工程を管理する情報は別です。",
+      "say": "印刷物のページデータと、作業工程を動かす指示は役割が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "フォントの埋め込みが可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "PDFデータには工程管理のための情報も含まれている。",
       "error_span": "PDFデータには工程管理のための情報も含まれている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "PDF/XはPDFの自由度を制限することで、印刷における信頼性を高めている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -232,6 +232,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "印刷データと工程の管理",
+      "rows": [
+        [
+          "印刷用PDF",
+          "文字や画像など、ページの内容"
+        ],
+        [
+          "工程管理情報",
+          "作業条件や工程の指示"
+        ]
+      ]
     }
   ]
 }

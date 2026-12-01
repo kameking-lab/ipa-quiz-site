@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。多色刷りにおいては、後刷りのインキほどタックを上げるです。",
+      "say": "正解は、記号イ。後で刷るほどインキのタックを上げる、という記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "重ね刷りでは後刷りほどタックを下げる関係を用います。",
+      "say": "イは、重ね刷りで後の色のタックを高くする説明です。タックは、インキが二つの面の間で引き離されるときの粘りです。後のインキの引く力が強すぎると、先に刷ったインキを引き取ることがあります。後の色ほどタックを下げます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。先刷りの厚いインキ層は後刷りの転移を妨げます。",
+      "say": "ロは、先のインキを厚く載せると後の色が移りにくいという説明です。乾いていない色への重なりやすさをウェットトラッピングと呼びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。過剰な水はインキの乾燥を遅らせる要因です。",
+      "say": "ハは、湿し水が多いとインキが乾きにくくなるという説明です。インキに余分な水が混じると、乾燥に影響します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。重なる順序が変わると色の見え方も変わる場合があります。",
+      "say": "ニは刷る順を変えると二次色が変わる場合があるという説明です。上下どちらの色が上に来るかで、発色が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "重ね刷りでは、まず前のインキの上へ次のインキが転移しやすい順を考えます。",
+      "say": "まだ乾いていないインキに重ねるときは、後の色のタックを低くします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "多色刷りにおいては、後刷りのインキほどタックを上げる。",
       "error_span": "多色刷りにおいては、後刷りのインキほどタックを上げる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "先刷りインキの盛り量が多いと、ウェットトラッピングは悪くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "カラー印刷において、刷り順を変えると、二次色の発色が変化する場合がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "多色刷りでインキを重ねる",
+      "rows": [
+        [
+          "先刷り",
+          "タックを高めにする"
+        ],
+        [
+          "後刷り",
+          "先刷りよりタックを下げる"
+        ],
+        [
+          "目的",
+          "先刷りのインキを引き取りにくくする"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

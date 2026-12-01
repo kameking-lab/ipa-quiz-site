@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。127.9グラム毎平方メートルです。",
+      "say": "正解は、記号ハ。四六判110キログラムは、約127.9グラム毎平方メートルに当たります。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "四六判の面積と1連の枚数から換算すると約127.9グラム毎平方メートルです。",
+      "say": "ハは約127.9グラム毎平方メートルです。条件は、四六判の1連の質量が110キログラムです。1連は紙1000枚なので、1枚は110グラムです。四六判の紙は0.788メートルかける1.091メートルで、面積は約0.86平方メートルです。110グラムをその面積で割ると、約128になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。四六判110キログラムに対応する坪量より小さい値です。",
+      "say": "イの52.3は、同じ四六判の紙1枚を約0.86平方メートルとして換算した値より小さすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。四六判110キログラムに対応する坪量より小さい値です。",
+      "say": "ロの79.1も、1枚110グラムを面積約0.86で割った値より小さくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。四六判110キログラムに対応する坪量より大きい値です。",
+      "say": "ニの157.0は、計算で出る約128より大きすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "連量は1連分の重さ、坪量は1平方メートル当たりの重さです。",
+      "say": "連量を坪量に直すには、1枚の質量を1枚の面積で割ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -174,16 +174,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "52.3g/m²",
-      "error_span": "52.3g/m²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "79.1g/m²",
-      "error_span": "79.1g/m²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -191,15 +191,15 @@
       "verdict": "correct",
       "judgement_span": "127.9g/m²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "157.0g/m²",
-      "error_span": "157.0g/m²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -233,6 +233,42 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "四六判110 kgの坪量",
+      "rows": [
+        [
+          "1枚の質量",
+          "110,000 g ÷ 1,000枚 = 110 g"
+        ],
+        [
+          "1枚の面積",
+          "0.788 × 1.091 ≈ 0.86 m²"
+        ],
+        [
+          "坪量",
+          "110 ÷ 0.86 ≈ 128 g/m²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "連量",
+          "110 kg"
+        ],
+        [
+          "1連",
+          "1,000枚"
+        ],
+        [
+          "四六判",
+          "788 × 1,091 mm"
+        ]
+      ]
     }
   ]
 }

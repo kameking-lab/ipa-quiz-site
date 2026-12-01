@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。トラッピングです。",
+      "say": "正解は、記号ロ。スターターゲットで判断できないのは、トラッピングです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "重ね刷りインキの転移はスターターゲットだけでは判断できません。",
+      "say": "ロはトラッピングです。トラッピングは、先に刷った色の上に後の色がどれだけ移るかです。スターターゲットの細い放射線は、線が流れたりつぶれたりする様子を見るのに向きます。色を重ねたときの転移を直接測るものではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。放射状の細線の形で画像の流れを確認します。",
+      "say": "イのスラーは、画像の細い線が引きずられて伸びる欠陥です。放射線の形で方向を確かめられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。細線のつぶれ方などに変化が現れます。",
+      "say": "ハのインキ量は、量が変わると細い線のつぶれ方が変わることを手掛かりにします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。細線の再現状態を確認する指標になります。",
+      "say": "ニの湿し水の量も、細い線が予定どおり出ているかを見ると、過不足を知る指標になります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スターターゲットでは、記号ロの内容が該当します。",
+      "say": "細い線の形の変化と、2色目がどれだけ移るかは別の検査です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "スラー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "トラッピング",
       "error_span": "トラッピング",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキ量の変化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "湿し水の過不足",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "スターターゲットで見る対象",
+      "rows": [
+        [
+          "細い放射線",
+          "スラーやつぶれなどの変化"
+        ],
+        [
+          "トラッピング",
+          "色が重なった部分の転移、別に調べる"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。乾燥装置の排気をそのまま出しても問題ない、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "乾燥時の排気にはインキの溶剤成分などが含まれます。",
+      "say": "問題は、熱でインキを乾燥させたときの排気を直接外へ出す内容でした。乾燥すると、インキに含まれる溶剤などが気体になります。その排気はにおいなどの原因になるので、環境への影響を抑える処理が必要です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排気処理を考慮せず、そのまま放散して問題がないとする断定が誤りです。",
+      "say": "ヒートセット輪転機では、乾燥時に排気へ移る溶剤成分を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ヒートセットタイプのインキを使用する、オフセット輪転印刷機の乾燥装置の排気は、脱臭装置を介することなく、そのまま大気へ放散しても環境上の問題はない。",
-      "error_span": "ヒートセットタイプのインキを使用する、オフセット輪転印刷機の乾燥装置の排気は、脱臭装置を介することなく、そのまま大気へ放散しても環境上の問題はない。",
+      "judgement_span": "そのまま大気へ放散しても環境上の問題はない",
+      "error_span": "そのまま大気へ放散しても環境上の問題はない",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ヒートセットタイプのインキを使用する、オフセット輪転印刷機の乾燥装置の排気は、脱臭装置を介することなく、そのまま大気へ放散しても環境上の問題はない。",
-      "error_span": "ヒートセットタイプのインキを使用する、オフセット輪転印刷機の乾燥装置の排気は、脱臭装置を介することなく、そのまま大気へ放散しても環境上の問題はない。",
-      "reason_mode": "brief",
+      "judgement_span": "そのまま大気へ放散しても環境上の問題はない",
+      "error_span": "そのまま大気へ放散しても環境上の問題はない",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "熱でインキを乾かしたときの排気",
+      "rows": [
+        [
+          "インキを加熱",
+          "溶剤などが気体になる"
+        ],
+        [
+          "排気",
+          "においなどの原因になる"
+        ],
+        [
+          "対策",
+          "脱臭などで影響を抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

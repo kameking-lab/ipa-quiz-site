@@ -101,7 +101,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。読みは570ではなく、5700マイクロメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -111,7 +111,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "主尺の5.5ミリメートルに、回転目盛の0.20ミリメートルを足すと、5.70ミリメートルです。",
+      "say": "設問の570マイクロメートルは、単位の桁が違います。条件は、固定された主尺が5.5ミリメートルで、回転する目盛が0.20ミリメートルです。足すと5.70ミリメートルです。1ミリメートルは1000マイクロメートルなので、1000倍して5700になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -121,7 +121,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "1ミリメートルは1000マイクロメートルなので、5.70ミリメートルは5700マイクロメートルになります。",
+      "say": "マイクロメーターでは、2つの目盛を足してから、指定の単位に換算します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,17 +132,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "下図のマイクロメータの計測値は、570μmである。",
-      "error_span": "下図のマイクロメータの計測値は、570μmである。",
+      "judgement_span": "570μmである",
+      "error_span": "570μmである",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "下図のマイクロメータの計測値は、570μmである。",
-      "error_span": "下図のマイクロメータの計測値は、570μmである。",
-      "reason_mode": "brief",
+      "judgement_span": "570μmである",
+      "error_span": "570μmである",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -179,6 +179,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "主尺と回転目盛を足す",
+      "rows": [
+        [
+          "目盛を合計",
+          "5.5 + 0.20 = 5.70 mm"
+        ],
+        [
+          "単位を換算",
+          "5.70 × 1,000 = 5,700 µm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "主尺",
+          "5.5 mm"
+        ],
+        [
+          "回転目盛",
+          "0.20 mm"
+        ],
+        [
+          "換算",
+          "1 mm = 1,000 µm"
+        ]
+      ]
     }
   ]
 }

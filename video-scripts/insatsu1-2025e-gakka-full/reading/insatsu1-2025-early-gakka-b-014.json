@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。電流は、電力を抵抗の二乗で割った値です。",
+      "say": "正解は、記号ニ。電流は、電力を抵抗の二乗で割った値にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電力は、抵抗に電流の二乗をかけた値です。これを電流について解くと、電力を抵抗で割った値の平方根になります。",
+      "say": "ニは、電力を抵抗の二乗で割れば電流になる、という式です。電力は、電気を使う速さです。抵抗かける電流の二乗で表せます。抵抗で割ると電流の二乗が出るので、電流そのものを求めるにはその平方根を取ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。電力ピーは電圧ブイと電流アイの積です。",
+      "say": "イは、電圧かける電流が電力という基本の式です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ブイイコールアールアイを代入したピーイコールアールアイの2乗です。",
+      "say": "ロは、抵抗かける電流の二乗が電力という式です。電圧を抵抗かける電流に置き換えると出せます。",
       "transform_codes": [
         "formula",
         "label",
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。オームの法則アイイコールブイ割るアールです。",
+      "say": "ハは、電圧を抵抗で割ると電流になるという、オームの法則の式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "式を変形するときは、抵抗だけを二乗して割る形にはなりません。",
+      "say": "電力と抵抗から電流を求めるときは、電力を抵抗で割ってから平方根を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "（電力）＝（抵抗）×（電流）²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "（電流）＝（電圧）÷（抵抗）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -260,6 +260,38 @@
       "literal": "R",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "電力と抵抗から電流を出す",
+      "rows": [
+        [
+          "関係式",
+          "P = R × I²"
+        ],
+        [
+          "抵抗で割る",
+          "I² = P/R"
+        ],
+        [
+          "平方根を取る",
+          "I = √(P/R)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電力",
+          "P（W）"
+        ],
+        [
+          "抵抗",
+          "R（Ω）"
+        ]
+      ]
     }
   ]
 }

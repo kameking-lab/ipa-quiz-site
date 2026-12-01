@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。前当てや横針の調整不良です。",
+      "say": "正解は、記号ハ。前当てや横針の調整不良は、この設問のスラーの原因に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "紙の位置決めに関わる不良で、この設問のスラー原因には該当しません。",
+      "say": "ハは、前と横から紙の位置を合わせる部品の調整不良でした。これは用紙の位置、つまり見当をずらします。スラーは、画像を写すときに線や点が引きずられて長くなる欠陥です。紙をそろえる位置の不良とは、現れ方が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。胴周面間の速度関係などを乱す要因です。",
+      "say": "イの胴仕立て不良は、接する胴の表面の速さがそろわず、画像を引きずる原因になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。印圧下でのずれや変形の原因になります。",
+      "say": "ロのブランケットのたるみでは、張りのないゴムが力を受けてずれます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。過剰なインキは画像の流れやつぶれにつながります。",
+      "say": "ニのインキの盛り過ぎでは、余分なインキが動き、細かい絵柄が流れたりつぶれたりします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スラーの発生原因では、記号ハの内容が該当します。",
+      "say": "紙全体の位置ずれと、点や線の形が伸びるスラーを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "胴仕立ての不良",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブランケットのたるみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "前当てや横針の調整不良",
       "error_span": "前当てや横針の調整不良",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "インキの盛り過ぎ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "画像のずれ方で原因を見分ける",
+      "rows": [
+        [
+          "紙の位置決め不良",
+          "印刷する位置がずれる"
+        ],
+        [
+          "スラー",
+          "転写時に線や点自体が伸びる"
+        ]
+      ]
     }
   ]
 }

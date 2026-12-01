@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。適正版圧の設定です。",
+      "say": "正解は、記号ロ。設問の操作台で操作できないのは、適正版圧の設定です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "版圧の適正化は、この設問の操作台での操作に含まれません。",
+      "say": "ロは版圧の設定です。版圧は、版を巻いた胴などにかける印刷時の圧力です。設問の操作台では画像の位置や水とインキを調整します。版圧は胴の仕立てなどに関わる別調整です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。操作台で見当位置を補正します。",
+      "say": "イの見当は、重ねる色の位置をそろえることです。操作台から位置ずれを補正します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。給水量を調整する機能があります。",
+      "say": "ハの適正給水量は、版に送る湿し水の適切な量です。操作台で供給を調整します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。絵柄に合わせてインキ供給量を制御します。",
+      "say": "ニは絵柄の面積に合ったインキの供給です。濃い部分と少ない部分で、インキを送る量を調整します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "印刷機の操作台では、記号ロの内容が該当します。",
+      "say": "操作台で調整する刷りの条件と、胴の圧力の調整を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "見当の修正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "適正版圧の設定",
       "error_span": "適正版圧の設定",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "適正給水量の調整",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "絵柄面積に対応したインキの供給",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "操作台で調整する印刷条件",
+      "rows": [
+        [
+          "見当",
+          "重ねる色の位置"
+        ],
+        [
+          "給水量",
+          "版に送る水の量"
+        ],
+        [
+          "インキの供給",
+          "絵柄の面積に合わせる"
+        ]
+      ]
     }
   ]
 }

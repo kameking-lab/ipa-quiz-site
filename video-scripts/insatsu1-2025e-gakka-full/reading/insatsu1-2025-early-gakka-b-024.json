@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。ブランケットにインキや紙粉が堆積して、転移不良になる現象です。",
+      "say": "正解は、記号ハ。ブランケットにインキや紙粉がたまって転写しにくくなるのが、パイリングです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "堆積物がインキの正常な転移を妨げるパイリングの説明です。",
+      "say": "ハは、印刷の中間転写をするゴム面に、インキや紙の粉がたまるという説明です。付着が続くと面が均一でなくなり、次の紙にインキが移りにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。地汚れの説明です。",
+      "say": "イは絵のない所にインキが付く地汚れです。場所と症状が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。チョーキングの説明です。",
+      "say": "ロは、乾いた面をこすると色の粒が落ちるチョーキングです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。ブロッキングの説明です。",
+      "say": "ニは、重ねた印刷物の表と裏が貼り付くブロッキングです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パイリングでは、ブランケットにインキや紙粉が堆積して、転移不良になる現象という選択肢が答えです。",
+      "say": "同じ所に付着物が積もり、転写を妨げるのがパイリングです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,16 +158,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "インキが版の非画線部に付着して、汚れが生じる現象",
-      "error_span": "インキが版の非画線部に付着して、汚れが生じる現象",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "印刷部の乾燥後に、インキ面を摩擦すると顔料が落ちる現象",
-      "error_span": "印刷部の乾燥後に、インキ面を摩擦すると顔料が落ちる現象",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,15 +175,15 @@
       "verdict": "correct",
       "judgement_span": "ブランケットにインキや紙粉が堆積して、転移不良になる現象",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "刷り本の表裏が粘着する現象",
-      "error_span": "刷り本の表裏が粘着する現象",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "印刷で起こる4つの不具合",
+      "rows": [
+        [
+          "パイリング",
+          "ゴム面にインキや紙粉が積もる"
+        ],
+        [
+          "地汚れ",
+          "絵のない所にインキが付く"
+        ],
+        [
+          "チョーキング",
+          "乾いた面から顔料が落ちる"
+        ],
+        [
+          "ブロッキング",
+          "刷り本どうしが貼り付く"
+        ]
+      ]
     }
   ]
 }
