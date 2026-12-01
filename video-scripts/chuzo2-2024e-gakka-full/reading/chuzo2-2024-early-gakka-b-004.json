@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。チル試験方法です。",
+      "say": "正解はロ。チル試験で調べるのは、鋳物砂ではなく鋳鉄溶湯です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "チル試験は鋳鉄溶湯のチル化傾向を調べるもので。",
+      "say": "チル試験は鋳鉄を試験片にして、硬くてもろいチルがどれだけできやすいかを調べます。砂の状態を測る試験とは対象が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "鋳物砂の試験ではありません。",
+      "say": "水分、通気度、粒度は砂の性質で、チルは鋳鉄が固まるときの組織に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,6 +178,27 @@
       "error_span": "粒度試験方法",
       "reason_mode": "omitted_trivial",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "試験の対象を区別する",
+      "caption": "砂と鋳鉄で調べる性質が違う",
+      "rows": [
+        [
+          "鋳物砂",
+          "水分・通気度・粒度"
+        ],
+        [
+          "鋳鉄溶湯",
+          "チル化傾向"
+        ]
+      ]
     }
   ]
 }

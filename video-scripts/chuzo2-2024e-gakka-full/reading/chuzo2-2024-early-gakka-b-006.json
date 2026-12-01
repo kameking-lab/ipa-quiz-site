@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。鋳込時間は長い方が良い。",
+      "say": "正解はロ。鋳込時間は長いほどよい、という記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鋳込時間は形状や材質に適した設定が必要で。",
+      "say": "ゆっくり過ぎると、金属が型全体へ届く前に冷えます。反対に速過ぎると流れが荒れやすくなります。鋳物の形や材質に合わせて時間を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "長いほどよいとはいえません。",
+      "say": "鋳込時間は湯が全体に届き、砂やガスを巻き込みにくい長さを選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,6 +178,24 @@
       "error_span": "鋳型内の空気や鋳型から発生するガスを抜く。",
       "reason_mode": "omitted_trivial",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-intro",
+      "kind": "compare",
+      "title": "鋳込時間の考え方",
+      "caption": "型と材質に合わせて選ぶ",
+      "rows": [
+        [
+          "遅すぎる",
+          "溶湯が行き渡る前に冷える"
+        ],
+        [
+          "速すぎる",
+          "流れが荒れやすい"
+        ]
+      ]
     }
   ]
 }

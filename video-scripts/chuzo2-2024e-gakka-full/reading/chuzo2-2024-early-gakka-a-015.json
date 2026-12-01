@@ -86,7 +86,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。グラインダは、その日の作業前に一分間以上試運転します。",
       "transform_codes": [
         "label"
       ],
@@ -96,7 +96,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "労働安全衛生規則は、その日の作業開始前に一分間以上の試運転を求めています。",
+      "say": "試運転は、研削に入る前にといしが正常に回るかを確かめるためです。交換していない日は一分以上という条件です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "といしを取り替えた場合は条件が別で、三分間以上です。",
+      "say": "といしを交換したときは、試運転が三分間以上になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -137,6 +137,27 @@
     {
       "claim": "通常は作業開始前に1分間以上、取り替えたときは3分間以上の試運転。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_118"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "研削といしの試運転",
+      "caption": "研削を始める前に確認する",
+      "rows": [
+        [
+          "その日の作業開始前",
+          "1分間以上"
+        ],
+        [
+          "といしの交換時",
+          "3分間以上"
+        ]
+      ]
     }
   ]
 }

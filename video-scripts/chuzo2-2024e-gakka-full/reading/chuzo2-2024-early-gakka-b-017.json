@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。超音波探傷試験です。",
+      "say": "正解はイ。内部のきずを壊さずに調べるには、超音波探傷試験を使います。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。目視では外から見えない内部を直接調べることはできません。",
+      "say": "ニの目視で確かめられるのは外から見える範囲です。超音波なら内部に届き、空洞などに当たると反射が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "超音波の伝わり方や反射を利用して、内部のきずを調べます。",
+      "say": "目に見えない内部も、音の反射や伝わり方の変化で調べられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,6 +178,27 @@
       "error_span": "目視試験",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "鋳鉄品を壊さずに調べる",
+      "caption": "調べたい場所で試験を選ぶ",
+      "rows": [
+        [
+          "超音波探傷",
+          "内部のきず"
+        ],
+        [
+          "目視",
+          "外から見える範囲"
+        ]
+      ]
     }
   ]
 }

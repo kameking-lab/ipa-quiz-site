@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。浸透探傷試験です。",
+      "say": "正解はイ。浸透探傷試験は溶湯の炉前試験に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "浸透探傷は固体の表面開口きずを調べる検査で。",
+      "say": "浸透探傷では、液を材料の表面のき裂に入れて見つけます。その検査は形が固まった後に使います。炉前試験では、成分や温度、チルになりやすさを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "溶湯の炉前試験ではありません。",
+      "say": "炉前では鋳込む前の湯を調べ、浸透探傷では固まった鋳物を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,6 +178,27 @@
       "error_span": "温度測定",
       "reason_mode": "omitted_trivial",
       "covered_by": "summary-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "炉前試験と浸透探傷",
+      "caption": "鋳鉄の状態によって検査が違う",
+      "rows": [
+        [
+          "炉前試験",
+          "固まる前の溶湯の性状"
+        ],
+        [
+          "浸透探傷",
+          "固体の表面に開いたき裂"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。冷し金を用いて造型した。",
+      "say": "正解はニ。冷し金で凝固の順序を調整すると、ひけ巣を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "冷し金を置くと、接している鋳物部分から熱を奪い、早く固まらせることができます。",
+      "say": "冷し金は鋳物の一部から熱を奪います。冷し金に近い場所を先に固めると、離れた押湯の側から溶湯を補いやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。型張りで必要な溶湯量が変わったまま補給しないことは、ひけ巣対策として不適切です。",
+      "say": "イの押湯の湯面が下がった場合、所定の高さまで補わないと、収縮を補う金属が足りなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。錆や不純物の多い材料を用いることは欠陥防止策ではありません。",
+      "say": "ロのさびや不純物の多い地金は、材料の清浄さを損ないます。凝固で縮む分の補給にはつながりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。押湯の高さを小さくすればよいとはいえず、必要な補給能力を確保する必要があります。",
+      "say": "ハの押湯は、高さを小さくすればよいというものではありません。固まるのが早過ぎると、鋳物に溶湯を送り続けられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "凝固が押湯へ向かうように調整し、収縮する部分へ溶湯が補われるようにします。",
+      "say": "押湯に向かって順に固めると、まだ液体の金属を縮む部分に補えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,6 +211,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "冷し金でひけ巣を抑える",
+      "caption": "鋳物が縮む分を押湯から補う",
+      "rows": [
+        [
+          "冷し金に近い場所",
+          "先に固める"
+        ],
+        [
+          "押湯側",
+          "液体のまま残し、溶湯を補う"
+        ]
+      ]
     }
   ]
 }

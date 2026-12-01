@@ -118,7 +118,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。堰は、後処理を考慮して切るです。",
+      "say": "正解はニ。堰は鋳込んだ後の処理まで考えて切ります。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "堰は溶湯を製品の空洞へ導く入口で、鋳込み後に切り離します。",
+      "say": "堰は、湯の通り道と製品の形になる空洞をつなぐ入口です。湯が入る向きに加えて、固まったあとに入口の金属を除きやすいかも考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "切断や仕上げがしやすい位置を考えて配置します。",
+      "say": "溶湯が製品に入った跡は固まって残るので、切り離して仕上げやすい場所を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,6 +179,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "堰の位置を決める条件",
+      "caption": "鋳込みと仕上げを考える",
+      "rows": [
+        [
+          "鋳込み中",
+          "製品の空洞に溶湯を導く"
+        ],
+        [
+          "鋳込み後",
+          "入口に残った金属を切り離す"
+        ]
+      ]
     }
   ]
 }

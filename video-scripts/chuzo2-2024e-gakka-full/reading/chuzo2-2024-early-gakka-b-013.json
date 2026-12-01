@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。のろは鋳型内で除かれるので、とりべで取る必要はない。",
+      "say": "正解はハ。のろは鋳型へ流さないよう、とりべで除きます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。水分の残るとりべは危険なため、十分に乾燥させます。",
+      "say": "イのとりべは、熱い溶湯を受ける容器です。水分が残っていると急に蒸気になって危険なので、よく乾燥させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。注湯途中で不足しないよう、必要な溶湯量を確認します。",
+      "say": "ロの溶湯量は、型の空洞を最後まで満たせるかを確かめます。流している途中で尽きると、形が欠けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。湯口を満たしながら注湯し、空気などの巻込みを抑えます。",
+      "say": "ニの湯口を満たす方法は、溶湯と一緒に空気を引き込むのを抑えるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "のろはとりべで取り除き、鋳型内へ入れないことが必要です。",
+      "say": "鋳込みでは、水分、溶湯不足、異物や空気の混入にそれぞれ対処します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,6 +200,33 @@
       "error_span": "常に、湯口に溶湯を充満させて注湯する。",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "summary-1"
+      ],
+      "kind": "table",
+      "title": "鋳込み前後の確認",
+      "caption": "安全と鋳物の欠陥を防ぐための対策",
+      "rows": [
+        [
+          "とりべ",
+          "乾燥、のろを除く"
+        ],
+        [
+          "溶湯量",
+          "型を満たす分を確保"
+        ],
+        [
+          "湯口",
+          "満たしたまま注ぐ"
+        ]
+      ]
     }
   ]
 }

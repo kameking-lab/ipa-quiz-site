@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。出湯温度はシーイーメータで確認する。",
+      "say": "正解はイ。シーイーメータは出湯温度を確かめるための機器ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。異物の混入を抑えるため、清浄なとりべを用います。",
+      "say": "ハの清浄なとりべを使うという確認は適切です。前の作業で残った異物を溶湯に混ぜないためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "シーイーメータは熱分析で炭素当量などを調べる機器で。",
+      "say": "シーイーは炭素当量のことです。小さな試料が冷えて固まる際に、温度の下がり方を測り、炭素当量などを推定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "出湯温度を確認する機器としての記述は不適切です。",
+      "say": "出湯温度は温度計で測り、シーイーメータは溶湯の成分を推定するのに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,6 +196,27 @@
       "literal": "CE",
       "meaning": "原文の記号または技術表記",
       "reading": "シーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-intro",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "鋳込前の測定",
+      "caption": "求める量に合った測定器を使う",
+      "rows": [
+        [
+          "CEメータ",
+          "熱分析で炭素当量などを調べる"
+        ],
+        [
+          "温度計",
+          "出湯温度を測る"
+        ]
+      ]
     }
   ]
 }
