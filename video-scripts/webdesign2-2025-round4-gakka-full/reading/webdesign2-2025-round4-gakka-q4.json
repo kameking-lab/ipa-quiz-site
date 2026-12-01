@@ -1,0 +1,152 @@
+{
+  "question_id": "webdesign2-2025-round4-gakka-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "正しいものは1、間違っているものは2を選びなさい。\n\nselect 要素内にhr 要素を配置すると文法エラーとなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。select要素の構造。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいものは1、間違っているものは2を選びなさい。select 要素内にhr 要素を配置すると文法エラーとなる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、間違っているです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.c07",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述は、select 要素内にエイチアール 要素を配置すると文法エラーとなる。正しい判断です。エイチティーエムエル Living Standardではselectの内部に区切りを示すhrを置けます。古いエイチティーエムエル仕様だけを前提に判断しないことがポイントです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エイチティーエムエル Living Standardではselectの内部に区切りを示すhrを置けます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q4.c07"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "間違っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "question_id": "webdesign2-2025-round4-gakka-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "次のJavaScript コードを実行したとき、コンソールに表示される値として適切なものはどれか。以下より1 つ選 択しなさい。\n\n```javascript\nlet score = 10;\nscore += 5;\nscore = score * 2;\nconsole.log(score);\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "30"
+      },
+      {
+        "label_official": "3",
+        "text": "225"
+      },
+      {
+        "label_official": "4",
+        "text": "score"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "変数の加算と乗算について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。変数の加算と乗算。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のジャバスクリプト コードを実行したとき、コンソールに表示される値として適切なものはどれか。以下より1 つ選 択しなさい。コード。let score、イコール、10、セミコロン。score、プラスイコール、5、セミコロン。score、イコール、score、アスタリスク、2、セミコロン。console、ドット、ログ、丸括弧開き、score、丸括弧閉じ、セミコロン。コード終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。225。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。score。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変数の加算と乗算について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、30です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件として使う値を整理します。10、5、2です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、30。10に5を足して15、その値を2倍するので30になります。10は初期値で、その後の加算と乗算を反映していません。225は15を2乗した値ですが、コードは2を掛けています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "10は初期値で、その後の加算と乗算を反映していません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "225",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "score",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q24.c10",
+      "kind": "calc",
+      "title": "変数の加算と乗算",
+      "rows": [
+        [
+          "条件",
+          "10、5、2"
+        ],
+        [
+          "途中1",
+          "225は15を2乗した値ですが、コードは2を掛けています"
+        ],
+        [
+          "結果",
+          "30"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "10",
+        "5",
+        "2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "コードの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ";",
+      "meaning": "コードの記号",
+      "reading": "セミコロン"
+    },
+    {
+      "literal": "+=",
+      "meaning": "コードの記号",
+      "reading": "プラスイコール"
+    },
+    {
+      "literal": "*",
+      "meaning": "コードの記号",
+      "reading": "アスタリスク"
+    },
+    {
+      "literal": ".",
+      "meaning": "コードの記号",
+      "reading": "ドット"
+    },
+    {
+      "literal": "(",
+      "meaning": "コードの記号",
+      "reading": "丸括弧開き"
+    },
+    {
+      "literal": ")",
+      "meaning": "コードの記号",
+      "reading": "丸括弧閉じ"
+    }
+  ]
+}

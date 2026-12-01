@@ -1,0 +1,180 @@
+{
+  "question_id": "webdesign2-2025-round4-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/03/R07-4-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "正しいものは1、間違っているものは2を選びなさい。\n\nウェブアクセシビリティのコントラスト比の要件は、アクティブではないユーザインタフェース コンポーネントの一 部である文字には適用されない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。操作部品のコントラスト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいものは1、間違っているものは2を選びなさい。ウェブアクセシビリティのコントラスト比の要件は、アクティブではないユーザインタフェース コンポーネントの一 部である文字には適用されない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しい場合は1番、間違っている場合は2番を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c06",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、正しいです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "コントラスト比とは、文字などの明るさを背景と比べた比率です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述は、ウェブアクセシビリティのコントラスト比の要件は、アクティブではないユーザインタフェース コンポーネントの一 部である文字には適用されない。正しい判断です。コントラストの達成基準には、操作できない非アクティブな部品の文字などの例外があります。すべての文字に同じ条件を適用するわけではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コントラストの達成基準には、操作できない非アクティブな部品の文字などの例外があります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "間違っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q14.c08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.c07"
+      ],
+      "kind": "term_list",
+      "title": "操作部品のコントラスト",
+      "rows": [
+        [
+          "コントラスト比",
+          "文字などの明るさを背景と比べた比率"
+        ]
+      ],
+      "active": {
+        "q14.c07": 0
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正誤の判断に使う規格・制度の根拠",
+      "source": "https://www.w3.org/TR/WCAG20/"
+    }
+  ]
+}
