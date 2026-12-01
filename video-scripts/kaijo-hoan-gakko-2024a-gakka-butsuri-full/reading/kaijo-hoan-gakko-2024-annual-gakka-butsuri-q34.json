@@ -1,0 +1,316 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-gakka-butsuri-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900035956.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/900035956.pdf"
+  },
+  "original": {
+    "prompt": "毎秒6.0 gのガソリンを消費して72 kWの出力を発生するエンジンの熱効率として最も妥当なのはどれか。\nただし、ガソリン1.0 gを燃焼させたときに発生する熱量を4.0×10⁴ Jとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.30"
+      },
+      {
+        "label_official": "2",
+        "text": "0.33"
+      },
+      {
+        "label_official": "3",
+        "text": "0.36"
+      },
+      {
+        "label_official": "4",
+        "text": "0.39"
+      },
+      {
+        "label_official": "5",
+        "text": "0.42"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "毎秒6.0 gのガソリンを消費して72 kWの出力を発生するエンジンの熱効率として最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。エンジンの熱効率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毎秒6.0グラムのガソリンを消費して72キロワットの出力を発生するエンジンの熱効率として最も妥当なのはどれか。。ただし、ガソリン1.0グラムを燃焼させたときに発生する熱量を4.0かける10の4乗ジェーとする。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.33。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.36。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.39。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0.42。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毎秒6.0グラムのガソリンを消費して72キロワットの出力を発生するエンジンの熱効率として最も妥当なのはどれか。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番、0.30です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.30、という内容でした。条件を整理します。燃料の消費は毎秒6.0グラム。1グラムの発熱は4.0かける10の4乗ジェー。出力は72キロワット。毎秒の入力は、6.0かける4.0かける10の4乗イコール240キロワット相当。出力の割合は、72わる240イコール0.30。熱効率は、30パーセント。毎秒の入力は6.0かける4.0かける10の4乗イコール2.4かける10の5乗ジェー、出力は毎秒7.2かける10の4乗ジェーです。両者の比は0.30になる。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、0.33、という内容でした。熱効率を0.33とすると240キロワットの入力に対して出力は79.2キロワットであり、72キロワットより大きい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、0.36、という内容でした。0.36で72キロワットを得るには200キロワットの入力が必要だが、燃料から毎秒入力される熱は240キロワットに相当する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、0.39、という内容でした。0.39なら入力240キロワットから出力93.6キロワットが得られることになり、設問の出力を上回る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、0.42、という内容でした。入力は燃料の消費量と1グラム当たりの発熱量を掛けた240キロワットで、72キロワットはその0.30倍です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "両者の比は0.30になる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0.30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.33",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.36",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.39",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0.42",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "⁴",
+      "meaning": "べき指数",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・対応を示す記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字ラベル",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "⁵",
+      "meaning": "べき指数",
+      "reading": "の5乗"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・対応を示す記号",
+      "reading": "わる"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "エンジンの熱効率",
+      "rows": [
+        [
+          "毎秒の入力",
+          "6.0 × 4.0 × 10⁴ = 240 kW相当"
+        ],
+        [
+          "出力の割合",
+          "72 ÷ 240 = 0.30"
+        ],
+        [
+          "熱効率",
+          "30%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "燃料の消費",
+          "毎秒6.0 g"
+        ],
+        [
+          "1 gの発熱",
+          "4.0 × 10⁴ J"
+        ],
+        [
+          "出力",
+          "72 kW"
+        ]
+      ]
+    }
+  ]
+}
