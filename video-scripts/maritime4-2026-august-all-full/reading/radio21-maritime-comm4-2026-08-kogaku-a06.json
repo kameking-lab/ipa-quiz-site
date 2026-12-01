@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。6キロヘルツです。",
+      "say": "正解は3番、6キロヘルツです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エフエム変調指数ベータイコールデルタエフ割るエフエムイコール2なのでデルタエフイコール2かける3キロヘルツイコール6キロヘルツ。",
+      "say": "3番の「6キロヘルツ」を求めます。条件は搬送波150メガヘルツ、変調信号3キロヘルツ、変調指数2です。最大周波数偏移は、搬送波の中心から最もずれた幅です。変調指数は、最大のずれを変調信号の周波数で割った値です。逆に計算し、3キロヘルツに2をかけて6キロヘルツです。",
       "transform_codes": [
         "formula",
         "label",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、3キロヘルツは変調信号周波数で、偏移は指数2を掛けた6キロヘルツである。",
+      "say": "1番の「3キロヘルツ」は音などで変調するときの信号の周波数です。最大のずれはその2倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、偏移4キロヘルツなら指数は4割る3であり2ではない。",
+      "say": "2番の「4キロヘルツ」なら変調指数は4割る3です。条件の2にはなりません。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、8キロヘルツなら指数8割る3となる。",
+      "say": "4番の「8キロヘルツ」なら、3キロヘルツの2倍を超えます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、10キロヘルツなら指数10割る3となる。",
+      "say": "5番の「10キロヘルツ」も、3キロヘルツの2倍である6より大きすぎます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大周波数偏移は、変調周波数に変調指数をかけた値です。",
+      "say": "搬送波は中心の周波数です。最大のずれは変調信号の周波数に指数をかけて出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -297,6 +297,34 @@
       "literal": "β",
       "meaning": "式の記号",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "FMの最大周波数偏移",
+      "rows": [
+        [
+          "変調指数",
+          "β = Δf ÷ fₘ"
+        ],
+        [
+          "式を変形",
+          "Δf = β × fₘ"
+        ],
+        [
+          "代入",
+          "2 × 3 kHz = 6 kHz"
+        ]
+      ],
+      "caption": "中心の150 MHzは偏移の計算に使わない",
+      "progressive": true,
+      "pinned_numbers": [
+        "搬送波 150 MHz",
+        "変調信号 fₘ = 3 kHz",
+        "変調指数 β = 2"
+      ]
     }
   ]
 }

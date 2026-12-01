@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄エー、低域フィルタ、エルピーエフ。空欄ビー、電圧制御発振器、ブイシーオーです。",
+      "say": "正解は5番です。低域フィルタで制御信号をならし、電圧制御発振器へ送ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "比較器から次へエルピーエフから次へ電圧制御発振器から次へ分周帰還というピーエルエルの構成に合う。",
+      "say": "5番の「低域フィルタ」は、位相比較器の後に置きます。比較器は波の山が来る時刻のずれを調べます。フィルタは速い変化を除いて、なめらかな制御電圧を作ります。「電圧制御発振器」は、その電圧に応じて出す波の周波数を変えます。発振した波を分周して比較器に戻し、基準に合わせます。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、位相比較器の出力を平滑するには低域フィルタ、帰還される発振出力にはブイシーオーが必要である。",
+      "say": "1番の「緩衝増幅器、電力増幅器」は違います。必要なのは、比較信号をならす回路と周波数を変えられる発振器です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高域フィルタでは比較器出力の高周波成分を除けない。",
+      "say": "2番の「高域フィルタ」では速い変化を通してしまいます。ここでは低域を通して制御電圧をならします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ブイシーオーは合うが比較器後は高域でなく低域フィルタである。",
+      "say": "3番の「高域フィルタ」も逆です。電圧制御発振器は合っています。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エルピーエフは合うが帰還で発振周波数を制御するのは電力増幅器ではない。",
+      "say": "4番の「電力増幅器」は信号の電力を大きくする回路です。発振周波数を制御する位置には合いません。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "位相比較の結果を滑らかにして発振器へ戻し、周波数を同期させます。",
+      "say": "ずれを測り、制御電圧をならし、発振の速さを調整する循環です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "緩衝増幅器　電力増幅器",
       "error_span": "緩衝増幅器　電力増幅器",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -216,8 +216,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "高域フィルタ（HPF）　電力増幅器",
-      "error_span": "高域フィルタ（HPF）　電力増幅器",
+      "judgement_span": "高域フィルタ（HPF）",
+      "error_span": "高域フィルタ（HPF）",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -226,8 +226,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "高域フィルタ（HPF）　電圧制御発振器（VCO）",
-      "error_span": "高域フィルタ（HPF）　電圧制御発振器（VCO）",
+      "judgement_span": "高域フィルタ（HPF）",
+      "error_span": "高域フィルタ（HPF）",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -236,8 +236,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "低域フィルタ（LPF）　電力増幅器",
-      "error_span": "低域フィルタ（LPF）　電力増幅器",
+      "judgement_span": "電力増幅器",
+      "error_span": "電力増幅器",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -298,5 +298,34 @@
       "meaning": "式・表記の記号",
       "reading": "から次へ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "steps",
+      "title": "位相同期ループの働き",
+      "rows": [
+        [
+          "位相比較器",
+          "基準と戻ってきた波のずれを測る"
+        ],
+        [
+          "LPF",
+          "制御電圧をならす"
+        ],
+        [
+          "VCO",
+          "電圧に応じて周波数を変える"
+        ],
+        [
+          "分周器",
+          "出力の周波数を下げて比較に戻す"
+        ]
+      ],
+      "caption": "戻した信号を基準に合わせる"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a04.png"
   ]
 }

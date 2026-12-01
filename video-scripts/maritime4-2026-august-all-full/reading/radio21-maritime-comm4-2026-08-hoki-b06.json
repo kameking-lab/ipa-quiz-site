@@ -157,7 +157,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは1番、該当するもの。イは1番、該当するもの。ウは2番、該当しないもの。エは1番、該当するもの。オは2番、該当しないものです。",
+      "say": "正解は、アは1番、イは1番、ウは2番、エは1番、オは2番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "ア。必要な免許、登録なく開設することは第110条第1号の拘禁刑又は罰金の対象である。",
+      "say": "アの「必要な免許や登録を受けずに無線局を開設」は1番です。第110条にある刑罰の対象です。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イ。遭難事実がないのに遭難通信を発した者は第106条第2項の拘禁刑に処せられる。",
+      "say": "イの「実際の遭難がないのに遭難通信を出す」は1番です。虚偽の遭難通信には第106条の刑罰が適用されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウ。6月以上の無線局運用休止は免許取消し事由にはなり得るが、この両罰条の列挙にはない。",
+      "say": "ウの「正当な理由なく6か月以上休止」は2番です。免許の取消し事由になり得ますが、この問題が挙げる刑罰の条文にはありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エ。変更検査前に許可に係る無線設備を運用する第18条違反は第110条第6号の対象である。",
+      "say": "エの「変更検査に合格する前に変更した設備を運用」は1番です。工事の許可を得ても、検査に先立つ運用は第110条の対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オ。不正手段による免許取得は免許取消し事由にはなり得るが、第106条、第110条の列挙にはない。",
+      "say": "オの「不正な手段で無線局の免許を受けた」は2番です。免許を取り消す規定があり、この問題で示された刑罰の条文とは別です。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刑罰の対象になる行為は、該当する条文の条件で判断します。",
+      "say": "刑罰と、免許を取り消せる行政上の処分を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -225,6 +225,29 @@
         "s12",
         "s13",
         "s15"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "総務大臣の免許又は登録がない",
+          "covered_by": [
+            "s12"
+          ]
+        },
+        {
+          "slot_label": "イ",
+          "judgement_span": "遭難の事実がないのに",
+          "covered_by": [
+            "s13"
+          ]
+        },
+        {
+          "slot_label": "エ",
+          "judgement_span": "変更検査(電波法第18条に定める総務大臣の行う検査をいう。)に合格する前",
+          "covered_by": [
+            "s15"
+          ]
+        }
       ]
     },
     {
@@ -236,6 +259,22 @@
       "covered_by": [
         "s14",
         "s16"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "運用を引き続き6月以上休止",
+          "covered_by": [
+            "s14"
+          ]
+        },
+        {
+          "slot_label": "オ",
+          "judgement_span": "不正な手段により無線局の免許を受けた",
+          "covered_by": [
+            "s16"
+          ]
+        }
       ]
     }
   ],
@@ -251,5 +290,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

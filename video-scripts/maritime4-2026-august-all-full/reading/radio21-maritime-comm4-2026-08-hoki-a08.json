@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄エー、自局の発射しようとする電波の周波数。空欄ビー、本日は晴天なり。空欄シー、10秒間です。",
+      "say": "正解は4番です。発射予定の周波数を聞き、試験の文言と呼出名称は10秒以内です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "発射予定周波数等で聴守し、所定の呼出し後に、本日は晴天なり、の連続と自局名称を10秒以内で送る。",
+      "say": "4番の「自分が発射する周波数」は、試験前に聞く周波数です。ほかの通信を妨げないことを確かめます。所定の予告の後に、さらに1分間聞きます。停止の求めがなければ、「本日は晴天なり」の連続と呼出名称を送ります。合わせて「10秒以内」です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、聴守周波数は合うが、試験発射の文言と継続時間は、本日は晴天なり、10秒間、である。",
+      "say": "1番の「試験電波発射中、30秒間」は違います。使う文言は「本日は晴天なり」で、呼出名称と合わせて10秒以内です。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、遭難通信周波数を一律に聴守するのでなく、自局が発射予定の周波数等を聴守する。",
+      "say": "2番の「遭難通信の周波数を聞く」は違います。試験で実際に使う周波数などで、ほかの通信がないかを確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビーの、本日は晴天なり、は正しいが、エーは遭難通信周波数でなく自局が発射しようとする周波数、シーは30秒間でなく10秒間である。",
+      "say": "3番の「30秒間」は長すぎます。試験の文言と呼出名称を送る時間の上限は10秒です。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験の告知をする前と、告知をした後の両方に聴守が必要です。",
+      "say": "発射前に聞き、所定の予告をし、停止を求められていないことを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,9 +207,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "自局の発射しようとする電波の周波数　試験電波発射中　30秒間",
-      "error_span": "自局の発射しようとする電波の周波数　試験電波発射中　30秒間",
-      "reason_mode": "detailed",
+      "judgement_span": "試験電波発射中　30秒間",
+      "error_span": "試験電波発射中　30秒間",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -217,8 +217,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "遭難通信に使用する電波の周波数　試験電波発射中　10秒間",
-      "error_span": "遭難通信に使用する電波の周波数　試験電波発射中　10秒間",
+      "judgement_span": "遭難通信に使用する電波の周波数",
+      "error_span": "遭難通信に使用する電波の周波数",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -227,9 +227,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "遭難通信に使用する電波の周波数　本日は晴天なり　30秒間",
-      "error_span": "遭難通信に使用する電波の周波数　本日は晴天なり　30秒間",
-      "reason_mode": "detailed",
+      "judgement_span": "30秒間",
+      "error_span": "30秒間",
+      "reason_mode": "brief",
       "covered_by": [
         "s16"
       ]
@@ -296,6 +296,32 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "timeline",
+      "title": "無線機器の試験発射",
+      "rows": [
+        [
+          "事前",
+          "発射予定の周波数などを聴守"
+        ],
+        [
+          "予告",
+          "所定の言葉と呼出名称を送る"
+        ],
+        [
+          "予告後",
+          "1分間聴守"
+        ],
+        [
+          "停止請求なし",
+          "試験の文言と呼出名称を10秒以内"
+        ]
+      ],
+      "caption": "聞いてから送る"
     }
   ]
 }

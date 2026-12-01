@@ -314,7 +314,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは6番、0、零。イは7番、アイ、添字1、アール、添字1。ウは3番、アイ、添字1、イコールアイ、添字2。エは4番、アイ、添字1、アール、添字2。オは10番、アール、添字2、割るアール、添字1です。",
+      "say": "正解は、アは6番、イは7番、ウは3番、エは4番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -322,7 +322,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。理想エーオーピーの入力端子電流は0なのでアイコール6。",
+      "say": "アの「入力端子に流れるアイエー」は6番、ゼロです。理想の演算増幅器では、入力に電流が入らないとします。",
       "transform_codes": [
         "formula",
         "label"
@@ -333,7 +333,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。仮想短絡で反転入力点エーは0ボルト、ブイアイイコールアイ1アール1なのでイイコール7。",
+      "say": "イの「入力電圧ブイアイ」は、7番のアイ1かけるアール1です。2つの入力端子は同じ電圧で、図のビーは0ボルトです。エーも0ボルトなので、ブイアイはすべてアール1にかかります。",
       "transform_codes": [
         "formula",
         "label",
@@ -345,7 +345,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。入力電流が0で接点に蓄積もないためアイ1イコールアイ2、ウイコール3。",
+      "say": "ウの「アイ1とアイ2の関係」は、3番の「等しい」です。入力端子に電流が入らず、アール1から来た電流はすべてアール2へ流れます。",
       "transform_codes": [
         "formula",
         "label"
@@ -356,7 +356,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。帰還抵抗アール2の電圧降下の大きさはアイ1アール2、エイコール4。",
+      "say": "エの「出力電圧の大きさ」は、4番のアイ1かけるアール2です。エーは0ボルトなので、帰還抵抗アール2にかかる電圧の大きさです。",
       "transform_codes": [
         "formula",
         "label"
@@ -367,7 +367,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。ブイオー割るブイアイ、イコール、アイ1アール2、割るかっこ、アイ1アール1、かっこ閉じイコールアール2割るアール1なのでオイコール10。",
+      "say": "オの「増幅度の大きさ」は、10番のアール2割るアール1です。出力の大きさを入力の大きさで割ると、共通のアイ1は消えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -378,7 +378,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "理想的な演算増幅器では入力電流がゼロなので、二つの抵抗に流れる電流の大きさが等しくなります。",
+      "say": "入力端子に電流が入らないので、同じ電流が2つの抵抗を通ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -396,7 +396,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -410,7 +411,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "3",
@@ -420,6 +422,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "I₁＝I₂",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -430,6 +441,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "I₁R₂",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -444,7 +464,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -454,6 +475,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "0（零）",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -464,6 +494,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "I₁R₁",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -478,7 +517,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -492,7 +532,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "10",
@@ -502,6 +543,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "R₂/R₁",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     }
   ],
@@ -654,5 +704,77 @@
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s23",
+      "kind": "calc",
+      "title": "入力電圧を出す",
+      "rows": [
+        [
+          "端子b",
+          "0 V"
+        ],
+        [
+          "入力の端子間",
+          "Vₐᵦ = 0 V → aも0 V"
+        ],
+        [
+          "入力電圧",
+          "Vᵢ = I₁ × R₁"
+        ]
+      ],
+      "caption": "端子aの電圧からR₁の両端を読む",
+      "progressive": true,
+      "pinned_numbers": [
+        "理想の演算増幅器",
+        "Vₐᵦ = 0 V",
+        "Iₐ = 0 A",
+        "入力抵抗 R₁ [Ω]"
+      ]
+    },
+    {
+      "after_segment": "s26",
+      "kind": "calc",
+      "title": "反転増幅回路の増幅度",
+      "rows": [
+        [
+          "入力の大きさ",
+          "I₁R₁"
+        ],
+        [
+          "出力の大きさ",
+          "I₂R₂ = I₁R₂"
+        ],
+        [
+          "増幅度",
+          "I₁R₂ ÷ I₁R₁ = R₂/R₁"
+        ]
+      ],
+      "caption": "設問は電圧比の絶対値",
+      "progressive": true,
+      "pinned_numbers": [
+        "I₁ = I₂",
+        "入力側抵抗 R₁ [Ω]",
+        "帰還抵抗 R₂ [Ω]"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-b02.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.02,
+      0.87,
+      0.68
+    ],
+    [
+      0.01,
+      0.66,
+      0.99,
+      0.99
+    ]
   ]
 }

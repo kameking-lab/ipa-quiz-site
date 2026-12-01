@@ -276,7 +276,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは2番、総務大臣の免許を受けなければ。イは3番、発射する電波が著しく微弱な。ウは5番、適合表示無線設備。エは7番、1ワット以下。オは10番、総務大臣の登録を受けてです。",
+      "say": "正解は、アは2番、イは3番、ウは5番、エは7番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -284,7 +284,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。原則は事前届出でなく総務大臣の免許を受けること。",
+      "say": "アの「開設しようとする者」は、2番の「総務大臣の免許を受ける」が原則です。設問の後半に免許を要しない例外が並びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -292,7 +292,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。免許不要の一類型は発射電波が著しく微弱な局である。",
+      "say": "イは3番の「発射する電波が著しく微弱な」です。設備の大きさではなく、外に出す電波が非常に弱いことが条件です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -300,7 +300,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。二つの類型に共通する装置条件は適合表示無線設備のみの使用である。",
+      "say": "ウは5番の「適合表示無線設備」です。技術基準に合っていると表示された機器のことです。示された二つの例外では、この機器だけを使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -308,7 +308,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。自動識別等を備える類型の空中線電力は1ワット以下である。",
+      "say": "エの「空中線電力」は、7番の「1ワット以下」になります。アンテナに送る電力の上限です。ほかに機能などの条件もあります。",
       "transform_codes": [],
       "choice_label": "7"
     },
@@ -316,7 +316,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。登録を受けて開設する登録局が免許例外に入る。",
+      "say": "オは10番の「総務大臣の登録を受けて」です。法律で定める手続きで登録して開く局は免許の例外に入ります。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -324,7 +324,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開設には免許が原則で、法律が指定する無線局には例外があります。",
+      "say": "免許を取る原則を押さえ、例外は局や装置の条件ごとに確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -342,7 +342,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -352,6 +353,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s20"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "総務大臣の免許を受けなければ",
+          "covered_by": [
+            "s20"
+          ]
+        }
       ]
     },
     {
@@ -362,6 +372,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "発射する電波が著しく微弱な",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -376,7 +395,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "5",
@@ -386,6 +406,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "適合表示無線設備",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -400,7 +429,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "7",
@@ -410,6 +440,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "1ワット以下",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -424,7 +463,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -438,7 +478,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "10",
@@ -448,6 +489,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "総務大臣の登録を受けて",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     }
   ],
@@ -507,6 +557,43 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22",
+        "s23",
+        "s24"
+      ],
+      "kind": "table",
+      "title": "無線局の開設と免許の例外",
+      "rows": [
+        [
+          "イ",
+          "発射する電波が著しく微弱"
+        ],
+        [
+          "ウ",
+          "適合表示無線設備のみ"
+        ],
+        [
+          "エ",
+          "空中線電力1 W以下など"
+        ],
+        [
+          "オ",
+          "登録を受けて開設"
+        ]
+      ],
+      "caption": "開設には免許が原則",
+      "active": {
+        "s21": 0,
+        "s22": 1,
+        "s23": 2,
+        "s24": 3
+      }
     }
   ]
 }

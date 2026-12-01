@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄エー、小さい。空欄ビー、並列。空欄シー、アール、添字エー、単位はオームです。",
+      "say": "正解は4番です。内部抵抗は小さいほどよく、測定範囲を2倍にするには同じ抵抗を並列につなぎます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "小さい内部抵抗と並列分流が適切。等値アールエーなら電流が半分ずつ流れ2倍範囲となる。",
+      "say": "4番の「内部抵抗は小さいほどよい」は正しいです。測る回路の電流を変えにくくするためです。最大目盛はアイエム、内部抵抗はアールエーです。同じアールエーを「並列」に入れると、同じ電圧で同じ電流が流れます。メーターが最大のアイエムを示すとき、別の道にもアイエム流れます。合わせて2アイエムです。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、並列分流は合うが、内部抵抗は小さい方が電流計の負担が少ない。",
+      "say": "1番の「内部抵抗を大きく」は違います。大きいと、電流計を入れたことで元の電流を変えてしまいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、内部抵抗が大きい上、抵抗直列では電流測定範囲を拡張できない。",
+      "say": "2番の「大きく、直列」はどちらも違います。直列では電流の通り道が分かれません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -219,7 +219,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、内部抵抗は小さい方がよく、倍率2にはアールエーと同値の並列分流器が要る。",
+      "say": "3番の「直列につなぐ」は違います。並列につないで、電流の一部をメーターの外に分けます。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、小さい内部抵抗と並列は合うが2アールエーでは分流比が2、1になり2倍範囲にならない。",
+      "say": "5番の「内部抵抗の2倍」の抵抗では、そちらに流れる電流は半分です。測定範囲は2倍に届きません。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内部抵抗と同じ抵抗を並列につなぐと、電流が半分ずつ流れて測定範囲は2倍になります。",
+      "say": "並列の分流抵抗を内部抵抗と同じにすると、電流が半分ずつに分かれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -248,8 +248,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "大きい　並列　rₐ〔Ω〕",
-      "error_span": "大きい　並列　rₐ〔Ω〕",
+      "judgement_span": "大きい",
+      "error_span": "大きい",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -268,8 +268,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "小さい　直列　2rₐ〔Ω〕",
-      "error_span": "小さい　直列　2rₐ〔Ω〕",
+      "judgement_span": "直列　2rₐ〔Ω〕",
+      "error_span": "直列　2rₐ〔Ω〕",
       "reason_mode": "brief",
       "covered_by": [
         "s18"
@@ -288,8 +288,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "小さい　並列　2rₐ〔Ω〕",
-      "error_span": "小さい　並列　2rₐ〔Ω〕",
+      "judgement_span": "2rₐ〔Ω〕",
+      "error_span": "2rₐ〔Ω〕",
       "reason_mode": "brief",
       "covered_by": [
         "s19"
@@ -375,5 +375,36 @@
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "電流計を2倍の範囲に",
+      "rows": [
+        [
+          "つなぎ方",
+          "内部抵抗と同じrₐを並列に"
+        ],
+        [
+          "最大目盛のとき",
+          "両方の枝にIₘずつ流れる"
+        ],
+        [
+          "測れる全電流",
+          "Iₘ ＋ Iₘ = 2Iₘ [A]"
+        ]
+      ],
+      "caption": "分流で電流計を守る",
+      "progressive": true,
+      "pinned_numbers": [
+        "内部抵抗 rₐ [Ω]",
+        "最大目盛 Iₘ [A]",
+        "目標 測定範囲2倍"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a13.png"
   ]
 }

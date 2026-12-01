@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄エー、局部発振器。空欄ビー、感度。空欄シー、影像周波数です。",
+      "say": "正解は5番です。局部発振器、感度、影像周波数が入ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "高周波増幅段は局発漏洩を抑え感度を上げ、影像周波数混信を軽減する。",
+      "say": "5番の「局部発振器」は、受信機の中で周波数の変換に使う波を作ります。入口の増幅段は、その波がアンテナ側へ漏れるのを抑えます。「感度」は、弱い信号をどれだけ拾えるかです。また「影像周波数」の信号を入口で減らします。変換後に希望の信号と重なる、別の周波数の信号です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーの感度は正しいが、エーは検波器でなく局部発振器、シーは音声周波数でなく影像周波数である。",
+      "say": "1番の「検波器」は、受信した波から音などを取り出す回路です。ここで抑えたい漏れの発生源は局部発振器です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シーの影像周波数は正しいが、エーは検波器でなく局部発振器、ビーはリプル率でなく感度である。",
+      "say": "2番の「リプル率」は、直流電源などに残る小さな波の割合です。受信機の弱い信号を拾う力は感度です。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、混信対象は音声でなく影像周波数で、リプル率も違う。",
+      "say": "3番の「音声周波数」は、ここで防ぐ混信の種類ではありません。影像周波数の信号が問題です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、影像周波数は合うが、信号対雑音比の改善をリプル率で説明できない。",
+      "say": "4番の「リプル率」も違います。高周波増幅段で良くする受信性能には、感度や信号対雑音比があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高周波増幅器は周波数変換の前にあり、入力信号の選別にも関わります。",
+      "say": "受信機の入口では、弱い希望信号を拾い、変換すると重なる別の信号を減らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,9 +219,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "検波器　感度　音声周波数",
-      "error_span": "検波器　感度　音声周波数",
-      "reason_mode": "detailed",
+      "judgement_span": "検波器",
+      "error_span": "検波器",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -229,9 +229,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "検波器　リプル率　影像周波数",
-      "error_span": "検波器　リプル率　影像周波数",
-      "reason_mode": "detailed",
+      "judgement_span": "リプル率",
+      "error_span": "リプル率",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -239,8 +239,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "局部発振器　リプル率　音声周波数",
-      "error_span": "局部発振器　リプル率　音声周波数",
+      "judgement_span": "音声周波数",
+      "error_span": "音声周波数",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -249,8 +249,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "局部発振器　リプル率　影像周波数",
-      "error_span": "局部発振器　リプル率　影像周波数",
+      "judgement_span": "リプル率",
+      "error_span": "リプル率",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -328,5 +328,6 @@
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
     }
-  ]
+  ],
+  "visuals": []
 }

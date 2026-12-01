@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。空欄エー、小さく。空欄ビー、広く。空欄シー、少なくです。",
+      "say": "正解は3番です。増幅度は下がり、一定の利得を持つ帯域は広がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "負帰還により利得は下がる一方で帯域は広がり、ひずみ、雑音が少なくなる。",
+      "say": "3番の「小さく、広く、少なく」が正しいです。負帰還は、出力の一部を入力から引くように戻す方式です。そのぶん増幅度は下がります。安定して増幅できる周波数の幅が広がり、回路で生じるひずみや雑音を抑えられます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、負帰還でひずみ、雑音は減るが、一定利得帯域は広がる。",
+      "say": "1番の「帯域が狭く、雑音が多く」は逆です。負帰還で帯域は広がり、ひずみや雑音は減ります。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、負帰還で帯域は広がり、狭くならない。",
+      "say": "2番の「帯域が狭く」は違います。同程度の利得で扱える周波数の幅は広がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、帯域と雑音は合うが、利得は通常大きくならない。",
+      "say": "4番の「増幅度が大きく」は違います。出力を打ち消す向きに戻すぶん、増幅度は下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、利得は大きくならず、ひずみ、雑音も増える方向ではない。",
+      "say": "5番の「増幅度が大きく、ひずみや雑音が多く」は両方逆です。帯域が広くなる点は合っています。",
       "transform_codes": [
         "format"
       ],
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負帰還をかけると、増幅度と引き換えに帯域や波形の特性が改善します。",
+      "say": "負帰還では増幅度を下げる代わりに、広い範囲で安定した信号を得ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -216,8 +216,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "小さく　狭く　多く",
-      "error_span": "小さく　狭く　多く",
+      "judgement_span": "狭く　多く",
+      "error_span": "狭く　多く",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -226,8 +226,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "小さく　狭く　少なく",
-      "error_span": "小さく　狭く　少なく",
+      "judgement_span": "狭く",
+      "error_span": "狭く",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -246,8 +246,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "大きく　広く　少なく",
-      "error_span": "大きく　広く　少なく",
+      "judgement_span": "大きく",
+      "error_span": "大きく",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -299,6 +299,28 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "負帰還をかけると",
+      "rows": [
+        [
+          "増幅度",
+          "小さくなる"
+        ],
+        [
+          "帯域",
+          "広くなる"
+        ],
+        [
+          "ひずみ・雑音",
+          "少なくなる"
+        ]
+      ],
+      "caption": "出力の一部を打ち消す向きに戻す"
     }
   ]
 }

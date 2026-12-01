@@ -275,7 +275,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは6番、抑圧。イは7番、良い。ウは8番、2分の1。エは9番、少なく。オは5番、影響が少ないです。",
+      "say": "正解は、アは6番、イは7番、ウは8番、エは9番、オは5番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -283,7 +283,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。エスエスビーでは通常搬送波を抑圧するのでアイコール6。",
+      "say": "アの「搬送波」は、6番の「抑圧」です。情報を乗せる中心の波を、送る前に小さくします。",
       "transform_codes": [
         "formula",
         "label"
@@ -294,7 +294,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。不要な搬送波と一側帯を省くため電力利用効率は良くイイコール7。",
+      "say": "イの「電力の利用効率」は、7番の「良い」です。搬送波と片側の側波帯を送らず、情報を含む側の波に電力を使います。",
       "transform_codes": [
         "formula"
       ],
@@ -304,7 +304,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。一側帯だけならディーエスビーの約半分の帯域でウイコール8。",
+      "say": "ウの「占有周波数帯幅」は、8番の「約2分の1」です。両側にできる側波帯のうち、片側だけを送るからです。",
       "transform_codes": [
         "formula",
         "label"
@@ -315,7 +315,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。占有帯域が狭く、他局へ混信する機会は少なくエイコール9。",
+      "say": "エの「他局に混信を与える機会」は、9番の「少なく」です。使う周波数の幅が狭く、別の通信に重なりにくくなります。",
       "transform_codes": [
         "formula"
       ],
@@ -325,7 +325,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。選択性フェージングの影響は少ないのでオイコール5。",
+      "say": "オの「選択性フェージング」は、5番の「影響が少ない」です。これは周波数によって電波の弱まり方が違う現象です。狭い範囲の波だけを使うと、弱まり方の差が小さくなりやすいです。",
       "transform_codes": [
         "formula"
       ],
@@ -335,7 +335,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送る側波帯の数と搬送波の有無が、必要な帯幅や送信電力に関係します。",
+      "say": "片側の側波帯だけを送るので、使う電力と周波数の幅を抑えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -353,7 +353,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -367,7 +368,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "3",
@@ -381,7 +383,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "4",
@@ -395,7 +398,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "5",
@@ -405,6 +409,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "影響が少ない",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -415,6 +428,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s20"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "抑圧",
+          "covered_by": [
+            "s20"
+          ]
+        }
       ]
     },
     {
@@ -425,6 +447,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "良い",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -435,6 +466,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "2分の1",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -445,6 +485,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "少なく",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -459,7 +508,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "symbols": [
@@ -542,6 +592,32 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "compare",
+      "title": "SSBとDSBの比較",
+      "rows": [
+        [
+          "搬送波",
+          "SSBのJ3Eは抑圧"
+        ],
+        [
+          "送る側波帯",
+          "SSBは片側、DSBは両側"
+        ],
+        [
+          "占有帯域",
+          "SSBはDSBの約1/2"
+        ],
+        [
+          "混信",
+          "占有帯域が狭く、重なりにくい"
+        ]
+      ],
+      "caption": "側波帯に情報が含まれる"
     }
   ]
 }

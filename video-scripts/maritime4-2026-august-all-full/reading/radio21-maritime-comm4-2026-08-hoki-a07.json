@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、その呼出しを中止。空欄ビー、無線設備の機器の試験又は調整。空欄シー、分で表す概略の待つべき時間です。",
+      "say": "正解は2番です。混信の通知を受けたらすぐ止め、通知する局は待ち時間の目安を示します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "呼出しと試験、調整の発射を直ちに中止し、通知側が分で表す概略の待ち時間を示す。",
+      "say": "2番の「その呼出しを中止」が規定です。「機器の試験や調整」のために出していた電波も同じです。通知する局は「分で表すおよその待ち時間」を伝えます。先に行われていた通信を続けられるようにするためです。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、空中線電力を下げるだけでなく呼出しを直ちに中止し、通知側は概略の待つべき時間を示す。",
+      "say": "1番の「アンテナに送る電力を下げる」は違います。通知された局は呼出し自体を止めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、通報の送信を対象とする穴埋めではなく、試験、調整のための発射にも同じ中止規定を適用する。",
+      "say": "3番の「通報の送信」は、この空欄が指す発射の目的ではありません。機器を試験する、または調整するための発射です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、中止対象は合うが、通知すべきものは混信の程度でなく分で表す概略の待ち時間である。",
+      "say": "4番の「混信の程度を示す」は違います。示すのは、呼出し側がおよそ何分待つかです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "混信の通知を受けた側は呼出しを直ちに中止し、通知する側は概略の待ち時間を伝えます。",
+      "say": "混信通知を受けた側は発射を止め、通知した側は待つ時間を伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,9 +183,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "空中線電力を低下し、混信を与えないように　無線設備の機器の試験又は調整　受けている混信の程度",
-      "error_span": "空中線電力を低下し、混信を与えないように　無線設備の機器の試験又は調整　受けている混信の程度",
-      "reason_mode": "detailed",
+      "judgement_span": "空中線電力を低下し",
+      "error_span": "空中線電力を低下し",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -203,9 +203,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "空中線電力を低下し、混信を与えないように　通報の送信　分で表す概略の待つべき時間",
-      "error_span": "空中線電力を低下し、混信を与えないように　通報の送信　分で表す概略の待つべき時間",
-      "reason_mode": "detailed",
+      "judgement_span": "通報の送信",
+      "error_span": "通報の送信",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -213,9 +213,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "その呼出しを中止　通報の送信　受けている混信の程度",
-      "error_span": "その呼出しを中止　通報の送信　受けている混信の程度",
-      "reason_mode": "detailed",
+      "judgement_span": "受けている混信の程度",
+      "error_span": "受けている混信の程度",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -257,6 +257,28 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "混信の通知を受けたら",
+      "rows": [
+        [
+          "呼出し側",
+          "直ちに中止"
+        ],
+        [
+          "試験・調整側",
+          "該当の発射を中止"
+        ],
+        [
+          "通知した局",
+          "待ち時間の目安を分で示す"
+        ]
+      ],
+      "caption": "電力を下げるだけでは足りない"
     }
   ]
 }

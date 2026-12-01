@@ -280,7 +280,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは1番、9。イは7番、全方向性。ウは3番、12。エは9番、距離及び方位。オは10番、8です。",
+      "say": "正解は、アは1番、イは7番、ウは3番、エは9番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -288,7 +288,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。サートは船舶レーダーの9ギガヘルツ帯に応答するのでアイコール1。",
+      "say": "アの「使う周波数帯」は、1番の9ギガヘルツ帯です。サートは捜索側のレーダーの電波を受け、見つけてもらうために信号を返します。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -300,7 +300,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。遭難者の方位にかかわらず受信させるため水平面内は全方向性でイイコール7。",
+      "say": "イの「水平面の指向性」は7番の「全方向性」です。捜索する船などがどの向きにいても、水平の全方向へ信号を返します。",
       "transform_codes": [
         "formula"
       ],
@@ -310,7 +310,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。応答を受けたレーダーには12個の輝点列が表れるのでウイコール3。",
+      "say": "ウの「輝点列の個数」は、3番の12個です。画面に明るい点が一列に並びます。",
       "transform_codes": [
         "formula"
       ],
@@ -320,7 +320,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。輝点列からサートまでの距離と方位を把握できるのでエイコール9。",
+      "say": "エは9番の「距離及び方位」です。点が並ぶ向きが方位で、列の最も近い点までの距離を読みます。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -331,7 +331,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。96時間待受け後の作動要件は連続8時間なのでオイコール10。",
+      "say": "オの「96時間待った後の動作」は、10番の8時間です。待受けの後でも、続けて応答できる電池の容量が求められます。",
       "transform_codes": [
         "formula"
       ],
@@ -341,7 +341,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レーダー上の輝点列で位置が分かり、電池には待受と応答の両方の持続時間が求められます。",
+      "say": "サートは捜索側のレーダーに応答し、画面の点の列で位置を知らせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -355,6 +355,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s20"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "9",
+          "covered_by": [
+            "s20"
+          ]
+        }
       ]
     },
     {
@@ -369,7 +378,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "3",
@@ -379,6 +389,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "12",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -393,7 +412,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "5",
@@ -407,7 +427,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -421,7 +442,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "7",
@@ -431,6 +453,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "全方向性",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -445,7 +476,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -455,6 +487,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "距離及び方位",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -465,6 +506,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "8",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     }
   ],
@@ -533,6 +583,32 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "table",
+      "title": "捜索救助用レーダートランスポンダ",
+      "rows": [
+        [
+          "使用帯域",
+          "9 GHz帯"
+        ],
+        [
+          "水平方向",
+          "全方向性"
+        ],
+        [
+          "レーダー上の表示",
+          "12個の輝点から距離と方位を読む"
+        ],
+        [
+          "電池",
+          "96時間待受け後に8時間連続動作"
+        ]
+      ],
+      "caption": "小型船舶用を除いた条件"
     }
   ]
 }

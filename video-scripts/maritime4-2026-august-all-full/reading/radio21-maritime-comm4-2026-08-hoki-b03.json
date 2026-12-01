@@ -155,7 +155,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは1番、該当するもの。イは2番、該当しないもの。ウは1番、該当するもの。エは2番、該当しないもの。オは1番、該当するものです。",
+      "say": "正解は、アは1番、イは2番、ウは1番、エは2番、オは1番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "ア。26.175メガヘルツ超470メガヘルツ以下の通信は入港中の船舶局の運用可能な場合に挙がる。",
+      "say": "アの「26.175メガヘルツを超え470メガヘルツ以下」は1番です。その電波を使う通信は、入港中にも運用できる場合に含まれます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イ。免許人のための急報というだけでは入港中の運用例外に該当しない。",
+      "say": "イの「免許人のために急ぐ通信を海岸局と行う」は2番です。急ぐというだけでは、設問の規定の条件を満たしません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウ。無線機器の試験、調整のための通信は目的等によらず運用できる通信に含まれる。",
+      "say": "ウの「無線機器の試験や調整」は1番です。許可された通信の目的にかかわらず行える通信に入ります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エ。気象照会、時刻照合の例外は船舶局では航行中に限られ、入港中の条件を満たさない。",
+      "say": "エの「中短波で気象の照会や時刻の照合」は2番です。設問の規定の条件は、この組み合わせには合いません。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オ。他に陸上との連絡手段がなく、急を要する通報を海岸局に送る場合は入港中も運用できる。",
+      "say": "オの「ほかに陸上と連絡する手段がなく、海岸局に急報」は1番です。入港中でも、この条件なら運用できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "免許記録の目的を超える運用と、入港中の運用には、それぞれ例外が定められています。",
+      "say": "入港中に使える条件と、免許の目的にかかわらず使える通信の種類を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -225,6 +225,29 @@
         "s12",
         "s14",
         "s16"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "26.175MHzを超え470MHz以下",
+          "covered_by": [
+            "s12"
+          ]
+        },
+        {
+          "slot_label": "ウ",
+          "judgement_span": "無線機器の試験又は調整",
+          "covered_by": [
+            "s14"
+          ]
+        },
+        {
+          "slot_label": "オ",
+          "judgement_span": "他に陸上との連絡手段がない",
+          "covered_by": [
+            "s16"
+          ]
+        }
       ]
     },
     {
@@ -236,6 +259,22 @@
       "covered_by": [
         "s13",
         "s15"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "無線局の免許人のための通信",
+          "covered_by": [
+            "s13"
+          ]
+        },
+        {
+          "slot_label": "エ",
+          "judgement_span": "中短波帯の周波数の電波により",
+          "covered_by": [
+            "s15"
+          ]
+        }
       ]
     }
   ],
@@ -255,6 +294,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "設問で認められる運用",
+      "rows": [
+        [
+          "入港中",
+          "26.175 MHz超〜470 MHz以下の通信"
+        ],
+        [
+          "入港中の急報",
+          "ほかに陸上との連絡手段がない場合"
+        ],
+        [
+          "免許の目的にかかわらない通信",
+          "機器の試験・調整"
+        ]
+      ],
+      "caption": "急報には連絡手段の条件もある"
     }
   ]
 }

@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄エー、アクセプタ。空欄ビー、正孔、ホール。空欄シー、電極エーに正、電極ビーに負です。",
+      "say": "正解は1番です。ピー型にはアクセプタを加え、ピー側をプラスにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ピー型にはアクセプタを加え多数キャリアは正孔、ピー側エーを正にすると順方向となる。",
+      "say": "1番の「アクセプタ」は、電子を受け取る性質のある不純物です。これを加えたピー型では、電子の抜けた場所である「正孔」が多くなります。図のエーがピー側です。「エーに正、ビーに負」だと、接合をまたいで電流が流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピー型の多数キャリアは自由電子ではなく正孔である。",
+      "say": "2番の「自由電子」は、ピー型の多数キャリアではありません。電荷を運ぶものとして正孔のほうが多くなります。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーを負、ビーを正にすると逆バイアスで流れにくい。",
+      "say": "3番の「エーに負、ビーに正」は逆向きです。ピー側がマイナスだと電流は流れにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ドナー添加で得るのはエヌ型で、電極の極性も逆である。",
+      "say": "4番の「ドナー」は、電子を与える不純物です。加えると電子の多いエヌ型になります。",
       "transform_codes": [
         "label"
       ],
@@ -222,7 +222,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ドナーならエヌ型となり、ピー型の多数キャリアは正孔である。",
+      "say": "5番の「ドナー、自由電子」はエヌ型の組です。設問のピー型はアクセプタと正孔の組です。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピー形側の多数キャリアと、電流を流しやすい接続の向きを結び付けて覚えましょう。",
+      "say": "ピー型の多数キャリアは正孔です。ダイオードではピー側をプラスにすると流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -253,8 +253,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "アクセプタ　自由電子　電極aに正、電極bに負",
-      "error_span": "アクセプタ　自由電子　電極aに正、電極bに負",
+      "judgement_span": "自由電子",
+      "error_span": "自由電子",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -263,8 +263,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アクセプタ　正孔（ホール）　電極aに負、電極bに正",
-      "error_span": "アクセプタ　正孔（ホール）　電極aに負、電極bに正",
+      "judgement_span": "電極aに負、電極bに正",
+      "error_span": "電極aに負、電極bに正",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -273,8 +273,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ドナー　正孔（ホール）　電極aに負、電極bに正",
-      "error_span": "ドナー　正孔（ホール）　電極aに負、電極bに正",
+      "judgement_span": "ドナー",
+      "error_span": "ドナー",
       "reason_mode": "brief",
       "covered_by": [
         "s18"
@@ -283,8 +283,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ドナー　自由電子　電極aに正、電極bに負",
-      "error_span": "ドナー　自由電子　電極aに正、電極bに負",
+      "judgement_span": "ドナー　自由電子",
+      "error_span": "ドナー　自由電子",
       "reason_mode": "brief",
       "covered_by": [
         "s19"
@@ -355,5 +355,30 @@
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "compare",
+      "title": "半導体の型と電流の向き",
+      "rows": [
+        [
+          "p形",
+          "アクセプタを加える・正孔が多い"
+        ],
+        [
+          "n形",
+          "ドナーを加える・電子が多い"
+        ],
+        [
+          "順方向",
+          "p側aが正、n側bが負"
+        ]
+      ],
+      "caption": "pとnの接合にかける電圧を確認"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a02.png"
   ]
 }

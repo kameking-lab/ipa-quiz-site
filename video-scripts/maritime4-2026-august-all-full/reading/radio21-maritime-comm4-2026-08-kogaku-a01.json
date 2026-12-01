@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄エー、オメガかけるエル。空欄ビー、オメガかけるエル全体の二乗とアールの二乗を足した値の平方根。空欄シー、ブイを、オメガかけるエル全体の二乗とアールの二乗を足した値の平方根で割ったものです。",
+      "say": "正解は1番です。抵抗とコイルの働きを、直角に並ぶ量として合成します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エックスエルイコールオメガエル、直交するアールとエックスエルの合成、ゼット、イコール平方根かっこ、アールの2乗プラス、オメガエル、の2乗、かっこ閉じ、アイイコールブイ割る、ゼット、が揃う。",
+      "say": "1番の「オメガかけるエル」が、コイルの誘導リアクタンスです。これは交流を流れにくくするコイルの働きです。抵抗とコイルでは、電圧の変動の時刻が4分の1周期ずれます。そこで直角三角形と同じように、2つをそれぞれ2乗して足し、平方根を取ります。この合成した値で電源の電圧ブイを割ると、電流アイが出ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、抵抗とリアクタンスを単純加算しており、位相が90度異なる合成ではない。",
+      "say": "2番の「オメガエルとアールを足す」は、時刻のずれを無視しています。値は直角に合成します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エックスエルと、ゼット、は合うが、電流の分母がアールプラスオメガエルと誤っている。",
+      "say": "3番の「ブイをオメガエルとアールの和で割る」は違います。直前で求めた合成の値で割ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エックスエルは、オメガエル、の2乗でなくオメガエルで、合成も単純和ではない。",
+      "say": "4番の「リアクタンスがオメガエルの2乗」は誤りです。まずオメガエルとし、合成するときに2乗します。",
       "transform_codes": [
         "formula",
         "label"
@@ -229,7 +229,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エックスエルを二乗し、電流を単純和で割る二点が誤りである。",
+      "say": "5番の「オメガエルの2乗」も違います。電流を求める分母も、単純な足し算ではなく平方根を使った合成値です。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抵抗と誘導リアクタンスには位相差があるため、インピーダンスの大きさは二乗和の平方根で求めます。",
+      "say": "抵抗とコイルを直角に合成し、電圧をその値で割って電流を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -258,8 +258,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ωL　ωL＋R　V/(ωL＋R)",
-      "error_span": "ωL　ωL＋R　V/(ωL＋R)",
+      "judgement_span": "ωL＋R",
+      "error_span": "ωL＋R",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -268,8 +268,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ωL　√((ωL)²＋R²)　V/(ωL＋R)",
-      "error_span": "ωL　√((ωL)²＋R²)　V/(ωL＋R)",
+      "judgement_span": "V/(ωL＋R)",
+      "error_span": "V/(ωL＋R)",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -278,8 +278,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "(ωL)²　ωL＋R　V/√((ωL)²＋R²)",
-      "error_span": "(ωL)²　ωL＋R　V/√((ωL)²＋R²)",
+      "judgement_span": "(ωL)²　ωL＋R",
+      "error_span": "(ωL)²　ωL＋R",
       "reason_mode": "brief",
       "covered_by": [
         "s18"
@@ -288,8 +288,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "(ωL)²　√((ωL)²＋R²)　V/(ωL＋R)",
-      "error_span": "(ωL)²　√((ωL)²＋R²)　V/(ωL＋R)",
+      "judgement_span": "(ωL)²",
+      "error_span": "(ωL)²",
       "reason_mode": "brief",
       "covered_by": [
         "s19"
@@ -420,5 +420,37 @@
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "抵抗とコイルの直列回路",
+      "rows": [
+        [
+          "コイル",
+          "Xₗ = ωL [Ω]"
+        ],
+        [
+          "合成",
+          "Z = √(R² ＋ Xₗ²) [Ω]"
+        ],
+        [
+          "電流",
+          "I = V ÷ Z [A]"
+        ]
+      ],
+      "caption": "電圧の位相が90°ずれる",
+      "progressive": true,
+      "pinned_numbers": [
+        "角周波数 ω [rad/s]",
+        "コイル L [H]",
+        "抵抗 R [Ω]",
+        "電源の電圧 V [V]"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a01.png"
   ]
 }

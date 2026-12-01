@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、周波数混合器。空欄ビー、クラリファイア。空欄シー、第2局部発振器です。",
+      "say": "正解は2番です。周波数混合器、クラリファイア、第2局部発振器です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは周波数混合器、ビーは周波数微調整のクラリファイア、シーはエスエスビー検波用第2局部発振器である。",
+      "say": "2番の「周波数混合器」は、受けた信号を発振器の信号と混ぜます。使いやすい中間周波数へ変えるためです。「クラリファイア」は、発振周波数のずれを少し調整する装置です。「第2局部発振器」の信号は、受けた波から音声を取り出すときに使います。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは混合器だがビースケルチは受信雑音制御、シー周波数弁別器はエフエム復調用である。",
+      "say": "1番の「スケルチ」は、受信が弱いときに雑音を止める回路です。「周波数弁別器」は主にエフエムの復調で使います。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーとビーは合うが、エスエスビー検波に周波数弁別器は使わない。",
+      "say": "3番の「周波数弁別器」は違います。ここでは元の音声を取り出すための、第2局部発振器が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、緩衝増幅器は第1局部発振器と高周波信号を混合して中間周波数へ変えない。",
+      "say": "4番の「緩衝増幅器」には、周波数を変える働きがありません。別の周波数と混ぜる必要があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、緩衝増幅器はエーに合わず、図は周波数変換を必要とする。",
+      "say": "5番の「緩衝増幅器」も違います。中間周波数に変える位置なのが決め手です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受信周波数を変換する段と、検波に必要な信号を補う段を順に追いましょう。",
+      "say": "最初の混合で周波数を変え、音声を取り出すところでは局部発振の周波数を整えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,8 +205,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "周波数混合器　スケルチ　周波数弁別器",
-      "error_span": "周波数混合器　スケルチ　周波数弁別器",
+      "judgement_span": "スケルチ　周波数弁別器",
+      "error_span": "スケルチ　周波数弁別器",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -225,8 +225,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "周波数混合器　クラリファイア　周波数弁別器",
-      "error_span": "周波数混合器　クラリファイア　周波数弁別器",
+      "judgement_span": "周波数弁別器",
+      "error_span": "周波数弁別器",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -235,8 +235,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "緩衝増幅器　スケルチ　周波数弁別器",
-      "error_span": "緩衝増幅器　スケルチ　周波数弁別器",
+      "judgement_span": "緩衝増幅器",
+      "error_span": "緩衝増幅器",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -245,8 +245,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "緩衝増幅器　クラリファイア　第2局部発振器",
-      "error_span": "緩衝増幅器　クラリファイア　第2局部発振器",
+      "judgement_span": "緩衝増幅器",
+      "error_span": "緩衝増幅器",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -297,5 +297,44 @@
       "meaning": "英字・変数",
       "reading": "エスエスビー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "steps",
+      "title": "SSB受信機の信号の流れ",
+      "rows": [
+        [
+          "混合器",
+          "受信した信号を中間周波数へ変換"
+        ],
+        [
+          "クラリファイア",
+          "発振周波数のずれを微調整"
+        ],
+        [
+          "第2局部発振器",
+          "音声の復調に使う信号を作る"
+        ]
+      ],
+      "caption": "雑音を止めるスケルチとは別"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a07.png"
+  ],
+  "figure_regions": [
+    [
+      0.005,
+      0.04,
+      0.54,
+      0.99
+    ],
+    [
+      0.48,
+      0.13,
+      0.99,
+      0.99
+    ]
   ]
 }

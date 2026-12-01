@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。空欄エー、工事落成の期限。空欄ビー、電波の型式及び周波数。空欄シー、空中線電力です。",
+      "say": "正解は3番です。工事の完成期限、電波の型式と周波数、空中線電力が入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "工事落成の期限、電波の型式及び周波数、空中線電力の三つが同条の列挙と一致する。",
+      "say": "3番の「工事落成の期限」は、無線設備の工事を終える期限です。「電波の型式と周波数」は使う信号の方式と周波数です。「空中線電力」はアンテナへ送る電力です。いずれも正式な免許の前に出す予備免許で指定します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーは工事着手でなく工事落成の期限、ビーは発射可能範囲でなく電波の型式及び周波数である。",
+      "say": "1番の「工事着手の期限」は、工事を始める期限という意味です。指定するのは終える期限です。電波も、型式と周波数を指定します。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは工事落成だがビーは発射可能範囲、シーは実効輻射電力であり、条文の指定事項と異なる。",
+      "say": "2番の「実効輻射電力」は、アンテナの働きを含めて扱う放射の指標です。ここで指定する空中線電力とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーは合うがエーは工事着手でなく工事落成、シーは実効輻射電力でなく空中線電力である。",
+      "say": "4番の「工事着手」は「工事落成」となります。「実効輻射電力」も「空中線電力」となります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "予備免許の指定事項には、工事を完了する期限と、局で使う電波の条件が含まれます。",
+      "say": "予備免許では工事を終える期限と、無線を運用するときの条件を決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,9 +198,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "工事着手の期限　発射可能な電波の型式及び周波数の範囲　空中線電力",
-      "error_span": "工事着手の期限　発射可能な電波の型式及び周波数の範囲　空中線電力",
-      "reason_mode": "detailed",
+      "judgement_span": "工事着手の期限",
+      "error_span": "工事着手の期限",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -208,9 +208,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "工事落成の期限　発射可能な電波の型式及び周波数の範囲　実効輻射電力",
-      "error_span": "工事落成の期限　発射可能な電波の型式及び周波数の範囲　実効輻射電力",
-      "reason_mode": "detailed",
+      "judgement_span": "実効輻射電力",
+      "error_span": "実効輻射電力",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -228,8 +228,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "工事着手の期限　電波の型式及び周波数　実効輻射電力",
-      "error_span": "工事着手の期限　電波の型式及び周波数　実効輻射電力",
+      "judgement_span": "工事着手の期限",
+      "error_span": "工事着手の期限",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -292,6 +292,32 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "予備免許の指定事項",
+      "rows": [
+        [
+          "工事落成",
+          "完成の期限"
+        ],
+        [
+          "電波",
+          "型式と周波数"
+        ],
+        [
+          "空中線電力",
+          "アンテナに送る電力"
+        ],
+        [
+          "ほかの指定",
+          "識別信号と運用許容時間"
+        ]
+      ],
+      "caption": "工事の期限は完成を指す"
     }
   ]
 }

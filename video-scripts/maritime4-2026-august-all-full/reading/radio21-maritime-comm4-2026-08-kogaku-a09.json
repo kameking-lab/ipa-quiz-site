@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。空欄エー、伝送速度。空欄ビー、ビーピーエス、または、ビーアイティー割るエス。空欄シー、2進符号の数です。",
+      "say": "正解は2番です。ビットレートは1秒間に送る2進符号の数です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビットレートは単位時間の2進符号数で、ビーピーエス又はビーアイティー割るエスで示す。",
+      "say": "2番の「伝送速度」は、情報をどれだけの速さで送るかです。ビットは0か1で表す情報の単位です。「ビット毎秒」は、1秒間に「2進符号」がいくつ送られるかを表します。",
       "transform_codes": [
         "formula",
         "label"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、伝送速度とビーピーエスは合うが、1秒間に数えるのは熱エネルギーでなくビット数。",
+      "say": "1番の「熱エネルギー」は数えません。数えるのは、0か1で表したビットです。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ジェー割るエスとダブリューは電力単位でありビットレートの単位ではない。",
+      "say": "3番の「ジュール毎秒やワット」は、電力の単位です。ビットレートの単位ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、符号誤り率は誤りの割合で、伝送速度とは異なる。",
+      "say": "4番の「符号誤り率」は、送られた符号のうち誤りの割合です。1秒当たりに送る数とは別です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、符号誤り率も電力単位もビットレートではない。",
+      "say": "5番の「符号誤り率」と「電力の単位」はどちらも違います。ビット毎秒で送る速さを表します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -216,7 +216,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビットレートは1秒間に何ビット送るかを表します。",
+      "say": "ビットレートは、1秒に何ビット送るかという速さです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -225,8 +225,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "伝送速度　〔bps〕または〔bit/s〕　熱エネルギー",
-      "error_span": "伝送速度　〔bps〕または〔bit/s〕　熱エネルギー",
+      "judgement_span": "熱エネルギー",
+      "error_span": "熱エネルギー",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -245,8 +245,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "伝送速度　〔J/s〕または〔W〕　熱エネルギー",
-      "error_span": "伝送速度　〔J/s〕または〔W〕　熱エネルギー",
+      "judgement_span": "〔J/s〕または〔W〕",
+      "error_span": "〔J/s〕または〔W〕",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -255,8 +255,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "符号誤り率　〔bps〕または〔bit/s〕　2進符号の数",
-      "error_span": "符号誤り率　〔bps〕または〔bit/s〕　2進符号の数",
+      "judgement_span": "符号誤り率",
+      "error_span": "符号誤り率",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -265,8 +265,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "符号誤り率　〔J/s〕または〔W〕　熱エネルギー",
-      "error_span": "符号誤り率　〔J/s〕または〔W〕　熱エネルギー",
+      "judgement_span": "符号誤り率　〔J/s〕または〔W〕",
+      "error_span": "符号誤り率　〔J/s〕または〔W〕",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -333,6 +333,28 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "term_list",
+      "title": "デジタル通信の用語",
+      "rows": [
+        [
+          "ビット",
+          "0または1で表す情報の単位"
+        ],
+        [
+          "ビットレート",
+          "1秒当たりのビット数、bit/s"
+        ],
+        [
+          "符号誤り率",
+          "受信した符号のうち誤りの割合"
+        ]
+      ],
+      "caption": "速度と誤りの割合を区別"
     }
   ]
 }

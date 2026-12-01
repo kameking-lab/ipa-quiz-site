@@ -297,7 +297,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは1番、その選任の届出がされた。イは4番、無線設備の操作の監督。ウは6番、立案し、実施する。エは8番、無線業務日誌その他の書類。オは10番、意見を述べるです。",
+      "say": "正解は、アは1番、イは4番、ウは6番、エは8番、オは10番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -305,7 +305,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。第39条第4項により選任の届出がされた主任無線従事者である。",
+      "say": "アは1番の「選任の届出がされた」です。主任無線従事者を選んだことは、免許人が届け出ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -313,7 +313,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。主任無線従事者の職務は無線設備の操作の監督に関する。",
+      "say": "イは4番の「無線設備の操作の監督」です。主任は設備を操作する人を見守り、必要な指示をします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -321,7 +321,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。監督下の操作者への訓練計画は立案し、実施する。",
+      "say": "ウは6番の「立案し、実施する」です。監督する人に向けた訓練を計画し、その計画に沿って実際に行います。",
       "transform_codes": [],
       "choice_label": "6"
     },
@@ -329,7 +329,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。無線業務日誌その他の書類の作成又はその監督を行う。",
+      "say": "エは8番の「無線業務日誌その他の書類」です。主任は書類を作るか、ほかの人が作るのを監督し、必要な対応をします。",
       "transform_codes": [],
       "choice_label": "8"
     },
@@ -337,7 +337,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。必要な事項について免許人等に意見を述べる。",
+      "say": "オは10番の「意見を述べる」です。仕事を行ううえで必要な事項は、免許人に意見として伝えます。",
       "transform_codes": [],
       "choice_label": "10"
     },
@@ -345,7 +345,7 @@
       "id": "s27",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "主任無線従事者は、操作する人の訓練や書類の作成を含め、操作を監督します。",
+      "say": "主任無線従事者は、操作の監督と、それを支える訓練や記録を担います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -359,6 +359,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "その選任の届出がされた",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -373,7 +382,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "3",
@@ -387,7 +397,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "4",
@@ -397,6 +408,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "無線設備の操作の監督",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -411,7 +431,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "6",
@@ -421,6 +442,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "立案し、実施する",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -435,7 +465,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "8",
@@ -445,6 +476,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s25"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "無線業務日誌その他の書類",
+          "covered_by": [
+            "s25"
+          ]
+        }
       ]
     },
     {
@@ -459,7 +499,8 @@
         "s24",
         "s25",
         "s26"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "10",
@@ -469,6 +510,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s26"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "意見を述べる",
+          "covered_by": [
+            "s26"
+          ]
+        }
       ]
     }
   ],
@@ -538,6 +588,43 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "table",
+      "title": "主任無線従事者の仕事",
+      "rows": [
+        [
+          "操作",
+          "操作者を監督"
+        ],
+        [
+          "訓練",
+          "計画し実施"
+        ],
+        [
+          "書類",
+          "日誌などを作成・監督"
+        ],
+        [
+          "必要な事項",
+          "免許人に意見を伝える"
+        ]
+      ],
+      "caption": "選任は届出の対象",
+      "active": {
+        "s23": 0,
+        "s24": 1,
+        "s25": 2,
+        "s26": 3
+      }
     }
   ]
 }

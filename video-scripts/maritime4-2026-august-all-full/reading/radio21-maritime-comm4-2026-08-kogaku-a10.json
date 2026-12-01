@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。周波数がマイクロ波、エスエイチエフ、のように高くなると、内部導体のドプラ効果により損失が大きくなるという選択肢です。",
+      "say": "正解は3番です。高い周波数で損失が増える原因を、ドプラ効果とした点が誤りです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エスエイチエフの損失増加は主に表皮効果や誘電損等であり、ドプラ効果ではない。",
+      "say": "3番の「内部導体のドプラ効果で損失が増える」は誤りです。ドプラ効果は、近づいたり遠ざかったりすると波の周波数が違って届く現象です。高い周波数では、電流が導体の表面近くに集中します。この表皮効果で抵抗が増えることなどが、損失の原因です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、同軸線路の外部導体の接地は一般的な使用法である。",
+      "say": "1番の「外部導体を接地」は一般的です。外側の導体を大地などに電気的につなぎ、信号の基準にします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、特性インピーダンス50オーム、75オームは一般的である。",
+      "say": "2番の「50オームや75オームが多い」は正しいです。これは波が線を伝わるときに関わる、線固有の値です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、中心導体と外部導体の構造は不平衡給電線である。",
+      "say": "4番の「不平衡形の給電線」は正しいです。中心と外側の導体は、接地に対する役割が異なります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、図のアは内部と外部導体の間の誘電体である。",
+      "say": "5番の「アの部分は誘電体」は正しいです。中心と外側の導体を離し、電気を通さない材料で満たした部分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同軸給電線の高周波損失は、導体の表皮効果などで増加します。",
+      "say": "高周波の同軸線では、電流が導体の表面に集まりやすい点に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -200,7 +200,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "一般に外部導体を接地して用いる。",
+      "judgement_span": "外部導体を接地",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -210,7 +210,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "特性インピーダンスは、50〔Ω〕や75〔Ω〕のものが多い。",
+      "judgement_span": "50〔Ω〕や75〔Ω〕",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -220,8 +220,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "周波数がマイクロ波（SHF）のように高くなると、内部導体のドプラ効果により損失が大きくなる。",
-      "error_span": "周波数がマイクロ波（SHF）のように高くなると、内部導体のドプラ効果により損失が大きくなる。",
+      "judgement_span": "内部導体のドプラ効果",
+      "error_span": "内部導体のドプラ効果",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -230,7 +230,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "不平衡形の給電線である。",
+      "judgement_span": "不平衡形の給電線",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -240,7 +240,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "図に示す「ア」の部分は、誘電体である。",
+      "judgement_span": "「ア」の部分は、誘電体",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -272,5 +272,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "高周波で区別する効果",
+      "rows": [
+        [
+          "表皮効果",
+          "導体の表面近くに電流が集まり損失が増える"
+        ],
+        [
+          "ドプラ効果",
+          "相対的な動きで観測する周波数が変わる"
+        ]
+      ],
+      "caption": "同軸線の損失は表皮効果など"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-a10.png"
   ]
 }

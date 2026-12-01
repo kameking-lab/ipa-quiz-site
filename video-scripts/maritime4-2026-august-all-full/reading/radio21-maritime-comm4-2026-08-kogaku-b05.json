@@ -273,7 +273,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは6番、1よりわずかに大きい。イは7番、小さく。ウは3番、長い。エは4番、等価半径係数。オは5番、4割る3です。",
+      "say": "正解は、アは6番、イは7番、ウは3番、エは4番、オは5番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -281,7 +281,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ア。標準大気の屈折率は1よりわずかに大きいのでアイコール6。",
+      "say": "アの「屈折率」は、6番の「1よりわずかに大きい」です。屈折率は、波が真空に比べてどれだけ遅く進むかを表します。",
       "transform_codes": [
         "formula"
       ],
@@ -291,7 +291,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "イ。高度上昇につれ大気が薄くなり屈折率は小さくなるのでイイコール7。",
+      "say": "イの「高度が上がると」は7番、「小さく」です。標準大気では、高くなるほど空気が薄くなるためです。",
       "transform_codes": [
         "formula"
       ],
@@ -301,7 +301,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウ。電波は下方へ緩く曲がり、電波見通し距離は幾何学的見通し距離より長いのでウイコール3。",
+      "say": "ウの「電波の見通し距離」は、3番の「長い」です。標準大気では電波が地球の方向へ少し曲がり、直線の場合より遠くに届きます。",
       "transform_codes": [
         "formula"
       ],
@@ -311,7 +311,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エ。地球半径を4割る3倍とみなす等価地球半径係数を使うのでエイコール4。",
+      "say": "エは4番の「等価半径係数」です。電波の曲がりを計算する代わりに、地球の半径を大きくしたモデルで電波を直進として扱います。",
       "transform_codes": [
         "formula"
       ],
@@ -321,7 +321,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "オ。標準大気の等価地球半径係数は4割る3なのでオイコール5。",
+      "say": "オは5番の「3分の4」です。標準大気では地球の半径をこの倍率にすると、電波が少し下向きに曲がる効果を表せます。",
       "transform_codes": [
         "formula"
       ],
@@ -331,7 +331,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電波が対流圏で曲がる効果を、地球の半径を置き換えて表します。",
+      "say": "電波が少し下に曲がる効果を、地球半径を大きくする形に置き換えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -349,7 +349,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "2",
@@ -363,7 +364,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "3",
@@ -373,6 +375,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s22"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "長い",
+          "covered_by": [
+            "s22"
+          ]
+        }
       ]
     },
     {
@@ -383,6 +394,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s23"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "エ",
+          "judgement_span": "等価半径係数",
+          "covered_by": [
+            "s23"
+          ]
+        }
       ]
     },
     {
@@ -393,6 +413,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s24"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "オ",
+          "judgement_span": "4/3",
+          "covered_by": [
+            "s24"
+          ]
+        }
       ]
     },
     {
@@ -403,6 +432,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s20"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "1よりわずかに大きい",
+          "covered_by": [
+            "s20"
+          ]
+        }
       ]
     },
     {
@@ -413,6 +451,15 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s21"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "小さく",
+          "covered_by": [
+            "s21"
+          ]
+        }
       ]
     },
     {
@@ -427,7 +474,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "9",
@@ -441,7 +489,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     },
     {
       "choice_label": "10",
@@ -455,7 +504,8 @@
         "s22",
         "s23",
         "s24"
-      ]
+      ],
+      "slot_judgements": []
     }
   ],
   "symbols": [
@@ -518,6 +568,32 @@
       "literal": "［オ］",
       "meaning": "空欄のラベル",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s25",
+      "kind": "steps",
+      "title": "標準大気での電波の見通し",
+      "rows": [
+        [
+          "高さが増す",
+          "屈折率が小さくなる"
+        ],
+        [
+          "電波の進路",
+          "地面側へ緩く曲がる"
+        ],
+        [
+          "見通し",
+          "幾何学的な見通しより長い"
+        ],
+        [
+          "計算上の置換",
+          "地球半径を4/3倍して直進とみなす"
+        ]
+      ],
+      "caption": "等価半径係数は4/3"
     }
   ]
 }

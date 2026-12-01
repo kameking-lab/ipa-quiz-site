@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄エー、二次電池。空欄ビー、希硫酸。空欄シー、下がってです。",
+      "say": "正解は5番です。二次電池の鉛蓄電池には希硫酸を使い、放電すると比重が下がります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二次電池、希硫酸で、放電に伴い硫酸が消費され電解液比重が下がる。",
+      "say": "5番の「二次電池」は、充電して繰り返し使える電池です。鉛蓄電池の「希硫酸」は、硫酸を水で薄めた電解液です。電気を取り出すと硫酸が反応に使われます。液の硫酸濃度が下がり、水と比べた重さを表す比重も「下がって」いきます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、繰返し使えるのは二次電池であり、鉛蓄電池の電解液は希硫酸である。",
+      "say": "1番の「一次電池」は違います。充電して繰り返し使うものを二次電池と呼びます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、一次電池は繰返し充電できず、電解液も希塩酸ではない。",
+      "say": "2番の「一次電池、希塩酸、上がる」はすべて違います。鉛蓄電池は二次電池で、希硫酸の濃度は放電で下がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、二次電池は合うが電解液は希硫酸、放電で比重は下がる。",
+      "say": "3番の「希塩酸、比重が上がる」が違います。使うのは希硫酸で、放電では比重が下がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -195,7 +195,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、二次電池と希硫酸は合うが、放電で硫酸濃度が下がるため比重も下がる。",
+      "say": "4番の「放電で上がる」は逆です。硫酸が反応に使われ、液が薄くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -203,7 +203,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉛蓄電池の放電が進むと希硫酸の濃度が下がり、比重が小さくなります。",
+      "say": "鉛蓄電池は繰り返し充電できます。放電中は電解液の比重が下がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,8 +212,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "一次電池　希硫酸　下がって",
-      "error_span": "一次電池　希硫酸　下がって",
+      "judgement_span": "一次電池",
+      "error_span": "一次電池",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -232,8 +232,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "二次電池　希塩酸　上がって",
-      "error_span": "二次電池　希塩酸　上がって",
+      "judgement_span": "希塩酸　上がって",
+      "error_span": "希塩酸　上がって",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -242,8 +242,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "二次電池　希硫酸　上がって",
-      "error_span": "二次電池　希硫酸　上がって",
+      "judgement_span": "上がって",
+      "error_span": "上がって",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -295,6 +295,28 @@
       "literal": "［C］",
       "meaning": "空欄のラベル",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "steps",
+      "title": "鉛蓄電池を放電すると",
+      "rows": [
+        [
+          "電解液",
+          "希硫酸"
+        ],
+        [
+          "放電",
+          "硫酸が反応に使われる"
+        ],
+        [
+          "比重",
+          "硫酸の濃度が下がり小さくなる"
+        ]
+      ],
+      "caption": "鉛蓄電池は二次電池"
     }
   ]
 }

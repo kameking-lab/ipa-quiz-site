@@ -162,7 +162,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは2番、適合しないもの。イは1番、適合するもの。ウは2番、適合しないもの。エは1番、適合するもの。オは1番、適合するものです。",
+      "say": "正解は、アは2番、イは1番、ウは2番、エは1番、オは1番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -170,7 +170,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "ア。遭難通信設備の操作位置は船舶のできる限り上部ではなく通常操船する場所である。",
+      "say": "アの「できる限り上部で遭難通信などを送受信」は2番です。ここで定める操作の場所は、通常船を操縦する場所です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -178,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イ。衛星非常用位置指示無線標識は通常操船場所から遠隔制御可能とし、近くに設置する場合は例外となる。",
+      "say": "イの「通常操船する場所から遠隔制御」は1番です。非常時に位置を知らせる衛星用の装置についての決まりです。操船場所の近くに設ける場合は例外です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -186,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウ。156.8メガヘルツ無線電話の空中線は航海船橋付近でなく船舶のできる限り上部に設置する。",
+      "say": "ウの「アンテナをできる限り船橋の近くに置く」は2番です。アンテナは、船のできる限り上部に置きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エ。該当の無線電話は航海船橋で通信できなければならない。",
+      "say": "エの「航海船橋で通信できる」は1番です。航海船橋は、船の操縦や見張りをする場所です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オ。法第33条による設備の空中線には通常の振動、衝撃で破断しない強度が必要である。",
+      "say": "オの「通常の振動や衝撃で折れない強度」は1番です。船が揺れる環境でもアンテナが壊れないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機器を操作できる位置と、機器そのものを設置する位置を区別しましょう。",
+      "say": "人が通信を操作する場所と、アンテナを取り付ける場所を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -230,6 +230,29 @@
         "s13",
         "s15",
         "s16"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "イ",
+          "judgement_span": "通常操船する場所から遠隔制御",
+          "covered_by": [
+            "s13"
+          ]
+        },
+        {
+          "slot_label": "エ",
+          "judgement_span": "航海船橋において通信",
+          "covered_by": [
+            "s15"
+          ]
+        },
+        {
+          "slot_label": "オ",
+          "judgement_span": "振動又は衝撃により破断しない",
+          "covered_by": [
+            "s16"
+          ]
+        }
       ]
     },
     {
@@ -241,6 +264,22 @@
       "covered_by": [
         "s12",
         "s14"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "船舶のできる限り上部において",
+          "covered_by": [
+            "s12"
+          ]
+        },
+        {
+          "slot_label": "ウ",
+          "judgement_span": "できる限り航海船橋の近くに設置",
+          "covered_by": [
+            "s14"
+          ]
+        }
       ]
     }
   ],
@@ -270,6 +309,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "compare",
+      "title": "船内の操作位置と設備",
+      "rows": [
+        [
+          "遭難通信などの操作",
+          "通常操船する場所"
+        ],
+        [
+          "156.8 MHz無線電話のアンテナ",
+          "船のできる限り上部"
+        ],
+        [
+          "所定の無線電話で通信",
+          "航海船橋"
+        ]
+      ],
+      "caption": "アンテナは通常の振動や衝撃に耐える"
     }
   ]
 }

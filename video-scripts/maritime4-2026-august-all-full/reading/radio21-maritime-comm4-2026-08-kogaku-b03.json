@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、アは1番、正しいもの。イは1番、正しいもの。ウは2番、誤っているもの。エは2番、誤っているもの。オは1番、正しいものです。",
+      "say": "正解は、アは1番、イは1番、ウは2番、エは2番、オは1番です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "conditions[0]",
-      "say": "ア。アは正。放射器はパラボラ反射鏡の焦点に置く。",
+      "say": "アの「一次放射器は反射鏡の焦点に置く」は1番です。焦点は、平行に来た波が皿で反射すると集まる点です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "conditions[1]",
-      "say": "イ。イは正。回転放物面の反射鏡を用いる。",
+      "say": "イの「回転放物面の反射鏡」は1番です。放物線を軸の周りに回すと、円形の皿の形ができます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "conditions[2]",
-      "say": "ウ。ウは誤。開口径が大きいほど一般に利得が高い。",
+      "say": "ウの「波長に比べて皿の直径が大きいと利得が小さい」は2番です。同じ波長なら、大きな皿で集めるほど、特定の方向に波を強く送れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "conditions[3]",
-      "say": "エ。エは誤。焦点からの球面波は反射後にほぼ平面波となる。",
+      "say": "エの「反射後はほぼ球面波」は2番です。焦点から広がった波は、皿で反射して同じ向きに進みます。波面がほぼ平らな平面波になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "conditions[4]",
-      "say": "オ。オは正。高利得のパラボラはエスエイチエフ以上で多用される。",
+      "say": "オの「マイクロ波帯以上でよく使う」は1番です。波長が短いので、皿を波長に比べて十分大きくしやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射鏡の形、放射器の位置、波長に対する開口の大きさがアンテナの性能を決めます。",
+      "say": "焦点と放物面の組で、同じ方向に進む波を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -237,6 +237,29 @@
         "s14",
         "s15",
         "s18"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ア",
+          "judgement_span": "反射鏡の焦点に置かれる",
+          "covered_by": [
+            "s14"
+          ]
+        },
+        {
+          "slot_label": "イ",
+          "judgement_span": "回転放物面",
+          "covered_by": [
+            "s15"
+          ]
+        },
+        {
+          "slot_label": "オ",
+          "judgement_span": "マイクロ波（SHF）帯以上",
+          "covered_by": [
+            "s18"
+          ]
+        }
       ]
     },
     {
@@ -248,6 +271,22 @@
       "covered_by": [
         "s16",
         "s17"
+      ],
+      "slot_judgements": [
+        {
+          "slot_label": "ウ",
+          "judgement_span": "利得は小さくなる",
+          "covered_by": [
+            "s16"
+          ]
+        },
+        {
+          "slot_label": "エ",
+          "judgement_span": "ほぼ球面波",
+          "covered_by": [
+            "s17"
+          ]
+        }
       ]
     }
   ],
@@ -265,5 +304,34 @@
       "meaning": "英字・変数",
       "reading": "エスエイチエフ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s19",
+      "kind": "steps",
+      "title": "パラボラアンテナの原理",
+      "rows": [
+        [
+          "放射器",
+          "焦点に置く"
+        ],
+        [
+          "反射鏡",
+          "回転放物面"
+        ],
+        [
+          "反射後",
+          "方向がそろい、ほぼ平面波"
+        ],
+        [
+          "皿の直径",
+          "波長に対して大きいほど利得が上がる"
+        ]
+      ],
+      "caption": "波を特定の方向に集める"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/maritime4-2026-august-all-full/figures/kogaku-b03.png"
   ]
 }
