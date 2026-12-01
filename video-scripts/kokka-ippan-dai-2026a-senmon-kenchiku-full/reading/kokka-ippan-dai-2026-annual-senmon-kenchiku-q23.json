@@ -1,0 +1,338 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-kenchiku-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018480.pdf#page=22",
+    "answer_url": "https://www.jinji.go.jp/content/000018480.pdf#page=28"
+  },
+  "original": {
+    "prompt": "図のように、材端の支持条件が異なる長柱A～Dの弾性座屈荷重の理論値P_A～P_Dの大小関係として、最も妥当なのはどれか。\nただし、全ての柱の材質、断面形状及び長さは同じものとする。",
+    "conditions": [
+      "単位の明示されていない量については、全て国際単位系を用いる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "P_A＞P_B＞P_C＞P_D"
+      },
+      {
+        "label_official": "2",
+        "text": "P_C＞P_A＞P_B＞P_D"
+      },
+      {
+        "label_official": "3",
+        "text": "P_C＞P_B＞P_A＞P_D"
+      },
+      {
+        "label_official": "4",
+        "text": "P_D＞P_A＞P_B＞P_C"
+      },
+      {
+        "label_official": "5",
+        "text": "P_D＞P_B＞P_A＞P_C"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "長柱エーからディーの座屈荷重の大小関係として最も妥当なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。長柱の材端支持と座屈。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "材端の支持条件が異なる長柱エーからディーの弾性座屈荷重の理論値ピー添字エーからピー添字ディーの大小関係として、最も妥当なのはどれか。ただし、全ての柱の材質、断面形状及び長さは同じものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "単位の明示されていない量については、全て国際単位系を用いる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エーは両端ピン、ビーは上端ピンで下端固定、シーは両端固定で、いずれも水平移動を拘束します。ディーは上端自由で下端固定です。各柱の上端に下向きの荷重がかかります。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。座屈荷重が大きい方から順に、柱エー、柱ビー、柱シー、柱ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。座屈荷重が大きい方から順に、柱シー、柱エー、柱ビー、柱ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。座屈荷重が大きい方から順に、柱シー、柱ビー、柱エー、柱ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。座屈荷重が大きい方から順に、柱ディー、柱エー、柱ビー、柱シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。座屈荷重が大きい方から順に、柱ディー、柱ビー、柱エー、柱シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "長柱エーからディーの座屈荷重の大小関係として最も妥当なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。座屈荷重が大きい方から順に、柱シー、柱ビー、柱エー、柱ディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "同じ材質、断面では、オイラー座屈荷重は有効座屈長さの二乗に反比例する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。両端固定シーの有効座屈長さは柱長の半分で、両端ピンエーの有効座屈長さは柱長に等しい。座屈荷重は有効長さの二乗に反比例するため、シーの方が大きい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。シーが最大、ディーが最小という点は妥当である。片端を固定するビーは両端ピンのエーより有効座屈長さが短く、ビーの座屈荷重の方が大きい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーは片端が自由なので変形を拘束されにくく、有効座屈長さが柱長の2倍となる。ディーの座屈荷重は、この中で最も小さい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。両端固定シーは端部の回転が拘束されているため、有効座屈長さが最も短く、座屈荷重が最大になる。片端自由ディーは有効座屈長さが最も長く、座屈荷重は最小になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "有効長さは両端固定シー、片端固定、片端ピンビー、両端ピンエー、片端自由ディーの順に長くなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "P_A＞P_B＞P_C＞P_D",
+      "error_span": "P_A＞P_B＞P_C＞P_D",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "P_C＞P_A＞P_B＞P_D",
+      "error_span": "P_C＞P_A＞P_B＞P_D",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "P_C＞P_B＞P_A＞P_D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "P_D＞P_A＞P_B＞P_C",
+      "error_span": "P_D＞P_A＞P_B＞P_C",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "P_D＞P_B＞P_A＞P_C",
+      "error_span": "P_D＞P_B＞P_A＞P_C",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "記号の文脈上の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の名称",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
