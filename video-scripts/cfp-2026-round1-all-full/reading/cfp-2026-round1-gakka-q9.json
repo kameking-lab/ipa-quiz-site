@@ -1,0 +1,286 @@
+{
+  "question_id": "cfp-2026-round1-gakka-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP01_q.pdf#page=5",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP01_a.pdf"
+  },
+  "original": {
+    "prompt": "ゆうちょ銀行の定額貯金の金利が以下の条件のときに５００万円を預け入れたとする。預入れから５年後に解約して払い出す場合の税引後の受取額として、正しいものはどれか。なお、計算過程は円未満、解答は１０円未満を切り捨てること。\n\n＜金利の条件＞\n６ヵ月以上１年未満＝０.３０％\n１年以上１年６ヵ月未満＝０.３０％\n１年６ヵ月以上２年未満＝０.３５％\n２年以上２年６ヵ月未満＝０.５０％\n２年６ヵ月以上３年未満＝０.６０％\n３年以上＝１.１０％",
+    "conditions": [
+      "東日本大震災に係る各種法令及び特例措置（例：復興特別所得税）等については、特に指示のない限り、考慮しないものとします。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "５,２２０,０００円"
+      },
+      {
+        "label_official": "2",
+        "text": "５,２２４,８９０円"
+      },
+      {
+        "label_official": "3",
+        "text": "５,２２５,５２０円"
+      },
+      {
+        "label_official": "4",
+        "text": "５,２３９,６２０円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。預貯金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "東日本大震災に係る各種法令及び特例措置、例、復興特別所得税、等については、特に指示のない限り、考慮しないものとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ゆうちょ銀行の定額貯金の金利が以下の条件のときに500万円を預け入れたとする。預入れから5年後に解約して払い出す場合の税引後の受取額として、正しいものはどれか。なお、計算過程は円未満、解答は10円未満を切り捨てること。金利の条件。6ヵ月以上1年未満イコール0.30パーセント。1年以上1年6ヵ月未満イコール0.30パーセント。1年6ヵ月以上2年未満イコール0.35パーセント。2年以上2年6ヵ月未満イコール0.50パーセント。2年6ヵ月以上3年未満イコール0.60パーセント。3年以上イコール1.10パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5220000円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5224890円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5225520円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5239620円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。3番は、5225520円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「5225520円」です。5年で払い戻すため、問題の「3年以上」の年1.10パーセントを預入日からの全期間に適用し、半年複利で10期間分を計算します。税引前利子は5000000かける括弧を開いて、1足す0.011割る2、の累乗。指数は10から1、括弧を閉じます。冊子共通の注意事項により復興特別所得税は考慮せず、利子に所得税15パーセント・住民税5パーセントを適用します。元金を加え、指定どおり10円未満を切り捨てると5225520円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「5220000円」です。5220000円にはなりません。元金と利子を分け、半年複利で求めた利子にだけ税率を適用します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「5224890円」です。5224890円ではありません。年利1.10パーセントを半年当たり0.55パーセントとして10期間分を計算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「5239620円」です。5239620円ではありません。複利で増えた利子も課税対象にして、税引後の受取額を求めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.c14",
+      "role": "summary",
+      "source_ref": null,
+      "say": "5年で払い戻すため、問題の「3年以上」の年1.10パーセントを預入日からの全期間に適用し、半年複利で10期間分を計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "５,２２０,０００円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "５,２２４,８９０円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "５,２２５,５２０円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "５,２３９,６２０円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.c13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "両辺が等しい",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＜",
+      "meaning": "左が右より小さい",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "＞",
+      "meaning": "左が右より大きい",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "預貯金の計算",
+      "pinned_numbers": [
+        "5年",
+        "3年",
+        "1.10%",
+        "15%",
+        "5%",
+        "10円",
+        "5,225,520円"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "5年で払い戻すため、問題の「3年以上」の年1.10%を預入日からの全期間に適用し、半年複利で10期間分を計算します"
+        ],
+        [
+          "手順2",
+          "税引前利子は5,000,000×{(1+0.011÷2)^10-1}"
+        ],
+        [
+          "手順3",
+          "冊子共通の注意事項により復興特別所得税は考慮せず、利子に所得税15%・住民税5%を適用します"
+        ],
+        [
+          "手順4",
+          "元金を加え、指定どおり10円未満を切り捨てると5,225,520円となります"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q9.c10"
+    }
+  ]
+}
