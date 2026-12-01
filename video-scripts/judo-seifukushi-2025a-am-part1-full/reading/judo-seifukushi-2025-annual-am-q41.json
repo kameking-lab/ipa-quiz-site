@@ -1,0 +1,220 @@
+{
+  "question_id": "judo-seifukushi-2025-annual-am-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2026_34_gozen.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken16/dl/seitou.pdf#page=1",
+    "question_path": "data/questions/judo-seifukushi/questions.json"
+  },
+  "original": {
+    "prompt": "医療過誤はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者が病院内の廊下で転倒した。"
+      },
+      {
+        "label_official": "2",
+        "text": "患者が注射用量の取違えで死亡した。"
+      },
+      {
+        "label_official": "3",
+        "text": "看護師が投薬前に薬剤の取違えに気が付いた。"
+      },
+      {
+        "label_official": "4",
+        "text": "医師が個人情報を漏洩した。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医療過誤はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。医療過誤。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療過誤はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、患者が病院内の廊下で転倒した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、患者が注射用量の取違えで死亡した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、看護師が投薬前に薬剤の取違えに気が付いた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、医師が個人情報を漏洩した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療過誤はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。患者が注射用量の取違えで死亡した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "注射用量の取り違えという医療上の過失が死亡につながっており、医療過誤に当たる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。院内転倒は医療事故となる可能性があるが、医療行為の過失が示されておらず医療過誤とは断定できない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。投薬前の発見はヒヤリ、ハット事例で、患者への誤投与という有害事象は起きていない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。個人情報漏洩は守秘義務違反、情報管理上の問題で、設問の医療行為の過誤とは区別する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "注射用量の取り違えという医療上の過失が死亡につながっており、医療過誤に当たる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者が病院内の廊下で転倒した。",
+      "error_span": "患者が病院内の廊下で転倒した。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "患者が注射用量の取違えで死亡した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "看護師が投薬前に薬剤の取違えに気が付いた。",
+      "error_span": "看護師が投薬前に薬剤の取違えに気が付いた。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医師が個人情報を漏洩した。",
+      "error_span": "医師が個人情報を漏洩した。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ]
+}
