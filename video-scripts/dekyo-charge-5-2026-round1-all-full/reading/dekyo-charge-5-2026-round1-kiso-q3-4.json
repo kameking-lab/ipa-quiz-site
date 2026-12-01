@@ -162,7 +162,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーだけ一の項と、エーとシーだけ一の項の論理和です。二つのまとまりが同時に一になるのは、入力が零、一、零か、一、零、一のときです。零が必要な文字に否定を付け、各組を論理積にします。",
+      "say": "4番は、ビーだけが1の組と、エーとシーだけが1の組を、またはで結ぶ式です。元の式には、2つのかっこがあります。両方のかっこが1になる入力は、エー、ビー、シーの順に、0、1、0か、1、0、1です。0にしたい入力には否定を付けます。各組の中では、すべての条件がそろうと1になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -296,22 +296,30 @@
   "visuals": [
     {
       "after_segment": "reason_correct",
-      "kind": "table",
-      "title": "出力が1になる条件",
+      "kind": "calc",
+      "title": "論理式が1になる2組",
       "rows": [
         [
-          "A・B・C = 0・1・0",
+          "0・1・0",
           "NOT A AND B AND NOT C"
         ],
         [
-          "A・B・C = 1・0・1",
+          "1・0・1",
           "A AND NOT B AND C"
         ],
         [
-          "まとめ",
-          "2つの項の論理和"
+          "出力",
+          "どちらかの組が成立すると1"
         ]
-      ]
+      ],
+      "pinned_numbers": [
+        "入力の順番 A・B・C",
+        "各入力 0または1"
+      ],
+      "progressive": true
     }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-charge-5/2026-round1/kiso-q3-4.webp"
   ]
 }
