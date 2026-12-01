@@ -1,0 +1,307 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-kiso-q1-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=2",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "図1に示す回路において、抵抗R₄に流れる電流は、(ア)アンペアである。ただし、電池の内部抵抗は無視するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２"
+      },
+      {
+        "label_official": "2",
+        "text": "４"
+      },
+      {
+        "label_official": "3",
+        "text": "６"
+      },
+      {
+        "label_official": "4",
+        "text": "８"
+      },
+      {
+        "label_official": "5",
+        "text": "１０"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アールの添字4に流れる電流は何アンペアですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。並列枝をもつ直流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三つの枝を並列にした回路で、抵抗アールの添字4に流れる電流は、空欄アに当たる値で、単位はアンペアである。ただし、電池の内部抵抗は無視するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "電池と抵抗が三つの並列枝に入った回路です。左の枝は46ボルトの電池と、並列につないだアールの添字1の5オームとアールの添字2の20オーム。中央は38ボルトの電池とアールの添字3の4オーム。右の枝はアールの添字4の5オームです。電池はいずれも上側がプラスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2アンペア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4アンペア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6アンペア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8アンペア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10アンペア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールの添字4に流れる電流は何アンペアですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。右端の抵抗には六アンペア流れます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の六を求めます。左に四十六ボルトと五、二十オームの並列、中央に三十八ボルトと四オーム、右に五オームがあります。左の並列は五掛ける二十を和で割り、四オームです。上と下の電圧差をブイとします。下向きを正に取り、左はブイ引く四十六を四で割り、中央はブイ引く三十八を四で割り、右はブイを五で割ります。合計を零とするとブイは三十。三十を五で割って六です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列の枝は電圧差が共通です。出入りの電流を足して零と置きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "２"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "４"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "６"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "８"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "１０"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R₄",
+      "meaning": "変数の添字",
+      "reading": "アールの添字4"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "上下の共通節点の電圧差をブイとします。左の並列抵抗は、5オームと20オームを並列にした4オームです。左の枝はブイから46を引いて4で割り、中央はブイから38を引いて4で割り、右はブイを5で割ります。この三つの電流の和をゼロと置くと、ブイは30ボルトになり、右の抵抗の電流は30割る5で6アンペアです。",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "枝の電流から共通電圧を求める",
+      "rows": [
+        [
+          "左の並列",
+          "5 × 20 ÷ (5 + 20) = 4 Ω"
+        ],
+        [
+          "電流の和",
+          "(V−46)/4 + (V−38)/4 + V/5 = 0"
+        ],
+        [
+          "電圧",
+          "V = 30 V"
+        ],
+        [
+          "右に流れる電流",
+          "30 ÷ 5 = 6 A"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "46 V・5 Ω・20 Ω",
+          "左の枝"
+        ],
+        [
+          "38 V・4 Ω",
+          "中央の枝"
+        ],
+        [
+          "5 Ω",
+          "右の枝"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

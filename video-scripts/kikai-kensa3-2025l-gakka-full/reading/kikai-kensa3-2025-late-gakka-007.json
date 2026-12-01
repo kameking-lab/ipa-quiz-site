@@ -1,0 +1,177 @@
+{
+  "question_id": "kikai-kensa3-2025-late-gakka-007",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D03-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D03-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ノギスは、アッベの原理に従っている計器である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。まるかばつを一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。ノギスとアッベの原理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノギスは、アッベの原理に従っている計器である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。まるかばつを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "ばつです。ノギスの目盛と測る位置に注目します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ノギスはアッベの原理に従う、という記述です。この原理では、目盛と測る長さを同じ直線上に置きます。ノギスは目盛から離れた位置で品物を挟みます。挟む部分が少し傾くと、距離が離れている分だけ誤差が出ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目盛の線と測る長さの線が重なるかを確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "prompt",
+        "text": "アッベの原理に従っている"
+      },
+      "error_span": {
+        "source_ref": "prompt",
+        "text": "アッベの原理に従っている"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "prompt",
+        "text": "アッベの原理に従っている"
+      },
+      "error_span": {
+        "source_ref": "prompt",
+        "text": "アッベの原理に従っている"
+      },
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "記述は正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述は誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "目盛と測定線",
+      "rows": [
+        [
+          "アッベの原理",
+          "同じ直線上に置く"
+        ],
+        [
+          "ノギス",
+          "平行だが位置が離れる"
+        ]
+      ]
+    }
+  ]
+}

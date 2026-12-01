@@ -1,0 +1,329 @@
+{
+  "question_id": "dekyo-chief-2-2026-round1-senmon-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c41204781.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2577/files25776a56c4fcb802f.pdf"
+  },
+  "original": {
+    "prompt": "MMS(Mobile Mapping System)の概要などについて述べた次の文章のうち、誤っているものは、 (カ) である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "管路などの地下設備の位置情報は、一般に、道路台帳を使用した平面図や縦断図などで管理されており、平面的には道路境界からのオフセットを用いて示される。\n\nそのため、道路形状の変化に対して道路台帳が更新されないと、地下設備の位置が特定できなくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "MMSでは、車両で移動しながらGPSを用いて測定した緯度・経度、レーザスキャナを用いて取得した道路及び通信線路設備の距離点群情報並びにデジタルカメラを使って撮影した画像情報を用いて通信線路設備のデータベース化を実現している。"
+      },
+      {
+        "label_official": "3",
+        "text": "通信線路設備の3次元位置情報管理には、航空写真を基に地表面と建物や樹木などの地物表面の標高からなる3次元デジタルデータを用いて幾何補正処理を行うことによって得られる、真上から見ているような完全正射投影(オルソ)画像が利用されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "オルソ画像にMMSで測定した電柱、ケーブルなどの情報や点検記録、設備の写真などの情報を重ね合わせると、地図情報に空間情報をキーとして地理的に一元表示することができるENC(Electronic Navigation Chart)を構築することができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "MMSの測定データを用いると、電柱に添架されているケーブルの地上高やたわみ量及び電柱の傾斜角度について、点検者のスキルに依存しない計測が可能となる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "設備の位置情報について、誤っているものはどれですか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。設備の位置情報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムエムエス、モバイル・マッピング・システム、の概要などについて述べた次の文章のうち、誤っているものは、空欄カである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。管路などの地下設備の位置情報は、一般に、道路台帳を使用した平面図や縦断図などで管理されており、平面的には道路境界からのオフセットを用いて示される。そのため、道路形状の変化に対して道路台帳が更新されないと、地下設備の位置が特定できなくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エムエムエスでは、車両で移動しながらジーピーエスを用いて測定した緯度・経度、レーザスキャナを用いて取得した道路及び通信線路設備の距離点群情報並びにデジタルカメラを使って撮影した画像情報を用いて通信線路設備のデータベース化を実現している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。通信線路設備の3次元位置情報管理には、航空写真を基に地表面と建物や樹木などの地物表面の標高からなる3次元デジタルデータを用いて幾何補正処理を行うことによって得られる、真上から見ているような完全正射投影、オルソ、画像が利用されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。オルソ画像にエムエムエスで測定した電柱、ケーブルなどの情報や点検記録、設備の写真などの情報を重ね合わせると、地図情報に空間情報をキーとして地理的に一元表示することができるイーエヌシー、エレクトロニック・ナビゲーション・チャート、を構築することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エムエムエスの測定データを用いると、電柱に添架されているケーブルの地上高やたわみ量及び電柱の傾斜角度について、点検者のスキルに依存しない計測が可能となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "設備の位置情報について、誤っているものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。設備と地図を位置で結びつける仕組みはジーアイエスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、設備の写真や点検記録を地図に重ねる仕組みをイーエヌシーと呼ぶ内容です。イーエヌシーは航海で使う電子海図です。設備を地図の位置と結びつける仕組みは、地理情報システムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、道路の境界からの距離で地下設備を示すという内容です。道路が変わったら図も更新しないと、目印が元の位置を指しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、地表や建物の高さから航空写真を補正するという内容です。斜めから見たずれを直し、真上から見たような画像にします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、測定車などのデータからケーブルの高さや柱の傾きを測るという内容です。三次元の位置を数値で読めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "位置のずれを直す画像、位置を測る装置、地図に記録を重ねる仕組みを分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "管路などの地下設備の位置情報は、一般に、道路台帳を使用した平面図や縦断図などで管理されており、平面的には道路境界からのオフセットを用いて示される。\n\nそのため、道路形状の変化に対して道路台帳が更新されないと、地下設備の位置が特定できなくなる。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "MMSでは、車両で移動しながらGPSを用いて測定した緯度・経度、レーザスキャナを用いて取得した道路及び通信線路設備の距離点群情報並びにデジタルカメラを使って撮影した画像情報を用いて通信線路設備のデータベース化を実現している。"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "通信線路設備の3次元位置情報管理には、航空写真を基に地表面と建物や樹木などの地物表面の標高からなる3次元デジタルデータを用いて幾何補正処理を行うことによって得られる、真上から見ているような完全正射投影(オルソ)画像が利用されている。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "ENC"
+      },
+      "error_span": {
+        "source_ref": "choices[4]",
+        "text": "ENC"
+      },
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "MMSの測定データを用いると、電柱に添架されているケーブルの地上高やたわみ量及び電柱の傾斜角度について、点検者のスキルに依存しない計測が可能となる。"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Mobile Mapping System",
+      "meaning": "モバイル・マッピング・システム",
+      "reading": "モバイル・マッピング・システム"
+    },
+    {
+      "literal": "(カ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄カ"
+    },
+    {
+      "literal": "MMS",
+      "meaning": "英字表記",
+      "reading": "エムエムエス"
+    },
+    {
+      "literal": "GPS",
+      "meaning": "英字表記",
+      "reading": "ジーピーエス"
+    },
+    {
+      "literal": "Electronic Navigation Chart",
+      "meaning": "エレクトロニック・ナビゲーション・チャート",
+      "reading": "エレクトロニック・ナビゲーション・チャート"
+    },
+    {
+      "literal": "ENC",
+      "meaning": "英字表記",
+      "reading": "イーエヌシー"
+    },
+    {
+      "literal": "GIS",
+      "meaning": "英字表記",
+      "reading": "ジーアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_5"
+      ],
+      "kind": "table",
+      "title": "設備の位置を扱う方法",
+      "rows": [
+        [
+          "オルソ画像",
+          "航空写真の位置を補正"
+        ],
+        [
+          "MMS",
+          "設備の3次元位置を測定"
+        ],
+        [
+          "GIS",
+          "地図と設備記録を位置で統合"
+        ]
+      ]
+    }
+  ]
+}

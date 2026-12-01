@@ -1,0 +1,260 @@
+{
+  "question_id": "sequence1-2025-late-gakka-b-007",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図のうち、トランジスタ（ソース出力）タイプのものはどれか。（L：負荷）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図イ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図ロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図ハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図ニ"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label_official": "B群 7"
+  },
+  "ask": {
+    "text": "トランジスタのソース出力タイプを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。出力回路の構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読み上げる四つの回路のうち、トランジスタでソース出力を行うタイプのものはどれか。エルは負荷を表す。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "負荷エルを含む四つの出力回路です。電源の種類、スイッチに相当する素子、負荷エルとの位置関係を順に読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。直流電源。トランジスタが電源の正側にあり、その先の負荷エルは負側につながっています。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。直流電源。トランジスタが電源の負側にあり、その先の負荷エルは正側につながっています。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。交流電源。トライアックと負荷エルが直列につながっています。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。交流電源。機械接点と負荷エルが直列につながっています。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トランジスタのソース出力タイプを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、いです。電源のプラス側から負荷に電流を送り出します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢、イ。電源のプラス側と負荷エルの間にトランジスタがある回路です。トランジスタが入ると、そこを通って負荷へ電流が出るので、ソース出力です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢、ロ。負荷から電源のマイナス側へ電流を引き込む回路です。トランジスタが負荷より下流のシンク出力です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢、ハ。交流をトライアックという半導体で切り替える回路です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢、ニ。交流を機械的に開閉する接点を使う回路です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直流の回路では、負荷に電流を送る側か、負荷から吸い込む側かで見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "図イ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "図ロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "図ハ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "図ニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "負荷",
+      "reading": "エル"
+    },
+    {
+      "literal": "～",
+      "meaning": "交流電源の記号",
+      "reading": "交流電源"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/images/questions/sequence1/sequence1-2025-late-032.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "直流出力の電流の流れ",
+      "rows": [
+        [
+          "ソース",
+          "電源の正側から負荷へ送る"
+        ],
+        [
+          "シンク",
+          "負荷から電源の負側へ引く"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "question_id": "sequence1-2025-late-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次のラダー図を、ブール代数式で表したものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図イの式"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図ロの式"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図ハの式"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図ニの式"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_label_official": "B群 1"
+  },
+  "ask": {
+    "text": "ラダー図を表すブール代数式を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。ラダー図とブール代数式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読み上げるラダー回路を、ブール代数式で表したものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "ラダー回路です。エーのエー接点の後、上の枝はビーのエー接点とシーのビー接点、下の枝はイーのビー接点の後にエフのエー接点とジーのビー接点が並列です。合流後、ディーのビー接点を通り、出力ワイに至ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ワイはエーと、かっこ、ビーかけるシーの否定、またはイーの否定かけるエフ、またはジーの否定、かっこ閉じ、と、ディーの否定の、論理積。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ワイはエーと、大かっこ、ビーかけるシーの否定、またはイーの否定かける、かっこ、エフまたはジーの否定、かっこ閉じ、大かっこ閉じ、と、ディーの否定の、論理積。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。ワイはエーと、かっこ、ビーかけるシーの否定、またはイーの否定、またはエフかけるジーの否定、かっこ閉じ、と、ディーの否定の、論理積。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ワイはエーと、かっこ、ビーかけるシーの否定かけるイーの否定、またはエフかけるジーの否定、かっこ閉じ、と、ディーの否定の、論理積。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ラダー図を表すブール代数式を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ろです。二つの枝のどちらかが通り、共通の条件も満たす式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢、ロ。エーとディーの否定は、どちらの枝にも共通です。上はビーが入ってシーが入っていないときに通ります。下はイーが入っていないことに加え、エフが入るか、ジーが入っていないときに通ります。二つの枝はどちらか一方でも通ればよいので、論理和でまとめます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直列はすべてを満たす論理積、並列はどちらかを満たす論理和です。ビー接点は信号の否定を表します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図イの式",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "図ロの式",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "図ハの式",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "図ニの式",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "上線",
+      "meaning": "記号直下の変数の否定",
+      "reading": "変数名に続けて、の否定"
+    },
+    {
+      "literal": "・",
+      "meaning": "論理積",
+      "reading": "かける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "論理和",
+      "reading": "または"
+    },
+    {
+      "literal": "（）",
+      "meaning": "演算のまとまり",
+      "reading": "かっこ、かっこ閉じ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_image": "/images/questions/sequence1/sequence1-2025-late-026.png"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "枝ごとの論理式は、公式問題の接点の直列・並列の関係から導出。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "ラダー回路を式にする",
+      "rows": [
+        [
+          "上の枝",
+          "B AND NOT C"
+        ],
+        [
+          "下の枝",
+          "NOT E AND (F OR NOT G)"
+        ],
+        [
+          "合流",
+          "上の枝 OR 下の枝"
+        ],
+        [
+          "共通の条件",
+          "A AND 合流の結果 AND NOT D"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

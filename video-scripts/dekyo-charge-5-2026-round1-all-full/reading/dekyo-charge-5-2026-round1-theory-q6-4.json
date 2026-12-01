@@ -1,0 +1,284 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-theory-q6-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=13",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "悪意のある第三者にサーバの管理者権限を奪われた場合の被害を軽減する方法として、ＯＳの管理者権限のうち、任命された業務を遂行するために必要なアクセス権限のみを与えることは、一般に、(エ)といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "最小特権の原則"
+      },
+      {
+        "label_official": "2",
+        "text": "フェールセキュア"
+      },
+      {
+        "label_official": "3",
+        "text": "フォールトトレランス"
+      },
+      {
+        "label_official": "4",
+        "text": "多層防御の原則"
+      },
+      {
+        "label_official": "5",
+        "text": "職務分離の原則"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空欄エに最も適したものはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。管理者のアクセス権限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "悪意のある第三者にサーバの管理者権限を奪われた場合の被害を軽減する方法として、オーエスの管理者権限のうち、任命された業務を遂行するために必要なアクセス権限のみを与えることは、一般に、空欄エといわれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。最小特権の原則。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フェールセキュア。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フォールトトレランス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。多層防御の原則。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。職務分離の原則。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄エに最も適したものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。作業に必要な権限だけを与える原則です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は最小特権の原則です。例えば閲覧だけを担当する人に、データを消す権限まで与えません。作業に必要な範囲だけを許します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のフェールセキュアは、故障時にアクセスを拒むなど、保護を保てる状態にする考え方です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の職務分離は、申請と承認を別の人に任せるなど、一人で全部できないようにする考え方です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "権限を絞るのか、仕事を分けるのか、故障時の状態を決めるのかを見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "最小特権の原則"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "フェールセキュア"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "フォールトトレランス"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "多層防御の原則"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "職務分離の原則"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(エ)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄エ"
+    },
+    {
+      "literal": "OS",
+      "meaning": "英字表記",
+      "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_2",
+        "reason_5"
+      ],
+      "kind": "term_list",
+      "title": "情報を守る考え方",
+      "rows": [
+        [
+          "最小特権",
+          "必要な権限だけ"
+        ],
+        [
+          "職務分離",
+          "重要な仕事を複数の担当に分ける"
+        ],
+        [
+          "フェールセキュア",
+          "故障時も保護を保つ"
+        ]
+      ]
+    }
+  ]
+}

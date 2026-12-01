@@ -1,0 +1,220 @@
+{
+  "question_id": "zoen-gino1-2024-early-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B02-%E9%80%A0%E5%9C%92%EF%BC%88%E9%80%A0%E5%9C%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値の組合せとして、正しいものはどれか。",
+    "conditions": [
+      "都市公園法関係法令によれば、一の市町村の区域内の都市公園の住民一人当たりの敷地面積の標準は、原則として（①）m²以上とし、当該市町村の市街地の都市公園の当該市街地の住民一人当たりの敷地面積の標準は、原則として（②）m²以上とすると規定されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "①6 ②3"
+      },
+      {
+        "label_official": "ロ",
+        "text": "①10 ②5"
+      },
+      {
+        "label_official": "ハ",
+        "text": "①12 ②6"
+      },
+      {
+        "label_official": "ニ",
+        "text": "①20 ②10"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_label_official": "B群 24"
+  },
+  "ask": {
+    "text": "都市公園法関係法令で、敷地面積の標準の正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。都市公園の敷地面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読む文の空欄に当てはまる数値の組合せとして、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "都市公園法関係法令によれば、一の市町村の区域内の都市公園の住民一人当たりの敷地面積の標準は、原則として空欄1平方メートル以上とし、当該市町村の市街地の都市公園の、当該市街地の住民一人当たりの敷地面積の標準は、原則として空欄2平方メートル以上とすると規定されている。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄1は6平方メートル。空欄2は3平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。空欄1は10平方メートル。空欄2は5平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。空欄1は12平方メートル。空欄2は6平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。空欄1は20平方メートル。空欄2は10平方メートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都市公園法関係法令で、敷地面積の標準の正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は、ろです。市町村全体が十平方メートル、市街地が五平方メートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢、ロ。一つ目が十、二つ目が五です。都市公園法施行令の原則では、市町村全体はそこの住民一人当たり十平方メートル以上です。その中の市街地については、市街地の住民一人当たり五平方メートル以上です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "面積を誰の人数で割っているかに注目します。市町村全体と市街地では対象も基準も違います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①6 ②3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "①10 ②5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "①12 ②6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "①20 ②10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①・②",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄1、空欄2"
+    },
+    {
+      "literal": "m²",
+      "meaning": "面積の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "住民一人当たりの敷地面積の標準は都市公園法施行令第1条の2。市民緑地がある場合の控除規定がある。",
+      "source": "https://laws.e-gov.go.jp/law/331CO0000000290#Mp-At_1_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "都市公園の住民1人当たりの標準",
+      "rows": [
+        [
+          "市町村全体",
+          "その住民に対して10 m²以上"
+        ],
+        [
+          "市街地",
+          "市街地の住民に対して5 m²以上"
+        ]
+      ]
+    }
+  ]
+}

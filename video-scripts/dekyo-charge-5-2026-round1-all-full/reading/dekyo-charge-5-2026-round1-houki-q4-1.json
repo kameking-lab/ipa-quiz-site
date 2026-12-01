@@ -1,0 +1,272 @@
+{
+  "question_id": "dekyo-charge-5-2026-round1-houki-q4-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629f1a9617.pdf#page=22",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162b1af27fb.pdf"
+  },
+  "original": {
+    "prompt": "固定電話端末(アナログ電話端末等及び総合デジタル通信端末等であるものを除く。)は、発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合呼の設定を行うためのメッセージ送出終了後２分以内に(ア)を送出する機能を備えなければならない。",
+    "conditions": [
+      "空欄は、端末設備等規則及び令和6年総務省告示第357号に規定する内容に照らし、解答群から最も適したものを選ぶ。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "切断信号"
+      },
+      {
+        "label_official": "2",
+        "text": "通信終了メッセージ"
+      },
+      {
+        "label_official": "3",
+        "text": "発信の規制を要求する信号"
+      },
+      {
+        "label_official": "4",
+        "text": "終話信号"
+      },
+      {
+        "label_official": "5",
+        "text": "チャネルを切断する信号"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端末設備等規則で、応答が確認できない場合に2分以内に何を送出しますか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。固定電話端末の発信。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "固定電話端末のうち、アナログ電話端末等及び総合デジタル通信端末等であるものを除く端末は、発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合は、呼の設定を行うためのメッセージ送出終了後2分以内に空欄アを送出する機能を備えなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition_1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄は、端末設備等規則及び令和6年総務省告示第357号に規定する内容に照らし、解答群から最も適したものを選ぶ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。切断信号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。通信終了メッセージ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。発信の規制を要求する信号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。終話信号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。チャネルを切断する信号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端末設備等規則で、応答が確認できない場合に2分以内に何を送出しますか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。通信終了メッセージを送ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は通信終了メッセージです。対象の固定電話端末が、相手の応答を自動で確かめる場合です。呼を設定するメッセージを送り終えたのに応答がなければ、二分以内に通信終了を知らせ、設定の試みを打ち切ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二分を数える出発点は、相手を呼ぶためのメッセージを送り終えた時点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[1]",
+        "text": "切断信号"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[2]",
+        "text": "通信終了メッセージ"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[3]",
+        "text": "発信の規制を要求する信号"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[4]",
+        "text": "終話信号"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[5]",
+        "text": "チャネルを切断する信号"
+      },
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "空欄のラベル",
+      "reading": "空欄ア"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "所定の時間内に応答を確認できなかったとき、呼の設定を打ち切るための通信終了メッセージを送ります。",
+      "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "timeline",
+      "title": "固定電話で応答を確認できないとき",
+      "rows": [
+        [
+          "起点",
+          "呼の設定メッセージの送出終了"
+        ],
+        [
+          "確認",
+          "自動で応答を確かめる"
+        ],
+        [
+          "終了",
+          "応答がなければ2分以内に終了メッセージ"
+        ]
+      ]
+    }
+  ]
+}
