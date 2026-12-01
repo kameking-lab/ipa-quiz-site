@@ -7,7 +7,10 @@
   },
   "original": {
     "prompt": "ある液化ガス 20 ｋｇをすべて気化させたとき、標準状態において体積が 7.7 ｍ³であった。この液化ガスの分子量はおよそいくらか。 気体は理想気体として計算せよ。",
-    "conditions": [],
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表しています。",
+      "問題中において、「標準状態」とは、0 ℃、0.1013 MPa（絶対圧力）の状態を表しています。"
+    ],
     "choices": [
       {
         "label_official": "1",
@@ -45,6 +48,28 @@
       "say": "問1。高圧ガスの区分。",
       "transform_codes": [
         "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表しています。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問題中において、標準状態、とは、0度、0.1013メガパスカル、絶対圧力、の状態を表しています。",
+      "transform_codes": [
+        "format",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -305,8 +330,7 @@
         "液化ガスの質量20 kg",
         "気化後の体積7.7 m³",
         "標準状態の1 kmolは約22.4 m³"
-      ],
-      "caption": "条件の数を単位ごとにそろえる"
+      ]
     }
   ],
   "symbols": [

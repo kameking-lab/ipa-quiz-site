@@ -17,3 +17,5 @@
 - khk-kikai-kou-2024-annual-gakushiki-q3 — 公式資料の記述式問題。択一式のラベルで再現できない。
 - khk-kikai-kou-2024-annual-gakushiki-q4 — 公式資料の記述式問題。択一式のラベルで再現できない。
 - khk-kikai-kou-2024-annual-gakushiki-q5 — 公式資料の記述式問題。択一式のラベルで再現できない。
+
+解説スライドの表示時間とスマートフォン幅での見え方は、音声合成・動画書き出し後に計測する。

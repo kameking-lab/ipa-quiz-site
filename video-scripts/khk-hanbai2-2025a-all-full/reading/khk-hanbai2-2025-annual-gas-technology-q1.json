@@ -7,7 +7,10 @@
   },
   "original": {
     "prompt": "次のイ、ロ、ハ、ニの記述のうち、正しいものはどれか。\nイ．元素を元素記号で表すと、水素はＨ、炭素はＣ、酸素はＳである。\nロ．分子は、ヘリウムなどの単原子分子の場合を除き、複数の原子が結合してできている。\nハ．一定圧力のもとでは、一定質量の理想気体の体積は、その熱力学温度に比例して変化する。\nニ．アボガドロの法則によれば、標準状態において、ガス状のプロパン 44 ｇの体積とガス状のブタン 44 ｇの体積は等しい。",
-    "conditions": [],
+    "conditions": [
+      "問題中において特に記述のない場合、圧力はゲージ圧力で表しています。",
+      "問題中において、「標準状態」とは、0 ℃、0.1013 MPa（絶対圧力）の状態を表しています。"
+    ],
     "choices": [
       {
         "label_official": "1",
@@ -45,6 +48,28 @@
       "say": "問1。水素の性質。",
       "transform_codes": [
         "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力はゲージ圧力で表しています。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "問題中において、標準状態、とは、0度、0.1013メガパスカル、絶対圧力、の状態を表しています。",
+      "transform_codes": [
+        "format",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -292,8 +317,7 @@
           "同じ質量のプロパンとブタンはモル数が異なるため同体積ではない"
         ]
       ],
-      "progressive": false,
-      "caption": "判断のポイント1の確認"
+      "progressive": false
     }
   ],
   "symbols": [
