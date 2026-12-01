@@ -1,0 +1,261 @@
+{
+  "question_id": "dekyo-charge-5-2025-round1-theory-q3-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649516eeab.pdf#page=10",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a44e1cf7.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおける使用チャネル及び呼の再設定について述べた次の二つの記述は、(エ)。",
+    "conditions": [
+      "A：回線交換モードにより通信を行う場合、呼設定情報など呼制御用のシグナリング情報は、Bチャネルで伝送できる。",
+      "B：回線交換モードで呼を中断状態とした後に端末を別のジャックに差し込んで通信を再開する場合、呼の再設定において、呼の中断前に使っていた呼番号がそのまま利用される。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Bのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "AもBも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "AもBも正しくない"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "使用チャネルと呼の再設定について、どの記述が正しいですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "36.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。呼の設定と再開。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "36.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおける使用チャネル及び呼の再設定について述べた次の二つの記述は、空欄エ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "36.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。回線交換モードにより通信を行う場合、呼設定情報など呼制御用のシグナリング情報は、ビーチャネルで伝送できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "36.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。回線交換モードで呼を中断状態とした後に端末を別のジャックに差し込んで通信を再開する場合、呼の再設定において、呼の中断前に使っていた呼番号がそのまま利用される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "36.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "36.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "36.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "36.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "36.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "使用チャネルと呼の再設定について、どの記述が正しいですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "36.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。「エーもビーも正しくない」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "36.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「エーもビーも正しくない」という内容でした。エーは呼を設定する信号にビーチャネルを使う記述でした。呼制御はディーチャネルで行います。ビーは再開時も同じ呼番号を使うとしています。呼番号はその呼制御のやり取りのための値です。別の差し込み口から再設定する際に、同じ番号をそのまま引き継ぐとは限りません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "36.12",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "呼の制御にはディーチャネルを使い、再設定では呼番号を見直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "36.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "36.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "36.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "AもBも正しくない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "36.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "36.11",
+        "36.12"
+      ],
+      "kind": "compare",
+      "title": "呼の設定と再開",
+      "rows": [
+        [
+          "Bチャネル",
+          "通話などの情報"
+        ],
+        [
+          "Dチャネル",
+          "呼制御"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}
