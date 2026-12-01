@@ -1,0 +1,343 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-gas-technology-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "標準状態 (温度 0°C、圧力 0.1013 MPa(絶対圧力))において 22.0 m³のプロパンがある。このプロパンを温度 25 °C、圧力 0.56 MPa(ゲージ圧力)の状態にすると、体積(m³)はおよそいくらになるか。理想気体として計算せよ。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.2 m³"
+      },
+      {
+        "label_official": "2",
+        "text": "2.5 m³"
+      },
+      {
+        "label_official": "3",
+        "text": "2.8 m³"
+      },
+      {
+        "label_official": "4",
+        "text": "3.2 m³"
+      },
+      {
+        "label_official": "5",
+        "text": "3.7 m³"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "温度とゲージ圧力を変えたときの体積はおよそいくらか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。プロパンの体積変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態は温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "標準状態、温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、において22点ゼロ立方メートルのプロパンがある。このプロパンを温度25度、圧力ゼロ点ゴロクメガパスカル、ゲージ圧力、の状態にすると、体積、立方メートル、はおよそいくらになるか。理想気体として計算せよ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2点ニ立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2点ゴ立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2点ハチ立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3点ニ立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3点ナナ立方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "温度とゲージ圧力を変えたときの体積はおよそいくらか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。3点ナナ立方メートルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "まずゲージ圧力のゼロ点ゴロクに大気圧のゼロ点イチゼロイチサンを足し、絶対圧力をゼロ点ロクロクイチサンメガパスカルに直します。温度は273点イチゴケルビンから298点イチゴケルビンになります。22点ゼロ立方メートルに、初めの絶対圧力を後の絶対圧力で割った比と、後の温度を初めの温度で割った比をかけます。およそ3点ナナ立方メートルです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "気体の状態式には、絶対圧力と熱力学温度を入れます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.2 m³",
+      "error_span": "2.2 m³",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.5 m³",
+      "error_span": "2.5 m³",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.8 m³",
+      "error_span": "2.8 m³",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3.2 m³",
+      "error_span": "3.2 m³",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "3.7 m³",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "0.1013",
+      "meaning": "小数",
+      "reading": "ゼロ点イチゼロイチサン"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "22.0",
+      "meaning": "小数",
+      "reading": "22点ゼロ"
+    },
+    {
+      "literal": "0.56",
+      "meaning": "小数",
+      "reading": "ゼロ点ゴロク"
+    },
+    {
+      "literal": "2.2",
+      "meaning": "小数",
+      "reading": "2点ニ"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2.5",
+      "meaning": "小数",
+      "reading": "2点ゴ"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "2.8",
+      "meaning": "小数",
+      "reading": "2点ハチ"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "3.2",
+      "meaning": "小数",
+      "reading": "3点ニ"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "3.7",
+      "meaning": "小数",
+      "reading": "3点ナナ"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "まずゲージ圧力のゼロ点ゴロクに大気圧のゼロ点イチゼロイチサンを足し、絶対圧力をゼロ点ロクロクイチサンメガパスカルに直します。温度は273点イチゴケルビンから298点イチゴケルビンになります。22点ゼロ立方メートルに、初めの絶対圧力を後の絶対圧力で割った比と、後の温度を初めの温度で割った比をかけます。およそ3点ナナ立方メートルです。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf"
+    },
+    {
+      "claim": "まずゲージ圧力のゼロ点ゴロクに大気圧のゼロ点イチゼロイチサンを足し、絶対圧力をゼロ点ロクロクイチサンメガパスカルに直します。温度は273点イチゴケルビンから298点イチゴケルビンになります。22点ゼロ立方メートルに、初めの絶対圧力を後の絶対圧力で割った比と、後の温度を初めの温度で割った比をかけます。およそ3点ナナ立方メートルです。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ]
+}

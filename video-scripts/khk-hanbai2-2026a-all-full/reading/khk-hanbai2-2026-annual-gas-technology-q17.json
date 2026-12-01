@@ -1,0 +1,365 @@
+{
+  "question_id": "khk-hanbai2-2026-annual-gas-technology-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の条件で集団供給方式の設備にLPガスを供給する場合、容器の標準設置本数を求めよ。\n\n1 消費者戸数を 60 戸とする。\n\n2 1 戸・1 日当たりの平均ガス消費量を 23.3 kW とする。\n\n3 最大ガス消費率は、下図のとおりとする。\n\n4 自然気化方式を採用し、50 kg 型容器を同本数で 2 系列に設置する。\n\n5 調整器は、自動切替式調整器を設置する。\n\n6 50 kg 型容器の標準ガス発生能力を 2.2 kg/(h・本)とする。\n\n7 平均ガス消費率は、最大ガス消費率の 0.7 とする。\n\n8 最大ガス消費量の安全率を 1.1 倍とする。\n\n9 LPガス 1 kg/h は、14 kW とする。",
+    "conditions": [
+      "問題中において特に記述のない場合、圧力は絶対圧力で表す。「標準状態」は温度0 ℃、圧力0.1013 MPa（絶対圧力）の状態を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12 本"
+      },
+      {
+        "label_official": "2",
+        "text": "14 本"
+      },
+      {
+        "label_official": "3",
+        "text": "16 本"
+      },
+      {
+        "label_official": "4",
+        "text": "18 本"
+      },
+      {
+        "label_official": "5",
+        "text": "20 本"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "集団供給方式の容器の標準設置本数を求めよ。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。集団供給の容器本数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題中において特に記述のない場合、圧力は絶対圧力で表す。標準状態は温度0度、圧力ゼロ点イチゼロイチサンメガパスカル、絶対圧力、の状態を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件で集団供給方式の設備にエルピーガスを供給する場合、容器の標準設置本数を求めよ。条件1。消費者戸数を60戸とする。条件2。1戸1日当たりの平均ガス消費量を23点サンキロワットとする。条件3。最大ガス消費率は、戸数と最大ガス消費率の関係を示す曲線グラフのとおりとする。条件4。自然気化方式を採用し、50キログラム型容器を同本数で2系列に設置する。条件5。調整器は、自動切替式調整器を設置する。条件6。50キログラム型容器の標準ガス発生能力を1本1時間当たり2点ニキログラムとする。条件7。平均ガス消費率は、最大ガス消費率のゼロ点ナナとする。条件8。最大ガス消費量の安全率を1点イチ倍とする。条件9。エルピーガス1キログラム毎時は、14キロワットとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸が戸数、縦軸が最大ガス消費率をパーセントで示す曲線グラフです。戸数が増えると最大ガス消費率は下がり、50戸では29パーセント、60戸では27パーセント、70戸では25パーセントです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。条件12。本。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。条件14。本。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。条件16。本。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。条件18。本。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。条件20。本。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集団供給方式の容器の標準設置本数を求めよ。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。条件20。本です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "60戸の最大ガス消費率は27パーセントです。ゼロ点ニーナナにゼロ点ナナをかけ、平均ガス消費率をゼロ点イチハチキュウとします。60戸に23点サンキロワット、平均ガス消費率、安全率1点イチを順にかけ、14で割ると約20点ナナロクキログラム毎時です。これを容器1本当たりの発生能力2点ニーで割ると約9点ヨンヨン本です。各系列10本、同本数の二系列で合計20本です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一系列当たりの端数を切り上げた後、系列数をかけます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12 本",
+      "error_span": "12 本",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "14 本",
+      "error_span": "14 本",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16 本",
+      "error_span": "16 本",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "18 本",
+      "error_span": "18 本",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "20 本",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "0.1013",
+      "meaning": "小数",
+      "reading": "ゼロ点イチゼロイチサン"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "kg/h",
+      "meaning": "単位",
+      "reading": "キログラム毎時"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "kW",
+      "meaning": "単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "LP",
+      "meaning": "略語または記号",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "23.3",
+      "meaning": "小数",
+      "reading": "23点サン"
+    },
+    {
+      "literal": "2.2",
+      "meaning": "小数",
+      "reading": "2点ニ"
+    },
+    {
+      "literal": "0.7",
+      "meaning": "小数",
+      "reading": "ゼロ点ナナ"
+    },
+    {
+      "literal": "1.1",
+      "meaning": "小数",
+      "reading": "1点イチ"
+    },
+    {
+      "literal": "\n\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "5番"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "60戸の最大ガス消費率は27パーセントです。ゼロ点ニー ナナにゼロ点ナナをかけ、平均ガス消費率をゼロ点イチハチキュウとします。60戸に23点サンキロワット、平均ガス消費率、安全率1点イチを順にかけ、14で割ると約20点ナナロクキログラム毎時です。これを容器1本当たりの発生能力2点ニーで割ると約9点ヨンヨン本です。各系列10本、同本数の二系列で合計20本です。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8KY.pdf"
+    },
+    {
+      "claim": "60戸の最大ガス消費率は27パーセントです。ゼロ点ニー ナナにゼロ点ナナをかけ、平均ガス消費率をゼロ点イチハチキュウとします。60戸に23点サンキロワット、平均ガス消費率、安全率1点イチを順にかけ、14で割ると約20点ナナロクキログラム毎時です。これを容器1本当たりの発生能力2点ニーで割ると約9点ヨンヨン本です。各系列10本、同本数の二系列で合計20本です。",
+      "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ]
+}
