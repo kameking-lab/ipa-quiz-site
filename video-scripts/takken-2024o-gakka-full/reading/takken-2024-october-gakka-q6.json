@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。なしです。",
+      "say": "正解は4番。地上権が消える場合は一つもありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,10 +124,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、地上権が消えるのは一つと数えています。記述アの売買でも、地上権は残ります。先に登記した地上権を消すと、後の抵当権に対する優先関係が失われます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、地上権が消えるのは二つと数えています。記述イの相続でも残ります。相続で所有権と地上権が同じ人に移っても、先に登記した地上権は保護されます。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、地上権が消えるのは三つと数えています。記述ウは、借りを返す代わりに土地を渡す代物弁済です。記述エは、ただで渡す贈与です。どちらでも後から登記した抵当権があるため、地上権は残ります。"
+    },
+    {
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "民法第179条では、所有権と他の物権が同じ人に帰属すると、その物権は原則として混同で消滅します。ただし、その物が第三者の権利の目的であるときは消滅しません。甲土地にはシーの抵当権があるので、ビーが売買、相続、代物弁済、贈与のいずれで所有権を得ても地上権は残ります。記述アからエは、どれも消滅するとしている点が誤りです。",
+      "say": "4番は、どの記述でも地上権が消えないという答えです。土地と、その土地を使う地上権を同じ人が持つと、通常は一つにまとまります。後から登記された抵当権があるこの問は、地上権が残る例外です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +168,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "第三者の抵当権があるため、地上権は混同で消滅しません。",
+      "say": "土地の取得方法は4通りです。どの場合も、先に登記した地上権が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,24 +181,24 @@
       "verdict": "incorrect",
       "judgement_span": "一つ",
       "error_span": "一つ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "二つ",
       "error_span": "二つ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "三つ",
       "error_span": "三つ",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "09-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -183,6 +213,28 @@
     {
       "claim": "民法第179条では、所有権と他の物権が同じ人に帰属すると、その物権は原則として混同で消滅します。ただし、その物が第三者の権利の目的であるときは消滅しません。甲土地にはシーの抵当権があるので、ビーが売買、相続、代物弁済、贈与のいずれで所有権を得ても地上権は残ります。記述アからエは、どれも消滅するとしている点が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20240401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-summary",
+      "kind": "flow",
+      "title": "登記の順が地上権を守る",
+      "rows": [
+        [
+          "最初",
+          "地上権を登記"
+        ],
+        [
+          "その後",
+          "別の人の抵当権を登記"
+        ],
+        [
+          "その後",
+          "地上権者が土地の所有権を取得"
+        ]
+      ],
+      "caption": "土地を得ても地上権は残る"
     }
   ]
 }

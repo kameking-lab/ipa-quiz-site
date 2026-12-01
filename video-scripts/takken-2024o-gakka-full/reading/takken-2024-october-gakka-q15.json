@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。地区計画は、用途地域が定められている土地の区域についてのみ都市計画に定められるものであり、また、地区計画に関する都市計画を定めるに当たっては、地区整備計画を都市計画に定めなければならないです。",
+      "say": "正解は4番。用途地域がなくても、条件によって地区計画を定められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "地区計画は、用途地域が定められている区域だけでなく、用途地域が定められていない区域のうち一定の要件を満たす区域にも定められます、都市計画法12条の5第1項。また、特別の事情があるときは地区整備計画を定めることを要しないとされています、同条。したがって4が誤りです。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、都市計画法11条1項後段により、特に必要があるときは、都市計画区域外にも都市施設を定めることができます。",
+      "say": "1番は、都市計画区域の外で都市施設の計画を立てる話です。道路などは、区域の境を越えて機能します。特に必要なら区域の外も計画に入れられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、市街地開発事業は都市計画区域について定めるものです、12条1項。準都市計画区域では、定められる都市計画は一部の地域地区等に限られます、8条2項。そのため、用途地域があっても市街地開発事業は定められません。",
+      "say": "2番は、準都市計画区域で市街地開発事業を定める話です。この区域では土地利用を整えるのが主な目的です。用途地域を定めても、市街地開発事業は定められません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +148,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、都市計画法9条7項の準住居地域の定義どおりです。",
+      "say": "3番は、準住居地域が道路沿いの仕事と住まいを両立させる説明です。沿道に適した業務の利便を高め、住む環境も守ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,10 +156,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、用途地域がある場所だけで地区計画を作れるとしています。用途地域がなくても、建物が集まるなど法律の条件を満たせば作れます。地区整備計画を定められない特別な事情がある場合の例外もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがって4が誤りです。",
+      "say": "大まかな用途の指定と、地区の細かなまちづくりのルールは別に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "都市計画区域外においても、特に必要があるときは、都市施設に関する都市計画を定めることができる。",
+      "judgement_span": "都市計画区域外においても",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "準都市計画区域については、用途地域が定められている土地の区域であっても、市街地開発事業に関する都市計画を定めることができない。",
+      "judgement_span": "市街地開発事業に関する都市計画",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -197,16 +197,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "用途地域の一つである準住居地域は、道路の沿道としての地域の特性にふさわしい業務の利便の増進を図りつつ、これと調和した住居の環境を保護するために定める地域である。",
+      "judgement_span": "これと調和した住居の環境",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "地区計画は、用途地域が定められている土地の区域についてのみ都市計画に定められるものであり、また、地区計画に関する都市計画を定めるに当たっては、地区整備計画を都市計画に定めなければならない。",
-      "error_span": "地区計画は、用途地域が定められている土地の区域についてのみ都市計画に定められるものであり、また、地区計画に関する都市計画を定めるに当たっては、地区整備計画を都市計画に定めなければならない。",
+      "judgement_span": "用途地域が定められている土地の区域についてのみ",
+      "error_span": "用途地域が定められている土地の区域についてのみ",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
@@ -216,5 +216,6 @@
       "claim": "地区計画は、用途地域が定められている区域だけでなく、用途地域が定められていない区域のうち一定の要件を満たす区域にも定められます、都市計画法12条の5第1項。また、特別の事情があるときは地区整備計画を定めることを要しないとされています、同条。したがって4が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/343AC0000000100?occasion_date=20240401"
     }
-  ]
+  ],
+  "visuals": []
 }

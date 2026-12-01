@@ -117,21 +117,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。高さ2メートル以下の擁壁であれば、水抜き孔を有しなくても、地震による被害が生じることはないです。",
+      "say": "正解は2番。低い擁壁でも水がたまると負担が増え、地震の被害を受けることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "擁壁は高さにかかわらず、背面の排水が不良だと水圧が増大し、地震時や豪雨時に崩壊するおそれがある。そのため水抜き穴などの排水措置が必要です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -139,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当。30度を超える斜面は崖として扱われ、宅地造成及び特定盛土等規制法施行令1条2項、背後に控える宅地では擁壁の設置や崖面の保護対策が必要となる。",
+      "say": "1番は、急な斜面が宅地の後ろにある場合です。斜面が崩れると建物に土が流れてくるおそれがあります。崖面の保護や土を支える擁壁などの対策が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,10 +136,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、高さ2メートル以下の擁壁なら水を抜く穴がなくても地震被害がないという説明です。背後に雨水がたまると壁への圧力が増えます。低い壁でも地震で壊れることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、適当。",
+      "say": "3番は、重力式擁壁が、自分自身の重さで土からの力を受け止めるという説明です。厚く重いコンクリートの壁が、土に押されて動くのを防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当。工場跡地や埋立地では、重金属や揮発性有機化合物による土壌汚染が問題となることがあり、土壌汚染対策法の調査対象ともなりうる。",
+      "say": "4番は、工場の跡などで土の汚染が問題になることがあるという説明です。前に使われていた物質が地面に残る場合があり、以前の使い方が判断材料になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "高さ2メートル以下なら水抜き穴がなくても地震被害が生じないとする2は、最も不適当。",
+      "say": "擁壁の安全は、高さに加え、たまった雨水や地震などで受ける力を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "30 度以上の角度をなす斜面を背後に控える宅地は、崖面への保護対策を講じるか、擁壁を設けるなどの必要がある。",
+      "judgement_span": "30 度以上の角度をなす斜面",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -191,23 +191,23 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高さ2 m 以下の擁壁であれば、水抜き孔を有しなくても、地震による被害が生じることはない。",
-      "error_span": "高さ2 m 以下の擁壁であれば、水抜き孔を有しなくても、地震による被害が生じることはない。",
+      "judgement_span": "水抜き孔を有しなくても",
+      "error_span": "水抜き孔を有しなくても",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "重力式擁壁は、擁壁の自重により、背面からの土圧に抵抗するコンクリート構造物である。",
+      "judgement_span": "擁壁の自重により",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "工場跡地や埋立地などでは、重金属や揮発性有機化合物などによる土壌汚染が問題となることがある。",
+      "judgement_span": "工場跡地や埋立地",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -225,5 +225,6 @@
       "claim": "擁壁は高さにかかわらず、背面の排水が不良だと水圧が増大し、地震時や豪雨時に崩壊するおそれがある。そのため水抜き穴などの排水措置が必要です。",
       "source": "https://laws.e-gov.go.jp/law/336AC0000000191?occasion_date=20240401"
     }
-  ]
+  ],
+  "visuals": []
 }

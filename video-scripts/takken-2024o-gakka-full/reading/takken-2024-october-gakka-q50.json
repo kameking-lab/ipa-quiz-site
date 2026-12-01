@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ブレース構造は、骨組全てに用いることが多く、ラーメン構造など他の構造と併用することはないです。",
+      "say": "正解は3番。筋交いを入れるブレース構造は、ラーメン構造と組み合わせられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "ブレース、筋かい、は、ラーメン構造などの架構に部分的に組み込んで水平力に抵抗させる使い方が一般的であり、他の構造との併用も多い。併用しないとする3は、最も不適当。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、適当。",
+      "say": "1番は、柱と梁を強くつないだラーメン構造です。柱と梁の角が開きにくいようにつなぎ、地震などの横からの力を受け止めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、適当。",
+      "say": "2番は、柱と梁の四角い枠に斜めの部材を入れるブレース構造です。枠を三角形に分けると、横から押されても形が崩れにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ブレースを骨組みの全部に使い、ほかの構造と組み合わせないという説明です。ラーメンの枠のうち、一部だけに斜めの部材を入れる方法もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適当。",
+      "say": "4番は、壁と床で箱の形を作る壁式構造です。板状の壁と床で力を支え、原則として柱や梁で骨組みを作りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "併用しないとする3は、最も不適当。",
+      "say": "柱と梁のつなぎ方、斜め材、壁と床のうち、何で力を支えるかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,34 +181,56 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ラーメン構造は、柱を鉛直方向、梁を水平方向に配置し、接合部を強く固めた構造である。",
+      "judgement_span": "接合部を強く固めた構造",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ブレース構造は、柱や梁などで構成された四角形の対角線上に部材を入れた構造である。",
+      "judgement_span": "四角形の対角線上に部材",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ブレース構造は、骨組全てに用いることが多く、ラーメン構造など他の構造と併用することはない。",
-      "error_span": "ブレース構造は、骨組全てに用いることが多く、ラーメン構造など他の構造と併用することはない。",
+      "judgement_span": "他の構造と併用することはない",
+      "error_span": "他の構造と併用することはない",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "壁式構造は、板状の壁と床を箱形に組み、建物とする構造で、原則として、柱や梁は用いない。",
+      "judgement_span": "壁と床を箱形に組み",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "comparison",
+      "title": "建物の骨組みが力を支える方法",
+      "rows": [
+        [
+          "ラーメン",
+          "柱と梁を強く接合"
+        ],
+        [
+          "ブレース",
+          "枠に斜め材を入れる"
+        ],
+        [
+          "壁式",
+          "壁と床で箱を作る"
+        ]
+      ],
+      "caption": "ブレースとラーメンは組合せ可能"
     }
   ]
 }

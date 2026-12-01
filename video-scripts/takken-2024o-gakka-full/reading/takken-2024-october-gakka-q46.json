@@ -119,7 +119,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。証券化支援業務、買取型、において、機構による譲受けの対象となる住宅の購入に必要な資金の貸付けに係る金融機関の貸付債権には、当該住宅の購入に付随する当該住宅の改良に必要な資金は含まれないです。",
+      "say": "正解は1番。家を買うのに合わせて直す費用も、買取型の対象に含められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "証券化支援業務、買取型、で譲受けの対象となる貸付債権の資金使途には、住宅の建設・購入に付随する行為として政令で定めるものの資金が含まれる。住宅の購入に付随する改良資金もこれに含まれる。よって、含まれないとする1が誤り。",
+      "say": "1番は、家を買うと同時に改良する費用は買い取りの対象外だとしています。買取型では、購入に付随する改良に必要なお金の貸付債権も対象に含まれます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地震に対する安全性の向上を主たる目的とする住宅の改良資金の貸付けは、機構の直接融資業務である、13条1項。",
+      "say": "2番は、家を地震に強くする工事の資金です。地震に対する安全性を主に高める改良に、機構は資金を貸し付けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、機構は住宅融資保険法による住宅融資保険を引き受け、民間金融機関の住宅ローン供給を支援している、13条1項。",
+      "say": "3番は、民間の金融機関が貸した住宅ローンに保険を付ける仕組みです。返済されないときの金融機関の損失に備え、住宅ローンを供給しやすくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、建築物省エネ法の令和4年改正に伴い、住宅のエネルギー消費性能の向上を主たる目的とする改良資金の貸付けが機構の業務に加えられ、法令基準日時点で施行済みである、13条1項。",
+      "say": "4番は、住宅の省エネルギー性能を高める改良です。光熱に使うエネルギーを減らせる住宅にするための改良資金も、貸付けの対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "よって、含まれないとする1が誤り。",
+      "say": "機構は、住宅ローンの買取り、民間融資の保険、住宅を改良する資金の貸付けを扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,31 +185,31 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "証券化支援業務（買取型）において、機構による譲受けの対象となる住宅の購入に必要な資金の貸付けに係る金融機関の貸付債権には、当該住宅の購入に付随する当該住宅の改良に必要な資金は含まれない。",
-      "error_span": "証券化支援業務（買取型）において、機構による譲受けの対象となる住宅の購入に必要な資金の貸付けに係る金融機関の貸付債権には、当該住宅の購入に付随する当該住宅の改良に必要な資金は含まれない。",
+      "judgement_span": "当該住宅の改良に必要な資金",
+      "error_span": "当該住宅の改良に必要な資金",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "機構は、地震に対する安全性の向上を主たる目的とする住宅の改良に必要な資金の貸付けを業務として行っている。",
+      "judgement_span": "地震に対する安全性の向上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "機構は、民間金融機関による住宅資金の供給を支援するため、民間金融機関が貸し付けた住宅ローンについて、住宅融資保険を引き受けている。",
+      "judgement_span": "住宅融資保険を引き受け",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "機構は、住宅のエネルギー消費性能（建築物のエネルギー消費性能の向上等に関する法律第2 条第1 項第2 号に規定するエネルギー消費性能をいう。）の向上を主たる目的とする住宅の改良に必要な資金の貸付けを業務として行っている。",
+      "judgement_span": "エネルギー消費性能",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -220,5 +220,6 @@
       "claim": "証券化支援業務、買取型、で譲受けの対象となる貸付債権の資金使途には、住宅の建設・購入に付随する行為として政令で定めるものの資金が含まれる。住宅の購入に付随する改良資金もこれに含まれる。よって、含まれないとする1が誤り。",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000082?occasion_date=20240401"
     }
-  ]
+  ],
+  "visuals": []
 }

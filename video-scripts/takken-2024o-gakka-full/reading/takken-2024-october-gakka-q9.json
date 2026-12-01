@@ -115,21 +115,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。第三者が債務者との間で、債務者の債務につき併存的債務引受契約をした場合、債権者が第三者に承諾をした時点で、その効力が生ずるです。",
+      "say": "正解は2番。債務を一緒に負う契約を第三者と債務者が結ぶと、債権者の承諾で効力が生じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "併存的債務引受は、債務者と引受人となる者との契約によってもすることができる。この場合、債権者が引受人となる者に対して承諾をした時に効力を生じる、民法470条3項。よって選択肢2が正しい。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -137,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、免責的債務引受を債務者と引受人となる者との契約でする場合、債権者が引受人となる者に対して承諾をすることが必要である、民法472条3項。",
+      "say": "1番は、第三者に借金を移し、元の人を義務から外す契約です。貸した人から見ると、返す義務を負う相手が変わります。債務者と第三者が契約するなら、債権者の承諾が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +134,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、債務者と第三者が、両方で借金を負うと決めた場合です。貸した側の債権者が引受人に承諾を伝えると、契約の効力が生じます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、債権者と引受人となる者との契約による併存的債務引受は、債務者の承諾を要せず、契約により効力を生じる、民法470条2項。",
+      "say": "3番は、債権者と第三者が、債務を共同で負う契約をした場合です。元の債務者の義務は、それまでどおりです。元の債務者が承諾しなくても効力は生じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、賃借人は、賃貸人の承諾を得なければ賃借物を転貸することができない、民法612条1項。",
+      "say": "4番は、借りた物を他人に又貸しする話です。貸主にとって、誰が物を使うかは大切です。転貸には原則として貸主の承諾が要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "この場合、債権者が引受人となる者に対して承諾をした時に効力を生じる、民法470条3項。",
+      "say": "債務の引受けは、元の人の義務が残るかと、誰が合意したかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "第三者が債務者との間で、債務者の債務につき免責的債務引受契約をする場合、債権者の承諾は不要である。",
-      "error_span": "第三者が債務者との間で、債務者の債務につき免責的債務引受契約をする場合、債権者の承諾は不要である。",
+      "judgement_span": "免責的債務引受契約",
+      "error_span": "免責的債務引受契約",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "第三者が債務者との間で、債務者の債務につき併存的債務引受契約をした場合、債権者が第三者に承諾をした時点で、その効力が生ずる。",
+      "judgement_span": "債権者が第三者に承諾",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -197,17 +197,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "第三者が債権者との間で、債務者の債務につき併存的債務引受契約をした場合、債務者が第三者に承諾をした時点で、その効力が生ずる。",
-      "error_span": "第三者が債権者との間で、債務者の債務につき併存的債務引受契約をした場合、債務者が第三者に承諾をした時点で、その効力が生ずる。",
+      "judgement_span": "債務者が第三者に承諾",
+      "error_span": "債務者が第三者に承諾",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "賃借人が賃貸借契約の目的物を第三者に転貸する場合、賃貸人の承諾は不要である。",
-      "error_span": "賃借人が賃貸借契約の目的物を第三者に転貸する場合、賃貸人の承諾は不要である。",
-      "reason_mode": "brief",
+      "judgement_span": "賃貸人の承諾は不要",
+      "error_span": "賃貸人の承諾は不要",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -215,6 +215,36 @@
     {
       "claim": "併存的債務引受は、債務者と引受人となる者との契約によってもすることができる。この場合、債権者が引受人となる者に対して承諾をした時に効力を生じる、民法470条3項。よって選択肢2が正しい。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089?occasion_date=20240401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "09-reason",
+        "11-reason"
+      ],
+      "kind": "comparison",
+      "title": "債務引受けと承諾",
+      "rows": [
+        [
+          "免責的",
+          "元の債務者は義務を外れる"
+        ],
+        [
+          "併存的",
+          "元の債務者も義務を負う"
+        ],
+        [
+          "債務者と引受人の契約",
+          "債権者の承諾が必要"
+        ],
+        [
+          "併存的で債権者と引受人の契約",
+          "債務者の承諾は不要"
+        ]
+      ],
+      "caption": "債権者が契約に入っているかを確かめる"
     }
   ]
 }

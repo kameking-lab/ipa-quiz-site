@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。不動産の価格は、その不動産の効用が最高度に発揮される可能性に最も富む使用を前提として把握される価格を標準として形成されるが、これを適合の原則というです。",
+      "say": "正解は3番。最も価値が出る使い方を前提にするのは、最有効使用の原則です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "不動産の効用が最高度に発揮される可能性に最も富む使用、最有効使用、を前提として把握される価格を標準に価格が形成される、という原則は「最有効使用の原則」である、不動産鑑定評価基準総論第4章IV。「適合の原則」は、不動産の収益性・快適性が最高度に発揮されるためには、その不動産がその環境に適合していることが必要であるとする原則、同章IX。したがって肢3が誤り。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、同一需給圏の定義そのものである、不動産鑑定評価基準総論第6章第1節。",
+      "say": "1番は、別の物件で代わりになる範囲です。買い手が似た物件を選べる範囲では、互いの価格が影響します。この範囲を同一需給圏といいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、依頼目的に応じ、地域要因又は個別的要因について想定上の条件を設定する場合がある、不動産鑑定評価基準総論第5章第1節。",
+      "say": "2番は、評価を頼まれた目的に合わせ、地域や物件の条件を仮に決める話です。条件の設定が合理的であれば、想定した状態で価格を見積もる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、土地を一番活かす使い方を、適合の原則と呼んでいます。これは最有効使用の原則です。適合の原則は、周りの土地利用に合っているかを見る考え方です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、収益還元法の定義と、賃貸用不動産・賃貸以外の事業用不動産の価格を求める場合に特に有効である旨の記述、不動産鑑定評価基準総論第7章第1節IV、と一致する。",
+      "say": "4番は、将来のもうけを、今のお金の価値に直して合計する方法です。これが収益還元法です。賃貸ビルなど、収入を生む物件の評価に役立ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "「適合の原則」は、不動産の収益性・快適性が最高度に発揮されるためには、その不動産がその環境に適合していることが必要であるとする原則、同章IX。",
+      "say": "一番活かせる使い方が最有効使用、周囲との調和を見るのが適合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "同一需給圏とは、一般に対象不動産と代替関係が成立して、その価格の形成について相互に影響を及ぼすような関係にある他の不動産の存する圏域をいう。",
+      "judgement_span": "代替関係が成立",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "対象不動産について、依頼目的に応じ対象不動産に係る価格形成要因のうち地域要因又は個別的要因について想定上の条件を設定する場合がある。",
+      "judgement_span": "想定上の条件を設定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -197,18 +197,19 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "不動産の価格は、その不動産の効用が最高度に発揮される可能性に最も富む使用を前提として把握される価格を標準として形成されるが、これを適合の原則という。",
-      "error_span": "不動産の価格は、その不動産の効用が最高度に発揮される可能性に最も富む使用を前提として把握される価格を標準として形成されるが、これを適合の原則という。",
+      "judgement_span": "これを適合の原則という",
+      "error_span": "これを適合の原則という",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "収益還元法は、対象不動産が将来生み出すであろうと期待される純収益の現在価値の総和を求めることにより対象不動産の試算価格を求める手法であり、賃貸用不動産又は賃貸以外の事業の用に供する不動産の価格を求める場合に特に有効である。",
+      "judgement_span": "純収益の現在価値の総和",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
-  ]
+  ],
+  "visuals": []
 }

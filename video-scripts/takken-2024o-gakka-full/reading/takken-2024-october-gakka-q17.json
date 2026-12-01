@@ -121,21 +121,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。特定行政庁は、建築基準法の規定に違反した建築物、国、都道府県又は建築主事を置く市町村の建築物を除くです。",
+      "say": "正解は2番。緊急に仮の使用禁止などを命じる場合には、あらかじめ意見を出す手続を省けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "建築基準法9条7項により、特定行政庁は緊急の必要がある場合、通知書の交付等の手続、9条2項以下、によらずに、仮に使用禁止・使用制限の命令ができます。したがって2が誤りです。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -143,7 +132,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、建築基準法33条により、高さ20メートルを超える建築物には、周囲の状況により安全上支障がない場合を除き、有効に避雷設備を設けなければなりません。25メートルはこれに該当します。",
+      "say": "1番は、高さ25メートルの建物に雷を逃がす設備が必要という話です。高さ20メートルを超えるなら、周囲の状況から安全な場合を除き、避雷設備を設けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,10 +140,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、緊急に使用を禁止する場合でも事前通知が要るとしています。危険を急いで止めるため、仮の命令を出す場合には通常の事前手続を省けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、確認不要の特例、6条2項、は、防火地域及び準防火地域外での10㎡以内の増改築等に限られます。防火地域内の特殊建築物、共同住宅200㎡超、6条1項1号、の増築は、10㎡以内でも確認が必要です。",
+      "say": "3番は、防火地域の共同住宅を10平方メートル以内だけ増築する話です。小さい増築の確認を省けるのは、防火地域や準防火地域の外です。この場合は確認を受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、劇場、映画館、演芸場は類似の用途相互間とされています、建築基準法87条1項、同法施行令137条の18。そのため、この用途変更に確認は不要です。",
+      "say": "4番は、劇場から映画館への用途の変更です。法律上は似た用途の間の変更です。この場合、用途変更の建築確認は要りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "したがって2が誤りです。",
+      "say": "緊急時の仮の命令には、通常の事前手続を省ける例外があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "高さ25 m の建築物には、周囲の状況によって安全上支障がない場合を除き、有効に避雷設備を設けなければならない。",
+      "judgement_span": "高さ25 m",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -195,15 +195,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "特定行政庁は、建築基準法の規定に違反した建築物（国、都道府県又は建築主事を置く市町村の建築物を除く。）の所有者に対して、緊急の必要があり、仮に当該建築物の使用禁止又は使用制限の命令をする場合であっても、意見書の提出先等を記載した通知書の交付等の手続をとらなければならない。",
-      "error_span": "特定行政庁は、建築基準法の規定に違反した建築物（国、都道府県又は建築主事を置く市町村の建築物を除く。）の所有者に対して、緊急の必要があり、仮に当該建築物の使用禁止又は使用制限の命令をする場合であっても、意見書の提出先等を記載した通知書の交付等の手続をとらなければならない。",
+      "judgement_span": "緊急の必要があり",
+      "error_span": "緊急の必要があり",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "防火地域内に存在する共同住宅（その用途に供する部分の床面積の合計が300 m2）を増築する場合、その増築に係る部分の床面積の合計が10 m2 以内であっても、建築主事、建築副主事又は指定確認検査機関の確認を受ける必要がある。",
+      "judgement_span": "防火地域内に存在する共同住宅",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -211,7 +211,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "劇場の用途に供する建築物を映画館（その用途に供する部分の床面積の合計が500 m2）に用途変更する場合、建築主事、建築副主事又は指定確認検査機関の確認を受ける必要はない。",
+      "judgement_span": "劇場の用途に供する建築物を映画館",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
@@ -234,5 +234,6 @@
       "claim": "建築基準法9条7項により、特定行政庁は緊急の必要がある場合、通知書の交付等の手続、9条2項以下、によらずに、仮に使用禁止・使用制限の命令ができます。したがって2が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201?occasion_date=20240401"
     }
-  ]
+  ],
+  "visuals": []
 }
