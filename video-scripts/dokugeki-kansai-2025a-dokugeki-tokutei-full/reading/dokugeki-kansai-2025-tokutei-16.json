@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、氏名及び住所、ビー、5年間、シー、名称です。",
+      "say": "正解は1番。氏名と住所、5年間、交付した劇物の名称の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは確認するのは氏名及び住所。ビーは帳簿の保存期間は最終記載の日から5年間。シーは第12条の3第1号の記載は名称。",
+      "say": "1番は「氏名と住所、5年間、名称」でした。指定の品を交付する前には、受け取る人の氏名と住所を確認します。帳簿には確認した事項と、交付した劇物の名称や年月日を記録します。5年を数え始めるのは、最後に記載した日です。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "毒物及び劇物取締法第15条と規則第12条の3では、交付を受ける者の氏名、住所を確認し、劇物の名称などを帳簿に記録する。",
+      "say": "交付前に確認し、帳簿を記録し、その最後の記載日から5年間保存します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：氏名及び住所 ／ ｂ：５年間 ／ ｃ：名称及び数量",
-      "error_span": "ａ：氏名及び住所 ／ ｂ：５年間 ／ ｃ：名称及び数量",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：氏名及び住所 ／ ｂ：３年間 ／ ｃ：名称及び数量",
-      "error_span": "ａ：氏名及び住所 ／ ｂ：３年間 ／ ｃ：名称及び数量",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：氏名、年齢及び住所 ／ ｂ：５年間 ／ ｃ：名称及び数量",
-      "error_span": "ａ：氏名、年齢及び住所 ／ ｂ：５年間 ／ ｃ：名称及び数量",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -198,7 +198,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：氏名、年齢及び住所 ／ ｂ：３年間 ／ ｃ：名称",
-      "error_span": "ａ：氏名、年齢及び住所 ／ ｂ：３年間 ／ ｃ：名称",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -267,6 +267,28 @@
     {
       "claim": "ａは確認するのは「氏名及び住所」。ｂは帳簿の保存期間は最終記載の日から「5年間」。ｃは第12条の3第1号の記載は「名称」。",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "指定品を交付するときの記録",
+      "rows": [
+        [
+          "交付前",
+          "受け取る人の氏名と住所を確認"
+        ],
+        [
+          "帳簿",
+          "劇物の名称、年月日などを記録"
+        ],
+        [
+          "保存",
+          "最終記載日から5年間"
+        ]
+      ],
+      "caption": "5年の起点は最後に記載した日"
     }
   ]
 }

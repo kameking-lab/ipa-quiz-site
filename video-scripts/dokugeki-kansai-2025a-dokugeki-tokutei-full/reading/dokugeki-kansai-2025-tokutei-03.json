@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、正、ビー、正、シー、誤です。",
+      "say": "正解は1番。エーの輸入とビーの研究用途は正しく、シーの一律に譲り受けられないという記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは正、毒物または劇物の輸入業者は輸入できる。ビーは正、特定毒物研究者の用途は学術研究に限られる。シーは誤、一般販売業者も法のいう毒物劇物営業者に当たり、譲受けを一律禁止されていない。",
+      "say": "1番は「エーとビーが正しく、シーが誤り」でした。エーの輸入は、登録を受けた輸入業者についての規定です。ビーの特定毒物研究者には学術研究という用途の限りがあります。シーの一般販売業者も法でいう毒物劇物営業者に含まれ、譲受けを一律には禁じられません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "毒物及び劇物取締法第3条の2は、特定毒物の輸入、研究用途、譲渡、譲受けをそれぞれ規律する。",
+      "say": "特定毒物の規定では、誰が、どの行為を、どの目的でするかを区別します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -181,7 +181,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -197,7 +197,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -256,6 +256,28 @@
     {
       "claim": "ａは正（毒物または劇物の輸入業者は輸入できる）。ｂは正（特定毒物研究者の用途は学術研究に限られる）。ｃは誤（一般販売業者も法のいう毒物劇物営業者に当たり、譲受けを一律禁止されていない）。",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "特定毒物の取扱いで見る条件",
+      "rows": [
+        [
+          "輸入",
+          "登録された輸入業者の規定"
+        ],
+        [
+          "研究者の使用",
+          "学術研究に限る"
+        ],
+        [
+          "譲受け",
+          "一般販売業者も法上の営業者"
+        ]
+      ],
+      "caption": "行為とその主体を対応させる"
     }
   ]
 }
