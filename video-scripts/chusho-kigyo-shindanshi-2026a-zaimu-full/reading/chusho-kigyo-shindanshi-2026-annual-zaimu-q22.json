@@ -1,0 +1,215 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-zaimu-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/B1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026B.pdf"
+  },
+  "original": {
+    "prompt": "当社は有利子負債を保有しており、第15 期首の自己資本簿価は2,000 万円とさ れる。第15 期および第16 期の当期純利益はそれぞれ220 万円および232 万円と予 測され、両期とも配当は行わないものとされる。第17 期以降は残余利益の発生は 想定されない。残余利益モデルに基づいて評価した場合、第15 期首の株主価値と して、最も適切なものを下記の解答群から選べ。なお、資本コストは10 %であり、 現在価値の計算には以下の複利現価係数表を使用すること。 資本コストが10 %のときの 複利現価係数表 年 複利現価係数 1 0.91 2 0.83 〔解答群〕",
+    "conditions": [
+      "資本コストが10パーセントのとき、複利現価係数は1年が0.91、2年が0.83です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2,018 万円"
+      },
+      {
+        "label_official": "イ",
+        "text": "2,027 万円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2,028 万円"
+      },
+      {
+        "label_official": "エ",
+        "text": "2,030 万円"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "残余利益による株主価値。最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。残余利益による株主価値。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "当社は有利子負債を保有しており、第15 期首の自己資本簿価は2000 万円とされる。第15 期および第16 期の当期純利益はそれぞれ220 万円および232 万円と予測され、両期とも配当は行わないものとされる。第17 期以降は残余利益の発生は想定されない。残余利益モデルに基づいて評価した場合、第15 期首の株主価値として、最も適切なものを下記の解答群から選べ。なお、資本コストは10パーセントであり、 現在価値の計算には以下の複利現価係数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資本コストが10パーセントのとき、複利現価係数は1年が0.91、2年が0.83です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。2018 万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2027 万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。2028 万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。2030 万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "残余利益による株主価値。最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。2027 万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "第15期は、純利益220万円から期首簿価2000万円の10パーセントを引き、残余利益20万円です。配当がないので、第16期首の簿価は2220万円になります。第16期の純利益232万円から222万円を引くと、残余利益は10万円です。20万円に0.91、10万円に0.83を掛け、最初の簿価2000万円に加えると2026.5万円で、選択肢は2027万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "株主価値は、期首の自己資本簿価と将来の残余利益の現在価値を足して求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2,018 万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "2,027 万円",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2,028 万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2,030 万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
