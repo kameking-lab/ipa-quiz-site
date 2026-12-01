@@ -1,0 +1,320 @@
+{
+  "question_id": "kyoin-nagano-2024-annual-ippan-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/joho/documents/kyouyou07.pdf",
+    "answer_url": "https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/joho/documents/kyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "ケッペンの気候区分記号のうち、「Ｃｓ」の小文字の「ｓ」は何を意味しているか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "夏に乾燥する。"
+      },
+      {
+        "label_official": "2",
+        "text": "冬に乾燥する。"
+      },
+      {
+        "label_official": "3",
+        "text": "年間通して平均して雨が降る。"
+      },
+      {
+        "label_official": "4",
+        "text": "最暖月平均気温が22℃以上である。"
+      },
+      {
+        "label_official": "5",
+        "text": "最暖月平均気温が22℃以下である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ケッペンの気候区分について、当てはまるものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ケッペンの気候区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ケッペンの気候区分記号のうち、シー、エス、の小文字の、エス、は何を意味しているか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。夏に乾燥する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。冬に乾燥する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。年間通して平均して雨が降る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。最暖月平均気温が22度以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。最暖月平均気温が22度以下である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ケッペンの気候区分について、当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。夏に乾燥する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番では、夏に乾燥すると述べていました。シー、エス、のシーは温帯、エスは夏に乾燥する降水のパターンを表します。シー、エスは地中海性気候です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、冬に乾燥すると述べていました。冬に乾燥する降水のパターンはダブリューで表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番では、年間通して平均して雨が降ると述べていました。エフは明瞭な乾季がないことを示す記号であり、エスは夏の乾燥を示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、最暖月平均気温が22度以上であると述べていました。最暖月平均気温が22度以上であることを表す記号はエーで、エスは気温ではなく降水の特徴を示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番では、最暖月平均気温が22度以下であると述べていました。最暖月平均気温が22度未満であることなどはビーやシーの区分に関わり、エスは夏に乾燥することを示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シー、エスは地中海性気候です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "夏に乾燥する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "冬に乾燥する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "年間通して平均して雨が降る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "最暖月平均気温が22℃以上である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "最暖月平均気温が22℃以下である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Cs",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー、エス"
+    },
+    {
+      "literal": "s",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "°C",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "w",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "f",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "a",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.10",
+        "q13.15"
+      ],
+      "kind": "compare",
+      "title": "ケッペンの気候区分",
+      "rows": [
+        [
+          "判断のポイント",
+          "「Cs」のCは温帯、sは夏に乾燥する降水のパターンを表します。Csは地中海性気候です"
+        ],
+        [
+          "該当する選択肢",
+          "1番 夏に乾燥する"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "question_id": "kyoin-nagano-2024-annual-ippan-21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/joho/documents/kyouyou07.pdf",
+    "answer_url": "https://www.pref.nagano.lg.jp/kyoiku/koko/saiyo-nyuushi/joho/documents/kyouyoukaitou.pdf"
+  },
+  "original": {
+    "prompt": "なめらかな水平面上に静止している物体に、右向きに一定の力を加え続けたところ、5.0m/s²の一定の大きさの加速度で進んだ。力を加えてから10m進むまでの時間は何秒か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.0"
+      },
+      {
+        "label_official": "2",
+        "text": "2.0"
+      },
+      {
+        "label_official": "3",
+        "text": "3.0"
+      },
+      {
+        "label_official": "4",
+        "text": "4.0"
+      },
+      {
+        "label_official": "5",
+        "text": "5.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "静止から加速して10メートル進むまで、何秒かかりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。加速度と移動時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なめらかな水平面上に静止している物体に、右向きに一定の力を加え続けたところ、5.0メートル毎秒毎秒の一定の大きさの加速度で進んだ。力を加えてから10メートル進むまでの時間は何秒か。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "静止から加速して10メートル進むまで、何秒かかりますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2.0。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、2.0です。条件は静止状態から始まり、1秒ごとに速さが毎秒5メートル増えます。進む距離は10メートルです。時間をティー秒とすると、最後の速さは5かけるティーです。速さは一定の割合で増えるので、平均の速さはその半分です。平均の速さを時間に掛けると、距離は2.5かけるティーの2乗です。これが10なので、ティーの2乗は4。時間は正の2秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "時間は正の2秒です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m/s²",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒毎秒"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q21.10",
+      "kind": "calc",
+      "title": "加速度と移動時間",
+      "rows": [
+        [
+          "t秒後の速さ",
+          "5.0t m/s"
+        ],
+        [
+          "平均の速さ",
+          "2.5t m/s"
+        ],
+        [
+          "距離",
+          "2.5t² ＝ 10 m"
+        ],
+        [
+          "時間",
+          "t ＝ 2.0秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "初速度",
+          "0 m/s"
+        ],
+        [
+          "加速度",
+          "5.0 m/s²"
+        ],
+        [
+          "距離",
+          "10 m"
+        ]
+      ]
+    }
+  ]
+}
