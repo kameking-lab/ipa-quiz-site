@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。金網の目は、穴の内側の幅で表します。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "日本産業規格では、金属製網ふるいの目開きは、網目の内側の寸法で表します。1センチメートルの間の目の数をいう、という記述は誤りです。",
+      "say": "網目の大きさを、一センチメートルに入る目の数で表す、という記述です。日本産業規格でいう目開きは、隣り合う線の間の空いた幅です。目の数が同じでも、線が太ければ通れる粒は小さくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "網目の開きの寸法と、一定の長さに並ぶ目の数を区別します。",
+      "say": "粒が通れる大きさを表すのは、網目の数よりも穴そのものの寸法です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,16 +111,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、金属製網ふるいの網目の大きさを表す単位は、1 cmの間にある網目の数をいう。",
-      "error_span": "日本産業規格(JIS)によれば、金属製網ふるいの網目の大きさを表す単位は、1 cmの間にある網目の数をいう。",
+      "judgement_span": "1 cmの間にある網目の数",
+      "error_span": "1 cmの間にある網目の数",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、金属製網ふるいの網目の大きさを表す単位は、1 cmの間にある網目の数をいう。",
-      "error_span": "日本産業規格(JIS)によれば、金属製網ふるいの網目の大きさを表す単位は、1 cmの間にある網目の数をいう。",
+      "judgement_span": "1 cmの間にある網目の数",
+      "error_span": "1 cmの間にある網目の数",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -145,6 +145,23 @@
       "literal": "cm",
       "meaning": "数値の単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "金網の穴の見方",
+      "rows": [
+        [
+          "目開き",
+          "線から隣の線までの空いた幅"
+        ],
+        [
+          "目の数",
+          "一定の長さに入る穴の個数"
+        ]
+      ]
     }
   ]
 }

@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。幅は八十センチメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "労働安全衛生規則では、その通路の幅は80センチメートル以上です。40センチメートル以上という記述は、基準の数値が誤りです。",
+      "say": "機械と機械、または機械と別の設備の間の通路の幅を、四十センチメートル以上にする、という記述です。労働安全衛生規則第五百四十三条は、そこに設ける通路を八十センチメートル以上と定めています。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機械間や機械と設備の間の通路には、幅の基準があります。",
+      "say": "対象となる通路の位置と、必要な幅の両方を覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,16 +111,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "幅40 cm以上",
-      "error_span": "幅40 cm以上",
+      "judgement_span": "40 cm以上",
+      "error_span": "40 cm以上",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "幅40 cm以上",
-      "error_span": "幅40 cm以上",
+      "judgement_span": "40 cm以上",
+      "error_span": "40 cm以上",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -146,6 +146,23 @@
     {
       "claim": "機械間等の通路の幅の基準は労働安全衛生規則第543条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_543"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "機械の間に設ける通路",
+      "rows": [
+        [
+          "対象",
+          "機械同士・機械と別の設備の間"
+        ],
+        [
+          "幅",
+          "80 cm以上"
+        ]
+      ]
     }
   ]
 }

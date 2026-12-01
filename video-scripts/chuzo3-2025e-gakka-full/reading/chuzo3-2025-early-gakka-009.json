@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。機械が所定の位置に来たことを知らせます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "外部の機械が接触子を動かすと、スイッチの接点の状態が変わります。この変化によって、機械が所定の位置に達したことなどを検出できます。",
+      "say": "リミットスイッチは、外からの動きを接触子で受けて電気信号に変える、という記述です。接触子は相手の部品に触れる突起などです。押されると中の電気の通り道が切り替わり、部品がその位置に来たと分かります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "位置や変位を、機械の動きから電気信号に変換します。",
+      "say": "外の部品が押す動きと、内部の電気の切替えを結びつける装置です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "リミットスイッチの機能は、接触子で外部の変位を検出し、その情報を電気信号に変えることである。",
+      "judgement_span": "接触子で外部の変位を検出し、その情報を電気信号に変える",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "リミットスイッチの機能は、接触子で外部の変位を検出し、その情報を電気信号に変えることである。",
+      "judgement_span": "接触子で外部の変位を検出し、その情報を電気信号に変える",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -134,6 +134,28 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "動きを信号に変える",
+      "rows": [
+        [
+          "接触",
+          "部品が接触子を押す"
+        ],
+        [
+          "切替え",
+          "スイッチの接点が変わる"
+        ],
+        [
+          "信号",
+          "部品の到着を知らせる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

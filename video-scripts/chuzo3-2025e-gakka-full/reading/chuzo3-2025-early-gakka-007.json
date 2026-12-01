@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。長さと太さの関係が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "電気抵抗は、抵抗率に長さを掛け、断面積で割って求めます。設問は長さと断面積に対する比例、反比例が逆です。",
+      "say": "導体の抵抗は断面積に比例して、長さに反比例する、という記述です。抵抗は電流の流れにくさです。同じ材料なら、長くするほど流れにくくなります。断面積を広げると、電流が通れる道が広くなり、流れやすくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ材質なら、導体が長いほど抵抗は大きく、太いほど小さくなります。",
+      "say": "同じ材料では、長くなると抵抗は増え、断面が広くなると抵抗は減ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "導体の電気抵抗は、断面積に比例し、長さに反比例する。",
-      "error_span": "導体の電気抵抗は、断面積に比例し、長さに反比例する。",
+      "judgement_span": "断面積に比例し、長さに反比例",
+      "error_span": "断面積に比例し、長さに反比例",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "導体の電気抵抗は、断面積に比例し、長さに反比例する。",
-      "error_span": "導体の電気抵抗は、断面積に比例し、長さに反比例する。",
+      "judgement_span": "断面積に比例し、長さに反比例",
+      "error_span": "断面積に比例し、長さに反比例",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -140,6 +140,23 @@
     {
       "claim": "抵抗の式と比例関係は、長さ、断面積の比較に用いた。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-D03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "同じ材料の抵抗",
+      "rows": [
+        [
+          "長さを増やす",
+          "抵抗が増える"
+        ],
+        [
+          "断面積を増やす",
+          "抵抗が減る"
+        ]
+      ]
     }
   ]
 }
