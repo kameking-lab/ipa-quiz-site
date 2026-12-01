@@ -135,7 +135,7 @@
       "source_ref": [
         "choices[イ]"
       ],
-      "say": "正解はイです。接客の満足度が3店舗で同等か改善という記述。",
+      "say": "正解はイ。接客の満足度は、3店とも2022年より下がっていません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "価格の満足度は3店とも低下しています。",
+      "say": "アは、商品と価格の満足度が2店以上で上がったとしています。価格の目盛りを店ごとに比べると、3店とも下がっています。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "接客はエー店で同じ水準、ビー店とシー店で上昇しています。したがって、3店とも悪化していません。",
+      "say": "イは、接客の満足度が3店とも同じか改善したという記述です。エー店は同程度で、ビー店とシー店は上がっています。中心から遠いほど、満足度が高い表し方です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "シー店の店舗レイアウトとカフェスペースだけでなく、シー店の接客なども1ポイント以上上がっています。",
+      "say": "ウは、1ポイント以上上がったものを、シー店の店舗レイアウトとカフェスペースだけとしています。シー店の接客にも、1ポイント以上の上昇が読み取れます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レーダーチャートでは、同じ店舗と同じ評価項目について年度をそろえて比べます。",
+      "say": "満足度の図は、同じ店の同じ項目を探してから、2つの年の値を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "2024 年の「商品（種類・味）」と「価格」の満足度は 2022 年と比べて、２店舗以上で上昇している。",
       "error_span": "2024 年の「商品（種類・味）」と「価格」の満足度は 2022 年と比べて、２店舗以上で上昇している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "３店舗の満足度で 2022 年と比べて 2024 年に満足度が１ポイント以上上昇した項目は、Ｃ店の「店舗レイアウト」と「カフェスペース」である。",
       "error_span": "３店舗の満足度で 2022 年と比べて 2024 年に満足度が１ポイント以上上昇した項目は、Ｃ店の「店舗レイアウト」と「カフェスペース」である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -212,5 +212,33 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "接客の満足度の変化",
+      "rows": [
+        [
+          "A店",
+          "同程度"
+        ],
+        [
+          "B店",
+          "上昇"
+        ],
+        [
+          "C店",
+          "上昇"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jobpass/2025-late/q34.webp"
   ]
 }

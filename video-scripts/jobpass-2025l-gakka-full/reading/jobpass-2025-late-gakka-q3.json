@@ -111,7 +111,7 @@
       "source_ref": [
         "choices[イ]"
       ],
-      "say": "正解はイです。物流の効率化。",
+      "say": "正解はイ。自動運転に期待される、物流の効率化です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "車両の周囲を認識し判断する技術と、デジタル技術による業務や事業の変革を指すディーエックスは別の概念です。",
+      "say": "アは、車が人の代わりに判断する技術をディーエックスと呼んでいました。ディーエックスは、デジタル技術で仕事や事業の形を変えることです。車の判断には、周りの情報から進み方を決める技術が要ります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "自動運転は荷物を運ぶ業務にも活用でき、物流の効率化が期待されます。",
+      "say": "イは、物流の効率化でした。物流とは、荷物を目的地まで運ぶ仕組みです。運転を自動化できれば、運転手が足りない場面でも荷物を運びやすくなると期待されます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "2023年の改正道路交通法で制度が整えられたのは、一定の条件で運転者を必要としないレベル4の特定自動運行です。",
+      "say": "ウは、2023年にレベル1の公道走行が解禁されたとしています。改正道路交通法で制度が整ったのは、条件を限って運転者が不要になるレベル4の運行です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "技術の構成要素と、技術によって期待される効果を分けて考えます。",
+      "say": "自動運転を理解するときは、車がどう判断するかと、技術で何を改善できるかを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "レベル１",
       "error_span": "レベル１",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -190,6 +190,31 @@
     {
       "claim": "特定自動運行の制度",
       "source": "https://www.npa.go.jp/bureau/traffic/selfdriving/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "自動運転の用語と制度",
+      "rows": [
+        [
+          "車の判断",
+          "周囲の情報から進み方を決める"
+        ],
+        [
+          "物流の効率化",
+          "荷物を運ぶ仕事への活用"
+        ],
+        [
+          "2023年の制度",
+          "条件を限定したレベル4"
+        ]
+      ]
     }
   ]
 }

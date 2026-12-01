@@ -164,7 +164,7 @@
       "source_ref": [
         "choices[ア]"
       ],
-      "say": "正解はアです。記述1と2は誤り、3と4は正しい。",
+      "say": "正解はア。1と2が誤りで、3と4が正しい組み合わせです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "年下の相手にも話の趣旨を明確に伝えます。口数の少ない人には、答えやすい話題や質問で発言を促します。",
+      "say": "アは、年下には押しつけず趣旨を伝え、口数が少ない相手には質問で話しやすくすると判定しています。趣旨は、話す目的です。相手を尊重しながら目的をはっきりさせられます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "よく話す相手でも、本題を外れたときは要点を確認して話を戻します。",
+      "say": "イは、話が長い人には、本題を外れても聞き続ける判断でした。相手の話を受け止めた上で、要点を短く確かめて本題へ戻します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "初対面では相手にも話す機会を作り、互いに関心を持てる話題を探します。",
+      "say": "ウは、初対面の人に自分の関心を話し続ける方法を正しいとしました。相手にも話す機会をつくると、共通の話題を見つけやすくなります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相手に配慮しながら、会話の目的と双方向性を保ちます。",
+      "say": "会話では相手が話せる機会をつくりながら、何のために話しているかを明確にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤／正／誤／誤",
       "error_span": "誤／正／誤／誤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "正／正／誤／正",
       "error_span": "正／正／誤／正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -255,6 +255,35 @@
       "literal": "④",
       "meaning": "記述の番号",
       "reading": "記述4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "相手に合わせた話し方",
+      "rows": [
+        [
+          "初対面",
+          "互いに話す機会をつくる"
+        ],
+        [
+          "話が長い人",
+          "要点を拾い、本題に戻す"
+        ],
+        [
+          "年下",
+          "押しつけず目的を伝える"
+        ],
+        [
+          "口数が少ない人",
+          "答えやすい質問をする"
+        ]
+      ]
     }
   ]
 }

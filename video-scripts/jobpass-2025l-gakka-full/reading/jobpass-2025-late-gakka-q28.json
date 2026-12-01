@@ -177,7 +177,7 @@
       "source_ref": [
         "choices[ウ]"
       ],
-      "say": "正解はウです。記述1と4は正しい、2と3は誤り。",
+      "say": "正解はウ。共同記事からウェブへ案内する案と、投稿に割引を組み合わせる案が正しいです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "紙版を大幅に減らしても、読者が自然にウェブ版へ移るとは限りません。",
+      "say": "アは、紙版の配布を大きく減らす案を正しいとしています。紙を手に取る読者が、配布を減らしただけでウェブにも来るとは言えません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "自分の街で地元誌を配らなくすると、積み上げてきた地域での接点を失います。",
+      "say": "イは、自分の街で自社誌を配らない案を正しいとしています。地元で偶然手に取ってもらえるという、紙版の強みを失います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "紙版のタイアップ記事にキューアールコードを載せれば、偶然手に取った読者を双方のウェブサイトへ案内できます。提携店での投稿と割引を組み合わせる案も、来店とウェブでの拡散を結び付けます。",
+      "say": "ウは、紙の共同記事からコードでウェブに誘導し、提携店の投稿と割引を組み合わせる案です。紙で見つけた情報をウェブで読めます。店に来た人の投稿は、地元の情報を広めるきっかけになります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "既存の読者との接点を生かしながら、新しい来店や閲覧につなげます。",
+      "say": "紙で偶然見つける強みと、ウェブで情報を広げる強みを、同じ企画の中でつなげます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤／正／誤／正",
       "error_span": "誤／正／誤／正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "正／誤／正／誤",
       "error_span": "正／誤／正／誤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -293,6 +293,31 @@
       "literal": "SNS",
       "meaning": "設問にある略語",
       "reading": "エスエヌエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "紙とウェブをつなぐ",
+      "rows": [
+        [
+          "紙の共同記事",
+          "コードから両社のウェブサイトへ"
+        ],
+        [
+          "提携店",
+          "来店や投稿のきっかけをつくる"
+        ],
+        [
+          "ウェブ",
+          "情報を広げる"
+        ]
+      ]
     }
   ]
 }

@@ -164,7 +164,7 @@
       "source_ref": [
         "choices[イ]"
       ],
-      "say": "正解はイです。記述1と4は誤り、2と3は正しい。",
+      "say": "正解はイ。役割を曖昧にする話が誤りで、共通ルールと緊急時の事後報告が正しく、仲間を気にしない話が誤りです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "役割分担があれば、各自は責任範囲を理解して主体的に動けます。",
+      "say": "アは、役割を決めずに動けばよいと判定しました。分担が明確なら、自分が責任を持つ範囲が分かり、作業の抜けや重複も防げます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "仕事の進め方を共有すると活動がそろいます。緊急時に自分で判断したときも、速やかな事後報告でチームが状況を把握できます。",
+      "say": "イは、共通ルールを守り、緊急時に独断で対応したらすぐ報告するという判定です。進め方をそろえると迷いが減ります。あとで報告すれば、判断の理由と現在の状況を仲間が把握できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "共有を怠ると手戻りが生じます。互いの状況を知ることで必要な支援ができます。",
+      "say": "ウは、緊急時の事後報告を誤りとし、ほかの人の状況を気にしないのを正しいとしました。互いの状況を知らせ合うと、遅れたときに担当を補い合えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "役割を明確にし、他のメンバーの進み具合にも注意を払います。",
+      "say": "分担と共通のルールをそろえ、状況を知らせ合えば、各自が自分で判断しながら協力できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "正／誤／正／誤",
       "error_span": "正／誤／正／誤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "誤／正／誤／正",
       "error_span": "誤／正／誤／正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -255,6 +255,35 @@
       "literal": "④",
       "meaning": "記述の番号",
       "reading": "記述4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "チームでそろえる情報",
+      "rows": [
+        [
+          "役割",
+          "誰がどこまで担当するか"
+        ],
+        [
+          "ルール",
+          "作業をどう進めるか"
+        ],
+        [
+          "緊急時",
+          "自分で対応したらすぐ報告"
+        ],
+        [
+          "進捗",
+          "遅れや助けが必要な点を共有"
+        ]
+      ]
     }
   ]
 }
