@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。直径500ミリメートルの円板は、板の対角に寄せれば2枚取れます。",
       "transform_codes": [
         "label"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "円板の中心は板の縁から250ミリメートル離します。対角の隅に寄せると、中心の横と縦の差はどちらも400ミリメートルです。400の二乗と400の二乗の和の平方根を取ると、中心間は約566ミリメートルになります。",
+      "say": "900ミリメートル四方の板に、直径500ミリメートルの円板が2枚入るという記述でした。切り代は無視し、半径は250ミリメートルです。板の対角に寄せると、2つの中心は左右にも上下にも400ミリメートル離れます。真横や真上でなく、斜めの距離を求めます。三平方の定理で約566ミリメートルとなり、直径の500より大きいので重なりません。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -106,7 +106,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "中心間の距離が直径500ミリメートルを超えるので、2枚は重ならずに収まります。",
+      "say": "円板が重ならないのは、中心どうしの距離が直径以上離れているときです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "一辺が900mmの正方形の板材から直径500mmの円板を2枚取ることができる",
+      "judgement_span": "直径500mmの円板を2枚取る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s08"
@@ -125,8 +125,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "一辺が900mmの正方形の板材から直径500mmの円板を2枚取ることができる",
-      "error_span": "一辺が900mmの正方形の板材から直径500mmの円板を2枚取ることができる",
+      "judgement_span": "直径500mmの円板を2枚取る",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     }
@@ -146,6 +146,38 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08"
+      ],
+      "kind": "calc",
+      "title": "対角に置いた円板の中心間距離",
+      "rows": [
+        [
+          "半径",
+          "500 ÷ 2 ＝ 250 mm"
+        ],
+        [
+          "水平・鉛直の距離",
+          "900 − 250 − 250 ＝ 400 mm"
+        ],
+        [
+          "斜めの距離",
+          "√(400² ＋ 400²) ≈ 566 mm"
+        ],
+        [
+          "判定",
+          "566 mm ＞ 500 mm。2枚取れる"
+        ]
+      ],
+      "pinned_numbers": [
+        "板の一辺 900 mm",
+        "円板の直径 500 mm",
+        "切り代なし"
+      ]
     }
   ]
 }

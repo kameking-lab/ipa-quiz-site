@@ -76,7 +76,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。クランクプレスが動く距離は、偏心距離の2倍です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "クランクの偏心距離をアールとすると、上死点から下死点までの移動量は2かけるアールです。したがってストロークは偏心距離の2倍です。",
+      "say": "ストロークは偏心距離の2倍という記述でした。偏心距離は、回る軸の中心と、そこからずれた連結部の距離です。この距離をアールとします。連結部は上端で中心から上にアール、下端では下にアールです。上から下までを足すと、アールの2倍です。",
       "transform_codes": [
         "formula"
       ],
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "したがってストロークは偏心距離の2倍です。",
+      "say": "回転中心からのずれは半径分で、上端から下端までは直径分動きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
+      "judgement_span": "クランク軸の偏心距離の2倍",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
-      "error_span": "クランクプレスのストローク長さは、クランク軸の偏心距離の2倍である",
+      "judgement_span": "クランク軸の偏心距離の2倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -141,6 +141,32 @@
       "literal": "2r",
       "meaning": "半径または偏心距離",
       "reading": "2かけるアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "calc",
+      "title": "クランクの上下の移動距離",
+      "rows": [
+        [
+          "上端",
+          "中心から上に r"
+        ],
+        [
+          "下端",
+          "中心から下に r"
+        ],
+        [
+          "ストローク",
+          "r ＋ r ＝ 2r"
+        ]
+      ],
+      "pinned_numbers": [
+        "r：偏心距離"
+      ]
     }
   ]
 }

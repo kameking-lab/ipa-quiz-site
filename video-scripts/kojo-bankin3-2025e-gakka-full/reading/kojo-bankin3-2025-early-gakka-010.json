@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。この条件での円筒の展開長は307.72ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "外径100ミリメートルから板厚2ミリメートルを引くと、板厚中央の直径は98ミリメートルです。これに円周率3.14をかけると307.72ミリメートルです。",
+      "say": "外径100ミリメートル、板厚2ミリメートルで、展開長が314ミリメートルになるという記述でした。円周率は3.14です。板厚の中央は左右それぞれ外側から1ミリメートル内側にあります。中央の直径は100から2を引いて98ミリメートルです。98に3.14をかけて、307.72ミリメートルです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "展開長を求めるときは、外周ではなく板厚中央の円周を使います。",
+      "say": "円筒を平らに戻した長さは、板の厚さの中央を通る円の周りで考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,16 +121,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "板厚2mm、外径100mmの円筒曲げに要する展開寸法(L)は、314.0mmである",
-      "error_span": null,
+      "judgement_span": "展開寸法(L)は、314.0mm",
+      "error_span": "展開寸法(L)は、314.0mm",
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "板厚2mm、外径100mmの円筒曲げに要する展開寸法(L)は、314.0mmである",
-      "error_span": "板厚2mm、外径100mmの円筒曲げに要する展開寸法(L)は、314.0mmである",
+      "judgement_span": "展開寸法(L)は、314.0mm",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s08"
     }
@@ -160,6 +160,34 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08"
+      ],
+      "kind": "calc",
+      "title": "円筒を広げたときの長さ",
+      "rows": [
+        [
+          "板厚中央の直径",
+          "100 − 2 ＝ 98 mm"
+        ],
+        [
+          "円周",
+          "98 × 3.14 ＝ 307.72 mm"
+        ],
+        [
+          "314.0 mmとの差",
+          "外径の円周を求めた値"
+        ]
+      ],
+      "pinned_numbers": [
+        "外径 100 mm",
+        "板厚 2 mm",
+        "円周率 3.14"
+      ]
     }
   ]
 }
