@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。子宮体癌のリスクを低下させる。",
+      "say": "正解は、4番。子宮体癌のリスクを低下させる。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "低用量経口避妊薬は排卵抑制と内膜への作用を通じて子宮体癌リスクを下げる。",
+      "say": "4番の「子宮体癌のリスクを下げる」です。子宮体癌は、子宮の奥側にできるがんです。低用量経口避妊薬は、排卵や子宮の内膜に作用し、子宮体癌のリスクを下げます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。経口避妊薬は子宮内膜症の症状改善にも用いられ、増悪が原則ではありません。",
+      "say": "1番の「子宮内膜症を悪化させる」です。経口避妊薬は子宮内膜症の症状改善にも用いられ、増悪が原則ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。年齢や喫煙、血栓症リスクなど禁忌・慎重投与の評価が必要です。",
+      "say": "2番の「年齢制限がない」です。年齢や喫煙、血栓症リスクなど禁忌・慎重投与の評価が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。性感染症を防ぐバリア効果はなく、コンドームなどが必要です。",
+      "say": "3番の「性感染症を予防する」です。性感染症を防ぐバリア効果はなく、コンドームなどが必要です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "避妊効果だけでなく、疾患によって異なる利益とリスクを伝えます。",
+      "say": "経口避妊薬のがんのリスクへの影響と、性感染症予防は別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,6 +187,29 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "経口避妊薬の影響",
+      "rows": [
+        [
+          "子宮体癌",
+          "リスクを下げる"
+        ],
+        [
+          "性感染症",
+          "薬そのものに予防効果はない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

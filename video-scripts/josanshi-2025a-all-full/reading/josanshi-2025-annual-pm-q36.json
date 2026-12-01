@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番と4番。3番は、母の氏名。4番は、単胎・多胎の別。",
+      "say": "正解は、3番と4番。3番は、母の氏名。4番は、単胎・多胎の別。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "死胎検案書には母の氏名や単胎・多胎の別を記載します。",
+      "say": "死胎検案書は、死亡して生まれた児を検案して作る書類です。所定の欄に、母の氏名と、単胎か多胎かを記載します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。子の頭囲は死胎検案書の所定の記載項目ではありません。",
+      "say": "1番の「子の頭囲」です。子の頭囲は死胎検案書の所定の記載項目ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。母の氏名は届出・確認に必要な記載項目です。",
+      "say": "3番の「母の氏名」です。母の氏名は届出・確認に必要な記載項目です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。単胎か多胎かを記載する欄があります。",
+      "say": "4番の「単胎と多胎の別」です。単胎か多胎かを記載する欄があります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。子の父母との続き柄は出生届等と混同した項目です。",
+      "say": "5番の「父母との続き柄」です。子の父母との続き柄は出生届等と混同した項目です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "書類の記載欄は、母の情報、妊娠の状態、死産の所見に分けて確認します。",
+      "say": "死胎検案書の記載項目は、出生届の項目と分けて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -225,6 +225,30 @@
       "error_span": "子の父母との続き柄",
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "死胎検案書の記載例",
+      "rows": [
+        [
+          "母の情報",
+          "母の氏名"
+        ],
+        [
+          "妊娠・出生の情報",
+          "単胎か多胎か"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。膀胱瘤。",
+      "say": "正解は、3番。膀胱瘤。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "膀胱は腟の前側にあります。この図では膀胱が腟前壁と一緒に下がって膨らんでいるため、膀胱瘤と判断できます。",
+      "say": "3番の「膀胱瘤」です。膀胱は尿をためる袋で、腟より前にあります。腟の前の壁と一緒に下がって膨らむ状態を、膀胱瘤と呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。子宮脱なら子宮そのものが腟口から脱出します。図では子宮はその位置にない。",
+      "say": "1番の「子宮脱」です。子宮脱なら子宮そのものが腟口から脱出します。図では子宮はその位置にない。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。直腸瘤は腟後壁側に直腸が膨隆する状態で、図の前壁側の突出と異なります。",
+      "say": "2番の「直腸瘤」です。直腸瘤は腟後壁側に直腸が膨隆する状態で、図の前壁側の突出と異なります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。子宮下垂は子宮全体が正常より下降する状態だが、図の主な突出臓器は膀胱です。",
+      "say": "4番の「子宮下垂」です。子宮下垂は子宮全体が正常より下降する状態だが、図の主な突出臓器は膀胱です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "骨盤臓器脱は、腟のどの側から、どの臓器が下がるかで区別します。",
+      "say": "腟のどの位置が膨らんでいるかを、臓器の位置と照らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -226,6 +226,29 @@
     {
       "claim": "膀胱は腟の前側にあります。この図では膀胱が腟前壁と一緒に下がって膨らんでいるため、膀胱瘤と判断できます。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04b_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "腟の周りにある臓器",
+      "rows": [
+        [
+          "前側",
+          "膀胱・前壁側の膨らみが膀胱瘤"
+        ],
+        [
+          "後ろ側",
+          "直腸"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

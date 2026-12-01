@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番と4番。1番は、疲れやすい。4番は、汗をかきやすい。",
+      "say": "正解は、1番と4番。1番は、疲れやすい。4番は、汗をかきやすい。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "簡略更年期指数には、疲れやすい、汗をかきやすい、などの項目があります。",
+      "say": "簡略更年期指数は、更年期の症状の程度を点数で評価します。この設問で評価項目になるのは、疲れやすさと汗をかきやすいことです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。疲れやすさは簡略更年期指数の評価項目に含まれる。",
+      "say": "1番の「疲れやすい」です。疲れやすさは簡略更年期指数の評価項目に含まれる。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。頻尿はこの10項目の評価項目に含まれない。",
+      "say": "2番の「頻尿」です。頻尿はこの10項目の評価項目に含まれない。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。汗をかきやすいことは評価項目に含まれる。",
+      "say": "4番の「汗をかきやすい」です。汗をかきやすいことは評価項目に含まれる。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。性交障害はこの10項目の評価項目に含まれない。",
+      "say": "5番の「性交障害」です。性交障害はこの10項目の評価項目に含まれない。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "更年期の症状を評価するには、尺度に含まれる項目を確かめます。",
+      "say": "更年期の症状があることと、簡略更年期指数の項目に入ることは区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -227,6 +227,30 @@
       "error_span": "性交障害がある",
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "簡略更年期指数の項目例",
+      "rows": [
+        [
+          "全身の症状",
+          "疲れやすい"
+        ],
+        [
+          "体温に関わる症状",
+          "汗をかきやすい"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

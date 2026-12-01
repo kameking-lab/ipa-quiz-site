@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。20から24歳。",
+      "say": "正解は、2番。20から24歳。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーの実線は2000年頃に約20、2023年に約11と4曲線中最も高く、20から24歳の推移に対応します。",
+      "say": "2番の「20歳から24歳」です。女子人口千対とは、女性千人当たりの数です。エーの線は2000年ごろに約20、2023年に約11で、示された中で最も上にあります。この推移は20歳から24歳の年齢層に対応します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。20歳未満は図の最高線ほど高い中絶実施率ではなく、年次推移も異なる。",
+      "say": "1番の「20歳未満」です。20歳未満は図の最高線ほど高い中絶実施率ではなく、年次推移も異なる。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。30から34歳の実施率はエーの最高線より低い曲線に対応します。",
+      "say": "3番の「30歳から34歳」です。30から34歳の実施率はエーの最高線より低い曲線に対応します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。40から44歳は示された年齢階級の中でも低率で、エーの曲線とは一致しません。",
+      "say": "4番の「40歳から44歳」です。40から44歳は示された年齢階級の中でも低率で、エーの曲線とは一致しません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "グラフの率は各年齢階級の女性人口千人を基準にした値です。",
+      "say": "年齢別の実施率は、千人当たりの値として、線の高さと年ごとの変化を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -250,6 +250,33 @@
     {
       "claim": "Aの実線は2000年頃に約20、2023年に約11と4曲線中最も高く、20～24歳の推移に対応します。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "曲線Aの実施率の推移",
+      "rows": [
+        [
+          "単位",
+          "女子人口1,000人当たり"
+        ],
+        [
+          "2000年ごろ",
+          "約20"
+        ],
+        [
+          "2023年",
+          "約11"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

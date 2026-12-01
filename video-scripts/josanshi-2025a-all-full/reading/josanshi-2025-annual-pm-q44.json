@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。貧血。",
+      "say": "正解は、1番。貧血。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "妊娠18週のヘモグロビン10.4グラム毎デシリットルと倦怠感は妊娠貧血に合致します。",
+      "say": "1番の「貧血」です。この人は妊娠18週で、体がだるく、ヘモグロビンが1デシリットル当たり10.4グラムです。ヘモグロビンは酸素を運ぶ成分で、この値は妊娠中の貧血に当たります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。頸管長35ミリメートルで切迫流産を示す症状もない。",
+      "say": "2番の「切迫流産」です。頸管長35ミリメートルで切迫流産を示す症状もない。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。随時血糖92ミリグラム毎デシリットルだけで妊娠糖尿病とはいえない。",
+      "say": "3番の「妊娠糖尿病」です。随時血糖92ミリグラム毎デシリットルだけで妊娠糖尿病とはいえない。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。血圧132対80ミリメートル水銀柱は妊娠高血圧症候群の診断基準を満たさない。",
+      "say": "4番の「妊娠高血圧症候群」です。血圧132対80ミリメートル水銀柱は妊娠高血圧症候群の診断基準を満たさない。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "倦怠感を自覚している妊婦では、身体所見と血液検査を組み合わせます。",
+      "say": "妊娠中のだるさは、赤血球が酸素を運ぶ力を示す検査値と合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -269,6 +269,33 @@
       "literal": "A",
       "meaning": "エー",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "妊娠中のだるさを調べる",
+      "rows": [
+        [
+          "妊娠週数",
+          "18週"
+        ],
+        [
+          "ヘモグロビン",
+          "10.4 g/dL"
+        ],
+        [
+          "判断",
+          "貧血の所見"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

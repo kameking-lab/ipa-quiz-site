@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。児の出生から1歳2か月に達する日の前までの間で取得できる。",
+      "say": "正解は、4番。児の出生から1歳2か月に達する日の前までの間で取得できる。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "非正規雇用でも要件を満たせば育児休業を利用でき、夫婦で取得する場合にはパパ・ママ育休プラスがあります。",
+      "say": "4番の「出生から1歳2か月に達する前までに取得できる」です。パパ・ママ育休プラスは、夫婦ともに育児休業を取るとき、条件を満たせば取得できる期間を広げる仕組みです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。育児休業は正規雇用者だけに限定されない。",
+      "say": "1番の「正規雇用だけが対象」です。育児休業は正規雇用者だけに限定されない。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。父母がともに取得できる制度で、エーさんの取得はビーさんの取得を妨げない。",
+      "say": "2番の「エーさんが取るとビーさんは取れない」です。父母がともに取得できる制度で、エーさんの取得はビーさんの取得を妨げない。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。原則として事業主への申出が必要です。",
+      "say": "3番の「事業主への申し出は不要」です。原則として事業主への申出が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "雇用形態の名称だけで判断せず、本人が満たす取得要件と夫婦の予定を確認します。",
+      "say": "両親が育児休業を取る場合には、対象になる期間が延びる制度があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -229,6 +229,29 @@
     {
       "claim": "非正規雇用でも要件を満たせば育児休業を利用でき、夫婦で取得する場合にはパパ・ママ育休プラスがあります。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/koyou_roudou/koyoukintou/ryouritsu/ikuji/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "パパ・ママ育休プラス",
+      "rows": [
+        [
+          "対象の考え方",
+          "両親が条件を満たして育休を取得"
+        ],
+        [
+          "取得できる期間",
+          "子が1歳2か月に達する前まで"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

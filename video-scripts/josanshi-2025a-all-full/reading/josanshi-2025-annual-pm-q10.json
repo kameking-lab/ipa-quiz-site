@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。妊娠12週未満。",
+      "say": "正解は、1番。妊娠12週未満。",
       "transform_codes": [
         "format"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "主要器官が形成される妊娠初期に薬剤による形態異常の危険が最も高い。",
+      "say": "1番の「妊娠12週未満」です。催奇形性とは、胎児の体の形に異常を引き起こす性質です。選択肢の中では、主要な臓器が作られる妊娠12週未満が最も影響を受けやすい時期です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。12から16週は主要器官の形成が進んだ後で、最も高い時期ではありません。",
+      "say": "2番の「妊娠12週以上16週未満」です。12から16週は主要器官の形成が進んだ後で、最も高い時期ではありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。16から20週は初期の器官形成期を過ぎている。",
+      "say": "3番の「妊娠16週以上20週未満」です。16から20週は初期の器官形成期を過ぎている。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。20から24週も初期の器官形成期を過ぎている。",
+      "say": "4番の「妊娠20週以上24週未満」です。20から24週も初期の器官形成期を過ぎている。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬の影響の現れ方は、その時期に胎児のどの器官が発達しているかで変わります。",
+      "say": "薬で体の形に異常が起こるリスクは、主要な器官を作る妊娠初期に高くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -203,6 +203,29 @@
       "literal": "～",
       "meaning": "数量の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "timeline",
+      "title": "体の形ができる時期",
+      "rows": [
+        [
+          "妊娠12週未満",
+          "主要な器官を作る時期を含む"
+        ],
+        [
+          "判断",
+          "この範囲では薬の形態への影響に注意"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
