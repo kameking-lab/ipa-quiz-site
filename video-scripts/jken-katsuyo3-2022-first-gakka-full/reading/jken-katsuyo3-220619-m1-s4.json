@@ -1,0 +1,640 @@
+{
+  "question_id": "jken-katsuyo3-220619-m1-s4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk03.pdf",
+    "answer_url": "https://jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk03.pdf"
+  },
+  "original": {
+    "prompt": "問題1の解答欄(4)に答えてください。",
+    "conditions": [
+      "```text\n問題１    次の情報の表現形式に関する記述を読み，各設問に答えよ。",
+      "情報やデータの表現形式として，アナログとディジタルがある。コンピュータで取\n  り扱うのはディジタル化されたデータである。",
+      "＜設問１＞    次のアナログとディジタルに関する記述中の               (1)   に入れるべき適切\n  な字句を解答群から選べ。",
+      "アナログは，電気回路の電圧や電流などの強弱を，連続量で表したものである。ディ\n  ジタルは，電気信号の ON/OFF の動作を基本として，0 と 1 の組み合わせで表現したも\n  のである（図１）。",
+      "アナログ信号         ディジタル信号",
+      "図１    アナログとディジタル",
+      "次の手順 1 と手順 2 により，アナログ信号を，コンピュータで扱えるディジタル信\n  号に変換することができる。\n  手順１： 一定間隔でアナログ信号の値を読み取る。\n  手順２： 一定範囲の数値(今回は 0～15)に整数値化する。\n  手順３： 手順２の整数値を ON/OFF の数値(4 桁の 2 進数)に変換する。\n      手順３の 2 進数を⓪～⑤まで順に並べたものがディジタル信号となる。",
+      "例えば，図２の場合は表のようになる。",
+      "アナログ信号",
+      "7                 5",
+      "⓪    ①    ②   ③   ④   ⑤\n                        図２   アナログ信号",
+      "表   変換後\n                    読み取り位置                   手順２の数値                     手順３の 2 進数\n                      ⓪                              7                     0111\n                      ①                              14                    (1)\n                      ②                              10                    1010\n                      ③                              11                    (2)\n                      ④                              5                     (3)\n                      ⑤                              8                     (4)\n          (1) ～ (4) の解答群\n           ア．0100           イ．0101                         ウ．1000            エ．1001\n           オ．1011           カ．1100                         キ．1101            ク．1110",
+      "また，ディジタル信号をアナログ信号に変換するには，逆の手順をふめばよい。\n          手順 1   ディジタル信号(ON/OFF の数値)を，4 桁ずつの 2 進数として整数に変換する。\n          手順 2   各整数値を線が曲線になるよう補間して結び，連続量の信号にする。\n           例えば，図３の場合，次のようになる。",
+      "ディジタル信号            1010         0110          1101     1110   1000     0100\n                                 ⓪               ①          ②        ③      ④        ⑤",
+      "(6)\n                                                                        アナログ信号\n                           10                                   8",
+      "(5)",
+      "⓪          ①         ②    ③         ④   ⑤\n                       図３       ディジタル信号からアナログ信号へ変換の例",
+      "(5) ，(6) の解答群\n           ア．5              イ．6                            ウ．13              エ．14",
+      "＜設問２＞      ディジタル信号の特徴を解答群から選べ。",
+      "(7) の解答群\n           ア．経年劣化しない\n           イ．コピーの繰返しにより劣化する\n           ウ．雑音の影響を受けやすい"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0100"
+      },
+      {
+        "label_official": "イ",
+        "text": "0101"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1000"
+      },
+      {
+        "label_official": "エ",
+        "text": "1001"
+      },
+      {
+        "label_official": "オ",
+        "text": "1011"
+      },
+      {
+        "label_official": "カ",
+        "text": "1100"
+      },
+      {
+        "label_official": "キ",
+        "text": "1101"
+      },
+      {
+        "label_official": "ク",
+        "text": "1110"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "問題1の解答欄(4)に答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の4。情報表現と処理手順。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄、4、に答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "text。問題1次の情報の表現形式に関する記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "情報やデータの表現形式として、アナログとディジタルがある。コンピュータで取。り扱うのはディジタル化されたデータである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "より小さい設問1より大きい次のアナログとディジタルに関する記述中の空欄1に入れるべき適切。な字句を解答群から選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "アナログは、電気回路の電圧や電流などの強弱を、連続量で表したものである。ディ。ジタルは、電気信号のオンとオフの動作を基本として、0と1の組み合わせで表現したも。のである、図1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "アナログ信号ディジタル信号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "図1アナログとディジタル。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "次の手順1と手順2により、アナログ信号を、コンピュータで扱えるディジタル信。号に変換することができる。。手順1、一定間隔でアナログ信号の値を読み取る。。手順2、一定範囲の数値、今回は0から15、に整数値化する。。手順3、手順2の整数値をオンとオフの数値、4桁の2進数、に変換する。。手順3の2進数を0から空欄5まで順に並べたものがディジタル信号となる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "例えば、図2の場合は表のようになる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "アナログ信号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "75。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "0空欄1空欄2空欄3空欄4空欄5。図2アナログ信号。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "表変換後。読み取り位置手順2の数値手順3の2進数。070111。空欄114空欄1。空欄2101010。空欄311空欄2。空欄45空欄3。空欄58空欄4。空欄1から空欄4の解答群。ア.0100イ.0101ウ.1000エ.1001。オ.1011カ.1100キ.1101ク.1110。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "また、ディジタル信号をアナログ信号に変換するには、逆の手順をふめばよい。。手順1ディジタル信号、オンとオフの数値、を、4桁ずつの2進数として整数に変換する。。手順2各整数値を線が曲線になるよう補間して結び、連続量の信号にする。。例えば、図3の場合、次のようになる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "ディジタル信号101001101101111010000100。0空欄1空欄2空欄3空欄4空欄5。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "空欄6。アナログ信号。108。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "空欄5。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-17",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "0空欄1空欄2空欄3空欄4空欄5。図3ディジタル信号からアナログ信号へ変換の例。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-18",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "空欄5、空欄6の解答群。ア.5イ.6ウ.13エ.14。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-19",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "より小さい設問2より大きいディジタル信号の特徴を解答群から選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-20",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "空欄7の解答群。ア.経年劣化しない。イ.コピーの繰返しにより劣化する。ウ.雑音の影響を受けやすい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "アナログ信号の量子化と2進数の対応表、及び2進数からアナログ信号に戻す例の図。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。0100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。0101。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1000。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1001。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。1011。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。1100。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。1101。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。1110。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄、4、に答えてください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、1000です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1000、という内容でした。2進数は、0と1の2種類で数を表す方法です。条件を整理します。4桁。表の空欄5に示された値8では、最上位の8の位だけが1になる。4桁の2進数で1000となる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0100、という内容でした。0100は十進数の4を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、0101、という内容でした。0101は十進数の5を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、1001、という内容でした。1001は十進数の9を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、1011、という内容でした。1011は十進数の11を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、1100、という内容でした。1100は十進数の12を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "カ"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは、1101、という内容でした。1101は十進数の13を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "キ"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "クは、1110、という内容でした。1110は十進数の14を表す。問題の該当する読み取り位置は8です。",
+      "transform_codes": [],
+      "choice_label": "ク"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "4桁の2進数で1000となる。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "1000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0101",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1001",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "1011",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "1100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "incorrect",
+      "judgement_span": "1101",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-7"
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "incorrect",
+      "judgement_span": "1110",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    },
+    {
+      "literal": "ON",
+      "meaning": "英字の読み",
+      "reading": "オン"
+    },
+    {
+      "literal": "OFF",
+      "meaning": "英字の読み",
+      "reading": "オフ"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄5"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": ":",
+      "meaning": "表記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "①",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "②",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "③",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "④",
+      "meaning": "式または設問内の記号",
+      "reading": "空欄4"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jken-katsuyo3/220619-m1-p04.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "アナログ信号の量子化と2進数の対応表、及び2進数からアナログ信号に戻す例の図"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "情報表現と処理手順",
+      "rows": [
+        [
+          "計算1",
+          "表の⑤に示された値8では、最上位の8の位だけが1になる"
+        ],
+        [
+          "計算2",
+          "4桁の2進数で1000となる"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "条件1",
+          "4 桁"
+        ]
+      ]
+    }
+  ]
+}

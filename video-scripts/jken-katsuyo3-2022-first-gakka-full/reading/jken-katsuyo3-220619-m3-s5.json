@@ -1,0 +1,456 @@
+{
+  "question_id": "jken-katsuyo3-220619-m3-s5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk03.pdf",
+    "answer_url": "https://jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk03.pdf"
+  },
+  "original": {
+    "prompt": "問題3の解答欄(5)に答えてください。",
+    "conditions": [
+      "```text\n問題３    次のコンピュータネットワークに関する記述を読み，各設問に答えよ。",
+      "複数のコンピュータで構築するネットワークでは，各コンピュータの役割分担の仕\n  方で複数のネットワーク形態があり，WAN と LAN のどちらでも利用されている。\n      また，LAN において複数のコンピュータを接続するための装置も役割により複数種\n  類に分けられる。",
+      "＜設問１＞        次のネットワークの形態に関する記述中の                     (1)    に入れるべき適切な\n  字句を解答群から選べ。",
+      "(1)    ／      (2)   型は，プリンタ共有やファイル共有，メールサービスなど\n  ネットワークの様々なサービスを提供する                         (2)   と，そのサービスを利用する\n      (1)     というように，コンピュータに役割分担をさせている構成である。これに\n  対して，役割分担は行わず，コンピュータ同士が対等でどちらの役割も行う構成になっ\n  ているのが         (3)     型である。",
+      "(1) ～ (3) の解答群\n      ア．クライアント                   イ．サーバ              ウ．ピアツーピア\n      エ．ブラウザ                     オ．メーラ",
+      "＜設問２＞        次のコンピュータの接続に関する記述中の                     (1)    に入れるべき適切な\n  字句を解答群から選べ。",
+      "会社内などで LAN を構築する場合，複数のパソコンをまとめる装置として図１のよ\n  うな装置が使用される。装置１は                      (4)   と呼ばれ，1 台の PC から送信されたデー\n  タは，他のすべての PC や LAN に送られる。これに対して装置２は                            (5)   と呼ばれ，\n      (6)     を判断して，特定の PC だけにデータを送ることができる。この                          (6)   は，\n  48 ビットの 2 進数で表された固有のアドレスで，パソコン製造時に ROM に記録される。",
+      "LAN                             LAN",
+      "装置１                             装置２\n       送信された\n       データの流れ\n                            PC   PC    PC                   PC    PC   PC",
+      "図１    LAN 接続装置(1)",
+      "また，図１の有線 LAN ケーブルを用いる以外にも，図２のようにパソコンから無線",
+      "を利用して      (7)   と呼ばれる基地局（装置３）経由で LAN を構築する形態もある。",
+      "図２   LAN 接続装置(2)",
+      "(4) ，(5) の解答群\n          ア．スイッチングハブ          イ．モデム           ウ．リピータハブ",
+      "(6) の解答群\n          ア．IP アドレス           イ．MAC アドレス      ウ．ポート番号",
+      "(7) の解答群\n          ア．アクセスポイント          イ．スプリッタ         ウ．ターミネータ"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "スイッチングハブ"
+      },
+      {
+        "label_official": "イ",
+        "text": "モデム"
+      },
+      {
+        "label_official": "ウ",
+        "text": "リピータハブ"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "問題3の解答欄(5)に答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3の5。インターネットの基礎。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄、5、に答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "text。問題3次のコンピュータネットワークに関する記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "複数のコンピュータで構築するネットワークでは、各コンピュータの役割分担の仕。方で複数のネットワーク形態があり、ダブリューエーエヌとエルエーエヌのどちらでも利用されている。。また、エルエーエヌにおいて複数のコンピュータを接続するための装置も役割により複数種。類に分けられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "より小さい設問1より大きい次のネットワークの形態に関する記述中の空欄1に入れるべき適切な。字句を解答群から選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "空欄1と空欄2型は、プリンタ共有やファイル共有、メールサービスなど。ネットワークの様々なサービスを提供する空欄2と、そのサービスを利用する。空欄1というように、コンピュータに役割分担をさせている構成である。これに。対して、役割分担は行わず、コンピュータ同士が対等でどちらの役割も行う構成になっ。ているのが空欄3型である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "空欄1から空欄3の解答群。ア.クライアントイ.サーバウ.ピアツーピア。エ.ブラウザオ.メーラ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "より小さい設問2より大きい次のコンピュータの接続に関する記述中の空欄1に入れるべき適切な。字句を解答群から選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "会社内などでエルエーエヌを構築する場合、複数のパソコンをまとめる装置として図1のよ。うな装置が使用される。装置1は空欄4と呼ばれ、1台のピーシーから送信されたデー。タは、他のすべてのピーシーやエルエーエヌに送られる。これに対して装置2は空欄5と呼ばれ。空欄6を判断して、特定のピーシーだけにデータを送ることができる。この空欄6は。48ビットの2進数で表された固有のアドレスで、パソコン製造時にアールオーエムに記録される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "エルエーエヌエルエーエヌ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "装置1装置2。送信された。データの流れ。ピーシーピーシーピーシーピーシーピーシーピーシー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "図1エルエーエヌ接続装置、1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "また、図1の有線エルエーエヌケーブルを用いる以外にも、図2のようにパソコンから無線。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "を利用して空欄7と呼ばれる基地局、装置3、経由でエルエーエヌを構築する形態もある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "図2エルエーエヌ接続装置、2。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "空欄4、空欄5の解答群。ア.スイッチングハブイ.モデムウ.リピータハブ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "空欄6の解答群。ア.アイピーアドレスイ.エムエーシーアドレスウ.ポート番号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "空欄7の解答群。ア.アクセスポイントイ.スプリッタウ.ターミネータ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "端末同士を有線でつなぐ場合の機器の図。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。スイッチングハブ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。モデム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。リピータハブ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄、5、に答えてください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア、スイッチングハブです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、スイッチングハブ、という内容でした。スイッチングハブは宛先エムエーシーアドレスに基づいてフレームの転送先を選択する。学習済みの宛先なら対応するポートへ送る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、モデム、という内容でした。モデムは回線に適した信号へ変調し、受信した信号を復調する機器です。この欄に入るのはスイッチングハブです。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、リピータハブ、という内容でした。リピータハブは受信した信号をほかのポートへ再送する装置です。この欄に入るのはスイッチングハブです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "学習済みの宛先なら対応するポートへ送る。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "スイッチングハブ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "モデム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "リピータハブ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WAN",
+      "meaning": "英字ラベル",
+      "reading": "ダブリューエーエヌ"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "英字ラベル",
+      "reading": "エルエーエヌ"
+    },
+    {
+      "literal": "<",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": "PC",
+      "meaning": "英字ラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "ROM",
+      "meaning": "英字ラベル",
+      "reading": "アールオーエム"
+    },
+    {
+      "literal": "IP",
+      "meaning": "英字ラベル",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "英字ラベル",
+      "reading": "エムエーシー"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jken-katsuyo3/220619-m31-p07.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "端末同士を有線でつなぐ場合の機器の図"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "インターネットの基礎",
+      "rows": [
+        [
+          "スイッチングハブ",
+          "スイッチングハブは宛先MACアドレスに基づいてフレームの転送先を選択する"
+        ],
+        [
+          "モデム",
+          "モデムは回線に適した信号へ変調し、受信した信号を復調する機器である"
+        ],
+        [
+          "リピータハブ",
+          "リピータハブは受信した信号をほかのポートへ再送する装置である"
+        ]
+      ],
+      "active": {
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2
+      }
+    }
+  ]
+}
