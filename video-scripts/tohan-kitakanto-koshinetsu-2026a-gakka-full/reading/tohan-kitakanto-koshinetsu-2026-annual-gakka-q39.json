@@ -96,7 +96,7 @@
       "id": "choice-6",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。エーは、フィブリノゲン、ビーは、血液凝固第Ⅸ因子、シーは、ウイルス。",
+      "say": "3番。エーは、フィブリノゲン、ビーは、血液凝固第9因子、シーは、ウイルス。",
       "transform_codes": [
         "label",
         "format"
@@ -118,7 +118,7 @@
       "id": "choice-8",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。エーは、グロブリン、ビーは、血液凝固第Ⅸ因子、シーは、ウイルス。",
+      "say": "5番。エーは、グロブリン、ビーは、血液凝固第9因子、シーは、ウイルス。",
       "transform_codes": [
         "label",
         "format"
@@ -139,9 +139,10 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、フィブリノゲン、ビーは、血液凝固第Ⅸ因子、シーは、ウイルスです。",
+      "say": "正解は3番。エーは、フィブリノゲン、ビーは、血液凝固第9因子、シーは、ウイルスです。",
       "transform_codes": [
-        "label"
+        "label",
+        "format"
       ],
       "choice_label": "3"
     },
@@ -149,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。感染の原因となった製剤の一つは特定のフィブリノゲン製剤である。ビー。特定の血液凝固第Ⅸ因子製剤も訴訟の対象となった。シー。病原体はシー型肝炎ウイルスである。",
+      "say": "エー。感染の原因となった製剤の一つは特定のフィブリノゲン製剤である。ビー。特定の血液凝固第9因子製剤も訴訟の対象となった。",
       "transform_codes": [
         "label",
         "format"
@@ -160,8 +161,10 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "シー型肝炎訴訟の問題では、3番の記述が問いの条件に当てはまります。",
-      "transform_codes": [],
+      "say": "病原体はシー型肝炎ウイルスである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": null
     }
   ],
@@ -247,6 +250,11 @@
       "literal": "c",
       "meaning": "記述ラベル",
       "reading": "シー"
+    },
+    {
+      "literal": "Ⅸ",
+      "meaning": "ローマ数字の第9",
+      "reading": "9"
     }
   ],
   "evidence": [

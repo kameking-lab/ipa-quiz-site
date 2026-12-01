@@ -33,7 +33,7 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "つり荷の移動速度について、該当するものを一つ選んでください。",
+    "text": "走行と横行を同時に続けたとき、つり荷が10秒間に移動する距離を一つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -42,7 +42,7 @@
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問35。つり荷の移動速度。",
+      "say": "問35。つり荷の移動距離。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -122,7 +122,7 @@
       "id": "ask-8",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "つり荷の移動速度について、該当するものを一つ選んでください。",
+      "say": "走行と横行を同時に続けたとき、つり荷が10秒間に移動する距離を一つ選んでください。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直交する二方向の移動距離を合成する。8メートルと6メートルなら√、8の二乗プラス6の二乗、イコール10メートルとなる。走行と横行は互いに直角なので、二つの距離を単純に足しません。",
+      "say": "走行方向と横行方向は直角です。10秒間の移動距離は、走行方向に8メートル、横行方向に6メートルです。8の二乗と6の二乗を足すと100です。その平方根をとると10メートルです。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -236,6 +236,11 @@
       "literal": "²",
       "meaning": "単位・演算・記号",
       "reading": "の二乗"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
     }
   ]
 }
