@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。固定コア方式に変更するという記述です。",
+      "say": "正解はイ。溝を作るコアを固定する方式に変える、という対策が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "固定コア方式にすると、浮動コアロッドで逃がしていた負荷が逃げにくくなり、設問の破損対策としては誤りです。",
+      "say": "イは「固定コア方式に変更する」でした。コアロッドは溝などの形を作る芯の部品です。円周に並ぶ溝を作るとき、動ける芯なら加圧中の力を逃がせます。固定すると、もともと動いて逃がしていた力が残り、芯を守る対策になりません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。角部に丸みを付けると、角に応力が集中しにくくなります。",
+      "say": "ロは「芯の角を丸める」でした。とがった角には力が集中しやすいため、丸くして力を分散させます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。補強は、応力が集中する部分に断面を追加し、負荷が一部に偏らないようにする方法です。",
+      "say": "ハは「芯に補強部を設ける」でした。負荷を受ける部分を支えれば、そこだけに力が集中するのを抑えられます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -187,7 +187,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。本問では、超硬合金からハイス鋼への変更は破損対策として適切です。",
+      "say": "ニは「超硬合金からハイス鋼へ変更する」でした。摩耗しにくさだけでなく、力を受けても欠けにくい材料を選ぶ対策です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コアロッドの破損対策では、負荷の逃げ方や角部への応力集中を考えます。",
+      "say": "芯の破損対策は、動いて力を逃がすことや、角や材料にかかる負荷を考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -210,8 +210,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "固定コア方式に変更する。",
-      "error_span": "固定コア方式に変更する。",
+      "judgement_span": "固定コア方式に変更",
+      "error_span": "固定コア方式に変更",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -236,8 +236,33 @@
       "verdict": "incorrect",
       "judgement_span": "コアの材質を超硬合金からハイス鋼に変更する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/funmatsu-yakin1/funmatsu-yakin1-2025-early-048.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "溝を成形する芯が折れるとき",
+      "rows": [
+        [
+          "固定コア",
+          "動いて力を逃がしにくい"
+        ],
+        [
+          "角を丸める",
+          "角への力の集中を抑える"
+        ],
+        [
+          "補強を設ける",
+          "負荷を受ける部分を支える"
+        ]
+      ],
+      "caption": "力を逃がし、集中する位置を減らす"
     }
   ]
 }

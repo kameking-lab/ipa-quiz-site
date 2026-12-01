@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。パンチ面の粗さです。",
+      "say": "正解はニ。パンチ面の粗さは、この設問の圧力の伝わり方を左右する因子として不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "本問では、ほかの三つに対し、パンチ面の粗さは圧力伝達を支配する因子として選びません。",
+      "say": "ニは「パンチ面の粗さ」でした。パンチで押す力は、粉の粒を通って奥へ伝わります。粒同士がこすれたり、型の壁にこすれたりすると、伝わり方が変わります。この設問では、パンチ表面の凹凸を主要な条件には含めません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。粒子の変形しやすさは、圧力の伝わり方と緻密化に影響します。",
+      "say": "ハは「粉末の変形」でした。押された粒が形を変えやすいかどうかは、すき間の減り方や奥への力の伝わり方に関係します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "粉末の変形と、粉末同士や金型壁との摩擦が圧力の伝達に関わります。",
+      "say": "粉への圧力の伝わり方では、粒同士や型との摩擦と、粒の変形を考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "粉末の変形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -184,6 +184,24 @@
       "error_span": "パンチ面の粗さ",
       "reason_mode": "detailed",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "粉末成形の圧力伝達",
+      "rows": [
+        [
+          "粒同士・型の壁",
+          "摩擦がある"
+        ],
+        [
+          "粒の内部",
+          "押されると形が変わり得る"
+        ]
+      ],
+      "caption": "粒を通る途中で力の伝わり方が変わる"
     }
   ]
 }

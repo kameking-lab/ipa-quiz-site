@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。再圧縮前には、潤滑油に十分浸漬するという記述です。",
+      "say": "正解はハ。再圧縮する前に潤滑油に十分浸すという方法は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "十分に浸漬すると気孔中に油が入り、高密度化のために気孔をつぶす再圧縮を妨げます。",
+      "say": "ハは「再圧縮の前に、潤滑油に十分浸す」でした。再圧縮は、焼結体を再び押し、残った穴を小さくして密度を高くする工程です。油が穴の中まで入ると、押したときに穴を小さくする妨げになります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "再圧縮で気孔をつぶすときは、内部まで油で満たす処理を避けます。",
+      "say": "密度を高めたい再圧縮では、部品の表面を滑らせつつ、穴の中に油を入れすぎないようにします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -161,8 +161,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "再圧縮前には、潤滑油に十分浸漬する。",
-      "error_span": "再圧縮前には、潤滑油に十分浸漬する。",
+      "judgement_span": "潤滑油に十分浸漬",
+      "error_span": "潤滑油に十分浸漬",
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -173,6 +173,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "再圧縮で潤滑剤を使うとき",
+      "rows": [
+        [
+          "表面に塗る",
+          "型との摩擦を抑える"
+        ],
+        [
+          "油に十分浸す",
+          "穴に入り、穴をつぶす妨げになる"
+        ]
+      ],
+      "caption": "表面の摩擦と内部の穴を分けて考える"
     }
   ]
 }

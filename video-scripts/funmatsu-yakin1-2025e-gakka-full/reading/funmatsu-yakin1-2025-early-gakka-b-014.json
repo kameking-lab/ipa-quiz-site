@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1番、小さく、2番、大きく、3番、大きく、4番、小さくです。",
+      "say": "正解はイ。外径を型より小さく、内径を芯より大きくする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "外径をダイより小さく、内径をコアより大きくして挿入時の干渉を減らす方式は、逆の組合せよりかじりの負担を軽減できます。",
+      "say": "イは「初めの方式で外径は小さく、内径は大きくする」でした。サイジングは、焼結した部品を型で押し、寸法をそろえる作業です。外側が型にぶつからず、内側の穴に芯が入る余裕があると、すれ合いにくくなります。逆に外径が型より大きく、内径が芯より小さいと、入れる時点で強くこすれます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入れる前に外径と内径の両方で干渉を減らせば、金型がかじりにくくなります。",
+      "say": "型と芯に部品を入れるときに余裕を作ると、かじりを起こしにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①小さく、②小さく、③大きく、④大きく",
-      "error_span": "①小さく、②小さく、③大きく、④大きく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①大きく、②大きく、③小さく、④小さく",
-      "error_span": "①大きく、②大きく、③小さく、④小さく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①大きく、②小さく、③小さく、④大きく",
-      "error_span": "①大きく、②小さく、③小さく、④大きく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -221,6 +221,24 @@
       "literal": "④",
       "meaning": "丸数字の項目ラベル",
       "reading": "4番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "サイジングでかじりを抑える寸法",
+      "rows": [
+        [
+          "部品の外径",
+          "ダイの内側より小さく"
+        ],
+        [
+          "部品の内径",
+          "コアロッドの外側より大きく"
+        ]
+      ],
+      "caption": "押し込む前のこすれを減らす"
     }
   ]
 }

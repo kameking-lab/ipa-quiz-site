@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。オーバフィルシステムです。",
+      "say": "正解はハ。多めに入った粉を下から押し戻すハのオーバフィル方式です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "下パンチを上げ、金型の穴に多めに入った粉末を押し戻します。フィーダを退ける際に余分な粉末を除くため、オーバフィル方式です。",
+      "say": "ハは「オーバフィルシステム」でした。最初に供給部品から型の穴へ多めに粉を入れます。次に、下から押す部品が上がり、余分な粉を供給側に戻します。供給部品が横に退くと、型の上面で粉がならされ、必要な量が残ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ダイの動作制御を示す名称で、本問の図の方式名ではありません。",
+      "say": "ロは「ダイコントロール」でした。ダイは部品の外形を作る型です。この設問で見分ける点は、ダイ一般の制御ではなく、粉を多めに入れて下から戻す方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。充てん後のダイの動きによって上面を下げるアンダフィルとは異なります。",
+      "say": "ニは「アンダフィルシステム」でした。この方式では、供給部品を退けた後にダイを上げて、粉の面をダイの上面より低くします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "充てん後に余剰分を取り除くのが、オーバフィルの特徴です。",
+      "say": "多めに入れた粉を下から押し戻してならすのが、オーバフィル方式です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -199,7 +199,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ホールドダウン",
-      "error_span": "ホールドダウン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -207,8 +207,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ダイコントロール",
-      "error_span": "ダイコントロール",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -223,9 +223,34 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "アンダフィルシステム",
-      "error_span": "アンダフィルシステム",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/funmatsu-yakin1/funmatsu-yakin1-2025-early-037.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "オーバフィル充てんの動き",
+      "rows": [
+        [
+          "充てん",
+          "型の穴に粉を多めに入れる"
+        ],
+        [
+          "下パンチの上昇",
+          "余分な粉を押し戻す"
+        ],
+        [
+          "フィーダの後退",
+          "上面をならして必要量を残す"
+        ]
+      ],
+      "caption": "多めに入れた粉を押し戻す"
     }
   ]
 }

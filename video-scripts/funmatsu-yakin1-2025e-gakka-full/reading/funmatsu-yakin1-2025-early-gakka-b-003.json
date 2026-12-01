@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。1番、900度、2番、焼戻しです。",
+      "say": "正解はロ。約900度で加熱し、急冷した後に約200度で焼戻す組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "本問は約900度で加熱して油冷し、その後約200度で焼戻しを行う組合せです。",
+      "say": "ロは「浸炭で約900度に加熱し、急冷後に焼戻し」でした。浸炭とは、部品の表面から炭素を入れることです。加熱した後は油で急に冷やして表面を硬くします。焼戻しでは、その後に低い温度でもう一度加熱して、硬くした材料のもろさを抑えます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浸炭焼入れでは、加熱、油での急冷、焼戻しの順に行います。",
+      "say": "この設問は、浸炭の加熱、油での急冷、低い温度での焼戻しの順です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①700℃、②焼なまし",
-      "error_span": "①700℃、②焼なまし",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -169,7 +169,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①1000℃、②焼ならし",
-      "error_span": "①1000℃、②焼ならし",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①1050℃、②焼入れ",
-      "error_span": "①1050℃、②焼入れ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -212,6 +212,28 @@
       "literal": "②",
       "meaning": "丸数字の項目ラベル",
       "reading": "2番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "浸炭焼入れと焼戻し",
+      "rows": [
+        [
+          "浸炭",
+          "約900℃で加熱して表面に炭素を入れる"
+        ],
+        [
+          "焼入れ",
+          "油で急冷して硬くする"
+        ],
+        [
+          "焼戻し",
+          "約200℃で加熱する"
+        ]
+      ],
+      "caption": "最初と最後の加熱の役割を区別"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。1番、直角、2番、脱磁です。",
+      "say": "正解はロ。欠陥に直角に磁化し、検査後に脱磁する組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "欠陥を横切る方向に磁化して漏れ磁束を生じやすくし、検査後は残留磁気を取り除きます。",
+      "say": "ロは「磁化の向きは欠陥に直角に近くし、終わったら脱磁する」でした。磁粉は、磁石に引かれる細かい粉です。ひびを横切る向きに磁気を通すと、ひびの周りへ磁気が漏れ、粉が集まりやすくなります。検査後は脱磁して、部品に残る磁気を取り除きます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査では欠陥を横切る向きに磁化し、検査後には残留磁気を取り除きます。",
+      "say": "磁粉探傷では、欠陥を横切る向きに磁化し、検査後に残った磁気を除きます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①直角、②着磁",
-      "error_span": "①直角、②着磁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①平行、②着磁",
-      "error_span": "①平行、②着磁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①平行、②脱磁",
-      "error_span": "①平行、②脱磁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -201,6 +201,24 @@
       "literal": "②",
       "meaning": "丸数字の項目ラベル",
       "reading": "2番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "磁粉探傷の判断と処置",
+      "rows": [
+        [
+          "検査時",
+          "欠陥に直角に近い方向に磁化"
+        ],
+        [
+          "検査後",
+          "脱磁して残留磁気を除く"
+        ]
+      ],
+      "caption": "ひびを横切ると磁粉が集まりやすい"
     }
   ]
 }

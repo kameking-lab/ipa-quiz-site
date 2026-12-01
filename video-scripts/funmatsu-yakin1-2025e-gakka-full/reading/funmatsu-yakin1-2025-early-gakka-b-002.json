@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。成形、予備焼結、再圧縮、再焼結の順です。",
+      "say": "正解はニ。成形、予備焼結、再圧縮、再焼結と進む工程です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ピーは加圧成形、エスは焼結に対応し、成形と再圧縮、予備焼結と再焼結をそれぞれ二回行う工程です。",
+      "say": "ニは「成形、予備焼結、再圧縮、再焼結」でした。ツーピーツーエスのピーは粉を押す成形、エスは粉をつなぐ焼結です。初めに成形と予備焼結を行います。もう一度押す再圧縮の後、もう一度焼結するので、押す工程も焼結も2回になります。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -135,7 +135,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ツーピーツーエス法では、加圧成形と焼結の工程がそれぞれ2回あります。",
+      "say": "ツーピーツーエスは、押して焼結する工程を2回行う方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -148,7 +148,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "成形→焼結→再圧縮→機械加工",
-      "error_span": "成形→焼結→再圧縮→機械加工",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -156,7 +156,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "成形→焼結→再圧縮→浸炭焼入れ",
-      "error_span": "成形→焼結→再圧縮→浸炭焼入れ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "成形→予備焼結→再圧縮→浸炭焼入れ",
-      "error_span": "成形→予備焼結→再圧縮→浸炭焼入れ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -192,6 +192,32 @@
       "literal": "→",
       "meaning": "工程の順序",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "2P2S法の工程",
+      "rows": [
+        [
+          "成形",
+          "粉を押し固める"
+        ],
+        [
+          "予備焼結",
+          "粒をつなぐ"
+        ],
+        [
+          "再圧縮",
+          "再び押す"
+        ],
+        [
+          "再焼結",
+          "もう一度焼結する"
+        ]
+      ],
+      "caption": "圧縮と焼結が2回ずつある"
     }
   ]
 }

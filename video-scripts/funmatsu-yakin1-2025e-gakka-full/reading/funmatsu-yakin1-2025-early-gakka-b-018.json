@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1番、小さく、2番、大きい、3番、破損です。",
+      "say": "正解はイ。すき間が小さすぎると、大きい圧粉体が取り出した後に破損し得るという組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "すきまが小さすぎると排気が妨げられ、体積の大きい成形体では残った圧縮空気による破損が起こり得ます。",
+      "say": "イは「すき間が小さく、大きな圧粉体が破損する」でした。クリアランスは金型にあるすき間です。狭すぎると、粉を押したとき、中にある空気が外へ抜けにくくなります。圧縮された空気が残り、押し固めた大きな部品を型から出した後に傷めることがあります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "成形中に粉末の間の空気が抜けるだけのすきまを確保します。",
+      "say": "金型のすき間は、粉を押したときの空気の逃げ道にもなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①大きく、②小さい、③破損",
-      "error_span": "①大きく、②小さい、③破損",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①小さく、②小さい、③飛んだり",
-      "error_span": "①小さく、②小さい、③飛んだり",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①大きく、②大きい、③飛んだり",
-      "error_span": "①大きく、②大きい、③飛んだり",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -210,6 +210,24 @@
       "literal": "③",
       "meaning": "丸数字の項目ラベル",
       "reading": "3番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "圧粉体に空気が残るとき",
+      "rows": [
+        [
+          "すき間が小さすぎる",
+          "空気が外へ抜けない"
+        ],
+        [
+          "成形体の取り出し",
+          "残った圧縮空気で破損することがある"
+        ]
+      ],
+      "caption": "クリアランスは金型のすき間"
     }
   ]
 }

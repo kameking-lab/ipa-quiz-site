@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1番、はがれ、2番、均一性、3番、偏析防止処理粉です。",
+      "say": "正解はイ。はがれを防ぐため、偏析防止処理粉で粉の均一性を上げる組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "黒鉛が偏在すると局所的なはがれや欠けの原因になります。偏析防止処理粉で成分分布の均一性を高める対策です。",
+      "say": "イは「はがれ、均一性、偏析防止処理粉」でした。偏析は、よく混ざるはずの材料が一部に偏ることです。黒鉛が偏ると、押し固めた部品の一部がはがれたり欠けたりします。成分が偏りにくく処理した粉を使い、どこでも同じような組成になるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黒鉛の偏りを抑えると、成形体の局所的な欠けやはがれを減らせます。",
+      "say": "黒鉛の偏りが原因なら、偏析防止処理粉で材料の分布を均一にします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①ばり、②流動性、③完全合金鋼粉",
-      "error_span": "①ばり、②流動性、③完全合金鋼粉",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①はがれ、②見掛密度、③偏析防止処理粉",
-      "error_span": "①はがれ、②見掛密度、③偏析防止処理粉",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①ばり、②成形性、③完全合金鋼粉",
-      "error_span": "①ばり、②成形性、③完全合金鋼粉",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -195,6 +195,28 @@
       "literal": "Fe－1.2％C",
       "meaning": "圧粉体の組成",
       "reading": "炭素を1点2パーセント含む鉄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "黒鉛の偏りによる成形不良",
+      "rows": [
+        [
+          "原因",
+          "黒鉛が一部に偏る"
+        ],
+        [
+          "不良",
+          "押し固めた部品がはがれたり欠けたりする"
+        ],
+        [
+          "対策",
+          "偏析防止処理粉で均一性を高める"
+        ]
+      ],
+      "caption": "成分の偏りを抑えてはがれを減らす"
     }
   ]
 }

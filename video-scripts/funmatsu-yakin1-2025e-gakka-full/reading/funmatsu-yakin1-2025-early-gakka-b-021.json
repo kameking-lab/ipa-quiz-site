@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。1番、開放気孔、2番、閉鎖気孔、3番、開放気孔率です。",
+      "say": "正解はニ。開放気孔、閉鎖気孔、開放気孔率の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "表面に通じるものを開放気孔、通じないものを閉鎖気孔といい、開放気孔の体積割合が開放気孔率です。",
+      "say": "ニは「表面につながるのは開放気孔、つながらないのは閉鎖気孔」でした。気孔は焼結した部品に残る小さな穴です。外から入れる穴だけの体積を、穴を含めた部品全体の体積で割った割合が開放気孔率です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開放気孔率の分母は個々の気孔の合計ではなく、多孔質体全体の体積です。",
+      "say": "開放気孔率を求めるとき、分子に入れるのは表面からつながった穴の体積です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①閉鎖気孔、②開放気孔、③閉鎖気孔率",
-      "error_span": "①閉鎖気孔、②開放気孔、③閉鎖気孔率",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①表面気孔、②内部気孔、③内部気孔率",
-      "error_span": "①表面気孔、②内部気孔、③内部気孔率",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①表面気孔、②内部気孔、③表面気孔率",
-      "error_span": "①表面気孔、②内部気孔、③表面気孔率",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -211,6 +211,28 @@
       "literal": "③",
       "meaning": "丸数字の項目ラベル",
       "reading": "3番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "焼結体の気孔の分類",
+      "rows": [
+        [
+          "開放気孔",
+          "表面につながる穴"
+        ],
+        [
+          "閉鎖気孔",
+          "表面につながらない穴"
+        ],
+        [
+          "開放気孔率",
+          "開放気孔の体積 ÷ 部品の総体積"
+        ]
+      ],
+      "caption": "表面とつながっているかを見る"
     }
   ]
 }

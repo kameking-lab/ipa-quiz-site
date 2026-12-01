@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1番、輸送機械、2番、自動車、3番、エンジンです。",
+      "say": "正解はイ。輸送機械、自動車、エンジンの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "本問では輸送機械、自動車、エンジンを対応させます。生産重量を基準にした用途の比較です。",
+      "say": "イは「輸送機械のうち自動車、さらにエンジン部品」でした。ここで比べるのは、部品の個数ではなく生産した部品の重さです。設問の分類は大きな用途から細かくなり、輸送機械の中に自動車があり、自動車の中にエンジン部品があります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この比較は、部品の個数ではなく、生産重量に占める用途の比率を見ています。",
+      "say": "この生産重量の分類は、輸送機械、自動車、エンジン部品の順に絞ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①電気機械、②家電、③モータ",
-      "error_span": "①電気機械、②家電、③モータ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①電気機械、②コンピュータ、③ハードディスク",
-      "error_span": "①電気機械、②コンピュータ、③ハードディスク",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①輸送機械、②二輪車、③ブレーキ",
-      "error_span": "①輸送機械、②二輪車、③ブレーキ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -211,6 +211,28 @@
       "literal": "③",
       "meaning": "丸数字の項目ラベル",
       "reading": "3番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "焼結部品の用途の分類",
+      "rows": [
+        [
+          "大きな用途",
+          "輸送機械"
+        ],
+        [
+          "その中の用途",
+          "自動車"
+        ],
+        [
+          "自動車部品の内訳",
+          "エンジン部品"
+        ]
+      ],
+      "caption": "比較するのは生産した部品の重量"
     }
   ]
 }

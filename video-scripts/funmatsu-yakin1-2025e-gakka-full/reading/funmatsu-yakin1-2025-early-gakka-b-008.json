@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。1番、流動性、2番、50グラム、3番、オリフィス、4番、短いです。",
+      "say": "正解はロ。流動性を、50グラムの粉が漏斗の穴を通る時間で測るという組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "50グラムの粉末が規定のオリフィスを通過する時間で評価し、短いほど流動性が良好です。",
+      "say": "ロは「流動性、50グラム、オリフィス径、短い」でした。流動性は粉が流れやすい性質です。オリフィスは漏斗の出口の小さな穴です。穴の大きさと粉の量をそろえれば、早く流れ終わるほど流れやすいと判断できます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定量の粉が決められた穴を抜ける時間を測れば、粉同士の流れやすさを比較できます。",
+      "say": "決められた穴から50グラムが出る時間が短いほど、粉の流動性は高いです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①圧縮性、②50g、③オリフィス、④長い",
-      "error_span": "①圧縮性、②50g、③オリフィス、④長い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -168,7 +168,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①圧縮性、②25g、③ノズル、④短い",
-      "error_span": "①圧縮性、②25g、③ノズル、④短い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -176,7 +176,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①流動性、②25g、③ノズル、④長い",
-      "error_span": "①流動性、②25g、③ノズル、④長い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -231,6 +231,28 @@
       "literal": "g",
       "meaning": "計量単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "金属粉の流れやすさを測る条件",
+      "rows": [
+        [
+          "粉の量",
+          "50 g"
+        ],
+        [
+          "オリフィス径",
+          "決められた漏斗の穴の直径"
+        ],
+        [
+          "結果",
+          "通り終えるまでの時間"
+        ]
+      ],
+      "caption": "同じ条件で短時間なら流れやすい"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。金型内の成形圧縮での摩擦を低減するために、潤滑剤を原料粉に添加混合する方法や金型に潤滑剤を塗布する方法があるという記述です。",
+      "say": "正解はイ。粉に潤滑剤を混ぜる方法と、金型に塗る方法があるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "原料粉に混合する内部潤滑と、金型に塗る方法があります。どちらも成形時の摩擦を減らすためです。",
+      "say": "イは「原料粉に混ぜるか、金型に塗って摩擦を減らす」でした。成形では、粉の粒同士や粉と型の壁がこすれます。潤滑剤を粉の中や型の表面に置くことで、押し固めるときの摩擦を減らします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -135,7 +135,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。脱ろうは、潤滑剤が本焼結まで残らないよう、焼結前の段階で行います。",
+      "say": "ニは「脱ろうは主に1150度の本焼結部で行う」でした。脱ろうは潤滑剤を除く工程です。本焼結の段階にも潤滑剤が残ることを避けるため、その前に行います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "潤滑剤を付ける場所には、原料粉の内部と金型の表面という二つの考え方があります。",
+      "say": "成形時に使った潤滑剤は、本焼結の前に取り除きます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "原料粉に使用される潤滑剤は、ポリイミド、ポリベンズイミダゾール、ポリアミドイミド等である。",
-      "error_span": "原料粉に使用される潤滑剤は、ポリイミド、ポリベンズイミダゾール、ポリアミドイミド等である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -175,15 +175,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "混合での潤滑剤の添加量を5mass％以上とすれば、全ての成形圧力で圧粉密度は高くなる。",
-      "error_span": "混合での潤滑剤の添加量を5mass％以上とすれば、全ての成形圧力で圧粉密度は高くなる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "圧粉体に添加されている潤滑剤の脱ろうは、主に、本焼結部1150℃で行われる。",
-      "error_span": "圧粉体に添加されている潤滑剤の脱ろうは、主に、本焼結部1150℃で行われる。",
+      "judgement_span": "本焼結部1150℃",
+      "error_span": "本焼結部1150℃",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -198,6 +198,28 @@
       "literal": "℃",
       "meaning": "計量単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "潤滑剤を使う場所と除く時期",
+      "rows": [
+        [
+          "粉に混ぜる",
+          "粉の中に分散させる"
+        ],
+        [
+          "金型に塗る",
+          "粉と型が触れる所に塗る"
+        ],
+        [
+          "脱ろう",
+          "本焼結前に潤滑剤を除く"
+        ]
+      ],
+      "caption": "成形の摩擦を減らし、本焼結前に除く"
     }
   ]
 }

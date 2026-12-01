@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。小ガス炎着火試験で、10秒以内に着火し、かつ、燃焼が継続するものです。",
+      "say": "正解はハ。小ガス炎着火試験で10秒以内に着火し、燃え続けるものです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "判定に用いる小ガス炎着火試験では、炎を当てて10秒以内に着火し、燃焼が継続する性状が問われています。",
+      "say": "ハは「10秒以内に着火し、燃焼が継続する」でした。着火は火がつくことで、継続は火がついた後も燃え続けることです。この設問で問う可燃性固体の判定には、その2つの条件があります。液体などを調べる引火点の値とは区別します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この判定には、着火するまでの時間と、着火後に燃え続けるかの両方が関わります。",
+      "say": "試験では火がつくまでの時間と、ついた後も燃え続けるかの両方を確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -149,7 +149,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "引火点測定試験で、1気圧において、引火点が60℃未満のもの",
-      "error_span": "引火点測定試験で、1気圧において、引火点が60℃未満のもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -157,7 +157,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "引火点測定試験で、1気圧において、引火点が40℃未満のもの",
-      "error_span": "引火点測定試験で、1気圧において、引火点が40℃未満のもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "小ガス炎着火試験で、10秒以上着火しないもの",
-      "error_span": "小ガス炎着火試験で、10秒以上着火しないもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -183,6 +183,30 @@
       "literal": "℃",
       "meaning": "計量単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "可燃性固体を判定する条件",
+      "rows": [
+        [
+          "着火",
+          "10秒以内"
+        ],
+        [
+          "着火後",
+          "燃焼が継続"
+        ]
+      ],
+      "caption": "着火するだけでは判定できない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "危険物の規制に関する政令における可燃性固体の性状の判定条件",
+      "source": "https://laws.e-gov.go.jp/law/334CO0000000306"
     }
   ]
 }

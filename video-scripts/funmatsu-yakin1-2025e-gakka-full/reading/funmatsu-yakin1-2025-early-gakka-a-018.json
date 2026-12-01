@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。エックスバーとアール管理図で見る値を入れ替えた記述なので、誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エックスバー管理図は、各群の平均値で工程水準を見ます。アール管理図は、各群の最大値と最小値の差で、ばらつきを見ます。設問では二つが逆です。",
+      "say": "記述は「エックスバーが群の範囲、アールが群の平均を表す」でした。群は、まとまりとして測った何個かの値です。エックスバーは群の平均を使って中心の変化を見ます。アールは最大と最小の差を使って、ばらつきを見ます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均の変化はエックスバー、ばらつきの変化はアールで見ます。",
+      "say": "エックスバーは平均、アールは最大と最小の差を表します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -114,7 +114,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "X̄－R管理図は、群の範囲を用いて変動を評価するX̄管理図と、群の平均値を用いて工程水準を評価するR管理図を対にして工程を解析することを目的に利用される。",
+      "judgement_span": "群の範囲を用いて変動を評価するX̄管理図",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
@@ -122,8 +122,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "X̄－R管理図は、群の範囲を用いて変動を評価するX̄管理図と、群の平均値を用いて工程水準を評価するR管理図を対にして工程を解析することを目的に利用される。",
-      "error_span": "X̄－R管理図は、群の範囲を用いて変動を評価するX̄管理図と、群の平均値を用いて工程水準を評価するR管理図を対にして工程を解析することを目的に利用される。",
+      "judgement_span": "群の範囲を用いて変動を評価するX̄管理図",
+      "error_span": "群の範囲を用いて変動を評価するX̄管理図",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
     }
@@ -138,6 +138,24 @@
       "literal": "R",
       "meaning": "群の範囲",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "compare",
+      "title": "X̄–R管理図の役割",
+      "rows": [
+        [
+          "X̄管理図",
+          "群の平均値"
+        ],
+        [
+          "R管理図",
+          "群の最大値 − 最小値"
+        ]
+      ],
+      "caption": "工程の平均とばらつきを別々に見る"
     }
   ]
 }

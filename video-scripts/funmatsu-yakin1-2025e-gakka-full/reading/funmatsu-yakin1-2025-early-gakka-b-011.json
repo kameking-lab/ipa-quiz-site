@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ダイ上昇、次に、フィーダ前進、次に、フィーダ後退、次に、ダイ上昇です。",
+      "say": "正解はロ。粉を入れてフィーダを退けてから、ダイをもう一度上げる順序です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "充てん後にフィーダを退かせ、さらにダイを上昇させるのが本問の適切な動作順序です。",
+      "say": "ロは「ダイを上げ、フィーダを前に出し、退けてからダイを上げる」でした。ダイは粉が入る外側の型で、フィーダは粉を供給する部品です。最初にダイを上げて充てんし、フィーダが粉を入れたら退けます。その後、ダイをさらに上げるため、粉の面はダイの上面より低くなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フィーダを後退させる時点と、その後にダイが動く方向が判断の手掛かりです。",
+      "say": "アンダフィルでは、フィーダを退けた後にダイをさらに上げます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ダイ上昇→フィーダ前進→ダイ下降→フィーダ後退",
-      "error_span": "ダイ上昇→フィーダ前進→ダイ下降→フィーダ後退",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "フィーダ前進→ダイ上昇→フィーダ後退→ダイ下降",
-      "error_span": "フィーダ前進→ダイ上昇→フィーダ後退→ダイ下降",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ダイ上昇→フィーダ前進→ダイ上昇→フィーダ後退",
-      "error_span": "ダイ上昇→フィーダ前進→ダイ上昇→フィーダ後退",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -189,6 +189,32 @@
       "literal": "→",
       "meaning": "装置が動く順序",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "アンダフィル充てんの順序",
+      "rows": [
+        [
+          "最初",
+          "ダイを上げる"
+        ],
+        [
+          "充てん",
+          "フィーダを前に出す"
+        ],
+        [
+          "充てん後",
+          "フィーダを退ける"
+        ],
+        [
+          "最後",
+          "ダイをさらに上げる"
+        ]
+      ],
+      "caption": "粉の面をダイの上面より低くする"
     }
   ]
 }

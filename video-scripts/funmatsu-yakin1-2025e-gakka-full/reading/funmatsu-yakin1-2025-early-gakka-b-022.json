@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1番、含油、2番、容積、3番、開放です。",
+      "say": "正解はイ。含油率を容積百分率で表し、開放気孔率より小さくなるという組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "含油率は油の量を容積百分率で表します。完全に油を含ませて求める開放気孔率より小さくなるという関係です。",
+      "say": "イは「含油、容積、開放」でした。含油は、焼結した材料の穴に油を含ませることです。含油率は、部品の体積に対して実際に入った油がどれだけかを表します。外につながる穴を完全に満たせるときを基準にした開放気孔率より、実際に入った油の割合は小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "含油率は油の体積の割合であり、油が入る開放気孔の体積割合も関係します。",
+      "say": "含油率は実際に入った油、開放気孔率は表面につながる穴全体の体積で考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①気孔、②質量、③有効",
-      "error_span": "①気孔、②質量、③有効",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "①含油、②原子、③開放",
-      "error_span": "①含油、②原子、③開放",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①気孔、②面積、③有効",
-      "error_span": "①気孔、②面積、③有効",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -210,6 +210,24 @@
       "literal": "③",
       "meaning": "丸数字の項目ラベル",
       "reading": "3番、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "入った油と油が入れる空間",
+      "rows": [
+        [
+          "含油率",
+          "実際に入った油の体積の割合"
+        ],
+        [
+          "開放気孔率",
+          "表面につながる穴の体積の割合"
+        ]
+      ],
+      "caption": "穴の全てが実際に埋まるとは限らない"
     }
   ]
 }
