@@ -1,0 +1,249 @@
+{
+  "question_id": "rigaku-ryohoshi-2023-annual-pm-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-08b_01.pdf#page=20",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-08seitou.pdf"
+  },
+  "title": "問15。58 歳。",
+  "original": {
+    "prompt": "58 歳の男性。脳卒中による左片麻痺。Brunnstrom 法ステージ上肢Ⅳ、手指Ⅲ、下肢Ⅳ。\n麻痺側の位置覚検査を行う際の患者への指示で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「掌を上に向けて、両腕を水平に保ってください」"
+      },
+      {
+        "label_official": "2",
+        "text": "「左腕を動かしますので、右腕でまねをしてください」"
+      },
+      {
+        "label_official": "3",
+        "text": "「左足の親指を動かします。何回動いたか答えてください」"
+      },
+      {
+        "label_official": "4",
+        "text": "「右膝を曲げますので、左脚を同じように曲げてください」"
+      },
+      {
+        "label_official": "5",
+        "text": "「左手の親指が手の甲の方へ動いたら“上”、掌の方へ動いたら“下” と答えてください」"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_official_label": "15"
+  },
+  "ask": {
+    "text": "58歳について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。58歳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "58歳の男性。脳卒中による左片麻痺。ブルンストローム法ステージ上肢4、手指3、下肢4。麻痺側の位置覚検査を行う際の患者への指示で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。掌を上に向けて、両腕を水平に保ってください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左腕を動かしますので、右腕でまねをしてください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左足の親指を動かします。何回動いたか答えてください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。右膝を曲げますので、左脚を同じように曲げてください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.choice5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。左手の親指が手の甲の方へ動いたら、上、掌の方へ動いたら、下、 と答えてください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "58歳について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、左腕を動かしますので、右腕でまねをしてください。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.reason1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、左腕を動かしますので、右腕でまねをしてくださいという内容でした。麻痺側の関節を他動で動かし、その位置を非麻痺側で再現してもらう。どちらの腕が動かされ、どちらの腕で答えるのかを押さえる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どちらの腕が動かされ、どちらの腕で答えるのかを押さえる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「掌を上に向けて、両腕を水平に保ってください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「左腕を動かしますので、右腕でまねをしてください」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「左足の親指を動かします。何回動いたか答えてください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「右膝を曲げますので、左脚を同じように曲げてください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "「左手の親指が手の甲の方へ動いたら“上”、掌の方へ動いたら“下” と答えてください」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.reason1",
+        "q15.summary1"
+      ],
+      "kind": "compare",
+      "title": "58 歳",
+      "rows": [
+        [
+          "結論",
+          "「左腕を動かしますので、右腕でまねをしてください」"
+        ],
+        [
+          "根拠",
+          "麻痺側の関節を他動で動かし、その位置を非麻痺側で再現してもらう"
+        ],
+        [
+          "補足",
+          "どちらの腕が動かされ、どちらの腕で答えるのかを押さえる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Brunnstrom",
+      "meaning": "略称または単位",
+      "reading": "ブルンストローム"
+    }
+  ]
+}
