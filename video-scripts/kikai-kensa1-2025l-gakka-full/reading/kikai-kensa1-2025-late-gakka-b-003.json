@@ -1,0 +1,205 @@
+{
+  "question_id": "kikai-kensa1-2025-late-gakka-b-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "硬さ試験機に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ロックウェル硬さ試験機の圧子は、円すい形ダイヤモンド圧子と球圧子がある。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ビッカース硬さ試験機に用いる圧子は、正四角すいの形状をしている。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ブリネル硬さ試験機に使われる圧子は、超硬合金球である。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ショア硬さ試験機の試料受け台は、鋳鉄製でその当たり面は球面である。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "硬さ試験機に関する記述で、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。硬さ試験機の構造。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "硬さ試験機に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ロックウェル硬さ試験機の圧子は、円すい形ダイヤモンド圧子と球圧子がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、ビッカース硬さ試験機に用いる圧子は、正四角すいの形状をしている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、ブリネル硬さ試験機に使われる圧子は、超硬合金球である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、ショア硬さ試験機の試料受け台は、鋳鉄製でその当たり面は球面である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "硬さ試験機に関する記述で、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。ショア硬さ試験機の試料受け台の当たり面は球面である、という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ショア硬さ試験機の試料受け台は、試料を安定して支えるために当たり面を平らにします。球面であるという記述が誤っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。ロックウェル試験では、スケールに応じて円すい形のダイヤモンド圧子や球圧子を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロについて。ビッカース試験では、正四角すい形の圧子でくぼみを付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハについて。ブリネル試験では、超硬合金の球を押し付けてくぼみを作ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "硬さ試験機の圧子の形状と、試料を支える面の形状は別の項目です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ロックウェル硬さ試験機の圧子は、円すい形ダイヤモンド圧子と球圧子がある。",
+      "error_span": "ロックウェル硬さ試験機の圧子は、円すい形ダイヤモンド圧子と球圧子がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ビッカース硬さ試験機に用いる圧子は、正四角すいの形状をしている。",
+      "error_span": "ビッカース硬さ試験機に用いる圧子は、正四角すいの形状をしている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ブリネル硬さ試験機に使われる圧子は、超硬合金球である。",
+      "error_span": "ブリネル硬さ試験機に使われる圧子は、超硬合金球である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "ショア硬さ試験機の試料受け台は、鋳鉄製でその当たり面は球面である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "kikai-kensa1-2025-late-gakka-b-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B10-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "[管理図名]とその[説明]の組合せとして、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "X管理図：サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "u管理図：サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "np管理図：サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "R管理図：群の標準偏差を用いて変動を評価するための計量値管理図。"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "管理図名とその説明の組合せとして、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。管理図の種類。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理図名とその説明の組合せとして、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エックス管理図、サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、ユー管理図、サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、エヌピー管理図、サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、アール管理図、群の標準偏差を用いて変動を評価するための計量値管理図。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管理図名とその説明の組合せとして、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。アール管理図は群の標準偏差で変動を評価するという組合せです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "アール管理図が使うのは、群の最大値と最小値の差である範囲です。群の標準偏差を用いるという説明が誤っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。エックス管理図は、個々の観測値で工程の水準を評価します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロについて。ユー管理図は、試料の大きさが変わる場合も、一単位当たりの発生数で評価します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハについて。エヌピー管理図は、試料の大きさが一定のときに、分類に該当する単位の個数を用います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平均、範囲、標準偏差、個数のうち、どの量を管理する図かを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "X管理図：サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。",
+      "error_span": "X管理図：サンプルの個々の観測値を用いて工程水準を評価するための計量値管理図。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "u管理図：サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。",
+      "error_span": "u管理図：サンプルサイズが変動する場合に、単位当たりの発生数を評価するための計数値管理図。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "np管理図：サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。",
+      "error_span": "np管理図：サンプルサイズが一定の場合に、所与の分類項目に該当する単位の数を評価するための計数値管理図。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "R管理図：群の標準偏差を用いて変動を評価するための計量値管理図。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字の読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "u管理図",
+      "meaning": "管理図名",
+      "reading": "ユー管理図"
+    },
+    {
+      "literal": "np管理図",
+      "meaning": "管理図名",
+      "reading": "エヌピー管理図"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字の読み",
+      "reading": "アール"
+    }
+  ]
+}
