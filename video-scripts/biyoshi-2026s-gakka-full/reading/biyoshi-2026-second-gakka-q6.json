@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、美容師試験の施行に関して必要な事項です。",
+      "say": "正解は1番。美容師試験の実施に必要な事項は、都道府県などの条例で定める項目に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、条例で定められる事項に該当しない。公式正答です。試験の施行は、条例に委任する規定、法第8条第3号、第13条第4号、施行令第4条第3号、の対象に当たりません。",
+      "say": "1番は、美容師試験を行うための決まりでした。条例とは自治体が定める決まりです。美容師試験は国の制度で、試験の実施は条例へ委ねられた事項に含まれません。",
       "transform_codes": [
         "format"
       ],
@@ -122,7 +122,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、条例で定めることができる事項に該当する。出張美容が認められる場合は、条例による定めの対象です。",
+      "say": "2番は、店以外の場所で施術できる場合です。出張美容を認める条件は、国が定める事情のほか、条例で定める場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、条例で定めることができる事項に該当する。出張美容時の衛生確保も条例の対象です。",
+      "say": "3番は、出張先での衛生を確保する決まりです。出張でも器具や作業場所を清潔にする必要があり、条例で衛生措置を定められます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、条例で定めることができる事項に該当する。美容所に設置が必要な衛生上の設備も、条例の対象です。",
+      "say": "4番は、店に必要な衛生設備です。店の衛生を保つため、地域の条例で必要な設備を定められます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +146,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式の正答は、1、です。",
+      "say": "試験の実施と、地域の衛生対策や出張の条件を分けると、条例で定められる範囲を判断できます。",
       "transform_codes": [
         "format"
       ]
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "出張美容が認められる場合",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "美容師が出張美容を行う場合の衛生の確保に関する事項",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "美容所において、衛生上の観点から設置が必要とされる設備",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -190,6 +190,32 @@
     {
       "claim": "1番は、条例で定められる事項に該当しない。公式正答です。試験の施行は、条例に委任する規定、法第8条第3号、第13条第4号、施行令第4条第3号、の対象に当たりません。",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/332AC1000000163?asof=2026-09-06"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "条例で定める範囲",
+      "rows": [
+        [
+          "美容師試験",
+          "国の制度"
+        ],
+        [
+          "出張美容",
+          "実施できる場合と衛生上の決まり"
+        ],
+        [
+          "美容所",
+          "衛生を保つ設備"
+        ]
+      ]
     }
   ]
 }

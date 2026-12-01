@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「空欄エーは、理学的。空欄ビーは、化学的。空欄シーは、紫外線。空欄ディーは、薬品」という選択肢です。",
+      "say": "正解は2番。理学的、化学的、紫外線、薬品です。",
       "transform_codes": [
         "format",
         "label"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー理学的、ビー化学的、シー紫外線、ディー薬品で、すべて正しい組合せです。",
+      "say": "2番は、熱と紫外線を理学的、薬品を化学的とする組み合わせです。理学的とは、熱や光といった物理の働きを使うことです。化学的消毒では、薬品が微生物の成分に作用します。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、理学的、化学的の順は合っていますが、シーに薬品、ディーに紫外線を入れており逆です。薬品は化学的消毒法、紫外線は理学的消毒法の作用なので誤りです。",
+      "say": "1番は、理学的な方法に薬品を、化学的な方法に紫外線を入れました。使うものを入れ替えて考えると、紫外線は光なので理学的です。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーが化学的、ビーが理学的となっており逆です。シー、ディーも入れ替わっているため誤りです。",
+      "say": "3番は、前半の熱を使う方法を化学的としています。熱の働きを使うので、前半は理学的です。薬品が働く後半を化学的とします。",
       "transform_codes": [
         "format",
         "label"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シー、ディーは合っていますが、エーが化学的、ビーが理学的となっており逆です。熱や紫外線による方法は理学的消毒法なので誤りです。",
+      "say": "4番は、熱と紫外線を並べながら化学的と呼びました。いずれも物理の働きなので理学的です。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "理学的消毒では物理的な作用を、化学的消毒では薬品の作用を利用します。",
+      "say": "熱や紫外線で消毒するのが理学的方法で、薬品を使うのが化学的方法です。",
       "transform_codes": []
     }
   ],
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 理学的 ― B 化学的 ― C 薬品 ― D 紫外線",
       "error_span": "A 理学的 ― B 化学的 ― C 薬品 ― D 紫外線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 化学的 ― B 理学的 ― C 紫外線 ― D 薬品",
       "error_span": "A 化学的 ― B 理学的 ― C 紫外線 ― D 薬品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -222,6 +222,28 @@
       "literal": "[ ]",
       "meaning": "語句を入れる空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "消毒に使う2つの働き",
+      "rows": [
+        [
+          "理学的",
+          "熱や紫外線の働きを使う"
+        ],
+        [
+          "化学的",
+          "薬品の働きを使う"
+        ]
+      ]
     }
   ]
 }

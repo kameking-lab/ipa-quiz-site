@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、はこせこです。",
+      "say": "正解は2番。懐に差し込む小物の、はこせこです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、日本髪の装飾品には該当しないので正解です。筥迫は懐紙などを入れて懐に挟む小物で、髪に付けるものではありません。",
+      "say": "2番は、はこせこでした。懐紙などを入れる小さな入れ物です。着物の胸元に差すため、日本髪を飾るものには当たりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、日本髪の装飾品に該当します。花簪は花などをかたどった簪で、日本髪に挿して髪を飾ります。",
+      "say": "1番は花かんざしでした。花をかたどった飾りを付けた髪挿しで、髪に挿して使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、日本髪の装飾品に該当します。手絡は髷の根元などにかけて飾る布です。",
+      "say": "3番は、てがらでした。髷の根元などにかけて結ぶ、飾り用の布です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、日本髪の装飾品に該当します。根がけは髷の根元を結んで飾るもので、珊瑚や貝などの玉をつないだものなどがあります。",
+      "say": "4番は根がけでした。髷の根元を飾るもので、玉をつないだものなどがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日本髪の装飾品には該当しないので正解です。",
+      "say": "和装の小物を見分けるときは、髪や髷に付けるか、着物の懐に入れるかを確かめます。",
       "transform_codes": []
     }
   ],
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "花簪(かんざし)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "手絡(てがら)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "根がけ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -195,6 +195,36 @@
       "literal": "手絡(てがら)",
       "meaning": "漢字に付された読み仮名",
       "reading": "てがら"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "和装の小物を付ける場所",
+      "rows": [
+        [
+          "花簪",
+          "髪に挿す"
+        ],
+        [
+          "手絡",
+          "髷の根元などにかける布"
+        ],
+        [
+          "根がけ",
+          "髷の根元を結んで飾る"
+        ],
+        [
+          "筥迫",
+          "胸元の懐に入れる小物"
+        ]
+      ]
     }
   ]
 }

@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「唐人髷は、既婚女性の髪型として結われた」という選択肢です。",
+      "say": "正解は3番。唐人髷を、既婚女性が結う髪型とする記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、唐人髷は未婚の少女や若い女性の髪型として扱われます。明治初期の既婚女性の代表的な髪型は丸髷であり、その分類を取り違えています。",
+      "say": "3番は、唐人髷を既婚女性の髪型としています。髷とは、髪をまとめて結った部分です。唐人髷は少女や未婚の若い女性の髪型で、当時の既婚女性の代表は丸髷です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい記述です。結綿は島田髷の一種で、明治初期には若い娘の髪型として結われていました。",
+      "say": "1番は、結綿を島田髷の一種としています。島田髷の形をもとにした髪型で、若い女性に結われました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正しい記述です。明治18年、1885、に登場した束髪は、和装にも洋装にも似合う髪型として人気を集めました。",
+      "say": "2番は、束髪が和装にも洋装にも似合うという記述です。髪を束ねるこの髪型は、明治期に服装の変化とともに普及しました。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正しい記述です。明治初期、男性に続いて髪を切る女性が現れると世論の強い反発が起こり、女性の断髪禁止令が出るほどでした。",
+      "say": "4番は、女性の断髪が激しく非難されたという説明でした。断髪は、それまで結っていた髪を短く切ることです。当時、女性の断髪には強い反発がありました。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -146,7 +146,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誤りはウです。",
+      "say": "明治時代の髪型を見分けるときは、誰が結ったかと、和装と洋装にどう合わせたかを覚えます。",
       "transform_codes": []
     }
   ],
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "結綿は、島田髷の一種である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "束髪は、和装、洋装どちらにも似合う髪型であった。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,6 +182,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "明治期の髪型",
+      "rows": [
+        [
+          "唐人髷",
+          "少女や未婚の若い女性"
+        ],
+        [
+          "丸髷",
+          "既婚女性の代表的な髷"
+        ],
+        [
+          "結綿",
+          "島田髷の1種"
+        ],
+        [
+          "束髪",
+          "和装にも洋装にも合わせた"
+        ]
+      ]
     }
   ]
 }

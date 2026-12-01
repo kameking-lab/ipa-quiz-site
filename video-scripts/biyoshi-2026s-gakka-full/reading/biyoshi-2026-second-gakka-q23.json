@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、記述ビーと記述シーです。",
+      "say": "正解は2番。エタノールは蒸発しやすく燃えやすいことと、次亜塩素酸ナトリウムの保管方法です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビー、消毒用エタノールは揮発性が強く引火性もある、とシー、次亜塩素酸ナトリウムは密栓して冷暗所に保存する、はどちらも正しいため、正しい組合せです。",
+      "say": "2番は、エタノールの揮発性と引火性、および次亜塩素酸ナトリウムの保管を組み合わせています。揮発性は液体が蒸発しやすい性質です。エタノールは火が移りやすいので火気を避けます。次亜塩素酸ナトリウムは密栓し、涼しく暗い所に保管します。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーが誤りなので、エーを含むこの組合せは誤りです。ビーは正しい記述です。",
+      "say": "1番は、紫外線を長く当ててもプラスチックが劣化しないというエーを含みます。紫外線が長時間当たると、素材が変色したりもろくなったりすることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーは正しいですが、ディーが誤りです。陽イオン界面活性剤は石けんと併用すると効力が低下します。",
+      "say": "3番は、陽イオン界面活性剤を石けんと使うと効力が上がるというディーを含みます。電気的な性質が違う成分が結びつくと、薬剤が働きにくくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーもディーも誤りです。紫外線は長時間の照射でプラスチックを劣化させることがあり、陽イオン界面活性剤は石けんで効力が低下します。",
+      "say": "4番は、紫外線で素材が傷まないことと、石けんで薬剤の効力が上がることの組み合わせでした。素材の劣化も、効力の低下も起こり得ます。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エタノールの引火性と、次亜塩素酸ナトリウムの保存条件を押さえましょう。",
+      "say": "消毒の道具や薬品は、素材への影響、火への強さ、保管条件、薬品同士の相性を確認します。",
       "transform_codes": []
     }
   ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "aとb",
       "error_span": "aとb",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "cとd",
       "error_span": "cとd",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "aとd",
       "error_span": "aとd",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -251,6 +251,36 @@
       "literal": "d",
       "meaning": "略号・文字・単位の読み",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "消毒薬や用具の注意点",
+      "rows": [
+        [
+          "紫外線",
+          "長時間でプラスチックが劣化し得る"
+        ],
+        [
+          "エタノール",
+          "蒸発しやすく、火気を避ける"
+        ],
+        [
+          "次亜塩素酸ナトリウム",
+          "密栓して冷暗所に保管"
+        ],
+        [
+          "陽イオン界面活性剤",
+          "普通の石けんで効力が落ちる"
+        ]
+      ]
     }
   ]
 }

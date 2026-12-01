@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、美容師の本籍地都道府県名です。",
+      "say": "正解は2番。美容師の本籍がある都道府県名は、美容所の開設届に書く事項に含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、該当しない。公式正答です。本籍地都道府県名は届出事項ではありません。",
+      "say": "2番は、美容師本人の本籍地の都道府県名でした。本籍とは、戸籍を置く場所です。開設届で免許を照合するために使うのは登録番号で、本籍地の都道府県名は届出事項に含まれません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、届出事項に該当する。美容師の氏名と登録番号は、届出事項として扱われます。",
+      "say": "1番は、美容師の名前と登録番号です。登録番号は、免許を受けた人を記録上で確認するための番号なので、名前と合わせて届けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、届出事項に該当する。管理美容師を置くべき場合は、氏名と住所が必要です。",
+      "say": "3番は、必要な場合の管理美容師の名前と住所でした。衛生の管理を任される人を特定するために、両方を届けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、届出事項に該当する。施行規則第19条第1項第5号に「その他の従業者の氏名」とあり、美容師以外の従業者の氏名も届出事項に該当します。",
+      "say": "4番は、美容師以外の従業者の名前です。店で働く人を把握するため、美容師の資格のない従業者の氏名も含まれます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式の正答は、2、です。",
+      "say": "美容所の開設届では、働く人と衛生管理を担う人を確認する情報を届けます。",
       "transform_codes": [
         "format"
       ]
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "美容師の氏名及び登録番号",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "管理美容師を置くべき場合は、管理美容師の氏名及び住所",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -180,8 +180,34 @@
       "verdict": "incorrect",
       "judgement_span": "美容師以外の従業者の氏名",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "開設届に載る従業者情報",
+      "rows": [
+        [
+          "美容師",
+          "氏名と登録番号"
+        ],
+        [
+          "管理美容師を置く場合",
+          "管理美容師の氏名と住所"
+        ],
+        [
+          "その他の従業者",
+          "氏名"
+        ]
+      ]
     }
   ]
 }

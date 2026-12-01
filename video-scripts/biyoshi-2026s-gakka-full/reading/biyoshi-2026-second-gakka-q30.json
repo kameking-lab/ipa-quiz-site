@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、記述エーと記述ディーです。",
+      "say": "正解は4番。大唾液腺の3種類と、すい臓が消化のための液を出すという組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エーとディーが正しい記述です。",
+      "say": "4番は、耳下腺、顎下腺、舌下腺が大唾液腺で、すい臓がすい液を出すという内容です。唾液腺はだ液を作ります。すい臓が出すすい液は、たんぱく質や脂質などを分解するのを助けます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーが誤りです、噴門と幽門が逆。",
+      "say": "1番は、胃の入り口が幽門だとするビーを含みます。胃の入り口は噴門です。小腸への出口が幽門です。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーとシーがどちらも誤りです。",
+      "say": "2番は、胃の入り口を幽門とし、盲腸を小腸に入れる組み合わせです。入り口の名前も、盲腸の分類も違います。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーが誤りです、小腸は十二指腸、空腸、回腸で、盲腸は大腸。",
+      "say": "3番は、盲腸を小腸の一部とするシーを含みます。小腸は、十二指腸、空腸、回腸です。盲腸は回腸の先にある大腸の一部です。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胃の入口と出口の名称や、小腸と大腸に含まれる部位を、消化管の順序と一緒に押さえましょう。",
+      "say": "食べ物の通る順をたどりながら、途中で唾液やすい液がどこから加わるかを覚えます。",
       "transform_codes": []
     }
   ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "aとb",
       "error_span": "aとb",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "cとd",
       "error_span": "cとd",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -249,6 +249,36 @@
       "literal": "c",
       "meaning": "略号・文字・単位の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "口から腸への通り道",
+      "rows": [
+        [
+          "口",
+          "3つの大唾液腺から唾液"
+        ],
+        [
+          "胃",
+          "噴門から入り、幽門から出る"
+        ],
+        [
+          "小腸",
+          "十二指腸、空腸、回腸。膵液が消化を助ける"
+        ],
+        [
+          "大腸",
+          "入り口付近に盲腸"
+        ]
+      ]
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、前立腺がんです。",
+      "say": "正解は2番。前立腺がんは、この問題でいう糖尿病の合併症に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、糖尿病の合併症には該当しません。したがって正解です。",
+      "say": "2番は、前立腺がんでした。前立腺は男性の生殖器の一部です。前立腺にできるがんは、高血糖が血管や神経を傷めて生じる糖尿病の合併症には分類されません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、合併症に該当します。動脈硬化の進行による大血管障害の一つです。",
+      "say": "1番は、心筋梗塞でした。心臓に血を送る血管が詰まる病気です。糖尿病で動脈硬化が進むと起こりやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、合併症に該当します。糖尿病性神経障害の代表的なものです。",
+      "say": "3番は、末梢神経障害でした。手足などの神経が影響を受け、しびれたり感覚が鈍くなったりします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、合併症に該当します。糖尿病性腎症により腎機能が低下します。",
+      "say": "4番は、腎機能障害でした。腎臓は、血液から老廃物をこし取る臓器です。細い血管が傷むと、その働きが落ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "該当しないものを選ぶ問題です。",
+      "say": "糖尿病の代表的な合併症は、高い血糖が長く続いて血管や神経、腎臓などに影響して起こります。",
       "transform_codes": []
     }
   ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "末梢神経障害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,6 +183,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "糖尿病が影響する場所",
+      "rows": [
+        [
+          "心臓の血管",
+          "心筋梗塞"
+        ],
+        [
+          "手足などの神経",
+          "しびれや感覚の低下"
+        ],
+        [
+          "腎臓",
+          "血液をこす働きの低下"
+        ]
+      ]
     }
   ]
 }

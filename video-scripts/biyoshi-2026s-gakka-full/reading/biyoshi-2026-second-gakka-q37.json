@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「ベンガラは、ベニバナの花から得られる赤色色素である」という選択肢です。",
+      "say": "正解は1番。ベンガラをベニバナの花から取れる色素とする記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ベンガラは酸化鉄系の無機顔料で、ベニバナの花由来の色素ではありません。ベニバナから得られる赤色色素は別のものです。",
+      "say": "1番は、ベンガラがベニバナの花から取れるとしています。ベンガラは、鉄と酸素からできる赤い顔料です。植物から取る色素とは由来が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、酸化鉄は着色原料として使われ、黄色、黄酸化鉄、赤色、ベンガラ、黒色、黒酸化鉄、があります。",
+      "say": "2番は、酸化鉄に黄色、赤、黒があるという記述です。酸化鉄の種類や状態によって色が変わり、赤い種類がベンガラです。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、酸化チタンは隠ぺい力の高い白色顔料で、ファンデーション類に配合されます。",
+      "say": "3番は、酸化チタンを白い顔料としてファンデーションに使うという説明です。顔料は色を付ける粉で、酸化チタンは下の色を覆う力もあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、タール色素はメイクアップ用香粧品に使われますが、法令で定められた色素から選んで使う必要があります。",
+      "say": "4番は、メイクに使うタール色素を法令に定められたものから選ぶという記述です。合成した色素は、使用が認められた種類から選びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誤っているものを選ぶ問題です。",
+      "say": "名前や色が似ていても、植物から取る色素と、鉱物をもとにした顔料を分けて考えます。",
       "transform_codes": []
     }
   ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化鉄は着色原料で、黄色、赤色、黒色がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化チタンは、白色顔料としてファンデーション類に配合される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -181,8 +181,34 @@
       "verdict": "incorrect",
       "judgement_span": "有機合成色素(タール色素)は、メイクアップ用香粧品に用いられるが、法令で定められた色素から選択しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "色材の色と由来",
+      "rows": [
+        [
+          "ベンガラ",
+          "赤い酸化鉄"
+        ],
+        [
+          "酸化チタン",
+          "下の色を覆う白色顔料"
+        ],
+        [
+          "タール色素",
+          "法令が認めた種類を使う"
+        ]
+      ]
     }
   ]
 }

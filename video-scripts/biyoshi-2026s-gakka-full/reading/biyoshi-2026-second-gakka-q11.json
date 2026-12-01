@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「空欄エーは、80。空欄ビーは、6。空欄シーは、女性」という選択肢です。",
+      "say": "正解は1番。男女とも80年を超え、差は6年以上で、女性の方が長いです。",
       "transform_codes": [
         "format",
         "label"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、正しい組合せです。男女とも80年を超え、差は6年以上で、女性の方が長いです。",
+      "say": "1番は、80年、6年、女性という組み合わせでした。平均寿命とは、0歳の人が平均してあと何年生きるかを示す値です。2020年は男女とも80年を超え、女性の方が6年以上長くなりました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーとビーは合っていますが、シーが誤りです。長いのは男性ではなく女性です。",
+      "say": "2番は、80年と6年は同じですが、男性を長い方としました。2020年の統計で長いのは女性です。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、女性が長い点は合っています。しかし男女とも90年を超えてはおらず、差も10年以上ではありません。",
+      "say": "3番は、男女とも90年超えで差が10年以上という判断です。女性が長い点は合っていますが、二つの数値はどちらも大きすぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、90年、10年以上という数値が実際と合いません。また長いのは女性なので、シーも誤りです。",
+      "say": "4番は、男性の方が長く、男女とも90年を超えるという組み合わせです。数値に加え、どちらが長いかも実際とは逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平均寿命の問題では、男女それぞれの水準に加えて、その差とどちらが長いかを確認します。",
+      "say": "2020年の日本の平均寿命は、男女とも80年を超え、女性の方が6年以上長いという関係です。",
       "transform_codes": []
     }
   ],
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "A:80 / B:6 / C:男性",
       "error_span": "A:80 / B:6 / C:男性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "A:90 / B:10 / C:女性",
       "error_span": "A:90 / B:10 / C:女性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "A:90 / B:10 / C:男性",
       "error_span": "A:90 / B:10 / C:男性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -211,6 +211,32 @@
       "literal": "[ ]",
       "meaning": "語句を入れる空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "2020年の平均寿命",
+      "rows": [
+        [
+          "男女それぞれ",
+          "80年超"
+        ],
+        [
+          "男女の差",
+          "6年以上"
+        ],
+        [
+          "長い方",
+          "女性"
+        ]
+      ]
     }
   ]
 }
