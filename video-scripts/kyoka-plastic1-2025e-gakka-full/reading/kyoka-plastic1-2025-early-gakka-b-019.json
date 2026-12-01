@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。電動ポリッシャで起こるエフアールピーの表面の摩擦によって、焦げ目や変色などが生じることがある。",
+      "say": "正解はハ。磨くときの摩擦で、成形品に焦げや変色が起きることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じ場所を強く磨き続けるなどして摩擦熱が生じると、表面の焦げや変色につながります。",
+      "say": "ハの「電動ポリッシャの摩擦で焦げや変色」は適切です。電動ポリッシャは表面を磨く機械です。同じ場所を長くこすると、摩擦で熱がたまります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。番手が大きいほど細かくなります。粗くなるという説明は逆です。",
+      "say": "イの「紙の番手が大きいほど粗い」は逆です。番手が大きい方が細かい粒です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。耐水ペーパーで整えた後、コンパウンドで仕上げる順序が基本です。",
+      "say": "ロの「コンパウンドが耐水ペーパーより先」は順が逆です。紙やすりで形を整え、細かな研磨剤でつやを出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。艶出し材は多いほどよいわけではなく、適量で均一に磨く必要があります。",
+      "say": "ニの「つや出し材は多いほどよい」は誤りです。多くするより、適量を均一に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "磨くときは表面の温度が上がり過ぎないように気を配ります。",
+      "say": "仕上げは粗い調整から細かい磨きへ進み、同じ場所に熱をためないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,33 +175,33 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "耐水ペーパーは、番手が大きいほど粗くなる。",
-      "error_span": "耐水ペーパーは、番手が大きいほど粗くなる。",
+      "judgement_span": "番手が大きいほど粗くなる",
+      "error_span": "番手が大きいほど粗くなる",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "コンパウンドを用いる仕上げは、耐水ペーパーを用いる仕上げの前に行う。",
-      "error_span": "コンパウンドを用いる仕上げは、耐水ペーパーを用いる仕上げの前に行う。",
-      "reason_mode": "brief",
+      "judgement_span": "耐水ペーパーを用いる仕上げの前",
+      "error_span": "耐水ペーパーを用いる仕上げの前",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "電動ポリッシャで起こるFRPの表面の摩擦によって、焦げ目や変色などが生じることがある。",
+      "judgement_span": "焦げ目や変色などが生じる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "電動ポリッシャに使用する艶出し材は、多いほど艶が出やすい。",
-      "error_span": "電動ポリッシャに使用する艶出し材は、多いほど艶が出やすい。",
-      "reason_mode": "brief",
+      "judgement_span": "多いほど艶が出やすい",
+      "error_span": "多いほど艶が出やすい",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -210,6 +210,27 @@
       "literal": "FRP",
       "meaning": "略語・型番または文字ラベル",
       "reading": "エフアールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "磨きの進め方",
+      "rows": [
+        [
+          "耐水ペーパー",
+          "表面を先に整える"
+        ],
+        [
+          "研磨剤",
+          "細かく磨いてつやを出す"
+        ],
+        [
+          "回転する工具",
+          "摩擦熱に注意"
+        ]
+      ]
     }
   ]
 }
