@@ -1,0 +1,279 @@
+{
+  "question_id": "caremanager-2023-annual-gakka-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.wakayama.lg.jp/prefg/040300/caremane-test/d00215112_d/fil/mondai.pdf",
+    "answer_url": "https://www.pref.wakayama.lg.jp/prefg/040300/caremane-test/d00215112_d/fil/seitoubangou.pdf",
+    "law_reference_date": "2023-10-08"
+  },
+  "original": {
+    "prompt": "検査について適切なものはどれか。3つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腹囲が男性85cm以上，女性90cm以上の場合は，メタボリックシンドロームの診断において腹部型の肥満とされる。"
+      },
+      {
+        "label_official": "2",
+        "text": "AST（GOT）は，肝臓以外の臓器の疾患でも上昇する。"
+      },
+      {
+        "label_official": "3",
+        "text": "ヘモグロビンA1cは，採血時の血糖レベルを評価するのに適している。"
+      },
+      {
+        "label_official": "4",
+        "text": "尿検査は，尿路感染症の診断に有効である。"
+      },
+      {
+        "label_official": "5",
+        "text": "CRP（C反応性たんぱく質）は，体内で炎症が起きているときに低下する。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "適切なものを3つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q28.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問28。健診と検査値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "検査について適切なものはどれか。3つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腹囲が男性85cm以上、女性90cm以上の場合は、メタボリックシンドロームの診断において腹部型の肥満とされる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーエスティー、ジーオーティー、は、肝臓以外の臓器の疾患でも上昇する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ヘモグロビンエーワンシーは、採血時の血糖レベルを評価するのに適している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。尿検査は、尿路感染症の診断に有効である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーアールピー、シー反応性たんぱく質、は、体内で炎症が起きているときに低下する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを3つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]",
+        "choices[4]"
+      ],
+      "say": "正解は、1番、2番、4番。1番は、メタボリックシンドロームの診断において腹部型の肥満とされる。2番は、エーエスティー、ジーオーティー、は、肝臓以外の臓器の疾患でも上昇する。4番は、尿検査は、尿路感染症の診断に有効である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「腹囲が男性85cm以上、女性90cm以上の場合は、メタボリックシンドロームの診断において腹部型の肥満とされる」です。腹囲はお腹まわりの長さです。男性85センチ以上、女性90センチ以上が腹部型の肥満の目安です。症候群の診断では、ほかの項目も確かめます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「エーエスティー、ジーオーティー、は、肝臓以外の臓器の疾患でも上昇する」です。エーエスティーは、肝臓や筋肉などにある酵素です。肝臓以外の組織が傷んでも、血液中の値が上がることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「尿検査は、尿路感染症の診断に有効である」です。尿路は尿の通り道です。尿を調べ、白血球や細菌などの所見を確認すると、感染の判断に役立ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「ヘモグロビンエーワンシーは、採血時の血糖レベルを評価するのに適している」です。ヘモグロビンエーワンシーは、過去1、2か月ほどの血糖の傾向を見る指標です。採血した時点の値は血糖値で見ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の要点は、「シーアールピー、シー反応性たんぱく質、は、体内で炎症が起きているときに低下する」です。シーアールピーは、炎症があると血液中で増えるたんぱく質です。炎症があるときに低下するという記述は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.c15",
+      "role": "summary",
+      "source_ref": null,
+      "say": "検査値ごとに、どの臓器や時間帯の状態を反映するかが違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "腹囲が男性85cm以上，女性90cm以上の場合は，メタボリックシンドロームの診断において腹部型の肥満とされる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "AST（GOT）は，肝臓以外の臓器の疾患でも上昇する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ヘモグロビンA1cは，採血時の血糖レベルを評価するのに適している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "尿検査は，尿路感染症の診断に有効である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CRP（C反応性たんぱく質）は，体内で炎症が起きているときに低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.c14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/caremanager/2023-26/q28.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q28.c10",
+      "kind": "compare",
+      "title": "健診と検査値",
+      "rows": [
+        [
+          "選択肢 1",
+          "メタボリックシンドロームの診断において腹部型の肥満とされる"
+        ],
+        [
+          "判断の根拠",
+          "腹囲はお腹まわりの長さです"
+        ]
+      ]
+    }
+  ]
+}
