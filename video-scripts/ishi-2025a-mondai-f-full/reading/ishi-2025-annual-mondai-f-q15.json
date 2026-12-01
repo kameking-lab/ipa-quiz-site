@@ -1,0 +1,282 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "医療保険はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "医療扶助"
+      },
+      {
+        "label_official": "B",
+        "text": "介護保険"
+      },
+      {
+        "label_official": "C",
+        "text": "国民年金"
+      },
+      {
+        "label_official": "D",
+        "text": "後期高齢者医療制度"
+      },
+      {
+        "label_official": "E",
+        "text": "労働者災害補償保険"
+      }
+    ],
+    "answer_official_label": "D"
+  },
+  "ask": {
+    "text": "医療保険はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。医療保険。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療保険はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、医療扶助。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、介護保険。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、国民年金。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、後期高齢者医療制度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、労働者災害補償保険。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q15.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療保険はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "reveal",
+      "source_ref": "choices[D]",
+      "say": "正解はディー。後期高齢者医療制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、後期高齢者医療制度、という内容でした。対象者の医療に関する費用を給付する制度です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、医療扶助、という内容でした。生活保護の扶助の一つです。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、介護保険、という内容でした。介護サービスを給付するための保険です。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、国民年金、という内容でした。老齢、障害、遺族年金を扱う制度です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、労働者災害補償保険、という内容でした。仕事や通勤に伴う負傷や疾病などを補償する。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "choices[D]",
+      "say": "後期高齢者医療制度は、対象者の診療費などを給付する医療保険制度です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "医療扶助",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "介護保険",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.12"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "国民年金",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.13"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "後期高齢者医療制度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.10"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "労働者災害補償保険",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q15.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.11",
+        "q15.12",
+        "q15.13",
+        "q15.14"
+      ],
+      "kind": "compare",
+      "title": "医療保険",
+      "rows": [
+        [
+          "D",
+          "対象者の医療に関する費用を給付する制度です"
+        ],
+        [
+          "A",
+          "生活保護の扶助の1つです"
+        ],
+        [
+          "B",
+          "介護サービスを給付するための保険です"
+        ],
+        [
+          "C",
+          "老齢・障害・遺族年金を扱う制度です"
+        ]
+      ],
+      "active": {
+        "q15.10": 0,
+        "q15.11": 1,
+        "q15.12": 2,
+        "q15.13": 3
+      }
+    }
+  ]
+}

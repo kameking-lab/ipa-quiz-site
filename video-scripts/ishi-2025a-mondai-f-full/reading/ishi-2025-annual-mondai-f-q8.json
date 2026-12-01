@@ -1,0 +1,273 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "職場で健康診断の実施が規定されているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "雇入時"
+      },
+      {
+        "label_official": "B",
+        "text": "退職した時"
+      },
+      {
+        "label_official": "C",
+        "text": "労働災害発生時"
+      },
+      {
+        "label_official": "D",
+        "text": "長時間労働した時"
+      },
+      {
+        "label_official": "E",
+        "text": "休職から復職した時"
+      }
+    ],
+    "answer_official_label": "A"
+  },
+  "ask": {
+    "text": "職場で健康診断の実施が規定されているのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。職場で健康診断の実施が規定されているの。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "職場で健康診断の実施が規定されているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、雇入時。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、退職した時。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、労働災害発生時。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、長時間労働した時。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、休職から復職した時。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q8.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "職場で健康診断の実施が規定されているのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reveal",
+      "source_ref": "choices[A]",
+      "say": "正解はエー。雇入時。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、雇入時、という内容でした。雇入時は法令で健康診断が定められた時点です。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、退職した時、という内容でした。退職時の一般健康診断を問う規定ではない。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、労働災害発生時、という内容でした。労災が起きた時点での診療と、一般健康診断の実施時期を区別する。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、長時間労働した時、という内容でした。長時間労働に対する面接指導は、雇入時の健康診断と別の制度です。",
+      "transform_codes": [],
+      "choice_label": "D"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、休職から復職した時、という内容でした。復職時の個別の就業判断と、雇入時の一般健康診断は別です。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q8.15",
+      "role": "summary",
+      "source_ref": "choices[A]",
+      "say": "労働安全衛生規則は、常時使用する労働者を雇い入れる際の健康診断を定めている。",
+      "transform_codes": [],
+      "choice_label": "A"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "雇入時",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.10"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "退職した時",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.11"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "労働災害発生時",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.12"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "長時間労働した時",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.13"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "休職から復職した時",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q8.14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.10",
+        "q8.11",
+        "q8.12",
+        "q8.13",
+        "q8.14"
+      ],
+      "kind": "compare",
+      "title": "職場で健康診断の実施が規定されているの",
+      "rows": [
+        [
+          "A",
+          "雇入時は法令で健康診断が定められた時点です"
+        ],
+        [
+          "B",
+          "退職時の一般健康診断を問う規定ではない"
+        ],
+        [
+          "C",
+          "労災が起きた時点での診療と、一般健康診断の実施時期を区別する"
+        ],
+        [
+          "D",
+          "長時間労働に対する面接指導は、雇入時の健康診断と別の制度です"
+        ]
+      ],
+      "active": {
+        "q8.10": 0,
+        "q8.11": 1,
+        "q8.12": 2,
+        "q8.13": 3
+      }
+    }
+  ]
+}

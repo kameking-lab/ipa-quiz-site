@@ -1,0 +1,282 @@
+{
+  "question_id": "ishi-2025-annual-mondai-f-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01f_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "医科診療医療費が最も大きいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "呼吸器系の疾患"
+      },
+      {
+        "label_official": "B",
+        "text": "循環器系の疾患"
+      },
+      {
+        "label_official": "C",
+        "text": "精神及び行動の障害"
+      },
+      {
+        "label_official": "D",
+        "text": "内分泌、栄養及び代謝疾患"
+      },
+      {
+        "label_official": "E",
+        "text": "筋骨格系及び結合組織の疾患"
+      }
+    ],
+    "answer_official_label": "B"
+  },
+  "ask": {
+    "text": "医科診療医療費が最も大きいのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。医科診療医療費が最も大きいの。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医科診療医療費が最も大きいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー、呼吸器系の疾患。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー、循環器系の疾患。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー、精神及び行動の障害。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー、内分泌、栄養及び代謝疾患。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー、筋骨格系及び結合組織の疾患。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医科診療医療費が最も大きいのはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reveal",
+      "source_ref": "choices[B]",
+      "say": "正解はビー。循環器系の疾患。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[B]",
+      "say": "ビーは、循環器系の疾患、という内容でした。循環器系の疾患が提示された五分類の中で最も大きい。",
+      "transform_codes": [],
+      "choice_label": "B"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[A]",
+      "say": "エーは、呼吸器系の疾患、という内容でした。呼吸器系は提示された分類中の最大ではない。",
+      "transform_codes": [],
+      "choice_label": "A"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[C]",
+      "say": "シーは、精神及び行動の障害、という内容でした。精神及び行動の障害は循環器系を上回らない。",
+      "transform_codes": [],
+      "choice_label": "C"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[D]",
+      "say": "ディーは、内分泌、栄養及び代謝疾患、という内容でした。内分泌、栄養、代謝疾患は提示分類中の最大ではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q17.14",
+      "role": "reason",
+      "source_ref": "choices[E]",
+      "say": "イーは、筋骨格系及び結合組織の疾患、という内容でした。筋骨格系及び結合組織の疾患も循環器系を上回らない。",
+      "transform_codes": [],
+      "choice_label": "E"
+    },
+    {
+      "id": "q17.15",
+      "role": "summary",
+      "source_ref": "choices[B]",
+      "say": "提示された分類のうち金額が最も大きいのは循環器系の疾患です。",
+      "transform_codes": [],
+      "choice_label": "B"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "呼吸器系の疾患",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.11"
+      ]
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "循環器系の疾患",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "精神及び行動の障害",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.12"
+      ]
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "内分泌、栄養及び代謝疾患",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.13"
+      ]
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "筋骨格系及び結合組織の疾患",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.10",
+        "q17.11",
+        "q17.12",
+        "q17.13",
+        "q17.14"
+      ],
+      "kind": "compare",
+      "title": "医科診療医療費が最も大きいの",
+      "rows": [
+        [
+          "B",
+          "循環器系の疾患が提示された五分類の中で最も大きい"
+        ],
+        [
+          "A",
+          "呼吸器系は提示された分類中の最大ではない"
+        ],
+        [
+          "C",
+          "精神及び行動の障害は循環器系を上回らない"
+        ],
+        [
+          "D",
+          "内分泌・栄養・代謝疾患は提示分類中の最大ではない"
+        ]
+      ],
+      "active": {
+        "q17.10": 0,
+        "q17.11": 1,
+        "q17.12": 2,
+        "q17.13": 3
+      }
+    }
+  ]
+}
