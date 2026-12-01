@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=19",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、食品の香りに関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "まつたけの香りの主成分は、シトラールである。"
+      },
+      {
+        "label_official": "2",
+        "text": "液体中の香気成分は、振動により発散しやすくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "魚の生臭みの主成分は、トリメチルアミンである。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品の香りは、時間とともに臭気成分が増加する場合を除き、時間が経つと次第に失われる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "食品の香りに関する記述として、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。食品の香り。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、食品の香りに関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。まつたけの香りの主成分は、シトラールである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。液体中の香気成分は、振動により発散しやすくなる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。魚の生臭みの主成分は、トリメチルアミンである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食品の香りは、時間とともに臭気成分が増加する場合を除き、時間が経つと次第に失われる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の香りに関する記述として、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。まつたけの香りの主成分は、シトラールである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "まつたけの香りにはマツタケオールなどが関わる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。気液の接触が促進されると、液体中の揮発性香気成分が空気中に移りやすくなる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。トリメチルアミンは海産魚などの生臭みに関わる揮発性成分です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。香気成分は時間とともに揮発する。新たなにおい成分を生じる変化が起きる場合もある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シトラールはレモンのような香りを示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "まつたけの香りの主成分は、シトラールである。",
+      "error_span": "まつたけの香りの主成分は、シトラールである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "液体中の香気成分は、振動により発散しやすくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "魚の生臭みの主成分は、トリメチルアミンである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食品の香りは、時間とともに臭気成分が増加する場合を除き、時間が経つと次第に失われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

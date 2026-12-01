@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=13",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、調理場の衛生管理に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "調理場は、湿度80％以下、温度25℃以下に保つことが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "調理台は床面からのはね水による汚染を防止するため、床面から60ｃｍ以上の高さにする。"
+      },
+      {
+        "label_official": "3",
+        "text": "調理室の全般的標準照度は50ルクス以上に保つ。"
+      },
+      {
+        "label_official": "4",
+        "text": "調理に使用する水は、貯水槽を設置している場合、遊離残留塩素濃度が0．1ｍｇ／Ｌ以上であることを始業前と調理作業終了後に毎日点検する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "調理場の衛生管理に関する記述として、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。調理場の衛生管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、調理場の衛生管理に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。調理場は、湿度80パーセント以下、温度25度以下に保つことが望ましい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。調理台は床面からのはね水による汚染を防止するため、床面から60センチメートル以上の高さにする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。調理室の全般的標準照度は50ルクス以上に保つ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。調理に使用する水は、貯水槽を設置している場合、遊離残留塩素濃度がゼロ点イチミリグラム毎リットル以上であることを始業前と調理作業終了後に毎日点検する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理場の衛生管理に関する記述として、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。調理室の全般的標準照度は50ルクス以上に保つです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "調理室は作業に必要な照度を確保する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。大量調理施設の衛生管理では、温度25度以下、湿度80パーセント以下に保つことが望ましい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。床からの跳ね水による汚染を防ぐため、調理台などは床面から所定の高さを確保する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。貯水槽や井戸を使う場合、始業前と調理終了後に所定の遊離残留塩素濃度を確認して記録する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "労働安全衛生規則で普通の作業の照度は150ルクス以上とされる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "調理場は、湿度80％以下、温度25℃以下に保つことが望ましい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "調理台は床面からのはね水による汚染を防止するため、床面から60ｃｍ以上の高さにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "調理室の全般的標準照度は50ルクス以上に保つ。",
+      "error_span": "調理室の全般的標準照度は50ルクス以上に保つ。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "調理に使用する水は、貯水槽を設置している場合、遊離残留塩素濃度が0．1ｍｇ／Ｌ以上であることを始業前と調理作業終了後に毎日点検する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "0.1",
+      "meaning": "小数",
+      "reading": "ゼロ点イチ"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "調理室は作業に必要な照度を確保する。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ]
+}

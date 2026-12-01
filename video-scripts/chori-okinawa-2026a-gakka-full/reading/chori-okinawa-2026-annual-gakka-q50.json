@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=19",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、味に関する記述として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "甘味、酸味、塩味、苦味、辛味の5つが基本味とされている。"
+      },
+      {
+        "label_official": "2",
+        "text": "甘味は、10～20℃で最も強く感じる。"
+      },
+      {
+        "label_official": "3",
+        "text": "塩味と苦味は、高温で弱く、温度が下がると強く感じる。"
+      },
+      {
+        "label_official": "4",
+        "text": "同じ味をもつ2種以上の呈味物質を混合したとき、相互に味を強め合う現象を対比効果という。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "味に関する記述として、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。味の感じ方。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、味に関する記述として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。甘味、酸味、塩味、苦味、辛味の5つが基本味とされている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。甘味は、10から20度で最も強く感じる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。塩味と苦味は、高温で弱く、温度が下がると強く感じる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。同じ味をもつ2種以上の呈味物質を混合したとき、相互に味を強め合う現象を対比効果という。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "味に関する記述として、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。塩味と苦味は、高温で弱く、温度が下がると強く感じるです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "温度が高いと塩味や苦味が弱く感じられ、温度が下がると強く感じられる場合があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。甘味の感じ方は糖の種類や温度などの条件で変わる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。同系の味が組み合わさって強まる現象は相乗効果です。対比効果は異なる味を合わせて一方を強める作用を指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "五基本味は甘味、酸味、塩味、苦味及びうま味です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "甘味、酸味、塩味、苦味、辛味の5つが基本味とされている。",
+      "error_span": "甘味、酸味、塩味、苦味、辛味の5つが基本味とされている。",
+      "reason_mode": "brief",
+      "covered_by": "summary"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "甘味は、10～20℃で最も強く感じる。",
+      "error_span": "甘味は、10～20℃で最も強く感じる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "塩味と苦味は、高温で弱く、温度が下がると強く感じる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "同じ味をもつ2種以上の呈味物質を混合したとき、相互に味を強め合う現象を対比効果という。",
+      "error_span": "同じ味をもつ2種以上の呈味物質を混合したとき、相互に味を強め合う現象を対比効果という。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "～",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

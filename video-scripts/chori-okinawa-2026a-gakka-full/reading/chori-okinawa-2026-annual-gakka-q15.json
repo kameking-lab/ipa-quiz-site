@@ -1,0 +1,241 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=7",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次のうち、遺伝子組換え食品表示に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分別生産流通管理が行われた遺伝子組換え食品の場合、「遺伝子組換えである旨」は、義務表示である。"
+      },
+      {
+        "label_official": "2",
+        "text": "遺伝子組換え食品と非遺伝子組換え食品が分別されていない場合、「遺伝子組換え不分別である旨」は、義務表示である。"
+      },
+      {
+        "label_official": "3",
+        "text": "遺伝子組換え農産物が混入しないよう適切に分別生産流通管理を実施している場合、「分別生産流通管理している旨」は、任意表示である。"
+      },
+      {
+        "label_official": "4",
+        "text": "遺伝子組換え農作物の混入がない原材料を使用している場合、「非遺伝子組換えである旨」は、義務表示である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "遺伝子組換え食品表示に関する記述として、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。遺伝子組換え食品の表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、遺伝子組換え食品表示に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分別生産流通管理が行われた遺伝子組換え食品の場合、遺伝子組換えである旨は、義務表示である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。遺伝子組換え食品と非遺伝子組換え食品が分別されていない場合、遺伝子組換え不分別である旨は、義務表示である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。遺伝子組換え農産物が混入しないよう適切に分別生産流通管理を実施している場合、分別生産流通管理している旨は、任意表示である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。遺伝子組換え農作物の混入がない原材料を使用している場合、非遺伝子組換えである旨は、義務表示である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "遺伝子組換え食品表示に関する記述として、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。遺伝子組換え農作物の混入がない原材料を使用している場合、非遺伝子組換えである旨は、義務表示である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "組換え原料が混入していないことが確認できる場合の遺伝子組換えでないの表示は任意です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。表示義務の対象となる食品では、分別管理された遺伝子組換え原料を使用した場合、その旨を表示する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。対象農産物で組換え原料と非組換え原料を分別していない場合は、不分別であることを表示する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。適切な分別生産流通管理を行ったことは、所定の条件の下で任意に表示できます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "遺伝子組換え食品の表示は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "分別生産流通管理が行われた遺伝子組換え食品の場合、「遺伝子組換えである旨」は、義務表示である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "遺伝子組換え食品と非遺伝子組換え食品が分別されていない場合、「遺伝子組換え不分別である旨」は、義務表示である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "遺伝子組換え農産物が混入しないよう適切に分別生産流通管理を実施している場合、「分別生産流通管理している旨」は、任意表示である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "遺伝子組換え農作物の混入がない原材料を使用している場合、「非遺伝子組換えである旨」は、義務表示である。",
+      "error_span": "遺伝子組換え農作物の混入がない原材料を使用している場合、「非遺伝子組換えである旨」は、義務表示である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

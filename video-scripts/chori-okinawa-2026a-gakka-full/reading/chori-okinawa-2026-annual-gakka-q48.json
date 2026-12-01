@@ -1,0 +1,247 @@
+{
+  "question_id": "chori-okinawa-2026-annual-gakka-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=18",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r8cho_qa.pdf#page=23",
+    "law_reference_date": "2026-04-23"
+  },
+  "original": {
+    "prompt": "次の計量用器具に関する記述の（ア）～（ウ）に入る語句の組み合わせとして、正しいものはどれか。小さじの容量は5ｍＬで、砂糖小さじ1杯は（ア）ｇ、みそ・しょうゆ小さじ1杯は（イ）ｇであり、大さじは小さじの（ウ）倍量である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5 － 6 － 5"
+      },
+      {
+        "label_official": "2",
+        "text": "3 － 5 － 5"
+      },
+      {
+        "label_official": "3",
+        "text": "5 － 5 － 3"
+      },
+      {
+        "label_official": "4",
+        "text": "3 － 6 － 3"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "計量用器具に関する記述の空欄アから空欄ウに入る語句の組み合わせとして、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。計量用器具。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の計量用器具に関する記述の空欄アから空欄ウに入る語句の組み合わせとして、正しいものはどれか。小さじの容量は5ミリリットルで、砂糖小さじ1杯は空欄アジー、みそ、しょうゆ小さじ1杯は空欄イジーであり、大さじは小さじの空欄ウ倍量である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄アは、5。空欄ウは、6。空欄イは、5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄アは、3。空欄ウは、5。空欄イは、5。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄アは、5。空欄ウは、5。空欄イは、3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄アは、3。空欄ウは、6。空欄イは、3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計量用器具に関する記述の空欄アから空欄ウに入る語句の組み合わせとして、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄アは、3。空欄ウは、6。空欄イは、3です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "小さじは5ミリリットル、大さじは15ミリリットルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小さじ1の上白糖は約3グラム、みそやしょうゆは約6グラムです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5 － 6 － 5",
+      "error_span": "5 － 6 － 5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3 － 5 － 5",
+      "error_span": "3 － 5 － 5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5 － 5 － 3",
+      "error_span": "5 － 5 － 3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "3 － 6 － 3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(ア)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "(ウ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "(イ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ジー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    }
+  ]
+}
