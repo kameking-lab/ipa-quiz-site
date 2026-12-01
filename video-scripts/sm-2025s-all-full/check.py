@@ -68,6 +68,11 @@ def main():
     codes = set('format label number_unit formula figure oral_reference oral_syntax'.split())
     raw_symbols = re.compile(r'[⇒⇐⇔→←↑↓≦≧≤≥≠≈≒①-⑳ΩΩµμ₀-₉⁰-⁹α-ωΑ-Ω<>＝=＋+×÷−*/|~～∧∨¬]|[\[\]{}()]|[,:;]')
     held = {q['question_id']: q for q in manifest['held']}
+    released = {entry['question_id']: entry for entry in manifest.get('audit_released', [])}
+    for qid, entry in released.items():
+        text = show(entry['source_revision'], entry['data_path'])
+        current = next(q for q in json.loads(text[text.index('[\n'):text.rindex(']') + 1]) if q['id'] == qid)
+        source[qid] = current
     results = []
     for qid in expected['questionIds']:
         failures = []
@@ -90,7 +95,7 @@ def main():
             q = source[qid]
             for key in ['question_id', 'source_revision', 'source', 'original', 'ask', 'segments', 'explanations']:
                 require(bool(d.get(key)), 'required_fields', 'required: ' + key)
-            require(d['question_id'] == qid and d['source_revision'] == manifest['source_revision'],
+            require(d['question_id'] == qid and d['source_revision'] == released.get(qid, {}).get('source_revision', manifest['source_revision']),
                     'original_matches_source', 'question ID or source revision mismatch')
             for key in ['paper_url', 'answer_url']:
                 require(bool(d['source'].get(key)), 'required_fields', 'source.' + key)
@@ -197,6 +202,13 @@ def main():
                 ) for key, value in doc.items()
                     if key not in {'explanations', 'visuals', 'imageUrls', 'original_pages'}}
 
+            if qid in released:
+                original_doc['source_revision'] = d['source_revision']
+                original_doc['original']['answer_official_label'] = q['answer']
+                original_doc.pop('answer_discrepancy', None)
+                for segment in original_doc['segments']:
+                    if segment['role'] == 'reveal':
+                        segment.update(choice_label=q['answer'], source_ref=f"choices[{q['answer']}]")
             if is_held:
                 require(d == original_doc, 'hold_record', 'a held script was changed')
             else:
