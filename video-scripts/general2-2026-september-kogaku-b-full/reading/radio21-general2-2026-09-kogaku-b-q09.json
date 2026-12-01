@@ -1,0 +1,220 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q09",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "半波長ダイポールアンテナの給電点の電流が5〔A〕のとき、最大放射方向に30〔km〕離れた点における自由空間電界強度の大きさの値として、正しいものを下の番号から選べ。",
+    "conditions": [
+      "ただし、アンテナの実効長leは、波長をλ〔m〕とすれば、le＝λ/π〔m〕である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10〔mV/m〕"
+      },
+      {
+        "label_official": "2",
+        "text": "20〔mV/m〕"
+      },
+      {
+        "label_official": "3",
+        "text": "30〔mV/m〕"
+      },
+      {
+        "label_official": "4",
+        "text": "40〔mV/m〕"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "最大放射方向の自由空間電界強度として、正しい値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A9。半波長アンテナの遠方電界。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "半波長ダイポールアンテナの給電点の電流が5アンペアのとき、最大放射方向に30キロメートル離れた点における自由空間電界強度の大きさの値として、正しいものを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、アンテナの実効長エルイーは、波長をラムダとすれば、ラムダをパイで割った値である。波長と実効長の単位はメートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10ミリボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20ミリボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30ミリボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。40ミリボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最大放射方向の自由空間電界強度として、正しい値を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。10ミリボルト毎メートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "最大放射方向の電界強度は、60パイ、電流、実効長を掛けたものを、波長と距離の積で割ります。実効長がパイ分のラムダなので、ラムダとパイを約分すると、60と電流の積を距離で割る式です。60に5をかけて3万で割ると、10ミリボルト毎メートルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実効長の式を代入すると、この条件では距離と給電点電流から電界を求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10〔mV/m〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20〔mV/m〕",
+      "error_span": "20〔mV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30〔mV/m〕",
+      "error_span": "30〔mV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "40〔mV/m〕",
+      "error_span": "40〔mV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔A〕",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "〔km〕",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "ただし、アンテナの実効長leは、波長をλ〔m〕とすれば、le＝λ/π〔m〕である。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、アンテナの実効長エルイーは、波長をラムダとすれば、ラムダをパイで割った値である。波長と実効長の単位はメートルである。"
+    },
+    {
+      "literal": "mV/m",
+      "meaning": "単位または比",
+      "reading": "ミリボルト毎メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q09"
+    }
+  ]
+}

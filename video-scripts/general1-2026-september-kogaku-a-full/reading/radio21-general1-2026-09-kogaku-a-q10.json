@@ -1,0 +1,299 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す基本的な定電圧回路について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "ただし、ツェナーダイオード DZ のツェナー電圧を5〔V〕、直流入力電圧を15〔V〕、抵抗 R を50〔Ω〕とする。",
+      "DZに流れる電流 IZ〔A〕と負荷抵抗に流れる電流 IL〔A〕との和は、一定である。よって、IZの最大値は、負荷が A のときで、B〔A〕になる。したがって、このときにDZで消費される電力 C〔W〕より大きい許容損失のDZを使用する必要がある。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 短絡、B 0.1、C 1.0"
+      },
+      {
+        "label_official": "2",
+        "text": "A 短絡、B 0.2、C 0.5"
+      },
+      {
+        "label_official": "3",
+        "text": "A 開放、B 0.1、C 1.0"
+      },
+      {
+        "label_official": "4",
+        "text": "A 開放、B 0.2、C 0.5"
+      },
+      {
+        "label_official": "5",
+        "text": "A 開放、B 0.2、C 1.0"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "定電圧回路の負荷条件、電流、電力について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A10。ツェナーダイオード回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、基本的な定電圧回路について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、ツェナーダイオード、ディーゼットのツェナー電圧を5ボルト、直流入力電圧を15ボルト、抵抗アールを50オームとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ディーゼットに流れる電流アイゼットと、負荷抵抗に流れる電流アイエルとの和は一定である。電流の単位はいずれもアンペア。よって、アイゼットの最大値は、負荷が空欄エーのときで、空欄ビーアンペアになる。したがって、このときにディーゼットで消費される電力、空欄シーワットより大きい許容損失のディーゼットを使用する必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "直流電源から直列抵抗を通った先で、ツェナーダイオードと負荷抵抗が並列に接続されています。直列抵抗の電流は、二つの枝の電流に分かれます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは短絡。ビーは0.1。シーは1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは短絡。ビーは0.2。シーは0.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは開放。ビーは0.1。シーは1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは開放。ビーは0.2。シーは0.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーは開放。ビーは0.2。シーは1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定電圧回路の負荷条件、電流、電力について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。負荷が開放のとき、0.2アンペア、1.0ワットです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "負荷を開放すると負荷電流がゼロになり、直列抵抗の電流が全部ダイオードへ流れます。直列抵抗の電圧は15から5を引いた10ボルトです。これを50オームで割ると0.2アンペア。消費電力はダイオードの5ボルトをかけて1ワットです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列の負荷が電流を取らないとき、ツェナーダイオードの消費電力が最大になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 短絡、B 0.1、C 1.0",
+      "error_span": "A 短絡、B 0.1、C 1.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 短絡、B 0.2、C 0.5",
+      "error_span": "A 短絡、B 0.2、C 0.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 開放、B 0.1、C 1.0",
+      "error_span": "A 開放、B 0.1、C 1.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 開放、B 0.2、C 0.5",
+      "error_span": "A 開放、B 0.2、C 0.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A 開放、B 0.2、C 1.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ただし、ツェナーダイオード DZ のツェナー電圧を5〔V〕、直流入力電圧を15〔V〕、抵抗 R を50〔Ω〕とする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、ツェナーダイオード、ディーゼットのツェナー電圧を5ボルト、直流入力電圧を15ボルト、抵抗アールを50オームとする。"
+    },
+    {
+      "literal": "DZに流れる電流 IZ〔A〕と負荷抵抗に流れる電流 IL〔A〕との和は、一定である。よって、IZの最大値は、負荷が A のときで、B〔A〕になる。したがって、このときにDZで消費される電力 C〔W〕より大きい許容損失のDZを使用する必要がある。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ディーゼットに流れる電流アイゼットと、負荷抵抗に流れる電流アイエルとの和は一定である。電流の単位はいずれもアンペア。よって、アイゼットの最大値は、負荷が空欄エーのときで、空欄ビーアンペアになる。したがって、このときにディーゼットで消費される電力、空欄シーワットより大きい許容損失のディーゼットを使用する必要がある。"
+    },
+    {
+      "literal": "A 短絡、B 0.1、C 1.0",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは短絡。ビーは0.1。シーは1.0。"
+    },
+    {
+      "literal": "A 短絡、B 0.2、C 0.5",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは短絡。ビーは0.2。シーは0.5。"
+    },
+    {
+      "literal": "A 開放、B 0.1、C 1.0",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは開放。ビーは0.1。シーは1.0。"
+    },
+    {
+      "literal": "A 開放、B 0.2、C 0.5",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは開放。ビーは0.2。シーは0.5。"
+    },
+    {
+      "literal": "A 開放、B 0.2、C 1.0",
+      "meaning": "原文の式・参照・表記",
+      "reading": "エーは開放。ビーは0.2。シーは1.0。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q10"
+    }
+  ]
+}

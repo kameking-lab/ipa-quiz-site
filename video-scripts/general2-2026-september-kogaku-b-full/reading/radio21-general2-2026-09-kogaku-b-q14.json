@@ -1,0 +1,276 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "半波長ダイポールアンテナに対する相対利得4〔dB〕、地上高20〔m〕の送信アンテナに、周波数150〔MHz〕で40〔W〕の電力を供給して電波を放射したとき、最大放射方向で送信点から20〔km〕離れた平面大地上の受信点における電界強度の値として、最も近いものを下の番号から選べ。",
+    "conditions": [
+      "ただし、受信アンテナの地上高は10〔m〕とし、受信点の電界強度Eは、次式で与えられるものとする。また、アンテナの損失はないものとし、log₁₀2＝0.3とする。",
+      "E₀：送信アンテナによる直接波の電界強度〔V/m〕。h₁、h₂：送、受信アンテナの地上高〔m〕。λ：波長〔m〕。d：送受信点間の距離〔m〕。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "220〔μV/m〕"
+      },
+      {
+        "label_official": "2",
+        "text": "330〔μV/m〕"
+      },
+      {
+        "label_official": "3",
+        "text": "440〔μV/m〕"
+      },
+      {
+        "label_official": "4",
+        "text": "550〔μV/m〕"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "平面大地上の受信点の電界強度として、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A14。平面大地上の電界強度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "半波長ダイポールアンテナに対する相対利得4デシベル、地上高20メートルの送信アンテナに、周波数150メガヘルツで40ワットの電力を供給して電波を放射したとき、最大放射方向で送信点から20キロメートル離れた平面大地上の受信点における電界強度の値として、最も近いものを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、受信アンテナの地上高は10メートルとし、受信点の電界強度イーは次の式で与えられるものとする。また、アンテナの損失はないものとし、2の常用対数を0.3とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イーゼロは送信アンテナによる直接波の電界強度で、単位はボルト毎メートル。エイチ1、エイチ2は送信、受信アンテナのそれぞれの地上高。ラムダは波長、ディーは送受信点間の距離で、地上高、波長、距離の単位はいずれもメートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "full",
+      "role": "condition",
+      "source_ref": "formula-1",
+      "say": "イーは、イーゼロに次の分数をかけた値です。分子は4パイ、エイチ1、エイチ2の積。分母はラムダとディーの積です。イーの単位はボルト毎メートルです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。220マイクロボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。330マイクロボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。440マイクロボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。550マイクロボルト毎メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平面大地上の受信点の電界強度として、最も近いものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。220マイクロボルト毎メートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "相対利得4デシベルを真数に直すと約2.51です。半波長ダイポールの絶対利得1.64をかけると約4.12。30、40ワット、4.12を掛けた値の平方根を2万メートルで割ると、直接波は約3.52ミリボルト毎メートルです。波長は2メートル。4パイかける20かける10を、2かける2万で割った補正係数は約0.0628。直接波にかけて、約221マイクロボルト毎メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "直接波を求めるときは絶対利得を使い、そのあと地上高に応じた補正を加えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "220〔μV/m〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "330〔μV/m〕",
+      "error_span": "330〔μV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "440〔μV/m〕",
+      "error_span": "440〔μV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "550〔μV/m〕",
+      "error_span": "550〔μV/m〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔W〕",
+      "meaning": "単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "〔m〕",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "〔MHz〕",
+      "meaning": "単位",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": "〔km〕",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "〔dB〕",
+      "meaning": "単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "ただし、受信アンテナの地上高は10〔m〕とし、受信点の電界強度Eは、次式で与えられるものとする。また、アンテナの損失はないものとし、log₁₀2＝0.3とする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、受信アンテナの地上高は10メートルとし、受信点の電界強度イーは次の式で与えられるものとする。また、アンテナの損失はないものとし、2の常用対数を0.3とする。"
+    },
+    {
+      "literal": "E₀：送信アンテナによる直接波の電界強度〔V/m〕。h₁、h₂：送、受信アンテナの地上高〔m〕。λ：波長〔m〕。d：送受信点間の距離〔m〕。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "イーゼロは送信アンテナによる直接波の電界強度で、単位はボルト毎メートル。エイチ1、エイチ2は送信、受信アンテナのそれぞれの地上高。ラムダは波長、ディーは送受信点間の距離で、地上高、波長、距離の単位はいずれもメートルである。"
+    },
+    {
+      "literal": "μV/m",
+      "meaning": "単位または比",
+      "reading": "マイクロボルト毎メートル"
+    },
+    {
+      "literal": "E=E₀×4πh₁h₂/(λd)〔V/m〕",
+      "meaning": "原文の式・参照・表記",
+      "reading": "イーは、イーゼロに次の分数をかけた値です。分子は4パイ、エイチ1、エイチ2の積。分母はラムダとディーの積です。イーの単位はボルト毎メートルです。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "formula-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "original": "E=E₀×4πh₁h₂/(λd)〔V/m〕"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q14"
+    }
+  ]
+}

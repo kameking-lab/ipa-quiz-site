@@ -1,0 +1,327 @@
+{
+  "question_id": "radio21-general1-2026-09-kogaku-a-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general1/2026-09/sogo-tu-1-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、図に示す受信機の2信号選択度特性の測定に用いられる整合回路の整合条件について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "conditions": [
+      "ただし、標準信号発生器1及び標準信号発生器2の内部抵抗は、いずれもRₛ〔Ω〕、供試受信機の入力インピーダンスはR_in〔Ω〕とする。",
+      "整合したとき、標準信号発生器1及び標準信号発生器2から整合回路側を見たインピーダンスは、それぞれの内部抵抗Rₛ〔Ω〕に等しく、また、供試受信機から整合回路側を見たインピーダンスはR_in〔Ω〕に等しいので、次式が成り立つ。R_in=A+(R₁+Rₛ)/2 … ①。Rₛ=B+((R₁+Rₛ)(R₂+R_in))/(R₁+R₂+Rₛ+R_in) … ②。",
+      "式①及び②を解くことにより、R₁及びR₂の値を求めることができる。Rₛ、R_inがそれぞれ50〔Ω〕、75〔Ω〕のとき、R₁の値は10〔Ω〕、R₂の値はC〔Ω〕である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A R₂、B R₁、C 45"
+      },
+      {
+        "label_official": "2",
+        "text": "A R₂、B R₁、C 10"
+      },
+      {
+        "label_official": "3",
+        "text": "A R₁、B R₂、C 45"
+      },
+      {
+        "label_official": "4",
+        "text": "A R₁、B R₂、C 25"
+      },
+      {
+        "label_official": "5",
+        "text": "A R₁、B R₂、C 10"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "整合条件の式と抵抗値について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A16。二信号測定の整合回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、受信機の2信号選択度特性の測定に用いられる整合回路の整合条件について述べたものである。空欄内に入れるべき字句の正しい組合せを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、標準信号発生器1及び標準信号発生器2の内部抵抗はいずれもアールエス、供試受信機の入力インピーダンスはアールインとする。単位はいずれもオーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "整合したとき、どちらの標準信号発生器から整合回路側を見たインピーダンスも、それぞれの内部抵抗アールエスに等しい。また、供試受信機から整合回路側を見たインピーダンスはアールインに等しい。式1、アールインは空欄エーに、アール1とアールエスの和の半分を足した値。式2、アールエスは空欄ビーに、次の分数を足した値。分子は、アール1とアールエスの和に、アール2とアールインの和を掛けたもの。分母はアール1、アール2、アールエス、アールインの和である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "式1及び式2を解くことにより、アール1及びアール2の値を求めることができる。アールエス、アールインがそれぞれ50オーム、75オームのとき、アール1の値は10オーム、アール2の値は空欄シーオームである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つの信号発生器は、それぞれ内部抵抗アールエスと、枝に直列のアール1を持ちます。二つの枝が合流した先にはアール2が直列にあり、供試受信機のアールインにつながります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーアール添字2、ビーアール添字1、シー45。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーアール添字2、ビーアール添字1、シー10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーアール添字1、ビーアール添字2、シー45。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーアール添字1、ビーアール添字2、シー25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーアール添字1、ビーアール添字2、シー10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "整合条件の式と抵抗値について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーはアール2、ビーはアール1、シーは45オームです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "受信機側からはアール2が直列で、その先にアール1と内部抵抗の和を持つ枝が二本並列にあります。発生器側からは、手前のアール1が直列で、その先が二枝に分かれます。受信機側の並列部分は10と50の和の半分で30オーム。75から30を引き、アール2は45オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どの端子から見た等価抵抗かを決めると、直列部分と並列部分を見分けられます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A R₂、B R₁、C 45",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A R₂、B R₁、C 10",
+      "error_span": "A R₂、B R₁、C 10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A R₁、B R₂、C 45",
+      "error_span": "A R₁、B R₂、C 45",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A R₁、B R₂、C 25",
+      "error_span": "A R₁、B R₂、C 25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A R₁、B R₂、C 10",
+      "error_span": "A R₁、B R₂、C 10",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ただし、標準信号発生器1及び標準信号発生器2の内部抵抗は、いずれもRₛ〔Ω〕、供試受信機の入力インピーダンスはR_in〔Ω〕とする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、標準信号発生器1及び標準信号発生器2の内部抵抗はいずれもアールエス、供試受信機の入力インピーダンスはアールインとする。単位はいずれもオーム。"
+    },
+    {
+      "literal": "整合したとき、標準信号発生器1及び標準信号発生器2から整合回路側を見たインピーダンスは、それぞれの内部抵抗Rₛ〔Ω〕に等しく、また、供試受信機から整合回路側を見たインピーダンスはR_in〔Ω〕に等しいので、次式が成り立つ。R_in=A+(R₁+Rₛ)/2 … ①。Rₛ=B+((R₁+Rₛ)(R₂+R_in))/(R₁+R₂+Rₛ+R_in) … ②。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "整合したとき、どちらの標準信号発生器から整合回路側を見たインピーダンスも、それぞれの内部抵抗アールエスに等しい。また、供試受信機から整合回路側を見たインピーダンスはアールインに等しい。式1、アールインは空欄エーに、アール1とアールエスの和の半分を足した値。式2、アールエスは空欄ビーに、次の分数を足した値。分子は、アール1とアールエスの和に、アール2とアールインの和を掛けたもの。分母はアール1、アール2、アールエス、アールインの和である。"
+    },
+    {
+      "literal": "式①及び②を解くことにより、R₁及びR₂の値を求めることができる。Rₛ、R_inがそれぞれ50〔Ω〕、75〔Ω〕のとき、R₁の値は10〔Ω〕、R₂の値はC〔Ω〕である。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "式1及び式2を解くことにより、アール1及びアール2の値を求めることができる。アールエス、アールインがそれぞれ50オーム、75オームのとき、アール1の値は10オーム、アール2の値は空欄シーオームである。"
+    },
+    {
+      "literal": "R₂",
+      "meaning": "添字を持つ変数",
+      "reading": "アール添字2"
+    },
+    {
+      "literal": "R₁",
+      "meaning": "添字を持つ変数",
+      "reading": "アール添字1"
+    },
+    {
+      "literal": "C 45",
+      "meaning": "添字または記号の番号",
+      "reading": "シー45"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号の文字",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号の文字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C 10",
+      "meaning": "添字または記号の番号",
+      "reading": "シー10"
+    },
+    {
+      "literal": "C 25",
+      "meaning": "添字または記号の番号",
+      "reading": "シー25"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q16"
+    }
+  ]
+}
