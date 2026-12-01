@@ -1,0 +1,328 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "病院情報システムで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "画像情報は放射線情報システムに送信される。"
+      },
+      {
+        "label_official": "2",
+        "text": "X 線撮影の検査オーダには撮影部位の情報が含まれる。"
+      },
+      {
+        "label_official": "3",
+        "text": "医師が行った診察の記録はオーダリングシステムに登録される。"
+      },
+      {
+        "label_official": "4",
+        "text": "検査に用いる医療材料や医薬品は医事会計システムで発注される。"
+      },
+      {
+        "label_official": "5",
+        "text": "実施情報はオーダリングシステムから放射線情報システムに伝達される。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "病院情報システムで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。病院情報システム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "病院情報システムで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。画像情報は放射線情報システムに送信される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エックス 線撮影の検査オーダには撮影部位の情報が含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医師が行った診察の記録はオーダリングシステムに登録される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。検査に用いる医療材料や医薬品は医事会計システムで発注される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。実施情報はオーダリングシステムから放射線情報システムに伝達される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病院情報システムで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エックス 線撮影の検査オーダには撮影部位の情報が含まれるという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エックス 線撮影の検査オーダには撮影部位の情報が含まれる」という内容でした。オーダには撮影部位など実施に必要な情報を含める。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「画像情報は放射線情報システムに送信される」という内容でした。画像の保存・配信は主にピーエーシーエスの役割であり、アールアイエスへ画像を送ることが基本的な画像管理経路ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q35.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「医師が行った診察の記録はオーダリングシステムに登録される」という内容でした。診察の記録は電子カルテに記録します。オーダリングは検査や処方などの指示を扱う。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q35.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「検査に用いる医療材料や医薬品は医事会計システムで発注される」という内容でした。材料・医薬品の購買は物品管理などが担当し、医事会計は診療報酬の計算を担う。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q35.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「実施情報はオーダリングシステムから放射線情報システムに伝達される」という内容でした。実施情報はアールアイエスからオーダリング等へ戻すもので、記述は伝達方向が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q35.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エックス線撮影のオーダには部位などの検査内容が含まれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "画像情報は放射線情報システムに送信される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "X 線撮影の検査オーダには撮影部位の情報が含まれる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "医師が行った診察の記録はオーダリングシステムに登録される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "検査に用いる医療材料や医薬品は医事会計システムで発注される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "実施情報はオーダリングシステムから放射線情報システムに伝達される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q35.10",
+        "q35.11",
+        "q35.12",
+        "q35.13"
+      ],
+      "kind": "term_list",
+      "title": "病院情報システム",
+      "rows": [
+        [
+          "2の判断",
+          "オーダには撮影部位など実施に必要な情報を含める"
+        ],
+        [
+          "画像情報は放射線情報システムに送信される",
+          "画像の保存・配信は主にPACSの役割であり、RISへ画像を送ることが基本的な画像管理経路ではありません"
+        ],
+        [
+          "3の判断",
+          "診察の記録は電子カルテに記録します"
+        ],
+        [
+          "4の判断",
+          "材料・医薬品の購買は物品管理などが担当し、医事会計は診療報酬の計算を担う"
+        ]
+      ],
+      "active": {
+        "q35.10": 0,
+        "q35.11": 1,
+        "q35.12": 2,
+        "q35.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "PACS",
+      "meaning": "ピーエーシーエス",
+      "reading": "ピーエーシーエス"
+    },
+    {
+      "literal": "RIS",
+      "meaning": "アールアイエス",
+      "reading": "アールアイエス"
+    }
+  ]
+}

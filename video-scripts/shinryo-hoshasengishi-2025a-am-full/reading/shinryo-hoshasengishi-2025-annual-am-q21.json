@@ -1,0 +1,311 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "我が国の2022 年時点の統計で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "死因の第1 位は肺炎である。"
+      },
+      {
+        "label_official": "2",
+        "text": "がんによる死亡数は女性の方が男性よりも多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "胃がん年齢調整死亡率は2000 年と比べて上昇している。"
+      },
+      {
+        "label_official": "4",
+        "text": "女性の部位別がん死亡数で最も多いのは大腸がんである。"
+      },
+      {
+        "label_official": "5",
+        "text": "男性の部位別がん死亡数で最も多いのは前立腺がんである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "我が国の2022年時点の統計で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。我が国の2022年時点の統計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の2022 年時点の統計で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。死因の第1 位は肺炎である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。がんによる死亡数は女性の方が男性よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。胃がん年齢調整死亡率は2000 年と比べて上昇している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。女性の部位別がん死亡数で最も多いのは大腸がんである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。男性の部位別がん死亡数で最も多いのは前立腺がんである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の2022年時点の統計で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。女性の部位別がん死亡数で最も多いのは大腸がんです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「女性の部位別がん死亡数で最も多いのは大腸がんである」という内容でした。女性のがん死亡数では大腸がんが最も多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「死因の第1 位は肺炎である」という内容でした。死因第1位は悪性新生物であり、肺炎ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「がんによる死亡数は女性の方が男性よりも多い」という内容でした。がん死亡数は男性の方が多い。男女の関係が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「胃がん年齢調整死亡率は2000 年と比べて上昇している」という内容でした。胃がんの年齢調整死亡率は2000年から低下しており、上昇ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「男性の部位別がん死亡数で最も多いのは前立腺がんである」という内容でした。男性のがん死亡数は肺がんが最多であり、前立腺がんではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2022年の統計では女性の部位別がん死亡数は大腸がんが最多です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "死因の第1 位は肺炎である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "がんによる死亡数は女性の方が男性よりも多い",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "胃がん年齢調整死亡率は2000 年と比べて上昇している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "女性の部位別がん死亡数で最も多いのは大腸がんである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "男性の部位別がん死亡数で最も多いのは前立腺がんである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.10",
+        "q21.11",
+        "q21.12",
+        "q21.13"
+      ],
+      "kind": "term_list",
+      "title": "我が国の2022年時点の統計",
+      "rows": [
+        [
+          "4の判断",
+          "女性のがん死亡数では大腸がんが最も多い"
+        ],
+        [
+          "死因の第1 位は肺炎である",
+          "死因第1位は悪性新生物であり、肺炎ではありません"
+        ],
+        [
+          "2の判断",
+          "がん死亡数は男性の方が多い"
+        ],
+        [
+          "3の判断",
+          "胃がんの年齢調整死亡率は2000年から低下しており、上昇ではありません"
+        ]
+      ],
+      "active": {
+        "q21.10": 0,
+        "q21.11": 1,
+        "q21.12": 2,
+        "q21.13": 3
+      }
+    }
+  ]
+}

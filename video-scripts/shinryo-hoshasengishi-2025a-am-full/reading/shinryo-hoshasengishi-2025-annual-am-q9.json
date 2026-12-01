@@ -1,0 +1,367 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "MRCP 像（別冊No. 5）を別に示す。結石が存在するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "主膵管"
+      },
+      {
+        "label_official": "2",
+        "text": "総肝管"
+      },
+      {
+        "label_official": "3",
+        "text": "総胆管"
+      },
+      {
+        "label_official": "4",
+        "text": "左肝管"
+      },
+      {
+        "label_official": "5",
+        "text": "右肝管"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "結石が存在するのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。胆道のエムアール画像。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムアールシーピー 像、別冊ナンバー 5、を提示します。結石が存在するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "胆汁が入った管が明るく枝分かれして写っています。その流れに沿う太い管の途中に暗い部分が見えます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主膵管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。総肝管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。総胆管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左肝管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。右肝管。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "結石が存在するのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。総胆管です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「総胆管」という内容でした。エムアールシーピーでは胆汁などの水が高信号となり、結石はその内腔に低信号の欠損として見える。別冊エヌオー。5の欠損は総胆管にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「主膵管」という内容でした。主膵管は膵臓に沿って横方向へ延びる細い管で、示された縦走する胆管内の欠損ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「総肝管」という内容でした。総肝管は左右肝管合流後から胆嚢管合流前までの部分で、示された欠損はその下流の総胆管にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「左肝管」という内容でした。左肝管は肝内へ向かう上流の枝で、示された肝外胆管の欠損部ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「右肝管」という内容でした。右肝管も肝内の上流の枝で、示された総胆管内の欠損部ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エムアールシーピーでは胆汁などの水が高信号となり、結石はその内腔に低信号の欠損として見える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "主膵管",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "総肝管",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "総胆管",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "左肝管",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "右肝管",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q9.16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.12",
+        "q9.13",
+        "q9.14",
+        "q9.15"
+      ],
+      "kind": "term_list",
+      "title": "胆道のMR画像",
+      "rows": [
+        [
+          "総胆管",
+          "MRCPでは胆汁などの水が高信号となり、結石はその内腔に低信号の欠損として見える"
+        ],
+        [
+          "主膵管",
+          "主膵管は膵臓に沿って横方向へ延びる細い管で、示された縦走する胆管内の欠損ではありません"
+        ],
+        [
+          "総肝管",
+          "総肝管は左右肝管合流後から胆嚢管合流前までの部分で、示された欠損はその下流の総胆管にある"
+        ],
+        [
+          "左肝管",
+          "左肝管は肝内へ向かう上流の枝で、示された肝外胆管の欠損部ではありません"
+        ]
+      ],
+      "active": {
+        "q9.12": 0,
+        "q9.13": 1,
+        "q9.14": 2,
+        "q9.15": 3
+      }
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2025-am-q9.png"
+      ],
+      "gist_note": "胆汁が入った管が明るく枝分かれして写っています。その流れに沿う太い管の途中に暗い部分が見えます。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/shinryo-hoshasengishi/2025-am-q9.png"
+  ],
+  "symbols": [
+    {
+      "literal": "MR",
+      "meaning": "エムアール",
+      "reading": "エムアール"
+    },
+    {
+      "literal": "MRCP",
+      "meaning": "エムアールシーピー",
+      "reading": "エムアールシーピー"
+    },
+    {
+      "literal": "No.",
+      "meaning": "ナンバー",
+      "reading": "ナンバー"
+    },
+    {
+      "literal": "No",
+      "meaning": "エヌオー",
+      "reading": "エヌオー"
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "脳SPECT で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "123I－IMP は主に線条体に集積する。"
+      },
+      {
+        "label_official": "2",
+        "text": "123I－イオマゼニルは大脳白質に集積する。"
+      },
+      {
+        "label_official": "3",
+        "text": "123I－イオフルパンは投与後速やかに撮影する。"
+      },
+      {
+        "label_official": "4",
+        "text": "99mTc－HMPAO は標識後数時間は安定である。"
+      },
+      {
+        "label_official": "5",
+        "text": "99mTc－ECD は高血流域で血流量を過小評価する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "脳SPECTで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。脳スペクト。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脳スペクト で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヨウ素123、アイエムピー は主に線条体に集積する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ヨウ素123・イオマゼニルは大脳白質に集積する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ヨウ素123・イオフルパンは投与後速やかに撮影する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。テクネチウム99エム・エイチエムピーエーオー は標識後数時間は安定である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。テクネチウム99エム・イーシーディー は高血流域で血流量を過小評価する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脳スペクトで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。テクネチウム99エム・イーシーディー は高血流域で血流量を過小評価するという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「テクネチウム99エム・イーシーディー は高血流域で血流量を過小評価する」という内容でした。イーシーディーは高血流域で取り込みが頭打ちとなり、血流量を過小評価する傾向があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ヨウ素123、アイエムピー は主に線条体に集積する」という内容でした。アイエムピーは血流に応じて主に大脳皮質へ分布します。線条体のドパミントランスポーターを評価するイオフルパンと区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ヨウ素123・イオマゼニルは大脳白質に集積する」という内容でした。イオマゼニルはベンゾジアゼピン受容体に結合し、受容体の多い大脳皮質に集積します。白質が主ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ヨウ素123・イオフルパンは投与後速やかに撮影する」という内容でした。イオフルパンは標的と背景の分布が整うまで投与後に時間を置いて撮影します。直ちに撮影するという記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「テクネチウム99エム・エイチエムピーエーオー は標識後数時間は安定である」という内容でした。エイチエムピーエーオーは標識後の安定性に制限があり、通常の調製で数時間安定とする記述は誤りです。製剤条件に依存する具体的な使用期限は本解説では一般化しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "テクネチウム99エム・イーシーディーは高血流域で集積と血流量との比例が崩れ、血流を過小評価しやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "123I－IMP は主に線条体に集積する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "123I－イオマゼニルは大脳白質に集積する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "123I－イオフルパンは投与後速やかに撮影する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "99mTc－HMPAO は標識後数時間は安定である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "99mTc－ECD は高血流域で血流量を過小評価する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.10",
+        "q16.11",
+        "q16.12",
+        "q16.13"
+      ],
+      "kind": "term_list",
+      "title": "脳SPECT",
+      "rows": [
+        [
+          "5の判断",
+          "ECDは高血流域で取り込みが頭打ちとなり、血流量を過小評価する傾向があります"
+        ],
+        [
+          "123I－IMP は主に線条体に集積する",
+          "IMPは血流に応じて主に大脳皮質へ分布します"
+        ],
+        [
+          "2の判断",
+          "イオマゼニルはベンゾジアゼピン受容体に結合し、受容体の多い大脳皮質に集積します"
+        ],
+        [
+          "3の判断",
+          "イオフルパンは標的と背景の分布が整うまで投与後に時間を置いて撮影します"
+        ]
+      ],
+      "active": {
+        "q16.10": 0,
+        "q16.11": 1,
+        "q16.12": 2,
+        "q16.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SPECT",
+      "meaning": "スペクト",
+      "reading": "スペクト"
+    },
+    {
+      "literal": "I－I",
+      "meaning": "I、I",
+      "reading": "I、I"
+    },
+    {
+      "literal": "123I",
+      "meaning": "ヨウ素123",
+      "reading": "ヨウ素123"
+    },
+    {
+      "literal": "IMP",
+      "meaning": "アイエムピー",
+      "reading": "アイエムピー"
+    },
+    {
+      "literal": "99mTc",
+      "meaning": "テクネチウム99エム",
+      "reading": "テクネチウム99エム"
+    },
+    {
+      "literal": "HMPAO",
+      "meaning": "エイチエムピーエーオー",
+      "reading": "エイチエムピーエーオー"
+    },
+    {
+      "literal": "ECD",
+      "meaning": "イーシーディー",
+      "reading": "イーシーディー"
+    }
+  ]
+}

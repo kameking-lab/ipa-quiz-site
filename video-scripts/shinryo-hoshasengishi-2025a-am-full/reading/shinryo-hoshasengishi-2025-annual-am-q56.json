@@ -1,0 +1,338 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "ヒトの半致死線量で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50～60 Gy である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Dq 線量と同義である。"
+      },
+      {
+        "label_official": "3",
+        "text": "生存率が50％になる線量である。"
+      },
+      {
+        "label_official": "4",
+        "text": "被ばく後30 日の生存率で判定する。"
+      },
+      {
+        "label_official": "5",
+        "text": "定位放射線治療の線量計算に使用する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ヒトの半致死線量で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q56.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。ヒトの半致死線量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒトの半致死線量で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。50から60 グレイ である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーキュー 線量と同義である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。生存率が50パーセントになる線量である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。被ばく後30 日の生存率で判定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。定位放射線治療の線量計算に使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q56.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒトの半致死線量で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q56.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。生存率が50パーセントになる線量です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「生存率が50パーセントになる線量である」という内容でした。集団の生存率が50パーセントとなる線量を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q56.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「50から60 グレイ である」という内容でした。50から60グレイという極めて高い全身線量はヒトの半致死線量ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q56.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ディーキュー 線量と同義である」という内容でした。ディーキューは細胞生存曲線の肩に関連する準しきい線量で、集団の半致死線量ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q56.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「被ばく後30 日の生存率で判定する」という内容でした。ヒトの急性全身被ばくでは一般に60日間の観察によるエルディー50割る60を用い、30日と固定する記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q56.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「定位放射線治療の線量計算に使用する」という内容でした。定位放射線治療の個別線量計算に使う指標ではなく、急性全身被ばくの致死効果を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q56.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "半致死線量は、定めた観察期間に集団の50パーセントが死亡する線量で、同じ期間の生存率が50パーセントとなる線量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50～60 Gy である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q56.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Dq 線量と同義である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q56.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "生存率が50％になる線量である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q56.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "被ばく後30 日の生存率で判定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q56.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "定位放射線治療の線量計算に使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q56.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q56.10",
+        "q56.11",
+        "q56.12",
+        "q56.13"
+      ],
+      "kind": "term_list",
+      "title": "ヒトの半致死線量",
+      "rows": [
+        [
+          "生存率が50％になる線量である",
+          "集団の生存率が50%となる線量を表す"
+        ],
+        [
+          "50～60 Gy である",
+          "50～60Gyという極めて高い全身線量はヒトの半致死線量ではありません"
+        ],
+        [
+          "Dq 線量と同義である",
+          "Dqは細胞生存曲線の肩に関連する準しきい線量で、集団の半致死線量ではありません"
+        ],
+        [
+          "被ばく後30 日の生存率で判定する",
+          "ヒトの急性全身被ばくでは一般に60日間の観察によるLD50/60を用い、30日と固定する記述は誤りです"
+        ]
+      ],
+      "active": {
+        "q56.10": 0,
+        "q56.11": 1,
+        "q56.12": 2,
+        "q56.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Gy",
+      "meaning": "グレイ",
+      "reading": "グレイ"
+    },
+    {
+      "literal": "Dq",
+      "meaning": "ディーキュー",
+      "reading": "ディーキュー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "50/60",
+      "meaning": "50割る60",
+      "reading": "50割る60"
+    },
+    {
+      "literal": "LD50",
+      "meaning": "エルディー50",
+      "reading": "エルディー50"
+    }
+  ]
+}

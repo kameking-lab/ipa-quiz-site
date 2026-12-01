@@ -1,0 +1,371 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf",
+    "reference_urls": [
+      "https://international.anl.gov/training/materials/IAEA%20Publications/TRS%20No%20398%20-%20Absorbed%20Dose%20Determination%20in%20External%20Beam%20Radiotherapy.pdf"
+    ]
+  },
+  "original": {
+    "prompt": "電子線のR50 で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "単位はg/m である。"
+      },
+      {
+        "label_official": "2",
+        "text": "校正深の計算に必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "PDD から直接求めることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "質量エネルギー吸収係数を意味する。"
+      },
+      {
+        "label_official": "5",
+        "text": "測定の基準条件はエネルギーに関わらず照射野サイズ10 cm × 10 cmである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電子線のR50で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。電子線の線質指標。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子線のアール50 で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。単位はグラムパーメートル である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。校正深の計算に必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーディーディー から直接求めることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。質量エネルギー吸収係数を意味する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。測定の基準条件はエネルギーに関わらず照射野サイズ10 センチメートル かける 10 センチメートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子線のアール50で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。校正深の計算に必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「校正深の計算に必要である」という内容でした。電子線の水吸収線量測定に用いる校正深、基準深、はアール50から計算します。アイエーイーエー ティーアールエスマイナス398の式ではゼット 添え字アールイーエフイコール0.6アール50マイナス0.1 グラム割る平方センチメートルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「単位はグラムパーメートル である」という内容でした。アール50は深さを表す線質指標で、密度を含めた質量厚としてジー割る平方センチメートルを用いる。グラムパーメートルはその単位ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ピーディーディー から直接求めることができる」という内容でした。本問の公式正答には含まれない。電離箱が測る電離量の百分率曲線を、そのまま線量のピーディーディーとして読むことはできず、阻止能比などを考慮する必要があります。ただし、線量曲線として正しく得たピーディーディーの下降側50パーセント深はアール50の定義と一致します。原文を『ピーディーディーからは原理上求められない』と一般化しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「質量エネルギー吸収係数を意味する」という内容でした。質量エネルギー吸収係数は光子のエネルギー吸収に関する係数です。アール50は電子線の深部線量分布に基づく深さであり、意味が異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「測定の基準条件はエネルギーに関わらず照射野サイズ10 センチメートル かける 10 センチメートルである」という内容でした。アール50の測定では高エネルギー側で大きな照射野を必要としています。アイエーイーエー ティーアールエスマイナス398ではアール50が7 グラム割る平方センチメートル以下なら少なくとも10 センチメートルかける10 センチメートル、7 グラム割る平方センチメートルを超える場合は原則として少なくとも20 センチメートルかける20 センチメートルとしています。エネルギーに関わらず10 センチメートルかける10 センチメートルとはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q29.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アール50は電子線の線質指標で、水中の下降側で吸収線量が最大値の50パーセントとなる深さを表し、校正深の計算に用いる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "単位はg/m である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "校正深の計算に必要である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "PDD から直接求めることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "質量エネルギー吸収係数を意味する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "測定の基準条件はエネルギーに関わらず照射野サイズ10 cm × 10 cmである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29.10",
+        "q29.11",
+        "q29.12",
+        "q29.13"
+      ],
+      "kind": "term_list",
+      "title": "電子線の線質指標",
+      "rows": [
+        [
+          "校正深の計算に必要である",
+          "電子線の水吸収線量測定に用いる校正深（基準深）はR50から計算します"
+        ],
+        [
+          "単位はg/m である",
+          "R50は深さを表す線質指標で、密度を含めた質量厚としてg/cm²を用いる"
+        ],
+        [
+          "PDD から直接求めることができる",
+          "電離箱が測る電離量の百分率曲線を、そのまま線量のPDDとして読むことはできず、阻止能比などを考慮する必要があります"
+        ],
+        [
+          "質量エネルギー吸収係数を意味する",
+          "質量エネルギー吸収係数は光子のエネルギー吸収に関する係数です"
+        ]
+      ],
+      "active": {
+        "q29.10": 0,
+        "q29.11": 1,
+        "q29.12": 2,
+        "q29.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R50",
+      "meaning": "アール50",
+      "reading": "アール50"
+    },
+    {
+      "literal": "g/m",
+      "meaning": "グラムパーメートル",
+      "reading": "グラムパーメートル"
+    },
+    {
+      "literal": "PDD",
+      "meaning": "ピーディーディー",
+      "reading": "ピーディーディー"
+    },
+    {
+      "literal": "cm",
+      "meaning": "センチメートル",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "zref",
+      "meaning": "ゼット 添え字アールイーエフ",
+      "reading": "ゼット 添え字アールイーエフ"
+    },
+    {
+      "literal": "cm²",
+      "meaning": "平方センチメートル",
+      "reading": "平方センチメートル"
+    },
+    {
+      "literal": "g",
+      "meaning": "グラム",
+      "reading": "グラム"
+    },
+    {
+      "literal": "IAEA",
+      "meaning": "アイエーイーエー",
+      "reading": "アイエーイーエー"
+    },
+    {
+      "literal": "TRS",
+      "meaning": "ティーアールエス",
+      "reading": "ティーアールエス"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "question_id": "shinryo-hoshasengishi-2025-annual-am-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "肝受容体シンチグラフィの血中滞在率指標を示す式はどれか。",
+    "conditions": [
+      "ただし、心臓部の時間放射能曲線の3 分と15 分のカウントをそれぞれH3、H15、肝臓部の時間放射能曲線の15 分のカウントをL15 とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "H3/H15"
+      },
+      {
+        "label_official": "2",
+        "text": "H15/H3"
+      },
+      {
+        "label_official": "3",
+        "text": "H3/（H3 ＋H15）"
+      },
+      {
+        "label_official": "4",
+        "text": "H15/（H15 ＋L15）"
+      },
+      {
+        "label_official": "5",
+        "text": "L15/（H15 ＋L15）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "肝受容体シンチグラフィの血中滞在率指標を示す式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。肝臓の血中滞在率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肝受容体シンチグラフィの血中滞在率指標を示す式はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、心臓部の時間放射能曲線の3分と15分のカウントを、それぞれエイチ3、エイチ15とする。肝臓部の時間放射能曲線の15分のカウントをエル15とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エイチ3をエイチ15で割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチ15をエイチ3で割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エイチ3を、エイチ3とエイチ15の和で割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エイチ15を、エイチ15とエル15の和で割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エル15を、エイチ15とエル15の和で割る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "肝受容体シンチグラフィの血中滞在率指標を示す式はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エイチ15をエイチ3で割るです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エイチ15をエイチ3で割る」という内容でした。シンチグラフィは、体内で放射性医薬品が集まった場所を画像にする検査です。放射性医薬品が血液の中にどのくらい残っているかを見る指標です。心臓部で測った3分のカウントを最初の目安にします。15分のカウントを3分の値で割ると、最初に対して血液に残った信号の割合になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エイチ3をエイチ15で割る」という内容でした。立方ヘンリー割るエイチ15はエイチエイチ15の逆数で、定義とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エイチ3を、エイチ3とエイチ15の和で割る」という内容でした。立方ヘンリー割る、立方ヘンリープラスエイチ15、は標準的な指標ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エイチ15を、エイチ15とエル15の和で割る」という内容でした。エイチ15割る、エイチ15プラスエル15、は標準的な指標ではありません。肝集積率指標エルエイチエル15の補数に相当する式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エル15を、エイチ15とエル15の和で割る」という内容でした。エル15割る、エイチ15プラスエル15、は肝集積率指標エルエイチエル15であり、血中滞在率指標ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血中滞在率は、心臓部の15分の値を3分の値で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "H3/H15",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "H15/H3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "H3/（H3 ＋H15）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q18.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "H15/（H15 ＋L15）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "L15/（H15 ＋L15）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.11",
+        "q18.12",
+        "q18.13",
+        "q18.14"
+      ],
+      "kind": "term_list",
+      "title": "肝臓の血中滞在率",
+      "rows": [
+        [
+          "H15/H3",
+          "放射性医薬品が血液の中にどのくらい残っているかを見る指標です"
+        ],
+        [
+          "H3/H15",
+          "H3/H15はHH15の逆数で、定義とは異なる"
+        ],
+        [
+          "H3/（H3 ＋H15）",
+          "H3/(H3+H15)は標準的な指標ではありません"
+        ],
+        [
+          "H15/（H15 ＋L15）",
+          "H15/(H15+L15)は標準的な指標ではありません"
+        ]
+      ],
+      "active": {
+        "q18.11": 0,
+        "q18.12": 1,
+        "q18.13": 2,
+        "q18.14": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H3",
+      "meaning": "立方ヘンリー",
+      "reading": "立方ヘンリー"
+    },
+    {
+      "literal": "H15",
+      "meaning": "エイチ15",
+      "reading": "エイチ15"
+    },
+    {
+      "literal": "L15",
+      "meaning": "エル15",
+      "reading": "エル15"
+    },
+    {
+      "literal": "HH15",
+      "meaning": "エイチエイチ15",
+      "reading": "エイチエイチ15"
+    },
+    {
+      "literal": "+",
+      "meaning": "プラス",
+      "reading": "プラス"
+    },
+    {
+      "literal": "LHL15",
+      "meaning": "エルエイチエル15",
+      "reading": "エルエイチエル15"
+    }
+  ]
+}
