@@ -1,0 +1,260 @@
+{
+  "question_id": "sm-2021h-am2-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "データセンタの施設効率を測る定量指標である, PUE (Power Usage Effectiveness) の計算式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IT機器の総消費電力 ÷ データセンタの総消費電力"
+      },
+      {
+        "label_official": "イ",
+        "text": "IT機器の総消費電力 ÷ データセンタの総床面積"
+      },
+      {
+        "label_official": "ウ",
+        "text": "IT機器の総処理量 ÷ データセンタの総消費電力"
+      },
+      {
+        "label_official": "エ",
+        "text": "データセンタの総消費電力 ÷ IT機器の総消費電力"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ITサービスマネジメントについて、該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ITサービスマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データセンタの施設効率を測る定量指標である, ピーユーイー 、Power Usage Effectiveness、 の計算式はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイティー機器の総消費電力割るデータセンタの総消費電力。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アイティー機器の総消費電力割るデータセンタの総床面積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アイティー機器の総処理量割るデータセンタの総消費電力。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。データセンタの総消費電力割るアイティー機器の総消費電力。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイティーサービスマネジメントについて、該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、データセンタの総消費電力割るアイティー機器の総消費電力です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「データセンタの総消費電力割るアイティー機器の総消費電力」という内容でした。施設全体の総消費電力をアイティー機器の総消費電力で割る式がピーユーイーであり、付帯設備の消費が小さいほど1に近づきます。ピーユーイーは施設全体で消費する電力がアイティー機器の電力の何倍かを表し、空調などの付帯設備による消費も反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アイティー機器の総消費電力割るデータセンタの総消費電力」という内容でした。アイティー機器の電力を全体の電力で割っており、ピーユーイーで用いる分子と分母を逆にした式なので適切ではありません。ピーユーイーは施設全体で消費する電力がアイティー機器の電力の何倍かを表し、空調などの付帯設備による消費も反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q13.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「アイティー機器の総消費電力割るデータセンタの総床面積」という内容でした。床面積当たりのアイティー機器電力は電力密度の指標であり、施設全体に対する付帯設備の電力を表すピーユーイーとは異なります。ピーユーイーは施設全体で消費する電力がアイティー機器の電力の何倍かを表し、空調などの付帯設備による消費も反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q13.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「アイティー機器の総処理量割るデータセンタの総消費電力」という内容でした。電力当たりの処理量を測る式であり、施設全体の電力とアイティー機器の電力の比率を測るピーユーイーの式ではありません。ピーユーイーは施設全体で消費する電力がアイティー機器の電力の何倍かを表し、空調などの付帯設備による消費も反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q13.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エ、データセンタの総消費電力割るアイティー機器の総消費電力が、この問いで選ぶ内容です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IT機器の総消費電力 ÷ データセンタの総消費電力",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "IT機器の総消費電力 ÷ データセンタの総床面積",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "IT機器の総処理量 ÷ データセンタの総消費電力",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "データセンタの総消費電力 ÷ IT機器の総消費電力",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.12",
+        "q13.13"
+      ],
+      "kind": "term_list",
+      "title": "ITサービスマネジメント",
+      "rows": [
+        [
+          "判断",
+          "エ、データセンタの総消費電力割るアイティー機器の総消費電力が、この問いで選ぶ内容です。"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    }
+  ]
+}

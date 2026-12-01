@@ -1,0 +1,268 @@
+{
+  "question_id": "sm-2021h-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt8000000d5ru-att/2021r03h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ITIL 2011 edition によれば、インシデントに対する一連の活動のうち、イベント管理プロセスが分担する活動はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インシデントの発生後に、その原因などをエラーレコードとして記録する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インシデントの発生後に、問題の根本原因を分析して記録する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "インシデントの発生時に、ITサービスを迅速に復旧するための対策を講じる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "インシデントの発生を検知して、関連するプロセスに通知する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "インシデント管理について、該当するものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。インシデント管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイティーアイエル 2011 edition によれば、インシデントに対する一連の活動のうち、イベント管理プロセスが分担する活動はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インシデントの発生後に、その原因などをエラーレコードとして記録する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インシデントの発生後に、問題の根本原因を分析して記録する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。インシデントの発生時に、アイティーサービスを迅速に復旧するための対策を講じる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。インシデントの発生を検知して、関連するプロセスに通知する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インシデント管理について、該当するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、インシデントの発生を検知して、関連するプロセスに通知するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「インシデントの発生を検知して、関連するプロセスに通知する」という内容でした。サービスや構成品目の状態変化を監視して障害を検知し、対応するプロセスへ通知する活動がイベント管理に当たります。検知・通知と、復旧や原因究明の役割を区別します。出題当時のアイティーアイエル 2011 editionに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「インシデントの発生後に、その原因などをエラーレコードとして記録する」という内容でした。原因などを既知の誤りの記録として残すのは問題管理に関係する活動であり、イベント管理が担う検知とは違います。検知・通知と、復旧や原因究明の役割を区別します。出題当時のアイティーアイエル 2011 editionに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「インシデントの発生後に、問題の根本原因を分析して記録する」という内容でした。根本原因の調査や分析は問題管理の活動であり、状態の変化を検知して通知するイベント管理の役割ではありません。検知・通知と、復旧や原因究明の役割を区別します。出題当時のアイティーアイエル 2011 editionに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「インシデントの発生時に、アイティーサービスを迅速に復旧するための対策を講じる」という内容でした。サービスの迅速な復旧はインシデント管理の活動であり、イベント管理の検知・通知という役割とは異なります。検知・通知と、復旧や原因究明の役割を区別します。出題当時のアイティーアイエル 2011 editionに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エ、インシデントの発生を検知して、関連するプロセスに通知するが、この問いで選ぶ内容です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントの発生後に、その原因などをエラーレコードとして記録する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントの発生後に、問題の根本原因を分析して記録する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントの発生時に、ITサービスを迅速に復旧するための対策を講じる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "インシデントの発生を検知して、関連するプロセスに通知する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.09",
+        "q4.10",
+        "q4.11",
+        "q4.12"
+      ],
+      "kind": "compare",
+      "title": "インシデント管理",
+      "rows": [
+        [
+          "エ",
+          "サービスや構成品目の状態変化を監視して障害を検知し"
+        ],
+        [
+          "ア",
+          "原因などを既知の誤りの記録として残すのは問題管理に関係する活動であり"
+        ],
+        [
+          "イ",
+          "根本原因の調査や分析は問題管理の活動であり"
+        ],
+        [
+          "ウ",
+          "サービスの迅速な復旧はインシデント管理の活動であり"
+        ]
+      ],
+      "active": {
+        "q4.09": 0,
+        "q4.10": 1,
+        "q4.11": 2,
+        "q4.12": 3
+      }
+    }
+  ]
+}
