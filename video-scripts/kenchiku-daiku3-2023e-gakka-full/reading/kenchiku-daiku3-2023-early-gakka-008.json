@@ -1,0 +1,200 @@
+{
+  "question_id": "kenchiku-daiku3-2023-early-gakka-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D19-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D19-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図の直角三角形において、破線A－Bは、小殳の値と同じである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか、1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。直角三角形の寸法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q8.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q8.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "右下が直角の三角形です。右下の頂点ビーから斜辺へ直角に線を引き、その交点から底辺に下ろした足をエーとしています。破線は、エーとビーの間の水平距離です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q8.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "直角三角形で、破線で示されたエーからビーは、しょうこの値と同じである。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q8.c05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.c06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか、1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "「破線のエーからビーはしょうこの値と同じ」という文でした。まず直角の頂点から斜辺へ垂線を引きます。斜辺との交点から底辺へ垂線を下ろした足がエーです。直角の頂点ビーまで残った水平の長さを、しょうこと呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q8.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "しょうこは底辺の全長のうち、直角の頂点に近い部分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "次図の直角三角形において、破線A－Bは、小殳の値と同じである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.c09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "次図の直角三角形において、破線A－Bは、小殳の値と同じである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A－B",
+      "meaning": "線分の両端のラベル",
+      "reading": "エーからビー"
+    },
+    {
+      "literal": "小殳",
+      "meaning": "底辺の一部分の名称",
+      "reading": "しょうこ"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式ラベル、正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式ラベル、誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "右下が直角の三角形です。右下の頂点ビーから斜辺へ直角に線を引き、その交点から底辺に下ろした足をエーとしています。破線は、エーとビーの間の水平距離です。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kenchiku-daiku3/2023-early-q08.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8.c09",
+      "kind": "steps",
+      "title": "直角三角形の寸法",
+      "rows": [
+        [
+          "斜辺へ直角に線を引く",
+          "出発点はB"
+        ],
+        [
+          "交点から底辺へ線を下ろす",
+          "到着点はA"
+        ],
+        [
+          "底辺に沿って測る",
+          "ABが小殳"
+        ]
+      ]
+    }
+  ]
+}
