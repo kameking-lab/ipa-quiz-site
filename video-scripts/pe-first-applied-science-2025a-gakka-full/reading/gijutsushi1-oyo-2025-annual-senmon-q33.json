@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。基本的に、周囲よりも高密度物質が分布する地域ではブーゲー異常値は周囲より小さくなり、周囲より低密度物質が分布する地域ではブーゲー異常値は周囲より大きくなるという記述です。",
+      "say": "正解は5番。重力探査は、地下に密度の大きい岩石などがあると、そこから受ける引力が強くなることを利用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "正答、不適切、大小が逆。周囲より高密度なら通常は正のブーゲー異常、低密度なら負の異常となります。",
+      "say": "高密度の場所でブーゲー異常が小さくなるという部分が逆です。周囲より密度が大きな物質は引力を強めるため、補正後の値が周囲より大きくなります。低密度の場所では反対です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "基準楕円体に対する理論的な重力で、緯度に依存する。",
+      "say": "正規重力は、地球の形、質量、自転を入れた基準モデルで計算する重力です。地球上の緯度によって変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "地形や層の密度を仮定して、基準面より上の物質による引力を取り除く。",
+      "say": "ブーゲー補正では、測定した場所と海面の間の岩石などが引く分を見積もり、その影響を取り除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "地球自転と移動速度に関連するエトベス効果があり、移動体測定では補正する。",
+      "say": "船や航空機で測ると、移動の速度や向きで地球の自転と合わせた遠心力が変わります。この変化を補正します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "観測高度による地球中心からの距離の変化を補正し、間にある物質の質量効果とは区別する。",
+      "say": "フリーエア補正は、地球の中心から遠い場所で重力が弱まるという、高さによる違いを除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "重力による地下構造の推定では、観測値に測定条件の補正を行います。",
+      "say": "高さと岩石層の影響を補正した後、周囲より大きなブーゲー異常は、高密度物質の手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,42 +207,42 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "正規重力（地球の理論重力値）は地球の質量と自転角速度、形状から数学的に導出される重力値である。",
+      "judgement_span": "地球の質量と自転角速度、形状",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "ブーゲー補正は、重力測定点と海水準面との間に存在する地殻物質による影響を除去する補正である。",
+      "judgement_span": "海水準面との間に存在する地殻物質による影響を除去",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "船上重力測定や空中重力測定等、運動している物体上で行う重力測定では、地球表面に沿った運動に伴う遠心力変化の影響を受ける。",
+      "judgement_span": "運動に伴う遠心力変化の影響",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "フリーエア補正は,測定点の高さの違いによる影響を補正する。",
+      "judgement_span": "測定点の高さの違いによる影響を補正",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "⑤",
       "verdict": "correct",
-      "judgement_span": "基本的に、周囲よりも高密度物質が分布する地域ではブーゲー異常値は周囲より小さくなり、周囲より低密度物質が分布する地域ではブーゲー異常値は周囲より大きくなる。",
-      "error_span": "基本的に、周囲よりも高密度物質が分布する地域ではブーゲー異常値は周囲より小さくなり、周囲より低密度物質が分布する地域ではブーゲー異常値は周囲より大きくなる。",
+      "judgement_span": "高密度物質が分布する地域ではブーゲー異常値は周囲より小さく",
+      "error_span": "高密度物質が分布する地域ではブーゲー異常値は周囲より小さく",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-5"
     }
   ],
   "evidence": [
@@ -253,6 +253,37 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=19"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-5",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "重力観測値を補正する",
+      "rows": [
+        [
+          "ブーゲー異常",
+          "高密度なら周囲より大きい"
+        ],
+        [
+          "ブーゲー補正",
+          "基準面までの物質の引力"
+        ],
+        [
+          "フリーエア補正",
+          "測定の高さによる変化"
+        ]
+      ],
+      "caption": "基準モデルとの差から地下の密度を推定",
+      "active": {
+        "reason-5": 0,
+        "reason-2": 1,
+        "reason-4": 2
+      }
     }
   ]
 }

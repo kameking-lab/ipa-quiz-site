@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。3次元空間格子は8種類に限られ、それらは3次元ブラヴェ格子と呼ばれるという記述です。",
+      "say": "正解は2番。結晶の中で、同じ配置が何度も繰り返される位置を点で表したものが空間格子です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "正答、不適切、8種類が誤りで、三次元ブラヴェ格子は14種類。",
+      "say": "3次元のブラヴェ格子は8種類ではなく14種類です。格子をつくる箱の形で分けた7結晶系に対し、箱の隅以外にも格子点を置ける場合があるため、格子の分類は増えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "格子ベクトルの整数倍だけ平行移動しても格子は重なる。",
+      "say": "並進対称性は、格子点から別の格子点まで平行にずらしても、格子全体が元の点の並びに重なる性質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "逆格子の原点を中心に作るウィグナー、ザイツ胞は第一ブリュアンゾーンに対応する。",
+      "say": "逆格子は結晶の繰り返しを波の間隔に対応させた格子です。その原点に最も近い範囲を区切ると第1ブリュアンゾーンになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "ダイヤモンド構造では最近接4個が正四面体状に配置され、次の隣接殻に12個ある。",
+      "say": "ダイヤモンドの各原子には、正四面体の頂点方向に最も近い原子が4個あります。次に近い同じ距離に12個あります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "エヌエーシー小文字のエル構造は面心立方ブラヴェ格子に2種類のイオンを基底として置いた構造。",
+      "say": "塩化ナトリウムでは、ナトリウムイオンだけ、または塩化物イオンだけをたどると、立方体の頂点と面の中心を含む並びになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "ブラヴェ格子と結晶系は、同じ数の分類ではありません。",
+      "say": "3次元ブラヴェ格子は14種類です。結晶系は箱の形に着目した7分類です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,42 +208,42 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "3次元空間格子は並進対称性を有する。",
+      "judgement_span": "並進対称性を有する",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "correct",
-      "judgement_span": "3次元空間格子は8種類に限られ、それらは3次元ブラヴェ格子と呼ばれる。",
-      "error_span": "3次元空間格子は8種類に限られ、それらは3次元ブラヴェ格子と呼ばれる。",
+      "judgement_span": "8種類に限られ",
+      "error_span": "8種類に限られ",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "逆格子空間におけるウィグナー・ザイツ胞をブリュアンゾーンという。",
+      "judgement_span": "逆格子空間におけるウィグナー・ザイツ胞",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "ダイヤモンド構造の各原子は4個の最隣接原子と12個の第2隣接原子を有する。",
+      "judgement_span": "4個の最隣接原子と12個の第2隣接原子",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "塩化ナトリウム構造は面心立方格子に属する。",
+      "judgement_span": "面心立方格子に属する",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -286,6 +286,37 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=19"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "結晶の点の並び",
+      "rows": [
+        [
+          "ブラヴェ格子",
+          "3次元では14種類"
+        ],
+        [
+          "ダイヤモンド",
+          "最近接4個、次に12個"
+        ],
+        [
+          "塩化ナトリウム",
+          "面心立方格子と2種のイオン"
+        ]
+      ],
+      "caption": "箱の形と中の原子配置を区別",
+      "active": {
+        "reason-2": 0,
+        "reason-4": 1,
+        "reason-5": 2
+      }
     }
   ]
 }
