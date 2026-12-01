@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、ばつ。記述は誤っています。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "硬水と軟水の説明が逆です。カルシウムイオンやマグネシウムイオンが多いほど硬度は高くなるため、多いものを軟水、少ないものを硬水とは呼ばない。",
+      "say": "「カルシウムとマグネシウムが少ないものが硬水」が誤りです。硬度は、水に溶けたカルシウムやマグネシウムの量をもとにした指標です。量が多いほど硬度は高くなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬度は、水に溶けたカルシウムとマグネシウムの量に関わります。",
+      "say": "水にカルシウムとマグネシウムが多いと硬水、少ないと軟水です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -104,7 +104,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "ミネラルウォーターは、水に含まれるカルシウムイオンとマグネシウムイオ\n\n   ンの量の指標が一定水準より少ない場合を硬水、多い場合を軟水という。",
-      "error_span": "ミネラルウォーターは、水に含まれるカルシウムイオンとマグネシウムイオ\n\n   ンの量の指標が一定水準より少ない場合を硬水、多い場合を軟水という。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
@@ -115,6 +115,24 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "s07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "水の硬度",
+      "rows": [
+        [
+          "硬水",
+          "カルシウムやマグネシウムが多い"
+        ],
+        [
+          "軟水",
+          "カルシウムやマグネシウムが少ない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

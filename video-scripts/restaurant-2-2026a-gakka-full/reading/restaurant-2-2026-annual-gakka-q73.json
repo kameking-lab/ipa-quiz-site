@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、ばつ。記述は誤っています。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -87,7 +87,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "消費期限を、おおむね7日以内、で区切る説明が誤り。消費期限は、表示された保存方法で安全性を欠くおそれがないと認められる期限であり、未開封を前提に設定される。",
+      "say": "「おおむね7日以内に品質が落ちる食品に表示」が誤りです。消費期限は、未開封で指定の保存方法を守ったとき、安全性を欠くおそれがない期限です。何日以内と一律に区切る定義ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -97,7 +97,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "期限の意味を理解するには、未開封と表示どおりの保存という前提も確認します。",
+      "say": "消費期限は、未開封で表示どおりに保存したときの安全性を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "食品の管理における消費期限とは、品質が劣化しやすく、製造日を含めてお\n\n   おむね７日以内で品質が急速に劣化する食品に表示する期限表示の用語であ\n\n   り、容器包装を開封する前の期限を示すものである。",
-      "error_span": "食品の管理における消費期限とは、品質が劣化しやすく、製造日を含めてお\n\n   おむね７日以内で品質が急速に劣化する食品に表示する期限表示の用語であ\n\n   り、容器包装を開封する前の期限を示すものである。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
@@ -124,6 +124,24 @@
     {
       "claim": "消費期限を「おおむね７日以内」で区切る説明が誤り。消費期限は、表示された保存方法で安全性を欠くおそれがないと認められる期限であり、未開封を前提に設定される。",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/expiration_date"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "消費期限の考え方",
+      "rows": [
+        [
+          "前提",
+          "未開封・表示された保存方法"
+        ],
+        [
+          "示すもの",
+          "安全性を欠くおそれがない期限"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

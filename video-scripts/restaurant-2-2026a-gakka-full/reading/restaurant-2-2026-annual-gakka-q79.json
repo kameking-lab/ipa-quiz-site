@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "ビュッフェは多数の人を迎えやすく、進行によっては招かれる側の到着時刻の自由度も高い。着席で一斉に食事を始める形式と比べた利点として理解します。",
+      "say": "「ビュッフェでは多数を招け、出席時刻を厳しく縛らない場合もある」が正しいです。着席して全員で食事を始める形式と違い、進行次第で客が到着する時間をずらせます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビュッフェの利点は、招待できる人数と参加者の時間の自由度の両方にあります。",
+      "say": "ビュッフェは、多くの客を迎えやすく、来る時間に幅を持たせられる場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,34 @@
       "verdict": "correct",
       "judgement_span": "宴会の種類でビュッフェの利点として、招待者側は、多数の客を招待するこ\n\n   とができ、招待される側は、出席する時間にそれほど拘束されずにすむ場合\n\n   もある。",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s07"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "宴会の種類でビュッフェの利点として、招待者側は、多数の客を招待するこ\n\n   とができ、招待される側は、出席する時間にそれほど拘束されずにすむ場合\n\n   もある。",
-      "error_span": "宴会の種類でビュッフェの利点として、招待者側は、多数の客を招待するこ\n\n   とができ、招待される側は、出席する時間にそれほど拘束されずにすむ場合\n\n   もある。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "宴会の進め方",
+      "rows": [
+        [
+          "ビュッフェ",
+          "人数や到着時刻に幅を持たせやすい"
+        ],
+        [
+          "一斉に始める着席形式",
+          "食事の開始をそろえる"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

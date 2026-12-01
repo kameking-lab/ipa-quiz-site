@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、ばつ。記述は誤っています。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -87,7 +87,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "油脂1グラムのエネルギーは9キロカロリーであり、90キロカロリーではありません。糖質やたんぱく質より単位重量当たりのエネルギーが大きいという関係と、数字の桁を分けて確認します。",
+      "say": "「油脂1グラムは90キロカロリー」が誤りです。条件はどれも1グラムで、油脂は9、糖質とたんぱく質は各4キロカロリーです。4の2倍は8です。油脂の9は8より大きいので、倍以上という比較は合っています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -97,7 +97,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "栄養素のエネルギーは、重さ一グラム当たりにそろえて桁まで比較します。",
+      "say": "油脂1グラムは9キロカロリーで、糖質やたんぱく質の2倍より大きい値です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "油脂は、１g で９０kcal のエネルギーを出し、糖質、たんぱく質の倍以上の\n\n    エネルギーを産出する。",
-      "error_span": "油脂は、１g で９０kcal のエネルギーを出し、糖質、たんぱく質の倍以上の\n\n    エネルギーを産出する。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
@@ -136,6 +136,33 @@
     {
       "claim": "油脂１ｇのエネルギーは９kcalであり、90kcalではありません。糖質やたんぱく質より単位重量当たりのエネルギーが大きいという関係と、数字の桁を分けて確認します。",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/health_promotion/pdf/food_labeling_cms206_20191126_08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "1 g当たりのエネルギー",
+      "rows": [
+        [
+          "油脂",
+          "9 kcal"
+        ],
+        [
+          "糖質・たんぱく質",
+          "各4 kcal"
+        ],
+        [
+          "比較",
+          "4 × 2 ＝ 8、9は8より大きい"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "比較する量 各1 g",
+        "油脂 9 kcal/g",
+        "糖質・たんぱく質 各4 kcal/g"
+      ]
     }
   ]
 }

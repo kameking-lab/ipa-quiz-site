@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "ノロウイルスの潜伏期間は一般に24から48時間です。原因となる食事の直後だけを見て判断せず、摂取から発症まで時間差があることを理解するための設問です。",
+      "say": "「ノロウイルスの潜伏期間は24時間から48時間」が正しいです。潜伏期間とは、感染してから症状が出るまでの時間です。食べた直後に症状が出る場合だけを考えると、原因を見落とします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因となる摂取の時刻と、症状が始まった時刻を分けて考えます。",
+      "say": "ノロウイルスでは、感染から症状が出るまで時間が空くことがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -114,7 +114,7 @@
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "ノロウイルスの潜伏期間は、２４～４８時間である。",
-      "error_span": "ノロウイルスの潜伏期間は、２４～４８時間である。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -130,6 +130,28 @@
     {
       "claim": "ノロウイルスの潜伏期間は一般に24～48時間です。原因となる食事の直後だけを見て判断せず、摂取から発症まで時間差があることを理解するための設問です。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "ノロウイルスの潜伏期間",
+      "rows": [
+        [
+          "起点",
+          "感染した時点"
+        ],
+        [
+          "終点",
+          "症状が出た時点"
+        ],
+        [
+          "一般的な幅",
+          "24〜48時間"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[正]",
-      "say": "プロトコールは国家間の儀礼など公式の交流での作法、エチケットは個人間の交際の作法として区別します。どちらも礼儀に関わるが、適用する場面の違いが判断の要点になります。",
+      "say": "「プロトコールは国際儀礼、エチケットは個人の交際の作法」が正しいです。どちらも礼儀ですが、国家間の行事など公式の交流か、個人同士の付き合いかで使い分けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公的な交流と個人間の交際では、適用する礼儀作法の範囲が異なります。",
+      "say": "プロトコールは公式の場の作法、エチケットは個人同士の作法です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,14 +105,14 @@
       "verdict": "correct",
       "judgement_span": "プロトコールとエチケットの違いは、プロトコールが国際的な儀礼や交流な\n\n   ど公式的な機会に適用されるマナーであるのに対し、エチケットは個人間の\n\n   交際の礼儀作法である。",
       "error_span": "",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s07"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
       "judgement_span": "プロトコールとエチケットの違いは、プロトコールが国際的な儀礼や交流な\n\n   ど公式的な機会に適用されるマナーであるのに対し、エチケットは個人間の\n\n   交際の礼儀作法である。",
-      "error_span": "プロトコールとエチケットの違いは、プロトコールが国際的な儀礼や交流な\n\n   ど公式的な機会に適用されるマナーであるのに対し、エチケットは個人間の\n\n   交際の礼儀作法である。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     }
@@ -121,6 +121,24 @@
     {
       "claim": "プロトコールは国家間の儀礼など公式の交流での作法、エチケットは個人間の交際の作法として区別します。どちらも礼儀に関わるが、適用する場面の違いが判断の要点になります。",
       "source": "https://www.mofa.go.jp/mofaj/gaiko/local/database/pdfs/protocol200902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "礼儀が適用される場面",
+      "rows": [
+        [
+          "プロトコール",
+          "国際儀礼などの公式の場"
+        ],
+        [
+          "エチケット",
+          "個人同士の交際"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、ばつ。記述は誤っています。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "油火災の適応表示は黄色で、青色は電気火災に対応します。油だから青、と結び付けず、火災の種類と消火器本体にある適応表示の色を組にして覚える。",
+      "say": "「油が燃える火災は青い絵表示」が誤りです。適応表示とは、その消火器がどんな火災に使えるかを示す印です。油火災には黄色の地色を使い、青は電気火災です。",
       "transform_codes": [
         "format"
       ],
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消火器を選ぶときは、火災の原因と本体に示された適応を確かめます。",
+      "say": "消火器の適応表示では、油火災は黄色、電気火災は青です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "業務用消火器に表示する適応火災の絵表示において、石油類その他油類など\n\n   が燃える火災は、地色が青い絵表示である。",
-      "error_span": "業務用消火器に表示する適応火災の絵表示において、石油類その他油類など\n\n   が燃える火災は、地色が青い絵表示である。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
@@ -123,6 +123,24 @@
     {
       "claim": "油火災の適応表示は黄色で、青色は電気火災に対応します。「油だから青」と結び付けず、火災の種類と消火器本体にある適応表示の色を組にして覚える。",
       "source": "https://www.kennanseibu119.jp/firedepartment/emergency/cat8/cat1/syoukakitoriatukai-shin.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "消火器の適応表示",
+      "rows": [
+        [
+          "油火災",
+          "黄"
+        ],
+        [
+          "電気火災",
+          "青"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

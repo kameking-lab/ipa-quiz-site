@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解は、ばつ。記述は誤っています。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [],
       "choice_label": "誤"
     },
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "choices[誤]",
-      "say": "一定のテーブル区画を担当し、その区画のサービスを指揮するのはシェフ・ド・ランです。アシスタントマネージャーと、担当区画の責任者との職務を区別します。",
+      "say": "「決まった区画を指揮するのはアシスタントマネージャー」が誤りです。区画とは、いくつかのテーブルをまとめた持ち場です。伝統的な役割分担では、区画の責任者はシェフ・ド・ランです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職名は、何人を指揮するかと、どの範囲を担当するかで整理します。",
+      "say": "一定のテーブル区画のサービスを指揮するのは、シェフ・ド・ランです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -104,7 +104,7 @@
       "choice_label": "正",
       "verdict": "incorrect",
       "judgement_span": "伝統的なレストラン部門の職階とその職務において、複数の部下を管理し、\n\n   定められたルーティン業務と一定のテーブル区画の料飲サービスの指揮を執\n\n   るのは、アシスタントマネージャーである。",
-      "error_span": "伝統的なレストラン部門の職階とその職務において、複数の部下を管理し、\n\n   定められたルーティン業務と一定のテーブル区画の料飲サービスの指揮を執\n\n   るのは、アシスタントマネージャーである。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
@@ -121,6 +121,24 @@
     {
       "claim": "一定のテーブル区画を担当し、その区画のサービスを指揮するのはシェフ・ド・ランです。アシスタントマネージャーと、担当区画の責任者との職務を区別します。",
       "source": "https://www.hotellerie-restauration.ac-versailles.fr/IMG/pdf/bac_pro_csr_2017._sujet_e11_technologie._m._jardin_catalan.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "レストランの役割",
+      "rows": [
+        [
+          "シェフ・ド・ラン",
+          "決められた区画のサービスを指揮"
+        ],
+        [
+          "アシスタントマネージャー",
+          "区画責任者とは別の職階"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
