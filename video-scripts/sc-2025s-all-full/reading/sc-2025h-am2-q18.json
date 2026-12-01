@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。コリジョンの伝搬、伝搬しない、ブロードキャストフレームの中継、中継しない。",
+      "say": "正解はア。ルーターは衝突を伝えず、全体向けのフレームも中継しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ルータはコリジョンが伝わる範囲と、イーサネットのブロードキャストが届く範囲を分けます。したがって、どちらも二つのセグメント間を越えません。",
+      "say": "アは、衝突も全体向けのフレームも隣の区間に渡さない、でした。衝突とは、同じ区間で電気信号が重なることです。ルーターは区間を分けるので、ウやエのように衝突を隣へ伝えません。全ての宛先に送るフレームも、そのイーサネット区間の中までです。イやエのように、別の区間へそのまま中継しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ルータ越しには、コリジョンもイーサネットのブロードキャストも伝わりません。",
+      "say": "機器の住所で区間をつなぐルーターは、イーサネットの区間に属する信号やフレームを、そのまま隣へ渡しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継する",
       "error_span": "コリジョンの伝搬: 伝搬しない, ブロードキャストフレームの中継: 中継する",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継しない",
       "error_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継しない",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する",
       "error_span": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -204,6 +204,24 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "2つの区間をルーターでつなぐ",
+      "rows": [
+        [
+          "コリジョン",
+          "信号の衝突は別区間に伝搬しない"
+        ],
+        [
+          "ブロードキャストフレーム",
+          "宛先が全ビット1のフレームは別区間に中継しない"
+        ]
+      ],
+      "caption": "IPパケットの中継と、イーサネットフレームの中継は異なる"
     }
   ]
 }

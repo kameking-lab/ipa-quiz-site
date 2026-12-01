@@ -18,6 +18,7 @@ import unicodedata
 UNIT_DIR = pathlib.Path(__file__).resolve().parent
 ROOT = UNIT_DIR.parent.parent
 UNIT_ID = 'sc-2025s-all-full'
+REVISION_BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
 NOTICE = '次は図の問題です。画面を見られる方は図をご覧ください。'
 BASE = 'https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_'
 # IPA公式解答PDFを取得・照合した値。取得したPDFのSHA256はmanifestにも保存。
@@ -181,8 +182,54 @@ def check_question(d, q, manifest):
         require('descriptive_answer_items', bool(d.get('answer_items')) and len(reveals) == len(d.get('answer_items', [])) and bool(d.get('descriptive_extension')))
         checks['K5_official_answer'] = {'status': 'PASS', 'note': '正本answerは公式解答例の全文を保持。設問別発話は公式解答例と作成時に照合。ラベル1個の照合は適用しない。', 'source': d['source']['answer_url']}
         warnings.append({'code': 'DESCRIPTIVE_SCHEMA_EXTENSION', 'note': '最上位choicesは空。設問内の解答群はconditionsで全て読み、正本answer全文と設問別answer_itemsを保持する。'})
-    return {'question_id': qid, 'status': 'FAIL' if errors else ('HELD' if checks['K5_official_answer']['status'] == 'HELD' else 'PASS'), 'checks': checks, 'errors': errors, 'warnings': warnings}
+    revised_roles = {'reveal', 'reason', 'summary'}
+    def protected(doc):
+        return {key: ([dict(seg, say=None) if seg['role'] in revised_roles else seg for seg in value]
+                      if key == 'segments' else value)
+                for key, value in doc.items() if key not in {'explanations', 'visuals', 'imageUrls', 'original_pages'}}
 
+    prior = json.loads(git_show(REVISION_BASELINE, f'video-scripts/{UNIT_ID}/reading/{qid}.json'))
+    require('protected_reading', protected(d) == protected(prior))
+    held = next((entry for entry in manifest['held'] if entry['question_id'] == qid), None)
+    if held and held['code'] != 'PARTIAL':
+        require('held_document_preserved', d == prior)
+    else:
+        unchanged = [a['id'] for a, b in zip(segments, prior['segments'])
+                     if a['role'] in revised_roles and a['say'] == b['say']]
+        require('post_answer_revised', not unchanged, unchanged)
+        images = q.get('imageUrls') or []
+        require('original_figures_available', d.get('imageUrls', []) == images and
+                all((ROOT / 'public' / url.lstrip('/')).is_file() for url in images))
+        if qid == 'sc-2025h-am1-q15':
+            require('original_ipa_am1_figure', any(f['kind'] == 'figure' and (UNIT_DIR / f['path']).is_file()
+                                                  for f in d.get('original_pages', [])))
+        if not descriptive:
+            answer = OFFICIAL[qid.split('-')[2]][int(qid.rsplit('q', 1)[-1]) - 1]
+            require('reveal_say_matches_official', len(reveals) == 1 and reveals[0]['say'].startswith('正解は' + answer + '。'))
+            choices = q['choices']
+            require('explanations_verdicts_and_quotes',
+                    all(e['verdict'] == ('correct' if e['choice_label'] == answer else 'incorrect') and
+                        e['judgement_span'] in choices[e['choice_label']] and
+                        (e['error_span'] is None if e['choice_label'] == answer else bool(e['error_span']) and e['error_span'] in choices[e['choice_label']])
+                        for e in d['explanations']))
+
+    visuals = d.get('visuals', [])
+    available = {seg['id'] for seg in segments if seg['role'] in {'reason', 'summary', 'recap'}}
+    used = set()
+    visual_errors = []
+    for i, slide in enumerate(visuals):
+        targets = slide['after_segment']
+        targets = set(targets if isinstance(targets, list) else [targets])
+        if not (targets and targets <= available and used.isdisjoint(targets) and
+                1 <= len(slide['rows']) <= 4 and all(len(row) >= 2 and all(row) for row in slide['rows'])):
+            visual_errors.append(i)
+        used.update(targets)
+    require('visuals_structure', not visual_errors, visual_errors)
+    pins = {'am1': {1, 3, 4, 5, 6, 7, 18, 20, 29}, 'am2': {24}}
+    if int(qid.rsplit('q', 1)[-1]) in pins.get(qid.split('-')[2], set()) or qid == 'sc-2025h-pm-q2':
+        require('calculation_pins', any(slide.get('pinned_numbers') for slide in visuals))
+    return {'question_id': qid, 'status': 'FAIL' if errors else 'HELD' if held else 'PASS',
+            'checks': checks, 'errors': errors, 'warnings': warnings, **({'hold': held} if held else {})}
 
 def main():
     manifest_path = UNIT_DIR / 'manifest.json'
@@ -219,8 +266,10 @@ def main():
         'source_revision': manifest['source_revision'],
         'brief_revision': manifest['brief_revision'],
         'mechanical_status': 'FAIL' if failed else 'PASS',
-        'production_status': 'FAIL' if failed else ('HELD_K5' if holds else 'PASS'),
-        'status': 'FAIL' if failed else ('PASS_WITH_K5_HOLDS' if holds else 'PASS'),
+        'production_status': 'FAIL' if failed else ('HELD' if manifest['held'] else 'PASS'),
+        'status': 'FAIL' if failed else ('PASS_WITH_HELD' if manifest['held'] else 'PASS'),
+        'held': manifest['held'],
+        'revision_baseline': REVISION_BASELINE,
         'question_count': len(results),
         'counts': counts,
         'mechanical_error_count': failed,

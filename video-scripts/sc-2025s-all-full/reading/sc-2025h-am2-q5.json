@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ピーシーに不正アクセスし、そのピーシーのリソースを利用して、暗号資産のマイニングを行う攻撃。",
+      "say": "正解はア。他人の端末の処理能力を勝手に使って、暗号資産を採掘する行為です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "本人に無断で他人の計算資源をマイニングに使うことが、クリプトジャッキングです。狙われるのは暗号資産そのものだけではなく、計算する能力です。",
+      "say": "アは、他人のパソコンを使って暗号資産を採掘する、でした。採掘とは、多くの計算を行い、報酬として暗号資産を得ることです。その計算を利用者の許可なく行うと、端末が重くなったり、電力消費が増えたりします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。取引所への不正ログインで資産を盗むのは、暗号資産の窃取です。計算資源の無断利用とは異なります。",
+      "say": "イは、暗号資産取引所にある資産の窃取、でした。そこにすでにある資産が盗まれる被害です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。担当者をメールでだまして送金させるのは、ビジネスメール詐欺の手口です。",
+      "say": "ウは、メールのやり取りでだまされて送金する、でした。端末の計算能力ではなく、担当者の送金を利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。端末の利用を制限し、解除の見返りを要求するのはランサムウェアの手口です。",
+      "say": "エは、使えなくなった機器を元に戻す条件として暗号資産を要求する、でした。これはランサムウェアによる金銭の要求です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クリプトジャッキングの特徴は、計算資源の無断利用です。",
+      "say": "クリプトジャッキングでは、資産そのものの窃取とは別に、他人の端末の計算能力が悪用されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,6 +252,33 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "暗号資産に関わる被害",
+      "rows": [
+        [
+          "クリプトジャッキング",
+          "端末の処理能力を無断で使う"
+        ],
+        [
+          "窃取・詐欺",
+          "資産を盗む、または送金させる"
+        ],
+        [
+          "ランサムウェア",
+          "使用制限の解除を条件に支払いを要求"
+        ]
+      ],
+      "caption": "何が奪われるかで区別する"
     }
   ]
 }

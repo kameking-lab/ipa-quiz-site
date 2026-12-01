@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。認可を行うためのプロトコルであり、認可サーバが、利用者、リソースオーナー、の許可を得て、サービス、クライアント、に対し、適切な権限を付与するためのものである。",
+      "say": "正解はイ。利用者が許した範囲の権限をサービスに渡します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オーオース2.0は、利用者の許可を得て、サービスに適切な権限を付与する認可のためのプロトコルです。本人であるかの確認を目的とする認証とは役割が違います。",
+      "say": "イは、利用者の許可を受けて、サービスに権限を与える、でした。認可とは、誰が何をしてよいか決めることです。例えば印刷サービスに、自分の写真の読み取りだけを許可します。アとウは、利用者本人であるかの確認を挙げています。それは認証です。エの権限を与える部分は合っていますが、それを認証と呼ぶ点が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "認証は誰であるかの確認、認可は何を許すかの決定です。",
+      "say": "本人だと確かめるのが認証で、何を許すか決めるのが認可です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "認可を行うためのプロトコルであり、認可サーバが、アクセスしてきた者が利用者(リソースオーナー) 本人であるかどうかを確認するためのものである。",
       "error_span": "認可を行うためのプロトコルであり、認可サーバが、アクセスしてきた者が利用者(リソースオーナー) 本人であるかどうかを確認するためのものである。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "認証を行うためのプロトコルであり、認証サーバが、アクセスしてきた者が利用者(リソースオーナー) 本人であるかどうかを確認するためのものである。",
       "error_span": "認証を行うためのプロトコルであり、認証サーバが、アクセスしてきた者が利用者(リソースオーナー) 本人であるかどうかを確認するためのものである。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "認証を行うためのプロトコルであり、認証サーバが、利用者(リソースオーナー)の許可を得て、サービス(クライアント)に対し、適切な権限を付与するためのものである。",
       "error_span": "認証を行うためのプロトコルであり、認証サーバが、利用者(リソースオーナー)の許可を得て、サービス(クライアント)に対し、適切な権限を付与するためのものである。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -208,6 +208,28 @@
     {
       "claim": "OAuth2.0はHTTPサービスへの限定したアクセスの認可を扱う。RFC6749, 1。",
       "source": "https://www.rfc-editor.org/rfc/rfc6749"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "認証と認可の違い",
+      "rows": [
+        [
+          "認証",
+          "誰かを確かめる"
+        ],
+        [
+          "認可",
+          "何をしてよいか決める"
+        ],
+        [
+          "OAuth 2.0",
+          "利用者が許した範囲をサービスに渡す"
+        ]
+      ],
+      "caption": "サービスに渡すのは、許可された操作の範囲"
     }
   ]
 }

@@ -121,7 +121,7 @@
     ]
   },
   "status": "partial",
-  "status_note": "オーナー指示でOpenAI API消費を停止。全問の台本は作成済みだが、独立レビューは未完了（FAIL残り）。合成に回さない。",
+  "status_note": "rev37の台本検査は53問合格。保留6問は引き続き合成対象外。",
   "created_question_ids": [
     "sc-2025h-am1-q1",
     "sc-2025h-am1-q10",
@@ -186,7 +186,55 @@
   "created_count": 59,
   "expected_count": 59,
   "open_issues": [
-    "午前Ⅱ問1・2・7・9: data/questions と公式正答の不一致（オーナーがdata修正予定・保留）",
-    "午後問3 設問1(2)の condition: 原典は「アクセスキーを取得する方法」。未修正の可能性（要確認）"
+    "sc-2025h-am2-q1: 問題データとIPA公式解答が不一致。",
+    "sc-2025h-am2-q2: 問題データとIPA公式解答が不一致。",
+    "sc-2025h-am2-q7: 問題データとIPA公式解答が不一致。",
+    "sc-2025h-am2-q9: 問題データとIPA公式解答が不一致。",
+    "sc-2025h-pm-q2: 脆弱性の再現や悪用につながる設問は、入力の安全な扱いとアクセス制御の防御解説に変更。正答別の台本としては保留。",
+    "sc-2025h-pm-q3: 設問1(2)の既存読み上げに「アクセスキー」が欠落。正解発表前は維持する指定のため保留。"
+  ],
+  "held": [
+    {
+      "question_id": "sc-2025h-am2-q1",
+      "code": "K5",
+      "data_label": "ア",
+      "official_label": "ウ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q2",
+      "code": "K5",
+      "data_label": "イ",
+      "official_label": "ア",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q7",
+      "code": "K5",
+      "data_label": "ウ",
+      "official_label": "エ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q9",
+      "code": "K5",
+      "data_label": "エ",
+      "official_label": "ウ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-pm-q2",
+      "code": "PARTIAL",
+      "subquestions": [
+        "設問1",
+        "設問4(1)"
+      ],
+      "reason": "脆弱性の再現や悪用につながる設問は、入力の安全な扱いとアクセス制御の防御解説に変更。正答別の台本としては保留。"
+    },
+    {
+      "question_id": "sc-2025h-pm-q3",
+      "code": "K2",
+      "reason": "設問1(2)の既存読み上げに「アクセスキー」が欠落。正解発表前は維持する指定のため保留。"
+    }
   ]
 }

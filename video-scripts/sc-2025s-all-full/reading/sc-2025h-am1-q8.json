@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エスブイジーです。",
+      "say": "正解はウ。図形をエックスエムエルで記述するエスブイジーです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エスブイジーは、矩形や円などの図形をエックスエムエルで記述する形式です。図形オブジェクトを記述し、ウェブページで描画できるという条件に合います。",
+      "say": "ウはエスブイジーでした。エックスエムエルは、どんな情報かを目印と一緒に書く形式です。エスブイジーは、四角や円などを、位置や大きさとともに書いて描きます。ウェブページでも使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アのオープンジーエルは、描画のためのエーピーアイで、画像ファイル形式ではありません。",
+      "say": "アはオープンジーエルでした。プログラムから描画機能を呼び出す約束事です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イのピーエヌジーは、画素の集合を記録するラスター画像形式です。",
+      "say": "イはピーエヌジーでした。小さな色の点である画素の集まりとして画像を保存します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エのティフも、主に画素を記録する画像形式で、図形をエックスエムエルで記述する形式ではありません。",
+      "say": "エはティフでした。これも画像を主に画素として記録するファイル形式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図形をエックスエムエルで記述する画像形式は、エスブイジーです。",
+      "say": "エスブイジーは、絵を作る円や線などの形を、文字で指定できる形式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "TIFF",
       "error_span": "TIFF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-4"
       ]
@@ -306,5 +306,32 @@
       "source": "https://www.w3.org/TR/SVG2/"
     }
   ],
-  "title": "問8。画像フォーマット。"
+  "title": "問8。画像フォーマット。",
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "図形を記述する形式と画素の形式",
+      "rows": [
+        [
+          "SVG",
+          "円や線などの形をXMLで指定"
+        ],
+        [
+          "PNG・TIFF",
+          "画像を主に画素の集まりとして記録"
+        ],
+        [
+          "OpenGL",
+          "プログラムが描画機能を使うための規格"
+        ]
+      ],
+      "caption": "形を指定して描画するのがSVG"
+    }
+  ]
 }

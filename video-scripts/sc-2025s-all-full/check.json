@@ -1,16 +1,61 @@
 {
   "unitId": "sc-2025s-all-full",
   "channel": "@kakomon-ai",
-  "checked_at": "2026-12-01T06:51:10.455264+00:00",
+  "checked_at": "2026-12-01T10:22:56.400518+00:00",
   "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
   "brief_revision": "5878e89f7ed48de00b80e3a51a2c5ea105fda62d",
   "mechanical_status": "PASS",
-  "production_status": "HELD_K5",
-  "status": "PASS_WITH_K5_HOLDS",
+  "production_status": "HELD",
+  "status": "PASS_WITH_HELD",
+  "held": [
+    {
+      "question_id": "sc-2025h-am2-q1",
+      "code": "K5",
+      "data_label": "ア",
+      "official_label": "ウ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q2",
+      "code": "K5",
+      "data_label": "イ",
+      "official_label": "ア",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q7",
+      "code": "K5",
+      "data_label": "ウ",
+      "official_label": "エ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-am2-q9",
+      "code": "K5",
+      "data_label": "エ",
+      "official_label": "ウ",
+      "reason": "問題データとIPA公式解答が不一致。"
+    },
+    {
+      "question_id": "sc-2025h-pm-q2",
+      "code": "PARTIAL",
+      "subquestions": [
+        "設問1",
+        "設問4(1)"
+      ],
+      "reason": "脆弱性の再現や悪用につながる設問は、入力の安全な扱いとアクセス制御の防御解説に変更。正答別の台本としては保留。"
+    },
+    {
+      "question_id": "sc-2025h-pm-q3",
+      "code": "K2",
+      "reason": "設問1(2)の既存読み上げに「アクセスキー」が欠落。正解発表前は維持する指定のため保留。"
+    }
+  ],
+  "revision_baseline": "b8dec90a0f5a4827b7d5310843a4f2707a8fa932",
   "question_count": 59,
   "counts": {
-    "PASS": 55,
-    "HELD": 4
+    "PASS": 53,
+    "HELD": 6
   },
   "mechanical_error_count": 0,
   "global_errors": [],
@@ -51,67 +96,67 @@
   },
   "checker": "python video-scripts/sc-2025s-all-full/check.py",
   "checked_files_sha256": {
-    "manifest.json": "30815d51466cefab5430128af354463c426fefc678aebdb9147cf07efce7c4ff",
-    "check.py": "36c35732ed259c169f70399b1d109dd70fc177e0b92523b12144a1aca51aa3ed",
-    "reading/sc-2025h-am1-q1.json": "00e84a10f93b93c68703f8b7b8858ebfb6e4a81de7954d2358b7696dc72e23e8",
-    "reading/sc-2025h-am1-q10.json": "c968d0b8f1e8f6a082dfce5892b6deee6cd8e02c68af9470e8e59e2fa081592a",
-    "reading/sc-2025h-am1-q11.json": "e476d98bff247f7f11c9a11a076fc9631c2edb39361cec518d67a89c1a17a665",
-    "reading/sc-2025h-am1-q12.json": "e91f29a0e901082c8d9690b359f10d1385f4ae65d45bd2caff4e96d64a272461",
-    "reading/sc-2025h-am1-q13.json": "e31e570c36e28ab2772c673581261e7c7b36d13b77f1f8c7e8c79d96f9351d0f",
-    "reading/sc-2025h-am1-q14.json": "f75d195c3a13c4ded188e51f996c6847bf5dde34825a4c4f92477553aae9c6d5",
-    "reading/sc-2025h-am1-q15.json": "9199266a007ef48e4df337d002bfc245b1476856d9dc0870586f9dc33653f047",
-    "reading/sc-2025h-am1-q16.json": "6863709f221e262236dd9d76b8807716b22447242125f634adc4ad1864e5a8ea",
-    "reading/sc-2025h-am1-q17.json": "b5d74af6dd7ada1a3b27ab93b4207210b45fb59c10cb9024b10f43face04e18d",
-    "reading/sc-2025h-am1-q18.json": "1668ebd98cbeb0a5b726ac67fcd5fb8a709681057fadb1e2bba4271ed9d249b6",
-    "reading/sc-2025h-am1-q19.json": "f88940d877457fc546203f06311ae4163fceea352ab3a41c4d3e8a3c4bbae882",
-    "reading/sc-2025h-am1-q2.json": "b9848c207fa9c1322addb8e4651a51b714907e58580496ada88ddfb3712d6018",
-    "reading/sc-2025h-am1-q20.json": "7dae75c88a57bd0e154553b1848d642e812d6a89ee604a6efc3b688ac4fb3f22",
-    "reading/sc-2025h-am1-q21.json": "f9dce76e285880eeca937ff26df51f5deab446f2174e7322f0f77948ec927d83",
-    "reading/sc-2025h-am1-q22.json": "422db7d4f692fa1d3675c689e5f8d87d9308166dd81ee9f04ff031d60f47cccd",
-    "reading/sc-2025h-am1-q23.json": "ca8a43aa35680a2bf6af2b61596d8a4dde2e6a89a62744e8213d131a4f3d1606",
-    "reading/sc-2025h-am1-q24.json": "0dee4b4ce004196a22abd2e23bf7cc707fcda63bd6770623a0b3de5d03d9f0d7",
-    "reading/sc-2025h-am1-q25.json": "7bd55fd7f71f455094c5fb4fa76b3dc3fec00d5a1e307bb9de2326d3ffa25fa1",
-    "reading/sc-2025h-am1-q26.json": "ae3d3449a35e5c2dee1acc0f835f8c648c5f26dfe8e107e6aec8a801c9a95be5",
-    "reading/sc-2025h-am1-q27.json": "161aec5746e927432a4e7f5c929779e3ac67258fbd6b66e2de6c5c4a7d1fc49e",
-    "reading/sc-2025h-am1-q28.json": "b3b93744cf5aee6479afe640438544b10faac568e0660bbf45104fd12f001d03",
-    "reading/sc-2025h-am1-q29.json": "9708c88581671fc0bb8eab0aad4126433d945190a26d300d44f371d86148dfbd",
-    "reading/sc-2025h-am1-q3.json": "493e184462b5913c6043c792c28084b0a6a64145c0958c2b1c5ac2b600c3ddb2",
-    "reading/sc-2025h-am1-q30.json": "c385c335cf7774ea5f555404cac416d8a681b21dbdc3a0640ff6ff24fa520146",
-    "reading/sc-2025h-am1-q4.json": "d0fc2f18f8a43111bb9c299265768c41e3190e43aa2cd3a51320b93bcd76fcdf",
-    "reading/sc-2025h-am1-q5.json": "d1337c1c0f7736aeeb49bfcba8495061b8c860343b326e7a66247c83e1f59884",
-    "reading/sc-2025h-am1-q6.json": "107fbd4bb08c4abe1cf8cdd3f03a7bb126b623c14b69cf013e8a39b0877a4817",
-    "reading/sc-2025h-am1-q7.json": "4e9b25d29a86c8f5a899b1c7dd92aa9ffbd5d549c6038c1456035f4ba5d88518",
-    "reading/sc-2025h-am1-q8.json": "95aaa33067bc878d0796264fccbefc6b7075a91fe9b641bda07ba9e6c3c76c2b",
-    "reading/sc-2025h-am1-q9.json": "8186202dc76112b79c49af8f6123f9dc980edf094c54c16c195d20c0b3067e05",
+    "manifest.json": "d66696a9656a8921f7a67485e5ad7c51eaaca619649b8116b9c9785f523d9fc9",
+    "check.py": "2b9ac40fecaf28d6dd0c2376185107d702e3798d5daf9c454ae4c37a7655fbeb",
+    "reading/sc-2025h-am1-q1.json": "fe4267d6680ab3db942e6a2897ee2fce6f2311e571f47d8e9139235b19b133ac",
+    "reading/sc-2025h-am1-q10.json": "4a4aa2e77806049716970f8bb77047e31fe997d4cef78a6951257fa8b4c9ac7a",
+    "reading/sc-2025h-am1-q11.json": "997fabed8e6de8f8c8e57372c544f58ca5fe31d06eadd2031c9c603789b2b218",
+    "reading/sc-2025h-am1-q12.json": "32169f311fc497b21e287c535c00fb7547bd75e5db2c3c9fa2678a418ec75d8f",
+    "reading/sc-2025h-am1-q13.json": "967434501cd0df4d7622fd4860376ec9ee422f2d75248961e78581d9e113ae5d",
+    "reading/sc-2025h-am1-q14.json": "1892977b57c980c433ef2770fb53009c73d6235cba30d736c65a1a14d33a11c8",
+    "reading/sc-2025h-am1-q15.json": "d03c48859ae7c58f923dbd38d80baf17e3c3ce267858a0e4a42a667f2c058030",
+    "reading/sc-2025h-am1-q16.json": "f8c594f4a0cc7a286894534db78b23cbf35a7d9836e5cc43ba99dd2abcabb981",
+    "reading/sc-2025h-am1-q17.json": "2f86f842ae98201a11b4f6c9818d71692cd0b150055dadbbc25bcf7670ad446a",
+    "reading/sc-2025h-am1-q18.json": "ef4e0ec0510d64e69d1bb25cdf0cb347b625366c3cd4ac50ccd5d29ab041b498",
+    "reading/sc-2025h-am1-q19.json": "a1bbce4af1f351eb76cd5686a20eed4190ea56422479f0edb422147388b11c10",
+    "reading/sc-2025h-am1-q2.json": "63c510691734e1e89c5a41c0ec8861a4e61c9e51bbfdbfe29b7bfe2a51616f4e",
+    "reading/sc-2025h-am1-q20.json": "5eebe216b4923792cbf24ee1af75cbed5e18aeb6f08786330dc2bf70b7718136",
+    "reading/sc-2025h-am1-q21.json": "2f2e37910416200997adc46276051103d31a42c12eb07c87cdb2dbcf4c235713",
+    "reading/sc-2025h-am1-q22.json": "1e1f329e5ba0b655b854fbc87fbc94c1917fe24bb73bdac2a405d3804d88fbf7",
+    "reading/sc-2025h-am1-q23.json": "9ae1ca315b40b5f2255c66f31f363761c1aff3dccf140cc9ae720588ee9ee211",
+    "reading/sc-2025h-am1-q24.json": "173b87af4cb53a04a3443ca449a10787b1f5a996f4a117f4190be6836a59a693",
+    "reading/sc-2025h-am1-q25.json": "e5de89dfc69457a4088f9302bc1118f5d9f842340cb77942982f9995ca5f0fe7",
+    "reading/sc-2025h-am1-q26.json": "d8272a2474a729b7b59e62290d1288fecc7a95bb05bdbf435cdf0ef0ed97a2ad",
+    "reading/sc-2025h-am1-q27.json": "fcefd4506085d5c312800a8ba8b909c5b4fc3f410ff597b40b8e00b013748bf2",
+    "reading/sc-2025h-am1-q28.json": "1da588164c5afdad2c9ce98381867b5ea5be69e03ed466a5c64e24afaa3294f2",
+    "reading/sc-2025h-am1-q29.json": "962b78af9c718432704bdc8d288b293276186a79458e9fa89e4c06e60918aca6",
+    "reading/sc-2025h-am1-q3.json": "89ebdd3b076443d8d09fa1f2d513aef2fec62a2623d6f6f1c051e01dad737abf",
+    "reading/sc-2025h-am1-q30.json": "3e8ecb99befd4c275ed944ebb3a0396310d6f76349246f986de28c8520cf8a34",
+    "reading/sc-2025h-am1-q4.json": "9e44928058475a7a398a615dbb92d379d620f8351fe44f9643ac299ee9f6546f",
+    "reading/sc-2025h-am1-q5.json": "0172e59b5119f4fc6057adbe96834a9cf0a2233c962651c99bc001500ae4493a",
+    "reading/sc-2025h-am1-q6.json": "fd69c7031120b149831f34eef4c94dced1683a53975a39270b13afa96d3812d1",
+    "reading/sc-2025h-am1-q7.json": "1f7c673943d0fc18b8981966a2b4f8f9b203f44c11ea82361e240f72d9a9aa28",
+    "reading/sc-2025h-am1-q8.json": "08f54dec633bbd3709847b60dd54de16b78184ad7b697235617fa453d7f2a97d",
+    "reading/sc-2025h-am1-q9.json": "80cb76357941898325642492d8b71c3bd7d201b365cdb605d75db20663a71fd4",
     "reading/sc-2025h-am2-q1.json": "885c1609611040908670dcf4dd56f4703772afce15707587907d08b9ec558551",
-    "reading/sc-2025h-am2-q10.json": "8dbfa6b3c0d75fc00d8cb3367f906f1777f395277255ade904f27a8bdabf0216",
-    "reading/sc-2025h-am2-q11.json": "27b93e0e5f5c251777cd88a72a61078c0921fbb9c0c94b6454e98c3fe75c857e",
-    "reading/sc-2025h-am2-q12.json": "b51d88f200aed5edc14b6aa9608e9217a44d4c8a363b3d433a6b40eb564fff32",
-    "reading/sc-2025h-am2-q13.json": "c030db753e3eb4dcbc37f52741a3468de7ebb0c76d740cd218f4e3c4b713e1ff",
-    "reading/sc-2025h-am2-q14.json": "fe642078a44b00d50d9590178e310e44e056b04eb520361368ebf9a1076943d8",
-    "reading/sc-2025h-am2-q15.json": "80a795c006c1e527d7d59d25af0f4d89ecacbf9ce120679a9fafc6392a5ab7bf",
-    "reading/sc-2025h-am2-q16.json": "b0a16d90cc9b70ffed388a8b89dc2882ccd1c71af628f27f18ceeabdfdaf39a8",
-    "reading/sc-2025h-am2-q17.json": "edd7503432d1fa0ac7f5c6cbe41170ae4ede58ee28291d31da96d27f7f100f47",
-    "reading/sc-2025h-am2-q18.json": "4a9538ffb1ab8440ac380d729c64f3343336c1e36cd383d2ee9ecdc355f795fa",
-    "reading/sc-2025h-am2-q19.json": "0ea3e7eb3738fac1983f3cb8988f3b8666f497c38b3793ad242d49d121cea89d",
+    "reading/sc-2025h-am2-q10.json": "78dfebb4fb2b0536b9e91b847799a6849552b2e9eaa4a51cb9a5e1811e1256ba",
+    "reading/sc-2025h-am2-q11.json": "1bc343983d4e42db3871632b95aac4ede967e5648acff4a842bff641fd10daf8",
+    "reading/sc-2025h-am2-q12.json": "6dc8168d9d3c9dadfcb1c4fe1752690f62ffc61b824a62f4516e23e833cf3194",
+    "reading/sc-2025h-am2-q13.json": "7a7f9c4be94011c8279f135e7ae39a8599991735c59e6a679db0ca22d675a0a3",
+    "reading/sc-2025h-am2-q14.json": "a2e30101692115dc5201e43786bb557590059e3c7d64a3e32539472425f3803a",
+    "reading/sc-2025h-am2-q15.json": "7bc6e7262b060c75668de9fbe0261465d8de78507dbbf771d3343f564ea8b811",
+    "reading/sc-2025h-am2-q16.json": "df4cebf9c5752df6d30b6d128e8fbf4f382fe13a42c4603e927ed374a789891f",
+    "reading/sc-2025h-am2-q17.json": "ce6c5db62c268e6d763dc20d93e78d287d04745bb60093384600e222b388517e",
+    "reading/sc-2025h-am2-q18.json": "e39b6194366a262b0c1711c7e5c8081a37aeac158d128709a1b8f1094230a37c",
+    "reading/sc-2025h-am2-q19.json": "7407cbd729aaaab6acbf2bc46454b1e78d6ce721ee047c7be8b56fce5bbca853",
     "reading/sc-2025h-am2-q2.json": "f80f64541f0d9bb5adf48e5164e5fe2eeff2fd5f3772c330da6df4addf392d81",
-    "reading/sc-2025h-am2-q20.json": "7898d26d0a07ad885ee52413fab7d8aea74fcaec90b9955c0420b471d1dfb5e5",
-    "reading/sc-2025h-am2-q21.json": "db373e600e28d9808bffd23ce96e457ae066ef4338a08b1f8b8240f7d02b8f72",
-    "reading/sc-2025h-am2-q22.json": "1e33c98d20062f855ad734e9ce503b3350024f819d22a88335cd2ee55b351c7e",
-    "reading/sc-2025h-am2-q23.json": "99b77133c325c99173dea2ef1043dc2f752a8c63334d81660c821d9950a4554b",
-    "reading/sc-2025h-am2-q24.json": "f7aa64d49e251fa27786ee548fab72ef593a15d8be9b3fbe2889b2b1e90a466f",
-    "reading/sc-2025h-am2-q25.json": "5f64ddf650ae5b348c908c6cf4357b460b5239e9c09be0de59aae928d68b22ca",
-    "reading/sc-2025h-am2-q3.json": "7af6b8ee0f0ea4ea903bbfb30775f903801a0a8bbf571133097dae11e5cbc95e",
-    "reading/sc-2025h-am2-q4.json": "10e6a36714d87f984ed57618e6618811b11832fb65c77e2a1acbc45baf6df257",
-    "reading/sc-2025h-am2-q5.json": "cd215c3259a5f5ec2614b2228ce6c2878e902db5f10046cdf645992a014c5008",
-    "reading/sc-2025h-am2-q6.json": "e5c9354ce2758906921e836151ca877d57dd8753c732f0268a540a8a1d2eb8c6",
+    "reading/sc-2025h-am2-q20.json": "19ab90d015fa0ad2525afe626613287b3b2a53a22b714d185909779c945656bb",
+    "reading/sc-2025h-am2-q21.json": "0c13275e898680eed50fee3fa032fa3ab2db5f9aba10f5e739feef1dc4d7f000",
+    "reading/sc-2025h-am2-q22.json": "ffea7ec458ccffdea8a1f05c35b875e4b3b869c112b66303e23264826b713f2b",
+    "reading/sc-2025h-am2-q23.json": "58c16d93118943e7ae8d29d56af3b5b4edb70d2b42da14934047e02825fc168c",
+    "reading/sc-2025h-am2-q24.json": "bdaaeb4c47c069604c84d8a98d114563c8f3e3662a7db748457b97c94ff9739e",
+    "reading/sc-2025h-am2-q25.json": "d61cec4b63989f66ce2b618fba35644b5bad746f65b2f4ae7b4eb335cadeeb28",
+    "reading/sc-2025h-am2-q3.json": "e457f0e60674b74a44d71f534e4ec00d6f6b25a16a8b87e6ff21b4a50a209be6",
+    "reading/sc-2025h-am2-q4.json": "0bf851ceb3619b6a1d0daba62f3be58b375f30675d52522c08e74c18acda27cd",
+    "reading/sc-2025h-am2-q5.json": "6bbcb471c22a043c2420d1c051a13b677b0723b6892f90042a09be1d4abc1d5f",
+    "reading/sc-2025h-am2-q6.json": "63cc4ac21d18e90d24f8960de2e080d83f8dbf54701dfb5e1646bb287bca0dda",
     "reading/sc-2025h-am2-q7.json": "29e8791ec342efb5572bb39ea7ed111496e9af1f98e3bb2f3c9335eed0d2775f",
-    "reading/sc-2025h-am2-q8.json": "8601d1ad36dd2eaaccd6c390ac55a9a591ba8918f7b917ba815328ad29f5019a",
+    "reading/sc-2025h-am2-q8.json": "84e6abead4d5566b317f7ef8e7411638fe1579e9df2f86eccd026cb949879a2d",
     "reading/sc-2025h-am2-q9.json": "bc0eaa2895ab9b02a060d94d67ab8b5432292bec163504f11274400702219e29",
-    "reading/sc-2025h-pm-q1.json": "9e669fa17b3e946f19f2a79f2b7e397a25c64f9b0c7772165f107694fe098579",
-    "reading/sc-2025h-pm-q2.json": "b095f272a7842d1301388f25c7e9e6d568ef6a676c9dcd3035d0eeeb0c7ff48f",
+    "reading/sc-2025h-pm-q1.json": "53af2d301029338c26fff23dcc6370ae0713f2d85dbd6c52d7d0a42142d7e093",
+    "reading/sc-2025h-pm-q2.json": "fc9a8b8aba4a583be05a904e553cd3d27829ac04d9e16a6e48fbeb00acf1c9f5",
     "reading/sc-2025h-pm-q3.json": "c7b2a478e0edc8fd3401b4ca522c70df97226a5bee084a275f294c57b3d95377",
-    "reading/sc-2025h-pm-q4.json": "9ad9ee6fd8f7897209404a6388a01e73b6161f44e3f615665fd2d752a1e6f6ee"
+    "reading/sc-2025h-pm-q4.json": "43d210770421ce1a735886597679977e49710b0804958a507b53195a7d3adb22"
   },
   "limits": [
     "意味として全部読む方針。参照網羅の機械検査だけで、意味の完全性や答えの先出しがないことを保証しない。",
@@ -227,6 +272,29 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -340,6 +408,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -451,6 +539,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -562,6 +673,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -673,6 +807,29 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -784,6 +941,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -895,6 +1075,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -1006,6 +1209,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1117,6 +1340,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1228,6 +1471,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1339,6 +1602,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1452,6 +1735,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1563,6 +1866,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1674,6 +1997,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1785,6 +2128,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "original_ipa_am1_figure": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -1896,6 +2262,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2007,6 +2393,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2120,6 +2526,29 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -2231,6 +2660,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2342,6 +2791,29 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -2455,6 +2927,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2568,6 +3060,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2679,6 +3191,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2790,6 +3322,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -2903,6 +3455,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3014,6 +3586,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3127,6 +3719,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3240,6 +3852,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3351,6 +3983,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -3466,6 +4121,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3577,10 +4252,27 @@
           "data_label": "ア",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "held_document_preserved": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "hold": {
+        "question_id": "sc-2025h-am2-q1",
+        "code": "K5",
+        "data_label": "ア",
+        "official_label": "ウ",
+        "reason": "問題データとIPA公式解答が不一致。"
+      }
     },
     {
       "question_id": "sc-2025h-am2-q2",
@@ -3690,10 +4382,27 @@
           "data_label": "イ",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "held_document_preserved": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "hold": {
+        "question_id": "sc-2025h-am2-q2",
+        "code": "K5",
+        "data_label": "イ",
+        "official_label": "ア",
+        "reason": "問題データとIPA公式解答が不一致。"
+      }
     },
     {
       "question_id": "sc-2025h-am2-q3",
@@ -3801,6 +4510,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -3912,6 +4641,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4023,6 +4772,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4136,6 +4905,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4247,10 +5036,27 @@
           "data_label": "ウ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "held_document_preserved": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "hold": {
+        "question_id": "sc-2025h-am2-q7",
+        "code": "K5",
+        "data_label": "ウ",
+        "official_label": "エ",
+        "reason": "問題データとIPA公式解答が不一致。"
+      }
     },
     {
       "question_id": "sc-2025h-am2-q8",
@@ -4358,6 +5164,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4469,10 +5295,27 @@
           "data_label": "エ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "held_document_preserved": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
-      "warnings": []
+      "warnings": [],
+      "hold": {
+        "question_id": "sc-2025h-am2-q9",
+        "code": "K5",
+        "data_label": "エ",
+        "official_label": "ウ",
+        "reason": "問題データとIPA公式解答が不一致。"
+      }
     },
     {
       "question_id": "sc-2025h-am2-q10",
@@ -4582,6 +5425,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4693,6 +5556,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4804,6 +5687,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -4915,6 +5818,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5028,6 +5951,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5139,6 +6082,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5252,6 +6215,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5363,6 +6346,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5476,6 +6479,26 @@
           "data_label": "ア",
           "official_label": "ア",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5587,6 +6610,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5698,6 +6741,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5809,6 +6872,26 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -5922,6 +7005,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -6033,6 +7136,26 @@
           "data_label": "イ",
           "official_label": "イ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -6144,6 +7267,29 @@
           "data_label": "ウ",
           "official_label": "ウ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -6255,6 +7401,26 @@
           "data_label": "エ",
           "official_label": "エ",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "reveal_say_matches_official": {
+          "status": "PASS"
+        },
+        "explanations_verdicts_and_quotes": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -6359,6 +7525,20 @@
           "status": "PASS",
           "note": "正本answerは公式解答例の全文を保持。設問別発話は公式解答例と作成時に照合。ラベル1個の照合は適用しない。",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -6371,7 +7551,7 @@
     },
     {
       "question_id": "sc-2025h-pm-q2",
-      "status": "PASS",
+      "status": "HELD",
       "checks": {
         "required_fields": {
           "status": "PASS",
@@ -6468,6 +7648,23 @@
           "status": "PASS",
           "note": "正本answerは公式解答例の全文を保持。設問別発話は公式解答例と作成時に照合。ラベル1個の照合は適用しない。",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
+        },
+        "calculation_pins": {
+          "status": "PASS"
         }
       },
       "errors": [],
@@ -6476,11 +7673,20 @@
           "code": "DESCRIPTIVE_SCHEMA_EXTENSION",
           "note": "最上位choicesは空。設問内の解答群はconditionsで全て読み、正本answer全文と設問別answer_itemsを保持する。"
         }
-      ]
+      ],
+      "hold": {
+        "question_id": "sc-2025h-pm-q2",
+        "code": "PARTIAL",
+        "subquestions": [
+          "設問1",
+          "設問4(1)"
+        ],
+        "reason": "脆弱性の再現や悪用につながる設問は、入力の安全な扱いとアクセス制御の防御解説に変更。正答別の台本としては保留。"
+      }
     },
     {
       "question_id": "sc-2025h-pm-q3",
-      "status": "PASS",
+      "status": "HELD",
       "checks": {
         "required_fields": {
           "status": "PASS",
@@ -6577,6 +7783,16 @@
           "status": "PASS",
           "note": "正本answerは公式解答例の全文を保持。設問別発話は公式解答例と作成時に照合。ラベル1個の照合は適用しない。",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "held_document_preserved": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],
@@ -6591,7 +7807,12 @@
           "code": "DESCRIPTIVE_SCHEMA_EXTENSION",
           "note": "最上位choicesは空。設問内の解答群はconditionsで全て読み、正本answer全文と設問別answer_itemsを保持する。"
         }
-      ]
+      ],
+      "hold": {
+        "question_id": "sc-2025h-pm-q3",
+        "code": "K2",
+        "reason": "設問1(2)の既存読み上げに「アクセスキー」が欠落。正解発表前は維持する指定のため保留。"
+      }
     },
     {
       "question_id": "sc-2025h-pm-q4",
@@ -6692,6 +7913,20 @@
           "status": "PASS",
           "note": "正本answerは公式解答例の全文を保持。設問別発話は公式解答例と作成時に照合。ラベル1個の照合は適用しない。",
           "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf"
+        },
+        "protected_reading": {
+          "status": "PASS"
+        },
+        "post_answer_revised": {
+          "status": "PASS",
+          "detail": []
+        },
+        "original_figures_available": {
+          "status": "PASS"
+        },
+        "visuals_structure": {
+          "status": "PASS",
+          "detail": []
         }
       },
       "errors": [],

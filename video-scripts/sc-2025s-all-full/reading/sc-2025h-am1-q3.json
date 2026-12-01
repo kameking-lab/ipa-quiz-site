@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。5です。",
+      "say": "正解はウ。出力できる順番は5通りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "スタックは、後から入れたデータを先に取り出します。可能なのは、エー、ビー、シー。エー、シー、ビー。ビー、エー、シー。ビー、シー、エー。シー、ビー、エーの5通りです。シー、エー、ビーだけは作れません。シーを最初に取り出すため全部入れると、ビーがエーより上に残るからです。",
+      "say": "条件は、エー、ビー、シーがこの順で到着し、重ねる操作と取り出す操作はそれぞれ1回です。スタックは重ねた皿のように、最後に置いた物が先に取れます。エーから始めると、残りはビー、シーか、シー、ビーの2通りです。ビーから始めると、残りはエー、シーか、シー、エーの2通りです。シーから始めるには全部を重ねるので、取り出した後は上からビー、エーだけです。2と2と1を足してウの5通りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出力順序は、後入れ先出しの制約を満たすかで判断します。",
+      "say": "出力の最初の文字ごとに場合を分けると、2通り、2通り、1通りの合計になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -281,5 +281,35 @@
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
     }
   ],
-  "title": "問3。スタックの出力順序。"
+  "title": "問3。スタックの出力順序。",
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "最初に取り出すデータで分ける",
+      "rows": [
+        [
+          "Aを先に",
+          "ABC・ACBの2通り"
+        ],
+        [
+          "Bを先に",
+          "BAC・BCAの2通り"
+        ],
+        [
+          "Cを先に",
+          "CBAの1通り。BがAの上に残る"
+        ]
+      ],
+      "caption": "2 ＋ 2 ＋ 1 ＝ 5通り",
+      "pinned_numbers": [
+        "入力順 A → B → C",
+        "入れる・取り出す操作は各1回"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa/2025-spring-am1/q3-figure.png"
+  ]
 }

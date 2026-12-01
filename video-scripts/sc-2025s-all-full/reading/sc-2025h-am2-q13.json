@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。あるネットワーク機器のログに残されたシーアンドシーサーバとの通信履歴。",
+      "say": "正解はウ。侵害が疑われるサーバーとの通信履歴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "侵害の痕跡は、実際に不正な活動が起きた証拠や兆候です。攻撃者の指令サーバとの通信履歴は、その具体例になります。",
+      "say": "ウは、攻撃側の指令サーバーとやり取りした記録、でした。アイオーシーは、すでに侵害されたかもしれないと気付くための印です。ログに既知の指令サーバーとの接続が残っていれば、端末を調査する手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。脆弱性情報は弱点の情報であり、そのシステムが侵害されたという証拠とは限りません。",
+      "say": "アは、公開サイトに載ったソフトの弱点の情報、でした。危険性は分かりますが、自分の機器が実際に侵害された印とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。失効リストは証明書の有効性を確かめる情報です。",
+      "say": "イは、取り消された証明書のリスト、でした。証明書をまだ信頼してよいか確かめるための一覧です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。フィルタリングルールは通信を制御する設定です。設定だけでは侵害の痕跡になりません。",
+      "say": "エは、通信を通すか止めるかを定めたルール、でした。ログは実際に起きたことを記録し、ルールは何を許すか設定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "弱点や対策の情報と、侵害が起きた痕跡を分けます。",
+      "say": "アイオーシーは、侵害の可能性を示す、実際に観測された痕跡です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,6 +262,33 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "情報から分かること",
+      "rows": [
+        [
+          "指令サーバーとの通信記録",
+          "侵害が疑われる観測の痕跡"
+        ],
+        [
+          "脆弱性情報",
+          "ソフトウェアにある弱点"
+        ],
+        [
+          "失効リスト・通信ルール",
+          "証明書の有効性・許可する通信"
+        ]
+      ],
+      "caption": "IoCは侵害の有無をさらに調べる手掛かり"
     }
   ]
 }

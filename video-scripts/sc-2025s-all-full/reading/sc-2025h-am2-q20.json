@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ゲットメソッドが使用される場合、リクエスト行、ポストメソッドが使用される場合、メッセージボディ。",
+      "say": "正解はイ。ゲットはリクエスト行、ポストはメッセージボディです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ゲットでは入力値が要求先のクエリ文字列になり、リクエスト行に入ります。ポストではフォームの入力値はメッセージボディに入ります。",
+      "say": "イは、ゲットがリクエスト行、ポストがメッセージボディ、でした。フォームのゲット送信では、入力値を宛先のアドレスに付けます。宛先を書く場所がリクエスト行です。フォームのポスト送信では、入力値をリクエストの本文に入れます。本文がメッセージボディです。ア、ウ、エが挙げるヘッダーは、本文の種類など通信に必要な補足情報を書く部分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フォームデータは、ゲットならリクエスト行、ポストならメッセージボディです。",
+      "say": "フォームの入力値について、宛先の行に付けるのがゲット、本文に入れるのがポストです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "GET メソッドが使用される場合: リクエスト行, POST メソッドが使用される場合: ヘッダー",
       "error_span": "GET メソッドが使用される場合: リクエスト行, POST メソッドが使用される場合: ヘッダー",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "GET メソッドが使用される場合: ヘッダー, POST メソッドが使用される場合: ヘッダー",
       "error_span": "GET メソッドが使用される場合: ヘッダー, POST メソッドが使用される場合: ヘッダー",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "GET メソッドが使用される場合: ヘッダー, POST メソッドが使用される場合: メッセージボディ",
       "error_span": "GET メソッドが使用される場合: ヘッダー, POST メソッドが使用される場合: メッセージボディ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -279,6 +279,24 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "フォームの入力値が入る場所",
+      "rows": [
+        [
+          "GET",
+          "送信先のアドレスに付ける → リクエスト行"
+        ],
+        [
+          "POST",
+          "リクエストの本文 → メッセージボディ"
+        ]
+      ],
+      "caption": "HTTP/1.1のフォーム送信として整理する"
     }
   ]
 }

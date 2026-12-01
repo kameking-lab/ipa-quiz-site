@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "say": "正解はエ。通信が輪のように回り続けるのを防ぎ、障害時に別の経路を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "複数のブリッジ間で情報を交換して、ループのない経路を作ります。障害時には使える経路を選び直します。",
+      "say": "エは、ブリッジ同士で情報を交換し、輪になる経路を避けて、障害時には迂回する、でした。ブリッジは同じ種類の通信区間をつなぐ機器です。普段は輪になる経路の一部を止め、障害が起きれば別のつなぎ方に切り替えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。アドレスを見た中継、廃棄の判断は、通常のフレーム転送の機能です。",
+      "say": "アは、マックアドレスを見て中継するか決める、でした。これは個々のフレームをどう扱うかの判断です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。使われていないアドレスの削除は、アドレステーブルのエージングです。",
+      "say": "イは、使われなくなったマックアドレスを表から消す、でした。古い中継情報を整理する仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。アプリケーションなどに応じて通信を振り分けるのは負荷分散であり、スパニングツリーの機能とは異なります。",
+      "say": "ウは、複数の経路に通信を振り分けて負荷を減らす、でした。スパニングツリーの主な目的は、経路が輪になるのを防ぐことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スパニングツリーは、冗長な接続があってもループを防ぐ仕組みです。",
+      "say": "スパニングツリーは、ネットワークのつながり方を調整して、フレームが繰り返し回るのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,6 +247,33 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "スパニングツリーで経路を管理",
+      "rows": [
+        [
+          "平常時",
+          "輪を作る経路の一部を止める"
+        ],
+        [
+          "障害発生",
+          "ビル内などで通信が途切れた区間を検知"
+        ],
+        [
+          "復旧",
+          "残る経路から輪のないつなぎ方を決定"
+        ]
+      ],
+      "caption": "通信が輪の中を回り続けるとネットワークの負荷が増える"
     }
   ]
 }

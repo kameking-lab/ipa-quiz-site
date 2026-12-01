@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。演算アルゴリズムに処理を追加して、秘密情報の違いによって演算の処理時間に差異が出ないようにする。",
+      "say": "正解はア。秘密の値が違っても、処理時間に差が出ないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "処理時間の差から秘密情報を推測する攻撃なので、秘密情報の違いによって処理時間に差異が出ないようにします。",
+      "say": "アは、計算の時間を秘密の値によらず一定にする、でした。タイミング攻撃で観測されるのは処理の長さです。秘密の値により長さが変わらなければ、その長さを手掛かりにされにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。電力消費量を均一にするのは、消費電力を観測する攻撃への対策です。",
+      "say": "イは、電力消費の変化を抑える、でした。電力に現れる情報の漏えいへの対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。故障の検出や秘密情報の破壊は、故障や不正な操作への備えです。時間差の対策を直接述べてはいません。",
+      "say": "ウは、機器の故障を検出したら秘密を消す、でした。機器に異常が起きた場合の対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。保護層による書換え防止も、処理時間の差をなくす対策ではありません。",
+      "say": "エは、保護層でデータを書き換えられないようにする、でした。機器の内部への改変を防ぐための対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サイドチャネル攻撃では、観測される量に対応する対策を選びます。",
+      "say": "時間に現れる情報を防ぐには、秘密の値と処理時間が結び付かないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,6 +231,33 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "観測される情報に合わせた防御",
+      "rows": [
+        [
+          "処理時間",
+          "秘密の値で時間が変わらないようにする"
+        ],
+        [
+          "消費電力",
+          "電力消費の変化に対策する"
+        ],
+        [
+          "故障・改変",
+          "異常の検知や物理的な保護"
+        ]
+      ],
+      "caption": "タイミング攻撃で着目するのは処理時間"
     }
   ]
 }

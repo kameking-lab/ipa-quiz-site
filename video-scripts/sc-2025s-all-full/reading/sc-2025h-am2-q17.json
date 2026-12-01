@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アイエスピー管理外のネットワークに向けてアイエスピー管理下のネットワークから送信されるスパムメールを制限する。",
+      "say": "正解はイ。プロバイダーの利用者が外に送る迷惑メールを減らすためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "管理下のネットワークから外部に送信されるスパムメールを制限することが目的です。メールの送信に使われる外向きの25番ポートの通信を制御します。",
+      "say": "イは、プロバイダーの管理下から外に向けて送られる迷惑メールを制限する、でした。利用者から外部のメールサーバーへ直接つなぐ25番ポートの通信を止めます。エは迷惑メールですが、外から内への向きです。アとウはアイシーエムピーの通信による妨害で、メールの送信を制限する目的とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーピー25ビーは、内部から外部への迷惑メールの送信を抑えます。",
+      "say": "オーピー25ビーが制限するのは、利用者側から外のメールサーバーへの直接通信です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
       "error_span": "ISP 管理外のネットワークに対する ISP 管理下のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
       "error_span": "ISP 管理下のネットワークに対する ISP 管理外のネットワークからの ICMP パケットによる DDoS 攻撃を遮断する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
       "error_span": "ISP 管理下のネットワークに向けて ISP 管理外のネットワークから送信されるスパムメールを制限する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -269,6 +269,28 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "OP25Bが制限する向き",
+      "rows": [
+        [
+          "出ていく通信",
+          "管理下の端末 → 外部メールサーバー"
+        ],
+        [
+          "対象",
+          "TCPの25番ポートへの直接接続"
+        ],
+        [
+          "目的",
+          "外部へ送られる迷惑メールを抑える"
+        ]
+      ],
+      "caption": "外から来る迷惑メールの選別とは別"
     }
   ]
 }

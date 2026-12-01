@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。侵害したシステムから攻撃者のサーバに対して通信を開始する。",
+      "say": "正解はウ。侵害された端末から外へ接続が始まる場合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "侵害したシステムから攻撃者側へ通信を開始することが、コネクトバックです。通信を始める向きに注目します。",
+      "say": "ウは、侵害されたシステムから外部へ通信を始める、でした。コネクトバックでは、普段と異なる外向き通信が、侵害を調べる手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。利用を妨げて復号と引換えに金銭を要求するのは、ランサムウェアの手口です。",
+      "say": "アは、機器やファイルを使えなくされ、料金を要求される、でした。ランサムウェアによる被害の特徴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。有益なものに見せかけてマルウェアを導入させるのは、トロイの木馬に通じる手口です。",
+      "say": "イは、役に立つソフトに見せかけて悪意あるソフトが入る、でした。悪意あるソフトの侵入の仕方に着目した内容です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。仕組みを調べる解析と、バックドアを仕込む行為の説明であり、通信開始の向きを表していません。",
+      "say": "エは、製品の仕組みを調べて隠れた入口を作る、でした。製品の分析や改変という点で、通信を始めた向きを問う内容とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コネクトバックは、侵害された側から攻撃者側への接続です。",
+      "say": "コネクトバックの見分け方は、侵害された側から外へ接続が始まることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,6 +242,33 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "term_list",
+      "title": "通信を調べる手掛かり",
+      "rows": [
+        [
+          "コネクトバック",
+          "侵害が疑われる端末からの外向き接続"
+        ],
+        [
+          "ランサムウェア",
+          "ファイルなどを使えなくし、支払いを要求"
+        ],
+        [
+          "ソフトウェアの改変",
+          "製品の動きに意図しない変更"
+        ]
+      ],
+      "caption": "調査では、普段の通信と記録を比較する"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。キープ、プロブレム、トライ。",
+      "say": "正解はイ。続けること、問題、試すことの組合せです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "キープは続けたいこと、プロブレムは問題点、トライは次に試すことです。振り返りを次の改善行動につなげます。",
+      "say": "イは、キープ、プロブレム、トライ、でした。レトロスペクティブとは、チームが最近の作業を振り返る場です。キープはうまくいったので続けること、プロブレムは困ったこと、トライは次に試すことです。ほかの肢のペルソナは想定する利用者像、テストは動作の確認です。この振り返りの三つの視点はイです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ケーピーティーでは、継続、問題、次の試みを整理します。",
+      "say": "良かったことと困ったことから、次の作業で試すことを決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "Kaizen, Persona, Try",
       "error_span": "Kaizen, Persona, Try",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "Knowledge, Persona, Test",
       "error_span": "Knowledge, Persona, Test",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "Knowledge, Practice, Team",
       "error_span": "Knowledge, Practice, Team",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -254,6 +254,28 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "KPTで作業を振り返る",
+      "rows": [
+        [
+          "Keep",
+          "うまくいったので続けること"
+        ],
+        [
+          "Problem",
+          "困ったことや問題"
+        ],
+        [
+          "Try",
+          "次に試すこと"
+        ]
+      ],
+      "caption": "問題を挙げたら、次に試せる行動に落とし込む"
     }
   ]
 }

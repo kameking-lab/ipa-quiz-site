@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。98.3。",
+      "say": "正解はウ。サービスを使える割合は98.3パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "サービス提供時間は1日14時間、30日で420時間です。そのうち停止した7時間を引くと413時間です。413を420で割って100を掛けると約98.33パーセントで、指定どおり丸めて98.3パーセントになります。提供時間外の修復とメンテナンスは差し引きません。",
+      "say": "条件は、6時から20時までを毎日30日間提供し、その時間内に7時間停止したことです。時間外の修復は3時間、保守は8時間です。1日14時間なので、30日で420時間を提供する予定でした。その中で実際に使えたのは7時間を引いた413時間です。413を420で割って100を掛けます。小数第2位を四捨五入すると、ウの98.3パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "可用性では、サービスを提供する約束の時間と、その時間内の停止を対応させます。",
+      "say": "使えるはずだった時間と、その中で使えた時間だけで割合を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "95.7",
       "error_span": "95.7",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "97.6",
       "error_span": "97.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "99.0",
       "error_span": "99.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -198,6 +198,35 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "サービスを使えた割合",
+      "rows": [
+        [
+          "予定時間",
+          "(20 − 6) × 30 ＝ 420時間"
+        ],
+        [
+          "使えた時間",
+          "420 − 7 ＝ 413時間"
+        ],
+        [
+          "サービス可用性",
+          "413 ÷ 420 × 100 ≒ 98.3%"
+        ]
+      ],
+      "caption": "提供時間外の修復と保守は、提供時間内の停止に含めない",
+      "pinned_numbers": [
+        "6時～20時・30日",
+        "提供時間内停止 7時間",
+        "提供時間外の修復 3時間・保守 8時間",
+        "小数第2位を四捨五入"
+      ],
+      "progressive": true
     }
   ]
 }

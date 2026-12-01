@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。信頼性。",
+      "say": "正解はエ。取引の記録に漏れや重複がないことは、情報の信頼性です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "取引に漏れや重複がないことは完全性に当たり、この実施基準では信頼性の要素として扱います。",
+      "say": "エは、信頼性でした。取引の記録が実際の売買を正しく表すには、一件につき一つの正確な記録が必要です。漏れや重複があると、記録の合計が実際と合わなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。可用性は、必要なときに情報を利用できることに着目します。",
+      "say": "アは、可用性でした。必要なときに情報やシステムを使えることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。機密性は、正当な権限のない人から情報を保護することに着目します。",
+      "say": "イは、機密性でした。情報を見られる人を、許された人に限ることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。準拠性は、法令や会計基準などの規範に沿って情報を処理することに着目します。",
+      "say": "ウは、準拠性でした。法令や決められたルールに従うことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "財務報告の実施基準では、漏れや重複のない記録は信頼性に含まれます。",
+      "say": "取引の記録が実際の取引と合っているかが、財務報告を支える信頼性の判断です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,6 +241,37 @@
     {
       "claim": "令和5年実施基準のITの統制目標。信頼性は正当性・完全性・正確性を含む。",
       "source": "https://www.fsa.go.jp/news/r4/sonota/20230407/1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "IT統制の目標",
+      "rows": [
+        [
+          "信頼性",
+          "記録が正確で、漏れや重複がない"
+        ],
+        [
+          "可用性",
+          "必要なときに使える"
+        ],
+        [
+          "機密性",
+          "許可された人が見られる"
+        ],
+        [
+          "準拠性",
+          "法令やルールに従う"
+        ]
+      ],
+      "caption": "取引を漏れなく1回ずつ記録すると、集計が取引の実態に近づく"
     }
   ]
 }

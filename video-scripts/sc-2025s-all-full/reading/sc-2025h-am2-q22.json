@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ソナーキューブ。",
+      "say": "正解はエ。ソースコードを解析するソナーキューブです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ソナーキューブはソースコードを解析し、バグ、重複、脆弱性につながるコードなどを検出するツールです。",
+      "say": "エは、ソナーキューブでした。プログラムの元の文章を調べ、誤りの候補や重複した書き方、安全を損なう恐れのある箇所を見つけます。実行せずに調べるので、静的解析と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ギットはソースコードなどの変更履歴を管理するツールです。",
+      "say": "アは、ギットでした。誰がいつ何を変えたか、コードの変更履歴を管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ジェンキンスはビルドやテストなどの自動実行を管理します。解析ツールを呼び出すことはできますが、解析そのものを行うツールとは役割が異なります。",
+      "say": "イは、ジェンキンスでした。ビルドやテストを自動で進めるための道具です。コードを解析する道具を呼び出すこともできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。スノートはネットワークの通信を対象に不正な活動を検知するツールです。",
+      "say": "ウは、スノートでした。ネットワークの通信を見て、攻撃の疑いがある通信を検出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "品質を解析するツールと、履歴管理や実行管理のツールを分けます。",
+      "say": "ソースコードそのものを読む静的解析が目的なら、ソナーキューブが合っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,37 @@
     {
       "claim": "SonarQubeの重複、バグ及び脆弱性に関する解析結果。",
       "source": "https://docs.sonarsource.com/sonarqube-server/10.1/user-guide/project-page"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "道具ごとの役割",
+      "rows": [
+        [
+          "SonarQube",
+          "ソースコードを静的に解析"
+        ],
+        [
+          "Git",
+          "コードの変更履歴を管理"
+        ],
+        [
+          "Jenkins",
+          "ビルドやテストを自動実行"
+        ],
+        [
+          "Snort",
+          "ネットワーク通信を監視"
+        ]
+      ],
+      "caption": "何を直接調べる道具かで区別する"
     }
   ]
 }

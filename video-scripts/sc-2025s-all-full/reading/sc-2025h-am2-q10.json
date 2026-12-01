@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。リスク特定とは、リスクを発見、認識及び記述するプロセスのことであり、リスク源、事象、それらの原因及び起こり得る結果の特定が含まれる。",
+      "say": "正解はエ。リスク特定では、何が起こり得るか、原因と結果まで記録します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "リスク特定は、リスクを発見し、認識し、記述するプロセスです。リスク源、事象、原因、起こり得る結果までを対象にします。",
+      "say": "エは、リスクを見つけて原因や結果まで書き表す、でした。例えば、サーバーへの給電が止まる理由と、停止で使えなくなる機能を整理します。これがリスク特定です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。資産や管理策の弱点は、脆弱性を説明しています。",
+      "say": "アは、資産や対策にある弱点を脅威と呼ぶ、でした。この弱点は脆弱性です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。損害につながるインシデントの潜在的な原因は、脅威を説明しています。",
+      "say": "イは、被害を起こし得る原因を脆弱性と呼ぶ、でした。被害の原因となるものは脅威です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。分析結果をリスク基準と比較して受容可能性を判断するのは、リスク評価です。リスク対応とは分けます。",
+      "say": "ウは、リスクの大きさを基準と比較することをリスク対応と呼ぶ、でした。その比較はリスク評価です。リスク対応では、危険を減らす手段を選び、実行します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "弱点は脆弱性、潜在的な原因は脅威、発見して記述するのはリスク特定です。",
+      "say": "リスク特定で事象を挙げ、評価で基準と照らし、対応で手段を実行します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,6 +242,37 @@
     {
       "claim": "出題の前提・全選択肢",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "リスクを扱う段階",
+      "rows": [
+        [
+          "特定",
+          "事象・原因・結果を挙げる"
+        ],
+        [
+          "分析",
+          "起きやすさや影響を調べる"
+        ],
+        [
+          "評価",
+          "基準に照らして受け入れられるか決める"
+        ],
+        [
+          "対応",
+          "対策を選び、実行する"
+        ]
+      ],
+      "caption": "脆弱性は弱点、脅威は被害の潜在的な原因"
     }
   ]
 }

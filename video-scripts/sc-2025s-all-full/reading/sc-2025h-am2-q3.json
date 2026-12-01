@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。入力データにシャー512に基づいたハッシュ関数を1回適用し、512ビットの値を出力した後、256ビットに切り詰めて出力する。",
+      "say": "正解はウ。エスエイチエー512を基にして、256ビットに切り詰めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "シャー512を基にした計算を行い、結果を256ビットに切り詰めます。512や256は繰返しの回数ではありません。専用の初期値を使うので、通常のシャー512の出力を単に切るだけとは異なります。",
+      "say": "ウは、512ビットの計算結果を256ビットに切り詰める、でした。ハッシュは、入力から決まった長さの値を作る計算です。この方式はエスエイチエー512と異なる初期値を使い、結果の先頭256ビットを出力します。アのようにエスエイチエー256の出力を延ばす手順や、イとエのように関数を何百回も適用する手順とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方式名の数字は、基となる方式と出力長を示します。",
+      "say": "名前の512は基になった方式、256は出力するビット数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "verdict": "incorrect",
       "judgement_span": "入力データに SHA-256 に基づいたハッシュ関数を1回適用し,256ビットの値を出力した後,512ビットに拡張して出力する。",
       "error_span": "入力データに SHA-256 に基づいたハッシュ関数を1回適用し,256ビットの値を出力した後,512ビットに拡張して出力する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "入力データに SHA-256 に基づいたハッシュ関数を512回繰り返し適用し,256ビットの値を出力する。",
       "error_span": "入力データに SHA-256 に基づいたハッシュ関数を512回繰り返し適用し,256ビットの値を出力する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "入力データにSHA-512 に基づいたハッシュ関数を 256 回繰り返し適用し,512ビットの値を出力する。",
       "error_span": "入力データにSHA-512 に基づいたハッシュ関数を 256 回繰り返し適用し,512ビットの値を出力する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -228,6 +228,28 @@
     {
       "claim": "SHA-512/256の専用初期値と256ビットへの切詰め。FIPS 180-4, 5.3.6.2及び6.7。",
       "source": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.180-4.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "SHA-512/256の出力",
+      "rows": [
+        [
+          "開始",
+          "SHA-512/256用の初期値を使う"
+        ],
+        [
+          "計算",
+          "SHA-512に基づく計算をする"
+        ],
+        [
+          "出力",
+          "結果の先頭256ビットを取り出す"
+        ]
+      ],
+      "caption": "SHA-512の通常の出力をそのまま切り詰めた値とは異なる"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。調査対象のピーシーで動的に追加されたルーティングテーブル。",
+      "say": "正解はア。電源を切ると失われ得る、動的な経路表を先に保全します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "電源を切る前は、失われやすい情報から保全します。動的に追加されたルーティングテーブルは、その時点の状態を示す揮発性のある情報です。",
+      "say": "アは、動的に追加されたルーティングテーブル、でした。これは通信データの行き先を決める表で、動作中に追加された項目は電源を切ると失われることがあります。イのディスク上のファイル、エのシステムログファイルは保存済みです。ウの接続ログは別のサーバーにあります。まず、消えやすい情報を保全します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "証拠保全では、情報が失われる速さを考えて順序を決めます。",
+      "say": "証拠の確保では、電源を切る前にしか得られない情報を優先します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
       "error_span": "調査対象のPCに増設されたHDDにある個人情報を格納したテキストファイル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
       "error_span": "調査対象のPCのVPN接続情報を記録している VPN サーバ内のログ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "調査対象のPCのシステムログファイル",
       "error_span": "調査対象のPCのシステムログファイル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-main"
       ]
@@ -248,6 +248,28 @@
     {
       "claim": "証拠保全で揮発性の高い情報を優先する順序。RFC3227, 2.1。",
       "source": "https://www.rfc-editor.org/rfc/rfc3227"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "証拠が消えやすい順に確保",
+      "rows": [
+        [
+          "最優先",
+          "電源断で失われ得る、メモリ上の経路情報"
+        ],
+        [
+          "続いて",
+          "ディスクに保存済みのファイルやログ"
+        ],
+        [
+          "別系統",
+          "VPNサーバーなど他の機器のログ"
+        ]
+      ],
+      "caption": "最初に得たARPキャッシュと同じく、動的な経路情報を先に保全"
     }
   ]
 }
