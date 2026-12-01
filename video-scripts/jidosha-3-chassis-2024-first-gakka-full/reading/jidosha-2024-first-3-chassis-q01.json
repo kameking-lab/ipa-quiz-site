@@ -1,0 +1,261 @@
+{
+  "question_id": "jidosha-2024-first-3-chassis-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "空車状態とは、運転者1名が乗車し、運行に必要な装備をした状態をいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "駆動力は、駆動輪の有効半径の大きさに比例する。"
+      },
+      {
+        "label_official": "3",
+        "text": "勾配抵抗は、自動車が坂路を下るときの勾配による抵抗をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "自動車の燃料消費率は、一般に1 Lの燃料で走行できる距離をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。性能・諸元。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空車状態とは、運転者1名が乗車し、運行に必要な装備をした状態をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。駆動力は、駆動輪の有効半径の大きさに比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。勾配抵抗は、自動車が坂路を下るときの勾配による抵抗をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。自動車の燃料消費率は、一般に1リットルの燃料で走行できる距離をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自動車の性能及び諸元に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。自動車の燃料消費率は、一般に1リットルの燃料で走行できる距離をいうです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、自動車の燃料消費率は、一般に1リットルの燃料で走行できる距離をいう、という内容でした。この設問でいう燃料消費率は燃料1リットル当たりの走行距離であり、km、エルで表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空車状態とは、運転者1名が乗車し、運行に必要な装備をした状態をいう、という内容でした。空車状態の質量には、運転者を含む乗員の質量を含めない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、駆動力は、駆動輪の有効半径の大きさに比例する、という内容でした。トルクは、物を回す力の大きさです。同じ車輪トルクならタイヤの接地点での駆動力は有効半径に反比例する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、勾配抵抗は、自動車が坂路を下るときの勾配による抵抗をいう、という内容でした。勾配抵抗は上り坂で進行を妨げる向きに働き、下り坂では逆に進行を助ける。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "この設問でいう燃料消費率は燃料1リットル当たりの走行距離であり、km、エルで表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "空車状態とは、運転者1名が乗車し、運行に必要な装備をした状態をいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "駆動力は、駆動輪の有効半径の大きさに比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "勾配抵抗は、自動車が坂路を下るときの勾配による抵抗をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "自動車の燃料消費率は、一般に1 Lの燃料で走行できる距離をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字または略語",
+      "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "term_list",
+      "title": "性能・諸元",
+      "rows": [
+        [
+          "トルク",
+          "物を回す力の大きさ"
+        ]
+      ]
+    }
+  ]
+}
