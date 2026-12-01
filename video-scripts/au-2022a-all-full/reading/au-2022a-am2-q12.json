@@ -1,0 +1,250 @@
+{
+  "question_id": "au-2022a-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "バックアップサイトを用いたサービス復旧方法の説明のうち、ウォームスタンバイの説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ビス復旧方法に関して最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。リスク評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バックアップサイトを用いたサービス復旧方法の説明のうち、ウォームスタンバイの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビス復旧方法に関して最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。緊急時にはバックアップシステムを起動してです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、緊急時にはバックアップシステムを起動してという内容でした。正しいです。設備をあらかじめ用意し、障害時には起動してデータを最新の状態へそろえてから再開します。常時同期・即時切替えの方式と、設備持込みから始める方式の中間に当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、緊急時には互いのシステムを貸し借りしてという内容でした。誤りです。相互に設備を貸し借りする協定は、外部組織との相互支援による復旧方法です。自社で用意した待機システムを起動し、データを最新化するウォームスタンバイとは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧するという内容でした。誤りです。緊急時に設備を持ち込んで構築するのは、コールドスタンバイに近い方法です。ウォームスタンバイでは、復旧時に使用するバックアップシステムをあらかじめ用意します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧するという内容でした。誤りです。常時同期したシステムへ直ちに切り替えるのは、ホットスタンバイの説明です。ウォームスタンバイは、切替え前に起動やデータの最新化などの準備を行います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ウォームスタンバイとは、バックアップシステムが稼働状態にあるものの、緊急時にサービスを復旧させるために、データを最新状態にする処理やアプリケーションの起動など、多少の準備期間を要する方式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "同じようなシステムを運用する外部の企業や組織と協定を結び、緊急時には互いのシステムを貸し借りして、サービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "緊急時にはバックアップシステムを持ち込んでシステムを再開し、サービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "常にデータの同期が取れているバックアップシステムを用意しておき、緊急時にはバックアップシステムに切り替えて直ちにサービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "バックアップシステムを用意しておき、緊急時にはバックアップシステムを起動して、データを最新状態にする処理を行った後にサービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リスク評価",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

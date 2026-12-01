@@ -1,0 +1,256 @@
+{
+  "question_id": "au-2022a-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスマネジメントにおける問題管理の目的はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インシデントの未知の根本原因を特定し,インシデントの発生又は再発を防ぐ。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "変更の影響を評価し、リスクを最小とするようにして実施し,レビューすることを確実にする。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "サービスマネジメントにおける問題管理の目的はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。サービスマネジメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の目的はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インシデントの未知の根本原因を特定し、インシデントの発生又は再発を防ぐ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。変更の影響を評価し、リスクを最小とするようにして実施し、レビューすることを確実にする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の目的はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。インシデントの未知の根本原因を特定し、インシデントの発生又は再発を防ぐという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、インシデントの未知の根本原因を特定し、インシデントの発生又は再発を防ぐという内容でした。インシデントを引き起こした根本原因を調べ、同じ原因で起きる事象を減らします。単発の早期復旧に加えて、発生・再発の予防を重視する目的です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にするという内容でした。目標時間内の解決と復旧を管理するのはインシデント管理に関する目的です。問題管理は、障害の背後にある原因を調べ、再発や影響を抑えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にするという内容でした。合意した継続性の水準を満たすのはサービス継続管理に関する目的です。問題管理では、インシデントの傾向や根本原因を調べて再発防止へつなげます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、変更の影響を評価し、リスクを最小とするようにして実施し、レビューすることを確実にするという内容でした。変更の影響とリスクを評価し、安全に実施して確認するのは変更管理です。問題管理は発生した障害などの原因に着目し、再発や悪影響を減らします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおける問題管理の主要な目的は、インシデントの発生や再発を防ぐために、インシデントの根本原因、Root Cause、を特定し、その解決策を策定・実施することである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントの解決を、合意したサービスレベル目標の時間枠内に達成することを確実にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "インシデントの未知の根本原因を特定し,インシデントの発生又は再発を防ぐ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "合意した目標の中で、合意したサービス継続のコミットメントを果たすことを確実にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "変更の影響を評価し、リスクを最小とするようにして実施し,レビューすることを確実にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "サービスマネジメント",
+      "rows": [
+        [
+          "イ",
+          "インシデントを引き起こした根本原因を調べ、同じ原因で起きる事象を減らします"
+        ],
+        [
+          "ア",
+          "目標時間内の解決と復旧を管理するのはインシデント管理に関する目的です"
+        ],
+        [
+          "ウ",
+          "合意した継続性の水準を満たすのはサービス継続管理に関する目的です"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

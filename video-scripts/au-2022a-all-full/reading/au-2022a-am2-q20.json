@@ -1,0 +1,301 @@
+{
+  "question_id": "au-2022a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ISP “A”管理下のネットワークから別の ISP “B”管理下の宛先に SMTP で電子メールを送信する。電子メール送信者が SMTP-AUTH を利用していない場合、スパムメール対策 OP25B によって遮断される電子メールはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ISP “A”管理下の固定IPアドレスのPCから送信しようとしたが、受信者の承諾を得ていなかった広告の電子メール"
+      },
+      {
+        "label_official": "イ",
+        "text": "ISP “A”管理下の固定 IP アドレスのPCから送信しようとしたが、送信元 IP アドレスがDNSで逆引きできなかった電子メール"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ISP “A”管理下の動的 IP アドレスの PC から ISP “A”のメールサーバを経由して送信される電子メール"
+      },
+      {
+        "label_official": "エ",
+        "text": "ISP “A”管理下の動的 IP アドレスのPCから ISP “A”のメールサーバを経由せずに直接送信される電子メール"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。リスク評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・エス・ピー “エー”管理下のネットワークから別のアイ・エス・ピー “ビー”管理下の宛先にエス・エム・ティー・ピー で電子メールを送信する。電子メール送信者がエス・エム・ティー・ピー-エー・ユー・ティー・エイチを利用していない場合、スパムメール対策オー・ピー25ビー によって遮断される電子メールはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイ・エス・ピー “エー”管理下の固定アイ・ピーアドレスのピー・シーから送信しようとしたが、受信者の承諾を得ていなかった広告の電子メール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。アイ・エス・ピー “エー”管理下の固定アイ・ピー アドレスのピー・シーから送信しようとしたが、送信元アイ・ピー アドレスがディー・エヌ・エスで逆引きできなかった電子メール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アイ・エス・ピー “エー”管理下の動的アイ・ピー アドレスのピー・シー からアイ・エス・ピー “エー”のメールサーバを経由して送信される電子メール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。アイ・エス・ピー “エー”管理下の動的アイ・ピー アドレスのピー・シーからアイ・エス・ピー “エー”のメールサーバを経由せずに直接送信される電子メール。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。アイ・エス・ピー “エー”管理下の動的アイ・ピー アドレスのピー・シーからアイ・エス・ピー “エー”のメールサーバを経由せずに直接送信される電子メールという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、アイ・エス・ピー “エー”管理下の動的アイ・ピー アドレスのピー・シーからアイ・エス・ピー “エー”のメールサーバを経由せずに直接送信される電子メールという内容でした。正しいです。動的アイ・ピーの端末が自アイ・エス・ピーのメールサーバを使わず、外部へ直接メールを送る通信が対象です。感染端末などから外部のメールサーバへ送る経路を制限する対策です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、受信者の承諾を得ていなかった広告の電子メールという内容でした。誤りです。受信者が承諾した広告かどうかは、メールの内容や送信の適法性に関する条件です。オー・ピー25ビーは、外向きの通信経路とポートを基に制限するため、この条件では選びません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、送信元アイ・ピー アドレスがディー・エヌ・エスで逆引きできなかった電子メールという内容でした。誤りです。逆引きの可否を確認して拒否する仕組みとは異なります。オー・ピー25ビーは動的アドレスから外部メールサーバへの直接送信などを制限し、迷惑メールの送信経路を抑えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、アイ・エス・ピー “エー”管理下の動的アイ・ピー アドレスのピー・シー からアイ・エス・ピー “エー”のメールサーバを経由して送信される電子メールという内容でした。誤りです。自分のアイ・エス・ピーが用意したメールサーバを経由する送信は、本問で遮断対象となる直接送信ではありません。外部の宛先へ自分のピー・シーから直接接続する場合と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オー・ピー25ビー、Outbound Port 25 Blocking、は、プロバイダのメールサーバを経由せずに、直接インターネット上のポート25にアクセスしてメールを送信する通信をブロックするスパムメール対策です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ISP “A”管理下の固定IPアドレスのPCから送信しようとしたが、受信者の承諾を得ていなかった広告の電子メール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ISP “A”管理下の固定 IP アドレスのPCから送信しようとしたが、送信元 IP アドレスがDNSで逆引きできなかった電子メール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ISP “A”管理下の動的 IP アドレスの PC から ISP “A”のメールサーバを経由して送信される電子メール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ISP “A”管理下の動的 IP アドレスのPCから ISP “A”のメールサーバを経由せずに直接送信される電子メール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISP",
+      "meaning": "アイ・エス・ピー",
+      "reading": "アイ・エス・ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "エス・エム・ティー・ピー",
+      "reading": "エス・エム・ティー・ピー"
+    },
+    {
+      "literal": "AUTH",
+      "meaning": "エー・ユー・ティー・エイチ",
+      "reading": "エー・ユー・ティー・エイチ"
+    },
+    {
+      "literal": "OP",
+      "meaning": "オー・ピー",
+      "reading": "オー・ピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピー・シー",
+      "reading": "ピー・シー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リスク評価",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

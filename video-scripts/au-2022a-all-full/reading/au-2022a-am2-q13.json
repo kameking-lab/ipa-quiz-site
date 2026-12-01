@@ -1,0 +1,298 @@
+{
+  "question_id": "au-2022a-am2-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムAとシステムBのフルバックアップのデータ量は、それぞれ400G バイトと 600G バイトである。次の条件でバックアップデータを磁気テープに記録する場合に、システムAとシステムBとで必要となる磁気テープの本数は、それぞれ最少で何本か。\n[条件]\n・毎週、日曜日にフルバックアップを行った後、月曜日から土曜日までは毎日,差分バックアップを行う。この1週間分のデータをバックアップデータの1世代として管理する。\n・バックアップデータは、3世代分を確保する。\n・1本の磁気テープには複数の世代のバックアップデータが記録できる。\n・1世代のバックアップデータは、複数の磁気テープにまたがって記録できる。\n・1 週間分の差分バックアップのデータ量の合計は、フルバックアップのデータ量の25%である。\n・1本の磁気テープに記録できるデータ量は、1,000Gバイトである。\n・不要になったバックアップデータだけとなった磁気テープは、再利用する。\n・磁気テープ中の、ブロック間の使用できないギャップ領域は考慮しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "システムAの磁気テープの本数: 2, システムBの磁気テープの本数: 3"
+      },
+      {
+        "label_official": "イ",
+        "text": "システムAの磁気テープの本数: 2, システムBの磁気テープの本数: 4"
+      },
+      {
+        "label_official": "ウ",
+        "text": "システムAの磁気テープの本数: 3, システムBの磁気テープの本数: 4"
+      },
+      {
+        "label_official": "エ",
+        "text": "システムAの磁気テープの本数: 3, システムBの磁気テープの本数: 5"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。リスク評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムエーとシステムビーのフルバックアップのデータ量は、それぞれ400ジー バイトと 600ジー バイトである。次の条件でバックアップデータを磁気テープに記録する場合に、システムエーとシステムビーとで必要となる磁気テープの本数は、それぞれ最少で何本か。条件。・毎週、日曜日にフルバックアップを行った後、月曜日から土曜日までは毎日、差分バックアップを行う。この1週間分のデータをバックアップデータの1世代として管理する。・バックアップデータは、3世代分を確保する。・1本の磁気テープには複数の世代のバックアップデータが記録できる。・1世代のバックアップデータは、複数の磁気テープにまたがって記録できる。・1 週間分の差分バックアップのデータ量の合計は、フルバックアップのデータ量の25パーセントである。・1本の磁気テープに記録できるデータ量は、1000ジーバイトである。・不要になったバックアップデータだけとなった磁気テープは、再利用する。・磁気テープ中の、ブロック間の使用できないギャップ領域は考慮しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。システムエーの磁気テープの本数、 2、 システムビーの磁気テープの本数、 3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。システムエーの磁気テープの本数、 2、 システムビーの磁気テープの本数、 4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。システムエーの磁気テープの本数、 3、 システムビーの磁気テープの本数、 4。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。システムエーの磁気テープの本数、 3、 システムビーの磁気テープの本数、 5。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。システムエーの磁気テープの本数、 3、 システムビーの磁気テープの本数、 4という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、システムエーの磁気テープの本数、 3、 システムビーの磁気テープの本数、 4という内容でした。正しいです。エーは一世代五百ジーで、二本では再利用待ちが生じるため三本です。ビーは一世代七百五十ジーで、世代をまたいだ記録が残るため四本必要です。単に三世代分の容量を割るだけでは足りません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、システムエーの磁気テープの本数、 2、 システムビーの磁気テープの本数、 3という内容でした。誤りです。一世代はエーが五百ジー、ビーが七百五十ジーです。三世代分の容量だけなら二本と三本ですが、古い世代と同居するテープは直ちに再利用できず、循環保存には不足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、システムエーの磁気テープの本数、 2、 システムビーの磁気テープの本数、 4という内容でした。誤りです。ビーの四本は適切ですが、エーは二本では循環できません。一テープに二世代ずつ記録すると、次世代を作る時点で旧テープに必要な世代が残り、三本目が必要になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、システムエーの磁気テープの本数、 3、 システムビーの磁気テープの本数、 5という内容でした。誤りです。エーの三本は適切ですが、ビーには四本あれば循環保存できます。世代を複数のテープへまたがせられるため、全体の容量と再利用の時期を考えると五本までは必要ありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1世代のデータ量は、エーが400掛ける1.25イコール500ジーバイト、ビーが600掛ける1.25イコール750ジーバイトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "システムAの磁気テープの本数: 2, システムBの磁気テープの本数: 3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "システムAの磁気テープの本数: 2, システムBの磁気テープの本数: 4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "システムAの磁気テープの本数: 3, システムBの磁気テープの本数: 4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "システムAの磁気テープの本数: 3, システムBの磁気テープの本数: 5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "G",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リスク評価",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

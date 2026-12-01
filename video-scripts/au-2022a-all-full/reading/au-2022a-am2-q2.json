@@ -1,0 +1,250 @@
+{
+  "question_id": "au-2022a-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "システム監査において実施される“試査”に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "監査対象に最も適合した監査手続を決定するために、幾つかの監査技法を試行する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "計算モジュールの正確性を確認するために、ソースプログラムをレビューする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "全てのトランザクションデータに監査手続を試験的に適用し、その処理の正当性について判断する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "抽出した一定件数のトランザクションデータに監査手続を適用し,データ全件の正当性について判断する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "システム監査において実施される“試査”に該当するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。システム監査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システム監査において実施される“試査”に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。監査対象に最も適合した監査手続を決定するために、幾つかの監査技法を試行する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。計算モジュールの正確性を確認するために、ソースプログラムをレビューする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。全てのトランザクションデータに監査手続を試験的に適用し、その処理の正当性について判断する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。抽出した一定件数のトランザクションデータに監査手続を適用し、データ全件の正当性について判断する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム監査において実施される“試査”に該当するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。抽出した一定件数のトランザクションデータに監査手続を適用し、データ全件の正当性について判断するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、抽出した一定件数のトランザクションデータに監査手続を適用し、データ全件の正当性について判断するという内容でした。正しいです。一部の取引を抽出して検証し、結果を基にデータ全体の正当性を判断します。未抽出部分の状態が異なる可能性があるため、抽出方法や件数を適切に設計する必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、監査対象に最も適合した監査手続を決定するために、幾つかの監査技法を試行するという内容でした。誤りです。複数の技法を試して手続を選ぶ活動は、試行です。試査は対象の一部を抽出し、その検証結果から全体を判断する方法であり、試す、という語感だけで選べません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、計算モジュールの正確性を確認するために、ソースプログラムをレビューするという内容でした。誤りです。ソースプログラムのレビューは、処理論理を確認する技法です。対象の一部を抽出して母集団の正当性を判断するという、試査の特徴を述べたものではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、全てのトランザクションデータに監査手続を試験的に適用し、その処理の正当性について判断するという内容でした。誤りです。全ての取引データに手続を適用するのは精査です。試験的、に実施していても、全件を調べている以上、一部の検証から全体を推定する試査の説明にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "試査は、監査対象の全件を調べる代わりに、その一部を抽出して監査手続を適用し、結果から全体について判断する方法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "監査対象に最も適合した監査手続を決定するために、幾つかの監査技法を試行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "計算モジュールの正確性を確認するために、ソースプログラムをレビューする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "全てのトランザクションデータに監査手続を試験的に適用し、その処理の正当性について判断する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "抽出した一定件数のトランザクションデータに監査手続を適用し,データ全件の正当性について判断する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "システム監査",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "question_id": "au-2022a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "AIにおける過学習の説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて,その差を少なくする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "エー・アイにおける過学習の説明として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。エー・アイ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー・アイにおける過学習の説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー・アイにおける過学習の説明として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がるという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がるという内容でした。訓練データの特徴だけでなく偶然の偏りなどまで学び、学習用のデータにはよく合う状態です。新しいデータでは同じ精度を出せず、汎化性能が下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させるという内容でした。学習したモデルを別の領域で再利用するのは転移学習です。過学習は再利用の方法ではなく、訓練データへ適合しすぎて未知データへの精度が落ちる状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくするという内容でした。出力側の誤差を逆方向へ伝えて重みを調整するのは誤差逆伝播法です。学習の手順であり、未知データへの精度が下がる過学習の状態とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、学習目標として成功と判断するための報酬を与えることによってという内容でした。成功に対応する報酬を用いるのは強化学習に関する説明です。過学習は報酬の与え方ではなく、訓練データへの適合と未知データへの精度の差を指します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "過学習は、訓練データの特徴だけでなく偶然のばらつきやノイズにも強く適合し、未知のデータへの汎化性能が低くなる状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて,その差を少なくする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "エー・アイ",
+      "reading": "エー・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "AI",
+      "rows": [
+        [
+          "イ",
+          "訓練データの特徴だけでなく偶然の偏りなどまで学び、学習用のデータにはよく合う状態です"
+        ],
+        [
+          "ア",
+          "学習したモデルを別の領域で再利用するのは転移学習です"
+        ],
+        [
+          "ウ",
+          "出力側の誤差を逆方向へ伝えて重みを調整するのは誤差逆伝播法です"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}
