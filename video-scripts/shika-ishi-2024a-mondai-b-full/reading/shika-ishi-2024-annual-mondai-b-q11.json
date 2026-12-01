@@ -1,0 +1,288 @@
+{
+  "question_id": "shika-ishi-2024-annual-mondai-b-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-02b_01.pdf#page=16",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-02seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "児童生徒健康診断票でCO と記載するのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "要観察歯"
+      },
+      {
+        "label_official": "b",
+        "text": "要注意乳歯"
+      },
+      {
+        "label_official": "c",
+        "text": "う歯（処置歯）"
+      },
+      {
+        "label_official": "d",
+        "text": "う歯（未処置歯）"
+      },
+      {
+        "label_official": "e",
+        "text": "喪失歯（永久歯）"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "児童生徒健康診断票でCO と記載するのはどれか。 1 つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。歯科の症例判断。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "児童生徒健康診断票でCO と記載するのはどれか。1 つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー番。要観察歯。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー番。要注意乳歯。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー番。う歯、処置歯。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー番。う歯、未処置歯。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー番。喪失歯、永久歯。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "e",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "児童生徒健康診断票でCO と記載するのはどれか。 1 つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解は、エー番、要観察歯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー番は、要観察歯という内容でした。COは要観察歯を表す記載であり、経過観察などの対象となる歯を示す。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー番は、要注意乳歯という内容でした。要注意乳歯はCOとは異なる区分で記録する。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー番は、う歯、処置歯、という内容でした。COは処置済みのう歯という意味の記号ではない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー番は、う歯、未処置歯、という内容でした。未処置のう歯として扱う記載と、COの要観察歯を区別する。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q11.14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イー番は、喪失歯、永久歯、という内容でした。COは永久歯の喪失を示す記号ではない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "q11.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "児童生徒の歯科健康診断におけるCOは要観察歯を表す。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "要観察歯",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "要注意乳歯",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "う歯（処置歯）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "う歯（未処置歯）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "喪失歯（永久歯）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q11.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.10",
+        "q11.11",
+        "q11.12",
+        "q11.13"
+      ],
+      "kind": "compare",
+      "title": "歯科の症例判断",
+      "rows": [
+        [
+          "a番",
+          "COは要観察歯を表す記載であり、経過観察などの対象となる歯を示す"
+        ],
+        [
+          "b番",
+          "要注意乳歯はCOとは異なる区分で記録する"
+        ],
+        [
+          "c番",
+          "COは処置済みのう歯という意味の記号ではない"
+        ],
+        [
+          "d番",
+          "未処置のう歯として扱う記載と、COの要観察歯を区別する"
+        ]
+      ],
+      "active": {
+        "q11.10": 0,
+        "q11.11": 1,
+        "q11.12": 2,
+        "q11.13": 3
+      }
+    }
+  ]
+}
