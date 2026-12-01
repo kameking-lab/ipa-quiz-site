@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。不動産の貸付けを事業的規模で行ったことにより生じた賃貸収入に係る所得は、事業所得となるという記述です。",
+      "say": "正解は2番。賃貸の規模が大きくなっても、土地や建物を貸した収入は不動産所得です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "不動産の貸付けは事業的規模で行っても不動産所得であり、事業所得とはならないため誤り。",
+      "say": "所得の区分は、いくら稼いだかより、何をして得た収入かで決まります。大きな規模で建物を貸しても、収入のもとは不動産の貸付けなので、不動産所得です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "暗号資産取引による損益は、その取引自体が事業と認められる場合等を除き雑所得となるため正しい。",
+      "say": "一番の暗号資産の売買益は、取引自体が事業の場合などを除き、通常は雑所得です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "貸家およびその敷地を売却したことによる所得は譲渡所得となるため正しい。",
+      "say": "三番の土地や建物の売却では、貸していた物でも、売却で得た所得の区分は譲渡所得です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ふるさと納税の返礼品に係る経済的利益は一時所得として扱われるため正しい。",
+      "say": "四番のふるさと納税の返礼品は、お金ではなく物でも経済的な利益があり、その利益は一時所得です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "不動産貸付けの収入は、貸付けが事業的規模でも不動産所得です。",
+      "say": "事業としての規模があることと、所得税の区分が事業所得であることは別です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -157,7 +157,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "暗号資産取引により生じた損益は、その暗号資産取引自体が事業と認められる場合等を除き、雑所得となる。",
-      "error_span": "暗号資産取引により生じた損益は、その暗号資産取引自体が事業と認められる場合等を除き、雑所得となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -177,7 +177,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "賃貸している建物とその土地を売却したことによる所得は、譲渡所得となる。",
-      "error_span": "賃貸している建物とその土地を売却したことによる所得は、譲渡所得となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -187,10 +187,31 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ふるさと納税に係る寄附金を支出し、その謝礼として受け取った返礼品に係る経済的利益は、一時所得となる。",
-      "error_span": "ふるさと納税に係る寄附金を支出し、その謝礼として受け取った返礼品に係る経済的利益は、一時所得となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "収入の原因で所得を分ける",
+      "rows": [
+        [
+          "建物などを貸す",
+          "不動産所得"
+        ],
+        [
+          "建物や土地を売る",
+          "譲渡所得"
+        ],
+        [
+          "ふるさと納税の返礼品",
+          "一時所得"
+        ]
       ]
     }
   ]

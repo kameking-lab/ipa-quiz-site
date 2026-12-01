@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。法人が従業員の業務遂行中の交通違反に係る反則金を負担した場合、その負担金は、損金の額に算入することができるという記述です。",
+      "say": "正解は2番。仕事中の交通違反の反則金を会社が負担しても、損金にはできません。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "従業員の交通違反の反則金を会社が負担した場合、その負担金は制裁的性質のものとして損金の額に算入できません。",
+      "say": "損金とは、法人税を計算するときに利益から差し引ける費用です。反則金は違反への制裁なので、会社が支払っても、一般の業務費用と同じように税の計算から引くことはできません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "法人が納付した法人税の本税の額は損金の額に算入できないと定められており、記述は適切。",
+      "say": "一番の法人税の本税は、支払っても法人税を計算する上で損金にしません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "法人事業税の本税は損金算入が認められる租税公課であり、記述は適切。",
+      "say": "三番の法人事業税の本税は、法人税とは扱いが異なり、損金にできます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "減価償却費として損金経理した金額のうち償却限度額に達するまでの金額は、その全額を損金の額に算入できます。",
+      "say": "四番の減価償却費は、帳簿で費用にした額のうち、税が認める上限以内で損金になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "罰金や交通反則金は、会社が負担しても損金に算入できません。",
+      "say": "支出が業務中に発生したかに加え、何のための支出かを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -157,7 +157,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "法人が納付した法人税の本税の額は、損金の額に算入することができない。",
-      "error_span": "法人が納付した法人税の本税の額は、損金の額に算入することができない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -177,8 +177,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "法人が納付した法人事業税の本税の額は、損金の額に算入することができる。",
-      "error_span": "法人が納付した法人事業税の本税の額は、損金の額に算入することができる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -187,10 +187,31 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "法人が減価償却費として損金経理した金額のうち、償却限度額に達するまでの金額は、その全額を損金の額に算入することができる。",
-      "error_span": "法人が減価償却費として損金経理した金額のうち、償却限度額に達するまでの金額は、その全額を損金の額に算入することができる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "法人税の計算で引ける費用",
+      "rows": [
+        [
+          "交通違反の反則金",
+          "会社が払っても損金にできない"
+        ],
+        [
+          "法人税の本税",
+          "損金不可"
+        ],
+        [
+          "法人事業税の本税",
+          "損金可"
+        ]
       ]
     }
   ]

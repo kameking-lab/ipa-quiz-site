@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。適格請求書発行事業者の本店または主たる事務所の所在地です。",
+      "say": "正解は2番。売り手の本店や主な事務所の住所は、適格請求書に必須ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適格請求書発行事業者の本店または主たる事務所の所在地は、適格請求書の必要記載事項ではありません。",
+      "say": "適格請求書は、取引で払った消費税を買い手が確かめるために使います。売り手は、名前や登録番号で特定できます。何を取引したかや、適用税率ごとの消費税額も必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適格請求書発行事業者の氏名または名称および登録番号は、適格請求書の必要記載事項に含まれる。",
+      "say": "一番の氏名や名称、登録番号で、誰がその請求書を出したかを確かめられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "課税資産の譲渡等に係る資産または役務の内容は、適格請求書の必要記載事項に含まれる。",
+      "say": "三番の資産や役務の内容は、売った品物や提供したサービスを確認するために記載します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "税率ごとに区分した消費税額等は、適格請求書の必要記載事項に含まれる。",
+      "say": "四番の税率ごとの消費税額は、税率が異なる取引があっても、それぞれの税額が分かるよう記載します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "適格請求書では、登録番号や税率ごとの金額などの記載が必要です。",
+      "say": "発行者の特定は住所ではなく、氏名や名称と登録番号で行います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -159,7 +159,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "適格請求書発行事業者の氏名または名称および登録番号",
-      "error_span": "適格請求書発行事業者の氏名または名称および登録番号",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "課税資産の譲渡等に係る資産または役務の内容",
-      "error_span": "課税資産の譲渡等に係る資産または役務の内容",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -189,8 +189,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "税率ごとに区分した消費税額等",
-      "error_span": "税率ごとに区分した消費税額等",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -206,6 +206,31 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "適格請求書の記載",
+      "rows": [
+        [
+          "売り手の識別",
+          "氏名・名称、登録番号"
+        ],
+        [
+          "取引",
+          "何を売ったかなど"
+        ],
+        [
+          "税額",
+          "税率ごとの消費税額等"
+        ],
+        [
+          "本店の所在地",
+          "必要事項ではない"
+        ]
+      ]
     }
   ]
 }

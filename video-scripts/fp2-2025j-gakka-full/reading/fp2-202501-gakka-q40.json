@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。貸借対照表において、純資産の部の合計額がマイナスになることはないという記述です。",
+      "say": "正解は1番。純資産の合計は、マイナスになることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "貸借対照表の純資産の部の合計額は、債務超過の状態になればマイナスとなり得るため、この記述は不適切です。",
+      "say": "純資産は、会社の資産から借入金などの負債を引いた残りです。例えば資産が百円で負債が百二十円なら、差はマイナス二十円です。資産より負債が多い状態を債務超過と言います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "貸借対照表では資産の部合計額は負債の部および純資産の部の合計額と一致する、資産イコール負債足す純資産。",
+      "say": "二番の資産の合計は、借入れなどでまかなった負債と、残りの純資産を足した額に一致します。",
       "transform_codes": [
         "format",
         "formula"
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "営業利益の額は売上総利益の額から販売費及び一般管理費の額を差し引いた額であり、記述は正しい。",
+      "say": "三番の営業利益は、商品の売上からその原価を引いた利益を出し、さらに販売や管理にかかる費用を引きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "経常利益の額は営業利益の額に営業外損益の額を加減した額であり、記述は正しい。",
+      "say": "四番の経常利益は、営業利益に受取利息などの収益を加え、支払利息などの費用を引いた額です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "貸借対照表では、資産から負債を引いた差が純資産です。",
+      "say": "資産から負債を引いた値は、負債の方が多ければ負になります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "貸借対照表において、資産の部の合計額は、負債の部および純資産の部の合計額と一致する。",
-      "error_span": "貸借対照表において、資産の部の合計額は、負債の部および純資産の部の合計額と一致する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "損益計算書において、営業利益の額は、売上総利益の額から販売費及び一般管理費の額を差し引いた額である。",
-      "error_span": "損益計算書において、営業利益の額は、売上総利益の額から販売費及び一般管理費の額を差し引いた額である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "損益計算書において、経常利益の額は、営業利益の額に営業外損益の額を加減した額である。",
-      "error_span": "損益計算書において、経常利益の額は、営業利益の額に営業外損益の額を加減した額である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -217,6 +217,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "貸借対照表と損益計算書",
+      "rows": [
+        [
+          "純資産",
+          "資産−負債、債務超過ならマイナス"
+        ],
+        [
+          "営業利益",
+          "売上総利益−販売費・一般管理費"
+        ],
+        [
+          "経常利益",
+          "営業利益＋営業外収益−営業外費用"
+        ]
+      ]
     }
   ]
 }

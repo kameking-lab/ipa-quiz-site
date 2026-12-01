@@ -127,7 +127,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ピー・ビー・アールは、ワイ社よりもエックス社の方が高いという記述です。",
+      "say": "正解は3番。株価純資産倍率、ピービーアールは、エックス社の方が高いです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ピー・ビー・アールは株価を1株当たり純資産で割ります。エックス社は自己資本6000億円を4億株で割って1株1500円なので、2500円を割ると約1.67倍です。ワイ社は2800億円を3億株で割って1株約933円なので、1300円を割ると約1.39倍です。したがってエックス社の方が高くなります。",
+      "say": "まず会社の自己資本を株数で割ります。エックス社は六千億円を四億株で割って千五百円です。株価の二千五百円をこれで割ると約一点六七倍です。ワイ社は一株当たり約九百三十三円で、株価の千三百円をこれで割ると約一点三九倍です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アール・オー・イーは当期純利益を自己資本で割ります。エックス社は210億円を6000億円で割って3.5パーセント、ワイ社は190億円を2800億円で割って約6.8パーセントです。",
+      "say": "一番のアールオーイーは利益を自己資本で割ります。エックスが三点五パーセント、ワイが約六点八パーセントでワイの方が高いです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピー・イー・アールは株価を1株当たり純利益で割るので、エックス社は2500円を52.5円で割って約47.6倍、ワイ社は1300円を約63.3円で割って約20.5倍です。",
+      "say": "二番のピーイーアールは株価を一株当たり純利益で割ります。エックスは約四十七点六倍、ワイは約二十点五倍です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "配当性向は配当金総額を当期純利益で割ります。エックス社は120億円を210億円で割って約57.1パーセント、ワイ社は70億円を190億円で割って約36.8パーセントです。",
+      "say": "四番の配当性向は、純利益のうち配当に回る割合です。エックスは約五十七点一パーセント、ワイは約三十六点八パーセントです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ピー・ビー・アールは株価を1株当たり純資産で割った値です。",
+      "say": "自己資本を一株分に直してから、株価と比べます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -179,7 +179,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ROEは、Y社よりもX社の方が高い。",
-      "error_span": "ROEは、Y社よりもX社の方が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -189,7 +189,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "PERは、X社よりもY社の方が高い。",
-      "error_span": "PERは、X社よりもY社の方が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -209,7 +209,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "配当性向は、X社よりもY社の方が高い。",
-      "error_span": "配当性向は、X社よりもY社の方が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -246,6 +246,40 @@
       "literal": "PBR",
       "reading": "ピー・ビー・アール",
       "meaning": "アルファベット表記"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "PBRを1株単位で比べる",
+      "rows": [
+        [
+          "式",
+          "株価÷1株当たり純資産"
+        ],
+        [
+          "X社",
+          "6,000億円÷4億株＝1,500円、2,500÷1,500 ≈1.67倍"
+        ],
+        [
+          "Y社",
+          "2,800億円÷3億株 ≈933円、1,300÷933 ≈1.39倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "6,000",
+        "4",
+        "1,500",
+        "2,500",
+        "1.67",
+        "2,800",
+        "3",
+        "933",
+        "1,300",
+        "1.39"
+      ]
     }
   ]
 }

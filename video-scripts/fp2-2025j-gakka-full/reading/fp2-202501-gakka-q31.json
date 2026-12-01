@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。非永住者以外の居住者の課税所得には、日本国内で生じた所得だけでなく、日本国外で生じた所得も含まれるです。",
+      "say": "正解は4番。非永住者以外の居住者には、日本の外で得た所得も課税の対象になります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "非永住者以外の居住者、永住者、は、国内源泉所得に加え国外源泉所得も課税対象となるため正しい。",
+      "say": "日本の所得税では、住んでいる場所などにより課税する所得の範囲が変わります。設問の区分の居住者については、国内で得た収入だけでなく、国外の所得も含めて考えます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "所得税は納税者自身が税額を計算し申告する申告納税方式であり、賦課課税方式ではないため誤り。",
+      "say": "一番は税務署が税額を決める賦課課税とします。所得税は原則、本人が計算して申告する申告納税です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "所得税の所得区分は10種類であり、8種類ではないため誤り。",
+      "say": "二番の所得の区分は八種類ではなく、給与や事業など十種類です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "収入金額は権利確定主義により収入すべき事由が生じた時点の金額を計上し、未収入分を控除しないため誤り。",
+      "say": "三番は受け取っていない分を引くとします。原則は、現金を受け取ったかより、収入を得る権利が確定したかで計上します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "所得税の課税範囲は居住者の区分と所得の源泉で決まります。",
+      "say": "税務上の居住者の区分を先に確認し、国内だけを見るかを決めます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -159,7 +159,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "所得税では、納税者が申告した所得金額に基づき、納付すべき税額を税務署長が決定する賦課課税方式が採用されている。",
-      "error_span": "所得税では、納税者が申告した所得金額に基づき、納付すべき税額を税務署長が決定する賦課課税方式が採用されている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -169,8 +169,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "所得税では、課税対象となる所得を8種類に区分し、それぞれの所得の種類ごとに定められた計算方法により所得の金額を計算する。",
-      "error_span": "所得税では、課税対象となる所得を8種類に区分し、それぞれの所得の種類ごとに定められた計算方法により所得の金額を計算する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "所得税の各種所得の金額の計算上、収入金額には、原則として、その年において収入すべきことが確定した金額から、未収入の金額を控除した額を計上する。",
-      "error_span": "所得税の各種所得の金額の計算上、収入金額には、原則として、その年において収入すべきことが確定した金額から、未収入の金額を控除した額を計上する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -206,6 +206,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "所得税で見る所得の範囲",
+      "rows": [
+        [
+          "非永住者以外の居住者",
+          "国内と国外の所得"
+        ],
+        [
+          "税額の決め方",
+          "申告納税が基本"
+        ],
+        [
+          "所得区分",
+          "10種類"
+        ]
+      ]
     }
   ]
 }

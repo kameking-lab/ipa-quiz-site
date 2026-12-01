@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。少額短期保険では、低発生率保険を除き、被保険者1人につき引き受けることができる保険金額の合計額は1000万円が上限であるという記述です。",
+      "say": "正解は3番。低発生率保険を除けば、一人分の保険金額の合計上限は一千万円です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低発生率保険を除き、被保険者1人当たりの保険金額合計上限は1000万円であり、記述は適切。",
+      "say": "少額短期保険では、長期間にわたる大きな保障を扱わないように、金額と期間の両方に上限があります。この問いの一千万円は、契約一つの額でなく、同じ被保険者について引き受ける額の合計です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "少額短期保険の保険料は生命保険料控除の対象とならないため、記述は不適切。",
+      "say": "一番の死亡保障であっても、少額短期保険の保険料は生命保険料控除の対象外です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "少額短期保険業者は生命保険・損害保険いずれの契約者保護機構の対象にもならず不適切。",
+      "say": "二番は生命・損害の契約者保護機構による保護を挙げますが、少額短期保険業者の契約にはこれらの保護が及びません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "保険期間の上限は生命保険・傷害疾病保険が1年、損害保険は2年であり、記述は不適切。",
+      "say": "四番はすべて一年とします。生命と傷害疾病は一年ですが、損害保険は最長二年です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "少額短期保険では保険期間と保険金額に制度上の限度があります。",
+      "say": "何人分を合計するか、何年の契約かを分けて読みます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "死亡保障を目的とした少額短期保険の保険料は、所得税の生命保険料控除の対象となる。",
-      "error_span": "死亡保障を目的とした少額短期保険の保険料は、所得税の生命保険料控除の対象となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "少額短期保険業者が取り扱う保険契約は、生命保険契約者保護機構または損害保険契約者保護機構による保護の対象となる。",
-      "error_span": "少額短期保険業者が取り扱う保険契約は、生命保険契約者保護機構または損害保険契約者保護機構による保護の対象となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "少額短期保険の保険期間は、生命保険、傷害疾病保険および損害保険のいずれも1年が上限である。",
-      "error_span": "少額短期保険の保険期間は、生命保険、傷害疾病保険および損害保険のいずれも1年が上限である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -202,6 +202,27 @@
       "literal": "1,000",
       "reading": "1000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "少額短期保険の上限",
+      "rows": [
+        [
+          "保険金額",
+          "原則1人計1,000万円まで"
+        ],
+        [
+          "生命・傷害疾病",
+          "保険期間は最長1年"
+        ],
+        [
+          "損害",
+          "保険期間は最長2年"
+        ]
+      ]
     }
   ]
 }
