@@ -134,7 +134,7 @@
       "id": "q55-08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。発注者の要求品質が最適とは限らないので、経済性を最優先にした計画とするという記述です。",
+      "say": "正解は4番。発注者が求める品質より経済性を最優先するとした4番が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q55-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "施工計画は、要求品質を満たし、安全、工期、経済性を総合して立てます。発注者の要求品質を外して経済性を最優先とした4番が適当でない記述です。",
+      "say": "4番は、発注者が求める品質が最適とは限らないので、経済性を最優先する、でした。施工計画の前提は、設計図書などで求められた品質です。1番のように発注者と協議して工事の意図を確かめます。その条件を満たす代替案を比べ、新しい工法も検討して、品質、安全、工期、費用を見ながら決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q55-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "施工計画は、要求品質と安全、工期、経済性を総合して立てます。",
+      "say": "求められた品質と安全を確保した上で、工期や費用も考えて施工方法を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "施工計画は，設計図書などの内容について発注者側と十分に協議し，その意図を理解したうえで計画を立てる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q55-09-reason"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "施工計画は1 つのみでなく，代替案を作り比較検討して最良の計画を採用する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q55-09-reason"
       ]
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "過去の技術にとらわれず，新工法や新技術を取り入れ，工夫や改善を心がけて計画を立てる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q55-09-reason"
       ]
@@ -239,6 +239,28 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q55"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q55-09-reason",
+      "kind": "steps",
+      "title": "施工計画で確かめること",
+      "rows": [
+        [
+          "要求",
+          "設計図書を確認し、発注者の意図を把握"
+        ],
+        [
+          "案を作る",
+          "代替案・新しい工法・改善策を検討"
+        ],
+        [
+          "案を選ぶ",
+          "要求品質と安全を確保し、工期と費用も比較"
+        ]
+      ],
+      "caption": "発注者の要求品質を外して費用を最優先する計画は不適当"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "q35-08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電流を流すと発光する半導体素子を用いているという記述です。",
+      "say": "正解は1番。エルイーディーランプは、電流を流すと光る半導体素子を使います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q35-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "エルイーディーは、電流を流すと発光する半導体素子です。熱放射を利用する白熱電球や、グロースタータを使う蛍光ランプとは発光の仕組みが異なります。",
+      "say": "1番は、電流を流すと発光する半導体素子を使う、でした。エルイーディーは発光ダイオードです。半導体の中で電気を運ぶ粒子が結び付いたときのエネルギーが、光になります。熱した物体が光を出す4番の熱放射とは仕組みが違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q35-10-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番は、エルイーディーは、消灯後すぐに再点灯できます。すぐに再始動できないという記述は合いません。",
+      "say": "2番は、消灯後すぐには点灯し直せない、でした。エルイーディーランプは通常、すぐ点灯し直せます。3番のグロースタータは、蛍光灯の一部の点灯方式で使う部品です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "q35-11-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "照明は、発光の仕組みと始動方式が判断の軸です。",
+      "say": "エルイーディーの光は、通常の電球のようにフィラメントを熱する方法とは異なり、半導体の中で生じます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -204,9 +204,9 @@
       "verdict": "incorrect",
       "judgement_span": "点灯方式はグロースタータ方式である。",
       "error_span": "点灯方式はグロースタータ方式である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q35-09-reason"
+        "q35-10-reason"
       ]
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "発光原理は，熱放射である。",
       "error_span": "発光原理は，熱放射である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q35-09-reason"
       ]
@@ -256,6 +256,31 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q35"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q35-09-reason",
+        "q35-10-reason"
+      ],
+      "kind": "compare",
+      "title": "LEDランプが光る仕組み",
+      "rows": [
+        [
+          "発光する部品",
+          "発光ダイオードという半導体"
+        ],
+        [
+          "発光の原理",
+          "半導体内で電気を運ぶ粒子が結び付くと光が出る"
+        ],
+        [
+          "点灯の特徴",
+          "通常は消灯後すぐに点灯できる"
+        ]
+      ],
+      "caption": "LEDは、蛍光灯のグロースタータや白熱電球の熱放射とは仕組みが異なる"
     }
   ]
 }

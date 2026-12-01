@@ -135,7 +135,7 @@
       "id": "q56-08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。非常用照明設備です。",
+      "say": "正解は2番。非常用照明設備は、設問の甲種消防設備士の着工届の対象に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q56-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "屋内消火栓設備、不活性ガス消火設備、自動火災報知設備は、設問の工事着手届の対象です。非常用照明設備はこの対象ではなく、2番が誤りです。",
+      "say": "2番は、非常用照明設備でした。非常用照明は、停電時に避難経路などを照らすための建築設備です。甲種消防設備士が工事前に消防長か消防署長に届け出る設問の対象には、1番の屋内消火栓、3番の不活性ガス消火、4番の自動火災報知の各設備が含まれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q56-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "着手届は、対象となる設備の種類を確かめます。",
+      "say": "非常用照明と、屋内消火栓などの消防用設備は、設問で問う届出の扱いが異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "屋内消火栓設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q56-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "不活性ガス消火設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q56-09-reason"
       ]
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "自動火災報知設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q56-09-reason"
       ]
@@ -254,6 +254,24 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/336M50000008006?asof=2026-11-15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q56-09-reason",
+      "kind": "table",
+      "title": "甲種消防設備士による工事着手前の届出",
+      "rows": [
+        [
+          "設問で対象となる設備",
+          "屋内消火栓、不活性ガス消火、自動火災報知"
+        ],
+        [
+          "設問で対象外の設備",
+          "非常用照明設備"
+        ]
+      ],
+      "caption": "2番の非常用照明は停電時に避難経路などを照らす建築設備"
     }
   ]
 }
