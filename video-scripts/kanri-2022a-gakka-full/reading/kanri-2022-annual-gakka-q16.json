@@ -1,0 +1,332 @@
+{
+  "question_id": "kanri-2022-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf#page=39",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "管理組合における以下の①～③の活動に関し、令和4 年3 月分の仕訳として、最も適切なものはどれか。",
+    "conditions": [
+      "ただし、会計処理は毎月次において発生主義の原則によって処理されているものとする。\n（管理組合の会計年度：毎年4 月1 日から翌年3 月31日まで）\n活動\n①　令和4 年1 月に防犯カメラ更新工事をＡ社に3,500,000円で発注し、令和4 年2 月末日に更新が完了した。その代金は令和4 年3 月15日に普通預金から支払った。\n②　給水ポンプに係る機器が故障したので、その修理を令和4 年3 月5 日にＢ社に450,000円で発注した。令和4 年3 月10日にＢ社から完了報告があり、その代金は令和4 年4 月20日に普通預金から支払う予定である。\n③　6 年周期で実施される避難階段の錆止め塗布について、令和4 年3 月15日にＣ社に1,000,000円で発注し、錆止め塗布は令和4 年4 月15日から20日の間に実施し、その工事代金は完了月の月末に支払う契約となっている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "借方　修繕費 1,450,000円・貸方　未払金 1,450,000円 ／ 借方　未払金 3,500,000円・貸方　普通預金 3,500,000円"
+      },
+      {
+        "label_official": "2",
+        "text": "借方　修繕費 3,950,000円・貸方　普通預金 3,950,000円"
+      },
+      {
+        "label_official": "3",
+        "text": "借方　未払金 3,500,000円・貸方　普通預金 3,500,000円 ／ 借方　修繕費 450,000円・貸方　未払金 450,000円"
+      },
+      {
+        "label_official": "4",
+        "text": "借方　器具備品 3,500,000円・貸方　普通預金 3,500,000円 ／ 借方　修繕費 450,000円・貸方　未払金 450,000円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "最も適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。工事代金の仕訳。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管理組合における以下の1番から3番の活動に関し、令和4年3月分の仕訳として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、会計処理は毎月次において発生主義の原則によって処理されているものとする。管理組合の会計年度、毎年4月1日から翌年3月31日まで。活動。1番令和4年1月に防犯カメラ更新工事をエー社に3500000円で発注し、令和4年2月末日に更新が完了した。その代金は令和4年3月15日に普通預金から支払った。2番給水ポンプに係る機器が故障したので、その修理を令和4年3月5日にビー社に450000円で発注した。令和4年3月10日にビー社から完了報告があり、その代金は令和4年4月20日に普通預金から支払う予定である。3番6年周期で実施される避難階段の錆止め塗布について、令和4年3月15日にシー社に1000000円で発注し、錆止め塗布は令和4年4月15日から20日の間に実施し、その工事代金は完了月の月末に支払う契約となっている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "3件の工事について、発注、完了、支払いの時期が示されています。候補にはそれぞれ借方と貸方の科目と金額があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、借方修繕費1450000円・貸方未払金1450000円、借方未払金3500000円・貸方普通預金3500000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、借方修繕費3950000円・貸方普通預金3950000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、借方未払金3500000円・貸方普通預金3500000円、借方修繕費450000円・貸方未払金450000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、借方器具備品3500000円・貸方普通預金3500000円、借方修繕費450000円・貸方未払金450000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "figure"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。借方未払金3500000円・貸方普通預金3500000円という内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "発生主義では、支払った日だけで費用の月を決めません。工事が終わった時期に費用を認識し、代金が未払いなら未払金として残します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「借方未払金3500000円・貸方普通預金3500000円」という内容でした。条件は、2月完了で3月払いのカメラ350万円、3月完了で4月払いのポンプ45万円、3月発注だけの階段工事100万円です。3月に口座から出た350万円で、2月分の未払金を消します。完了したポンプの45万円は3月の費用にし、未払金を立てます。階段工事は3月の仕訳に入れません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「借方修繕費1450000円・貸方未払金1450000円」という内容でした。3月に完了したポンプ修理は45万円。4月施工の避難階段工事100万円を3月時点の未払金に加えることはできない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「借方修繕費3950000円・貸方普通預金3950000円」という内容でした。防犯カメラの2月計上分と、4月支払いのポンプ修理まで3月の修繕費・預金支出にしている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「借方器具備品3500000円・貸方普通預金3500000円」という内容でした。防犯カメラは2月末に完了したため、3月の支払い時に器具備品を新たに計上する仕訳は不適切。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "2月に終わった工事の支払いは未払金の精算で、3月に終わった修理は3月の修繕費です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "借方　修繕費 1,450,000円・貸方　未払金 1,450,000円 ／ 借方　未払金 3,500,000円・貸方　普通預金 3,500,000円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "借方　修繕費 3,950,000円・貸方　普通預金 3,950,000円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "借方　未払金 3,500,000円・貸方　普通預金 3,500,000円 ／ 借方　修繕費 450,000円・貸方　未払金 450,000円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "借方　器具備品 3,500,000円・貸方　普通預金 3,500,000円 ／ 借方　修繕費 450,000円・貸方　未払金 450,000円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "原文の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "③",
+      "meaning": "原文の番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "②",
+      "meaning": "原文の番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "アルファベットの記号",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kanri/2022-annual/q16-p14.jpg",
+      "id": "figure-1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3月の工事代金の処理",
+      "rows": [
+        [
+          "カメラ",
+          "350万円  →  未払金を減らす"
+        ],
+        [
+          "ポンプ",
+          "45万円  →  修繕費と未払金"
+        ],
+        [
+          "階段",
+          "100万円  →  発注だけなので3月の記帳なし"
+        ]
+      ],
+      "pinned_numbers": [
+        "カメラ 350万円",
+        "ポンプ 45万円",
+        "階段 100万円"
+      ],
+      "after_segment": "reason-13",
+      "progressive": true
+    }
+  ]
+}

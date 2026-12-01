@@ -1,0 +1,325 @@
+{
+  "question_id": "kanri-2022-annual-gakka-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf#page=39",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "Ａが死亡した場合における相続に関する次の記述のうち、民法の規定によれば、不適切なものはいくつあるか。\nア　Ａの子Ｂが相続放棄をした場合は、Ｂの子でＡの直系卑属であるＣが、Ｂに代わって相続人となる。\nイ　Ａの子Ｄに相続欠格事由が存在する場合は、Ｄの子でＡの直系卑属であるＥが、Ｄに代わって相続人となる。\nウ　Ａの遺言によりＡの子Ｆが廃除されていた場合は、Ｆの子でＡの直系卑属であるＧが、Ｆに代わって相続人となる。\nエ　Ａの子ＨがＡより前に死亡し、さらにＨの子でＡの直系卑属であるＩもＡより前に死亡していた場合は、Ｉの子でＡの直系卑属であるＪが相続人となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "四つ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "民法によれば、不適切なものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。Aが死亡した場合における相続。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーが死亡した場合における相続に関する次の記述のうち、民法の規定によれば、不適切なものはいくつあるか。記述ア、エーの子ビーが相続放棄をした場合は、ビーの子でエーの直系卑属であるシーが、ビーに代わって相続人となる。記述イ、エーの子ディーに相続欠格事由が存在する場合は、ディーの子でエーの直系卑属であるイーが、ディーに代わって相続人となる。記述ウ、エーの遺言によりエーの子エフが廃除されていた場合は、エフの子でエーの直系卑属であるジーが、エフに代わって相続人となる。記述エ、エーの子エイチがエーより前に死亡し、さらにエイチの子でエーの直系卑属であるアイもエーより前に死亡していた場合は、アイの子でエーの直系卑属であるジェーが相続人となる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、一つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、二つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、三つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、四つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法によれば、不適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。一つです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「一つ」という内容でした。放棄は代襲原因に含まれないので、不適切なのはアだけです。イ・ウ・エは代襲が生じる場面です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「二つ」という内容でした。欠格と廃除は民法887条の代襲原因であり、相続放棄と同じ扱いにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「三つ」という内容でした。ビーの放棄だけが不適切。ディーの欠格とエフの廃除でも各直系卑属の代襲相続が認められる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「四つ」という内容でした。エイチとアイがともに相続開始前に死亡した場合はジェーへの再代襲があり得るため、四つとも誤りではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "イ・ウ・エは代襲が生じる場面です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二つ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "四つ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "ア ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ア、"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "アルファベットの記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述イ、"
+    },
+    {
+      "literal": "D",
+      "meaning": "アルファベットの記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "アルファベットの記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ウ、"
+    },
+    {
+      "literal": "F",
+      "meaning": "アルファベットの記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "アルファベットの記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述エ、"
+    },
+    {
+      "literal": "H",
+      "meaning": "アルファベットの記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "I",
+      "meaning": "アルファベットの記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "J",
+      "meaning": "アルファベットの記号",
+      "reading": "ジェー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Aが死亡した場合における相続の判定根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=129AC0000000089_20220401_503AC0000000037"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "Aが死亡した場合における相続",
+      "rows": [
+        [
+          "1番",
+          "放棄は代襲原因に含まれないので、不適切なのはアだけです"
+        ],
+        [
+          "2番",
+          "欠格と廃除は民法887条の代襲原因であり、相続放棄と同じ扱いにはならない"
+        ],
+        [
+          "3番",
+          "Ｂの放棄だけが不適切"
+        ],
+        [
+          "4番",
+          "ＨとＩがともに相続開始前に死亡した場合はＪへの再代襲があり得るため、4つとも誤りではありません"
+        ]
+      ],
+      "active": {
+        "reason-9": 0,
+        "reason-10": 1,
+        "reason-11": 2,
+        "reason-12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "question_id": "kanri-2022-annual-gakka-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf#page=39",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "修繕積立金の額の目安を確認する場合に、長期修繕計画の計画期間（以下、本問において「計画期間」という。）全体における修繕積立金の専有面積当たりの月額単価の算出方法の式として、修繕積立金ガイドラインによれば、最も適切なものはどれか。",
+    "conditions": [
+      "ただし、機械式駐車場に係る修繕積立金は考慮しないものとする。\nａ：計画期間当初における修繕積立金の残高（円）\nｂ：計画期間全体で集める修繕積立金の総額（円）\nｃ：計画期間全体における専用使用料等からの繰入額の総額（円）\nｄ：マンションの建築延床面積（m²）\nｅ：マンションの総専有床面積（m²）\nｆ：長期修繕計画の計画期間（ヶ月）\nｇ：計画期間全体における修繕積立金の平均額（円／m²・月）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ｇ=（ａ+ｂ） ÷ ｄ ÷ ｆ"
+      },
+      {
+        "label_official": "2",
+        "text": "ｇ=（ａ+ｂ） ÷ ｅ ÷ ｆ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｇ=（ａ+ｂ+ｃ） ÷ ｄ ÷ ｆ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｇ=（ａ+ｂ+ｃ） ÷ ｅ ÷ ｆ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最も適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。修繕積立金の月額単価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "修繕積立金の額の目安を確認する場合に、長期修繕計画の計画期間、以下、本問において「計画期間」という。全体における修繕積立金の専有面積当たりの月額単価の算出方法の式として、修繕積立金ガイドラインによれば、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、機械式駐車場に係る修繕積立金は考慮しないものとする。記述エー、計画期間当初における修繕積立金の残高、円。記述ビー、計画期間全体で集める修繕積立金の総額、円。記述シー、計画期間全体における専用使用料等からの繰入額の総額、円。記述ディー、マンションの建築延床面積、平方メートル。記述イー、マンションの総専有床面積、平方メートル。記述エフ、長期修繕計画の計画期間、ヶ月。記述ジー、計画期間全体における修繕積立金の平均額、1平方メートルあたりの円・月。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ジーは、エーとビーの合計を、ディーで割り、さらにエフで割った値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ジーは、エーとビーの合計を、イーで割り、さらにエフで割った値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ジーは、エーとビーとシーの合計を、ディーで割り、さらにエフで割った値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ジーは、エーとビーとシーの合計を、イーで割り、さらにエフで割った値です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ジーは、エーとビーとシーの合計を、イーで割り、さらにエフで割った値です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "月額単価は、1平方メートルを所有する人が、1か月あたりどれだけ負担するかの目安です。建物の全床面積と各所有者の専有部分の合計は区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ジーは、エーとビーとシーの合計を、イーで割り、さらにエフで割った値です」という内容でした。条件の金額は、当初残高エー、積立総額ビー、使用料などの繰入額シーです。この3つを足して、計画期間の資金総額を出します。総専有床面積イーで割り、さらに計画期間の月数エフで割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ジーは、エーとビーの合計を、ディーで割り、さらにエフで割った値です」という内容でした。期初残高と積立総額だけで計算しており、繰入額シーを含めていない。分母も建築延床面積ディーではなく専有床面積イーを使う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ジーは、エーとビーの合計を、イーで割り、さらにエフで割った値です」という内容でした。分母の専有床面積イーは合うが、収支計画に入る専用使用料等からの繰入額シーが抜けている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ジーは、エーとビーとシーの合計を、ディーで割り、さらにエフで割った値です」という内容でした。期初残高、集める積立金、繰入額の合計は合う。求める単位が専有面積当たりなので延床面積ディーでは割らない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "使える積立金の合計を、総専有床面積と計画期間の月数で順番に割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ｇ=（ａ+ｂ） ÷ ｄ ÷ ｆ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ｇ=（ａ+ｂ） ÷ ｅ ÷ ｆ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｇ=（ａ+ｂ+ｃ） ÷ ｄ ÷ ｆ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ｇ=（ａ+ｂ+ｃ） ÷ ｅ ÷ ｆ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述a、"
+    },
+    {
+      "literal": "a",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "b:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述b、"
+    },
+    {
+      "literal": "b",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述c、"
+    },
+    {
+      "literal": "c",
+      "meaning": "アルファベットの記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "d:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述d、"
+    },
+    {
+      "literal": "d",
+      "meaning": "アルファベットの記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述e、"
+    },
+    {
+      "literal": "e",
+      "meaning": "アルファベットの記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "f:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述f、"
+    },
+    {
+      "literal": "f",
+      "meaning": "アルファベットの記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "円/平方メートル",
+      "meaning": "面積当たりの金額",
+      "reading": "1平方メートルあたりの円"
+    },
+    {
+      "literal": "g:",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述g、"
+    },
+    {
+      "literal": "g",
+      "meaning": "アルファベットの記号",
+      "reading": "ジー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "修繕積立金の月額単価の判定根拠",
+      "source": "https://www.mlit.go.jp/report/press/house06_hh_000206.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "修繕積立金の月額単価",
+      "rows": [
+        [
+          "計画期間の資金",
+          "a ＋ b ＋ c"
+        ],
+        [
+          "面積当たり",
+          "資金の総額 ÷ 総専有床面積 e"
+        ],
+        [
+          "月額単価",
+          "面積当たりの額 ÷ 月数 f"
+        ]
+      ],
+      "pinned_numbers": [
+        "a・b・c 円",
+        "e ㎡",
+        "f か月"
+      ],
+      "after_segment": "reason-11",
+      "progressive": true
+    }
+  ]
+}
