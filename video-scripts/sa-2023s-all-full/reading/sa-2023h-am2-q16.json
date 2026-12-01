@@ -1,0 +1,220 @@
+{
+  "question_id": "sa-2023h-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "パーソナルデータを用いた、個人をスコアリングするサービスの事例はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ロコミサイトなど、個人が提供する情報をコンテンツとする Web サイトの内容を解析することによって、そのサイトの信用度を格付するサービス"
+      },
+      {
+        "label_official": "イ",
+        "text": "個人情報を取り扱う情報システムに対して、ペネトレーションテストなど、種々の検証を実施し、セキュリティの確保の状態を評価するサービス"
+      },
+      {
+        "label_official": "ウ",
+        "text": "対象者の許諾の下で収集・提供されたデータを AI が分析することによって、個人への融資条件の決定などに使用される指標を提供するサービス"
+      },
+      {
+        "label_official": "エ",
+        "text": "ベンチャー企業の創業者の経営能力や経歴を様々な角度から数値化することによって、その企業の成長の可能性を投資家向けに予測するサービス"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "パーソナルデータを用いた、個人をスコアリングするサービスの事例はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。システムアーキテクチャ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パーソナルデータを用いた、個人をスコアリングするサービスの事例はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ロコミサイトなど、個人が提供する情報をコンテンツとするWebサイトの内容を解析することによって、そのサイトの信用度を格付するサービス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。個人情報を取り扱う情報システムに対して、ペネトレーションテストなど、種々の検証を実施し、セキュリティの確保の状態を評価するサービス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。対象者の許諾の下で収集、提供されたデータをAIが分析することによって、個人への融資条件の決定などに使用される指標を提供するサービス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ベンチャー企業の創業者の経営能力や経歴を様々な角度から数値化することによって、その企業の成長の可能性を投資家向けに予測するサービス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パーソナルデータを用いた、個人をスコアリングするサービスの事例はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。対象者の許諾の下で収集、提供されたデータをAIが分析することによって、個人への融資条件の決定などに使用される指標を提供するサービスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「対象者の許諾の下で収集、提供されたデータをAIが分析することによって、個人への融資条件の決定などに使用される指標を提供するサービス」という内容でした。正しいです。許諾の下で集めた個人のデータを分析し、融資条件などの判断材料となる指標を得ています。個人を評価するスコアを提供するという設問の例に合います。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ロコミサイトなど、個人が提供する情報をコンテンツとするWebサイトの内容を解析することによって、そのサイトの信用度を格付するサービス」という内容でした。誤りです。評価対象がWebサイトの信用度であり、個人の信用などを数値化するサービスではありません。個人が書いた情報を使うことだけでは個人のスコアリングになりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「個人情報を取り扱う情報システムに対して、ペネトレーションテストなど、種々の検証を実施し、セキュリティの確保の状態を評価するサービス」という内容でした。誤りです。情報システムの安全性を検査するサービスの説明です。対象者のデータを分析して個人の信用などの指標を得るスコアリングとは、評価する対象が異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ベンチャー企業の創業者の経営能力や経歴を様々な角度から数値化することによって、その企業の成長の可能性を投資家向けに予測するサービス」という内容でした。誤りです。創業者の情報を使っていても、ここで予測するのは企業の成長可能性です。個人への融資条件などのために、その個人を評価する指標を提供する例とは異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ロコミサイトなど、個人が提供する情報をコンテンツとする Web サイトの内容を解析することによって、そのサイトの信用度を格付するサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "個人情報を取り扱う情報システムに対して、ペネトレーションテストなど、種々の検証を実施し、セキュリティの確保の状態を評価するサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "対象者の許諾の下で収集・提供されたデータを AI が分析することによって、個人への融資条件の決定などに使用される指標を提供するサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ベンチャー企業の創業者の経営能力や経歴を様々な角度から数値化することによって、その企業の成長の可能性を投資家向けに予測するサービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

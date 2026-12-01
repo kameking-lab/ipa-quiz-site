@@ -1,0 +1,240 @@
+{
+  "question_id": "sa-2023h-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "過去のプロジェクトの開発実績に基づいて構築した作業配分モデルがある。システム要件定義からシステム内部設計までをモデルどおりに進めて228日で完了し、プログラム開発を開始した。現在,200本のプログラムのうち 100本のプログラムの開発を完了し、残りの100本は未着手の状況である。プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。ここで、プログラムの開発に掛かる工数及び期間は、全てのプログラムで同一であるものとする。\n〔作業配分モデル〕工程は要件定義、外部設計、内部設計、プログラム開発、システム結合、システムテストの順。工数比は0.17、0.21、0.16、0.16、0.11、0.19。期間比は0.25、0.21、0.11、0.11、0.11、0.21。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "140"
+      },
+      {
+        "label_official": "イ",
+        "text": "150"
+      },
+      {
+        "label_official": "ウ",
+        "text": "161"
+      },
+      {
+        "label_official": "エ",
+        "text": "172"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。プロジェクトマネジメント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "過去のプロジェクトの開発実績に基づいて構築した作業配分モデルがある。システム要件定義からシステム内部設計までをモデルどおりに進めて228日で完了し、プログラム開発を開始した。現在、200本のプログラムのうち100本のプログラムの開発を完了し、残りの100本は未着手の状況である。プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。ここで、プログラムの開発に掛かる工数及び期間は、全てのプログラムで同一であるものとする。「作業配分モデル」工程は要件定義、外部設計、内部設計、プログラム開発、システム結合、システムテストの順。工数比は0.17、0.21、0.16、0.16、0.11、0.19。期間比は0.25、0.21、0.11、0.11、0.11、0.21。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。140。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。161。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。172。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プログラム開発以降もモデルどおりに進捗すると仮定するとき、プロジェクトの完了まで、あと何日掛かるか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。150です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「150」という内容でした。条件は、228日、200本、100本です。求めるのは日数なので工数比ではなく期間比を使います。要件定義から内部設計までの期間比は0.25プラス0.21プラス0.11イコール0.57で、これが228日に相当するため全体期間は0.57分の228イコール400日です。プログラム開発は200本中100本が完了し、各プログラムの期間が同じなので、残りは開発期間の半分です。残期間比は2分の0.11プラス0.11プラス0.21イコール0.375となり、400かける0.375イコール150日です。よってイが正解です。工数と経過期間の配分を混同しないようにします。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "求めるのは日数なので工数比ではなく期間比を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "140",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "161",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "172",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "228/0.57",
+      "meaning": "分数",
+      "reading": "0.57分の228"
+    },
+    {
+      "literal": "0.11/2",
+      "meaning": "分数",
+      "reading": "2分の0.11"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "228 日、200 本、100 本"
+        ],
+        [
+          "途中式",
+          "残期間比は0.11/2+0.11+0.21=0.375となり、400×0.375=150日です"
+        ],
+        [
+          "答え",
+          "150"
+        ]
+      ],
+      "pinned_numbers": [
+        "228 日",
+        "200 本",
+        "100 本"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q76",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "オンライン血液透析濾過で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "承認された多用途透析装置の使用が必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "置換液の清浄度はエンドトキシン濃度と細菌数の両方で規定される。"
+      },
+      {
+        "label_official": "4",
+        "text": "ヘモダイアフィルタの使用が必須である。"
+      },
+      {
+        "label_official": "5",
+        "text": "b2 ミクログロブリンの分子量以上の中分子溶質の除去を目的とする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "オンライン血液透析濾過で誤っているのはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。透析。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オンライン血液透析濾過で誤っているのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。承認された多用途透析装置の使用が必要である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。置換液の清浄度はエンドトキシン濃度と細菌数の両方で規定される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヘモダイアフィルタの使用が必須である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。b2ミクログロブリンの分子量以上の中分子溶質の除去を目的とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オンライン血液透析濾過で誤っているのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高い」という内容でした。透析は、膜を介して血液などから余分な物質を取り除く方法です。希釈は、液体に水などを加えて濃度を下げることです。誤り、正解、前希釈法は濾過前に血液が薄まるため、濾過流量当たりの除去効率は後希釈法より低くなります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「承認された多用途透析装置の使用が必要である」という内容でした。オンラインHDFは承認された多用途透析装置で行います。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「置換液の清浄度はエンドトキシン濃度と細菌数の両方で規定される」という内容でした。置換液の清浄度はエンドトキシン濃度と生菌数の両方で基準が定められています。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ヘモダイアフィルタの使用が必須である」という内容でした。大量濾過に対応する膜を持つヘモダイアフィルタ、または同等のもの、を使用します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「b2ミクログロブリンの分子量以上の中分子溶質の除去を目的とする」という内容でした。目的は低分子量蛋白、ベータ2ミクログロブリン、以上の中分子溶質の除去です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤り、正解、前希釈法は濾過前に血液が薄まるため、濾過流量当たりの除去効率は後希釈法より低くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高い。",
+      "error_span": "前希釈法の方が後希釈法に比べ濾過流量当たりの物質除去効率が高い。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "承認された多用途透析装置の使用が必要である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "置換液の清浄度はエンドトキシン濃度と細菌数の両方で規定される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ヘモダイアフィルタの使用が必須である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "b2 ミクログロブリンの分子量以上の中分子溶質の除去を目的とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "β",
+      "meaning": "ギリシャ文字",
+      "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "透析",
+      "rows": [
+        [
+          "透析",
+          "膜を介して血液などから余分な物質を取り除く方法"
+        ],
+        [
+          "希釈",
+          "液体に水などを加えて濃度を下げること"
+        ]
+      ]
+    }
+  ]
+}

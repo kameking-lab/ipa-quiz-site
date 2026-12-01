@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-pm-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37pm.pdf#page=29",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "置換補充液を必要とする治療はどれか。\nａ．血球成分除去（CAP）\nｂ．腹水濾過濃縮再静注（CART）\nｃ．持続的血液透析濾過（CHDF）\nｄ．二重濾過血漿分離交換（DFPP）\nｅ．血漿吸着（PA）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "置換補充液を必要とする治療はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。透析。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "置換補充液を必要とする治療はどれか。aの記述、血球成分除去、CAP、bの記述、腹水濾過濃縮再静注、CART、cの記述、持続的血液透析濾過、CHDF、dの記述、二重濾過血漿分離交換、DFPP、eの記述、血漿吸着、PA。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、b。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、c。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、d。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "置換補充液を必要とする治療はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。c、dです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「c、d」という内容でした。透析は、膜を介して血液などから余分な物質を取り除く方法です。cは濾過液に対応する補充、dは廃棄する濃縮血漿に対応する補充が必要です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「a、b」という内容でした。CAPは対象の血球成分を除去します。CARTは濃縮した自己腹水を再静注する治療です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「a、e」という内容でした。CAPと血漿吸着は除去、吸着を利用し、この設問の置換補充の組合せに当たらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「b、c」という内容でした。cのCHDFでは補充液を使うが、bのCARTは濃縮した自己腹水を戻す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「d、e」という内容でした。dは補充液を使う。eは分離した血漿を処理して返す血漿吸着です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "cは濾過液に対応する補充、dは廃棄する濃縮血漿に対応する補充が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a.",
+      "meaning": "記述ラベル",
+      "reading": "aの記述、"
+    },
+    {
+      "literal": "b.",
+      "meaning": "記述ラベル",
+      "reading": "bの記述、"
+    },
+    {
+      "literal": "c.",
+      "meaning": "記述ラベル",
+      "reading": "cの記述、"
+    },
+    {
+      "literal": "d.",
+      "meaning": "記述ラベル",
+      "reading": "dの記述、"
+    },
+    {
+      "literal": "e.",
+      "meaning": "記述ラベル",
+      "reading": "eの記述、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "透析",
+      "rows": [
+        [
+          "透析",
+          "膜を介して血液などから余分な物質を取り除く方法"
+        ]
+      ]
+    }
+  ]
+}

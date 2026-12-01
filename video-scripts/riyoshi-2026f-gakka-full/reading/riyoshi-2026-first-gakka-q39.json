@@ -1,0 +1,253 @@
+{
+  "question_id": "riyoshi-2026-first-gakka-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=18",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=18"
+  },
+  "original": {
+    "prompt": "パーマ剤の有効成分に関する次の文章の［　］内に入る語句の組合せのうち、正しいものはどれか。\n「二浴式のパーマ剤は、［A］のような［B］を有効成分とする第1剤と［C］のような［D］を有効成分とする第2剤からなる。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A チオグリコール酸 ― B 酸化剤 ― C 臭素酸ナトリウム ― D 還元剤"
+      },
+      {
+        "label_official": "2",
+        "text": "A チオグリコール酸 ― B 還元剤 ― C 臭素酸ナトリウム ― D 酸化剤"
+      },
+      {
+        "label_official": "3",
+        "text": "A 臭素酸ナトリウム ― B 還元剤 ― C チオグリコール酸 ― D 酸化剤"
+      },
+      {
+        "label_official": "4",
+        "text": "A 臭素酸ナトリウム ― B 酸化剤 ― C チオグリコール酸 ― D 還元剤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "パーマ剤の有効成分について、正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。パーマ剤の有効成分。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パーマ剤の有効成分に関する次の文章の括弧の始まり、括弧の終わり内に入る語句の組合せのうち、正しいものはどれか。「二浴式のパーマ剤は、空欄Aのような空欄Bを有効成分とする第1剤と空欄Cのような空欄Dを有効成分とする第2剤からなる。」。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aの記述、チオグリコール酸― B酸化剤― C臭素酸ナトリウム― D還元剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Aの記述、チオグリコール酸― B還元剤― C臭素酸ナトリウム― D酸化剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Aの記述、臭素酸ナトリウム― B還元剤― Cチオグリコール酸― D酸化剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Aの記述、臭素酸ナトリウム― B酸化剤― Cチオグリコール酸― D還元剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パーマ剤の有効成分について、正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Aの記述、チオグリコール酸― B還元剤― C臭素酸ナトリウム― D酸化剤です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Aの記述、チオグリコール酸― B還元剤― C臭素酸ナトリウム― D酸化剤」という内容でした。第1剤はチオグリコール酸、還元剤、第2剤は臭素酸ナトリウム、酸化剤、です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Aの記述、チオグリコール酸― B酸化剤― C臭素酸ナトリウム― D還元剤」という内容でした。チオグリコール酸は還元剤、臭素酸ナトリウムは酸化剤であり、BとDが逆になっています。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「Aの記述、臭素酸ナトリウム― B還元剤― Cチオグリコール酸― D酸化剤」という内容でした。第1剤と第2剤の成分が入れ替わっています。臭素酸ナトリウムは第2剤の酸化剤です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「Aの記述、臭素酸ナトリウム― B酸化剤― Cチオグリコール酸― D還元剤」という内容でした。成分も作用も逆になっています。第1剤はチオグリコール酸などの還元剤です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "第1剤はチオグリコール酸、還元剤、第2剤は臭素酸ナトリウム、酸化剤、です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A チオグリコール酸 ― B 酸化剤 ― C 臭素酸ナトリウム ― D 還元剤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A チオグリコール酸 ― B 還元剤 ― C 臭素酸ナトリウム ― D 酸化剤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 臭素酸ナトリウム ― B 還元剤 ― C チオグリコール酸 ― D 酸化剤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 臭素酸ナトリウム ― B 酸化剤 ― C チオグリコール酸 ― D 還元剤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[A]",
+      "meaning": "記号で指定された項目",
+      "reading": "空欄A"
+    },
+    {
+      "literal": "[B]",
+      "meaning": "記号で指定された項目",
+      "reading": "空欄B"
+    },
+    {
+      "literal": "[C]",
+      "meaning": "記号で指定された項目",
+      "reading": "空欄C"
+    },
+    {
+      "literal": "[D]",
+      "meaning": "記号で指定された項目",
+      "reading": "空欄D"
+    },
+    {
+      "literal": "[ ]",
+      "meaning": "括弧で括った範囲",
+      "reading": "括弧の始まり、 、括弧の終わり"
+    },
+    {
+      "literal": "A ",
+      "meaning": "記述ラベル",
+      "reading": "Aの記述、"
+    }
+  ]
+}

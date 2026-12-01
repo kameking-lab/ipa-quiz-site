@@ -1,0 +1,373 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2025-annual-special-b-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016388.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000016388.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図のように、水平面からの傾き45°の斜面AB、円弧BCD及び十分に長い水平面DEからなる面がある。点Aは円弧の中心Oと同じ高さにあり、OB及びODは鉛直線OCとそれぞれ左右に45°の角度をなす。水平面DEを基準とする点O及び点Aの高さはhであり、したがって円弧BCDの半径は√2 hとなる。いま、質量mの小物体を点Aから静かに放したところ、小物体は斜面と円弧に沿って運動し、点Dで飛び出した後、水平面DE上の点Fに落下した。このとき、DF間の距離として最も妥当なのはどれか。\nただし、重力加速度の大きさをgとし、小物体と面の間の摩擦は無視できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "h/2"
+      },
+      {
+        "label_official": "2",
+        "text": "h"
+      },
+      {
+        "label_official": "3",
+        "text": "√2 h"
+      },
+      {
+        "label_official": "4",
+        "text": "2h"
+      },
+      {
+        "label_official": "5",
+        "text": "2√2 h"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "このとき、DF間の距離として最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。円弧を離れる物体の距離。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、水平面からの傾き45度の斜面AB、円弧BCD及び十分に長い水平面DEからなる面がある。点Aは円弧の中心Oと同じ高さにあり、OB及びODは鉛直線OCとそれぞれ左右に45度の角度をなす。水平面DEを基準とする点O及び点Aの高さはhであり、したがって円弧BCDの半径はルート2時間となる。いま、質量mの小物体を点Aから静かに放したところ、小物体は斜面と円弧に沿って運動し、点Dで飛び出した後、水平面DE上の点Fに落下した。このとき、DF間の距離として最も妥当なのはどれか。ただし、重力加速度の大きさをgとし、小物体と面の間の摩擦は無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "傾き45度の斜面AB、円弧BCD、水平面DEと中心Oの位置関係。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。h割る2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。h。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ルート2時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2ルート2時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、DF間の距離として最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2時間」という内容でした。条件は、45度、斜面、円弧の角度、h、点A、点Oの高さ、ルート2時間、円弧の半径です。AからDまで高さがhだけ下がります。高さで持っていたエネルギーが、Dでは運動エネルギーになります。速さの二乗は2かけるgかけるhです。Dでは水平から45度の向きに飛び出します。同じ高さの面に落ちるまでの水平距離は、その速さの二乗をgで割った値です。答えはhの2倍です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「h割る2」という内容でした。落下した高さhから、点Dでの速さの二乗は2ghとなります。45度で同じ高さに戻るときの水平距離は、その二乗をgで割った2時間です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「h」という内容でした。点Dでの水平、鉛直速度はともに括弧の中のgh、全体の平方根です。飛行時間は最高点までの時間だけでなく、その2倍を使う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ルート2時間」という内容でした。斜めの速さをそのまま水平速度としては使えない。速度成分を分けると水平方向は括弧の中のgh、全体の平方根、飛行時間は2括弧の中のh割るg、全体の平方根です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2ルート2時間」という内容でした。同じ高さへの飛距離はvの2乗sin、2シータ、割るgで、射出角45度のとき正弦は1です。円弧の半径に含まれるルート2をさらに掛ける必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "AからDまで高さがhだけ下がります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "h/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "√2 h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2√2 h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/rodo-kijun-kantokukan/2025/special-b/q23.webp"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "h",
+      "meaning": "単位",
+      "reading": "時間"
+    },
+    {
+      "literal": "√2",
+      "meaning": "平方根",
+      "reading": "ルート2"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "√(gh)",
+      "meaning": "平方根の範囲",
+      "reading": "括弧の中のgh、全体の平方根"
+    },
+    {
+      "literal": "√(h/g)",
+      "meaning": "平方根の範囲",
+      "reading": "括弧の中のh/g、全体の平方根"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き数字は指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "θ",
+      "meaning": "ギリシャ文字",
+      "reading": "シータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "45度(斜面・円弧の角度)、h(点A・点Oの高さ)、√2 h(円弧の半径)"
+        ],
+        [
+          "途中式",
+          "同じ高さへの水平到達距離は v2sin 90°/g=2h となります"
+        ],
+        [
+          "答え",
+          "2h"
+        ]
+      ],
+      "pinned_numbers": [
+        "45度（斜面・円弧の角度）",
+        "h（点A・点Oの高さ）",
+        "√2 h（円弧の半径）"
+      ],
+      "progressive": true
+    }
+  ]
+}

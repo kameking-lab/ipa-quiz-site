@@ -1,0 +1,331 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2025-annual-kiso-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016386.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016386.pdf"
+  },
+  "original": {
+    "prompt": "5階建てのビルがあり，各階は図のように①〜④の四部屋となっている。このビルの部屋をA〜Gの7人が借りている。ただし，一つの部屋を複数の人で借りることはないものとする。\n\nここで，A〜Gの借りている部屋について，次のことが分かっているとき，確実にいえるのはどれか。\n\nなお，入口側の部屋とは①，③のことをいい，奥側の部屋とは②，④のことをいう。また，すぐ上の階，上の階とは，例えば1階からみた場合，それぞれ，2階，2〜5階のことをいい，廊下を挟んで向かい合っている部屋とは，例えば①の部屋からみた場合，同じ階の③の部屋のことをいう。\n\n○ Aは入口側の一部屋のみを，Bは3階の奥側の二部屋のみを，Cは2階の全ての部屋のみを，それぞれ借りている。\n○ Dは奥側の一部屋のみを，Eは入口側の二部屋のみを，それぞれ借りている。\n○ Eの部屋は，二部屋ともFの部屋のすぐ上の階の部屋で，また，Dの部屋の上の階の部屋である。\n○ FはAの部屋と廊下を挟んで向かい合っている部屋のみを，GはDの部屋と壁を挟んで隣り合っている部屋のみを，それぞれ借りている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは，3階の部屋を借りている。"
+      },
+      {
+        "label_official": "2",
+        "text": "Eは，5階の部屋を借りている。"
+      },
+      {
+        "label_official": "3",
+        "text": "Fは，Dよりも2階上の階の部屋を借りている。"
+      },
+      {
+        "label_official": "4",
+        "text": "Gは，1階の入口側の部屋を借りている。"
+      },
+      {
+        "label_official": "5",
+        "text": "3階の部屋は，全て借りられている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ここで、A〜Gの借りている部屋について、次のことが分かっているとき、確実にいえるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建物の部屋と位置関係。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5階建てのビルがあり、各階は図のように1から4の四部屋となっている。このビルの部屋をA〜Gの7人が借りている。ただし、一つの部屋を複数の人で借りることはないものとする。ここで、A〜Gの借りている部屋について、次のことが分かっているとき、確実にいえるのはどれか。なお、入口側の部屋とは1、3のことをいい、奥側の部屋とは2、4のことをいう。また、すぐ上の階、上の階とは、例えば1階からみた場合、それぞれ、2階、2から5階のことをいい、廊下を挟んで向かい合っている部屋とは、例えば1の部屋からみた場合、同じ階の3の部屋のことをいう。Aは入口側の一部屋のみを、Bは3階の奥側の二部屋のみを、Cは2階の全ての部屋のみを、それぞれ借りている。Dは奥側の一部屋のみを、Eは入口側の二部屋のみを、それぞれ借りている。Eの部屋は、二部屋ともFの部屋のすぐ上の階の部屋で、また、Dの部屋の上の階の部屋である。FはAの部屋と廊下を挟んで向かい合っている部屋のみを、GはDの部屋と壁を挟んで隣り合っている部屋のみを、それぞれ借りている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "1階分を上から見た平面図です。中央の廊下の片側に1と2、反対側に3と4の部屋があります。階段と入口に近いのは1と3、廊下の奥にあるのは2と4です。1と2の間、3と4の間には壁があります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは、3階の部屋を借りている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Eは、5階の部屋を借りている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Fは、Dよりも2階上の階の部屋を借りている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Gは、1階の入口側の部屋を借りている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3階の部屋は、全て借りられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ここで、A〜Gの借りている部屋について、次のことが分かっているとき、確実にいえるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。Gは、1階の入口側の部屋を借りているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「Gは、1階の入口側の部屋を借りている」という内容でした。Dは奥側でEより下にいる。2階はC、3階の奥側はBが使う。Dを4階に置くと、5階のEの直下の4階でAとFが入口側を占め、Gの部屋を置けない。よってDは1階で、壁の反対側のGも1階の入口側。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Aは、3階の部屋を借りている」という内容でした。AとFは入口側の向かい合う部屋を使う。Eが4階ならA、Fは3階だが、Eが5階ならA、Fは4階となり、Aの階は確定しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Eは、5階の部屋を借りている」という内容でした。Eは入口側の二部屋、Fはその直下でAと向かい合う部屋を使う。Eが4階、AとFが3階という配置もできるので、5階に限定できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「Fは、Dよりも2階上の階の部屋を借りている」という内容でした。Dの奥側の部屋は、2階はC、3階はBが使い、4階以上ではEより下に置けない。Dは1階だがFは3階又は4階で、階の差は確定しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「3階の部屋は、全て借りられている」という内容でした。Eが5階、A、Fが4階なら、3階にあるのはBの奥側二部屋だけでよい。入口側二部屋が空く配置が可能なので、全室使用とはいえない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、Dは奥側でEより下にいる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aは，3階の部屋を借りている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Eは，5階の部屋を借りている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Fは，Dよりも2階上の階の部屋を借りている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Gは，1階の入口側の部屋を借りている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3階の部屋は，全て借りられている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/rodo-kijun-kantokukan/2025-q13-1.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1〜4",
+      "meaning": "数値の範囲",
+      "reading": "1から4"
+    },
+    {
+      "literal": "2〜5",
+      "meaning": "数値の範囲",
+      "reading": "2から5"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "建物の部屋と位置関係",
+      "rows": [
+        [
+          "選ぶ記述",
+          "Gは,1階の入口側の部屋を借りている"
+        ],
+        [
+          "判断の理由",
+          "Dは奥側でEより下にいる"
+        ]
+      ]
+    }
+  ]
+}

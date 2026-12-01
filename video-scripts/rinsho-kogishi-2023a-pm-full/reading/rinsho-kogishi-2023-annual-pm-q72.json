@@ -1,0 +1,291 @@
+{
+  "question_id": "rinsho-kogishi-2023-annual-pm-q72",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/37pm.pdf#page=27",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/37ans.pdf#page=1"
+  },
+  "original": {
+    "prompt": "V-A ECMO について正しいのはどれか。\nａ．灌流量の増加によって左室後負荷が軽減される。\nｂ．脱血不良が発生すると脱血回路内圧は上昇する。\nｃ．ガス交換膜に結露が発生した場合には人工肺の緊急交換を要する。\nｄ．遠心ポンプ駆動停止時には鉗子で回路を遮断する。\nｅ．人工肺に血栓による部分閉塞が発生すると人工肺前の回路内圧が上昇する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "V-A ECMOについて正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。V-A ECMO。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "V-A ECMOについて正しいのはどれか。aの記述、灌流量の増加によって左室後負荷が軽減される。bの記述、脱血不良が発生すると脱血回路内圧は上昇する。cの記述、ガス交換膜に結露が発生した場合には人工肺の緊急交換を要する。dの記述、遠心ポンプ駆動停止時には鉗子で回路を遮断する。eの記述、人工肺に血栓による部分閉塞が発生すると人工肺前の回路内圧が上昇する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、b。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、c。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、d。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "V-A ECMOについて正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。d、eです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「d、e」という内容でした。dはポンプ停止時の逆流を防ぐ対応で、eは人工肺の抵抗上昇による手前側の圧上昇です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「a、b」という内容でした。aの末梢送血は流量が増すと左室後負荷が増えうる。bの脱血不良では一般に脱血側の陰圧が強くなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「a、e」という内容でした。eは正しいが、aは循環補助の流量と左室後負荷の関係が逆です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「b、c」という内容でした。bは圧の変化が逆です。cも結露だけで人工肺を緊急交換するとは限らない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「c、d」という内容でした。dは正しい。cは結露と膜の性能低下を評価せず緊急交換と決めているため誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "dはポンプ停止時の逆流を防ぐ対応で、eは人工肺の抵抗上昇による手前側の圧上昇です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a.",
+      "meaning": "記述ラベル",
+      "reading": "aの記述、"
+    },
+    {
+      "literal": "b.",
+      "meaning": "記述ラベル",
+      "reading": "bの記述、"
+    },
+    {
+      "literal": "c.",
+      "meaning": "記述ラベル",
+      "reading": "cの記述、"
+    },
+    {
+      "literal": "d.",
+      "meaning": "記述ラベル",
+      "reading": "dの記述、"
+    },
+    {
+      "literal": "e.",
+      "meaning": "記述ラベル",
+      "reading": "eの記述、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "V-A ECMO",
+      "rows": [
+        [
+          "選ぶ記述",
+          "d、e"
+        ],
+        [
+          "判断の理由",
+          "dはポンプ停止時の逆流を防ぐ対応で、eは人工肺の抵抗上昇による手前側の圧上昇です"
+        ]
+      ]
+    }
+  ]
+}

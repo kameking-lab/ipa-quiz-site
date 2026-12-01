@@ -1,0 +1,268 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-pm-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "6 cm 離れた2 点A、B にそれぞれQ［C］、4Q［C］の正の点電荷がある。\n3 個目の点電荷を線分AB 上に置くとき、これに働く力がつりあうA からの距離［cm］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.0"
+      },
+      {
+        "label_official": "2",
+        "text": "1.2"
+      },
+      {
+        "label_official": "3",
+        "text": "1.5"
+      },
+      {
+        "label_official": "4",
+        "text": "2.0"
+      },
+      {
+        "label_official": "5",
+        "text": "3.0"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "3個目の点電荷を線分AB上に置くとき、これに働く力がつりあうAからの距離、cm、はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "6センチメートル離れた2点A、BにそれぞれQ、C、4Q、C、の正の点電荷がある。3個目の点電荷を線分AB上に置くとき、これに働く力がつりあうAからの距離、cm、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3個目の点電荷を線分AB上に置くとき、これに働く力がつりあうAからの距離、cm、はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2.0です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2.0」という内容でした。条件は、6センチメートル、3個です。正解です。xイコール2センチメートルでは、Aからの力はQ割る4、Bからの力は4Q割る16イコールQ割る4となり、つりあいます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正解です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[C]",
+      "meaning": "記号で指定された項目",
+      "reading": "、C、"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "[cm]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、cm、"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "6 cm、3 個"
+        ],
+        [
+          "途中式",
+          "x = 2 cm では、Aからの力は Q/4、Bからの力は 4Q/16 = Q/4 となり、つりあいます"
+        ],
+        [
+          "途中式",
+          "Q/x2 = 4Q/(6−x)2 を整理すると (6−x)2 = 4x2 となり、6−x = 2x、つまり x = 2 cm です"
+        ],
+        [
+          "答え",
+          "2.0"
+        ]
+      ],
+      "pinned_numbers": [
+        "6 cm",
+        "3 個"
+      ],
+      "progressive": true
+    }
+  ]
+}

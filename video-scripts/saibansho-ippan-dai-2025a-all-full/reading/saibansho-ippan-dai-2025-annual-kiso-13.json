@@ -1,0 +1,266 @@
+{
+  "question_id": "saibansho-ippan-dai-2025-annual-kiso-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14mondai/01-XYC-14kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14seitou/XYC-14kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "ある暗号によると、「太陽」は「夏春冬　夏夏夏　冬秋」「バラ」は「夏春秋　冬冬　夏春冬　夏夏」で表されるという。\nでは「冬夏　夏　夏夏春　秋春」に最も関係がある言葉は次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "教科"
+      },
+      {
+        "label_official": "2",
+        "text": "野球"
+      },
+      {
+        "label_official": "3",
+        "text": "料理"
+      },
+      {
+        "label_official": "4",
+        "text": "電車"
+      },
+      {
+        "label_official": "5",
+        "text": "都市"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "では「冬夏夏夏夏春秋春」に最も関係がある言葉は次のうちどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ある暗号。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある暗号によると、「太陽」は「夏春冬夏夏夏冬秋」「バラ」は「夏春秋冬冬夏春冬夏夏」で表されるという。では「冬夏夏夏夏春秋春」に最も関係がある言葉は次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。教科。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。野球。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。料理。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電車。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。都市。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "では「冬夏夏夏夏春秋春」に最も関係がある言葉は次のうちどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。教科です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「教科」という内容でした。SUNとROSEの文字の順番を春イコール0、夏イコール1、秋イコール2、冬イコール3の四進数で表した暗号です。与えられた文字列は13、1、20、8、すなわちMATHとなり、数学は教科に当たります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「野球」という内容でした。冬夏、夏、夏夏春、秋春を四進数で読むとMATHになり、野球を意味するBASEBALLとは一致しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「料理」という内容でした。SUNのSが夏春冬イコール19に対応します。同様に読むとMATHとなるため、料理とは結び付かない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「電車」という内容でした。ROSEのOは冬冬イコール15、Eは夏夏イコール5と対応します。同じ規則で与えられた文字列を読むとMATHになり、電車を表す語ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「都市」という内容でした。秋春は四進数の20で十進数の8、すなわちHです。残りを合わせてもMATHとなり、都市の意味にはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "SUNとROSEの文字の順番を春イコール0、夏イコール1、秋イコール2、冬イコール3の四進数で表した暗号です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "教科",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "野球",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "料理",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "電車",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "都市",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

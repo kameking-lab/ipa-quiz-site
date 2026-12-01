@@ -1,0 +1,283 @@
+{
+  "question_id": "saibansho-ippan-dai-2024-annual-kiso-10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13mondai/01-XYC-13kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13seitou/XYC-13kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "ある大学の就職活動について調べたところ、「Ａ社を受けた学生は、Ｃ社を受けなかった」「Ｂ社を受けた学生は、Ｄ社は受けたがＥ社は受けなかった」ということがわかった。\nその後、２つの情報が追加されたことにより、「Ａ社を受けた学生とＢ社を受けた学生は同じ集団であった」ことがわかった。追加された２つの情報の組合せとして正しいものはどれか。\nア　Ａ社を受けた学生は、Ｄ社を受けた。\nイ　Ａ社を受けなかった学生は、Ｅ社を受けた。\nウ　Ｅ社を受けた学生は、Ａ社は受けなかった。\nエ　Ｂ社を受けなかった学生は、Ｃ社を受けた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アとイ"
+      },
+      {
+        "label_official": "2",
+        "text": "アとウ"
+      },
+      {
+        "label_official": "3",
+        "text": "アとエ"
+      },
+      {
+        "label_official": "4",
+        "text": "イとエ"
+      },
+      {
+        "label_official": "5",
+        "text": "ウとエ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "追加された2つの情報の組合せとして正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ある大学の就職活動。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある大学の就職活動について調べたところ、「A社を受けた学生は、C社を受けなかった」「B社を受けた学生は、D社は受けたがE社は受けなかった」ということがわかった。その後、2つの情報が追加されたことにより、「A社を受けた学生とB社を受けた学生は同じ集団であった」ことがわかった。追加された2つの情報の組合せとして正しいものはどれか。アの記述、A社を受けた学生は、D社を受けた。イの記述、A社を受けなかった学生は、E社を受けた。ウの記述、E社を受けた学生は、A社は受けなかった。エの記述、B社を受けなかった学生は、C社を受けた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アとイ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アとウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アとエ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イとエ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ウとエ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "追加された2つの情報の組合せとして正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。イとエです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「イとエ」という内容でした。対偶は、条件と結論を入れ替え、両方を否定した文です。エの対偶は「C社を受けなければB社を受けた」であり、元のA社の条件と合わせてA社からB社が導ける。イの対偶は「E社を受けなければA社を受けた」であり、元のB社の条件と合わせて逆向きも導ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「アとイ」という内容でした。アではA社の受験者がD社を受けたとしか分からず、B社も受けたとは限らない。イを加えても、B社を受けた人がA社を受けたという方向しか導けない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「アとウ」という内容でした。ア、ウを足しても、A社の受験者がD社を受けてE社を受けないことまでしか分からない。D社を受けE社を受けない人の全員がB社を受けたとはいえない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「アとエ」という内容でした。エの対偶と元の情報からA社を受けた人はB社も受けたと分かるが、アを加えてもB社からA社への逆向きは導けない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ウとエ」という内容でした。エからA社を受けた人はB社を受けたと分かります。一方、ウの対偶はA社を受けた人はE社を受けなかったという条件にすぎず、B社からA社は導けない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、エの対偶は「C社を受けなければB社を受けた」であり、元のA社の条件と合わせてA社からB社が導ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アとイ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アとウ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アとエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "イとエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ウとエ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "記述ラベル",
+      "reading": "アの記述、"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "記述ラベル",
+      "reading": "イの記述、"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "記述ラベル",
+      "reading": "ウの記述、"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "記述ラベル",
+      "reading": "エの記述、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "ある大学の就職活動",
+      "rows": [
+        [
+          "対偶",
+          "条件と結論を入れ替え、両方を否定した文"
+        ]
+      ]
+    }
+  ]
+}

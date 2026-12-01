@@ -1,0 +1,281 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-pm-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38pm.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "トリアージ・タッグの色で救急処置の優先度が高い順に左から並んでいるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "緑 > 黄 > 赤 > 黒"
+      },
+      {
+        "label_official": "2",
+        "text": "赤 > 黒 > 黄 > 緑"
+      },
+      {
+        "label_official": "3",
+        "text": "赤 > 黄 > 緑 > 黒"
+      },
+      {
+        "label_official": "4",
+        "text": "黒 > 緑 > 黄 > 赤"
+      },
+      {
+        "label_official": "5",
+        "text": "黒 > 赤 > 黄 > 緑"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "トリアージ、タッグの色で救急処置の優先度が高い順に左から並んでいるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。救急処置の優先順位。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トリアージ、タッグの色で救急処置の優先度が高い順に左から並んでいるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。緑、黄、赤、黒の順。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。赤、黒、黄、緑の順。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。赤、黄、緑、黒の順。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。黒、緑、黄、赤の順。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。黒、赤、黄、緑の順。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トリアージ、タッグの色で救急処置の優先度が高い順に左から並んでいるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。赤、黄、緑、黒の順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「赤、黄、緑、黒の順」という内容でした。赤、黄、緑、黒の順であり、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「緑、黄、赤、黒の順」という内容でした。緑が最優先になっており、順序が逆なので誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「赤、黒、黄、緑の順」という内容でした。黒を赤の次に置いているが、黒は最も優先度が低いので誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「黒、緑、黄、赤の順」という内容でした。最優先の赤が最後にあり、順序が逆なので誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「黒、赤、黄、緑の順」という内容でした。黒が最優先になっているので誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、赤、黄、緑、黒の順であり、正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "緑 > 黄 > 赤 > 黒",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "赤 > 黒 > 黄 > 緑",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "赤 > 黄 > 緑 > 黒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "黒 > 緑 > 黄 > 赤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "黒 > 赤 > 黄 > 緑",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "救急処置の優先順位",
+      "rows": [
+        [
+          "選ぶ記述",
+          "赤 > 黄 > 緑 > 黒"
+        ],
+        [
+          "判断の理由",
+          "赤、黄、緑、黒の順であり、正しい"
+        ]
+      ]
+    }
+  ]
+}

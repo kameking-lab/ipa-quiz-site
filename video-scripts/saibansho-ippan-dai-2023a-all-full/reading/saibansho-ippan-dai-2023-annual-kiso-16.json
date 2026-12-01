@@ -1,0 +1,282 @@
+{
+  "question_id": "saibansho-ippan-dai-2023-annual-kiso-16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12mondai/01-XYC-12kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2023/saisi/XYC-12seitou/XYC-12kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃの３人がじゃんけんをしたら、１回目はあいこになり、２回目は１人だけが勝った。各人は次のように発言した。\nＡ「Ｂは１回目も２回目もグーを出した。」\nＢ「Ｃは１回目にチョキを出し、２回目にグーを出した。」\nＣ「Ａは１回目にグーを出し、２回目にパーを出した。」２回目に勝った者だけが１回目についても２回目についても本当のことを言い、それ以外の者は常にウソを言っているとすると、確実にいえるのは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは１回目にグー、２回目にパーを出した。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂは１回目にチョキ、２回目にパーを出した。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃは１回目にチョキ、２回目にグーを出した。"
+      },
+      {
+        "label_official": "4",
+        "text": "１回目は３人とも違う手を出した。"
+      },
+      {
+        "label_official": "5",
+        "text": "２回目はＡとＣが同じ手を出した。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "じゃんけんの勝敗と発言について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。じゃんけんの勝敗と発言。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A、B、Cの3人がじゃんけんをしたら、1回目はあいこになり、2回目は1人だけが勝った。各人は次のように発言した。A「Bは1回目も2回目もグーを出した。」。B「Cは1回目にチョキを出し、2回目にグーを出した。」。C「Aは1回目にグーを出し、2回目にパーを出した。」2回目に勝った者だけが1回目についても2回目についても本当のことを言い、それ以外の者は常にウソを言っているとすると、確実にいえるのは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは1回目にグー、2回目にパーを出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bは1回目にチョキ、2回目にパーを出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Cは1回目にチョキ、2回目にグーを出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1回目は3人とも違う手を出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2回目はAとCが同じ手を出した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "じゃんけんの勝敗と発言について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Bは1回目にチョキ、2回目にパーを出したです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Bは1回目にチョキ、2回目にパーを出した」という内容でした。2回目の勝者を1人ずつ仮定し、本当の発言と勝敗が両方成り立つかを確かめます。Cが勝つ場合、1回目はAがグー、Bがチョキ、Cがパーです。2回目はAとBがパーで、Cがチョキです。Bが勝つ場合、1回目は全員がチョキです。2回目はAとCがグー、Bがパーです。Aが勝つ場合は条件を満たせません。成り立つ2通りとも、Bはチョキからパーです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Aは1回目にグー、2回目にパーを出した」という内容でした。条件を満たす一例では、1回目は全員がチョキ、2回目はAとCがグーでBがパーです。この例のAはグー、パーの順ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「Cは1回目にチョキ、2回目にグーを出した」という内容でした。Cの発言が正しい場合、Cは2回目にチョキでAとBのパーに勝つ。Cが2回目にグーを出したとは限らない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1回目は3人とも違う手を出した」という内容でした。1回目が全員チョキでも、2回目をA、Cがグー、Bがパーとすれば、勝者Bの発言のみが二つとも正しくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2回目はAとCが同じ手を出した」という内容でした。AとBがパー、CがチョキでCが勝つ場合も成立します。このときAとCは別の手です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "成り立つ2通りを比べると、Bの手はチョキ、パーの順で共通です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは１回目にグー、２回目にパーを出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂは１回目にチョキ、２回目にパーを出した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは１回目にチョキ、２回目にグーを出した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１回目は３人とも違う手を出した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "２回目はＡとＣが同じ手を出した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "成り立つ2通りの手",
+      "rows": [
+        [
+          "Cが勝つ",
+          "1回目 グー・チョキ・パー ／ 2回目 パー・パー・チョキ"
+        ],
+        [
+          "Bが勝つ",
+          "1回目 全員チョキ ／ 2回目 グー・パー・グー"
+        ]
+      ],
+      "caption": "各回とも A・B・C の順",
+      "after_segment": "s10"
+    }
+  ]
+}

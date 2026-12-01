@@ -1,0 +1,323 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2023-senmon-a-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900036048.pdf#page=35",
+    "answer_url": "https://www.jinji.go.jp/content/900036048.pdf#page=50",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "図の式で示す45度線分析について、完全雇用所得が200のとき、デフレギャップと政府支出の追加後の財政収支はどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10のデフレギャップ、財政収支は均衡"
+      },
+      {
+        "label_official": "2",
+        "text": "10のデフレギャップ、10の赤字"
+      },
+      {
+        "label_official": "3",
+        "text": "20のデフレギャップ、財政収支は均衡"
+      },
+      {
+        "label_official": "4",
+        "text": "20のデフレギャップ、10の赤字"
+      },
+      {
+        "label_official": "5",
+        "text": "20のデフレギャップ、20の赤字"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "これに関する記述として最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。完全雇用時の総需要と財政。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "45度線分析の枠組みで考える。ある国のマクロ経済が次のように示されている。Yは国民所得、Cは消費、Iは投資、Gは政府支出、Xは輸出、Mは輸入、Tは税収である。また、この経済の完全雇用国民所得は200である。これに関する記述として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "Yは、C、I、G、Xを足し、Mを引いた値です。Cは、YからTを引いた値の0.8倍に30を足した値です。Iは20、Gは20、TはYの0.1倍、Xは30です。MはYの0.12倍に30を足した値です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10のデフレギャップ、財政収支は均衡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10のデフレギャップ、10の赤字。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20のデフレギャップ、財政収支は均衡。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20のデフレギャップ、10の赤字。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。20のデフレギャップ、20の赤字。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これに関する記述として最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。10のデフレギャップ、10の赤字です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「10のデフレギャップ、10の赤字」という内容でした。条件は、200、完全雇用所得、政府支出20、投資20、輸出30、税率0.1、消費の係数0.8、輸入の係数0.12です。完全雇用所得200で各式を計算します。税収は20、消費は174、輸入は54です。消費174に投資20、政府支出20、輸出30を足し、輸入54を引くと190です。200に10足りないので、政府支出を10増やします。すると支出30、税収20で、財政は10の赤字です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10のデフレギャップ、財政収支は均衡」という内容でした。完全雇用所得200で総需要は190となります。政府支出を10増やすと支出30、税収20なので財政収支は均衡しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「20のデフレギャップ、財政収支は均衡」という内容でした。デフレギャップは、完全雇用所得で評価した生産と総需要の差10です。必要な政府支出増加後の財政収支は均衡しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「20のデフレギャップ、10の赤字」という内容でした。追加支出後の赤字が10となる点は正しい。完全雇用所得200で総需要が190なので、デフレギャップは10です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「20のデフレギャップ、20の赤字」という内容でした。完全雇用所得での税収は20で、必要な政府支出は30です。財政赤字とデフレギャップはいずれも10になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "完全雇用所得200で各式を計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10のデフレギャップ、財政収支は均衡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "10のデフレギャップ、10の赤字",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20のデフレギャップ、財政収支は均衡",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20のデフレギャップ、10の赤字",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "20のデフレギャップ、20の赤字",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "formula",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/rodo-kijun-kantokukan/2023/a34-1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "完全雇用に必要な支出",
+      "rows": [
+        [
+          "総需要",
+          "174 + 20 + 20 + 30 − 54 ＝ 190"
+        ],
+        [
+          "不足分",
+          "200 − 190 ＝ 10"
+        ],
+        [
+          "財政赤字",
+          "支出30 − 税収20 ＝ 10"
+        ]
+      ],
+      "pinned_numbers": [
+        "所得200",
+        "支出20",
+        "税率0.1"
+      ],
+      "progressive": true,
+      "after_segment": "s12"
+    }
+  ]
+}

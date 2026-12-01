@@ -1,0 +1,318 @@
+{
+  "question_id": "saibansho-ippan-dai-2025-annual-kiso-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14mondai/01-XYC-14kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14seitou/XYC-14kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "次のⅠ、Ⅱのルールにしたがって、10 段の石段を上ることにする。\nⅠ…石段の上り方は１段ずつ上る方法と２段ずつ上る方法（１段とばし）の２種類がある。ただし、１段とばしを３回以上連続して行うことはないものとする。\nⅡ…６段目の石段は必ず踏むものとする。\nこのとき 10 段を上る方法は何通りあるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "55 通り"
+      },
+      {
+        "label_official": "2",
+        "text": "56 通り"
+      },
+      {
+        "label_official": "3",
+        "text": "57 通り"
+      },
+      {
+        "label_official": "4",
+        "text": "58 通り"
+      },
+      {
+        "label_official": "5",
+        "text": "59 通り"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "このとき10段を上る方法は何通りあるか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。数的推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のI、IIのルールにしたがって、10段の石段を上ることにする。Iの記述、..石段の上り方は1段ずつ上る方法と2段ずつ上る方法、1段とばし、の2種類がある。ただし、1段とばしを3回以上連続して行うことはないものとする。II、6段目の石段は必ず踏むものとする。このとき10段を上る方法は何通りあるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。55通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。56通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。57通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。58通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。59通り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき10段を上る方法は何通りあるか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。55通りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「55通り」という内容でした。条件は、3回です。6段目までに末尾の2段上りが0、1、2回連続する進み方はそれぞれ8、3、1通りです。その先4段の許容される進み方は各5、4、3通りなので、8かける5プラス3かける4プラス1かける3イコール55通りになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「56通り」という内容でした。末尾で2段上りが1回続いていると、残り4段を2、2で上ることはできない。したがって、末尾の状態を無視して全て加えると過大になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「57通り」という内容でした。6段目までの最後が2段上り2回連続なら、次は1段上がる必要があります。その条件を使うと続きは3通りに限られる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「58通り」という内容でした。6段目を踏んでも、その前後をまたいで2段上りが3回続く場合は除く必要があります。末尾の連続回数を使って数えると55通りになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「59通り」という内容でした。6段目までを末尾の2段上りの回数で分けると8、3、1通りで、残りの選択肢はそれぞれ5、4、3通りです。合計は59ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "6段目までに末尾の2段上りが0、1、2回連続する進み方はそれぞれ8、3、1通りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "55 通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "56 通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "57 通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "58 通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "59 通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I.",
+      "meaning": "記述ラベル",
+      "reading": "Iの記述、"
+    },
+    {
+      "literal": "...",
+      "meaning": "省略記号",
+      "reading": "、"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "3 回"
+        ],
+        [
+          "途中式",
+          "その先4段の許容される進み方は各5・4・3通りなので、8×5+3×4+1×3=55通りになる"
+        ],
+        [
+          "答え",
+          "55 通り"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 回"
+      ],
+      "progressive": true
+    }
+  ]
+}

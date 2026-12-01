@@ -1,0 +1,304 @@
+{
+  "question_id": "saibansho-ippan-dai-2024-annual-kiso-12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13mondai/01-XYC-13kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13seitou/XYC-13kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃ、Ｄ、Ｅ、Ｆのプロ野球の球団の昨年と今年の順位について次のア～エのことがわかっている。\nア　ＡとＢはどちらも順位を１つ下げたが、ＢはＡよりも上位であった。\nイ　Ｃは順位を２つ、Ｄは順位を４つ上げた。\nウ　Ｅは昨年と同じ順位だった。\nエ　Ｆは最下位ではなかった。\n各球団は１位から６位のいずれかの順位が付いており、同順位の球団はなかったとすると、今年の順位として確実にいえるのは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは４位であった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂは３位であった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃは１位であった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｄは２位であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｅは６位であった。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。判断推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A、B、C、D、E、Fのプロ野球の球団の昨年と今年の順位について次のア~エのことがわかっている。アの記述、AとBはどちらも順位を1つ下げたが、BはAよりも上位であった。イの記述、Cは順位を2つ、Dは順位を4つ上げた。ウの記述、Eは昨年と同じ順位だった。エの記述、Fは最下位ではなかった。各球団は1位から6位のいずれかの順位が付いており、同順位の球団はなかったとすると、今年の順位として確実にいえるのは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aは4位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bは3位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Cは1位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Dは2位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。Eは6位であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Bは3位であったです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Bは3位であった」という内容でした。Dの昨年順位は5位か6位です。Cの2つ上昇とA、Bの1つ下降で重複を除いていくと、今年順位はA、B、C、D、E、Fの順に、4、3、2、1、6、5、か、6、3、1、2、4、5、となり、Bはどちらも3位です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Aは4位であった」という内容でした。Aが4位になる場合もあるが、昨年順位をA、B、C、D、E、Fの順に5、2、3、6、4、1とすると、条件を満たしAは今年6位になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「Cは1位であった」という内容でした。Dが昨年5位なら今年1位になる。Cが2位となる組合せも条件を満たす。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「Dは2位であった」という内容でした。Dは昨年6位なら今年2位になるが、昨年5位で今年1位の場合も条件に合う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「Eは6位であった」という内容でした。Dが昨年6位で今年2位だった場合、Eが4位のままという組合せも成立します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Dの昨年順位は5位か6位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは４位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂは３位であった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃは１位であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｄは２位であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｅは６位であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "記述ラベル",
+      "reading": "アの記述、"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "記述ラベル",
+      "reading": "イの記述、"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "記述ラベル",
+      "reading": "ウの記述、"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "記述ラベル",
+      "reading": "エの記述、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "判断推理",
+      "rows": [
+        [
+          "選ぶ記述",
+          "Bは3位であった"
+        ],
+        [
+          "判断の理由",
+          "Dの昨年順位は5位か6位です"
+        ]
+      ]
+    }
+  ]
+}

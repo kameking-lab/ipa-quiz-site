@@ -1,0 +1,284 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2024-senmon-b-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007531.pdf#page=31",
+    "answer_url": "https://www.jinji.go.jp/content/000007531.pdf#page=35",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "次の酸化還元反応のうち、下線を引いた原子の酸化数が反応の前後で最も大きく変化しているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2H₂S ＋ SO₂ → 3S ＋ 2H₂O（H₂SとSの硫黄）"
+      },
+      {
+        "label_official": "2",
+        "text": "4NH₃ ＋ 5O₂ → 4NO ＋ 6H₂O（窒素）"
+      },
+      {
+        "label_official": "3",
+        "text": "SO₂ ＋ I₂ ＋ 2H₂O → H₂SO₄ ＋ 2HI（硫黄）"
+      },
+      {
+        "label_official": "4",
+        "text": "MnO₂ ＋ 4HCl → MnCl₂ ＋ 2H₂O ＋ Cl₂（マンガン）"
+      },
+      {
+        "label_official": "5",
+        "text": "2Al ＋ 6HCl → 2AlCl₃ ＋ 3H₂（アルミニウム）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。専門B。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の酸化還元反応のうち、下線を引いた原子の酸化数が反応の前後で最も大きく変化しているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2H2SプラスSO2ならば3Sプラス2H2O、H2SとSの硫黄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4NH3プラス5O2ならば4NOプラス6H2O、窒素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。SO2プラスI2プラス2H2OならばH2SO4プラス2HI、硫黄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。MnO2プラス4HClならばMnCl2プラス2H2OプラスCl2、マンガン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2Alプラス6HClならば2AlCl3プラス3H2、アルミニウム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "専門Bについて、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。4NH3プラス5O2ならば4NOプラス6H2O、窒素です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「4NH3プラス5O2ならば4NOプラス6H2O、窒素」という内容でした。アンモニアのNはマイナス3、NOのNはプラス2です。変化の大きさ5が選択肢中で最も大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2H2SプラスSO2ならば3Sプラス2H2O、H2SとSの硫黄」という内容でした。下線の硫化水素中のSはマイナス2から単体の0へ変わる。変化の大きさは2です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「SO2プラスI2プラス2H2OならばH2SO4プラス2HI、硫黄」という内容でした。SO2のSはプラス4、硫酸のSはプラス6です。酸化数の変化は2です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「MnO2プラス4HClならばMnCl2プラス2H2OプラスCl2、マンガン」という内容でした。二酸化マンガンのMnはプラス4、塩化マンガン、II、ではプラス2なので、差の大きさは2です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2Alプラス6HClならば2AlCl3プラス3H2、アルミニウム」という内容でした。単体のAlは0、塩化アルミニウムではプラス3となります。変化の大きさは3です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アンモニアのNはマイナス3、NOのNはプラス2です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2H₂S ＋ SO₂ → 3S ＋ 2H₂O（H₂SとSの硫黄）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "4NH₃ ＋ 5O₂ → 4NO ＋ 6H₂O（窒素）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "SO₂ ＋ I₂ ＋ 2H₂O → H₂SO₄ ＋ 2HI（硫黄）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "MnO₂ ＋ 4HCl → MnCl₂ ＋ 2H₂O ＋ Cl₂（マンガン）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2Al ＋ 6HCl → 2AlCl₃ ＋ 3H₂（アルミニウム）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "向きを示す矢印",
+      "reading": "ならば"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    }
+  ]
+}

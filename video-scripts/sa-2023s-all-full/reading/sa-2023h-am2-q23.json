@@ -1,0 +1,220 @@
+{
+  "question_id": "sa-2023h-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "クラウドサービスに関係するデータのうち、クラウドサービス派生データに関する記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "あるクラウドサービスから別のクラウドサービスへ移行するときに、データの再入力が不要で、移行先でも活用されるデータ"
+      },
+      {
+        "label_official": "イ",
+        "text": "クラウドサービスの提供者の管理下にあり、データセンター全体の構成や、ストレージのリソース配分などのクラウドサービスの維持に使用するデータ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "利用者がクラウドサービスの公開インタフェースを使って入力したデータやサービスを実行して作成したデータ"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者がクラウドサービスを利用した時間や作業内容などが記録されたログデータ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "クラウドサービスに関係するデータのうち、クラウドサービス派生データに関する記述はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。システムアーキテクチャ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クラウドサービスに関係するデータのうち、クラウドサービス派生データに関する記述はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。あるクラウドサービスから別のクラウドサービスへ移行するときに、データの再入力が不要で、移行先でも活用されるデータ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クラウドサービスの提供者の管理下にあり、データセンター全体の構成や、ストレージのリソース配分などのクラウドサービスの維持に使用するデータ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。利用者がクラウドサービスの公開インタフェースを使って入力したデータやサービスを実行して作成したデータ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者がクラウドサービスを利用した時間や作業内容などが記録されたログデータ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クラウドサービスに関係するデータのうち、クラウドサービス派生データに関する記述はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者がクラウドサービスを利用した時間や作業内容などが記録されたログデータです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「利用者がクラウドサービスを利用した時間や作業内容などが記録されたログデータ」という内容でした。正しいです。利用時間や作業の履歴などは、利用者が直接入力する内容とは別にサービスの利用から生成されます。このようなログがクラウドサービス派生データの例です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「あるクラウドサービスから別のクラウドサービスへ移行するときに、データの再入力が不要で、移行先でも活用されるデータ」という内容でした。誤りです。別サービスへ移したときにもデータを利用できるという、データの可搬性に関する説明です。サービスの利用によって生成される派生データの分類とは異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「クラウドサービスの提供者の管理下にあり、データセンター全体の構成や、ストレージのリソース配分などのクラウドサービスの維持に使用するデータ」という内容でした。誤りです。データセンター構成や資源の配分などは、提供者がサービスを維持、管理するためのデータです。利用者の活動から記録される派生データとは区別します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「利用者がクラウドサービスの公開インタフェースを使って入力したデータやサービスを実行して作成したデータ」という内容でした。誤りです。利用者が入力した内容やサービスで作成した内容は、利用者側のデータに当たります。利用時間や操作履歴のように利用に伴って生成される派生データではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "あるクラウドサービスから別のクラウドサービスへ移行するときに、データの再入力が不要で、移行先でも活用されるデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドサービスの提供者の管理下にあり、データセンター全体の構成や、ストレージのリソース配分などのクラウドサービスの維持に使用するデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者がクラウドサービスの公開インタフェースを使って入力したデータやサービスを実行して作成したデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者がクラウドサービスを利用した時間や作業内容などが記録されたログデータ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

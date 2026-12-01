@@ -1,0 +1,312 @@
+{
+  "question_id": "saibansho-ippan-dai-2025-annual-kiso-20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14mondai/01-XYC-14kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2025/saisi/XYC-14seitou/XYC-14kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "電車の線路に沿った道を自転車に乗って時速 24km で走っている人がいる。電車は７分ごとに駅を出発し、自転車は９分ごとに電車に追い越される。電車は一定の速さで常に走っているとすると、電車の速さとして正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "時速 102km"
+      },
+      {
+        "label_official": "2",
+        "text": "時速 104km"
+      },
+      {
+        "label_official": "3",
+        "text": "時速 106km"
+      },
+      {
+        "label_official": "4",
+        "text": "時速 108km"
+      },
+      {
+        "label_official": "5",
+        "text": "時速 110km"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電車は一定の速さで常に走っているとすると、電車の速さとして正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。電車と自転車の速さ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電車の線路に沿った道を自転車に乗って時速24キロメートルで走っている人がいる。電車は7分ごとに駅を出発し、自転車は9分ごとに電車に追い越される。電車は一定の速さで常に走っているとすると、電車の速さとして正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。時速102キロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。時速104キロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。時速106キロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。時速108キロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。時速110キロメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電車は一定の速さで常に走っているとすると、電車の速さとして正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。時速108キロメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「時速108キロメートル」という内容でした。条件は、24キロメートル毎時、自転車の速さ、7分、電車の出発間隔、9分、追い越し間隔です。電車の時速をVとします。7分の間に電車が進む距離が、前後の電車の間隔です。追い越しまでの9分間で、電車と自転車の差の距離がこの間隔と同じになります。両方の時間を分でそろえると、7かけるVと、9かける、Vひく24が等しくなります。式を整理するとVの2倍は216なので、時速108キロメートルです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「時速102キロメートル」という内容でした。時速102キロメートルと仮定すると、9分間の相対移動は11.7キロメートルで、電車が7分で走る11.9キロメートルに届かない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「時速104キロメートル」という内容でした。同じ方向に走るので相対速度は80キロメートル毎時です。9分で12キロメートル縮まるが、時速104キロメートルの列車どうしの間隔とは一致しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「時速106キロメートル」という内容でした。時速vとすると、列車の間隔は7v割る60、9分間で自転車との間隔が縮む距離は9、v引く24、割る60となります。vイコール106では両辺が一致しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「時速110キロメートル」という内容でした。時速110キロメートルなら7分ぶんの車間距離より、9分ぶんの相対移動距離の方が長いので、追越し間隔は9分より短くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電車の時速をVとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "時速 102km",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "時速 104km",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "時速 106km",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "時速 108km",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "時速 110km",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "km/h",
+      "meaning": "単位",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電車の間隔を2通りで表す",
+      "rows": [
+        [
+          "電車どうしの間隔",
+          "7v / 60 km"
+        ],
+        [
+          "9分間に縮む間隔",
+          "9(v − 24) / 60 km"
+        ],
+        [
+          "両方が等しい",
+          "v ＝ 108 km/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "24 km/h",
+        "7分",
+        "9分"
+      ],
+      "progressive": true,
+      "after_segment": "s10"
+    }
+  ]
+}

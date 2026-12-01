@@ -1,0 +1,390 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2025-annual-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016386.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016386.pdf"
+  },
+  "original": {
+    "prompt": "表は，ある国の0〜100歳の人口を示したものである。これから確実にいえることとして最も妥当なのはどれか。\n\nなお，表中の割合（％）は，男女計，男性，女性のそれぞれの総人口に占める，それぞれの年齢層の人口の割合を示し，例えば，男性の65歳以上の人口の欄の8.8は，男性の0歳以上の人口に占める，男性の65歳以上の人口の割合（％，小数点第2位四捨五入）を示している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "70歳以上の男性の人口は，15万人未満である。"
+      },
+      {
+        "label_official": "2",
+        "text": "65歳以上の人口における男女の人口差は，40万人未満である。"
+      },
+      {
+        "label_official": "3",
+        "text": "75歳以上の女性の人口は，65歳以上70歳未満の女性の人口の6割未満である。"
+      },
+      {
+        "label_official": "4",
+        "text": "65歳未満の人口は，男性より女性の方が多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "65歳以上70歳未満の男性の人口が，0歳以上の男性の人口に占める割合は，5％以上である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "これから確実にいえることとして最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。人口統計の割合と男女差。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある国の0から100歳の人口を示したものである。これから確実にいえることとして最も妥当なのはどれか。なお、表中の割合、%、は、男女計、男性、女性のそれぞれの総人口に占める、それぞれの年齢層の人口の割合を示し、例えば、男性の65歳以上の人口の欄の8.8は、男性の0歳以上の人口に占める、男性の65歳以上の人口の割合、%、小数点第2位四捨五入、を示している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "表を、0歳以上、65歳以上、70歳以上、75歳以上の順で読みます。年齢は最高100歳までです。男女計の人口は、1401万人、148万人、97万人、59万人です。男女計の割合は、100.0、10.6、6.9、4.2パーセントです。男性では、100.0、8.8、5.5、3.2パーセント。女性では、100.0、12.4、8.4、5.3パーセントです。女性100人当たりの男性の人数は、99人、70人、64人、59人です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。70歳以上の男性の人口は、15万人未満である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。65歳以上の人口における男女の人口差は、40万人未満である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。75歳以上の女性の人口は、65歳以上70歳未満の女性の人口の6割未満である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。65歳未満の人口は、男性より女性の方が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。65歳以上70歳未満の男性の人口が、0歳以上の男性の人口に占める割合は、5パーセント以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これから確実にいえることとして最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。65歳以上の人口における男女の人口差は、40万人未満であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「65歳以上の人口における男女の人口差は、40万人未満である」という内容でした。条件は、148万人、65歳以上の合計、女性100人に対して男性70人、40万人、比較の基準です。65歳以上では、女性100人に対して男性70人です。合わせて170人なら、男女の差は30人です。全体の148万人に、170分の30をかけます。差は約26万人です。40万人未満という条件に合います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「70歳以上の男性の人口は、15万人未満である」という内容でした。70歳以上は97万人で性比64。男性は97かける64割る、100プラス64、はおよそ37.9万人となり、15万人未満ではない。割合5.5パーセントの分母は男性総人口である点にも注意します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「75歳以上の女性の人口は、65歳以上70歳未満の女性の人口の6割未満である」という内容でした。75歳以上の女性は59かける159分の100はおよそ37.1万人。65から69歳の女性は148かける170分の100から97かける164分の100はおよそ27.9万人なので、その6割未満にはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「65歳未満の人口は、男性より女性の方が多い」という内容でした。全人口の性比99と65歳以上の性比70を用いると、65歳未満は男性約636万人、女性約617万人となります。女性の方が多いという結論は逆。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「65歳以上70歳未満の男性の人口が、0歳以上の男性の人口に占める割合は、5パーセント以上である」という内容でした。同じ男性総人口を分母とする割合なので、65から69歳は8.8から5.5イコール3.3パーセント。小数点の丸めを考慮しても5パーセント以上にはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "65歳以上では、女性100人に対して男性70人です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "70歳以上の男性の人口は，15万人未満である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "65歳以上の人口における男女の人口差は，40万人未満である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "75歳以上の女性の人口は，65歳以上70歳未満の女性の人口の6割未満である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "65歳未満の人口は，男性より女性の方が多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "65歳以上70歳未満の男性の人口が，0歳以上の男性の人口に占める割合は，5％以上である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/rodo-kijun-kantokukan/2025-q22-1.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0〜100",
+      "meaning": "数値の範囲",
+      "reading": "0から100"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "≒",
+      "meaning": "近似",
+      "reading": "はおよそ"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "100/159",
+      "meaning": "分数",
+      "reading": "159分の100"
+    },
+    {
+      "literal": "100/170",
+      "meaning": "分数",
+      "reading": "170分の100"
+    },
+    {
+      "literal": "100/164",
+      "meaning": "分数",
+      "reading": "164分の100"
+    },
+    {
+      "literal": "65〜69",
+      "meaning": "数値の範囲",
+      "reading": "65から69"
+    },
+    {
+      "literal": "100−97",
+      "meaning": "数値の範囲",
+      "reading": "100から97"
+    },
+    {
+      "literal": "8.8−5.5",
+      "meaning": "数値の範囲",
+      "reading": "8.8から5.5"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "65歳以上の男女の人数差",
+      "rows": [
+        [
+          "女性と男性の人数比",
+          "100対70"
+        ],
+        [
+          "170人当たりの人数差",
+          "100 − 70 ＝ 30人"
+        ],
+        [
+          "148万人に換算",
+          "148万人 × 30/170 ≈ 26万人"
+        ]
+      ],
+      "pinned_numbers": [
+        "148万人",
+        "100対70"
+      ],
+      "progressive": true,
+      "after_segment": "s12"
+    }
+  ]
+}

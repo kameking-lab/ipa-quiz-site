@@ -1,0 +1,257 @@
+{
+  "question_id": "sa-2024h-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき,採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。\n\n[条件]\n・新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。\n・需要が拡大する確率は70%であって、需要が縮小する確率は30%である。\n・新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。\n・既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。\n・他の条件は考慮しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "既存システムの改修, 46"
+      },
+      {
+        "label_official": "イ",
+        "text": "既存システムの改修, 96"
+      },
+      {
+        "label_official": "ウ",
+        "text": "新規システムの開発, 41"
+      },
+      {
+        "label_official": "エ",
+        "text": "新規システムの開発, 130"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "投資案の期待金額価値について、適切ものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。投資案の期待金額価値。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき、採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。条件、新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。需要が拡大する確率は70パーセントであって、需要が縮小する確率は30パーセントである。新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。他の条件は考慮しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。既存システムの改修、46。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。既存システムの改修、96。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。新規システムの開発、41。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。新規システムの開発、130。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "投資案の期待金額価値について、適切ものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。既存システムの改修、46です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「既存システムの改修、46」という内容でした。条件は、70パーセント、需要拡大、30パーセント、需要縮小、100億円、新規の投資、50億円、改修の投資、180億円と50億円、新規の収入、120億円と40億円、改修の収入です。期待金額は、起こる確率に応じた収入の平均から、投資額を引いた値です。新規開発の収入は180の7割と50の3割を足して141億円です。投資の100億円を引いて41億円です。改修の収入は120の7割と40の3割を足して96億円です。投資の50億円を引いて46億円です。46億円の改修を選びます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「既存システムの改修、96」という内容でした。96億円は改修案で見込む平均収入です。投資額50億円を引きます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「新規システムの開発、41」という内容でした。新規開発の41億円は計算に合います。改修の46億円のほうが高いので、新規開発は採用しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「新規システムの開発、130」という内容でした。新規開発は需要の増減ごとに収入に確率をかけて足し、100億円の投資を引くので41億円です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "期待金額は、起こる確率に応じた収入の平均から、投資額を引いた値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "既存システムの改修, 46",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "既存システムの改修, 96",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "新規システムの開発, 41",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "新規システムの開発, 130",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "[条件]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、条件、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "期待金額価値を2案で比較",
+      "rows": [
+        [
+          "新規開発",
+          "180 × 0.7 + 50 × 0.3 − 100 ＝ 41億円"
+        ],
+        [
+          "既存改修",
+          "120 × 0.7 + 40 × 0.3 − 50 ＝ 46億円"
+        ]
+      ],
+      "pinned_numbers": [
+        "70%・30%",
+        "投資100億円・50億円",
+        "収入180・50億円／120・40億円"
+      ],
+      "progressive": true,
+      "after_segment": "s09"
+    }
+  ]
+}

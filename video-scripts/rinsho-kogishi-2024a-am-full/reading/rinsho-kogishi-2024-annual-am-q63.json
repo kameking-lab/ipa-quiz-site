@@ -1,0 +1,310 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q63",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf#page=25",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "e^{-at} をラプラス変換したものはどれか。\nただし、s はラプラス変数である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "s + a"
+      },
+      {
+        "label_official": "2",
+        "text": "as"
+      },
+      {
+        "label_official": "3",
+        "text": "s/a"
+      },
+      {
+        "label_official": "4",
+        "text": "a/(s + 1)"
+      },
+      {
+        "label_official": "5",
+        "text": "1/(s + a)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "eを、括弧の中のマイナスat乗をラプラス変換したものはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "eを、括弧の中のマイナスat乗をラプラス変換したものはどれか。ただし、sはラプラス変数である。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。sプラスa。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。as。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。s割るa。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。a割る、sプラス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1割る、sプラスa。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "eを、括弧の中のマイナスat乗をラプラス変換したものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。1割る、sプラスaです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1割る、sプラスa」という内容でした。定義に従って積分すると1割る、sプラスa、になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「sプラスa」という内容でした。sプラスaは多項式で、指数関数のラプラス変換にはなりません。1割る、sプラスa、の分母にあたる部分だけです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「as」という内容でした。asは微分の係数に似た形ですが、eを、括弧の中のマイナスat乗の変換結果ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「s割るa」という内容でした。s割るaはeを、括弧の中のマイナスat乗の変換結果ではありません。cos型の変換s割る、sの2乗プラスωの二乗、とも別の式です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「a割る、sプラス1」という内容でした。分子がa、分母がsプラス1となっており、aと1が入れ替わっています。正しくは1割る、sプラスa、です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "定義に従って積分すると1割る、sプラスa、になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "s + a",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "as",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "s/a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "a/(s + 1)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1/(s + a)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "^{-at}",
+      "meaning": "括弧内全体を指数とする累乗",
+      "reading": "を、括弧の中の-at乗"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き数字は指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "²",
+      "meaning": "二乗",
+      "reading": "の二乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "臨床工学技士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "1/(s + a)"
+        ],
+        [
+          "判断の理由",
+          "定義に従って積分すると1割る、sプラスa、になります"
+        ]
+      ]
+    }
+  ]
+}

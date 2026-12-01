@@ -1,0 +1,212 @@
+{
+  "question_id": "sa-2024h-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "日本のIT セキュリティ評価及び認証制度(JISEC) に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IT 製品のうち、利用者ガイダンス、管理者ガイダンスを除いた部分だけが評価用提供物件である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ハードウェア,ファームウェア,システムは制度の対象外であり、ソフトウェアだけが対象である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイアウォールのように、セキュリティ機能に特化した IT 製品だけが制度の対象である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "保護するべき資産、対抗すべき脅威、適用すべき環境が具体化できる IT 製品だけが制度の対象である。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "日本のITセキュリティ評価及び認証制度、JISEC、に関する記述のうち、適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。品質管理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本のITセキュリティ評価及び認証制度、JISEC、に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。IT製品のうち、利用者ガイダンス、管理者ガイダンスを除いた部分だけが評価用提供物件である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ハードウェア、ファームウェア、システムは制度の対象外であり、ソフトウェアだけが対象である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ファイアウォールのように、セキュリティ機能に特化したIT製品だけが制度の対象である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。保護するべき資産、対抗すべき脅威、適用すべき環境が具体化できるIT製品だけが制度の対象である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本のITセキュリティ評価及び認証制度、JISEC、に関する記述のうち、適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。保護するべき資産、対抗すべき脅威、適用すべき環境が具体化できるIT製品だけが制度の対象であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「保護するべき資産、対抗すべき脅威、適用すべき環境が具体化できるIT製品だけが制度の対象である」という内容でした。正しいです。何を守り、どの脅威へ対抗し、どんな環境で使うかを具体化して評価します。製品の種類だけでなく、評価の前提や対象範囲を明確にすることが要点です。出題当時のJISECに基づく説明です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「IT製品のうち、利用者ガイダンス、管理者ガイダンスを除いた部分だけが評価用提供物件である」という内容でした。誤りです。利用者や管理者向けのガイダンスも、安全に製品を使うための評価に関係します。プログラム部分だけを対象にして文書を一律に除外する説明は違います。出題当時のJISECに基づく説明です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ハードウェア、ファームウェア、システムは制度の対象外であり、ソフトウェアだけが対象である」という内容でした。誤りです。ソフトウェアだけに対象を限定する制度ではありません。ハードウェアやファームウェアなども含め、具体的な評価対象とその範囲を定めます。出題当時のJISECに基づく説明です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ファイアウォールのように、セキュリティ機能に特化したIT製品だけが制度の対象である」という内容でした。誤りです。セキュリティ専用製品だけに対象を限定する点が誤りです。一般的なIT製品でも、評価するセキュリティ機能や利用環境を具体化して扱います。出題当時のJISECに基づく説明です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IT 製品のうち、利用者ガイダンス、管理者ガイダンスを除いた部分だけが評価用提供物件である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ハードウェア,ファームウェア,システムは制度の対象外であり、ソフトウェアだけが対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイアウォールのように、セキュリティ機能に特化した IT 製品だけが制度の対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "保護するべき資産、対抗すべき脅威、適用すべき環境が具体化できる IT 製品だけが制度の対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ]
+}

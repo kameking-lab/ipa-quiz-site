@@ -1,0 +1,270 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Daniels らの徒手筋力テスト（段階2 ）の検査と検査肢位の組合せで正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肩甲骨挙上 ― 腹臥位"
+      },
+      {
+        "label_official": "2",
+        "text": "肩屈曲 ― 座　位"
+      },
+      {
+        "label_official": "3",
+        "text": "肘伸展 ― 側臥位"
+      },
+      {
+        "label_official": "4",
+        "text": "股外転 ― 背臥位"
+      },
+      {
+        "label_official": "5",
+        "text": "膝伸展 ― 腹臥位"
+      }
+    ],
+    "answer_official_label": "1・4",
+    "answer_official_labels": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "徒手筋力テストについて、正しいものはどれですか。2つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。徒手筋力テスト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "Danielsらの徒手筋力テスト、段階2 、の検査と検査肢位の組合せで正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肩甲骨挙上―腹臥位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肩屈曲―座位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。肘伸展―側臥位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。股外転―背臥位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。膝伸展―腹臥位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "徒手筋力テストについて、正しいものはどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[4]"
+      ],
+      "say": "正解は、1番の肩甲骨挙上―腹臥位、4番の股外転―背臥位です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1・4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「肩甲骨挙上―腹臥位」という内容でした。徒手筋力テストは、検査者の手などを使って筋力を段階で評価する検査です。肩甲骨挙上の段階2をみる肢位として、腹臥位が該当します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「股外転―背臥位」という内容でした。背臥位では股外転を支持面に沿って行い、重力の影響を除いて評価します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「肩屈曲―座位」という内容でした。肩屈曲を座位で行うと、上肢の重さに抗して動く条件になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「肘伸展―側臥位」という内容でした。本問で肘伸展の段階2をみる検査肢位との対応は正しくない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「膝伸展―腹臥位」という内容でした。腹臥位での膝伸展を段階2の標準的な検査の組合せとして選ばない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肩甲骨挙上の段階2をみる肢位として、腹臥位が該当します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "肩甲骨挙上 ― 腹臥位",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肩屈曲 ― 座　位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "肘伸展 ― 側臥位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "股外転 ― 背臥位",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "膝伸展 ― 腹臥位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "徒手筋力テスト",
+      "rows": [
+        [
+          "徒手筋力テスト",
+          "検査者の手などを使って筋力を段階で評価する検査"
+        ]
+      ]
+    }
+  ]
+}

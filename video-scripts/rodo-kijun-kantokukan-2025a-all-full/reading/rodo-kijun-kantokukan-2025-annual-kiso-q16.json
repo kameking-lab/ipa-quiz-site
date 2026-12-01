@@ -1,0 +1,324 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2025-annual-kiso-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016386.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016386.pdf"
+  },
+  "original": {
+    "prompt": "光の三原色は，赤，緑，青から成り，赤と緑，緑と青，赤と青の2色が混ざるとそれぞれ，イエロー，シアン，マゼンタになり，赤，緑，青の3色が混ざると白になる。また，赤，緑，青の3色全てがないと黒になる。表は，これらの関係を示したものである。\n\nいま，どの区画も光で着色されていない状態で，図のように①〜⑯の16区画を作り，この中から最初に3区画を選び，1区画ごとに赤，緑，青のいずれか1色のみをそれぞれ着色した。さらに，この着色した3区画に一部分でも接する区画全てに，その接する区画の色と同じ色を着色したところ，一部の区画は色が混ざり合った結果，16区画の中に，黒も含めて8色が現れた。\n\nここで，次の3区画の色が分かっているとき，確実にいえるのはどれか。\n\n○ ⑥は，最初に選んだ区画の一つで，赤に着色した。\n○ ⑫は，最初に選んだ区画の一つで，青に着色した。\n○ ⑨は，3色全てを着色した結果，白になった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "④の区画の色は，赤になった。"
+      },
+      {
+        "label_official": "2",
+        "text": "⑭の区画の色は，シアンになった。"
+      },
+      {
+        "label_official": "3",
+        "text": "イエローの色になった区画は，二つである。"
+      },
+      {
+        "label_official": "4",
+        "text": "黒の色になった区画は，三つである。"
+      },
+      {
+        "label_official": "5",
+        "text": "青の色になった区画は，五つである。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ここで、次の3区画の色が分かっているとき、確実にいえるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。3色の光が届く範囲。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光の三原色は、赤、緑、青から成り、赤と緑、緑と青、赤と青の2色が混ざるとそれぞれ、イエロー、シアン、マゼンタになり、赤、緑、青の3色が混ざると白になる。また、赤、緑、青の3色全てがないと黒になる。表は、これらの関係を示したものである。いま、どの区画も光で着色されていない状態で、図のように1から16の16区画を作り、この中から最初に3区画を選び、1区画ごとに赤、緑、青のいずれか1色のみをそれぞれ着色した。さらに、この着色した3区画に一部分でも接する区画全てに、その接する区画の色と同じ色を着色したところ、一部の区画は色が混ざり合った結果、16区画の中に、黒も含めて8色が現れた。ここで、次の3区画の色が分かっているとき、確実にいえるのはどれか。6は、最初に選んだ区画の一つで、赤に着色した。12は、最初に選んだ区画の一つで、青に着色した。9は、3色全てを着色した結果、白になった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": [
+        "figure[0]",
+        "figure[1]"
+      ],
+      "say": "表は光の組合せです。赤のみは赤、緑のみは緑、青のみは青、赤と緑ならイエロー、緑と青ならシアン、赤と青ならマゼンタです。3色すべてなら白、どれもなければ黒です。図は1から16までの番号が付いた、不規則な形の区画です。中央の9の区画は4、6、5、12、10、7の区画に辺を接しています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4の区画の色は、赤になった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14の区画の色は、シアンになった。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イエローの色になった区画は、二つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。黒の色になった区画は、三つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。青の色になった区画は、五つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ここで、次の3区画の色が分かっているとき、確実にいえるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。青の色になった区画は、五つであるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「青の色になった区画は、五つである」という内容でした。青だけが届く区画は1213141516の五つ。5は赤と青でマゼンタ、9は白、10は緑と青でシアンとなるので、青のみの数から除く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「4の区画の色は、赤になった」という内容でした。9を白にする緑の起点の候補は45710。8色が全て現れる条件まで満たすのは7を緑にした場合で、4には赤と緑が届きイエローになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「14の区画の色は、シアンになった」という内容でした。緑の起点は7に確定します。14は12から青を受けるが7には接していないため緑は届かず、シアンではなく青となります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「イエローの色になった区画は、二つである」という内容でした。緑の起点が7のとき、赤は14569、緑は23478910、青は59101213141516に届く。イエローは4だけの一つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「黒の色になった区画は、三つである」という内容でした。全ての光が届かないのは11だけなので、黒の区画は一つです。3色の起点だけでなく、それぞれに接する全区画を数える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、青だけが届く区画は1213141516の五つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "④の区画の色は，赤になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "⑭の区画の色は，シアンになった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イエローの色になった区画は，二つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "黒の色になった区画は，三つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "青の色になった区画は，五つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    },
+    {
+      "id": "figure[1]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/rodo-kijun-kantokukan/2025-q16-1.png"
+      ]
+    },
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "https://kakomon-ai.jp/questions/rodo-kijun-kantokukan/2025-q16-2.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1〜16",
+      "meaning": "数値の範囲",
+      "reading": "1から16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "3色の光が届く範囲",
+      "rows": [
+        [
+          "選ぶ記述",
+          "青の色になった区画は,5つである"
+        ],
+        [
+          "判断の理由",
+          "青だけが届く区画は1213141516の5つ"
+        ]
+      ]
+    }
+  ]
+}

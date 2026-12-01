@@ -1,0 +1,266 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-am-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "診療報酬の疾患別リハビリテーションで正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診療報酬は3 年に1 度改定される。"
+      },
+      {
+        "label_official": "2",
+        "text": "疾患別リハビリテーション料は療法士のみが算定できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "疾患別リハビリテーション料は15 分を1 単位で算定する。"
+      },
+      {
+        "label_official": "4",
+        "text": "リハビリテーション実施記録には実施時刻を正確に記載する。"
+      },
+      {
+        "label_official": "5",
+        "text": "疾患別リハビリテーション料には算定日数の上限が定められている。"
+      }
+    ],
+    "answer_official_label": "4・5",
+    "answer_official_labels": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "作業療法士について、正しいものはどれですか。2つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "診療報酬の疾患別リハビリテーションで正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診療報酬は3年に1度改定される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。疾患別リハビリテーション料は療法士のみが算定できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。疾患別リハビリテーション料は15分を1単位で算定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。リハビリテーション実施記録には実施時刻を正確に記載する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。疾患別リハビリテーション料には算定日数の上限が定められている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業療法士について、正しいものはどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[4]",
+        "choices[5]"
+      ],
+      "say": "正解は、4番のリハビリテーション実施記録には実施時刻を正確に記載する、5番の疾患別リハビリテーション料には算定日数の上限が定められているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4・5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「リハビリテーション実施記録には実施時刻を正確に記載する」という内容でした。実施時間の根拠となるため、実施時刻、開始、終了、を正確に記録します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「疾患別リハビリテーション料には算定日数の上限が定められている」という内容でした。疾患別に算定日数の上限が定められている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「診療報酬は3年に1度改定される」という内容でした。診療報酬は原則として2年に1度改定される、介護報酬は3年に1度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「疾患別リハビリテーション料は療法士のみが算定できる」という内容でした。疾患別リハビリテーション料は医療機関が施設基準を満たして算定するものです。療法士のみが算定できるという規定ではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「疾患別リハビリテーション料は15分を1単位で算定する」という内容でした。疾患別リハビリテーション料は20分を1単位として算定します。15分ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実施時間の根拠となるため、実施時刻、開始、終了、を正確に記録します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "診療報酬は3 年に1 度改定される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "疾患別リハビリテーション料は療法士のみが算定できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "疾患別リハビリテーション料は15 分を1 単位で算定する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リハビリテーション実施記録には実施時刻を正確に記載する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "疾患別リハビリテーション料には算定日数の上限が定められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

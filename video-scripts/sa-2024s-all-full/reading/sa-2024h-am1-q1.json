@@ -1,0 +1,281 @@
+{
+  "question_id": "sa-2024h-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ATM(現金自動預払機)が1台ずつ設置してある二つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間は M/M/1の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。\n\n[条件]\n(1) 統合後の平均サービス時間: Ts\n(2) 統合前のATMの利用率: 両支店ともρ\n(3) 統合後の利用者数: 統合前の両支店の利用者数の合計",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ρ/(1-ρ) × Ts"
+      },
+      {
+        "label_official": "イ",
+        "text": "ρ/(1-2ρ) × Ts"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2ρ/(1-ρ) × Ts"
+      },
+      {
+        "label_official": "エ",
+        "text": "2ρ/(1-2ρ) × Ts"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "統合後のATMの平均待ち時間を求める式はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ATM統合後の待ち時間。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ATM、現金自動預払機が1台ずつ設置してある2つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間はエム、エム、ワンの待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。条件1、統合後の平均サービス時間はTs。条件2、統合前のATMの利用率は両支店ともロー。条件3、統合後の利用者数は統合前の両支店の利用者数の合計。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ローを、1ひくローで割り、Tsをかける。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ローを、1ひくローの2倍で割り、Tsをかける。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ローの2倍を、1ひくローで割り、Tsをかける。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ローの2倍を、1ひくローの2倍で割り、Tsをかける。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "統合後のATMの平均待ち時間を求める式はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ローの2倍を、1ひくローの2倍で割り、Tsをかけるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ローの2倍を、1ひくローの2倍で割り、Tsをかける」という内容でした。条件は、2支店、統合後1台、ρ、各支店の利用率、Ts、平均サービス時間です。利用率は、ATMが使われている時間の割合です。1台で両方の支店の利用者を扱うので、利用率はローの2倍です。待つ時間は、利用率を空いている割合で割り、1人を処理する平均時間をかけます。空いている割合は1からローの2倍を引いた値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ローを、1ひくローで割り、Tsをかける」という内容でした。この式は統合前の利用率を使っています。統合後の負荷は2つの支店の分が合わさります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ローを、1ひくローの2倍で割り、Tsをかける」という内容でした。分母は統合後に合っていますが、分子の利用率が統合前のままです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ローの2倍を、1ひくローで割り、Tsをかける」という内容でした。分子は統合後に合っていますが、空いている割合も1から2倍の利用率を引いて計算します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利用率は、ATMが使われている時間の割合です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ρ/(1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ρ/(1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2ρ/(1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "2ρ/(1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "[条件]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、条件、"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    },
+    {
+      "literal": " × ",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "1-2",
+      "meaning": "数値の範囲",
+      "reading": "1から2"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "統合後の利用率から平均待ち時間を計算",
+      "rows": [
+        [
+          "利用率",
+          "ρ + ρ ＝ 2ρ"
+        ],
+        [
+          "空いている割合",
+          "1 − 2ρ"
+        ],
+        [
+          "平均待ち時間",
+          "2ρ ÷ (1 − 2ρ) × Ts"
+        ]
+      ],
+      "pinned_numbers": [
+        "2支店",
+        "1台",
+        "ρ",
+        "Ts"
+      ],
+      "progressive": true,
+      "after_segment": "s09"
+    }
+  ]
+}

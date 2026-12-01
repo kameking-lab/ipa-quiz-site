@@ -1,0 +1,317 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2024-senmon-b-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007531.pdf#page=25",
+    "answer_url": "https://www.jinji.go.jp/content/000007531.pdf#page=35",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "原子核の崩壊に関する次の記述の㋐〜㋓に当てはまるものの組合せとして最も妥当なのはどれか。\n\n「放射性物質の崩壊過程の一つであるα崩壊によって㋐の原子核が放出されるため、質量数は㋑減少し、陽子の数（原子番号）が㋒減少する。原子核の崩壊によって原子核数が最初の数の半分になるまでの時間を半減期という。¹³¹Iの半減期は8.03日なので、¹³¹Iが最初の数の1/16になるのは、およそ㋓日後である。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水素           2    1   16"
+      },
+      {
+        "label_official": "2",
+        "text": "水素           2    1   32"
+      },
+      {
+        "label_official": "3",
+        "text": "水素           4    2   64"
+      },
+      {
+        "label_official": "4",
+        "text": "ヘリウム         4    2   32"
+      },
+      {
+        "label_official": "5",
+        "text": "ヘリウム         4    4   64"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "原子核の崩壊と半減期について、最も妥当ものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。原子核の崩壊と半減期。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "原子核の崩壊に関する次の記述の空欄アから空欄エに当てはまるものの組合せとして最も妥当なのはどれか。放射性物質の崩壊過程の一つであるアルファ崩壊によって、空欄アの原子核が放出されるため、質量数は空欄イ減少し、陽子の数、原子番号が空欄ウ減少する。原子核の崩壊によって原子核数が最初の半分になるまでの時間を半減期という。ヨウ素131の半減期は8.03日なので、最初の数の16分の1になるのは、およそ空欄エ日後である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アは水素、イは2、ウは1、エは16。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アは水素、イは2、ウは1、エは32。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アは水素、イは4、ウは2、エは64。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アはヘリウム、イは4、ウは2、エは32。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アはヘリウム、イは4、ウは4、エは64。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原子核の崩壊と半減期について、最も妥当ものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アはヘリウム、イは4、ウは2、エは32です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「アはヘリウム、イは4、ウは2、エは32」という内容でした。条件は、8.03日、半減期、最初の16分の1です。アルファ崩壊では、陽子2個と中性子2個がまとまったヘリウムの核が出ます。核をつくる粒は4個減り、そのうち陽子は2個です。半減期のたびに残る数が半分になります。16分の1は半分を4回かけた値です。8.03日を4倍して、およそ32日です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「アは水素、イは2、ウは1、エは16」という内容でした。アルファ粒子はヘリウムの原子核で、核子4個と陽子2個を持つ。水素の原子核ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「アは水素、イは2、ウは1、エは32」という内容でした。32日は合っているが、アルファ崩壊で放出されるのはヘリウム原子核です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「アは水素、イは4、ウは2、エは64」という内容でした。質量数4、陽子数2の変化は合うが、水素ではなくヘリウムです。16分の1になるには4半減期です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「アはヘリウム、イは4、ウは4、エは64」という内容でした。アルファ粒子の陽子は2個なので原子番号は2だけ減る。16分の1になるまでの時間も約32日です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アルファ崩壊では、陽子2個と中性子2個がまとまったヘリウムの核が出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水素           2    1   16",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水素           2    1   32",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水素           4    2   64",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ヘリウム         4    2   32",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ヘリウム         4    4   64",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/16",
+      "meaning": "分数",
+      "reading": "16分の1"
+    },
+    {
+      "literal": "³",
+      "meaning": "三乗",
+      "reading": "の三乗"
+    },
+    {
+      "literal": "α",
+      "meaning": "ギリシャ文字",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "8.03日(半減期)、最初の1/16"
+        ],
+        [
+          "途中式",
+          "1/16=(1/2)4なので、時間は8.03×4≒32日となります"
+        ],
+        [
+          "答え",
+          "ヘリウム         4    2   32"
+        ]
+      ],
+      "pinned_numbers": [
+        "8.03日（半減期）",
+        "最初の1/16"
+      ],
+      "progressive": true
+    }
+  ]
+}

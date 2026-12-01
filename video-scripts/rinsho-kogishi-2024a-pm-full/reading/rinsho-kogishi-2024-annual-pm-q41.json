@@ -1,0 +1,302 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-pm-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38pm.pdf#page=15",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "JIS T 0601‒1 によるME 機器の漏れ電流測定を実施した。SIP/SOP へ外部電圧を印加したときの患者漏れ電流で許容値を超えているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "B 形装着部の交流（NC）：50 μA"
+      },
+      {
+        "label_official": "2",
+        "text": "B 形装着部の直流（NC）：20 μA"
+      },
+      {
+        "label_official": "3",
+        "text": "BF 形装着部の交流（SFC）：100 μA"
+      },
+      {
+        "label_official": "4",
+        "text": "BF 形装着部の直流（NC）：10 μA"
+      },
+      {
+        "label_official": "5",
+        "text": "CF 形装着部の直流（SFC）：40 μA"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "SIP割るSOPへ外部電圧を印加したときの患者漏れ電流で許容値を超えているのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。JIS T 0601‒1。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "JIS T 0601‒1によるME機器の漏れ電流測定を実施した。SIP割るSOPへ外部電圧を印加したときの患者漏れ電流で許容値を超えているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Bの記述、形装着部の交流、NC、50マイクロアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bの記述、形装着部の直流、NC、20マイクロアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。BF形装着部の交流、SFC、100マイクロアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。BF形装着部の直流、NC、10マイクロアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。CF形装着部の直流、SFC、40マイクロアンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SIP割るSOPへ外部電圧を印加したときの患者漏れ電流で許容値を超えているのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。Bの記述、形装着部の直流、NC、20マイクロアンペアです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Bの記述、形装着部の直流、NC、20マイクロアンペア」という内容でした。B形の直流、NC、の許容値は10マイクロアンペアです。20マイクロアンペアは超過しています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Bの記述、形装着部の交流、NC、50マイクロアンペア」という内容でした。B形の交流、NC、の許容値は100マイクロアンペアです。50マイクロアンペアは許容値以内で、超えていません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「BF形装着部の交流、SFC、100マイクロアンペア」という内容でした。BF形の交流、SFC、の許容値は500マイクロアンペアです。100マイクロアンペアは許容値以内です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「BF形装着部の直流、NC、10マイクロアンペア」という内容でした。BF形の直流、NC、の許容値は10マイクロアンペアです。10マイクロアンペアは許容値と同値で、超えていません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「CF形装着部の直流、SFC、40マイクロアンペア」という内容でした。CF形の直流、SFC、の許容値は50マイクロアンペアです。40マイクロアンペアは許容値以内です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "B形の直流、NC、の許容値は10マイクロアンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "B 形装着部の交流（NC）：50 μA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "B 形装着部の直流（NC）：20 μA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "BF 形装着部の交流（SFC）：100 μA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BF 形装着部の直流（NC）：10 μA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CF 形装着部の直流（SFC）：40 μA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "B ",
+      "meaning": "記述ラベル",
+      "reading": "Bの記述、"
+    },
+    {
+      "literal": "μA",
+      "meaning": "単位",
+      "reading": "マイクロアンペア"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "JIS T 0601‒1",
+      "rows": [
+        [
+          "選ぶ記述",
+          "B 形装着部の直流(NC):20 μA"
+        ],
+        [
+          "判断の理由",
+          "B形の直流、NC、の許容値は10マイクロアンペアです"
+        ]
+      ]
+    }
+  ]
+}

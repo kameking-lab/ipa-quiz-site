@@ -1,0 +1,282 @@
+{
+  "question_id": "saibansho-ippan-dai-2024-annual-kiso-16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13mondai/01-XYC-13kiso.pdf",
+    "answer_url": "https://www.courts.go.jp/saiyo/vc-files/saiyo/2024/saisi/XYC-13seitou/XYC-13kisoseitou.pdf"
+  },
+  "original": {
+    "prompt": "ある大学は５つの附属校（Ｐ高校、Ｑ高校、Ｒ中学校、Ｓ中学校、Ｔ幼稚園）を設置しており、Ａ、Ｂ、Ｃ、Ｄ、Ｅの５人は、Ｐ～Ｔの５つの異なる附属校で事務職員として働いている。今年度、人事異動が行われた結果、昨年度と同じ附属校に配属された者はなく、また、２人の間の入れ替わりもなかった。\n５人の異動に関して、以下のア～オのことがわかっているとき、昨年度の所属または今年度の配属先について、正しくいえるものはどれか。\nア　今年度Ｑ高校に配属された者が昨年度所属していた附属校に、今年度配属されたのはＡである。Ａが今年度配属されたのはＲ中学校ではない。\nイ　ある附属校に配属された者は、昨年度の人も今年度の人もゴルフが好きである。\n今年度その附属校に配属された者は、昨年度はＲ中学校に所属していた。\nウ　昨年度、ＤはＴ幼稚園に、ＥはＰ高校に所属していた。またＥが今年度配属されたのはＴ幼稚園ではない。\nエ　ＡもＢもゴルフは好きでない。\nオ　２年間続けて附属高校（Ｐ高校とＱ高校）に配属された者はいない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａの昨年度の所属はＰ高校である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂの昨年度の所属はＳ中学校である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃの今年度の配属先はＰ高校である。"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｄの今年度の配属先はＴ幼稚園である。"
+      },
+      {
+        "label_official": "5",
+        "text": "Ｅの今年度の配属先はＲ中学校である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。判断推理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある大学は5つの附属校、P高校、Q高校、R中学校、S中学校、T幼稚園、を設置しており、A、B、C、D、Eの5人は、P~Tの5つの異なる附属校で事務職員として働いている。今年度、人事異動が行われた結果、昨年度と同じ附属校に配属された者はなく、また、2人の間の入れ替わりもなかった。5人の異動に関して、以下のア~オのことがわかっているとき、昨年度の所属または今年度の配属先について、正しくいえるものはどれか。アの記述、今年度Q高校に配属された者が昨年度所属していた附属校に、今年度配属されたのはAである。Aが今年度配属されたのはR中学校ではない。イの記述、ある附属校に配属された者は、昨年度の人も今年度の人もゴルフが好きである。今年度その附属校に配属された者は、昨年度はR中学校に所属していた。ウの記述、昨年度、DはT幼稚園に、EはP高校に所属していた。またEが今年度配属されたのはT幼稚園ではない。エの記述、AもBもゴルフは好きでない。オの記述、2年間続けて附属高校、P高校とQ高校、に配属された者はいない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。Aの昨年度の所属はP高校である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Bの昨年度の所属はS中学校である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。Cの今年度の配属先はP高校である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Dの今年度の配属先はT幼稚園である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。Eの今年度の配属先はR中学校である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "判断推理について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。Cの今年度の配属先はP高校であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「Cの今年度の配属先はP高校である」という内容でした。昨年度Rにいて今年度ゴルフ好き同士となる学校へ移るのは、D、Eの昨年度の所属とA、Bの好みからCです。その行先はPかTだが、アと入れ替わり禁止、高校間移動禁止を満たす配置ではPに決まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「Aの昨年度の所属はP高校である」という内容でした。昨年度P高校にいたのはウによりEです。条件を全て当てはめるとAの昨年度の所属はS中学校になる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「Bの昨年度の所属はS中学校である」という内容でした。条件に合う昨年度のA、B、C、D、Eの所属順はS、Q、R、T、Pです。Bの所属はSではなくQです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「Dの今年度の配属先はT幼稚園である」という内容でした。Dは昨年度Tにいたので、全員が別の学校に移る条件から今年度もTということはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「Eの今年度の配属先はR中学校である」という内容でした。Eは昨年度P、今年度Sとなります。Rに配属されるのは昨年度QにいたBです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "昨年度Rにいて今年度ゴルフ好き同士となる学校へ移るのは、D、Eの昨年度の所属とA、Bの好みからCです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａの昨年度の所属はＰ高校である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂの昨年度の所属はＳ中学校である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ｃの今年度の配属先はＰ高校である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Ｄの今年度の配属先はＴ幼稚園である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Ｅの今年度の配属先はＲ中学校である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "記述ラベル",
+      "reading": "アの記述、"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "記述ラベル",
+      "reading": "イの記述、"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "記述ラベル",
+      "reading": "ウの記述、"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "記述ラベル",
+      "reading": "エの記述、"
+    },
+    {
+      "literal": "オ ",
+      "meaning": "記述ラベル",
+      "reading": "オの記述、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}
