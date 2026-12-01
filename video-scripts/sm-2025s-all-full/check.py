@@ -70,7 +70,9 @@ def main():
     held = {q['question_id']: q for q in manifest['held']}
     results = []
     for qid in expected['questionIds']:
-        failures, warnings = [], []
+        failures = []
+        warnings = [w['detail'] for w in manifest.get('original_reading_warnings', [])
+                    if w['question_id'] == qid]
         checks = dict.fromkeys(['required_fields', 'original_matches_source',
                                'source_refs_prompt_and_all_choices', 'no_raw_symbols_in_say',
                                'data_answer_label_match', 'official_answer_label_match',
