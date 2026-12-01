@@ -1,0 +1,174 @@
+{
+  "question_id": "tobi1-2024-early-gakka-a-018",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、建築工事用シート2類は、シートだけで落下物による危害防止を行うために使用されるものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "日本産業規格と建築工事用シート2類について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。建築工事用シート2類。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、建築工事用シート2類は、シートだけで落下物による危害防止を行うために使用されるものである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格と建築工事用シート2類について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、日本産業規格、ジス、によれば、建築工事用シート2類は、シートだけで落下物による危害防止を行うために使用されるものであるという内容でした。2類のシートだけで落下物の危害を防止できるという点が誤りです。シートの種別と、それ単独で備える性能を混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q18.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シートの種別と、それ単独で備える性能を混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格(JIS)によれば、建築工事用シート2類は、シートだけで落下物による危害防止を行うために使用されるものである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格(JIS)によれば、建築工事用シート2類は、シートだけで落下物による危害防止を行うために使用されるものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "英字、略語または変数の読み",
+      "reading": "ジス"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.07",
+        "q18.08"
+      ],
+      "kind": "compare",
+      "title": "建築工事用シート2類",
+      "rows": [
+        [
+          "記述は誤り",
+          "2類のシートだけで落下物の危害を防止できる、という点が誤りです"
+        ]
+      ],
+      "active": {
+        "q18.07": 0
+      }
+    }
+  ]
+}
