@@ -1,0 +1,248 @@
+{
+  "question_id": "kanken-4-2023-february-gakka-q56",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanken.or.jp/kanken/outline/data/outline_degree_example_4m.pdf",
+    "answer_url": "https://www.kanken.or.jp/kanken/outline/data/outline_degree_example_4k.pdf"
+  },
+  "original": {
+    "prompt": "次の熟語の成り立ちとして当てはまるものを一つ選んでください。\n遅速",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "同じような意味の漢字を重ねたもの（岩石）"
+      },
+      {
+        "label_official": "イ",
+        "text": "反対または対応の意味を表す字を重ねたもの（高低）"
+      },
+      {
+        "label_official": "ウ",
+        "text": "上の字が下の字を修飾しているもの（洋画）"
+      },
+      {
+        "label_official": "エ",
+        "text": "下の字が上の字の目的語・補語になっているもの（着席）"
+      },
+      {
+        "label_official": "オ",
+        "text": "上の字が下の字の意味を打ち消しているもの（非常）"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "次の熟語の成り立ちとして当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問56。熟語の組み立て。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の熟語の成り立ちとして当てはまるものを1つ選んでください。熟語は、遅速です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。同じような意味の漢字を重ねたもの。たとえば、岩石。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。反対または対応の意味を表す字を重ねたもの。たとえば、高低。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。上の字が下の字を修飾しているもの。たとえば、洋画。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。下の字が上の字の目的語・補語になっているもの。たとえば、着席。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。上の字が下の字の意味を打ち消しているもの。たとえば、非常。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の熟語の成り立ちとして当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。反対または対応の意味を表す字を重ねたもの。たとえば、高低。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、反対または対応の意味を表す字を重ねたもの。たとえば、高低という内容でした。「遅」はおそいこと、「速」ははやいことを表す。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "この熟語では、上と下の字が対照的な意味を表します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "同じような意味の漢字を重ねたもの（岩石）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "反対または対応の意味を表す字を重ねたもの（高低）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "上の字が下の字を修飾しているもの（洋画）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "下の字が上の字の目的語・補語になっているもの（着席）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "上の字が下の字の意味を打ち消しているもの（非常）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "オ",
+      "meaning": "公式選択肢のラベル",
+      "reading": "オ"
+    }
+  ],
+  "official_question_label": "（四）6",
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "11-summary"
+      ],
+      "kind": "term_list",
+      "title": "熟語の組み立て",
+      "rows": [
+        [
+          "熟語",
+          "遅速"
+        ],
+        [
+          "2字の関係",
+          "反対または対応"
+        ]
+      ]
+    }
+  ]
+}
