@@ -1,0 +1,221 @@
+{
+  "question_id": "insatsu2-2025-early-gakka-b-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B55-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B55-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "pHメータの読みに関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "7は、中性であることを示している。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "アルカリの最高値は、10である。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "酸の最高値は、0である。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "水素イオン濃度に対して、対数的に変化する。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "ペーハーメータの読みについて、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ペーハーメータ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ペーハーメータの読みに関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。7は、中性であることを示している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。アルカリの最高値は、10である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。酸の最高値は、0である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。水素イオン濃度に対して、対数的に変化する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ペーハーメータの読みについて、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はろ。アルカリの最高値は、10である、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ペーハーは10が上限ではなく、10を超えるアルカリ性もあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "い。本問のピーエイチの読み方では7が中性を表します。酸性側、アルカリ性側を判断する基準となる値です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "は。本問では0を強い酸性側の値として示しています。誤りとして選ぶのは、アルカリ性の上限を10とする記述です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "に。ペーハーは水素イオン濃度を対数で扱う尺度です。数値の差をそのまま濃度の差として読むものではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "アルカリの最高値、を10に限定する点が誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "7は、中性であることを示している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "アルカリの最高値は、10である。",
+      "error_span": "アルカリの最高値は、10である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "酸の最高値は、0である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "水素イオン濃度に対して、対数的に変化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "pH",
+      "meaning": "略語または関数",
+      "reading": "ペーハー"
+    },
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ]
+}

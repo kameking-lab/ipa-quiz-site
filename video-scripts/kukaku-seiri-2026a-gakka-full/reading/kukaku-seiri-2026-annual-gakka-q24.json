@@ -1,0 +1,192 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の算出式により評価が求められる画地形状として、適当なものは次のうちどれか。\n\nV＝R×（A/ℓ の修正奥行百分率）×修正係数×A\n＠＝V/A\n\nR＝路線価指数、A＝面積、ℓ＝間口長、V＝評価総指数、＠＝平方メートル当たり指数",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "台形地"
+      },
+      {
+        "label_official": "2",
+        "text": "袋地"
+      },
+      {
+        "label_official": "3",
+        "text": "三角地"
+      },
+      {
+        "label_official": "4",
+        "text": "不整形地"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "読み上げた算出式で評価する画地形状として、適当なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。画地形状と評価式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の算出式により評価が求められる画地形状として、適当なものは次のうちどれか。アールは路線価指数、エーは面積、エルは間口長、ブイは評価総指数、アットマークは平方メートル当たり指数です。ブイは、アールと、エーをエルで割った値に対する修正奥行百分率と、修正係数と、エーの積です。アットマークは、ブイをエーで割った値です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。台形地。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。袋地。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三角地。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。不整形地。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "読み上げた算出式で評価する画地形状として、適当なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。不整形地です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "面積を間口長で割って換算した奥行を用います。その奥行に対応する修正奥行百分率と、形状に応じた修正係数、面積を路線価指数に掛けて、評価総指数を求めます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "この式は、不整形地の評価に用いられます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "台形地",
+      "error_span": "台形地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "袋地",
+      "error_span": "袋地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三角地",
+      "error_span": "三角地",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "不整形地",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "面積を間口長で割って換算した奥行を用います。その奥行に対応する修正奥行百分率と、形状に応じた修正係数、面積を路線価指数に掛けて、評価総指数を求めます。",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf"
+    },
+    {
+      "claim": "面積を間口長で割って換算した奥行を用います。その奥行に対応する修正奥行百分率と、形状に応じた修正係数、面積を路線価指数に掛けて、評価総指数を求めます。",
+      "source": "https://www.city.fukuoka.lg.jp/jutaku-toshi/k_east/shisei/documents/kaigisiryou5.pdf"
+    }
+  ]
+}

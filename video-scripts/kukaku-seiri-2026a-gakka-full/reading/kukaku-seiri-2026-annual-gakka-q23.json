@@ -1,0 +1,222 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理事業の路線価係数に関する次の記述のうち、適当でないものはどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ガス、電気及び上下水道等の整備状況は、宅地係数を算出するための要素である。"
+      },
+      {
+        "label_official": "2",
+        "text": "接近係数の算出において、同一系統の鉄道駅や街区公園等で施設の影響が重複する場合であっ\nても、全ての影響を採用しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "街路係数は、宅地が接する道路のみによる利用価値・効用を表す係数である。"
+      },
+      {
+        "label_official": "4",
+        "text": "接近係数における対象施設との距離は、受益施設は沿道距離で、騒音及び悪臭等の受損施設は\n直線距離で測定することが望ましい。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "土地区画整理事業の路線価係数について、適当でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。路線価係数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業の路線価係数に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ガス、電気及び上下水道等の整備状況は、宅地係数を算出するための要素である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。接近係数の算出において、同一系統の鉄道駅や街区公園等で施設の影響が重複する場合であっても、全ての影響を採用しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。街路係数は、宅地が接する道路のみによる利用価値、効用を表す係数である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。接近係数における対象施設との距離は、受益施設は沿道距離で、騒音及び悪臭等の受損施設は直線距離で測定することが望ましい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業の路線価係数について、適当でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。接近係数の算出において、同一系統の鉄道駅や街区公園等で施設の影響が重複する場合であっても、全ての影響を採用しなければならない、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "同一系統の施設の便益等を重複して全て加えると、同じ効用を二重に評価することになる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。適当です。ガス、電気、上下水道などの供給処理施設の整備状況は宅地の利用のしやすさを左右するため、宅地係数の評価要素となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。適当です。街路係数は接する道路の幅員や系統などによる利用価値を表します。駅や公園等との位置関係を扱う接近係数とは区別する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。適当です。受益施設への利便は実際に到達する道のりで捉え、騒音、悪臭等は空間的な近さが影響するため、受損施設との距離は直線距離で測ることが望ましい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "影響が重なる施設は重複評価を避けて扱う。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ガス、電気及び上下水道等の整備状況は、宅地係数を算出するための要素である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "接近係数の算出において、同一系統の鉄道駅や街区公園等で施設の影響が重複する場合であっても、全ての影響を採用しなければならない。",
+      "error_span": "接近係数の算出において、同一系統の鉄道駅や街区公園等で施設の影響が重複する場合であっても、全ての影響を採用しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "街路係数は、宅地が接する道路のみによる利用価値・効用を表す係数である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "接近係数における対象施設との距離は、受益施設は沿道距離で、騒音及び悪臭等の受損施設は直線距離で測定することが望ましい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "同一系統の施設の便益等を重複して全て加えると、同じ効用を二重に評価することになる。影響が重なる施設は重複評価を避けて扱う。",
+      "source": "https://www.city.fukuoka.lg.jp/jutaku-toshi/k_east/shisei/documents/kaigisiryou5.pdf"
+    },
+    {
+      "claim": "同一系統の施設の便益等を重複して全て加えると、同じ効用を二重に評価することになる。影響が重なる施設は重複評価を避けて扱う。",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf"
+    }
+  ]
+}

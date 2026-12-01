@@ -1,0 +1,195 @@
+{
+  "question_id": "tobi2-2024-early-gakka-b-025",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B58-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": "2024-08-18"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。\n労働安全衛生法関係法令によれば、高所作業車の運転の業務として技能講習の修了が必要と定められているのは、作業床の高さが（　）m以上のものである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "3"
+      },
+      {
+        "label_official": "ロ",
+        "text": "6"
+      },
+      {
+        "label_official": "ハ",
+        "text": "10"
+      },
+      {
+        "label_official": "ニ",
+        "text": "15"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令で、高所作業車の運転技能講習が必要となる高さの基準を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。高所作業車の運転資格。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。労働安全衛生法関係法令によれば、高所作業車の運転の業務として技能講習の修了が必要と定められているのは、作業床の高さが空欄メートル以上のものである。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。6。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。10。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。15。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令で、高所作業車の運転技能講習が必要となる高さの基準を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はは。10です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "技能講習の修了を要する作業床高さの境界は3メートルではありません。ロは、その境界は6メートルではありません。ハは、この設問では作業床の高さ10メートル以上が技能講習の対象です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "ニは、15メートルでは、技能講習が必要となる境界を高く見積もっています。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": "6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": "15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(　)",
+      "meaning": "問題の空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベルの後の区切り",
+      "reading": "は、"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理事業の換地設計作業に関する以下の記述について、正誤の組合せとして適\n当なものは次のうちどれか。\n（イ）換地標準指数は、施行前の画地の平方メートル当たり指数に一般宅地の比例係数\n（比例率）を乗じたものである。\n（ロ）一般宅地の比例係数（比例率）は、施行前の画地及び換地を評価し、特別な取扱\nいをした宅地を除いた宅地について、施行後の総指数を施行前の総指数で除した\nものである。\n（イ）　　　（ロ）",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正    正"
+      },
+      {
+        "label_official": "2",
+        "text": "正    誤"
+      },
+      {
+        "label_official": "3",
+        "text": "誤    正"
+      },
+      {
+        "label_official": "4",
+        "text": "誤    誤"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "換地設計作業について、適当な正誤の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。換地設計の作業。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業の換地設計作業に関する以下の記述について、正誤の組合せとして適当なものは次のうちどれか。イ、換地標準指数は、施行前の画地の平方メートル当たり指数に一般宅地の比例係数。比例率、を乗じたものである。ロ、一般宅地の比例係数、比例率、は、施行前の画地及び換地を評価し、特別な取扱いをした宅地を除いた宅地について、施行後の総指数を施行前の総指数で除したものである。イ、ロ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述いは正しい、記述ろは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述いは正しい、記述ろは誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述いは誤り、記述ろは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述いは誤り、記述ろは誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換地設計作業について、適当な正誤の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。記述いは誤り、記述ろは正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "正しい組合せ。換地標準指数の基礎は従前画地の地積を含む総指数なので、イ、は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。組合せが誤り。イ、は誤り、ロ、は正しい。換地標準指数は従前画地の総指数を比例率で調整するもので、平方メートル当たり指数に比例率を乗じたものではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。組合せが誤り。イ、の単位面積当たり指数を使う部分は誤りだが、ロ、の施行後総指数を施行前総指数で除すという比例率の説明は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。組合せが誤り。イ、は誤りであるが、ロ、まで誤りとすることはできない。比例率の分子は施行後の一般宅地総指数、分母は施行前の一般宅地総指数です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "特別扱いを除いた一般宅地の施行後総指数、施行前総指数が比例率なので、ロ、は正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正    正",
+      "error_span": "正    正",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "正    誤",
+      "error_span": "正    誤",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "誤    正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "誤    誤",
+      "error_span": "誤    誤",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(イ)",
+      "meaning": "記述・空欄または位置のラベル",
+      "reading": "、イ、"
+    },
+    {
+      "literal": "(ロ)",
+      "meaning": "記述・空欄または位置のラベル",
+      "reading": "、ロ、"
+    },
+    {
+      "literal": "(",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正しい組合せ。換地標準指数の基礎は従前画地の地積を含む総指数なので（イ）は誤り。特別扱いを除いた一般宅地の施行後総指数／施行前総指数が比例率なので（ロ）は正しい。",
+      "source": "https://www.city.fukuoka.lg.jp/jutaku-toshi/k_east/shisei/documents/kaigisiryou5.pdf"
+    },
+    {
+      "claim": "正しい組合せ。換地標準指数の基礎は従前画地の地積を含む総指数なので（イ）は誤り。特別扱いを除いた一般宅地の施行後総指数／施行前総指数が比例率なので（ロ）は正しい。",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf"
+    }
+  ]
+}

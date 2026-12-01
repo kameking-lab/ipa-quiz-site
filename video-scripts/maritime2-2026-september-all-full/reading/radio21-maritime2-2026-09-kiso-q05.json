@@ -1,0 +1,294 @@
+{
+  "question_id": "radio21-maritime2-2026-09-kiso-q05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime2/2026-09/kaijyo-tu-2-kiso-kaito.pdf"
+  },
+  "original": {
+    "prompt": "抵抗R₁、R₂及びR₃の直流回路において、R₁に流れる電流I₁を表す式として、正しいものを番号から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "I1=I0/5"
+      },
+      {
+        "label_official": "2",
+        "text": "I1=2I0/5"
+      },
+      {
+        "label_official": "3",
+        "text": "I1=I0/3"
+      },
+      {
+        "label_official": "4",
+        "text": "I1=2I0/3"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "定電流源の分流について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。定電流源の分流。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "理想定電流源の電流アイ0が、並列につないだ三つの抵抗に分かれます。アール1は10オーム、アール2とアール3はそれぞれ40オームで、アイ1はアール1の枝に上から下へ流れます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗アール下付き1、アール下付き2及びアール下付き3の直流回路において、アール下付き1に流れる電流アイ下付き1を表す式として、正しいものを番号から選べ。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アイ1イコールアイ0割る5。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アイ1イコール2アイ0割る5。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイ1イコールアイ0割る3。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アイ1イコール2アイ0割る3。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定電流源の分流について、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アイ1イコール2アイ0割る3です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "40オーム二本の並列抵抗は20オームです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "この枝と10オームのアール1の両端には同じ電圧が掛かるため、アール1の電流は20オームの枝の2倍です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-choice-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。並列の電流は抵抗そのものの比ではなくコンダクタンスの比で分かれ、アール1枝には全電流の2割る3が流れる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-choice-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。アール2とアール3の合成は20オームで、10オームのアール1と並列。分流比は20割る括弧開き、10たす20、括弧閉じイコール2割る3なので2割る5ではありません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-choice-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。1割る3はアール2とアール3を合わせた枝の電流割合であり、アール1の割合ではありません。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "全電流を三等分したうちの二つ分が、アール1に流れます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "I1=I0/5",
+      "error_span": "I1=I0/5",
+      "reason_mode": "detailed",
+      "covered_by": "reason-choice-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "I1=2I0/5",
+      "error_span": "I1=2I0/5",
+      "reason_mode": "detailed",
+      "covered_by": "reason-choice-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "I1=I0/3",
+      "error_span": "I1=I0/3",
+      "reason_mode": "detailed",
+      "covered_by": "reason-choice-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "I1=2I0/3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "₁",
+      "meaning": "下付きの添字",
+      "reading": "下付き1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "下付きの添字",
+      "reading": "下付き2"
+    },
+    {
+      "literal": "₃",
+      "meaning": "下付きの添字",
+      "reading": "下付き3"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字または略記",
+      "reading": "アール"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字または略記",
+      "reading": "アイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、範囲または参照の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算、範囲または参照の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "(10+20)",
+      "meaning": "数式・単位・記号・書面参照の読み方",
+      "reading": "括弧開き、10+20、括弧閉じ"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値に付く単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算、範囲または参照の記号",
+      "reading": "たす"
+    }
+  ]
+}

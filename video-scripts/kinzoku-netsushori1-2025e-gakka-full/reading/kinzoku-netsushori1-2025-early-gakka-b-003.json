@@ -1,0 +1,199 @@
+{
+  "question_id": "kinzoku-netsushori1-2025-early-gakka-b-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B05-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B05-%E9%87%91%E5%B1%9E%E7%86%B1%E5%87%A6%E7%90%86%EF%BC%88%E4%B8%80%E8%88%AC%E7%86%B1%E5%87%A6%E7%90%86%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "S45CにおけるMs点の温度として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "約250℃"
+      },
+      {
+        "label_official": "ロ",
+        "text": "約350℃"
+      },
+      {
+        "label_official": "ハ",
+        "text": "約450℃"
+      },
+      {
+        "label_official": "ニ",
+        "text": "約550℃"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "エス45シーにおけるエムエス点の温度として、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。マルテンサイト変態の開始温度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エス45シーにおけるエムエス点の温度として、最も適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。約250度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。約350度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。約450度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。約550度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エス45シーにおけるエムエス点の温度として、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はろ。約350度です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "この設問のエス45シーの代表値より低い温度です。ロは、エス45シーのエムエス点として、選択肢の中では約350度が最も適切です。ハは、この設問の代表値より高い温度です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "ニは、この設問の代表値から大きく高温側に離れています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "約250℃",
+      "error_span": "約250℃",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "約350℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "約450℃",
+      "error_span": "約450℃",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "約550℃",
+      "error_span": "約550℃",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S45C",
+      "meaning": "鋼材の種類記号",
+      "reading": "エス45シー"
+    },
+    {
+      "literal": "Ms",
+      "meaning": "英字または略記",
+      "reading": "エムエス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "数値に付く単位",
+      "reading": "度"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベルの後の区切り",
+      "reading": "は、"
+    }
+  ]
+}

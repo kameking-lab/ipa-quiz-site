@@ -1,0 +1,223 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理法に規定する宅地に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "国が所有する高速自動車国道の用に供している土地は、宅地である。"
+      },
+      {
+        "label_official": "2",
+        "text": "地方公共団体が所有する道路区域外にある都市計画駐車場の用に供している土地は、宅地であ\nる。"
+      },
+      {
+        "label_official": "3",
+        "text": "地方公共団体が個人から借りて道路の用に供している土地は、宅地である。"
+      },
+      {
+        "label_official": "4",
+        "text": "都市計画決定された駅前広場内にある鉄道会社所有地は、宅地である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "土地区画整理法に規定する宅地について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。法令上の宅地。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理法に規定する宅地に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。国が所有する高速自動車国道の用に供している土地は、宅地である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地方公共団体が所有する道路区域外にある都市計画駐車場の用に供している土地は、宅地である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地方公共団体が個人から借りて道路の用に供している土地は、宅地である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。都市計画決定された駅前広場内にある鉄道会社所有地は、宅地である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理法に規定する宅地について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。国が所有する高速自動車国道の用に供している土地は、宅地である、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "法上の宅地から除かれるのは、公共施設の用に供される国、地方公共団体の所有地です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。都市計画駐車場であっても道路区域外の駐車場は、ここでいう法定の公共施設には含まれない。地方公共団体所有というだけで宅地から除かれない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。道路として使われていても個人所有の借地であり、国、地方公共団体の所有地ではないため、法上の宅地として扱う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。駅前広場として都市計画決定されていても鉄道会社の所有地であるため、国、地方公共団体所有の公共施設用地という除外条件に該当しない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "国有の高速自動車国道用地は、この除外に該当する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "国が所有する高速自動車国道の用に供している土地は、宅地である。",
+      "error_span": "国が所有する高速自動車国道の用に供している土地は、宅地である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地方公共団体が所有する道路区域外にある都市計画駐車場の用に供している土地は、宅地である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地方公共団体が個人から借りて道路の用に供している土地は、宅地である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "都市計画決定された駅前広場内にある鉄道会社所有地は、宅地である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法上の宅地から除かれるのは、公共施設の用に供される国・地方公共団体の所有地です。国有の高速自動車国道用地は、この除外に該当する。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    },
+    {
+      "claim": "法上の宅地から除かれるのは、公共施設の用に供される国・地方公共団体の所有地です。国有の高速自動車国道用地は、この除外に該当する。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000047"
+    }
+  ]
+}

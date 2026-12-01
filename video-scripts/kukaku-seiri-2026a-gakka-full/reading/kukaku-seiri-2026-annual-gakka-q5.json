@@ -1,0 +1,223 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理事業の事業計画に関する次の記述のうち、適当でないものはどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "事業計画は、公共施設その他の施設又は土地区画整理事業に関する都市計画が定められている\n場合においては、その都市計画に適合して定めなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "設計図には、施行後における施行地区内の公共施設並びに鉄道、軌道、官公署、学校及び墓地\nの用に供する宅地の位置及び形状を表示しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "施行地区は、事業の施行を著しく困難にすると認められた場合を除き、都市計画において定め\nられている公共施設の用に供する土地を避けて定めてはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "事業施行期間は、事業計画の決定又は組合設立認可の公告の日から、換地処分の公告の日まで\nを予定して定めなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "土地区画整理事業の事業計画について、適当でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。事業計画の内容。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業の事業計画に関する次の記述のうち、適当でないものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。事業計画は、公共施設その他の施設又は土地区画整理事業に関する都市計画が定められている場合においては、その都市計画に適合して定めなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。設計図には、施行後における施行地区内の公共施設並びに鉄道、軌道、官公署、学校及び墓地の用に供する宅地の位置及び形状を表示しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。施行地区は、事業の施行を著しく困難にすると認められた場合を除き、都市計画において定められている公共施設の用に供する土地を避けて定めてはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事業施行期間は、事業計画の決定又は組合設立認可の公告の日から、換地処分の公告の日までを予定して定めなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業の事業計画について、適当でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。事業施行期間は、事業計画の決定又は組合設立認可の公告の日から、換地処分の公告の日までを予定して定めなければならない、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "事業施行期間には換地処分後の清算金の徴収交付なども含める。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。適当です。上位の都市計画で公共施設や土地区画整理事業が定められている場合、事業計画はその都市計画に適合しなければならない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。適当です。設計図は、整備後の公共施設と鉄道、学校、墓地等の主要な施設用宅地の位置及び形状を示します。土地利用と公共施設の配置を図面で明確にするためです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。適当です。都市計画で定めた公共施設用地を意図的に地区から外すと計画的整備に支障が生じるため、施行を著しく困難にする場合を除き避けて地区を設定しない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "終期は換地処分の公告日ではなく、事業の全てが終了する日を見込んで設定する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "事業計画は、公共施設その他の施設又は土地区画整理事業に関する都市計画が定められている場合においては、その都市計画に適合して定めなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "設計図には、施行後における施行地区内の公共施設並びに鉄道、軌道、官公署、学校及び墓地の用に供する宅地の位置及び形状を表示しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "施行地区は、事業の施行を著しく困難にすると認められた場合を除き、都市計画において定められている公共施設の用に供する土地を避けて定めてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "事業施行期間は、事業計画の決定又は組合設立認可の公告の日から、換地処分の公告の日までを予定して定めなければならない。",
+      "error_span": "事業施行期間は、事業計画の決定又は組合設立認可の公告の日から、換地処分の公告の日までを予定して定めなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "事業施行期間には換地処分後の清算金の徴収交付なども含める。終期は換地処分の公告日ではなく、事業の全てが終了する日を見込んで設定する。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    },
+    {
+      "claim": "事業施行期間には換地処分後の清算金の徴収交付なども含める。終期は換地処分の公告日ではなく、事業の全てが終了する日を見込んで設定する。",
+      "source": "https://laws.e-gov.go.jp/law/330M50004000005"
+    },
+    {
+      "claim": "事業施行期間には換地処分後の清算金の徴収交付なども含める。終期は換地処分の公告日ではなく、事業の全てが終了する日を見込んで設定する。",
+      "source": "https://www.mlit.go.jp/toshi/city/sigaiti/content/001740690.pdf"
+    }
+  ]
+}

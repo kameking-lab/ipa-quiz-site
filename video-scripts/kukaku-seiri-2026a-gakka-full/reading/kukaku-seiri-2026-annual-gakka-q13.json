@@ -1,0 +1,210 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "換地設計に関する次の記述のうち、正しいものはどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "区画整理会社が施行する事業における地積の決定方法は、規約に記載しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "組合施行では、施行者が処分する権限を有する建築物の一部及び建築物の存する土地の共有持\n分を定めるいわゆる立体換地を行うことはできない。"
+      },
+      {
+        "label_official": "3",
+        "text": "地方公共団体施行において、換地を市街地再開発事業区内に定める場合は、土地区画整理審議\n会の同意を得なければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "宅地の所有者が、宅地について換地を定めない旨の申出をした場合、換地計画において宅地の\n全部又は一部について換地不交付とすることができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "換地設計について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。換地設計の基本。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "換地設計に関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。区画整理会社が施行する事業における地積の決定方法は、規約に記載しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。組合施行では、施行者が処分する権限を有する建築物の一部及び建築物の存する土地の共有持分を定めるいわゆる立体換地を行うことはできない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地方公共団体施行において、換地を市街地再開発事業区内に定める場合は、土地区画整理審議会の同意を得なければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。宅地の所有者が、宅地について換地を定めない旨の申出をした場合、換地計画において宅地の全部又は一部について換地不交付とすることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換地設計について、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。宅地の所有者が、宅地について換地を定めない旨の申出をした場合、換地計画において宅地の全部又は一部について換地不交付とすることができる、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "所有者から換地を定めない旨の申出等がある場合、法第90条の条件に従って全部又は一部に換地を定めないことができる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。区画整理会社で地積決定方法を定める文書は規準です。共同の個人施行で用いる規約と、区画整理会社の規準を取り違えている。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。立体換地は地方公共団体施行だけに限られず、組合施行でも法第93条等の要件に従って行うことができる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。市街地再開発事業区への換地を定める場合、地方公共団体施行では審議会の意見を聴く。設問は意見聴取を同意と取り違えている。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "他の使用収益権者等がいる場合の同意要件も別途確認する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "区画整理会社が施行する事業における地積の決定方法は、規約に記載しなければならない。",
+      "error_span": "区画整理会社が施行する事業における地積の決定方法は、規約に記載しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "組合施行では、施行者が処分する権限を有する建築物の一部及び建築物の存する土地の共有持分を定めるいわゆる立体換地を行うことはできない。",
+      "error_span": "組合施行では、施行者が処分する権限を有する建築物の一部及び建築物の存する土地の共有持分を定めるいわゆる立体換地を行うことはできない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地方公共団体施行において、換地を市街地再開発事業区内に定める場合は、土地区画整理審議会の同意を得なければならない。",
+      "error_span": "地方公共団体施行において、換地を市街地再開発事業区内に定める場合は、土地区画整理審議会の同意を得なければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "宅地の所有者が、宅地について換地を定めない旨の申出をした場合、換地計画において宅地の全部又は一部について換地不交付とすることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "所有者から換地を定めない旨の申出等がある場合、法第90条の条件に従って全部又は一部に換地を定めないことができる。他の使用収益権者等がいる場合の同意要件も別途確認する。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    },
+    {
+      "claim": "所有者から換地を定めない旨の申出等がある場合、法第90条の条件に従って全部又は一部に換地を定めないことができる。他の使用収益権者等がいる場合の同意要件も別途確認する。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000047"
+    }
+  ]
+}
