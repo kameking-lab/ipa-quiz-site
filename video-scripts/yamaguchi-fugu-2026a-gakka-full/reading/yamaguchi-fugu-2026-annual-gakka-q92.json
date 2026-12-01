@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はオ。マフグです。",
+      "say": "正解はオ。小棘がなく黒紋があり、尾びれの下の縁が白くないマフグです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "小棘がなく黒紋があり尾ひれ下縁が白くないのはマフグです。",
+      "say": "オはマフグでした。この若魚には小棘がなく、胸びれの後ろに黒い紋があります。次の分岐で、尾びれの下の縁が白くないことを確認します。この条件がマフグに当たります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。胸ひれ後方の黒紋を白が菊花状に縁取り、尾ひれ下縁が白い。",
+      "say": "ウ。ナシフグは黒い紋の周りが菊の花のように白く縁取られ、尾びれの下の縁も白い魚です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "尾ひれでは、下縁が白いかどうかで分岐します。",
+      "say": "黒紋がある場合は、尾びれの下縁まで見てマフグとナシフグを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナシフグ",
       "error_span": "ナシフグ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -240,7 +240,7 @@
       "verdict": "correct",
       "judgement_span": "マフグ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -293,6 +293,27 @@
       "id": "figure1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "黒紋があって小棘がない若魚",
+      "rows": [
+        [
+          "マフグ",
+          "尾びれの下縁が白くない"
+        ],
+        [
+          "ナシフグ",
+          "尾びれの下縁が白い"
+        ]
+      ]
     }
   ]
 }

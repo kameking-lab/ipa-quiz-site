@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。カキなどの貝の中では増殖しません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "貝の中で蓄積するが増殖せず、人の腸管内で増殖します。",
+      "say": "ノロウイルスがカキなどの貝の中で増える、という記述でした。貝が水を取り込むと、水に含まれるウイルスが貝に集まることがあります。これは蓄積で、貝の中で数を増やすこととは違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "貝にたまることと、貝の中で増殖することは異なります。",
+      "say": "貝の中に集まることと、貝の中で増殖することを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,26 @@
     {
       "claim": "貝の中で蓄積するが増殖せず、人の腸管内で増殖する。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "貝の中での蓄積と増殖",
+      "rows": [
+        [
+          "蓄積",
+          "水から取り込まれて集まる"
+        ],
+        [
+          "増殖",
+          "貝の中では起きない"
+        ]
+      ]
     }
   ]
 }

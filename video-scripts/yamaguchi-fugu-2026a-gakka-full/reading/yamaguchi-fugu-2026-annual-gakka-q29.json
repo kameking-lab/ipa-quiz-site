@@ -214,7 +214,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエ。検査です。",
+      "say": "正解はエ。空欄29は検査です。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "物件に対して行うのは検査です。",
+      "say": "エは検査でした。職員は、業務に関係する帳簿などを見て、条例に従って処理されているか確認します。第22条でその確認を表す言葉が検査です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -232,7 +232,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ケ]",
-      "say": "ケ。物件を強制的に取り上げる行為であり、この条文の検査とは異なる。",
+      "say": "ケ。押収は、物を強制的に取り上げることです。業務に関係する物を確認する検査とは意味が違います。",
       "transform_codes": [],
       "choice_label": "ケ"
     },
@@ -240,7 +240,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "物件を確かめる行為と、物件を取り上げる行為は別です。",
+      "say": "人に話を聞く行為と、帳簿などの物を調べる行為を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -281,7 +281,7 @@
       "verdict": "correct",
       "judgement_span": "検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -331,7 +331,7 @@
       "verdict": "incorrect",
       "judgement_span": "押収",
       "error_span": "押収",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s17"
       ]
@@ -403,6 +403,27 @@
     {
       "claim": "物件に対して行うのは検査である。",
       "source": "https://www.pref.yamaguchi.lg.jp/site/syoku-anshin/320296.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "条例 第22条で行えること",
+      "rows": [
+        [
+          "書類などの物件",
+          "検査"
+        ],
+        [
+          "関係する人",
+          "質問"
+        ]
+      ]
     }
   ]
 }

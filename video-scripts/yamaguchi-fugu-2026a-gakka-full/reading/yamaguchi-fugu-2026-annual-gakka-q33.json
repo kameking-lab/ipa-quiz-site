@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。全ての原因菌が同じ加熱条件で死滅するわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "芽胞形成菌等もあり、全てが65度1分で死滅するわけではない。",
+      "say": "どの原因菌も65度で1分間加熱すれば死滅する、という記述でした。加熱への強さは菌によって異なります。例えば、熱に強い殻のような状態を作る菌もいます。全ての菌に一つの加熱条件は当てはめられません。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "微生物が熱にどれだけ強いかは一律ではありません。",
+      "say": "原因菌に合った加熱と、増やさない取扱いを組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -114,7 +114,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -124,7 +124,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -151,6 +151,26 @@
     {
       "claim": "芽胞形成菌等もあり、全てが65℃1分で死滅するわけではない。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000083068.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "食中毒予防で加熱を考えるとき",
+      "rows": [
+        [
+          "問題の主張",
+          "65 °C・1分で全ての原因菌が死滅"
+        ],
+        [
+          "判定",
+          "熱への強さは菌によって異なる"
+        ]
+      ]
     }
   ]
 }

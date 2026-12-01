@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。症状は、通常は食べてから数時間で出ます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "潜伏期間は通常数時間程度で、24から48時間という記述ではない。",
+      "say": "症状は食べてから24時間から48時間で出ることが多い、という記述でした。食べてから症状が出るまでを潜伏期間と呼びます。クドアによる食中毒では、その日のうちの数時間で、吐き気や下痢が出ることが多くなります。",
       "transform_codes": [
         "format"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "食べてから症状が出るまでの時間を押さえます。",
+      "say": "クドアによる食中毒は、食後に症状が出るまでが比較的短い点が特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -114,7 +114,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -124,7 +124,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -151,6 +151,26 @@
     {
       "claim": "潜伏期間は通常数時間程度で、24～48時間という記述ではない。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/110609-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "timeline",
+      "title": "クドアによる食中毒の経過",
+      "rows": [
+        [
+          "食べた直後",
+          "症状がまだ出ていない"
+        ],
+        [
+          "通常",
+          "数時間で症状が出る"
+        ]
+      ]
     }
   ]
 }

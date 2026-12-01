@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。不可食部位です。",
+      "say": "正解はばつ。通知ではマフグのひれは食用として認められていません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "マフグのひれはこの通知の可食部位ではない。",
+      "say": "指定の海域で捕れたマフグのひれが可食部位という記述でした。ひれの可否はふぐの種類ごとに異なります。この通知では、マフグのひれは食用として扱う部位に入りません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "可食かどうかは、魚種と部位を組み合わせて確認します。",
+      "say": "ふぐの部位の可否は、指定された海域、魚種、部位を組にして確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "マフグのひれはこの通知の可食部位ではない。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "通知で確認するマフグの部位",
+      "rows": [
+        [
+          "魚種",
+          "マフグ"
+        ],
+        [
+          "対象",
+          "ひれ"
+        ],
+        [
+          "判定",
+          "可食部位に含まれない"
+        ]
+      ]
     }
   ]
 }

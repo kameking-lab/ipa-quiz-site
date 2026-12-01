@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。家庭の冷凍庫で凍らせても死滅するとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "低温や凍結でも生き残ることがあります。",
+      "say": "オー157は低温に弱く、家庭の冷凍庫で死滅する、という記述でした。冷凍すると菌は増えにくくなりますが、全ていなくなるとは限りません。解凍した食品も、凍らせる前と同様に衛生的に扱います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "冷凍は保存の手段で、殺菌の代わりにはなりません。",
+      "say": "冷凍と、菌を死滅させるための加熱は別の対策です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -149,6 +149,26 @@
     {
       "claim": "低温や凍結でも生き残ることがある。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000177609.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "食中毒予防での冷凍と加熱",
+      "rows": [
+        [
+          "冷凍",
+          "増殖は抑えられるが生き残ることがある"
+        ],
+        [
+          "十分な加熱",
+          "中心まで熱をかけて菌を死滅させる"
+        ]
+      ]
     }
   ]
 }

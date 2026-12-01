@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。定義では医薬品などを食品から除きます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "食品の定義から医薬品・医薬部外品・再生医療等製品は除かれる。",
+      "say": "医薬品、医薬部外品、再生医療等製品を食品に含める、という記述でした。食品衛生法の食品は、原則として飲食物を広く指します。ただし、これら3つは別の法律で扱われ、食品には含まれません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "この法律でいう食品の範囲には、他の法律で規定される除外があります。",
+      "say": "口に入る物でも、法令上は食品と薬などの区分があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "食品の定義から医薬品・医薬部外品・再生医療等製品は除かれる。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "食品衛生法で食品から除くもの",
+      "rows": [
+        [
+          "除外1",
+          "医薬品"
+        ],
+        [
+          "除外2",
+          "医薬部外品"
+        ],
+        [
+          "除外3",
+          "再生医療等製品"
+        ]
+      ]
     }
   ]
 }

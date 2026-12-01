@@ -214,7 +214,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はキ。ふぐ処理師です。",
+      "say": "正解はキ。空欄26はふぐ処理師です。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条例22条の報告・立入検査等の対象はふぐ処理師です。",
+      "say": "キはふぐ処理師でした。条例の第22条は、知事がふぐ処理の仕事について必要な情報を求められると定めます。ここで報告を求める相手は、条例に基づいて仕事をするふぐ処理師です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -232,7 +232,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。営業を行う事業者一般を表す。",
+      "say": "ア。営業者は営業を営む人を広く指します。第22条は、報告を求める相手をふぐ処理師と書いています。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -240,7 +240,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "知事が報告を求める相手を、ほかの関係者と分けて確認します。",
+      "say": "誰に業務報告を求められるかは、ふぐ処理師と覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "営業者",
       "error_span": "営業者",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s17"
       ]
@@ -311,7 +311,7 @@
       "verdict": "correct",
       "judgement_span": "ふぐ処理師",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -403,6 +403,31 @@
     {
       "claim": "条例22条の報告・立入検査等の対象はふぐ処理師である。",
       "source": "https://www.pref.yamaguchi.lg.jp/site/syoku-anshin/320296.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "table",
+      "title": "条例 第22条の報告",
+      "rows": [
+        [
+          "求める側",
+          "知事"
+        ],
+        [
+          "求められる側",
+          "ふぐ処理師"
+        ],
+        [
+          "内容",
+          "業務について"
+        ]
+      ]
     }
   ]
 }

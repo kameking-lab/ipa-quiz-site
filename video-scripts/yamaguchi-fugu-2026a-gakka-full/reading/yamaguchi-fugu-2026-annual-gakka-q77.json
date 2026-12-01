@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。可食部位です。",
+      "say": "正解はまる。ハリセンボンの皮は通知の可食部位です。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ハリセンボンの皮は可食部位です。",
+      "say": "指定の海域で捕れたハリセンボンの皮についての記述でした。通知で扱うのは、所定の処理を終えた部位です。ハリセンボンの皮は、その条件で食用にできる部位に含まれます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "可食とされる部位は魚種ごとに確認します。",
+      "say": "魚種名と部位名を組にして、通知の基準に当てはめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "correct",
       "judgement_span": "○",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "ハリセンボンの皮は可食部位である。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "通知で確認するハリセンボンの部位",
+      "rows": [
+        [
+          "魚種",
+          "ハリセンボン"
+        ],
+        [
+          "対象",
+          "皮"
+        ],
+        [
+          "判定",
+          "基準に従って処理した場合に可食"
+        ]
+      ]
     }
   ]
 }

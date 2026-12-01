@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。可食部位です。",
+      "say": "正解はまる。通知ではカラスの口ばしを可食として扱います。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "カラスの口ばしは通知上の可食部位として扱われる。",
+      "say": "指定の海域で捕れたカラスの口ばしについての記述でした。カラスはここではふぐの種類の名前です。この問題が対象とする通知では、カラスの口ばしを、基準に従って処理した上で食用とできる部位として扱います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "この問は、通知の区分に照らして口ばしを判定します。",
+      "say": "可食部位の扱いは、通知の魚種と部位の組合せで確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "correct",
       "judgement_span": "○",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "カラスの口ばしは通知上の可食部位として扱われる。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "通知で確認するカラスの部位",
+      "rows": [
+        [
+          "魚種",
+          "カラス"
+        ],
+        [
+          "対象",
+          "口ばし"
+        ],
+        [
+          "判定",
+          "基準に従って処理した場合に可食"
+        ]
+      ]
     }
   ]
 }

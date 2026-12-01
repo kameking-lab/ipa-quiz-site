@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。対象業種を菓子製造業とした部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ここに列挙されるのは魚介類販売業であり、菓子製造業への置換が誤りです。",
+      "say": "ふぐを処理する施設の対象に菓子製造業を挙げる、という記述でした。この列挙で求められるのは魚介類販売業です。ふぐを処理する場合、対象業種には一般の営業施設の基準に加えてふぐ取扱いの基準があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ふぐ処理を行う営業の種類を施設基準と照らします。",
+      "say": "対象の営業を確認するときは、一般の施設基準に加えてふぐ処理の基準を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,26 @@
     {
       "claim": "ここに列挙されるのは魚介類販売業であり、菓子製造業への置換が誤りである。",
       "source": "https://www.pref.yamaguchi.lg.jp/site/syoku-anshin/320296.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "ふぐを処理する営業の業種",
+      "rows": [
+        [
+          "列挙に入る業種",
+          "魚介類販売業"
+        ],
+        [
+          "誤って置き換えられた業種",
+          "菓子製造業"
+        ]
+      ]
     }
   ]
 }

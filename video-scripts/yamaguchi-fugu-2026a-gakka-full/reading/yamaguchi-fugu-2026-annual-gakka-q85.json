@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。一般的な調理加熱ではふぐ毒を分解できません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "通常の加熱調理ではふぐ毒を無毒化できません。",
+      "say": "ふぐ毒は普通の調理の加熱で分解する、という記述でした。加熱で減らせる食中毒の原因はありますが、ふぐ毒は一般的な調理で無毒にはできません。毒のある部位を食用にしないことが必要です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ふぐの有毒部位を加熱して食べることはできません。",
+      "say": "ふぐ毒を防ぐには、加熱に頼らず有毒部位を食品に回さないことです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,26 @@
     {
       "claim": "通常の加熱調理ではふぐ毒を無毒化できない。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "加熱による食中毒対策の違い",
+      "rows": [
+        [
+          "加熱に弱い菌など",
+          "適切な加熱が有効"
+        ],
+        [
+          "ふぐ毒",
+          "一般的な調理加熱で無毒にならない"
+        ]
+      ]
     }
   ]
 }

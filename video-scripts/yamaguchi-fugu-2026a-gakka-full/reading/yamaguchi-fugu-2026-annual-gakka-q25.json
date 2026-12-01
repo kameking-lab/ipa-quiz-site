@@ -225,7 +225,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はケ。知事です。",
+      "say": "正解はケ。空欄25は知事です。",
       "transform_codes": [
         "label"
       ],
@@ -235,7 +235,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ふぐ処理師は知事の免許を受けた者です。",
+      "say": "ケは知事でした。条例では、知事から免許を受けて、ふぐの処理を仕事にする人をふぐ処理師と定めています。保健所に手続きを相談できても、条例が定める免許を出す主体は知事です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -243,7 +243,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[コ]",
-      "say": "コ。保健所の長であり、条例の免許権者である知事とは区別される。",
+      "say": "コ。保健所長は保健所の責任者です。この条例で免許を出す主体は知事です。",
       "transform_codes": [],
       "choice_label": "コ"
     },
@@ -251,7 +251,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "免許を受けて処理を業とするという二つの点を押さえます。",
+      "say": "免許を出すのは誰かを聞かれたら、条例の定義にある知事です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -342,7 +342,7 @@
       "verdict": "correct",
       "judgement_span": "知事",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s17"
       ]
@@ -352,7 +352,7 @@
       "verdict": "incorrect",
       "judgement_span": "保健所長",
       "error_span": "保健所長",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s18"
       ]
@@ -414,6 +414,27 @@
     {
       "claim": "ふぐ処理師は知事の免許を受けた者である。",
       "source": "https://www.pref.yamaguchi.lg.jp/site/syoku-anshin/320296.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "table",
+      "title": "条例におけるふぐ処理師",
+      "rows": [
+        [
+          "免許を出す主体",
+          "知事"
+        ],
+        [
+          "仕事",
+          "ふぐ処理を業として行う"
+        ]
+      ]
     }
   ]
 }

@@ -203,7 +203,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はオ。保護です。",
+      "say": "正解はオ。空欄5は保護です。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "条文の結びは国民の健康の保護です。",
+      "say": "オは保護でした。保護とは、損なわれないように守ることです。飲食による危害を防ぐことで、国民の健康を守ることが、第1条の結びです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -221,7 +221,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ケ]",
-      "say": "ケ。より良い状態へ高めることで、保護と同じ文言ではない。",
+      "say": "ケ。増進は今より状態を高めることです。ここで使われるのは、健康を守るという意味の保護です。",
       "transform_codes": [],
       "choice_label": "ケ"
     },
@@ -229,7 +229,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "条文の最後は、誰の何を守るかを示しています。",
+      "say": "食品衛生法第1条の最終目的は、国民の健康の保護です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -280,7 +280,7 @@
       "verdict": "correct",
       "judgement_span": "保護",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s15"
       ]
@@ -320,7 +320,7 @@
       "verdict": "incorrect",
       "judgement_span": "増進",
       "error_span": "増進",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -392,6 +392,27 @@
     {
       "claim": "条文の結びは国民の健康の保護である。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "食品衛生法 第1条の目的",
+      "rows": [
+        [
+          "直接の目的",
+          "飲食による衛生上の危害を防ぐ"
+        ],
+        [
+          "最終目的",
+          "国民の健康の保護"
+        ]
+      ]
     }
   ]
 }

@@ -225,7 +225,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はキ。変敗です。",
+      "say": "正解はキ。空欄6は変敗です。",
       "transform_codes": [
         "label"
       ],
@@ -235,7 +235,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "腐敗又は変敗した食品等が対象です。",
+      "say": "キは変敗でした。変敗とは、成分が変わって食品としての質が悪くなることです。食品衛生法の第6条は、腐敗や変敗を販売などを禁じる事由として挙げています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -243,7 +243,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。色の変化であり、変敗全体を表す語ではない。",
+      "say": "オ。変色は色の変化を表します。においや成分の変化も含み得る変敗とは意味が違います。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -251,7 +251,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "腐敗、変敗、未熟に当たる場合と、ただし書の例外を一緒に押さえます。",
+      "say": "第6条は、腐敗だけでなく変敗や未熟なものも取り上げています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -302,7 +302,7 @@
       "verdict": "incorrect",
       "judgement_span": "変色",
       "error_span": "変色",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s18"
       ]
@@ -322,7 +322,7 @@
       "verdict": "correct",
       "judgement_span": "変敗",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s17"
       ]
@@ -414,6 +414,27 @@
     {
       "claim": "腐敗又は変敗した食品等が対象である。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "term_list",
+      "title": "食品衛生法 第6条の用語",
+      "rows": [
+        [
+          "変敗",
+          "食品の質が悪い方向に変わる"
+        ],
+        [
+          "変色",
+          "色が変わること"
+        ]
+      ]
     }
   ]
 }

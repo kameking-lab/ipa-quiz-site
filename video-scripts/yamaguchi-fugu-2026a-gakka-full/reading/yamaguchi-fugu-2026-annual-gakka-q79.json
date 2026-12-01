@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。不可食部位です。",
+      "say": "正解はばつ。トラフグの肝臓は食用にできません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "トラフグの肝臓は不可食です。",
+      "say": "指定の海域で捕れたトラフグの肝臓が可食部位、という記述でした。トラフグには食用として扱う部位がありますが、肝臓はその範囲に含まれません。漁獲海域が条件に合っていても、肝臓を食用にはできません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "資格者が扱う場合でも、肝臓は可食部位になりません。",
+      "say": "食用として知られるふぐでも、肝臓は食用にしません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "トラフグの肝臓は不可食である。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "通知で確認するトラフグの部位",
+      "rows": [
+        [
+          "魚種",
+          "トラフグ"
+        ],
+        [
+          "対象",
+          "肝臓"
+        ],
+        [
+          "判定",
+          "可食部位に含まれない"
+        ]
+      ]
     }
   ]
 }

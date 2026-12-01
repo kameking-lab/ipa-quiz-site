@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。黄色ブドウ球菌が残した毒素は、通常の加熱で壊れにくいものです。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "黄色ブドウ球菌のエンテロトキシンは耐熱性で通常の加熱では壊れにくい。",
+      "say": "食品を加熱すれば、黄色ブドウ球菌の毒素も容易に壊れる、という記述でした。菌そのものと、菌が食品に作った毒素は別です。食品を温め直すだけでは、できた毒素を十分に取り除けないことがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "菌への加熱の効果と、すでにできた毒素への効果は異なります。",
+      "say": "手洗いや温度管理で、菌を付けず、増やさないことが重要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,26 @@
     {
       "claim": "黄色ブドウ球菌のエンテロトキシンは耐熱性で通常の加熱では壊れにくい。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000083068.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "加熱で考える対象",
+      "rows": [
+        [
+          "菌そのもの",
+          "毒素とは別に考える"
+        ],
+        [
+          "食品にできた毒素",
+          "通常の加熱で壊れにくい"
+        ]
+      ]
     }
   ]
 }

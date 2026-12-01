@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。次亜塩素酸ナトリウムは有効で、エタノールだけでは十分とはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "次亜塩素酸ナトリウムや加熱が有効で、エタノールだけでは不十分です。",
+      "say": "次亜塩素酸ナトリウムは効かず、エタノールで不活化できる、という記述でした。不活化とは、ウイルスが感染できない状態にすることです。器具などでは、用途に合った次亜塩素酸ナトリウムによる処理や加熱が有効です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "消毒方法は、対象となるウイルスに合わせて選びます。",
+      "say": "手は石けんで洗い、器具などは対象に合った方法で処理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,30 @@
     {
       "claim": "次亜塩素酸ナトリウムや加熱が有効で、エタノールだけでは不十分である。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "compare",
+      "title": "ノロウイルス対策の使い分け",
+      "rows": [
+        [
+          "手",
+          "石けんと流水で洗う"
+        ],
+        [
+          "器具など",
+          "用途に合う方法で処理"
+        ],
+        [
+          "エタノールだけ",
+          "十分な対策とはいえない"
+        ]
+      ]
     }
   ]
 }

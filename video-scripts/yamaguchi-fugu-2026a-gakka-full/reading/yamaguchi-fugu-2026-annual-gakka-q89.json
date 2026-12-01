@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。ふぐの肝臓を水にさらしても安全にはできません。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "肝臓の水さらしで確実に除毒することはできません。",
+      "say": "肝臓を細かく切って水にさらせば除毒できる、という記述でした。水にさらす処理で、肝臓の毒が取り除かれたとは判断できません。食中毒予防のため、肝臓は食用にしません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "水にさらした肝臓を安全と判断することはできません。",
+      "say": "ふぐの肝臓を水にさらすことは、食べてよい根拠にはなりません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,7 +112,7 @@
       "verdict": "incorrect",
       "judgement_span": "○",
       "error_span": "○",
-      "reason_mode": "detailed",
+      "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
       ]
@@ -122,7 +122,7 @@
       "verdict": "correct",
       "judgement_span": "×",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s07"
       ]
@@ -144,6 +144,26 @@
     {
       "claim": "肝臓の水さらしで確実に除毒することはできない。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000094363.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "ふぐの肝臓の安全上の扱い",
+      "rows": [
+        [
+          "水にさらす",
+          "安全は確保できない"
+        ],
+        [
+          "肝臓",
+          "食用にしない"
+        ]
+      ]
     }
   ]
 }
