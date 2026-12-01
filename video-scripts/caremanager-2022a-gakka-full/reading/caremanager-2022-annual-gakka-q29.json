@@ -1,0 +1,280 @@
+{
+  "question_id": "caremanager-2022-annual-gakka-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r4shikenmondai",
+    "answer_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r4seitoubangou",
+    "law_reference_date": "2022-10-09"
+  },
+  "original": {
+    "prompt": "検査項目について適切なものはどれか。3つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "BMI（Body Mass Index）は，身長（m）を体重（kg）の2乗で除したものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "血清アルブミンの値は，高齢者の長期にわたる栄養状態をみる指標として有用である。"
+      },
+      {
+        "label_official": "3",
+        "text": "AST（GOT）・ALT（GPT）の値は，肝・胆道疾患の指標となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "血清クレアチニンの値は，腎機能の指標となる。"
+      },
+      {
+        "label_official": "5",
+        "text": "ヘモグロビンA1cの値は，過去1週間の平均的な血糖レベルを反映する。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "適切なものを3つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q29.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問29。検査値と身体指標。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q29.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "検査項目について適切なものはどれか。3つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーエムアイ、Body Mass Index、は、身長エム、を体重、キログラム、の2乗で除したものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。血清アルブミンの値は、高齢者の長期にわたる栄養状態をみる指標として有用である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーエスティー、ジーオーティー、・エーエルティー、ジーピーティー、の値は、肝・胆道疾患の指標となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血清クレアチニンの値は、腎機能の指標となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ヘモグロビンA1cの値は、過去1週間の平均的な血糖レベルを反映する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q29.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを3つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.c09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[2]",
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "正解は、2番、3番、4番。2番は、血清アルブミンの値は、高齢者の長期にわたる栄養状態をみる指標として有用である。3番は、エーエスティー、ジーオーティー、・エーエルティー、ジーピーティー、の値は、肝・胆道疾患の指標となる。4番は、血清クレアチニンの値は、腎機能の指標となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "q29.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「血清アルブミンの値は、高齢者の長期にわたる栄養状態をみる指標として有用である」です。アルブミンは比較的長期の栄養状態を評価する参考になりますが、炎症や肝機能などの影響も併せて考慮します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「エーエスティー、ジーオーティー、・エーエルティー、ジーピーティー、の値は、肝・胆道疾患の指標となる」です。エーエスティーとALTの上昇は肝細胞障害を示す手掛かりで、肝・胆道疾患の評価に用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「血清クレアチニンの値は、腎機能の指標となる」です。腎臓での濾過が低下すると血中のクレアチニンが上昇し、値は推算糸球体濾過量の算出にも使われます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「ビーエムアイ、Body Mass Index、は、身長エム、を体重、キログラム、の2乗で除したものである」です。ビーエムアイは体重、キログラム、を身長エム、の2乗で割った値です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の要点は、「ヘモグロビンA1cの値は、過去1週間の平均的な血糖レベルを反映する」です。HbA1cは主に過去1から2か月の平均的な血糖状態を反映し、直近1週間だけの指標ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q29.c15",
+      "role": "summary",
+      "source_ref": null,
+      "say": "アルブミンは比較的長期の栄養状態を評価する参考になりますが、炎症や肝機能などの影響も併せて考慮します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "BMI（Body Mass Index）は，身長（m）を体重（kg）の2乗で除したものである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "血清アルブミンの値は，高齢者の長期にわたる栄養状態をみる指標として有用である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "AST（GOT）・ALT（GPT）の値は，肝・胆道疾患の指標となる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "血清クレアチニンの値は，腎機能の指標となる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ヘモグロビンA1cの値は，過去1週間の平均的な血糖レベルを反映する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29.c14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.c10",
+      "kind": "compare",
+      "title": "検査値と身体指標",
+      "rows": [
+        [
+          "選択肢 2",
+          "血清アルブミンの値は,高齢者の長期にわたる栄養状態をみる指標として有用である"
+        ],
+        [
+          "判断の根拠",
+          "炎症や肝機能などの影響も併せて考慮します"
+        ]
+      ]
+    }
+  ]
+}
