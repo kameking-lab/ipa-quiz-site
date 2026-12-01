@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "観察前に金属イオン蒸着を行う。",
       "error_span": "観察前に金属イオン蒸着を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。超薄切片はグリッドメッシュに貼り付けるという記述です。",
+      "say": "正解は5番。超薄切片はグリッドメッシュに貼り付ける、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "電子線を透過させるための超薄切片は、グリッドメッシュに載せて支持します。表面を観察する走査型とは標本の作り方が異なります。",
+      "say": "透過型では、電子を標本の向こう側に通して内部を見ます。標本をとても薄く切るので、そのままでは扱いにくくなります。5番のように、網目のある小さなグリッドに載せて支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。エポキシ樹脂は樹脂成分と硬化剤などの組合せで重合させます。酸で重合するという本問の一般化は、標準的な整理とは異なります。",
+      "say": "1番はエポキシ樹脂を酸で固めるという記述でした。この標本では通常、樹脂に硬化剤などを組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。試料表面に金属を蒸着する処理は、主に走査型電子顕微鏡の標本処理として区別します。透過型の超薄切片の標準処理とは異なります。",
+      "say": "2番は金属を表面に付けるという記述でした。この処理は主に、表面の形を見る走査型で使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。細切は固定液の浸透を確保する前固定の段階で整理します。1立方ミリメートル大の細切を後固定液中で行うとする本問の手順は選びません。",
+      "say": "3番は後固定液の中で組織を細かくするという記述でした。液が組織に入りやすいよう、通常は前固定の段階で小さくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。電子顕微鏡用樹脂標本の光顕確認には一般にトルイジン青などによる準超薄切片の染色を用います。ビクトリアブルーとする本問の記述は異なります。",
+      "say": "4番は光学顕微鏡用の切片をビクトリアブルーで染めるという記述でした。位置などの確認にはトルイジン青が一般的です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "観察方法に合わせて切片の支持と表面処理を分けます。",
+      "say": "電子を通すとても薄い標本を作り、観察できるよう網目で支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -295,6 +295,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q54/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "透過型電子顕微鏡での標本の置き方",
+      "rows": [
+        [
+          "標本",
+          "電子が通るごく薄い切片"
+        ],
+        [
+          "支持",
+          "グリッドメッシュに載せる"
+        ],
+        [
+          "対照：走査型",
+          "主に表面を観察する"
+        ]
+      ]
     }
   ]
 }

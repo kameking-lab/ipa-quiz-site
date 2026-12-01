@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。カラードプラ法では流速レンジを上げて血流を確認するという記述です。",
+      "say": "正解は4番。カラードプラ法では流速レンジを上げて血流を確認する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "静脈の遅い血流を表示するには、流速レンジを下げます。レンジを上げると遅い流れを捉えにくくなります。",
+      "say": "流速レンジは、画像に表示する血液の速さの範囲です。4番では範囲を上げるとしていました。足の静脈の流れは遅いので、低い範囲に設定する方が小さな流れを捉えやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。下肢静脈は比較的浅い位置にあり、高い周波数で解像度のよいリニア型プローブを主に使います。骨盤内や深部の観察ではコンベックス型を併用することもあります。",
+      "say": "1番のリニア型プローブは平たい送受信部を持ち、皮膚に近い足の静脈の構造を細かく写せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。圧迫法はプローブで静脈を押して内腔がつぶれるか、虚脱するか、を確かめる方法です。完全につぶれなければ血栓があることを疑います。",
+      "say": "2番の圧迫法は、血管の上から押して静脈がつぶれるか調べます。つぶれにくければ血の塊を疑います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。バルサルバ法は息を吸ったあとに息をこらえて腹圧をかける方法です。逆流、弁不全、の有無を確認するときに使います。",
+      "say": "3番のバルサルバ法では息をこらえ、お腹の圧力を上げます。血液が逆に流れないかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ミルキング法はプローブより末梢側、下腿など、を握って放し、静脈血流を誘発させる方法です。血流の有無や、手を放したあとの逆流を評価します。",
+      "say": "5番のミルキング法は、見ている所より足先側を押す方法です。静脈内に一時的に血液が流れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "血流の速さに合わせた装置の設定が必要です。",
+      "say": "足の静脈の流れは遅いので、カラードプラでは遅い範囲に合わせて確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q19/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "下肢静脈の動きを調べる",
+      "rows": [
+        [
+          "カラードプラ",
+          "低い流速に設定する"
+        ],
+        [
+          "圧迫法",
+          "押して静脈がつぶれるか"
+        ],
+        [
+          "ミルキング法",
+          "足先側から流れを起こす"
+        ]
+      ]
     }
   ]
 }

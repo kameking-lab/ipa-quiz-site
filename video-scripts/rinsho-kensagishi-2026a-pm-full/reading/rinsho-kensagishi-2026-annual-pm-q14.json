@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸膜炎",
       "error_span": "胸膜炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "間質性肺炎",
       "error_span": "間質性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "細菌性肺炎",
       "error_span": "細菌性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "過換気症候群",
       "error_span": "過換気症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。気管支喘息です。",
+      "say": "正解は3番。気管支喘息では息を吐く時間が長くなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "気管支喘息では気道が狭くなり、空気を吐き出しにくくなります。そのため呼気が延長します。",
+      "say": "呼気とは、体の外に息を吐くことです。3番の気管支喘息では、空気の通り道が狭まります。息を吐くとき、狭い道を空気が通りにくくなり、吐き出すまで時間がかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。胸膜炎では胸膜摩擦音や胸水の貯留がみられます。吸気時の胸痛のために呼吸が浅くなることはありますが、気道閉塞による呼気延長は典型的な所見ではありません。",
+      "say": "1番の胸膜炎は肺を包む膜の炎症で、息を吸うと胸が痛み、呼吸が浅くなる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。間質性肺炎は肺が硬くなる拘束性換気障害です。浅く速い呼吸と、吸気終末の捻髪音、ファインクラックルズ、が特徴で、呼気延長は典型的ではありません。",
+      "say": "2番の間質性肺炎では肺が硬くなり、広がりにくいため、息が浅く速くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。細菌性肺炎では、発熱、咳、痰、水泡音、コースクラックルズ、気管支呼吸音などがみられます。気道閉塞による呼気延長は典型的な所見ではありません。",
+      "say": "4番の細菌性肺炎では、肺の感染により、熱、咳、痰などが手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。過換気症候群は、心理的な要因などで呼吸の回数と深さが増える状態です。呼気の延長ではなく、呼吸性アルカローシスやテタニー様の症状が問題になります。",
+      "say": "5番の過換気症候群では、必要以上に速く深く呼吸し、血液の二酸化炭素が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "呼気延長を気道の狭窄と結び付けます。",
+      "say": "息を吐く時間が長くなる所見から、空気の出口が狭くなる気管支喘息を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q14/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "気管支喘息で息を吐きにくい理由",
+      "rows": [
+        [
+          "気管支",
+          "空気が通る道が狭くなる"
+        ],
+        [
+          "現れる所見",
+          "息を吐き切るまでの時間が延びる"
+        ]
+      ]
     }
   ]
 }

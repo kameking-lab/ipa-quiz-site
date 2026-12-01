@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "BTB 乳糖寒天培地",
       "error_span": "BTB 乳糖寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "トリプチケースソイ寒天培地",
       "error_span": "トリプチケースソイ寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブレインハートインフュージョン寒天培地",
       "error_span": "ブレインハートインフュージョン寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。マンニット食塩培地です。",
+      "say": "正解は2番。塩に強い菌を選ぶマンニット食塩培地です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "マンニット食塩培地は高濃度の食塩で多くの菌の発育を抑え、耐塩性のブドウ球菌を選択します。マンニットの分解も観察できます。",
+      "say": "選択分離とは、混ざった試料の中で、特徴のある菌を見分けやすくすることです。2番のマンニット食塩培地では、塩に弱い菌の発育が抑えられ、塩に強いブドウ球菌などを見分けやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ビーティービー乳糖寒天培地は乳糖分解性を見分ける鑑別培地で、選択性を主とする培地ではない。",
+      "say": "1番のビーティービー乳糖寒天培地は、乳糖を分解するかどうかを見分ける働きが中心です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。血液加ブルセラ寒天培地は、選択剤が示されないこの名称では栄養豊富な非選択培地である。",
+      "say": "3番の血液加ブルセラ寒天培地は、名前のとおり血液を加えた栄養の多い培地で、この設問では特定の菌を選ぶためのものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。トリプチケースソイ寒天培地は、広く細菌の培養に使う一般的な培地である。",
+      "say": "4番のトリプチケースソイ寒天培地は、広い範囲の細菌の検査で用いる基本的な培地です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ビーエイチアイ寒天培地は栄養に富む培地で、特定の菌だけを選択するものではない。",
+      "say": "5番のブレインハートインフュージョン寒天培地も栄養に富み、特定の菌を選ぶことが目的ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "菌を選ぶ働きと、性状を見分ける働きを分けます。",
+      "say": "選択分離培地の特徴は、性質によって発育しやすい菌としにくい菌の差を付けることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q73/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "培地の働きを見分ける",
+      "rows": [
+        [
+          "選択",
+          "特定の性質を持つ菌を見つけやすくする"
+        ],
+        [
+          "鑑別",
+          "乳糖を分解するかなどを見分ける"
+        ],
+        [
+          "マンニット食塩培地",
+          "塩への強さを利用"
+        ]
+      ]
     }
   ]
 }

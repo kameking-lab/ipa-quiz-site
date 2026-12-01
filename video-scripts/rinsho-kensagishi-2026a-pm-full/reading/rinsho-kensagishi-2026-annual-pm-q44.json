@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "β 酸化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "嫌気的解糖",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子伝達系",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "クエン酸回路",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。尿素サイクルです。",
+      "say": "正解は5番。エーティーピーを作る側に関わらないのは尿素サイクルです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "尿素サイクルはアンモニアを尿素に変えて処理する経路で、エーティーピーを産生せず消費します。ほかの経路は直接の産生、または還元型補酵素の供給によってエネルギー産生に関わります。",
+      "say": "エーティーピーは、細胞が使える形でエネルギーを運ぶ物質です。5番の尿素サイクルは、アンモニアを害の少ない尿素へ変えるために、エーティーピーを消費します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ベータ酸化は脂肪酸を分解してアセチルシーオーエー・エヌエーディーエイチ・エフエーディーエイチ2を作ります。これらがクエン酸回路と電子伝達系に送られてエーティーピーが作られるので、エーティーピー産生に関与します。",
+      "say": "1番のベータ酸化は脂肪酸を分解し、エネルギーを取り出す別の反応に材料を送ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。嫌気的解糖では、基質レベルのリン酸化によりグルコース1分子から正味2分子のエーティーピーが作られます。エーティーピー産生に関与するので、選びません。",
+      "say": "2番の嫌気的解糖は、酸素がなくても、ブドウ糖を分解してエーティーピーを作れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。電子伝達系は酸化的リン酸化によってエーティーピー合成酵素を動かし、エーティーピーの大部分を作ります。",
+      "say": "3番の電子伝達系は、電子を受け渡して生じる力を使い、エーティーピーを合成します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。クエン酸回路はジーティーピー、またはエーティーピー、を基質レベルで作るほか、エヌエーディーエイチとエフエーディーエイチ2を電子伝達系に供給します。エーティーピー産生に関与するので、選びません。",
+      "say": "4番のクエン酸回路は、電子を運ぶ物質を作り、電子伝達系に渡します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "代謝経路ではエネルギーを作るか使うかを分けます。",
+      "say": "尿素サイクルは細胞のエネルギーを使ってアンモニアを処理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,6 +275,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q44/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "ATPを作る経路と使う経路",
+      "rows": [
+        [
+          "作る過程に関わる",
+          "脂肪酸の分解、解糖、電子伝達系、クエン酸回路"
+        ],
+        [
+          "消費する",
+          "尿素サイクルでアンモニアを処理"
+        ]
+      ]
     }
   ]
 }

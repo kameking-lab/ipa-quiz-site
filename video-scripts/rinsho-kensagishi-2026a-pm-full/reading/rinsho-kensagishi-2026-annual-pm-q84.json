@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "Diego",
       "error_span": "Diego",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "Kidd",
       "error_span": "Kidd",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "MNS",
       "error_span": "MNS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "Rh",
       "error_span": "Rh",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エービーオーです。",
+      "say": "正解は1番。赤血球の糖鎖が目印になる、エービーオー血液型です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エービーオー抗原の抗原決定基は糖鎖です。末端の糖の違いがエー抗原とビー抗原の違いになります。",
+      "say": "抗原は、抗体が見分ける目印です。1番のエービーオー血液型は、赤血球表面の糖がつながった鎖に目印があります。鎖の先に付く糖の違いで、エー抗原とビー抗原を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ディエゴ抗原は赤血球膜のバンド3蛋白に存在する。",
+      "say": "2番のディエゴは、赤血球膜にあるバンド3というたんぱく質が目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。キッド抗原は尿素輸送体の蛋白に存在する。",
+      "say": "3番のキッドは、尿素を運ぶ膜のたんぱく質に目印があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エムエヌエス抗原はグリコフォリンなどの膜糖蛋白に関係する。",
+      "say": "4番のエムエヌエスは、グリコフォリンなど、膜にある糖たんぱく質が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。アールエイチ抗原は赤血球膜のアールエイチ蛋白に存在する。",
+      "say": "5番のアールエイチの目印は、赤血球の膜のアールエイチたんぱく質にあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "血液型の抗原決定基が糖鎖か蛋白質かを整理します。",
+      "say": "エービーオー血液型を見分ける目印は、鎖の先に付く糖です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,6 +290,31 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q84/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "赤血球の抗原の目印",
+      "rows": [
+        [
+          "ABO",
+          "表面の糖鎖の先に付く糖"
+        ],
+        [
+          "Diego",
+          "膜のバンド3たんぱく質"
+        ],
+        [
+          "Kidd",
+          "尿素を運ぶ膜たんぱく質"
+        ],
+        [
+          "Rh",
+          "膜のRhたんぱく質"
+        ]
+      ]
     }
   ]
 }

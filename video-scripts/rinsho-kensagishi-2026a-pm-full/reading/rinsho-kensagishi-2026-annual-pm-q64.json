@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "小胞体",
       "error_span": "小胞体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "リソソーム",
       "error_span": "リソソーム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "リボソーム",
       "error_span": "リボソーム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ゴルジ装置です。",
+      "say": "正解は2番。核のそばの明るい部分は、ゴルジ装置を反映します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "核のそばにある淡明な領域は、発達したゴルジ装置を反映します。普通染色では膜構造そのものではなく、核周明庭という領域として捉えます。",
+      "say": "染めた骨髄の標本では、細胞内のすべての部品が直接見えるわけではありません。核のそばに色の薄い領域が見えます。2番のゴルジ装置が発達している場所の目印で、核周明庭と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。粗面小胞体の発達は細胞質の好塩基性に関係し、核周囲の明るい領域とは区別する。",
+      "say": "1番の粗面小胞体が発達すると、細胞の中が青く染まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。リソソームを示す特異的な顆粒を指した模式図ではない。",
+      "say": "3番のリソソームは物を分解する部品で、この明るい部分で同定するものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。リボソームの多い細胞質は青く染まりやすく、矢印の淡明部には対応しない。",
+      "say": "4番のリボソームが多い所も、一般に青く染まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。普通染色標本のこの淡明部からミトコンドリアを同定するものではない。",
+      "say": "5番のミトコンドリアは、細胞のエネルギーを作る部品です。この普通染色の明るい領域で、その形を直接見分けることはできません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "染色像で見える領域と、その背景の小器官を結び付けます。",
+      "say": "骨髄の普通染色では、核の横に見える色の薄い領域から、ゴルジ装置の発達を読み取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -306,6 +306,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q64/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "骨髄標本で見える核周明庭",
+      "rows": [
+        [
+          "位置",
+          "核のすぐそば"
+        ],
+        [
+          "見え方",
+          "周囲より色が薄い"
+        ],
+        [
+          "理由",
+          "ゴルジ装置の発達を反映"
+        ]
+      ]
     }
   ]
 }

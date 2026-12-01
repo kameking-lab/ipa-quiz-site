@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿　酸",
       "error_span": "尿　酸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "シスチン",
       "error_span": "シスチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビリルビン",
       "error_span": "ビリルビン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "リン酸アンモニウムマグネシウム",
       "error_span": "リン酸アンモニウムマグネシウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。コレステロールです。",
+      "say": "正解は4番。角に切れ込みがあるコレステロール結晶です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "無色で薄い板状を呈し、角に切れ込みがあることがコレステロール結晶の特徴です。",
+      "say": "尿の中で物質が固まり、結晶として見えることがあります。4番のコレステロールは、色がなく、薄い四角い板です。角が一部欠けている形が目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。尿酸結晶は酸性尿でみられ、黄色から黄褐色に着色した菱形・砥石状・束状などの形をとります。提示された標本の結晶は無色で薄い四角い板状なので、合いません。",
+      "say": "1番の尿酸は、黄色から褐色で、ひし形などに見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。シスチン結晶は無色の六角形の板状結晶です。提示された標本の結晶は角の欠けた四角形で、六角形ではありません。",
+      "say": "2番のシスチンも色のない板ですが、角が6つあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ビリルビン結晶は黄褐色の針状、または針が束になった形の結晶です。提示された標本の無色の板状結晶とは形も色も異なります。",
+      "say": "3番のビリルビンは、黄褐色の細い針や、その束として見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。リン酸アンモニウムマグネシウム結晶はアルカリ尿でみられ、無色の角柱状、棺の蓋状、の立体的な結晶です。提示された標本のような薄い板状の形ではありません。",
+      "say": "5番のリン酸アンモニウムマグネシウムは、色がなく、厚みのある角柱のように見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "尿結晶は色と形の組合せで捉えます。",
+      "say": "角が欠けた無色の四角い薄板という組み合わせから、コレステロールと判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -306,6 +306,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q9/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "尿の結晶を形で見分ける",
+      "rows": [
+        [
+          "コレステロール",
+          "角が欠けた無色の四角い板"
+        ],
+        [
+          "シスチン",
+          "無色の六角形"
+        ],
+        [
+          "ビリルビン",
+          "黄褐色の針状"
+        ]
+      ]
     }
   ]
 }

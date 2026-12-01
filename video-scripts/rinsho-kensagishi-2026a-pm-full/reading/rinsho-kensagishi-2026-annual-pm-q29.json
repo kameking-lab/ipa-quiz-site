@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "核",
       "error_span": "核",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心体",
       "error_span": "中心体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "リソソーム",
       "error_span": "リソソーム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ミトコンドリア",
       "error_span": "ミトコンドリア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ゴルジ装置です。",
+      "say": "正解は3番。糖の鎖を付けたり加工したりするゴルジ装置です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ゴルジ装置ではタンパク質への糖鎖の付加や修飾を行い、行き先に応じて選別します。",
+      "say": "糖鎖は、糖がつながった小さな鎖です。3番のゴルジ装置は、たんぱく質などに糖の鎖を付けたり、すでにある鎖を整えたりします。加工後に、細胞の外など、行く場所に応じて仕分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。核は遺伝情報、ディーエヌエー、を保管し、転写を行う場所です。分泌タンパク質や膜タンパク質の糖鎖付加は行いません。",
+      "say": "1番の核は、遺伝情報を保管し、その情報の写しを作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。中心体は中心小体の対からなり、細胞分裂のときの紡錘体の形成や微小管の形成中心として働きます。",
+      "say": "2番の中心体は、細胞が分裂するときに染色体を引っ張る糸を伸ばす場所になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。リソソームは加水分解酵素を含み、細胞内外の物質を分解します。糖鎖を付けるのではなく、分解する側の小器官です。",
+      "say": "4番のリソソームは、酵素で不要になった物などを分解します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ミトコンドリアはティーシーエー回路と電子伝達系による酸化的リン酸化でエーティーピーをつくる、エネルギー産生の小器官です。",
+      "say": "5番のミトコンドリアは、細胞が使うエネルギーの物質、エーティーピーを主に作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "小器官ごとに合成、修飾、分解の役割を整理します。",
+      "say": "ゴルジ装置は、たんぱく質などの糖の鎖を加工し、行き先へ振り分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q29/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ゴルジ装置とほかの小器官",
+      "rows": [
+        [
+          "ゴルジ装置",
+          "糖鎖の付加・加工、仕分け"
+        ],
+        [
+          "リソソーム",
+          "不要な物などを分解"
+        ],
+        [
+          "ミトコンドリア",
+          "細胞が使うエネルギーを取り出す"
+        ]
+      ]
     }
   ]
 }

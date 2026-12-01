@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "蛋　白",
       "error_span": "蛋　白",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "亜硝酸塩",
       "error_span": "亜硝酸塩",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ケトン体",
       "error_span": "ケトン体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビリルビン",
       "error_span": "ビリルビン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。グルコースです。",
+      "say": "正解は4番。尿のグルコースを調べる試験紙です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "グルコースオキシダーゼでグルコースから過酸化水素を生じさせ、ペルオキシダーゼによる発色につなげる酵素反応を利用します。",
+      "say": "酵素は、決まった反応を進めるたんぱく質などです。4番では、まずグルコースに反応する酵素で過酸化水素を作ります。別の酵素がそれを使って色の変化を起こし、尿にグルコースがあるかを示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。蛋白は、ピーエイチ指示薬が蛋白と結合すると色が変わる、指示薬の蛋白誤差、を原理としており、酵素法ではありません。",
+      "say": "1番のたんぱく質の試験紙は、たんぱく質と結び付くと色が変わる指示薬を利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。亜硝酸塩はグリース反応、ジアゾ化反応とカップリング、を原理とする化学反応で、酵素法ではありません。",
+      "say": "2番の亜硝酸塩の試験紙は、グリース反応という化学反応で色を出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ケトン体はニトロプルシドナトリウムとの反応、リーガル法の原理、を利用しており、酵素法ではありません。",
+      "say": "3番のケトン体の試験紙では、ニトロプルシドナトリウムとの反応で色が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ビリルビンはジアゾ試薬とのカップリング反応、ジアゾ反応、を原理としており、酵素法ではありません。",
+      "say": "5番のビリルビンの試験紙は、ジアゾ試薬と結び付くと色が出る反応を利用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "試験紙の発色反応を項目ごとに整理しましょう。",
+      "say": "グルコースの試験紙では、酵素が起こす2段階の反応を色で読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q2/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "尿グルコースを試験紙で調べる",
+      "rows": [
+        [
+          "最初の酵素",
+          "グルコースから過酸化水素を作る"
+        ],
+        [
+          "次の酵素",
+          "過酸化水素を使って発色させる"
+        ]
+      ]
     }
   ]
 }

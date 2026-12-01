@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "正常甲状腺濾胞細胞",
       "error_span": "正常甲状腺濾胞細胞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "橋本病",
       "error_span": "橋本病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "亜急性甲状腺炎",
       "error_span": "亜急性甲状腺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。乳頭癌です。",
+      "say": "正解は4番。特徴的な核を持つ甲状腺の乳頭癌です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "甲状腺乳頭癌では、核の重なりや核溝、核内細胞質封入体などの核所見を重視します。集塊の形だけでなく核の特徴が判断材料です。",
+      "say": "甲状腺の細胞を針で少し取り、細胞の核を観察します。4番の乳頭癌では、核が重なり、表面に溝が見えます。また、核の中に細胞質が入り込んだような丸い部分も目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。正常濾胞細胞は核の大きさや形が比較的そろい、著明な乳頭癌型の核変化を示しません。原提示された標本の異型核所見と合いません。",
+      "say": "1番の正常な濾胞細胞は、核の大きさや形が比較的そろいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。橋本病ではリンパ球などの炎症性背景や好酸性濾胞上皮細胞が手掛かりです。原提示された標本の主要所見は乳頭癌型の核変化です。",
+      "say": "2番の橋本病では、免疫の細胞であるリンパ球などが増える所見を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。亜急性甲状腺炎では多核巨細胞や炎症性背景などを評価します。原提示された標本の上皮性細胞集塊と核所見は乳頭癌に合います。",
+      "say": "3番の亜急性甲状腺炎では、核がいくつもある大きな細胞などが手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。リンパ腫ではリンパ系細胞の異型や単調な細胞集団を評価します。原図は乳頭癌型の核変化を伴う上皮性細胞集塊です。",
+      "say": "5番のリンパ腫では、リンパ系の細胞が同じような形で多数集まるなどの所見を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "甲状腺の細胞診では核の特徴を重視します。",
+      "say": "甲状腺の乳頭癌では、細胞の並びと一緒に、核の溝や核の中の変化を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -311,6 +311,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/partial75-20261011.json#rinsho-kensagishi-2026-annual-pm-q52/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "甲状腺乳頭癌で着目する核",
+      "rows": [
+        [
+          "並び",
+          "核が重なって見える"
+        ],
+        [
+          "核の表面",
+          "溝がある"
+        ],
+        [
+          "核の中",
+          "細胞質が入り込んだような丸い部分"
+        ]
+      ]
     }
   ]
 }

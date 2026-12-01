@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "風　疹",
       "error_span": "風　疹",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "インフルエンザ",
       "error_span": "インフルエンザ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "流行性耳下腺炎",
       "error_span": "流行性耳下腺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "RS ウイルス感染症",
       "error_span": "RS ウイルス感染症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。水痘です。",
+      "say": "正解は1番。水ぼうそうとも呼ばれる水痘です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "水痘には空気感染対策が必要です。接触感染対策も併せて行います。",
+      "say": "空気感染対策は、空気に浮かぶ小さい粒から感染が広がるときに行います。1番の水痘ではこの対策を行い、体に触れたり物に付いたりして広がることを防ぐ接触対策も組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。風疹では飛沫感染対策を行う。",
+      "say": "2番の風疹では、話すときや咳などで出る飛沫への対策を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。季節性インフルエンザでは標準予防策に加え飛沫感染対策を行う。",
+      "say": "3番の季節性インフルエンザも、標準の対策に飛沫への対策を加えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。流行性耳下腺炎では飛沫感染対策を行う。",
+      "say": "4番の流行性耳下腺炎、いわゆるおたふくかぜも、飛沫への対策を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。アールエスウイルス感染症では接触感染対策が重要で、通常の分類で空気感染対策の対象ではない。",
+      "say": "5番のアールエスウイルス感染症では、手で触れることなどを通じた感染への対策が重要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "感染症ごとに必要な経路別予防策を組み合わせます。",
+      "say": "水痘では空気に浮かぶ粒への対策と、触れることで広がる感染への対策を合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q71/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "感染症ごとに加える対策",
+      "rows": [
+        [
+          "水痘",
+          "空気・接触"
+        ],
+        [
+          "風疹、季節性インフルエンザ、流行性耳下腺炎",
+          "飛沫"
+        ],
+        [
+          "RSウイルス感染症",
+          "接触が重要"
+        ]
+      ]
     }
   ]
 }

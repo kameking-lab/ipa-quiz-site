@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "チアミン",
       "error_span": "チアミン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "コバラミン",
       "error_span": "コバラミン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "リボフラビン",
       "error_span": "リボフラビン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "アスコルビン酸",
       "error_span": "アスコルビン酸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。カルシフェロールです。",
+      "say": "正解は5番。油に溶けやすいカルシフェロール、ビタミンディーです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "カルシフェロールはビタミンディーです。脂溶性に分類されるビタミンはエー、ディー、イー、ケーです。",
+      "say": "ビタミンは水に溶けやすいものと、油に溶けやすいものに分けます。5番のカルシフェロールは、ビタミンディーの名前です。脂溶性の4つ、エー、ディー、イー、ケーの1つです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。チアミンはビタミンビー1で、水溶性ビタミンです。",
+      "say": "1番のチアミンは、水に溶けやすいビタミンビー1です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。コバラミンはビタミンビー12で、水溶性ビタミンです。",
+      "say": "2番のコバラミンは、水に溶けやすいビタミンビー12です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。リボフラビンはビタミンビー2で、水溶性ビタミンです。",
+      "say": "3番のリボフラビンは、水に溶けやすいビタミンビー2です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。アスコルビン酸はビタミンシーで、水溶性ビタミンです。",
+      "say": "4番のアスコルビン酸は、水に溶けやすいビタミンシーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ビタミンは名称と水溶性、脂溶性を対応させます。",
+      "say": "油に溶けやすいビタミンは、エー、ディー、イー、ケーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q36/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ビタミンの溶けやすさ",
+      "rows": [
+        [
+          "脂溶性",
+          "A・D・E・K"
+        ],
+        [
+          "カルシフェロール",
+          "ビタミンD"
+        ],
+        [
+          "選択肢のほかの名前",
+          "B群とCは水溶性"
+        ]
+      ]
     }
   ]
 }

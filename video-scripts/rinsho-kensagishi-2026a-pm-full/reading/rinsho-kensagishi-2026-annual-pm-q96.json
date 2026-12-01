@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "JPEG",
       "error_span": "JPEG",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "MP3",
       "error_span": "MP3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "PDF",
       "error_span": "PDF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エイチエルセブンです。",
+      "say": "正解は2番。医療情報のやり取りを定めるエイチエルセブンです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エイチエルセブンは医療情報システム間の情報交換を扱う標準規約です。公式正答は二番です。ただし、ダイコムも医用画像と関連情報の標準であり、医療に使われないという意味ではありません。",
+      "say": "異なる医療システム同士が情報を交換するには、項目の意味や並びに共通の決まりが要ります。2番のエイチエルセブンは、検査結果などの医療情報をやり取りする標準です。ダイコムも、医療の中で特に画像を扱う別の標準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ジェイペグは静止画像の符号化・圧縮の形式である。",
+      "say": "3番のジェイペグは、静止した画像を数字にして圧縮する形式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エムピースリーは音声の符号化・圧縮の形式である。",
+      "say": "4番のエムピースリーは、音声を数字にして圧縮する形式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ピーディーエフは文書の表示・配布に使うファイル形式である。",
+      "say": "5番のピーディーエフは、文書を同じように表示し配るための形式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "医療情報交換の規約と、医用画像の規格を整理しましょう。",
+      "say": "情報を交換する規約のエイチエルセブンと、医用画像を中心に扱うダイコムを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,6 +279,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q96/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "医療情報交換の標準",
+      "rows": [
+        [
+          "HL7",
+          "医療情報システム同士で情報を交換"
+        ],
+        [
+          "DICOM",
+          "医用画像とその関連情報"
+        ]
+      ]
     }
   ]
 }

@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "PAM 染色",
       "error_span": "PAM 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "Kossa 反応",
       "error_span": "Kossa 反応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "Grocott 染色",
       "error_span": "Grocott 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "Grimelius 染色",
       "error_span": "Grimelius 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ボディアン染色です。",
+      "say": "正解は3番。神経線維などを染めるボディアン染色です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ボディアン染色ではプロテイン銀を使って神経線維などを示します。銀を使う他の染色とは、銀試薬の種類が異なります。",
+      "say": "銀染色では、観察したい構造に銀を付けて見やすくします。どの形の銀を使うかは方法によって異なります。3番のボディアン染色では、プロテイン銀を使い、神経線維などを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。パム染色は過ヨウ素酸メセナミン銀を利用する染色法です。プロテイン銀を用いるボディアン染色とは試薬と対象を区別します。",
+      "say": "1番のパム染色は、過ヨウ素酸とメセナミン銀を使う方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。コッサ反応では硝酸銀を用います。本問のプロテイン銀を使用する染色法としてはボディアン染色を選びます。",
+      "say": "2番のコッサ反応は硝酸銀を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。グロコット染色はメセナミン銀を利用し、真菌の壁などを示す染色です。本問のプロテイン銀を使用するボディアン染色とは異なります。",
+      "say": "4番のグロコット染色は、メセナミン銀を使って真菌の壁などを染めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。グリメリウス染色では硝酸銀を用いる好銀性反応を利用します。ボディアン染色に用いるプロテイン銀とは区別します。",
+      "say": "5番のグリメリウス染色は硝酸銀を使い、銀と結び付きやすい構造を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "銀染色は銀試薬の種類まで対応させます。",
+      "say": "銀を使う染色でも試薬は異なり、ボディアン染色にはプロテイン銀を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,6 +290,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q53/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "銀染色で使う銀試薬",
+      "rows": [
+        [
+          "ボディアン染色",
+          "プロテイン銀"
+        ],
+        [
+          "PAM・グロコット染色",
+          "メセナミン銀"
+        ],
+        [
+          "コッサ反応・グリメリウス染色",
+          "硝酸銀"
+        ]
+      ]
     }
   ]
 }

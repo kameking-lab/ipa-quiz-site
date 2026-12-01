@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "K-複合",
       "error_span": "K-複合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "紡錘波",
       "error_span": "紡錘波",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "高振幅徐波",
       "error_span": "高振幅徐波",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。急速眼球運動です。",
+      "say": "正解は4番。急速眼球運動。眠っていても目がすばやく動きます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "レム睡眠は急速眼球運動を特徴とします。オトガイ筋の緊張は低下するため、筋電図の振幅上昇とは逆です。",
+      "say": "睡眠ポリグラフィは、脳波、目の動き、筋肉の緊張などを同時に記録します。4番は急速眼球運動でした。レム睡眠では目がすばやく動き、あごの筋肉は逆にゆるみます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ケー複合はノンレム睡眠のステージエヌ2でみられる、二相性の高振幅波です。",
+      "say": "1番のケー複合は、ノンレム睡眠のエヌ2で見られる大きな波です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。紡錘波、睡眠紡錘波、12から14ヘルツ前後、もノンレム睡眠のステージエヌ2の特徴的な所見です。",
+      "say": "2番の紡錘波もエヌ2で、短い間だけ速い波がまとまって現れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。高振幅の徐波、0点5から2ヘルツ、75マイクロボルト以上、は、ノンレム睡眠のステージエヌ3、徐波睡眠、の所見です。",
+      "say": "3番の大きくゆっくりした波は、深いノンレム睡眠のエヌ3の特徴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "睡眠段階は脳波、眼球運動、筋電図を組み合わせます。",
+      "say": "レムでは目がすばやく動き、あごがゆるむという、別々の記録を合わせて判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -269,6 +269,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q27/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "睡眠段階の手掛かり",
+      "rows": [
+        [
+          "REM",
+          "急速眼球運動、あごの筋緊張低下"
+        ],
+        [
+          "N2",
+          "K複合、紡錘波"
+        ],
+        [
+          "N3",
+          "大きくゆっくりした脳波"
+        ]
+      ]
     }
   ]
 }

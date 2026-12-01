@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。6400です。",
+      "say": "正解は2番。補正すると1マイクロリットル当たり6400個です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "矢印は有核赤血球です。白血球として計数された分を除くため、8000に100を掛け、100足す25で割ります。結果は一マイクロリットル当たり6400です。",
+      "say": "赤血球は成熟すると核を失います。標本の矢印は、核が残る赤血球です。条件は白血球100個に対しこの細胞が25個、装置の白血球数が8000個です。装置が両方を数えたとき、実際に白血球である割合は、100を125で割った値です。8000にその割合を掛けると、2番の6400になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "補正の分母は白血球と有核赤血球を合わせた数です。",
+      "say": "装置の結果に、本当の白血球が占める125個のうち100個という割合を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -277,6 +277,33 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q65/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "白血球の計数を補正する",
+      "rows": [
+        [
+          "数えた細胞の合計",
+          "100 ＋ 25 ＝ 125個"
+        ],
+        [
+          "白血球の割合",
+          "100 ÷ 125"
+        ],
+        [
+          "補正白血球数",
+          "8,000 × 100 ÷ 125 ＝ 6,400/μL"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "白血球100個",
+        "有核赤血球25個",
+        "装置の値8,000/μL"
+      ]
     }
   ]
 }

@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "pH",
       "error_span": "pH",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "dNTP 濃度",
       "error_span": "dNTP 濃度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。プライマーの塩基数です。",
+      "say": "正解は3番。目印として結合するプライマーの塩基数です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "プライマーが鋳型に結合する温度は、その長さや塩基組成に関係します。公式正答はプライマーの塩基数です。ただし、マグネシウムイオンなどの溶液条件も実際の融解温度に影響するため、全く無関係とはいえません。",
+      "say": "ピーシーアールで写し始める場所を決める短いディーエヌエーを、プライマーと呼びます。アニーリングは、これが元のディーエヌエーにくっつく段階です。3番の塩基数は、結合する部分の長さを表し、くっつきやすい温度に関わります。実際の反応では溶液の条件にも影響を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ピーエイチは主に酵素の活性や反応条件に関わる因子で、アニーリング温度を決める主な因子ではありません。",
+      "say": "1番のピーエイチは液が酸性かアルカリ性かの指標で、とくに酵素が働く環境に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ディーエヌティーピーは伸長反応の基質である。遊離マグネシウムイオン量などを通じて反応条件にも関係するが、本問の公式正答には含まれない。",
+      "say": "2番のディーエヌティーピーは、ディーエヌエーを新しく作る材料です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ディーエヌエーポリメラーゼ濃度は増幅の効率や非特異的な増幅に関わりますが、アニーリング温度を決める因子ではありません。",
+      "say": "4番のディーエヌエーポリメラーゼは、新しい鎖を作る酵素です。その量とプライマーの結合を左右する主な要因は区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "反応条件の一般論と公式正答の範囲を分けて理解しましょう。",
+      "say": "アニーリングで温度を考えるときは、結合するプライマーそのものの長さに着目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -274,6 +274,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q5/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "PCRで結合と伸長に関わるもの",
+      "rows": [
+        [
+          "プライマー",
+          "鋳型に結合する短いDNA"
+        ],
+        [
+          "アニーリング温度",
+          "プライマーの塩基数などに関係"
+        ],
+        [
+          "伸長",
+          "酵素が材料をつないでDNAを作る"
+        ]
+      ]
     }
   ]
 }

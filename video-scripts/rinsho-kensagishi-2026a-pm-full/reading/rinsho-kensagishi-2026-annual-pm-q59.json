@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸腺はB リンパ球の分化・成熟を担う。",
       "error_span": "胸腺はB リンパ球の分化・成熟を担う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "成人では腸骨の骨髄は黄色髄〈脂肪髄〉である。",
       "error_span": "成人では腸骨の骨髄は黄色髄〈脂肪髄〉である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。髄外造血は健常成人には認められないという記述です。",
+      "say": "正解は3番。髄外造血は健常成人には認められない、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "健常成人の通常の造血は骨髄で行われます。髄外造血は胎生期や病的な状況でみられるもので、健常成人の所見ではありません。",
+      "say": "造血は、赤血球などの血液の細胞を作ることです。健康な大人では、主に骨の中の骨髄で作ります。3番の髄外造血は骨髄の外で血液を作ることです。お腹の中で成長する時期や病気で見られ、健常な大人の通常の所見には含まれません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。成人でエリスロポエチンを主に産生するのは腎臓です。肝臓を主な産生部位とする本問の記述は、成人の標準的な整理と異なります。",
+      "say": "1番はエリスロポエチンを肝臓で作るという記述でした。大人では、この赤血球を増やす合図を、主に腎臓が作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。胸腺はティーリンパ球の分化・成熟に関係します。ビーリンパ球の分化・成熟を担うとする本問の記述は適切ではありません。",
+      "say": "2番は胸腺でビーリンパ球が育つという記述でした。胸腺で育つのはティーリンパ球です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。成人の腸骨は造血が行われる赤色髄を持つ部位です。黄色髄のみであるように対応させた本問の記述は適切ではありません。",
+      "say": "4番は腰の骨の腸骨が黄色髄という記述でした。この骨は、成人でも血液を作る赤い骨髄がある場所です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。卵黄囊での初期造血では胚型ヘモグロビンを整理します。胎児型エイチビー、アルファ2ガンマ2、だけを卵黄囊での生成に対応させた本問の記述は異なります。",
+      "say": "5番は卵黄囊で胎児型ヘモグロビンが作られるという記述でした。発生の初めの卵黄囊では、胚型と呼ぶ型を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "胎生期と健常成人では造血部位が異なります。",
+      "say": "造血の場所は成長の時期で変わり、健常成人では通常、骨髄が中心です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -285,6 +285,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q59/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "造血と成長の時期",
+      "rows": [
+        [
+          "発生の初め",
+          "卵黄囊などで造血"
+        ],
+        [
+          "健常な成人",
+          "主に骨髄で造血"
+        ],
+        [
+          "成人の腸骨",
+          "赤色髄が残る場所"
+        ]
+      ]
     }
   ]
 }

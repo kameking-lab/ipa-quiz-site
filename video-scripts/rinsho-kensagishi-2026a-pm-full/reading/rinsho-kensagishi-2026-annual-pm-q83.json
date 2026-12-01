@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗Jo-1 抗体",
       "error_span": "抗Jo-1 抗体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗dsDNA 抗体",
       "error_span": "抗dsDNA 抗体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗セントロメア抗体",
       "error_span": "抗セントロメア抗体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗ミトコンドリア抗体",
       "error_span": "抗ミトコンドリア抗体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。抗アールエヌピー抗体です。",
+      "say": "正解は2番。核の中の斑紋に対応する、抗アールエヌピー抗体です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "核内の斑点状の蛍光は斑紋型に合い、選択肢では抗アールエヌピー抗体が対応します。パターンだけで確定せず、対応抗原を用いた検査で確認します。",
+      "say": "自分の細胞の核に付く抗体は、蛍光で付いた場所を見られます。この標本では、核の中に明るさの異なる斑点が混じります。2番の抗アールエヌピー抗体は、このような斑紋型から候補になります。抗体の種類は別の検査で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。抗ジェイオー、1抗体は主に細胞質の染色と関連する。",
+      "say": "1番の抗ジェイオー1抗体は、主に核の外の細胞質が染まる形と関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。抗ディーエスディーエヌエー抗体は主に均質型などの染色像と関連する。",
+      "say": "3番の抗二本鎖ディーエヌエー抗体は、核全体が比較的均一に染まる型などと関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。抗セントロメア抗体では核内に多数の点状蛍光が規則的に並ぶ像が特徴となる。",
+      "say": "4番の抗セントロメア抗体では、核の中に小さな点がいくつもはっきり見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。抗ミトコンドリア抗体は主に細胞質の染色と関連する。",
+      "say": "5番の抗ミトコンドリア抗体は、主に核の外の細胞質が染まる形と関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "蛍光パターンは抗体を推定する手掛かりとして使います。",
+      "say": "蛍光で核のどこが光るかを見て抗体を絞り、対応する抗原で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -336,6 +336,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q83/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "抗核抗体の蛍光の見え方",
+      "rows": [
+        [
+          "核内の斑紋",
+          "抗RNP抗体が候補"
+        ],
+        [
+          "核内のはっきりした点",
+          "抗セントロメア抗体の特徴"
+        ],
+        [
+          "主に細胞質",
+          "抗Jo-1抗体、抗ミトコンドリア抗体など"
+        ]
+      ]
     }
   ]
 }

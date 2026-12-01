@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "CCFA 培地",
       "error_span": "CCFA 培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "DHL 寒天培地",
       "error_span": "DHL 寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "WYOα 寒天培地",
       "error_span": "WYOα 寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "Skirrow 寒天培地",
       "error_span": "Skirrow 寒天培地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。セイヤー・マーチン培地です。",
+      "say": "正解は5番。淋菌の検査では、セイヤー・マーチン培地です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "セイヤー・マーチン培地は選択剤を加えたチョコレート寒天培地です。混在する菌を抑えて淋菌の分離に用います。",
+      "say": "選択分離培地は、試料にいろいろな菌が混じっていても、検査したい菌を見分けやすくする材料です。5番のセイヤー・マーチン培地が、この設問で問われた淋菌の検査に対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。シーシーエフエー培地はクロストリディオイデス、ディフィシルの選択分離に用いる。",
+      "say": "1番のシーシーエフエー培地は、ディフィシルという菌を区別する検査に対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ディーエイチエル寒天培地は腸内細菌などの分離に用いる。",
+      "say": "2番のディーエイチエル寒天培地は、主に腸内細菌の検査に使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ダブリューワイオーアルファ培地はレジオネラ属の選択分離に用いる。",
+      "say": "3番はダブリューワイオーアルファ寒天培地でした。検査したい菌を選ぶための別の培地であり、淋菌と対応する選択肢ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。スキロー培地はカンピロバクター属の選択分離に用いる。",
+      "say": "4番のスキロー寒天培地は、カンピロバクターの検査と結び付きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "培地の選択剤と対象菌を結び付けましょう。",
+      "say": "選択分離培地は、検査したい細菌の種類に合わせて選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -320,6 +320,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q70/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "選択分離培地の役割",
+      "rows": [
+        [
+          "試料",
+          "目的以外の菌も混じることがある"
+        ],
+        [
+          "目的",
+          "調べたい菌を見分けやすくする"
+        ],
+        [
+          "淋菌との組み合わせ",
+          "セイヤー・マーチン培地"
+        ]
+      ]
     }
   ]
 }

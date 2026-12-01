@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "H 鎖の可変部はC 末端側に存在する。",
       "error_span": "H 鎖の可変部はC 末端側に存在する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "L 鎖の定常部ドメインは2 つからなる。",
       "error_span": "L 鎖の定常部ドメインは2 つからなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "グロブリンクラスはL 鎖のイディオタイプで決定される。",
       "error_span": "グロブリンクラスはL 鎖のイディオタイプで決定される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ファブフラグメントはパパイン処理で得られるという記述です。",
+      "say": "正解は4番。ファブフラグメントはパパイン処理で得られる、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "パパイン処理で抗原結合部を持つファブが二つと、エフシーが一つに分かれます。",
+      "say": "抗体には、相手をつかむ2本の腕と、本体側の部分があります。4番のパパインは、たんぱく質を切る酵素です。この酵素で切ると、つかむ部分を持つファブが2つ、本体側のエフシーが1つできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。抗原抗体反応は水素結合や静電的相互作用などの非共有結合による。",
+      "say": "1番の共有結合は、電子を共有する強い結合です。抗体が抗原をつかむときは、水素結合などの力を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。エイチ鎖の可変部はエヌ末端側に位置する。",
+      "say": "2番は重い鎖の変化しやすい部分がシー末端側という記述でした。相手をつかむ場所はエヌ末端側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。エル鎖には可変部と定常部のドメインが一つずつある。",
+      "say": "3番は軽い鎖の定常部が2つという記述でした。軽い鎖には可変部と定常部が1つずつあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。クラスを決めるのはエイチ鎖の定常部であり、エル鎖のイディオタイプではない。",
+      "say": "5番は軽い鎖が抗体の種類を決めるという記述でした。分類を決めるのは、重い鎖の定常部です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "抗体の構造と、切断後の断片を対応させます。",
+      "say": "抗体をパパインで分けると、相手をつかむ側が2つ、本体側が1つになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -285,6 +285,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q79/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "パパインで抗体を分けたとき",
+      "rows": [
+        [
+          "Fab：2つ",
+          "抗原に結合する腕に当たる"
+        ],
+        [
+          "Fc：1つ",
+          "抗体の本体側に当たる"
+        ]
+      ]
     }
   ]
 }

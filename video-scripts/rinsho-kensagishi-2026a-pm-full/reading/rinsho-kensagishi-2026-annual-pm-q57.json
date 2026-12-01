@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃　癌",
       "error_span": "胃　癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝臓癌",
       "error_span": "肝臓癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "膀胱癌",
       "error_span": "膀胱癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。子宮頸癌です。",
+      "say": "正解は4番。ヒトパピローマウイルスと関係する子宮頸癌です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "高リスク型ヒトパピローマウイルスの持続感染が、子宮頸癌の発生に強く関係します。子宮体癌とは発生部位も関連因子も異なります。",
+      "say": "子宮の入口に近い部分が、子宮頸部です。4番の子宮頸癌は、この場所にできるがんです。リスクの高い型のヒトパピローマウイルスに長く感染していると、子宮頸部の細胞が変化する場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。胃癌ではヘリコバクター、ピロリなどとの関係が重要です。本問でエイチピーブイとの代表的な関連を問われたものは子宮頸癌です。",
+      "say": "1番の胃癌では、ヘリコバクター・ピロリという細菌との関係が知られています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。肝臓癌ではビー型肝炎やシー型肝炎などとの関係が重要です。本問のエイチピーブイに対応する代表的な悪性腫瘍とは区別します。",
+      "say": "2番の肝臓癌では、ビー型やシー型肝炎のウイルスなどが関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。膀胱癌では喫煙などの危険因子が重要です。本問でエイチピーブイの関与を代表的に問う子宮頸癌とは区別します。",
+      "say": "3番の膀胱癌では、喫煙などが危険因子として知られています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "子宮頸部と子宮体部の癌を分けて捉えます。",
+      "say": "ヒトパピローマウイルスとの代表的な関連は、子宮の入口側にできる子宮頸癌です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -252,6 +252,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q57/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "病気と関連する感染の例",
+      "rows": [
+        [
+          "子宮頸癌",
+          "高リスク型HPVの持続感染"
+        ],
+        [
+          "胃癌",
+          "ヘリコバクター・ピロリ"
+        ],
+        [
+          "肝臓癌",
+          "B型・C型肝炎など"
+        ]
+      ]
     }
   ]
 }

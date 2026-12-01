@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "TPPA 法では担体として炭素粒子を用いる。",
       "error_span": "TPPA 法では担体として炭素粒子を用いる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "RPR 法では検査前に血清の不活化が必要である。",
       "error_span": "RPR 法では検査前に血清の不活化が必要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "スクリーニング検査としてTP 抗原の検出が行われている。",
       "error_span": "スクリーニング検査としてTP 抗原の検出が行われている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。生物学的偽陽性、ビーエフピー、はアールピーアール法で認められるという記述です。",
+      "say": "正解は2番。生物学的偽陽性、ビーエフピー、はアールピーアール法で認められる、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "アールピーアール法は脂質抗原に反応する抗体を捉えます。そのため梅毒以外の状態でも反応し、生物学的偽陽性を生じることがあります。",
+      "say": "偽陽性は、調べたい病気がないのに検査が陽性になることです。2番のアールピーアール法は、脂質に反応する抗体を検出します。他の病気や体の状態でもこの抗体に反応し、梅毒がなくても陽性になる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ティーピーピーエー法の担体はゼラチン粒子であり、炭素粒子ではない。",
+      "say": "1番はティーピーピーエー法で担体に炭素粒子を使うという記述でした。抗原を載せる粒にはゼラチン粒子を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。アールピーアール法では検体血清の加熱不活化を原則必要としない。",
+      "say": "3番は検査前に血清を熱で処理するという記述でした。アールピーアール法は、原則としてその処理が不要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。通常の血清スクリーニングでは抗原ではなく抗体を検出する。",
+      "say": "4番は最初に病原体の抗原を検出するという記述でした。通常の血清検査で調べるのは抗体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。母体由来アイジージーは胎盤を通過するため、児のアイジージー陽性だけで先天感染を示すことはできない。",
+      "say": "5番は、赤ちゃんのアイジージー型抗体で先天梅毒を診断するという記述でした。母親のアイジージーが胎盤を通るため、その結果だけでは赤ちゃんの感染を判断できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "梅毒血清検査では何に対する抗体を検出するかを確認します。",
+      "say": "アールピーアール法の陽性には梅毒以外の反応もあるので、何に対する抗体を測ったか確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -300,6 +300,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q82/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "梅毒の血清検査で何を測るか",
+      "rows": [
+        [
+          "RPR",
+          "脂質に反応する抗体"
+        ],
+        [
+          "生物学的偽陽性",
+          "梅毒以外でも反応することがある"
+        ],
+        [
+          "出生直後のIgG",
+          "母親から渡った抗体もある"
+        ]
+      ]
     }
   ]
 }

@@ -53,7 +53,7 @@
       "verdict": "incorrect",
       "judgement_span": "PIVKA-II",
       "error_span": "PIVKA-II",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -61,7 +61,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルブミン",
       "error_span": "アルブミン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -69,7 +69,7 @@
       "verdict": "incorrect",
       "judgement_span": "D-ダイマー",
       "error_span": "D-ダイマー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。抗カルジオリピン抗体です。",
+      "say": "正解は5番。凝固を妨げる抗体を調べるため、抗カルジオリピン抗体を選びます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "正常血漿を半量混ぜても凝固時間は大きく延長したままです。凝固因子の不足だけでは説明しにくく、阻害因子を考えます。抗リン脂質抗体の一つである抗カルジオリピン抗体が診断の手掛かりです。",
+      "say": "エーピーティーティーは、血液が固まるまでの時間を見る検査です。正常な血漿を混ぜると、不足した材料は補えます。この例では、正常血漿と半分ずつ混ぜても79秒と長く、正常血漿だけの25秒まで戻りません。固まるのを妨げる因子を考え、5番の抗カルジオリピン抗体の検査が手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ピブカツーはビタミンケー欠乏などで生じる異常プロトロンビンで、この混合試験の所見を直接調べる検査ではない。",
+      "say": "1番のピブカツーは、ビタミンケー不足などで作られる異常なたんぱく質を調べる項目です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -293,7 +293,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。アルブミンは肝合成能などの指標で、凝固阻害因子の検索にはならない。",
+      "say": "2番のアルブミンは、肝臓でたんぱく質を作る働きなどを調べる指標です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -304,7 +304,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ディー、ダイマーは架橋フィブリンの分解産物で、血栓形成と線溶の指標である。",
+      "say": "3番のディーダイマーは、できた血の塊の成分が分解された跡を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -315,7 +315,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。フォンヴィレブランド因子は一次止血と第八因子の安定化に関係するが、本例の混合試験から優先する項目ではない。",
+      "say": "4番のフォンヴィレブランド因子は血小板を傷に付けるのを助けます。この結果では、凝固を妨げるものの検索を優先します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,7 +326,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "正常血漿で補正されるかどうかが判断の軸です。",
+      "say": "正常な血漿を混ぜても凝固時間が十分に短くならなければ、凝固を妨げる因子を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -380,6 +380,31 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q62/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "APTT混合試験の読取り",
+      "rows": [
+        [
+          "患者血漿だけ",
+          "87秒"
+        ],
+        [
+          "正常血漿と半分ずつ",
+          "79秒。十分に補正されない"
+        ],
+        [
+          "正常血漿だけ",
+          "25秒"
+        ],
+        [
+          "次に調べるもの",
+          "凝固を妨げる因子"
+        ]
+      ]
     }
   ]
 }

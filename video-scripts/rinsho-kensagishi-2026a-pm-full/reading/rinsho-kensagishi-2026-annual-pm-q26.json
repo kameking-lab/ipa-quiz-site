@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒプスアリスミア",
       "error_span": "ヒプスアリスミア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "周期性同期性放電〈PSD〉",
       "error_span": "周期性同期性放電〈PSD〉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビルドアップです。",
+      "say": "正解は2番。過呼吸でゆっくりした大きな波が増える、ビルドアップです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "過呼吸の開始後に広汎な高振幅徐波が増えていく反応がビルドアップです。明瞭な棘波を伴う規則的な棘徐波複合とは異なります。",
+      "say": "過呼吸をすると、血液の二酸化炭素が減り、脳波が変わる場合があります。2番のビルドアップは、呼吸を始めた2分後に、広い範囲でゆっくりした大きな波が増える反応です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。三相波は代謝性脳症などで見られる、陰性、陽性、陰性の三相からなる波形です。今回の過呼吸後の徐波とは形が異なります。",
+      "say": "1番の三相波は、上や下へ向く3つの部分が組み合わさった形です。一般に代謝異常などで見られます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三ヘルツ棘徐波複合は欠神発作に特徴的です。過呼吸で誘発されることもありますが、本問には規則的な棘波と徐波の複合がありません。",
+      "say": "3番の3ヘルツ棘徐波複合は、鋭い波と遅い波が一定の速さで続きます。本問ではその規則的な組み合わせがありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ヒプスアリスミアは、ウエスト症候群で見られる高振幅徐波と多焦点性棘波が無秩序に混じる脳波です。過呼吸による生理的反応とは異なります。",
+      "say": "4番のヒプスアリスミアは、強くゆっくりした波と各所の鋭い波が乱雑に混じります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。周期性同期性放電は、鋭い波形が一定の間隔で繰り返される所見です。本問にはその周期性がありません。",
+      "say": "5番の周期性同期性放電は、鋭い波がそろい、一定の間隔で何度も出る所見です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "賦活前後の変化と、棘波の有無が判断の軸です。",
+      "say": "過呼吸後に広い範囲で遅い波が増え、鋭い波の規則的な並びがなければ、ビルドアップを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -331,6 +331,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q26/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "過呼吸前後で変わる脳波",
+      "rows": [
+        [
+          "過呼吸を開始",
+          "検査前の波と比べる"
+        ],
+        [
+          "2分後",
+          "広い範囲で大きくゆっくりした波が増える"
+        ],
+        [
+          "判定",
+          "ビルドアップ"
+        ]
+      ]
     }
   ]
 }

@@ -44,7 +44,7 @@
       "verdict": "incorrect",
       "judgement_span": "塩化ベンザルコニウム",
       "error_span": "塩化ベンザルコニウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロルヘキシジン",
       "error_span": "クロルヘキシジン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "グルタルアルデヒド",
       "error_span": "グルタルアルデヒド",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -185,7 +185,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4,5]",
-      "say": "正解は4番と5番。次亜塩素酸ナトリウム、ポビドンヨードです。",
+      "say": "正解は4番と5番。次亜塩素酸ナトリウムとポビドンヨードです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "次亜塩素酸ナトリウムとポビドンヨードは中水準に分類されます。消毒薬は作用範囲によって水準を整理します。",
+      "say": "消毒薬の水準は、どんな種類の微生物まで作用するかを示す分類です。4番の次亜塩素酸ナトリウムと、5番のポビドンヨードは、中水準に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。第四級アンモニウム塩で、低水準消毒薬に分類される。",
+      "say": "1番の塩化ベンザルコニウムは、第4級アンモニウム塩の低水準消毒薬です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。クロルヘキシジンは低水準消毒薬として扱う。",
+      "say": "2番のクロルヘキシジンも、低水準消毒薬として扱われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。グルタルアルデヒドは高水準消毒薬に分類される。",
+      "say": "3番のグルタルアルデヒドは、高水準に分類されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "消毒薬は名称と作用水準を対応させましょう。",
+      "say": "消毒薬は強さの印象だけでなく、作用する微生物の範囲で分類します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,6 +253,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q68/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "消毒薬の水準",
+      "rows": [
+        [
+          "高水準",
+          "グルタルアルデヒド"
+        ],
+        [
+          "中水準",
+          "次亜塩素酸ナトリウム、ポビドンヨード"
+        ],
+        [
+          "低水準",
+          "塩化ベンザルコニウム、クロルヘキシジン"
+        ]
+      ]
     }
   ]
 }

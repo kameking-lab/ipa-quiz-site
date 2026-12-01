@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロタウイルス ― 細気管支炎",
       "error_span": "ロタウイルス ― 細気管支炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "アデノウイルス ― 手足口病",
       "error_span": "アデノウイルス ― 手足口病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヒトRS ウイルス ― 急性胃腸炎",
       "error_span": "ヒトRS ウイルス ― 急性胃腸炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "コクサッキーウイルス ― 重症熱性血小板減少症候群",
       "error_span": "コクサッキーウイルス ― 重症熱性血小板減少症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ムンプスウイルス、流行性耳下腺炎です。",
+      "say": "正解は4番。ムンプスウイルス、流行性耳下腺炎の組み合わせです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ムンプスウイルスは流行性耳下腺炎の原因です。ウイルス名と代表的な疾患を結び付けます。",
+      "say": "耳下腺は、耳の前から下にある唾液を作る器官です。4番はムンプスウイルスと流行性耳下腺炎を結び付けていました。耳下腺が腫れる、おたふくかぜの原因です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ロタウイルスは主に急性胃腸炎の原因である。",
+      "say": "1番はロタウイルスと細気管支炎でした。ロタウイルスは、急な下痢などを起こす胃腸炎の原因です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。手足口病はコクサッキーウイルスやエンテロウイルスなどによる。",
+      "say": "2番はアデノウイルスと手足口病でした。手足口病の主な原因にはコクサッキーウイルスなどがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。アールエスウイルスは細気管支炎などの呼吸器感染症を起こす。",
+      "say": "3番はアールエスウイルスと胃腸炎でした。アールエスウイルスは、細気管支炎など呼吸器の感染を起こします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。重症熱性血小板減少症候群はエスエフティーエスウイルスによる。",
+      "say": "5番はコクサッキーウイルスと重症熱性血小板減少症候群でした。後者は、エスエフティーエスウイルスの感染で起こります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "病原体と主な感染部位を対応させます。",
+      "say": "おたふくかぜは耳の近くの唾液の器官が腫れ、ムンプスウイルスが原因です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,6 +275,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q77/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ウイルス名と代表的な病気",
+      "rows": [
+        [
+          "ムンプスウイルス",
+          "流行性耳下腺炎"
+        ],
+        [
+          "ロタウイルス",
+          "急性胃腸炎"
+        ],
+        [
+          "RSウイルス",
+          "細気管支炎など"
+        ]
+      ]
     }
   ]
 }

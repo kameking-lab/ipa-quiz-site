@@ -216,7 +216,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2,5]",
-      "say": "正解は2番と5番。位相相殺、生理的な時間的分散です。",
+      "say": "正解は2番と5番。位相相殺と、生理的な時間的分散です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -228,7 +228,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "長い距離を伝わるほど神経線維ごとの伝導速度の差が到達時刻のずれとして広がります。これが時間的分散で、波形の正負が打ち消し合う位相相殺も生じ、全体の振幅が低下します。",
+      "say": "感覚神経を構成する線維は、信号を伝える速さが少しずつ違います。遠い所を刺激したほうが到着時間の差が広がり、5番の時間的分散が起こります。すると重なった波の上向きと下向きが打ち消し合い、2番の位相相殺が生じます。全体の波の高さが下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。不応期は活動電位の直後に再興奮しにくくなる時期です。異なる刺激部位を比較した本問の正常な振幅低下の説明にはなりません。",
+      "say": "1番の不応期は、信号を出した直後に同じ神経が再び反応しにくい時間です。離れた刺激位置による波の違いとは仕組みが異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -250,7 +250,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。伝導ブロックは一部の線維で興奮が伝わらない病的現象です。健常者の長い伝導距離によるスナップ減衰を、振幅低下だけでブロックと断定しません。",
+      "say": "4番の伝導ブロックは、病気などで一部の神経に信号が届かない現象です。健常者でも距離によって波は低くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -261,7 +261,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "伝導距離が長いと正常でも波形の重なり方が変わります。",
+      "say": "健常者でも遠い所から伝わると、信号の到着がばらけ、重なった波の高さが下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,6 +290,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/partial75-20261011.json#rinsho-kensagishi-2026-annual-pm-q21/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "神経の波の振幅が下がる流れ",
+      "rows": [
+        [
+          "伝わる距離が長い",
+          "速さの差で到着がばらける"
+        ],
+        [
+          "波の重なり",
+          "上向きと下向きの波で相殺"
+        ],
+        [
+          "全体",
+          "振幅が下がる"
+        ]
+      ]
     }
   ]
 }

@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "血管を収縮させる。",
       "error_span": "血管を収縮させる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "100 個のアミノ酸で構成される。",
       "error_span": "100 個のアミノ酸で構成される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナトリウムの再吸収を促進する。",
       "error_span": "ナトリウムの再吸収を促進する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。心室で合成されるという記述です。",
+      "say": "正解は2番。心室で合成される、という記述です。主に心室が作ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ビーエヌピーは主に心室で合成されます。心室壁への負荷に応じて分泌が増え、心不全の検査に利用されます。",
+      "say": "心室は、血液を心臓から押し出す部屋です。2番のビーエヌピーは、主に心室で作られる短いたんぱく質です。心室の壁に負担がかかると増えるため、心不全を調べる材料になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ビーエヌピーは血管を拡張させる作用をもつ。",
+      "say": "1番は血管を縮めるという記述でした。ビーエヌピーは血管を広げる方向に働きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。成熟したビーエヌピーは32個のアミノ酸からなります。108個の前駆体が切断され、ビーエヌピーとエヌティープロビーエヌピーになります。",
+      "say": "3番はアミノ酸100個でできるという記述でした。実際に働く形は、アミノ酸32個です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ビーエヌピーはナトリウムの再吸収を抑え、ナトリウムの排泄と利尿を促します。",
+      "say": "4番はナトリウムを体へ戻すという記述でした。むしろ尿へ出しやすくし、水分の排出も促します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ビーエヌピーは採血後、血漿中のプロテアーゼによって分解されやすく、室温では不安定である。イーディーティーエー採血管で採血し、冷やしたうえで速やかに測定する必要がある。",
+      "say": "5番は採血後に室温でも安定という記述でした。室温では分解されやすいため、試料の保存方法と測るまでの時間を守ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "産生部位と利尿作用、検体の安定性を整理します。",
+      "say": "ビーエヌピーは、心室の負担で増え、体から塩分と水分を出す方向に働きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q40/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "BNPが増える理由と働き",
+      "rows": [
+        [
+          "作る場所",
+          "主に心室"
+        ],
+        [
+          "増えるきっかけ",
+          "心室の壁に負担がかかる"
+        ],
+        [
+          "働き",
+          "ナトリウムや水分の排出を促す"
+        ]
+      ]
     }
   ]
 }

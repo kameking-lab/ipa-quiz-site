@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "関節リウマチ〈RA〉 ― 抗CCP 抗体",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "原発性胆汁性胆管炎〈PBC〉 ― 抗ミトコンドリア抗体",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。グッドパスチャー症候群、抗アセチルコリンレセプター抗体です。",
+      "say": "正解は4番。グッドパスチャー症候群、抗アセチルコリンレセプター抗体。この組み合わせが誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "グッドパスチャー症候群に対応するのは抗糸球体基底膜抗体です。抗アセチルコリンレセプター抗体は重症筋無力症に対応します。",
+      "say": "自己抗体は、自分の体の成分を認識する抗体です。4番のグッドパスチャー症候群では、腎臓で血液をこし取る場所などの膜に対する抗体を調べます。アセチルコリン受容体への抗体は、神経から筋肉への合図が届きにくくなる重症筋無力症に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。悪性貧血では抗内因子抗体がみられ、ビタミンビー12吸収の障害に関わる。",
+      "say": "1番の悪性貧血には、ビタミンビー12を吸収するための内因子を妨げる抗体が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。バセドウ病ではティーエスエイチレセプターに対する自己抗体が関係する。",
+      "say": "2番のバセドウ病には、甲状腺の細胞のティーエスエイチ受容体に対する抗体が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。抗シーシーピー抗体は関節リウマチの診断に用いられる。",
+      "say": "3番の関節リウマチでは、抗シーシーピー抗体が診断の手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。原発性胆汁性胆管炎では抗ミトコンドリア抗体が重要である。",
+      "say": "5番の原発性胆汁性胆管炎では、抗ミトコンドリア抗体が手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "自己抗体は標的と関連疾患の組で整理します。",
+      "say": "グッドパスチャー症候群で調べるのは、糸球体の基底膜に対する自己抗体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -300,6 +300,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q81/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "症候群と抗体の標的",
+      "rows": [
+        [
+          "グッドパスチャー症候群",
+          "糸球体基底膜"
+        ],
+        [
+          "重症筋無力症",
+          "アセチルコリン受容体"
+        ]
+      ]
     }
   ]
 }

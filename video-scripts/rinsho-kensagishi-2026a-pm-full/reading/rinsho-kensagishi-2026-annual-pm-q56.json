@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "回　腸",
       "error_span": "回　腸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "結　腸",
       "error_span": "結　腸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "直　腸",
       "error_span": "直　腸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -185,7 +185,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1,5]",
-      "say": "正解は1番と5番。胃、十二指腸です。",
+      "say": "正解は1番と5番。胃と十二指腸です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "胃は腹腔動脈系から血流を受けます。十二指腸も、上腸間膜動脈系だけでなく腹腔動脈系の上膵十二指腸動脈から供血を受けます。",
+      "say": "栄養血管は、臓器に酸素などを含む血液を届ける血管です。1番の胃は、腹腔動脈から分かれる動脈で血液が届きます。5番の十二指腸は、上腸間膜動脈に加え、腹腔動脈からつながる枝からも血液が届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。回腸は主に上腸間膜動脈系から供血を受けます。本問で問われた腹腔動脈に由来する血管の代表的な対象とは区別します。",
+      "say": "2番の回腸は、小腸の後ろ側で、主に上腸間膜動脈の枝から血液が届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。結腸は部位に応じて上腸間膜動脈系や下腸間膜動脈系から供血を受けます。本問の胃や十二指腸とは区別します。",
+      "say": "3番の結腸は大腸の一部で、場所によって上腸間膜動脈か下腸間膜動脈の枝が主になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。直腸は下腸間膜動脈系や内腸骨動脈系などから供血を受けます。腹腔動脈系の胃や十二指腸と区別します。",
+      "say": "4番の直腸は、下腸間膜動脈や内腸骨動脈から分かれた血管などの血液を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "消化管には複数の動脈系から供血される部分があります。",
+      "say": "胃に加え、十二指腸にも腹腔動脈の系統から血液が届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,6 +253,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q56/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "消化管へ血液を届ける動脈",
+      "rows": [
+        [
+          "腹腔動脈の系統",
+          "胃、十二指腸の一部など"
+        ],
+        [
+          "上腸間膜動脈の系統",
+          "十二指腸の一部、回腸など"
+        ],
+        [
+          "結腸・直腸",
+          "場所で主な動脈が異なる"
+        ]
+      ]
     }
   ]
 }

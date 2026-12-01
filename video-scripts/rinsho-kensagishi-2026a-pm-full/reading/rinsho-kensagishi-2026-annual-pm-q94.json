@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "バリアフリー",
       "error_span": "バリアフリー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "セカンドオピニオン",
       "error_span": "セカンドオピニオン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノーマライゼーション",
       "error_span": "ノーマライゼーション",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "ユニバーサルデザイン",
       "error_span": "ユニバーサルデザイン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。インフォームドコンセントです。",
+      "say": "正解は5番。説明を受けて自分で同意する、インフォームドコンセントです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "人を対象とする医学研究では、十分な説明を受けたうえで自由意思によって同意することが必要です。この原則がインフォームドコンセントです。",
+      "say": "ヘルシンキ宣言は、人が参加する医学研究で守るべき倫理を示します。5番のインフォームドコンセントは、参加する人が研究の目的や不利益などを理解し、強制されずに同意を決めるという考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。バリアフリーは生活や移動などの障壁を取り除く考え方である。",
+      "say": "1番のバリアフリーは、移動や生活を難しくする障壁を取り除く考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。セカンドオピニオンは別の医師などの意見を求めることで、ここで問う研究参加への同意とは異なる。",
+      "say": "2番のセカンドオピニオンは、別の医師などに意見を聞くことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ノーマライゼーションは障害の有無にかかわらず地域で生活する考え方である。",
+      "say": "3番のノーマライゼーションは、障害の有無にかかわらず、地域で生活できるようにする考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ユニバーサルデザインは幅広い人が使いやすい設計を目指す考え方である。",
+      "say": "4番のユニバーサルデザインは、初めから幅広い人が使いやすい形を考えることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "研究参加への説明と自由意思による同意が要点です。",
+      "say": "研究に参加する人が十分に説明を受け、自分の意思で同意することを大切にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q94/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "人を対象とする研究での同意",
+      "rows": [
+        [
+          "研究者",
+          "目的や不利益などを説明"
+        ],
+        [
+          "参加する人",
+          "内容を理解し、自由に決める"
+        ],
+        [
+          "原則",
+          "インフォームドコンセント"
+        ]
+      ]
     }
   ]
 }

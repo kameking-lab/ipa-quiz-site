@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄　剤 ― 赤　色",
       "error_span": "鉄　剤 ― 赤　色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。硫酸バリウム、白色です。",
+      "say": "正解は4番。硫酸バリウム、白色の組み合わせです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "硫酸バリウムは消化管の造影に使われ、排泄されると便が白くなります。",
+      "say": "4番は硫酸バリウムと白い便の組み合わせでした。硫酸バリウムは白い造影剤です。胃や腸をエックス線で見えやすくするために飲み、便と一緒に体の外へ出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。鉄剤を飲むと便は黒色になります。赤色ではないので、選びません。",
+      "say": "1番は鉄剤で赤い便になるという組み合わせでした。鉄剤で特徴的なのは黒い便です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。蒼鉛、ビスマス、製剤は硫化ビスマスができるため便が黒色になります。白色ではないので、選びません。",
+      "say": "2番はビスマスで白い便になるという記述でした。腸の中で硫化ビスマスができ、便が黒くなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。葉緑素、クロロフィル、製剤では便が緑色になります。黒色ではないので、選びません。",
+      "say": "3番は葉緑素の薬で黒くなるという記述でした。葉緑素は緑色を示す成分なので、便も緑色になることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "便の色は出血だけでなく薬剤でも変化します。",
+      "say": "便の色が変わったら出血に加え、バリウムなど、直前に飲んだ薬や造影剤も確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -259,6 +259,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q3/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "薬と便の色の組み合わせ",
+      "rows": [
+        [
+          "硫酸バリウム",
+          "白"
+        ],
+        [
+          "鉄剤・ビスマス",
+          "黒"
+        ],
+        [
+          "葉緑素の製品",
+          "緑"
+        ]
+      ]
     }
   ]
 }

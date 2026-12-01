@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "補体が関与する。",
       "error_span": "補体が関与する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘモグロビン尿を認める。",
       "error_span": "ヘモグロビン尿を認める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ABO 不適合輸血で起こる。",
       "error_span": "ABO 不適合輸血で起こる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。間接ビリルビンが上昇するという記述です。",
+      "say": "正解は4番。間接ビリルビンが上昇する、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "血管外溶血では脾臓や肝臓のマクロファージが赤血球を処理します。ヘムの分解が増え、間接ビリルビンが上昇します。",
+      "say": "溶血は赤血球が壊れることです。血管の外で赤血球が壊れるときは、脾臓や肝臓の細胞が取り込み、処理します。4番の間接ビリルビンは、そのときに赤血球の色素の一部が分解されて増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。補体による直接の赤血球破壊は血管内溶血の代表的機序であり、本問の正答ではない。",
+      "say": "1番の補体で赤血球が直接壊れるのは、血管の中で起こる溶血の代表例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ヘモグロビン尿は血管内で遊離したヘモグロビンが増える際に目立つ所見である。",
+      "say": "2番のヘモグロビン尿は、血管内で赤血球から出たヘモグロビンが尿に出る所見です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。エービーオー不適合による急性溶血は、主に血管内溶血として捉える。",
+      "say": "3番のエービーオー不適合で急に起きる溶血は、主に血管内で起こります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ハプトグロビンの著明な低下は、遊離ヘモグロビンと結合する血管内溶血で特徴的となる。",
+      "say": "5番のハプトグロビンは、血液中に出たヘモグロビンと結合するたんぱく質です。強い低下は、血管内での溶血の手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "赤血球が血管の内外のどちらで壊れるかを押さえます。",
+      "say": "脾臓や肝臓で赤血球が処理されると、色素の分解で間接ビリルビンが増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q88/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "赤血球が壊れる場所と所見",
+      "rows": [
+        [
+          "血管外溶血",
+          "脾臓・肝臓で処理。間接ビリルビン上昇"
+        ],
+        [
+          "血管内溶血",
+          "ヘモグロビン尿、ハプトグロビン低下が手掛かり"
+        ]
+      ]
     }
   ]
 }

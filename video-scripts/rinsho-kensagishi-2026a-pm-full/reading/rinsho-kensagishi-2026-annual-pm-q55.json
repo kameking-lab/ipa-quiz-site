@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "H-E 染色",
       "error_span": "H-E 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "Grocott 染色",
       "error_span": "Grocott 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "mucicarmine 染色",
       "error_span": "mucicarmine 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "Warthin-Starry 染色",
       "error_span": "Warthin-Starry 染色",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。パス反応です。",
+      "say": "正解は2番。アメーバが赤紫に強く染まるパス反応です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "虫体が赤紫色に強く染まる色調はパス反応に合います。銀染色の黒い染まり方とは異なります。",
+      "say": "染色方法を見分けるには、何に色が付き、どんな色になるかを見ます。この大腸の標本では、アメーバの体が目立って赤紫に染まります。糖を含む成分を赤紫に染める、2番のパス反応に合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。エイチイー染色では核が青紫、細胞質や間質が主に赤から桃色に染まります。原提示された標本のアメーバが強く赤紫色に染まる特殊染色像とは異なります。",
+      "say": "1番のエイチイー染色は、主に核を青紫、周りの細胞質や組織を桃色に染めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。グロコット染色は真菌などを黒色に染める銀染色です。原提示された標本の赤紫色に強調されたアメーバ像の染色法ではありません。",
+      "say": "3番のグロコット染色は、真菌の壁などを銀で黒く染めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ムチカルミン染色は上皮性粘液やシーアールワイピーティーオーシーオーシーシーユーエスの莢膜などを染める方法です。原提示された標本のアメーバを強調するパス反応とは区別します。",
+      "say": "4番のムチカルミンは、細胞が出す粘液や、クリプトコックスの外側の被膜などを染めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ワルチン・スターリー染色は一部の細菌などを銀で黒色に強調します。原提示された標本の赤紫色の染色像には合いません。",
+      "say": "5番のワルチン・スターリー染色は、一部の細菌を銀で黒く目立たせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "染色法は虫体の形に加え、染まる色を手掛かりにします。",
+      "say": "この標本は、アメーバの形と、体が赤紫に強く染まることを手掛かりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -351,6 +351,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/pr759-remaining9.json#rinsho-kensagishi-2026-annual-pm-q55/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "染色法による色と対象の違い",
+      "rows": [
+        [
+          "PAS反応",
+          "赤紫。アメーバの体が強く染まる"
+        ],
+        [
+          "Grocott染色",
+          "真菌などを黒く染める"
+        ],
+        [
+          "H-E染色",
+          "核が青紫、細胞質などが桃色"
+        ]
+      ]
     }
   ]
 }

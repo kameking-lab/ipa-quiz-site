@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。妊娠回数です。",
+      "say": "正解は1番。問診票で尋ねない項目は妊娠回数です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "問われているのは妊娠の有無ではなく、妊娠回数です。問診票には妊娠中かどうかなどの項目はありますが、妊娠した回数を尋ねる項目はありません。",
+      "say": "献血の問診票は、現在の体調や感染などのリスクに関わることを確認します。1番の妊娠回数は尋ねません。妊娠中かどうかという質問は、現在の状態を尋ねる質問です。過去に何回妊娠したかとは目的が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "現在の状態を尋ねる項目と、回数を尋ねる項目は別です。",
+      "say": "この問では、今妊娠しているかと、妊娠した回数を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,6 +219,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q87/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "献血時の問診で尋ねる内容",
+      "rows": [
+        [
+          "妊娠の質問",
+          "現在の状態を尋ねる"
+        ],
+        [
+          "設問で選ぶ項目",
+          "妊娠した回数は尋ねない"
+        ]
+      ]
     }
   ]
 }

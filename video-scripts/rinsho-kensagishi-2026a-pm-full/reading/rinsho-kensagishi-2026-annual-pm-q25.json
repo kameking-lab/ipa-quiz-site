@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺水腫",
       "error_span": "肺水腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺切除後",
       "error_span": "肺切除後",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "間質性肺炎",
       "error_span": "間質性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。慢性閉塞性肺疾患です。",
+      "say": "正解は4番。息が出にくくなる慢性閉塞性肺疾患です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "慢性閉塞性肺疾患では呼気の気流が制限されます。努力肺活量に対する最初の一秒間に吐ける量の割合が低くなるため、一秒率が低下します。",
+      "say": "1秒率は、力いっぱい吐いた全体の量のうち、最初の1秒で出た割合です。4番の慢性閉塞性肺疾患では、気道が狭くなるなどして息を一気に出せません。最初の1秒で出る割合が下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。肺水腫では、肺間質や肺胞に水が溜まって肺のコンプライアンスが下がり、主に肺活量が減る拘束性のパターンになります。1秒率の低下は特徴ではありません。",
+      "say": "1番の肺水腫は、肺に液がたまり、肺が広がりにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。肺切除後は、切除で肺の容積が減るため肺活量が低下する拘束性障害になります。1秒率は保たれるのが一般的です。",
+      "say": "2番の肺切除後は、肺の一部がなくなるので全体として吐ける量が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。間質性肺炎は、線維化で肺が硬くなる代表的な拘束性障害です。パーセント肺活量や拡散能は低下しますが、1秒率は正常か、むしろ高くなります。",
+      "say": "3番の間質性肺炎は、肺が硬くなり、吸ったり吐いたりできる全体の量が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。睡眠時無呼吸症候群は、睡眠中に上気道が閉塞したり呼吸中枢の働きが落ちたりする病態です。覚醒時のスパイロメトリーで1秒率が下がることは特徴ではなく、診断には睡眠ポリグラフィ、ピーエスジー、などを用います。",
+      "say": "5番の睡眠時無呼吸症候群では眠っている間の呼吸が止まります。起きているときに測る1秒率が低いことは、主な特徴ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "気流制限と肺容量の減少を分けて捉えます。",
+      "say": "出せる息全体の量と、最初の1秒でどれだけの割合を出せるかを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q25/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "肺の働きで減るものの違い",
+      "rows": [
+        [
+          "慢性閉塞性肺疾患",
+          "気流が制限され、1秒率が低下"
+        ],
+        [
+          "肺切除後・間質性肺炎など",
+          "肺容量が減る"
+        ]
+      ]
     }
   ]
 }

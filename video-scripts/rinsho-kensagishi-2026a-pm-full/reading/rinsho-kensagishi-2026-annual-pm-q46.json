@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "シッフ試薬の作製には濃硫酸を用いる。",
       "error_span": "シッフ試薬の作製には濃硫酸を用いる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "シッフ試薬には酸性フクシンが含まれる。",
       "error_span": "シッフ試薬には酸性フクシンが含まれる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "シッフ試薬の効力の確認には95％エタノールを用いる。",
       "error_span": "シッフ試薬の効力の確認には95％エタノールを用いる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ボイルドシッフ試薬に比べコールドシッフ試薬は染色性が弱い。",
       "error_span": "ボイルドシッフ試薬に比べコールドシッフ試薬は染色性が弱い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。グリコーゲン検出の場合セロイジン被膜法が有効であるという記述です。",
+      "say": "正解は4番。グリコーゲン検出の場合セロイジン被膜法が有効である、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "グリコーゲンは水溶性で、染色中に流出しやすい物質です。セロイジンで切片を覆うと流出を防ぎ、検出に役立ちます。",
+      "say": "グリコーゲンは、水に溶ける貯蔵用の糖です。4番のセロイジン被膜法では、薄く切った標本に膜を作り、染色の途中にグリコーゲンが水に溶けて逃げるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。シッフ試薬の作製には、塩基性フクシン・亜硫酸水素ナトリウム、重亜硫酸ナトリウム、・塩酸、1エヌ塩酸、を使います。濃硫酸は使わないので、選びません。",
+      "say": "1番はシッフ試薬に濃硫酸を使うという記述でした。標準的な作製に使う酸は塩酸です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。シッフ試薬に使うのは塩基性フクシンです。酸性フクシンはワン・ギーソン染色などに使う別の色素です。",
+      "say": "2番は酸性フクシンが入るという記述でした。シッフ試薬に使う色素は塩基性フクシンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。シッフ試薬の効力は、ホルマリン、ホルムアルデヒド、を数滴加えたときに、すばやく赤紫色になるかどうかで確かめます。95パーセントエタノールは使わないので、選びません。",
+      "say": "3番は95パーセントのエタノールで効力を確認するという記述でした。色が出るか確かめるにはホルムアルデヒドを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。一般的な処方では、コールドシッフ試薬はボイルドシッフ試薬より染色性が強いとされています。弱いという記述は誤りです。",
+      "say": "5番はコールドシッフの方が染まりにくいという記述でした。一般的な処方では、コールドシッフの方が強く染まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "染色の反応と、検出物質の流出防止を分けます。",
+      "say": "水に溶けて流出しやすい物を染めるには、先に膜で標本にとどめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,6 +275,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q46/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "PAS反応でグリコーゲンを検出する",
+      "rows": [
+        [
+          "問題",
+          "水に溶けて流れ出やすい"
+        ],
+        [
+          "処理",
+          "セロイジンの膜で覆う"
+        ],
+        [
+          "効果",
+          "薄い組織片に残り、染色で見つけやすい"
+        ]
+      ]
     }
   ]
 }

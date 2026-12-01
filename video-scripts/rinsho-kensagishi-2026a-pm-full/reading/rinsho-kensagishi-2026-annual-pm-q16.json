@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大動脈弁狭窄症、左室壁の菲薄化です。",
+      "say": "正解は4番。大動脈弁狭窄症、左室壁の菲薄化。この組み合わせが誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "大動脈弁狭窄症では左室に圧負荷がかかり、壁は厚くなります。左室壁の菲薄化とする組合せが誤りです。",
+      "say": "大動脈弁は、左心室から全身へ血液を送り出す出口です。4番では、その出口が狭くなると壁が薄くなるとしています。狭い出口に血液を押し出すには強い圧力が必要なので、むしろ左心室の壁が厚くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。高血圧性心疾患では左室に圧負荷がかかり、求心性肥大が見られます。",
+      "say": "1番は高血圧と左心室の求心性肥大でした。圧力が高いところへ血液を送るため、中心を囲むように壁が厚くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。心房中隔欠損症では左房から右房への短絡により右心系の容量負荷が増え、右房や右室が拡大します。",
+      "say": "2番は心房中隔欠損症と右心房の拡大でした。左右の部屋の間の穴から血液が右に流れ込み、右側が広がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。僧帽弁狭窄症では交連部が癒合し、拡張期に前尖がドーム状に膨らむドーミングが見られます。",
+      "say": "3番は僧帽弁狭窄症とドーミングでした。弁の一部がくっつき、開くときに弁の先が丸くふくらみます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。肺高血圧症では右室に圧負荷がかかり、右室の肥大や拡大が見られます。",
+      "say": "5番は肺高血圧症と右心室の拡大でした。肺に血液を送る右側の部屋が強い圧力を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "圧負荷では心室壁が厚くなることを押さえます。",
+      "say": "出口が狭いと左心室は強い圧力で押し出す必要があり、壁は厚くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q16/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "心臓の超音波で見る変化",
+      "rows": [
+        [
+          "大動脈弁が狭い",
+          "左心室の壁が厚くなる"
+        ],
+        [
+          "心房の間に穴がある",
+          "右心房などが広がる"
+        ],
+        [
+          "僧帽弁が狭い",
+          "弁がドーム状にふくらむ"
+        ]
+      ]
     }
   ]
 }

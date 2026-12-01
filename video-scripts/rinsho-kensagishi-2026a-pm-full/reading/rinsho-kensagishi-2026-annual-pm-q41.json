@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "ChE",
       "error_span": "ChE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "LD",
       "error_span": "LD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "LIP",
       "error_span": "LIP",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -185,7 +185,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1,3]",
-      "say": "正解は1番と3番。エーエルティー、シーケーです。",
+      "say": "正解は1番と3番。エーエルティーとシーケーです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "転移酵素は分子間で原子団を移す酵素です。エーエルティーはアミノ基を、シーケーはリン酸基を移すため該当します。",
+      "say": "転移酵素は、分子の一部分を別の分子へ移す酵素です。1番のエーエルティーは、窒素を含むアミノ基を移します。3番のシーケーは、リン酸基を移します。どちらも、移す部分がある反応です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。シーエイチイー、コリンエステラーゼ、はコリンエステルを加水分解する酵素で、加水分解酵素、イーシー3、に分類される。",
+      "say": "2番のコリンエステラーゼは、水を使ってコリンの化合物を分解します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エルディー、乳酸脱水素酵素、は乳酸とピルビン酸の相互変換を触媒する酵素で、酸化還元酵素、イーシー1、に分類される。",
+      "say": "4番の乳酸脱水素酵素は、乳酸とピルビン酸を互いに作り変える酸化還元酵素です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。エルアイピー、リパーゼ、はトリグリセリドを加水分解する酵素で、加水分解酵素、イーシー3、に分類される。",
+      "say": "5番のリパーゼは、水を使って中性脂肪を分解します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "酵素の名称と、移す原子団や反応の種類を結び付けましょう。",
+      "say": "どの部分を移すか、あるいは分解や酸化還元をするかで、酵素を分類します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -280,6 +280,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q41/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "酵素が進める反応で分類する",
+      "rows": [
+        [
+          "転移",
+          "ALTはアミノ基、CKはリン酸基を移す"
+        ],
+        [
+          "加水分解",
+          "ChE、LIP"
+        ],
+        [
+          "酸化還元",
+          "LD"
+        ]
+      ]
     }
   ]
 }

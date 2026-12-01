@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "脳",
       "error_span": "脳",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂　肪",
       "error_span": "脂　肪",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "小　腸",
       "error_span": "小　腸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "腎　臓",
       "error_span": "腎　臓",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。筋肉です。",
+      "say": "正解は2番。選択肢の中では、筋肉が主な貯蔵場所です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "グリコーゲンは主に肝臓と骨格筋に貯蔵されます。選択肢では筋肉が該当し、筋収縮のエネルギー源として利用されます。",
+      "say": "グリコーゲンは、ブドウ糖をつなげて蓄えたものです。2番の筋肉と、選択肢にはない肝臓に多く蓄えます。筋肉は、動くときにこれを分解し、エネルギー源として使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。脳は主に血中のグルコースをエネルギー源にしています。アストロサイトにわずかなグリコーゲンがあるだけで、主な貯蔵組織ではありません。",
+      "say": "1番の脳は主に血液から来るブドウ糖を使います。蓄えるグリコーゲンは少量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。脂肪組織はエネルギーを主にトリグリセリド、中性脂肪、として蓄えます。グリコーゲンの主な貯蔵組織ではありません。",
+      "say": "3番の脂肪組織は、主に中性脂肪としてエネルギーを蓄えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。小腸は糖質を消化・吸収する場所です。グリコーゲンを蓄える主な組織ではありません。",
+      "say": "4番の小腸は糖を消化し吸収する場所で、主な貯蔵場所にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。腎臓は糖新生を行いますが、蓄えるグリコーゲンの量はわずかで、主な貯蔵組織ではありません。",
+      "say": "5番の腎臓でも糖を作ることはありますが、グリコーゲンの貯蔵量はわずかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "貯蔵物質の種類と、それを使う組織を対応させます。",
+      "say": "ブドウ糖は、肝臓と筋肉でグリコーゲンの形で蓄えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q30/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "エネルギーを蓄える形と場所",
+      "rows": [
+        [
+          "グリコーゲン",
+          "肝臓と骨格筋"
+        ],
+        [
+          "中性脂肪",
+          "脂肪組織"
+        ]
+      ]
     }
   ]
 }

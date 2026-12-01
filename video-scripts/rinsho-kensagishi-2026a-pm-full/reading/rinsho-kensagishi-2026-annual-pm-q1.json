@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロール",
       "error_span": "クロール",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナトリウム",
       "error_span": "ナトリウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -195,7 +195,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。カリウムです。",
+      "say": "正解は2番。採血で実際より高く見えるのはカリウムです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "手を繰り返し握ると前腕の筋肉が収縮し、細胞内のカリウムが血中へ出るため、実際より高く測定されます。",
+      "say": "2番のカリウムは、筋肉の細胞の中に多い成分です。手を何度も握ると筋肉が縮み、一部のカリウムが周りの血液へ出ます。この状態で採ると、普段より高い値に見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。クロールは主に細胞外液にある陰イオンで、パンピングで大きく上がる項目ではありません。",
+      "say": "3番のクロールは、主に細胞の外の液にあるので、この筋肉の動きで大きく上がる成分ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。カルシウムは長時間の駆血による血液濃縮で多少影響を受けることがありますが、パンピングで偽高値になる典型的な項目ではありません。",
+      "say": "4番のカルシウムは、腕を長く縛って血液が濃くなると影響を受ける場合があります。手を繰り返し握ることによる代表的な変化はカリウムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ナトリウムは主に細胞外液にある陽イオンで、筋肉の収縮で細胞から出ることによる上昇は起こりません。",
+      "say": "5番のナトリウムは細胞の外に多く、筋肉の中から出ることによる典型的な上昇はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "採血の前処理で検査値が動くことを押さえましょう。",
+      "say": "何度も手を握ってからの採血では、筋肉から出たカリウムで値が高めになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q1/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "採血前に手を繰り返し握ると",
+      "rows": [
+        [
+          "手を動かす",
+          "前腕の筋肉が縮む"
+        ],
+        [
+          "筋肉の細胞",
+          "カリウムの一部が外へ出る"
+        ],
+        [
+          "採血の結果",
+          "カリウムが高めに出る"
+        ]
+      ]
     }
   ]
 }

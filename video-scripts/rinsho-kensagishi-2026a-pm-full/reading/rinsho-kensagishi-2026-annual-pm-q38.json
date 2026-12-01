@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。血清中濃度は座位よりも臥位で低くなるという記述です。",
+      "say": "正解は1番。血清中濃度は座位よりも臥位で低くなる、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "臥位では血管内の水分量が増え、血液が希釈されます。そのため血清アルブミン濃度は座位より低くなります。",
+      "say": "アルブミンは、血液に多いたんぱく質です。1番は横になると濃度が下がるという記述でした。横になると血管の中の水分が増えやすく、同じ量のアルブミンでも薄まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。アルブミンの半減期は約2から3週間と長く、アールティーピーには含まれない。アールティーピーはトランスサイレチン、プレアルブミン、トランスフェリン、レチノール結合蛋白などである。",
+      "say": "2番は入れ替わりの速いたんぱく質に入るという記述でした。アルブミンは分解され数が半分になるまで2から3週間ほどで、比較的長く残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。尿中微量アルブミンは濃度が低いため、免疫比濁法などの免疫学的測定法で測る。",
+      "say": "3番はごく少量の尿中アルブミンを色素で測るという記述でした。尿で少量を調べるために、抗体を使う検査法などを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。アルファ、グロブリンなどのグロブリンとも反応して正誤差を生じやすいのはビーシージー法である。ビーシーピー法はアルブミンに対する特異性が高い。",
+      "say": "4番はビーシーピー法がアルファグロブリンとも反応しやすいという記述でした。別のたんぱく質と反応して高めに出る影響は、ビーシージー法で起こりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。日本では、血清アルブミン測定の標準化に伴い、ビーシーピー改良法が主に使われている。",
+      "say": "5番はビーシージー改良法を使うという記述でした。日本で血清の測定に広く使うのは、ビーシーピー改良法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "測定値には体位による血漿量の変化も影響します。",
+      "say": "採血するときの姿勢で血液の水分の量が変わり、アルブミンの濃度にも影響します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -305,6 +305,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q38/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "姿勢と血清アルブミン",
+      "rows": [
+        [
+          "座った状態",
+          "横になったときと濃度を比較"
+        ],
+        [
+          "横になった状態",
+          "血管内の水分が増えやすい"
+        ],
+        [
+          "結果",
+          "薄まり、濃度が下がる"
+        ]
+      ]
     }
   ]
 }

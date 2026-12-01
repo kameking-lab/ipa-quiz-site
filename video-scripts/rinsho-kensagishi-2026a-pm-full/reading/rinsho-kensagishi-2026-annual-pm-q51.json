@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "神　経",
       "error_span": "神　経",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺　胞",
       "error_span": "肺　胞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "気管支",
       "error_span": "気管支",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンパ管",
       "error_span": "リンパ管",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。動脈です。",
+      "say": "正解は2番。内側を厚い壁が囲む動脈です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "矢印の構造は内腔の周囲に比較的厚い平滑筋性の壁を持ちます。薄い肺胞壁とは異なる、動脈の断面です。",
+      "say": "血液が通る管には、内腔という空間があります。2番の動脈は、内腔の周りを厚い平滑筋の層が囲みます。心臓から押し出される血液の圧力を受けるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。神経は神経線維が束になり、神経周膜などで囲まれる構造です。矢印部のように内腔を厚い壁が囲む血管の構造ではありません。",
+      "say": "1番の神経は神経の線が束になった構造で、血液が通る空間が中央にあるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。肺胞は周囲にみえる薄い隔壁で囲まれた空間です。矢印部の厚い壁をもつ管状構造とは異なります。",
+      "say": "3番の肺胞は空気を入れる小さな袋で、薄い壁を隔てて集まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。気管支では上皮や、部位により軟骨・腺などが識別点です。矢印部には血管の内腔と壁があり、気管支の構造ではありません。",
+      "say": "4番の気管支は空気を通す管で、内側の上皮や、場所によって軟骨などが目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。リンパ管は通常、動脈のような厚い平滑筋性の壁をもちません。矢印部の壁構造は動脈に一致します。",
+      "say": "5番のリンパ管はリンパ液を運ぶ管で、一般に動脈のような厚い筋肉の壁はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "内腔を囲む壁の厚さと構成が判断の軸です。",
+      "say": "内側の空間を筋肉の厚い層が囲む形から、動脈を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -321,6 +321,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/partial75-20261011.json#rinsho-kensagishi-2026-annual-pm-q51/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "組織標本で管の壁を見分ける",
+      "rows": [
+        [
+          "動脈",
+          "内腔を厚い平滑筋が囲む"
+        ],
+        [
+          "肺胞",
+          "周りの壁が薄い"
+        ],
+        [
+          "気管支",
+          "上皮や軟骨などを確認"
+        ]
+      ]
     }
   ]
 }

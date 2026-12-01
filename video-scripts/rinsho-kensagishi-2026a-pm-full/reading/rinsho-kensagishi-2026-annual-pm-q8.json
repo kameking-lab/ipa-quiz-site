@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "核小体",
       "error_span": "核小体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -68,7 +68,7 @@
       "verdict": "incorrect",
       "judgement_span": "紡錘体",
       "error_span": "紡錘体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "テロメア",
       "error_span": "テロメア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。中心体です。",
+      "say": "正解は2番。細胞の両端で糸の起点となる中心体です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "分裂中期の両極で紡錘糸の起点となるのが中心体です。矢印は、染色体につながる線が集まる両極の丸を示しています。",
+      "say": "細胞が分かれるとき、染色体を引っ張る糸ができます。2番の中心体は、その糸が集まる細胞の両端にあります。丸い点から中央の染色体へ糸が伸びる位置が目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。核小体は間期の核の中にある構造で、分裂前期に消えます。中期の両端には存在しません。",
+      "say": "1番の核小体は分裂していないときなどに核の中に見える構造で、中期には見えません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。紡錘体は、両端の中心体から伸びる紡錘糸全体でできる構造です。模式図では破線で描かれた部分にあたり、矢印の先の黒い丸ではありません。",
+      "say": "3番の紡錘体は、両端の中心体から伸びる糸が作る全体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。テロメアは染色体の腕の末端部分です。模式図では、赤道面に並んだエックス字形の染色体の先端にあたります。",
+      "say": "4番のテロメアは、染色体の腕の一番先にある部分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。セントロメアは姉妹染色分体がくびれてつながる部分で、紡錘糸が付着する場所です。模式図では、赤道面にある染色体の中央のくびれにあたります。",
+      "say": "5番のセントロメアは、染色体の中央のくびれです。糸が染色体をつかむ位置の目印になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "染色体の部分と、紡錘糸の起点を分けましょう。",
+      "say": "糸が出る両端に中心体があり、染色体内部の端やくびれとは場所が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -306,6 +306,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q8/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "分裂中期の位置関係",
+      "rows": [
+        [
+          "細胞の両端",
+          "中心体"
+        ],
+        [
+          "染色体の先端",
+          "テロメア"
+        ],
+        [
+          "染色体のくびれ",
+          "セントロメア"
+        ]
+      ]
     }
   ]
 }

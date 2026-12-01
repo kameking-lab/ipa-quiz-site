@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "設置主体は市町村である。",
       "error_span": "設置主体は市町村である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "地域保健法に規定されている。",
       "error_span": "地域保健法に規定されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。精神保健福祉の知識について普及・啓発を行うという記述です。",
+      "say": "正解は5番。精神保健福祉の知識について普及・啓発を行う、という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "精神保健福祉センターは知識の普及や啓発、相談援助などを担います。根拠は精神保健福祉法であり、入院治療や年金給付の機関ではありません。",
+      "say": "精神保健福祉センターは、心の健康について相談を受けたり、地域で支援する関係者に協力したりします。5番は、その知識を広めるという記述でした。地域の人や関係者が、相談や支援につながる助けになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。設置主体は都道府県・指定都市であり、市町村一般ではない。",
+      "say": "1番は市町村が設置するという記述でした。設置するのは都道府県や指定都市です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。根拠は精神保健福祉法であり、地域保健法ではない。",
+      "say": "3番は地域保健法で定めるという記述でした。根拠となるのは精神保健福祉法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "機関の根拠法と役割を対応させます。",
+      "say": "精神保健福祉センターは、地域の精神保健福祉の相談や、知識を広める仕事をします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,6 +245,27 @@
     {
       "claim": "精神保健及び精神障害者福祉に関する法律第6条。精神保健福祉センターの設置と普及啓発などの役割。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=80126000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "精神保健福祉センターの役割",
+      "rows": [
+        [
+          "設置",
+          "都道府県・指定都市"
+        ],
+        [
+          "根拠",
+          "精神保健福祉法"
+        ],
+        [
+          "業務",
+          "知識の普及と啓発、相談援助"
+        ]
+      ]
     }
   ]
 }

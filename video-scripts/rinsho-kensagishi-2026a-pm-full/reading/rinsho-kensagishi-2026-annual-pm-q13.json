@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "傾　眠",
       "error_span": "傾　眠",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "昏　睡",
       "error_span": "昏　睡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "昏　迷",
       "error_span": "昏　迷",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。失神です。",
+      "say": "正解は4番。短い時間だけ意識を失う失神です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "失神は一過性に脳全体への血流が低下して起こる、短時間の意識消失です。自然に回復することが特徴です。",
+      "say": "虚血は、必要な血液が届かない状態です。4番の失神は、脳全体への血液が一時的に減り、短い時間だけ意識を失う状態です。血の流れが戻ると自然に回復します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。傾眠は意識の量的低下のうち軽い段階です。放置すると眠り込みますが、呼びかけや軽い刺激で目を覚まします。一過性の脳全体の虚血で起こる意識障害を指す用語ではありません。",
+      "say": "1番の傾眠は、刺激がないと眠りますが、呼びかけなどで目を覚ます状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。昏睡は意識障害の最も重い段階で、強い痛み刺激にもほとんど反応しません。持続する重い意識障害を指す用語であり、一過性の脳虚血で起こって速やかに回復する病態ではありません。",
+      "say": "2番の昏睡は、強い刺激にもほとんど反応しない重い意識障害です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。昏迷は、強い刺激にだけかろうじて反応する高度の意識障害の段階を指します、精神医学では、意識は保たれているのに意思の表出や反応がなくなる状態を指すこともあります。いずれにしても、一過性の脳全体の虚血による意識消失ではありません。",
+      "say": "3番の昏迷は、強い刺激にだけかろうじて反応する深い意識障害を指す場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。せん妄は軽い意識混濁に、興奮・幻覚・錯覚などの精神症状や注意障害が加わった状態です。原因は全身疾患、薬剤、手術後など多様です。変動しながら続く意識の質的変化であり、一過性の脳全体の虚血による意識消失ではありません。",
+      "say": "5番のせん妄では、注意が続くかや周囲の理解が揺らぎ、見えないものを見たように感じることもあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "意識低下の深さと、発症する仕組みを分けましょう。",
+      "say": "脳全体への血流が短い間だけ落ち、意識を失ってから戻るのが失神です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q13/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "意識の変化を見分ける",
+      "rows": [
+        [
+          "失神",
+          "短い意識消失と自然回復"
+        ],
+        [
+          "傾眠",
+          "呼びかけなどで目を覚ます"
+        ],
+        [
+          "昏睡",
+          "強い刺激にも反応しにくい"
+        ]
+      ]
     }
   ]
 }

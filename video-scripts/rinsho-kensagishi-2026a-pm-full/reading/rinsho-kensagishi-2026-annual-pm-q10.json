@@ -44,7 +44,7 @@
       "verdict": "incorrect",
       "judgement_span": "施設間差",
       "error_span": "施設間差",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "パニック値の検出",
       "error_span": "パニック値の検出",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -185,7 +185,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2,4]",
-      "say": "正解は2番と4番。標準液の劣化、分析機器の異常です。",
+      "say": "正解は2番と4番。標準液の劣化と分析機器の異常を管理します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エックスバー、アール管理図は施設内の分析工程を監視します。標準液の劣化や機器の異常は、管理試料の平均値やばらつきの変化として表れます。",
+      "say": "エックスバーは複数の測定の平均で、アールは最も大きい値と小さい値の差です。決まった管理試料を繰り返し測ります。2番の標準液が劣化したときや、4番の装置の調子がおかしいときには、平均やばらつきの変化が手掛かりになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。施設間差は、他の施設と結果を比べる外部精度管理、コントロールサーベイなど、で評価するものです。施設内のエックスバー、アール管理図では評価できません。",
+      "say": "1番の施設間差は、よその施設と同じような試料の測定結果を比べる外部精度管理で調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。検体採取の過誤は分析前の誤差です。管理試料を測定するエックスバー、アール管理図には表れません。患者データを使うデルタチェックなどで見つけます。",
+      "say": "3番の採取の過誤は、患者から試料を取るときに起きる問題です。管理図は用意した試料を測るため、採取の段階を見ていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。パニック値は個々の患者の検査結果が緊急に対応すべき値かどうかを判断するもので、臨床への緊急報告の対象です。精度管理図で管理するものではありません。",
+      "say": "5番のパニック値は、患者の結果が緊急の対応を要する値かを判定するものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "管理試料で分かるのは主に分析工程の状態です。",
+      "say": "エックスバー、アール管理図は、同じ試料で装置や試薬の変化を早く見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q10/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "管理試料で調べること",
+      "rows": [
+        [
+          "平均値",
+          "結果がいっせいに高く・低くなる変化"
+        ],
+        [
+          "範囲",
+          "測定のばらつき"
+        ],
+        [
+          "変化の原因例",
+          "標準液の劣化、分析機器の異常"
+        ]
+      ]
     }
   ]
 }

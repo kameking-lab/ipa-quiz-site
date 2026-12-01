@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "T1 強調画像",
       "error_span": "T1 強調画像",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ティー2強調画像です。",
+      "say": "正解は3番。脳と脊髄の周りの液が明るく見えるティー2強調画像です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "脳脊髄液は自由な水が主体です。ティーに強調画像では長いティーに緩和時間を反映して高信号になります。",
+      "say": "脳脊髄液は、水分が主体です。3番のティー2強調では、水の信号が弱まりにくい性質を使うため、液が白く見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。フレアは反転回復パルスで自由水の信号を抑えたティー2強調系の撮像法です。脳脊髄液は低信号になり、脳室周囲の病変などが見やすくなります。",
+      "say": "1番のフレアは、水の信号をわざと抑えます。脳室の周りにある病変などと水の信号を区別しやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ティー1強調画像ではティー1が長い脳脊髄液は低信号、黒、になります。",
+      "say": "2番のティー1強調では、この液は暗く写ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。拡散強調画像では水分子が自由に拡散する脳脊髄液の信号は大きく減り、低信号になります。拡散が制限される急性期脳梗塞などが高信号になります。",
+      "say": "4番の拡散強調では、水が自由に動く液の信号は弱くなり、動きが制限された場所が明るくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。プロトン密度強調画像はティーいち、ティーにの影響を小さくする撮像法です。脳脊髄液の信号は条件にもよるので、一律に低信号とはいえません。本問では典型的に高信号となるティーに強調画像を選びます。",
+      "say": "5番はプロトン密度強調でした。液の明るさは条件によりますが、この試験では水が典型的に明るい撮り方を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "水の信号は撮像法によって変わります。",
+      "say": "液の多い場所はティー2で明るく、フレアでは信号が抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -285,6 +285,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/public-text3-20261015.json#rinsho-kensagishi-2026-annual-pm-q22/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "脳脊髄液のMRI信号",
+      "rows": [
+        [
+          "T2強調",
+          "明るい"
+        ],
+        [
+          "T1強調",
+          "暗い"
+        ],
+        [
+          "FLAIR",
+          "液の信号を抑えて暗くする"
+        ]
+      ]
     }
   ]
 }

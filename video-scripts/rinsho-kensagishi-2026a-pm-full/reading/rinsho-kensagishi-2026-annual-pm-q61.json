@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンB12",
       "error_span": "ビタミンB12",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハプトグロビン",
       "error_span": "ハプトグロビン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "エリスロポエチン",
       "error_span": "エリスロポエチン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。フェリチンです。",
+      "say": "正解は2番。体に蓄えた鉄の量を反映するフェリチンです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ヘマトクリット値21点7に10を掛け、赤血球数を百万単位で表した3点10で割ると、平均赤血球容積は70フェムトリットルです。小球性の貧血なので、鉄欠乏の鑑別に貯蔵鉄を反映するフェリチンが役立ちます。",
+      "say": "条件は、ヘマトクリット、つまり血液に占める赤血球の割合が21点7パーセント。赤血球は1マイクロリットル当たり310万個です。百万単位の3点10で、21点7に10を掛けた値を割ると、平均の赤血球の大きさは70フェムトリットルです。赤血球が小さく、鉄が足りない貧血を疑います。2番のフェリチンで、体に蓄えた鉄を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。銅欠乏でも貧血は起こるが、本例ではまず小球性低色素性貧血と鉄の状態を結び付ける。",
+      "say": "1番の銅が足りなくても貧血になりますが、まず鉄の貯蔵を確認する手掛かりがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ビタミンビー12欠乏では、典型的には大球性の巨赤芽球性貧血となる。",
+      "say": "3番のビタミンビー12が足りない場合は、通常は赤血球が大きくなるタイプの貧血です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。ハプトグロビンは、主に溶血を評価する際に用いる。",
+      "say": "4番のハプトグロビンは赤血球が途中で壊れる溶血の評価に用います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。エリスロポエチンは赤血球産生を促すホルモンで、鉄貯蔵量の直接の指標ではない。",
+      "say": "5番のエリスロポエチンは、赤血球を作るように伝えるホルモンで、蓄えた鉄を示す指標ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "赤血球の大きさから貧血の原因検索につなげましょう。",
+      "say": "赤血球の平均の大きさが小さいので、フェリチンで鉄の蓄えを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -305,6 +305,33 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q61/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "赤血球の大きさから原因を考える",
+      "rows": [
+        [
+          "平均赤血球容積",
+          "21.7 × 10 ÷ 3.10 ＝ 70 fL"
+        ],
+        [
+          "判定",
+          "赤血球が小さい"
+        ],
+        [
+          "追加の検査",
+          "フェリチンで貯蔵鉄を調べる"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "赤血球310万/μL",
+        "ヘマトクリット21.7%",
+        "ヘモグロビン6.2 g/dL"
+      ]
     }
   ]
 }

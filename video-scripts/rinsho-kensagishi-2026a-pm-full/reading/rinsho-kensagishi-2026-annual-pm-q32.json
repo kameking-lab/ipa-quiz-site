@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。赤です。",
+      "say": "正解は2番。500ナノメートル付近の青緑色に対する赤です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "500ナノメートル付近の光は青緑色に当たります。その光が吸収されたときに見える補色として、ここでは赤を選びます。",
+      "say": "補色は、互いに補い合う関係の色です。500ナノメートル付近は青緑色の光です。この色の光が吸収され、白い光から抜けると、残った光が赤寄りに見えます。2番の赤が当てはまります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "吸収される光の色と、見える色を分けます。",
+      "say": "物に吸収される光の色と、人に見える残りの光の色を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -226,6 +226,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q32/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "光の吸収と補色",
+      "rows": [
+        [
+          "吸収される光",
+          "500 nm付近の青緑"
+        ],
+        [
+          "残って見える色",
+          "赤寄り"
+        ]
+      ]
     }
   ]
 }

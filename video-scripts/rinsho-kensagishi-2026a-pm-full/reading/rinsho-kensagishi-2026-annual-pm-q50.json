@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "化膿性肺炎",
       "error_span": "化膿性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "間質性肺炎",
       "error_span": "間質性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "偽膜性腸炎",
       "error_span": "偽膜性腸炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "線維素性心外膜炎",
       "error_span": "線維素性心外膜炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。サルコイドーシスです。",
+      "say": "正解は4番。サルコイドーシスでは類上皮細胞肉芽腫ができます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "サルコイドーシスでは類上皮細胞や多核巨細胞からなる肉芽腫を形成します。一般に非乾酪性肉芽腫として整理されます。",
+      "say": "肉芽腫は、体が異物や炎症に対応するときに、免疫の細胞が集まってできる小さな塊です。4番のサルコイドーシスでは、類上皮細胞や、核をいくつも持つ巨細胞が集まります。中心にチーズ状の壊死ができにくい形が典型です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。化膿性肺炎では好中球を中心とする化膿性の炎症が代表的です。本問で類上皮細胞肉芽腫の形成と対応させる疾患はサルコイドーシスです。",
+      "say": "1番の化膿性肺炎は、好中球が集まってうみを作る炎症が特徴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。間質性肺炎では肺の間質に炎症や線維化を認める病態を扱います。本問で類上皮細胞肉芽腫の形成を代表的に問う疾患とは区別します。",
+      "say": "2番の間質性肺炎では、肺の空気の袋を支える組織で炎症や線維化が起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。偽膜性腸炎では粘膜表面に偽膜を形成する変化が代表的です。サルコイドーシスに特徴的な類上皮細胞肉芽腫とは異なります。",
+      "say": "3番の偽膜性腸炎では、腸の粘膜の表面に膜のようなものが付きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。線維素性心外膜炎では心外膜表面への線維素の析出が代表的です。類上皮細胞肉芽腫を形成する本問の疾患とは区別します。",
+      "say": "5番の線維素性心外膜炎では、心臓を覆う膜の表面に線維素が付きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "炎症は主体となる細胞と組織反応で整理します。",
+      "say": "サルコイドーシスは、類上皮細胞などが集まった肉芽腫が目印です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -263,6 +263,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q50/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "炎症でできる主な変化",
+      "rows": [
+        [
+          "サルコイドーシス",
+          "類上皮細胞が集まる肉芽腫"
+        ],
+        [
+          "化膿性肺炎",
+          "好中球が集まり、うみを形成"
+        ],
+        [
+          "偽膜性腸炎",
+          "腸の表面に偽膜"
+        ]
+      ]
     }
   ]
 }

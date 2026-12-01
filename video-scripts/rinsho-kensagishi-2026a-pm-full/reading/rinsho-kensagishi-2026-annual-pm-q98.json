@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "インターロック",
       "error_span": "インターロック",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "プレコンディショニング",
       "error_span": "プレコンディショニング",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エアレーションです。",
+      "say": "正解は4番。滅菌後に残ったガスを除くエアレーションです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エアレーションは滅菌後に空気を入れ替え、残った酸化エチレンガスを取り除く工程です。",
+      "say": "酸化エチレンガスで滅菌した後は、材料などにガスが残る場合があります。4番のエアレーションは、空気を入れ替えて残ったガスを取り除く工程です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。インターロックは安全のために機器の動作を連動・制限する仕組みである。",
+      "say": "3番のインターロックは、安全でない状態で動かないよう機器の動作を制限する仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。プレコンディショニングは滅菌前の温度や湿度などの条件調整である。",
+      "say": "5番のプレコンディショニングは、滅菌を始める前に温度や湿度などを整える工程です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "滅菌前の条件調整と、滅菌後のガス除去を分けます。",
+      "say": "滅菌前に条件を整え、滅菌後はエアレーションで残ったガスを取り除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,6 +241,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q98/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "timeline",
+      "title": "ガス滅菌の前後で行うこと",
+      "rows": [
+        [
+          "滅菌前",
+          "プレコンディショニングで条件を整える"
+        ],
+        [
+          "滅菌後",
+          "エアレーションで残ったガスを除く"
+        ]
+      ]
     }
   ]
 }

@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "EDTA",
       "error_span": "EDTA",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "カゼイン溶液",
       "error_span": "カゼイン溶液",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "正常動物血清",
       "error_span": "正常動物血清",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "クエン酸緩衝液",
       "error_span": "クエン酸緩衝液",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。過酸化水素加メタノールです。",
+      "say": "正解は5番。過酸化水素加メタノールで、組織にもともとある酵素を止めます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "組織にもともとあるペルオキシダーゼが発色すると偽陽性につながります。過酸化水素加メタノールで失活させ、この反応を抑えます。",
+      "say": "抗体を使う染色では、目印のある場所だけに色を出します。組織にもともとある酵素まで色を出すと、目印がない所も染まります。5番では、過酸化水素を加えたメタノールで、もともとのペルオキシダーゼを働かなくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。イーディーティーエーは、加熱による抗原賦活化の緩衝液や脱灰に使われます。内因性ペルオキシダーゼのブロックには使わないので、選びません。",
+      "say": "1番のイーディーティーエーは、抗体が目印を見つけやすくする処理や、脱灰などに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。カゼイン溶液は、抗体が組織に非特異的に結合するのを防ぐブロッキング試薬です。内因性ペルオキシダーゼは阻害しないので、選びません。",
+      "say": "2番のカゼイン溶液は、抗体が目的と違う場所にくっつかないように使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。正常動物血清、二次抗体と同じ動物種の血清、は、非特異的結合を防ぐブロッキングに使います。内因性ペルオキシダーゼのブロックには使わないので、選びません。",
+      "say": "3番の正常な動物の血清も、抗体が余計な場所に付くのを減らすために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。クエン酸緩衝液は、加熱による抗原賦活化、熱処理、に使う緩衝液です。内因性ペルオキシダーゼのブロック試薬ではないので、選びません。",
+      "say": "4番のクエン酸緩衝液は、加熱して抗体が目印を認識しやすくする処理に使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "酵素活性の阻害と、非特異的結合の防止を分けます。",
+      "say": "組織がもともと持つ酵素の働きを止めると、余分な発色を防げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q47/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "抗体を使う染色で余分な反応を防ぐ",
+      "rows": [
+        [
+          "もともとの酵素が発色する",
+          "過酸化水素加メタノールで抑える"
+        ],
+        [
+          "抗体が別の場所に付く",
+          "カゼインや正常動物血清などで抑える"
+        ]
+      ]
     }
   ]
 }

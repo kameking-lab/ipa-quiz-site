@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4です。",
+      "say": "正解は2番。同じ半径で回すと遠心力は4倍です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "回転半径が同じなら遠心力は回転数の二乗に比例します。二倍の二乗は四なので、四倍です。",
+      "say": "遠心分離機では、試料を回して外へ押すように働く力を利用します。条件は、回る半径を変えず、1分などの同じ時間で回る回数を2倍にすることです。力は回転数の二乗に比例するので、2を2回掛けます。結果は2番の4倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "遠心力の計算では回転数を二乗します。",
+      "say": "同じ半径なら、回転数を何倍にしたかを二乗すると、力が何倍か出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,6 +219,32 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q99/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "遠心力が何倍になるか",
+      "rows": [
+        [
+          "回転数",
+          "2倍"
+        ],
+        [
+          "力の比",
+          "2の2乗"
+        ],
+        [
+          "結果",
+          "4倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "回転半径は同じ",
+        "回転数2倍"
+      ]
     }
   ]
 }

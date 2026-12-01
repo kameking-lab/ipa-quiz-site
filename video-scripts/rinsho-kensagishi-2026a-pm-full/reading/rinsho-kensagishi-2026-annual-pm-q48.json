@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "Wilson 病",
       "error_span": "Wilson 病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -51,7 +51,7 @@
       "verdict": "incorrect",
       "judgement_span": "Marfan 症候群",
       "error_span": "Marfan 症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -67,7 +67,7 @@
       "verdict": "incorrect",
       "judgement_span": "von Hippel-Lindau 病",
       "error_span": "von Hippel-Lindau 病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "Duchenne 型筋ジストロフィ",
       "error_span": "Duchenne 型筋ジストロフィ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。クラインフェルター症候群です。",
+      "say": "正解は3番。エックス染色体が多い、クラインフェルター症候群です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "クラインフェルター症候群は、エックス染色体が多い性染色体の数的異常です。ほかの選択肢は単一遺伝子の異常による疾患です。",
+      "say": "染色体は遺伝情報をまとめた構造です。数の異常は、その構造の本数が多いか少ない場合です。3番のクラインフェルター症候群では、性染色体のエックスが通常より多くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ウィルソン病は、銅を運ぶエーティーピーエーエスイー遺伝子、エーティーピー7ビー、の変異による常染色体潜性、劣性、遺伝の病気です。染色体数の異常はないので、選びません。",
+      "say": "1番のウィルソン病は、銅を体の中で運ぶのに関わる遺伝子の異常で起こります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。マルファン症候群は、フィブリリン1遺伝子、エフビーエヌ1、の変異による常染色体顕性、優性、遺伝の病気です。染色体数の異常はないので、選びません。",
+      "say": "2番のマルファン症候群は、体の組織を支えるたんぱく質に関わる遺伝子の異常で起こります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。フォンヒッペル・リンドウ病は、第3染色体短腕にある腫瘍抑制遺伝子ブイエイチエルの変異による常染色体顕性、優性、遺伝の病気です。染色体数の異常はないので、選びません。",
+      "say": "4番のフォンヒッペル・リンドウ病は、腫瘍を抑える遺伝子の異常が関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。デュシェンヌ型筋ジストロフィは、ジストロフィン遺伝子の変異によるエックス連鎖潜性、劣性、遺伝の病気です。染色体数の異常はないので、選びません。",
+      "say": "5番のデュシェンヌ型筋ジストロフィは、筋肉の細胞を支えるジストロフィンの遺伝子の異常です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "染色体数の異常と単一遺伝子の異常を分けます。",
+      "say": "クラインフェルター症候群では、性染色体の中でエックスの本数が増えています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -305,6 +305,23 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q48/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "遺伝の変化を見る単位",
+      "rows": [
+        [
+          "染色体の本数が変わる",
+          "クラインフェルター症候群ではXが多い"
+        ],
+        [
+          "遺伝子の変化",
+          "ウィルソン病、マルファン症候群など"
+        ]
+      ]
     }
   ]
 }

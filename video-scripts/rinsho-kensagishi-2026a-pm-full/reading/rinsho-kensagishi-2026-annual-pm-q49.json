@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "腺癌細胞",
       "error_span": "腺癌細胞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -76,7 +76,7 @@
       "verdict": "incorrect",
       "judgement_span": "気管支上皮細胞",
       "error_span": "気管支上皮細胞",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -215,7 +215,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。小細胞癌細胞です。",
+      "say": "正解は3番。核が大きな割合を占める、小細胞癌細胞です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -227,7 +227,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "小型で核が大部分を占め、細胞質が乏しい異型細胞の集まりが小細胞癌に合います。細胞の大きさと核に対する細胞質の少なさを手掛かりにします。",
+      "say": "細胞は、遺伝情報のある核と、その周りの細胞質に分けて観察します。この痰には、小さくて核が大半を占め、周りの細胞質が少ない異常な細胞が集まっています。3番の小細胞癌に合う形です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -238,7 +238,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。塵埃細胞は肺胞マクロファージで、比較的豊富な細胞質に異物や色素を含みます。原提示された標本の核が主体の小型異型細胞群とは異なります。",
+      "say": "1番の塵埃細胞は、異物を取り込む細胞です。細胞質が比較的多く、異物や色の付いた粒が見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。腺癌細胞では腺様配列、細胞質内の粘液、明瞭な核小体などが手掛かりです。原図は細胞質が乏しい小型細胞を主体とし、小細胞癌の像に合います。",
+      "say": "2番の腺癌細胞では、粘液や腺のように並ぶ形などを手掛かりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。正常気管支上皮は線毛や規則的な細胞配列などを示します。原図には正常線毛上皮としての整った構造がなく、異型細胞群です。",
+      "say": "4番の気管支上皮細胞は、整った並びや、表面に生えた細い毛などが目印になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -271,7 +271,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。扁平上皮癌では角化や濃厚な細胞質、角化型細胞などが手掛かりとなります。原提示された標本の細胞質が乏しい小型異型細胞群とは異なります。",
+      "say": "5番の扁平上皮癌細胞では、細胞質が濃く見えたり、表面の物質が厚くなったりすることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "細胞の大きさと核に対する細胞質の量を確認します。",
+      "say": "痰の細胞では、小ささと、細胞質に対して核が大きいことを合わせて判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -311,6 +311,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/partial75-20261011.json#rinsho-kensagishi-2026-annual-pm-q49/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "痰で見つけた小細胞癌の特徴",
+      "rows": [
+        [
+          "細胞の大きさ",
+          "小型"
+        ],
+        [
+          "核",
+          "細胞の大部分を占める"
+        ],
+        [
+          "細胞質",
+          "少なく、核の周りが狭い"
+        ]
+      ]
     }
   ]
 }

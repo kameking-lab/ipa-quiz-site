@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ティーエスエイチです。",
+      "say": "正解は5番。血清で測る代表例は、甲状腺刺激ホルモンのティーエスエイチです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ティーエスエイチは血清を試料として定量します。公式正答は五番です。ただし、ピーティーエイチにも血清で測定できる製品があり、血清では一律に測定できないという意味ではありません。",
+      "say": "血清とは、血液を固めてから取った上澄みです。血漿は固めず取った液です。5番のティーエスエイチは、血清で濃さを測る検査項目です。副甲状腺ホルモンなど、血清も使えるかが製品によって違う項目があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。エーシーティーエイチはペプチドホルモンで、採血後に分解されやすく、容器に付着しやすい性質もあります。このため、イーディーティーエー加血漿で採血し、冷却したまま速やかに分離・測定します。血清は試料として適しません。",
+      "say": "1番のエーシーティーエイチは採血後に分解されやすいため、固まりを防ぐ添加剤を入れた血漿を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。エーディーエイチ、バソプレシン、は不安定なペプチドホルモンで、血液中では大部分が血小板と結合しています。このため、イーディーティーエー加血漿を冷却して分離し、測定します。血清は試料として適しません。",
+      "say": "2番のエーディーエイチは血小板などの影響を受け、採血後の取扱いに注意して血漿で測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ビーエヌピーは採血後に分解されやすいため、イーディーティーエー加血漿が指定されています。血清で測定できるのはエヌティープロビーエヌピーであり、ビーエヌピーとは区別して覚えます。",
+      "say": "3番のビーエヌピーも分解されやすく、血漿が指定されます。名前の似たエヌティープロビーエヌピーとは扱いが違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "測定項目と製品が指定する検体を対応させましょう。",
+      "say": "ティーエスエイチは血清で定量でき、別の項目は検査法ごとに指定された試料を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,6 +279,27 @@
     {
       "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q31/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "血液検査に使う試料",
+      "rows": [
+        [
+          "血清",
+          "血液を固めてから取る液"
+        ],
+        [
+          "血漿",
+          "血液を固めずに取る液"
+        ],
+        [
+          "本問の血清検体",
+          "TSH"
+        ]
+      ]
     }
   ]
 }
