@@ -140,10 +140,18 @@
       "choice_label": "ロ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、天井を支えるはりの中心間隔が61.5センチメートル以下でした。はりは木箱の上側を横切って天井を支える部材です。間隔は部材の端どうしではなく、各はりの中心どうしで測ります。通常は側面の桟の位置に合わせます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "天井を支えるはりは、通常、側桟の位置に合わせます。",
+      "say": "天井のはりの間隔は、中心線を基準に測ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +175,9 @@
       "judgement_span": "61.5",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ハ",
@@ -210,7 +220,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "table",
       "title": "腰下付木箱の天井のはり",
       "caption": "すき間の幅ではなく中心間隔を測る",

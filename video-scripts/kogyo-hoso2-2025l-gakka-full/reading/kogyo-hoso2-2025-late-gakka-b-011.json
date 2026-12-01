@@ -128,10 +128,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、1500キログラムまででした。腰下は木箱の底を支える部分です。内容品質量は、その木箱に入れる物だけを数えた重さです。設問の上限を確かめるとき、木箱自体の重さは含めません。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "この上限は、木箱そのものを含めず、中に入れる物だけの質量です。",
+      "say": "内容品質量と、包装込みの総質量を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -163,7 +171,9 @@
       "judgement_span": "1,500kg",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",

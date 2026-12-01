@@ -124,10 +124,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、クラス2の外力をクラス1の3分の1とする文でした。外力は、運ぶ途中に外から箱へかかる力です。規格では国内輸送などに使うクラス2について、クラス1の3分の2程度と見込みます。3分の1とすると、必要な強さを小さく見積もります。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "国内輸送や一貫輸送向けのクラス二では、外力をクラス一の三分の二程度と見込みます。",
+      "say": "クラス2に当てはめる割合は約3分の2です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +175,9 @@
       "judgement_span": "クラス1の1／3",
       "error_span": "クラス1の1／3",
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "symbols": [
@@ -189,7 +199,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "compare",
       "title": "腰下付木箱の設計クラス",
       "caption": "流通条件に合わせて選ぶ",

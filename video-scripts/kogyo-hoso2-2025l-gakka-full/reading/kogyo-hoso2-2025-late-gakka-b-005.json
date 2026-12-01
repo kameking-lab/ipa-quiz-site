@@ -128,10 +128,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、保管環境のレベル1でした。防せいは、金属にさびが出ないようにする処置です。輸出包装では、製品を運ぶ途中や保管中の環境を含めて対策を決めます。この設問の工作機械には、規格のレベル1を当てはめます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "工作機械を輸出するときの防せいは、輸送や保管でさびを防ぐための保管環境レベル一に該当します。",
+      "say": "この設問では輸出用の工作機械として、保管環境の区分を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -147,7 +155,9 @@
       "judgement_span": "レベル1",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",

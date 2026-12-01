@@ -150,10 +150,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、最大荷重が1トン未満でした。最大荷重は、そのフォークリフトが定められた条件で上げられる荷の上限です。昨日運んだ荷や今載せている荷の重さでは判定しません。特別教育の区分でいう「未満」なので、1トンちょうどは入りません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "一トンちょうどは未満に含まれず、ここで尋ねる運転は公道を走る場合を除きます。",
+      "say": "資格の区分は、運転する車両の最大荷重で判定します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +177,9 @@
       "judgement_span": "1",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",
@@ -211,7 +221,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "table",
       "title": "フォークリフト運転業務",
       "caption": "道路上の走行を除く",

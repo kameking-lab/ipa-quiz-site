@@ -137,10 +137,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、すり材でした。含水率は木材にどのくらい水が含まれるかの値です。規格ではふつう20パーセント以下です。外桟や滑材と同様、すり材には24パーセント以下まで認める例外があります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "木材の含水率は通常二十パーセント以下で、すり材などには例外があります。",
+      "say": "一般の値と、部材ごとの例外を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -157,7 +165,9 @@
       "judgement_span": "すり材",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",
@@ -208,7 +218,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "compare",
       "title": "木箱用木材の含水率",
       "caption": "対象に合わせて上限を選ぶ",

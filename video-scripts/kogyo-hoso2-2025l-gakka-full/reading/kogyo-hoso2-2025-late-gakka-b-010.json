@@ -150,10 +150,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、10.5メガパスカルでした。平方向は、板を平らに置いて広い面の側から力をかける向きです。この問題は、普通木箱に使うラジアタ松を基準にしています。その向きで、設計に使ってよい強さが10.5メガパスカルです。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "平らな面に対する平方向の条件で、ラジアタ松を基にした規格値を読み取ります。",
+      "say": "材種と、力を受ける向きをそろえて規格値を読みます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -185,7 +193,9 @@
       "judgement_span": "10.5",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",
@@ -220,7 +230,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "table",
       "title": "普通木箱に使う木材の許容強さ",
       "caption": "ラジアタ松を基にした値",
