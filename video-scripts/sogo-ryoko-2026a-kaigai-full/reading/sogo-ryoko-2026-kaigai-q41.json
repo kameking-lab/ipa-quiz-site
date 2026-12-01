@@ -136,7 +136,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。記述アと記述ウ。",
+      "say": "正解はビー。アとウの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "エローラのカイラーサナータ寺院と、バラナシのガンジス川沿いのガートは、いずれも記述どおりです。",
+      "say": "ビーはアとウです。アのエローラには、岩を彫って造られたカイラーサナータ寺院があります。ウのバラナシはガンジス川に面し、岸辺のガートで巡礼者が沐浴します。イのタージマハルは、墓としての説明は合いますが、所在地はムンバイではなくアーグラです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。エローラの石窟寺院は記述のとおりですが、タージマハルがあるのはムンバイではなくアーグラです。",
+      "say": "エー。アとイです。エローラのアは合っていて、タージマハルをムンバイに置くイが違います。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -162,7 +162,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ガートの記述は正しいですが、タージマハルの所在地が誤っています。",
+      "say": "シー。イとウです。ガンジス川のウは合いますが、タージマハルはアーグラです。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -170,7 +170,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。ムンバイをタージマハルの所在地とする空欄イが誤りなので、三つすべては選べません。",
+      "say": "ディー。ア、イ、ウをすべて選ぶ組合せです。所在地の違うイは選べません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "エローラのカイラーサナータ寺院と、バラナシのガンジス川沿いのガートは、いずれも記述どおりです。",
+      "say": "インドの観光地は、建物の名前とそれがある場所を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "(イ) (ウ)",
       "error_span": "(イ) (ウ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (イ) (ウ)",
       "error_span": "(ア) (イ) (ウ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -232,6 +232,28 @@
       "literal": "（イ）",
       "meaning": "空欄の識別子",
       "reading": "空欄イ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "インドの観光地と所在地",
+      "rows": [
+        [
+          "エローラ",
+          "カイラーサナータ寺院"
+        ],
+        [
+          "アーグラ",
+          "タージマハル"
+        ],
+        [
+          "バラナシ",
+          "ガンジス川沿いのガート"
+        ]
+      ],
+      "caption": "タージマハルの建築説明と所在地を別に確認",
+      "after_segment": "reason"
     }
   ]
 }

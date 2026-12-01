@@ -211,7 +211,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。都市エーはマイアミ、エムアイエー。都市ビーはチュニス、ティーユーエヌ。都市ビーの現地時刻は10月31日19時、午後7時。",
+      "say": "正解はシー。マイアミが13時のときチュニスを19時とする組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -222,7 +222,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "当日のエムアイエーは夏時間の協定世界時マイナス4、ティーユーエヌは協定世界時プラス1です。",
+      "say": "シーは、10月31日のマイアミが13時のとき、チュニスが19時としています。その日のマイアミは夏時間で協定世界時より4時間遅く、チュニスは1時間進んでいます。マイアミの13時に4時間足すと世界時で17時。そこから1時間足すと、チュニスは同じ日の18時です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -233,7 +233,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。ケーユーエルは協定世界時プラス8、当日のエーエヌシーは協定世界時マイナス8なので、エーエヌシーは16時間遅い10月30日21時です。",
+      "say": "エー。クアラルンプール13時からアンカレッジを前日の21時とする記述です。プラス8時間とマイナス8時間の差、16時間を引くと、10月30日の21時です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -244,7 +244,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。シーエヌエスは協定世界時プラス10、当日のゼットアールエイチは標準時の協定世界時プラス1なので、9時間引いた10月31日4時です。",
+      "say": "ビー。ケアンズ13時からチューリッヒを4時とする記述です。プラス10時間とプラス1時間の差、9時間を引くと同日の4時です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -255,7 +255,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。当日のエルオーエヌは標準時の協定世界時プラス0、エスエーオーは協定世界時マイナス3なので、エスエーオーは同日の10時です。",
+      "say": "ディー。ロンドン13時からサンパウロを10時とする記述です。ロンドンが標準時の0時間、サンパウロがマイナス3時間なので、同日の10時です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -266,7 +266,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ティーユーエヌは5時間先の18時となります。",
+      "say": "まず指定の日付で夏時間かを確かめ、同じ基準の時刻を介して換算します。",
       "transform_codes": [
         "label"
       ],
@@ -309,7 +309,7 @@
       "verdict": "correct",
       "judgement_span": "ロンドン（LON） − サンパウロ（SAO） 10 月 31 日 10 時（午前 10 時）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -384,5 +384,47 @@
       "claim": "世界の時差と夏時間の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "10月31日13時の時差換算",
+      "rows": [
+        [
+          "クアラルンプールからアンカレッジ",
+          "13時 − 16時間 = 前日21時"
+        ],
+        [
+          "ケアンズからチューリッヒ",
+          "13時 − 9時間 = 同日4時"
+        ],
+        [
+          "マイアミからチュニス",
+          "13時 + 4時間 + 1時間 = 同日18時"
+        ],
+        [
+          "ロンドンからサンパウロ",
+          "13時 − 3時間 = 同日10時"
+        ]
+      ],
+      "caption": "夏時間を含む当日の時差で計算",
+      "progressive": true,
+      "pinned_numbers": [
+        "13時",
+        "16時間",
+        "21時",
+        "9時間",
+        "4時",
+        "4時間",
+        "1時間",
+        "18時",
+        "3時間",
+        "10時"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-world-time.webp"
   ]
 }

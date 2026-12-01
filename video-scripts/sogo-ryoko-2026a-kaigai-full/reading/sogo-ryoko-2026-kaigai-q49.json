@@ -124,7 +124,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。米国からカナダへ陸路で入国する場合に電子渡航認証が必要だとする記述です。",
+      "say": "正解はエー。米国からカナダへ陸路で入る際にイーティーエーが必要という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "カナダのイーティーエーは対象者が空路で渡航するときの制度で、米国から陸路で入国する場合は通常不要です。",
+      "say": "エーは、米国から陸路でカナダに入る日本国籍の旅行者に、カナダのイーティーエーが必要という記述です。この電子渡航認証は、対象者が飛行機でカナダに入るときなどに使う制度です。設問のように陸路で入る場合は通常不要です。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。タイのティーディーエーシーは、外国人の空路・陸路・海路での入国に適用される電子到着カードで、到着前に登録します。",
+      "say": "ディー。タイのティーディーエーシーを到着前に登録する記述です。外国人の入国で、空路、陸路、海路に適用される電子到着カードです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。設問の日本人が60日間観光する場合は、短期観光向けのオーストラリアイーティーエーの対象となります。",
+      "say": "ビー。日本国籍でオーストラリアに60日観光で滞在する場合です。設問の条件では短期観光向けのオーストラリアのイーティーエーを取得します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。日本の旅券で査証免除の短期観光として2か月滞在する場合は、渡航前にエヌゼット・イーティーエーを取得します。",
+      "say": "シー。ニュージーランドに2か月観光で滞在する場合です。日本の旅券で短期の査証免除を利用する場合、エヌゼットイーティーエーを渡航前に取得します。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "電子渡航認証は、どの国に行くかだけでなく、空路か陸路かでも要否が変わります。",
+      "say": "渡航の手続きは、国だけでなく滞在目的、期間、入国手段でも変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "観光を目的としてオーストラリアに 60 日間滞在する場合、オーストラリアの電子渡航許可登録 ETA（Electronic Travel Authority）を取得する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "観光を目的としてニュージーランドに 2 か月間滞在する場合、NZeTA（New Zealand Electronic Travel Authority）を取得する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -236,6 +236,32 @@
       "literal": "TDAC",
       "meaning": "英字の読み",
       "reading": "ティーディーエーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "入国手段と電子手続きの区別",
+      "rows": [
+        [
+          "カナダeTA",
+          "対象者の空路渡航など、設問の陸路は不要"
+        ],
+        [
+          "オーストラリアETA",
+          "設問の60日の観光で取得"
+        ],
+        [
+          "ニュージーランドNZeTA",
+          "設問の2か月の査証免除観光で取得"
+        ],
+        [
+          "タイTDAC",
+          "外国人の空路・陸路・海路の電子到着カード"
+        ]
+      ],
+      "caption": "設問の条件と基準日で判定",
+      "after_segment": "reason"
     }
   ]
 }

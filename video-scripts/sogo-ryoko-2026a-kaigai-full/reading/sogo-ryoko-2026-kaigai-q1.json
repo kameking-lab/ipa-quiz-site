@@ -642,7 +642,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。往路は、121000円の半額たす5000円。これに復路の、121000円の半額です。",
+      "say": "正解はエー。往復とも平日のバリュー・エルを使い、往路だけ5千円を足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -655,7 +655,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "7月6日の月曜日発と13日の月曜日発には、バリュー・エルの平日運賃を往復とも適用できます。20日の発券は旅行開始の7日前までに済み、復路も出発後最初の日曜日を過ぎています。往路の223便には5000円のサーチャージを加えます。",
+      "say": "エーは、往復で12万1000円ずつの半額を使う式です。6月20日発券で、7月6日月曜日の出発の7日前までという条件を満たします。復路は最初の日曜日を過ぎた13日月曜日です。両方向の基礎運賃は6万500円ずつで、往路の223便にだけ5000円を足します。合わせて12万6000円です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -663,7 +663,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。往復のスタンダード・ブイは条件に合うものの、往復ともバリュー・エルを利用した方が安くなります。",
+      "say": "シー。往復とも21万5000円を基にするスタンダード・ブイの式です。条件には合いますが、往復ともバリュー・エルにする方が安くなります。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -673,7 +673,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。月曜発のバリュー・キュー往路は週末扱いですが、両方向とも利用できるバリュー・エルより割高です。",
+      "say": "ディー。往路33万9000円、復路31万9000円を使うバリュー・キューの式です。月曜発の往路は週末扱いですが、適用できるバリュー・エルより高くなります。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -683,7 +683,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。121000円のバリュー・エルと215000円のスタンダード・ブイは結合できません。",
+      "say": "ビー。往路12万1000円と復路21万5000円を使う式です。バリュー・エルとスタンダード・ブイは組み合わせられません。",
       "transform_codes": [
         "number_unit",
         "oral_reference"
@@ -694,7 +694,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "指定便の加算を含めると、条件に合う最安の往復運賃は126000円です。",
+      "say": "最も安い適用可能な運賃は、往復の組合せと、便ごとの加算まで確かめて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -715,7 +715,7 @@
       "verdict": "incorrect",
       "judgement_span": "往路 121,000 円×1/2＋5,000 円 ｜ 復路 215,000 円×1/2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -790,5 +790,46 @@
       "claim": "欧州往復航空運賃の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "往復ともバリュー・エルを使う",
+      "rows": [
+        [
+          "発券と日程",
+          "6/20発券、7/6往路、7/13復路"
+        ],
+        [
+          "往路",
+          "121,000円 ÷ 2 + 5,000円 = 65,500円"
+        ],
+        [
+          "復路",
+          "121,000円 ÷ 2 = 60,500円"
+        ],
+        [
+          "合計",
+          "65,500円 + 60,500円 = 126,000円"
+        ]
+      ],
+      "caption": "指定便の加算は往路の223便",
+      "progressive": true,
+      "pinned_numbers": [
+        "7日前",
+        "121,000円",
+        "5,000円",
+        "65,500円",
+        "60,500円",
+        "126,000円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

@@ -247,7 +247,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "50日前は46日前から60日前の区分です。この区分では代金の50パーセントが返金されません。2000ドルの半額、1000ドルが返金されます。",
+      "say": "ビーは1000ドルです。1人分の2000ドルを全額支払済みで、出発まで50日の時点で取り消します。50日は、出発の60日前から46日前までの区分に入ります。この区分は代金の50パーセントが戻りません。2000ドルのうち半分の1000ドルが返ります。エー。400ドルは旅行代金の20パーセントで、予約保証金に相当します。50日前の返金額とは異なります。シー。1600ドルは、保証金の400ドルだけを差し引いた値です。50日前は代金の半分が返りません。ディー。2000ドルは支払った全額です。50日前に取り消すと全額は返りません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -257,7 +257,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "払戻し額を決めるのは、取消しの通知が受理された日です。",
+      "say": "先に取消しの日数区分を決め、返らない割合を全額から引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "400 ドル",
       "error_span": "400 ドル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -288,7 +288,7 @@
       "verdict": "incorrect",
       "judgement_span": "1,600 ドル",
       "error_span": "1,600 ドル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -298,7 +298,7 @@
       "verdict": "incorrect",
       "judgement_span": "2,000 ドル",
       "error_span": "2,000 ドル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -309,6 +309,41 @@
       "literal": "%",
       "meaning": "数量の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "出発50日前の取消しの返金額",
+      "rows": [
+        [
+          "支払済み",
+          "2,000ドル"
+        ],
+        [
+          "取消し時点",
+          "50日前、46〜60日前の区分"
+        ],
+        [
+          "返金されない額",
+          "2,000ドル × 50％ = 1,000ドル"
+        ],
+        [
+          "返金",
+          "2,000ドル − 1,000ドル = 1,000ドル"
+        ]
+      ],
+      "caption": "先に日数区分を選ぶ",
+      "progressive": true,
+      "pinned_numbers": [
+        "50日前",
+        "46日前",
+        "60日前",
+        "2,000ドル",
+        "50％",
+        "1,000ドル"
+      ],
+      "after_segment": "reason"
     }
   ]
 }

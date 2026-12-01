@@ -95,7 +95,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。真珠の耳飾りの少女、フェルメール、とマウリッツハイス美術館、ハーグ、です。",
+      "say": "正解はビー。真珠の耳飾りの少女とマウリッツハイス美術館です。",
       "transform_codes": [
         "format",
         "label",
@@ -107,7 +107,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "フェルメールの、真珠の耳飾りの少女、は、ハーグのマウリッツハイス美術館が所蔵しています。",
+      "say": "ビーは、フェルメールの真珠の耳飾りの少女と、オランダのハーグにあるマウリッツハイス美術館の組合せです。この美術館が作品を収蔵しています。",
       "transform_codes": [
         "format"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。ダヴィンチの、最後の晩餐、はミラノのサンタ・マリア・デッレ・グラツィエ修道院の食堂に描かれています。",
+      "say": "エー。ダヴィンチの最後の晩餐を、システィーナ礼拝堂と組み合わせています。実際はミラノのサンタ・マリア・デッレ・グラツィエ修道院の食堂に描かれています。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。モネの、印象・日の出、は、パリのマルモッタン・モネ美術館にあります。",
+      "say": "シー。モネの印象・日の出をオルセー美術館としています。パリにある別の美術館、マルモッタン・モネ美術館が収蔵しています。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "フェルメールの、真珠の耳飾りの少女、は、ハーグのマウリッツハイス美術館が所蔵しています。",
+      "say": "作品名、画家、収蔵施設をセットで確認します。",
       "transform_codes": [
         "format"
       ],
@@ -170,10 +170,32 @@
       "verdict": "incorrect",
       "judgement_span": "印象・日の出",
       "error_span": "印象・日の出",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "絵画がある施設",
+      "rows": [
+        [
+          "最後の晩餐",
+          "ミラノのサンタ・マリア・デッレ・グラツィエ修道院"
+        ],
+        [
+          "真珠の耳飾りの少女",
+          "ハーグのマウリッツハイス"
+        ],
+        [
+          "印象・日の出",
+          "パリのマルモッタン・モネ美術館"
+        ]
+      ],
+      "caption": "都市が合っていても施設名まで確認",
+      "after_segment": "reason"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。対岸に届かず川の中で終わる石のアーチ橋です。",
+      "say": "正解はシー。石のアーチが川の途中で終わる写真シーです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "シーの写真は、石のアーチがローヌ川の途中で途切れているアヴィニョンのサン・ベネゼ橋です。",
+      "say": "シーは、石でできた弓なりの部分がいくつか続き、対岸に届かず川の途中で終わる橋です。ローヌ川のサン・ベネゼ橋は、一部のアーチが残り、今は川を渡り切れない形をしています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -151,7 +151,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。写真はドナウ川のセーチェーニ鎖橋で、奥にブダペストの建物群が見えます。",
+      "say": "エー。橋塔から鎖で支える写真です。ドナウ川のセーチェーニ鎖橋で、ブダペストにあります。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -159,7 +159,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。彫像が並び、遠方に塔が見える橋は、プラハのヴルタヴァ川に架かるカレル橋です。",
+      "say": "ビー。石のアーチが続き、上に彫像が並ぶ写真です。プラハのヴルタヴァ川に架かるカレル橋です。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -167,7 +167,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。複数段のアーチが重なる建造物は、ローマ時代の水道橋ポンデュガールです。",
+      "say": "ディー。石のアーチが何段にも重なる写真です。ポンデュガールは古代ローマの水道橋です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "四つの橋のうち、対岸までつながっていないアーチ橋がサン・ベネゼ橋です。",
+      "say": "橋がどんな造りかと、今も川の対岸まで続くかを比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真 a",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真 b",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "写真 d",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -237,5 +237,81 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "橋の見分け方",
+      "rows": [
+        [
+          "a",
+          "橋塔と鎖、セーチェーニ鎖橋"
+        ],
+        [
+          "b",
+          "橋の上の彫像、カレル橋"
+        ],
+        [
+          "c",
+          "川の途中で終わる石のアーチ、サン・ベネゼ橋"
+        ],
+        [
+          "d",
+          "何段ものアーチ、ポンデュガール"
+        ]
+      ],
+      "caption": "見分ける手掛かりは橋の構造",
+      "after_segment": "reason"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q27-bridges.png",
+      "page": 17
+    },
+    {
+      "kind": "figure",
+      "path": "figures/france-itinerary.png",
+      "page": 16
+    }
+  ],
+  "figure_regions": [
+    [
+      0,
+      0,
+      0.48,
+      0.48
+    ],
+    [
+      0.52,
+      0,
+      1,
+      0.48
+    ],
+    [
+      0,
+      0.49,
+      0.48,
+      1
+    ],
+    [
+      0.52,
+      0.49,
+      1,
+      1
+    ]
+  ],
+  "figure_focus": {
+    "a": 0,
+    "b": 1,
+    "c": 2,
+    "d": 3
+  },
+  "figure_segment_focus": {
+    "choice-a": 0,
+    "choice-b": 1,
+    "choice-c": 2,
+    "choice-d": 3
+  }
 }

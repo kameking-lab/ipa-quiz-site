@@ -426,7 +426,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。衛兵ツアーは、ロンドン塔の入場チケットで参加が可能である。",
+      "say": "正解は2つです。エー。入場券に衛兵ツアーが含まれることです。",
       "transform_codes": [
         "label"
       ],
@@ -436,7 +436,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "もう一つはビー。衛兵ツアーは45分毎に催行される。",
+      "say": "続いてビー。衛兵ツアーが45分ごとに行われることです。",
       "transform_codes": [
         "format",
         "label"
@@ -447,7 +447,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "入場券に衛兵ツアーが含まれ、ツアーは毎日45分ごとです。初回時刻の区分は、火曜日から土曜日が10時、日曜日と月曜日が10時45分です。",
+      "say": "エーは、ロンドン塔の入場券で衛兵ツアーに参加できるという記述です。英文には入場券に含まれるとあります。ビーは45分ごとに開かれるという記述で、こちらも毎日45分ごとと書かれています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -455,7 +455,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。衛兵ツアーはロンドン塔の入場券に含まれ、別の参加料金は示されていません。",
+      "say": "エー。入場券で参加できるという説明です。衛兵ツアーの参加に別の券が必要とは書かれていません。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -463,7 +463,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。本文では毎日45分ごとにツアーが始まると案内しています。",
+      "say": "ビー。45分ごとの開催という説明です。毎日、一定の間隔でツアーが始まります。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -471,7 +471,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。初回は火曜から土曜が10時、日曜と月曜が10時45分で、平日と週末という区分ではありません。",
+      "say": "シー。土日が月曜から金曜より45分早いとしています。初回は火曜から土曜が10時、日曜と月曜が10時45分です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -479,7 +479,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "催行間隔は毎日同じで、初回の時刻は曜日によって変わります。",
+      "say": "45分は開催の間隔です。初回の開始時刻は曜日の組合せで決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -514,6 +514,32 @@
       "covered_by": [
         "reason-c"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ロンドン塔の衛兵ツアー",
+      "rows": [
+        [
+          "参加",
+          "ロンドン塔の入場券に含まれる"
+        ],
+        [
+          "開催間隔",
+          "毎日45分ごと"
+        ],
+        [
+          "火曜〜土曜の初回",
+          "10:00"
+        ],
+        [
+          "日曜と月曜の初回",
+          "10:45"
+        ]
+      ],
+      "caption": "平日と週末の区分ではない",
+      "after_segment": "reason"
     }
   ]
 }

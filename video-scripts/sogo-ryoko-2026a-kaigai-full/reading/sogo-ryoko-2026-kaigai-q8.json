@@ -561,7 +561,7 @@
       "id": "reveal-d",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。243000円の半額かける1.15たす60000円たす30000円です。",
+      "say": "正解はディー。24万3000円の半分を1.15倍し、6万円と3万円を足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -574,7 +574,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "復路は土曜日発のため243000円の半分が基礎です。区間距離の合計6509を最大許容距離5730で割ると約1.136で、1.10を超え1.15以下です。基礎運賃を1.15倍にし、ホノルルでの途中降機60000円と、ハワイ経由の30000円を加えます。",
+      "say": "ディーは、復路の基礎運賃を1.15倍して、途中降機6万円とハワイ経由3万円を足す式です。土曜の週末額24万3000円の半分は12万1500円です。実際に通る区間の距離を足した6509マイルを、上限の5730マイルで割ると約1.136です。1.10を超え1.15以下なので15パーセント増し。ホノルルの滞在は24時間を超えるので、両方の料金を足します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -582,7 +582,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。復路は特定経路に該当せず、ティーピーエムがエムピーエムを超えるため15パーセントの割増しが必要です。ハワイ経由の30000円も加算します。",
+      "say": "エー。半額に6万円だけを足す式です。距離割増しとハワイ経由の3万円が必要です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -593,7 +593,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。途中降機料金とハワイ経由の加算だけでは不足です。6509割る5730は約1.136なので15パーセントの距離割増しをします。",
+      "say": "ビー。半額に6万円と3万円を足す式です。追加料金は合いますが、先に基礎運賃を1.15倍します。",
       "transform_codes": [
         "number_unit",
         "oral_reference"
@@ -604,7 +604,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。距離割増しとハワイ経由の加算に加え、エイチエヌエルで24時間を超える滞在には60000円の途中降機料金が必要です。",
+      "say": "シー。半額を1.15倍して3万円を足す式です。ホノルルで24時間を超える途中降機の6万円がありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -615,7 +615,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "距離割増し、途中降機、ハワイ経由は、それぞれ適用条件を確認して計上します。",
+      "say": "まず距離の割増しを基礎運賃に掛け、途中降機とハワイ経由の料金はその後に足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -752,5 +752,48 @@
       "claim": "北米航空運賃の復路計算の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ハワイ経由の復路運賃",
+      "rows": [
+        [
+          "区間距離と上限の比",
+          "6,509 mi ÷ 5,730 mi ≈ 1.136"
+        ],
+        [
+          "割増し",
+          "1.10超〜1.15以下なので15％"
+        ],
+        [
+          "土曜発の基礎額",
+          "243,000円 ÷ 2 = 121,500円"
+        ],
+        [
+          "計算式",
+          "121,500円 × 1.15 + 60,000円 + 30,000円"
+        ]
+      ],
+      "caption": "ホノルルの途中降機とハワイ経由を別々に加算",
+      "progressive": true,
+      "pinned_numbers": [
+        "6,509 mi",
+        "5,730 mi",
+        "1.136（比）",
+        "15％",
+        "243,000円",
+        "121,500円",
+        "60,000円",
+        "30,000円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

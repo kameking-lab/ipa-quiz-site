@@ -645,7 +645,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。往路は、339000円の半額たす20000円たす5000円。これに復路の、339000円の半額たす2500円です。",
+      "say": "正解はシー。往復にバリュー・キューの週末額を使い、途中降機料金は往路だけに足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -658,7 +658,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "7月18日の土曜日に復路の最後の国際線が出るため、翌19日の日曜日以降を求めるバリュー・エルとスタンダード・ブイは使えません。バリュー・キューは往路の月曜日、復路の土曜日とも週末額です。往路のフランクフルト滞在は24時間超ですが、復路は17日の21時から18日の14時05分までで24時間以内です。往路は途中降機20000円と便の加算5000円、復路は便の加算2500円を足します。",
+      "say": "シーは、往復とも33万9000円を半分にする式です。往路の13日月曜日に対し、復路の最終国際線は18日土曜日です。19日日曜日以降が条件のバリュー・エルなどは使えません。バリュー・キューは往路の月曜と復路の土曜が週末額です。フランクフルトの滞在は往路だけ24時間を超えます。往路は16万9500円に2万円と5000円、復路は16万9500円に2500円です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -666,7 +666,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。バリュー・エルの復路は、往路最初の国際線の次の日曜である7月19日以降の出発が必要です。7月18日発では適用できません。",
+      "say": "エー。往路12万1000円、復路14万1000円を使う式です。バリュー・エルは復路18日発では必要な旅行日数を満たしません。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -676,7 +676,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。バリュー・エルの必要旅行日数を満たさず、復路のエフアールエー滞在も24時間以内なので途中降機料金は不要です。",
+      "say": "ビー。同じバリュー・エルを使い、両方向に2万円を足す式です。日数条件に合わず、復路の滞在も24時間以内です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -687,7 +687,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。復路のエフアールエーは7月17日21時着から翌日14時05分発までの乗継ぎで、途中降機料金20000円は加えません。",
+      "say": "ディー。往復とも33万9000円を使う点は合いますが、復路のフランクフルトは17日21時から翌14時5分までです。2万円の途中降機料金は不要です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -698,7 +698,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "復路が出発できる最初の日と、途中降機になる滞在時間は別々に確認します。",
+      "say": "途中降機の料金と便の追加運賃は、往路と復路に分けて足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -804,5 +804,48 @@
       "claim": "欧州運賃の必要旅行日数の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "復路18日発の運賃計算",
+      "rows": [
+        [
+          "復路の条件",
+          "7/18発、7/19以降を求める運賃は不可"
+        ],
+        [
+          "週末額の半額",
+          "339,000円 ÷ 2 = 169,500円"
+        ],
+        [
+          "往路",
+          "169,500円 + 20,000円 + 5,000円 = 194,500円"
+        ],
+        [
+          "復路",
+          "169,500円 + 2,500円 = 172,000円"
+        ]
+      ],
+      "caption": "途中降機の加算は往路のフランクフルトのみ",
+      "progressive": true,
+      "pinned_numbers": [
+        "24時間",
+        "339,000円",
+        "169,500円",
+        "20,000円",
+        "5,000円",
+        "2,500円",
+        "194,500円",
+        "172,000円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

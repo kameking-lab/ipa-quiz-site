@@ -727,7 +727,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。往路は、339000円の半額たす5000円たす20000円。これに復路の、121000円の半額たす5000円たす20000円です。",
+      "say": "正解はシー。ジュネーブ欄のバリュー・キューとバリュー・エルを組み合わせる式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -740,7 +740,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "往路のニースは24時間を超える滞在です。スタンダード・ブイとバリュー・エルではニースが設定都市にないので、往路はバリュー・キューを使います。運賃表は折り返し地ジュネーブの欄で、往路は月曜の週末額339000円の半分、復路は水曜のバリュー・エル平日額121000円の半分です。両方向の途中降機料金と各特定便のサーチャージも足します。",
+      "say": "シーは、往路33万9000円、復路12万1000円をそれぞれ半分にする式です。往路のニースは24時間を超える滞在なので、この都市で途中降機できるバリュー・キューを使います。運賃表は折り返し地ジュネーブの欄です。月曜の往路は週末額で16万9500円、水曜の復路は平日額で6万500円。両方向に便の加算5000円と途中降機2万円を足します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -748,7 +748,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。往路で24時間を超えて滞在するエヌシーイーがバリュー・エルの設定都市に含まれないため、往路にバリュー・エルを使えません。",
+      "say": "エー。往路にもバリュー・エルを使う式です。ニースはこの運賃で途中降機できる設定都市にありません。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -759,7 +759,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。エヌシーイーはスタンダード・ブイの途中降機・乗換えの設定都市にも含まれないため、往路にスタンダード・ブイは適用できません。",
+      "say": "ビー。両方向にスタンダード・ブイを使う式です。この運賃でも、往路のニースが設定都市に入っていません。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -770,7 +770,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。往路のバリュー・キューの運賃表は折り返し地ジーブイエーの欄を読みます。344000円は週末のエヌシーイー欄で、ジーブイエー欄は339000円です。",
+      "say": "ディー。往路に34万4000円を使う式です。これはニースの週末額で、折り返し地ジュネーブの週末額は33万9000円です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -782,7 +782,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "結合できる運賃の範囲と、各方向で途中降機できる都市の範囲を照合します。",
+      "say": "立ち寄れるかは途中の都市を確認し、基礎運賃の金額は折り返し地の欄で決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -908,5 +908,43 @@
       "claim": "欧州運賃の結合と途中降機の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "折り返し地ジュネーブの運賃",
+      "rows": [
+        [
+          "運賃を選ぶ",
+          "往路はニースで途中降機できるValue Q"
+        ],
+        [
+          "往路",
+          "339,000円 ÷ 2 + 5,000円 + 20,000円 = 194,500円"
+        ],
+        [
+          "復路",
+          "121,000円 ÷ 2 + 5,000円 + 20,000円 = 85,500円"
+        ]
+      ],
+      "caption": "金額は両方向ともジュネーブ欄",
+      "progressive": true,
+      "pinned_numbers": [
+        "24時間",
+        "339,000円",
+        "121,000円",
+        "5,000円",
+        "20,000円",
+        "194,500円",
+        "85,500円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

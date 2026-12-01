@@ -118,7 +118,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。マンハッタン島に立つ世界遺産に登録されている自由の女神像です。",
+      "say": "正解はエー。自由の女神像がマンハッタン島に立つという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "自由の女神像はマンハッタン島そのものではなく、ニューヨーク港のリバティ島に立っています。",
+      "say": "エーは、自由の女神像がマンハッタン島に立つという記述です。像は世界遺産ですが、立っているのはニューヨーク港のリバティ島です。観光でマンハッタンから行けることと、像が立つ島は別です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。メトロポリタン美術館の本館はセントラルパークの東側、5番街沿いの公園敷地にあります。",
+      "say": "ビー。メトロポリタン美術館の本館をセントラルパーク内とする記述です。公園の東側で、5番街に面しています。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -144,7 +144,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ロックフェラーセンターでは冬季に大きなクリスマスツリーが設置されます。",
+      "say": "シー。ロックフェラーセンターに冬、大きなクリスマスツリーが立つという記述です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。タイムズスクエアはブロードウェイと7番街が交わるマンハッタンの繁華街です。",
+      "say": "ディー。タイムズスクエアをブロードウェイと7番街が交わる繁華街とする記述です。マンハッタンにあります。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "自由の女神像はマンハッタン島そのものではなく、ニューヨーク港のリバティ島に立っています。",
+      "say": "自由の女神像の所在地は、ニューヨーク港のリバティ島です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "セントラルパークの園内にあるメトロポリタン美術館",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -203,10 +203,36 @@
       "verdict": "correct",
       "judgement_span": "タイムズスクエア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ニューヨークの見どころと場所",
+      "rows": [
+        [
+          "自由の女神像",
+          "ニューヨーク港のリバティ島"
+        ],
+        [
+          "メトロポリタン美術館",
+          "セントラルパーク東側、5番街沿い"
+        ],
+        [
+          "ロックフェラーセンター",
+          "冬のクリスマスツリー"
+        ],
+        [
+          "タイムズスクエア",
+          "ブロードウェイと7番街"
+        ]
+      ],
+      "caption": "自由の女神像の島に注目",
+      "after_segment": "reason"
     }
   ]
 }

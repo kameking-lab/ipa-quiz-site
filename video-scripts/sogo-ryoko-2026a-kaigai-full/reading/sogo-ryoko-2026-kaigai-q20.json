@@ -203,7 +203,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "歴史の案内はする一方で、王冠や宝飾品などの特別展示への入場は含まないという関係です。二つの事実を対比させる譲歩のワイルが入ります。",
+      "say": "ディーのワイルは、ここでは、一方で、という意味です。前には塔の歴史を案内するという話があり、後ろには宝飾品などの展示への入場は含まないとあります。内容を対比させるので、ワイルが合います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -211,7 +211,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。イフは条件を表します。歴史を紹介することは、展示に入れないことの条件ではありません。",
+      "say": "エー。イフは、もし何かをするなら、という条件を表します。歴史の案内は、展示に入れないことの条件ではありません。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -221,7 +221,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。ワンスはある事柄が起きた時点を表します。ここでは時間の前後関係を説明していません。",
+      "say": "ビー。ワンスは、何かが起きたらすぐ、という時間の関係を表せます。ここは、どちらが先かを説明する文ではありません。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -231,7 +231,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ウェザーは選択や不確かさを表しますが、ツアーで歴史を説明することは確定した内容です。",
+      "say": "シー。ウェザーは、どうかという不確かな事柄や選択を表します。ツアーがどちらの内容を含むかは、案内で決まっています。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ワイルは、ここでは時間ではなく、二つの事実の対比を表します。",
+      "say": "接続する前後が、条件か時間か対比かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "Whether",
       "error_span": "Whether",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -286,6 +286,32 @@
       "covered_by": [
         "reason"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "英文の接続語",
+      "rows": [
+        [
+          "While",
+          "ここでは一方で、という対比"
+        ],
+        [
+          "If",
+          "条件"
+        ],
+        [
+          "Once",
+          "あることが起きた時点"
+        ],
+        [
+          "Whether",
+          "〜かどうか"
+        ]
+      ],
+      "caption": "歴史を案内するが、特別展示への入場は含まない",
+      "after_segment": "reason"
     }
   ]
 }

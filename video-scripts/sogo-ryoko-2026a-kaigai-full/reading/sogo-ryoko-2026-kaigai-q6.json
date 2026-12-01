@@ -517,7 +517,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。往路は、220200円の半額たす7500円。これに復路の、200200円の半額です。",
+      "say": "正解はエー。往復ともサンフランシスコ欄を使い、往路に指定便料金だけを足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -530,7 +530,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "折り返し地点がサンフランシスコに変わると、往路も復路もサンフランシスコの欄です。セミフレックス・エヌの土曜発の往路220200円の半分に指定便7500円を足し、火曜発の復路は200200円の半分を使います。復路の太平洋区間は7月28日発で、ロサンゼルスでの途中降機に加算はありません。",
+      "say": "エーは、22万200円と20万200円をそれぞれ半額にする式です。折り返し地がサンフランシスコなので、ロサンゼルスを経由する復路もサンフランシスコ欄を使います。土曜発の往路は11万100円に7500円を足し、火曜発の復路は10万100円です。復路の太平洋区間は7月28日発で、途中降機料金の対象期間外です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -538,7 +538,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。復路の207000円はエルエーエックス・エスイーエー欄です。復路にエルエーエックスを経由しても、基準は折り返し地エスエフオーの200200円です。",
+      "say": "ビー。往路22万200円、復路20万7000円を使う式です。復路の値はロサンゼルスやシアトルの欄です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -549,7 +549,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。往路の242200円はセミフレックスエスです。またエルエーエックスでの途中降機は復路太平洋区間の7月28日発を基準にするので加算期間外です。",
+      "say": "シー。往路24万2200円にし、復路に6万円を足す式です。往路はエスの値で、復路は対象期間外なので追加は不要です。",
       "transform_codes": [
         "format",
         "label",
@@ -562,7 +562,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。復路の目的地欄はエスエフオーとし、途中降機料金60000円の対象期間にも該当しません。",
+      "say": "ディー。復路20万7000円に6万円を足す式です。折り返し地の額になっておらず、途中降機の加算も不要です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -573,7 +573,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "同じ旅程でも運賃計算上の折り返し地点が変わると、参照する運賃欄が変わります。",
+      "say": "折り返し地で運賃表の欄を選び、途中降機の加算対象日を別に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -614,7 +614,7 @@
       "verdict": "incorrect",
       "judgement_span": "往路 242,200 円×1/2＋7,500 円 ｜ 復路 207,000 円×1/2＋60,000 円",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -694,5 +694,45 @@
       "claim": "北米運賃とサンフランシスコの判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "サンフランシスコ折り返しの運賃",
+      "rows": [
+        [
+          "参照する欄",
+          "往復ともSFO"
+        ],
+        [
+          "往路",
+          "220,200円 ÷ 2 + 7,500円 = 117,600円"
+        ],
+        [
+          "復路",
+          "200,200円 ÷ 2 = 100,100円"
+        ],
+        [
+          "途中降機",
+          "復路の太平洋区間が7/28発で加算なし"
+        ]
+      ],
+      "caption": "経由地ではなく折り返し地の欄",
+      "progressive": true,
+      "pinned_numbers": [
+        "220,200円",
+        "200,200円",
+        "7,500円",
+        "117,600円",
+        "100,100円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

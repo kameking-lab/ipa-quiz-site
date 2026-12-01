@@ -517,7 +517,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。往路は、227000円の半額たす7500円たす60000円。これに復路の、207000円の半額です。",
+      "say": "正解はエー。両方向にセミフレックス・エヌを使い往路に2種類の料金を足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -530,7 +530,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "5月20日に発券するため50日前までの条件を満たし、セミフレックス・エヌを往復に使えます。土曜発の往路はロサンゼルスの週末額227000円の半分で、指定便7500円とサンフランシスコでの途中降機60000円を加えます。火曜発の復路は同じ目的地欄の平日額207000円の半分です。",
+      "say": "エーは、ロサンゼルス欄の22万7000円と20万7000円を使います。5月20日の発券は7月11日出発の50日前までという条件を満たします。土曜の往路は週末額の半分11万3500円に、指定便7500円とサンフランシスコの途中降機6万円を足して18万1000円。火曜の復路は平日額の半分、10万3500円です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -538,7 +538,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。復路の223000円はセミフレックスエスの平日運賃です。予約日に適用できるセミフレックスエヌの207000円の方が安くなります。",
+      "say": "ビー。復路を22万3000円の半分にする式です。セミフレックス・エスより、平日額20万7000円のエヌの方が安くなります。",
       "transform_codes": [
         "format",
         "label",
@@ -551,7 +551,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。エスエフオーの長時間滞在はエルエーエックスまでの往路で生じます。途中降機料金を復路に加えるのは誤りです。",
+      "say": "シー。往路の途中降機料金6万円を復路に付けた式です。サンフランシスコの長い滞在は、ロサンゼルスまでの往路です。",
       "transform_codes": [
         "label"
       ],
@@ -561,7 +561,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。復路の223000円より安いセミフレックスエヌを選べ、エスエフオーの60000円は往路の途中降機料金です。",
+      "say": "ディー。復路に22万3000円と途中降機料金6万円を入れる式です。安い平日額があり、途中降機は往路です。",
       "transform_codes": [
         "format",
         "label",
@@ -574,7 +574,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "折り返し地点の運賃欄を使い、途中降機の料金は途中降機がある方向に加えます。",
+      "say": "発券期限で使える運賃を絞り、途中降機した方向にだけ料金を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -695,5 +695,48 @@
       "claim": "北米運賃とロサンゼルスの判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ロサンゼルス折り返しの最安運賃",
+      "rows": [
+        [
+          "発券条件",
+          "5/20発券、7/11出発の50日前まで"
+        ],
+        [
+          "往路",
+          "227,000円 ÷ 2 + 7,500円 + 60,000円 = 181,000円"
+        ],
+        [
+          "復路",
+          "207,000円 ÷ 2 = 103,500円"
+        ],
+        [
+          "合計",
+          "181,000円 + 103,500円 = 284,500円"
+        ]
+      ],
+      "caption": "指定便と途中降機の加算は往路に入れる",
+      "progressive": true,
+      "pinned_numbers": [
+        "50日",
+        "227,000円",
+        "207,000円",
+        "7,500円",
+        "60,000円",
+        "181,000円",
+        "103,500円",
+        "284,500円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

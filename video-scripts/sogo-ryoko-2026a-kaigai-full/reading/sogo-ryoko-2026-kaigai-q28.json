@@ -124,7 +124,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ザルツブルクはモーツァルトの生地で、ミラベル宮殿と庭園があり、夏に音楽祭が開催されます。",
+      "say": "シーのザルツブルクには、モーツァルトの生家とミラベル宮殿や庭園があります。旧市街は世界遺産で、夏の音楽祭も、設問の都市を特定する手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。ウィーンにもモーツァルトゆかりの施設がありますが、ミラベル宮殿と生家はザルツブルクにあります。",
+      "say": "エー。ウィーンもモーツァルトが活動した街ですが、生家とミラベル宮殿はザルツブルクです。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -140,7 +140,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。グラーツの歴史地区は世界遺産ですが、ミラベル宮殿があるのはザルツブルクです。",
+      "say": "ビー。グラーツにも世界遺産の歴史地区があります。ミラベル宮殿と夏の音楽祭の組合せはザルツブルクです。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -148,7 +148,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。リンツはドナウ川沿いの都市で、設問のモーツァルト生家やミラベル宮殿はありません。",
+      "say": "ディー。リンツはドナウ川沿いの都市です。設問の生家やミラベル宮殿はありません。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ザルツブルクはモーツァルトの生地で、ミラベル宮殿と庭園があり、夏に音楽祭が開催されます。",
+      "say": "モーツァルトの生家とミラベル宮殿は、ザルツブルクにあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウィーン",
       "error_span": "ウィーン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-a"
       ]
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "グラーツ",
       "error_span": "グラーツ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -197,10 +197,32 @@
       "verdict": "incorrect",
       "judgement_span": "リンツ",
       "error_span": "リンツ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "ザルツブルクを特定する手掛かり",
+      "rows": [
+        [
+          "音楽家",
+          "モーツァルトの生家"
+        ],
+        [
+          "宮殿",
+          "ミラベル宮殿と庭園"
+        ],
+        [
+          "夏の行事",
+          "ザルツブルク音楽祭"
+        ]
+      ],
+      "caption": "複数の見どころを都市に結び付ける",
+      "after_segment": "reason"
     }
   ]
 }

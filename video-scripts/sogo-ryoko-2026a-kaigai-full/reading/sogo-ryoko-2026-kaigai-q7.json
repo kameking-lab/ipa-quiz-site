@@ -561,7 +561,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。223000円の半額たす7500円たす60000円です。",
+      "say": "正解はビー。22万3000円の半分に7500円と6万円を足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -574,7 +574,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "東京からサンフランシスコを経由してシアトルへ行く往路は特定経路です。距離割増しはせず、金曜発なので223000円の半分です。ジェーエル・ゼロゼロ2便の7500円と、サンフランシスコでの24時間を超える途中降機の60000円を加えます。",
+      "say": "ビーは、22万3000円の半分に7500円と6万円を足す式です。金曜出発なのでセミフレックス・エスの平日額の半分、11万1500円を使います。サンフランシスコを経由してシアトルへ行くのは特定経路なので、距離の割増しはありません。指定便の7500円と、24時間を超える途中降機の6万円を足すと、17万9000円です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -582,7 +582,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。エスエフオー到着からエスイーエーへの出発までは24時間を超え、7月10日の太平洋区間は有料期間内なので、60000円の途中降機料金が必要です。",
+      "say": "エー。半額に7500円だけを足しています。サンフランシスコの滞在は24時間を超え、有料期間内なので6万円も加えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -593,7 +593,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。日本からエスエフオーからエスイーエーは特定経路のため5パーセントの距離割増しは不要です。エスエフオーの途中降機60000円は加えます。",
+      "say": "シー。半額を1.05倍して7500円を足しています。特定経路なので距離割増しはなく、途中降機料金が必要です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -605,7 +605,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。途中降機と指定便の加算は正しいですが、エスエフオー経由の特定経路では距離割増しをしません。",
+      "say": "ディー。7500円と6万円を足すところは合っています。半額を1.05倍する距離割増しは不要です。",
       "transform_codes": [
         "label"
       ],
@@ -615,7 +615,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "特定経路が適用されても、指定便と有料の途中降機の加算は必要です。",
+      "say": "特定経路なら距離割増しをせず、便と途中降機の料金は別に足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -656,7 +656,7 @@
       "verdict": "incorrect",
       "judgement_span": "223,000 円×1/2×1.05＋7,500 円＋60,000 円",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -747,5 +747,46 @@
       "claim": "北米航空運賃の往路計算の判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "シアトル行き往路の運賃",
+      "rows": [
+        [
+          "金曜発の基礎額",
+          "223,000円 ÷ 2 = 111,500円"
+        ],
+        [
+          "距離の扱い",
+          "SFO経由は特定経路なので割増しなし"
+        ],
+        [
+          "指定便と途中降機",
+          "7,500円 + 60,000円"
+        ],
+        [
+          "合計",
+          "111,500円 + 7,500円 + 60,000円 = 179,000円"
+        ]
+      ],
+      "caption": "サンフランシスコ滞在は24時間超",
+      "progressive": true,
+      "pinned_numbers": [
+        "223,000円",
+        "111,500円",
+        "24時間",
+        "7,500円",
+        "60,000円",
+        "179,000円"
+      ],
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-jl-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

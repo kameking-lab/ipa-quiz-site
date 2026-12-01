@@ -427,7 +427,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。この航空券を2026年7月19日日曜日に旅客の都合により、2026年7月22日水曜日フランクフルトから東京間エヌエイチ5854便を2026年7月23日木曜日エヌエイチ204便の同一クラスに変更する場合、変更手数料20000円を支払い、予約変更に伴う特定便追加運賃を調整し、予約変更が可能である。",
+      "say": "正解はエー。旅行開始後の復路変更に2万円と追加運賃の調整が必要という記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -440,7 +440,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "旅行開始後、復路便の出発前に同クラスへ変更でき、変更手数料は20000円です。",
+      "say": "エーは、旅行を始めた後、7月19日に復路を22日便から23日便へ同じクラスで変更する記述です。変更の連絡が元の便の出発前なので、復路のバリュー・キューでは変更できます。手数料の2万円を支払い、特定便の追加運賃に差があれば調整します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -450,7 +450,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。取消し・払戻しは結合する二つの運賃の厳しい方に従います。バリュー・エルが払戻し不可のため、30000円を控除して残額を返す取扱いにはなりません。",
+      "say": "ビー。7月6日に取り消せば、3万円を引いて残りが返るという記述です。結合した2種類のうち払戻し条件の厳しいバリュー・エルが適用され、残額は返りません。",
       "transform_codes": [
         "number_unit",
         "oral_reference"
@@ -461,7 +461,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。発券には予約後72時間以内に加えて、バリュー・エルの旅行開始7日前までという条件があります。7月13日出発なら7月6日が上限です。",
+      "say": "シー。7月5日午前11時の予約なら、72時間後の7月8日午前11時までとしています。7月13日出発の7日前である7月6日までという、別の条件もあります。",
       "transform_codes": [
         "oral_reference"
       ],
@@ -471,7 +471,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "エヌエイチ5854とエヌエイチ204の特定便サーチャージの差額も調整します。",
+      "say": "変更と払戻しは別の条件です。発券期限は、予約からの時間と旅行開始日の両方で確認します。",
       "transform_codes": [
         "label"
       ],
@@ -554,5 +554,33 @@
       "claim": "航空券の変更と払戻しの判定根拠",
       "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "結合した航空券の条件",
+      "rows": [
+        [
+          "復路の変更",
+          "出発前に同クラスへ。20,000円と追加運賃を調整"
+        ],
+        [
+          "払い戻し",
+          "厳しい方のValue Lに従う"
+        ],
+        [
+          "発券",
+          "予約後72時間以内、かつ旅行開始7日前まで"
+        ]
+      ],
+      "caption": "発券期限は2条件のうち早い方",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-conditions.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-rules.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-nh-table.webp",
+    "https://www.kakomon-ai.jp/images/questions/sogo-ryoko/2026-airfare-rules.webp"
   ]
 }

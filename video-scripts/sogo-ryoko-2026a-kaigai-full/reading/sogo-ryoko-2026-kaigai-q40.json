@@ -136,7 +136,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。記述アと記述ウ。",
+      "say": "正解はビー。アとウの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ワイキキなどはオアフ島にあり、キラウェアを擁するハワイ火山国立公園はハワイ島にあります。",
+      "say": "ビーはアとウです。アのワイキキやダイヤモンドヘッドはオアフ島です。ウのキラウェア火山はハワイ島のハワイ火山国立公園にあります。イにあるカアナパリビーチはマウイ島で、カウアイ島北西部の断崖の景色はナパリコーストです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。オアフ島の記述は正しいですが、カアナパリビーチはマウイ島にあるため空欄イは誤りです。",
+      "say": "エー。アとイです。オアフ島のアは合いますが、カアナパリビーチをカウアイ島に置くイが違います。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。キラウェアの記述は正しい一方、カウアイ島北西部の断崖の景勝地はナパリコーストです。",
+      "say": "シー。イとウです。火山公園のウは合います。イは、カウアイ島のナパリコーストとマウイ島のビーチを混同しています。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -172,7 +172,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。カアナパリビーチとナパリコーストを混同した空欄イが含まれるため、三つすべては選べません。",
+      "say": "ディー。ア、イ、ウをすべて選ぶ組合せです。イのビーチの所在地が違うので、含めません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ワイキキなどはオアフ島にあり、キラウェアを擁するハワイ火山国立公園はハワイ島にあります。",
+      "say": "ハワイ諸島は、観光地の名前を島ごとに整理すると見分けられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (イ)",
       "error_span": "(ア) (イ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "(イ) (ウ)",
       "error_span": "(イ) (ウ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "(ア) (イ) (ウ)",
       "error_span": "(ア) (イ) (ウ)",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-d"
       ]
@@ -234,6 +234,32 @@
       "literal": "（イ）",
       "meaning": "空欄の識別子",
       "reading": "空欄イ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ハワイ諸島の見どころ",
+      "rows": [
+        [
+          "オアフ島",
+          "ワイキキ、ダイヤモンドヘッド、イオラニ宮殿"
+        ],
+        [
+          "カウアイ島",
+          "ナパリコーストの断崖"
+        ],
+        [
+          "マウイ島",
+          "カアナパリビーチ"
+        ],
+        [
+          "ハワイ島",
+          "キラウェア火山"
+        ]
+      ],
+      "caption": "カアナパリとナパリの名前に注意",
+      "after_segment": "reason"
     }
   ]
 }

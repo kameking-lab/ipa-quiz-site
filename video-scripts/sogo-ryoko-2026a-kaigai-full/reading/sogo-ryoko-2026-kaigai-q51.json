@@ -94,7 +94,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。国名はインドネシア。空港コード1番はシージーケー、2番はディーピーエス。",
+      "say": "正解は2つです。エー。インドネシアのシージーケーとディーピーエスです。",
       "transform_codes": [
         "label"
       ],
@@ -104,7 +104,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "もう一つはビー。国名はオーストラリア。空港コード1番はビーエヌイー、2番はオーオーエル。",
+      "say": "続いてビー。オーストラリアのビーエヌイーとオーオーエルです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "シージーケーはジャカルタのスカルノハッタ国際空港、ディーピーエスはバリ島のデンパサールの空港で、いずれもインドネシアです。",
+      "say": "エーは、インドネシアにシージーケーとディーピーエスがあるという組合せです。シージーケーはジャカルタのスカルノハッタ国際空港、ディーピーエスはバリ島のデンパサールの空港です。両方とも同じ国にあります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。ビーエヌイーはブリスベン空港、オーオーエルはゴールドコースト空港で、両方ともオーストラリアです。",
+      "say": "ビー。オーストラリアにビーエヌイーとオーオーエルがあるという組合せです。前者はブリスベン、後者はゴールドコーストの空港です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。エムアールエスはフランスのマルセイユですが、オーアールディーは米国シカゴのオヘア国際空港です。",
+      "say": "シー。フランスにエムアールエスとオーアールディーがあるとしています。前者はマルセイユですが、後者は米国シカゴのオヘア国際空港です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "空港コードの組合せは、二つの空港の所在国をそれぞれ確認します。",
+      "say": "空港コード2つをそれぞれ都市名に戻し、両方が同じ国にあるか確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "フランス − MRS − ORD",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-c"
       ]
@@ -211,6 +211,28 @@
       "literal": "ORD",
       "meaning": "英字の読み",
       "reading": "オーアールディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "空港コードと国",
+      "rows": [
+        [
+          "CGK・DPS",
+          "ジャカルタ・デンパサール、インドネシア"
+        ],
+        [
+          "BNE・OOL",
+          "ブリスベン・ゴールドコースト、オーストラリア"
+        ],
+        [
+          "MRS・ORD",
+          "マルセイユはフランス、シカゴは米国"
+        ]
+      ],
+      "caption": "片方だけ合う組合せに注意",
+      "after_segment": "reason"
     }
   ]
 }

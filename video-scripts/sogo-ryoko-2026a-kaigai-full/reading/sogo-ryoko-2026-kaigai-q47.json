@@ -112,7 +112,7 @@
       "id": "reveal-d",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。モバイルバッテリーを旅客1人当たり1個に制限するという記述です。",
+      "say": "正解はディー。モバイルバッテリーが1人1個までという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "出題基準日には、160ダブリューエイチ以下のモバイルバッテリーは1人2個までです。",
+      "say": "ディーは、160ワット時以下のモバイルバッテリーを1人1個までとしています。試験の基準日には、該当するモバイルバッテリーは1人2個までです。機内でモバイルバッテリー自体を充電したり、そこから他の機器を充電したりすることはできません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。国際線の機内持込みでは、原則として容量100ミリリットル以下の容器を一つの1リットル以下の透明な再封可能袋にまとめます。",
+      "say": "シー。国際線の液体を小分けにするという記述です。原則は100ミリリットル以下の容器を1リットル以下の透明な再封可能袋にまとめ、1人1袋です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。インディアンパシフィック号はシドニーとパースを結ぶ東西横断の列車です。",
+      "say": "エー。インディアンパシフィック号がシドニーとパースを結ぶという記述です。オーストラリア大陸を東西に横断します。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -150,7 +150,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。ユーレイルグローバルパスは、対象33か国の提携鉄道やフェリーを利用できるパスです。",
+      "say": "ビー。ユーレイルグローバルパスで33か国の提携鉄道やフェリーを使うという記述です。参加する事業者が対象です。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "機内での充電を禁じる点は設問のとおりですが、1個という上限が誤りです。",
+      "say": "持ち込める数と、機内で充電できるかは別に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "「インディアンパシフィック（Indian Pacific）号」は、シドニー〜パース間を運行するオーストラリア大陸を横断する列車である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "「ユーレイルグローバルパス（Eurail Global Pass）」は、ヨーロッパの 33 か国で、提携している鉄道とフェリーを利用できる鉄道パスである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-b"
       ]
@@ -230,6 +230,28 @@
       "literal": "L",
       "meaning": "数量の単位",
       "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "国際線の客室への持込み",
+      "rows": [
+        [
+          "液体類",
+          "原則100 mL以下の容器、1 L以下の透明袋を1人1袋"
+        ],
+        [
+          "モバイルバッテリー",
+          "試験時点で160 Wh以下を1人2個まで"
+        ],
+        [
+          "機内の充電",
+          "モバイルバッテリーを使う充電などは禁止"
+        ]
+      ],
+      "caption": "液体の袋は1つ、試験時点の電池は2個まで",
+      "after_segment": "reason"
     }
   ]
 }

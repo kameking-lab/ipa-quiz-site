@@ -113,7 +113,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。基礎年金番号通知書1点と学生証、写真を貼り付けたもの、1点です。",
+      "say": "正解は2つです。ビー。基礎年金番号通知書と写真付き学生証の2点です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "もう一つはシー。小型船舶操縦免許証を1点のみです。",
+      "say": "続いてシー。小型船舶操縦免許証1点です。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "基礎年金番号通知書に写真を貼った学生証を組み合わせると、2点提示による本人確認の条件を満たします。",
+      "say": "ビーは、基礎年金番号通知書と写真付き学生証を出す場合です。単独での本人確認に使う書類の区分と、所定の書類を組み合わせる区分があります。この2点の組合せは、後者の要件を満たします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -143,7 +143,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。小型船舶操縦免許証は、単独で提示して本人確認に使える書類です。",
+      "say": "シー。小型船舶操縦免許証を出す場合です。これは1点で本人確認に使える書類です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -151,7 +151,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。旅行業務取扱管理者証は、1点だけで本人確認を完了できる書類の区分には入りません。",
+      "say": "エー。旅行業務取扱管理者証だけを出す場合です。1点で本人確認に使える区分には入っていません。",
       "transform_codes": [],
       "choice_label": "a"
     },
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "基礎年金番号通知書に写真を貼った学生証を組み合わせると、2点提示による本人確認の条件を満たします。",
+      "say": "本人確認書類は、1点で足りる区分と、組み合わせる区分を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "旅行業務取扱管理者証を 1 点のみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-a"
       ]
@@ -194,6 +194,28 @@
       "covered_by": [
         "reason-c"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "書面申請での本人確認",
+      "rows": [
+        [
+          "1点で可",
+          "小型船舶操縦免許証"
+        ],
+        [
+          "2点の組合せ",
+          "基礎年金番号通知書と写真付き学生証"
+        ],
+        [
+          "1点では不足",
+          "旅行業務取扱管理者証"
+        ]
+      ],
+      "caption": "公的な書類でも求められる点数は同じとは限らない",
+      "after_segment": "reason"
     }
   ]
 }
