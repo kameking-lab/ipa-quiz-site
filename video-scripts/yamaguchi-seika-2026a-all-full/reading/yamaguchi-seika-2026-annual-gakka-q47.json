@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[4]"
       ],
-      "say": "正解は4番です。牛乳に含まれる酪酸は、バター特有のフレーバーに関与しているという記述です。",
+      "say": "正解は4番。酪酸が、バター特有の風味に関係しています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "酪酸は乳脂肪特有の風味に関わる。",
+      "say": "4番は、牛乳に含まれる酪酸とバターの風味の関係です。酪酸は乳脂肪を作る脂肪酸の一つで、バターらしい香りに関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "乳糖の甘味はショ糖より弱い。",
+      "say": "1番は、乳糖の甘味が強いという記述です。乳糖は牛乳に含まれますが、ふつうの砂糖のショ糖より甘味が弱いです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "成分、細菌数の規格は食品衛生法に基づく。",
+      "say": "2番は、牛乳の成分などの規格を食品表示法に基づくとしています。細菌数などの衛生に関わる規格は、食品衛生法の体系で定めます。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "カゼインは通常の加熱だけでは凝固しません。",
+      "say": "3番は、カゼインが80度で固まるという内容です。牛乳の主なたんぱく質であるカゼインは、通常の加熱だけでは固まりにくく、酸で固まります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "牛乳の特徴を捉えるには、糖質、たんぱく質、脂肪の性質を整理します。",
+      "say": "牛乳の成分は、乳糖の甘さ、たんぱく質の固まり方、乳脂肪の香りを別々に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "牛乳に含まれる酪酸は、バター特有のフレーバーに関与している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
@@ -199,6 +199,32 @@
       "literal": "℃",
       "meaning": "摂氏温度",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "牛乳の成分と特徴",
+      "rows": [
+        [
+          "乳糖",
+          "ショ糖より甘味が弱い"
+        ],
+        [
+          "カゼイン",
+          "牛乳の主なたんぱく質。酸で固まる"
+        ],
+        [
+          "酪酸",
+          "バターの香りに関係"
+        ]
+      ]
     }
   ]
 }

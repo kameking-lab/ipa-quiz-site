@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。卵、乳、カシューナッツ、そば、落花生、えび、かにです。",
+      "say": "正解は1番。卵、乳、カシューナッツ、そば、落花生、えび、かにです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出題時の特定原材料に挙げられる食品の組合せです。",
+      "say": "1番は、カシューナッツや落花生、えびなどを含む組み合わせです。どれも出題時の特定原材料で、表示義務の対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アーモンドは義務表示の特定原材料ではありません。",
+      "say": "3番は、アーモンドを含みます。アーモンドは表示を勧められる品目で、義務の区分とは違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品表示を判断するときは、義務表示の特定原材料に当たるかを確認します。",
+      "say": "アレルギー表示では、表示する義務がある品目と、表示が勧められている品目を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
       "verdict": "correct",
       "judgement_span": "卵、乳、カシューナッツ、そば、落花生、えび、かに",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -179,6 +179,26 @@
     {
       "claim": "特定原材料",
       "source": "https://www.caa.go.jp/policies/policy/food_labeling/food_sanitation/allergy/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "出題時のアレルギー表示",
+      "rows": [
+        [
+          "義務の品目の例",
+          "カシューナッツ、くるみ、落花生"
+        ],
+        [
+          "推奨の品目の例",
+          "大豆、いか、アーモンド"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[4]"
       ],
-      "say": "正解は4番です。フォカッチャです。",
+      "say": "正解は4番。この試験で、焼くときに蒸気を入れるパンはフォカッチャです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この試験ではフォカッチャが該当します。蒸気の有無は製品の配合や焼成条件によっても変わります。",
+      "say": "4番はフォカッチャでした。イタリアの平たいパンです。蒸気を使う焼成方法があり、実際の蒸気の使い方は配合や製法でも変わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "シュトレンは蒸気注入を基本としません。",
+      "say": "1番はシュトレンでした。果実などを混ぜ込むドイツの菓子パンです。蒸気を入れることを基本の特徴とはしません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "デニッシュは油脂を折り込んだ生地で蒸気注入を基本としません。",
+      "say": "2番はデニッシュブレッドでした。生地に油脂を折り込む製法が特徴です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "クロワッサンも折込油脂の層を利用します。",
+      "say": "3番はクロワッサンでした。油脂を折り込んだ層が開くことを利用し、蒸気の注入が基本の特徴とはいえません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蒸気を使うかどうかは、パンの種類と焼成方法の組み合わせで考えます。",
+      "say": "焼くときに蒸気を入れるかは製品によって異なり、この問いではフォカッチャを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "シュトレン",
       "error_span": "シュトレン",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -189,6 +189,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "パンを焼くときの着目点",
+      "rows": [
+        [
+          "フォカッチャ",
+          "この設問で蒸気を入れる製品"
+        ],
+        [
+          "デニッシュ・クロワッサン",
+          "折り込んだ油脂で層を作る"
+        ]
+      ]
     }
   ]
 }

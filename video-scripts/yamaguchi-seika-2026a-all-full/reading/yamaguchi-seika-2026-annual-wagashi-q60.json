@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。蒸気が弱いという記述です。",
+      "say": "正解は1番。蒸気が弱いことは、この問いで黄身しぐれの割れを大きくする原因に当たりません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "蒸気が弱いと大きく割れるより割れが出にくくなる。",
+      "say": "1番は、蒸気が弱い場合です。蒸気が弱いと、生地が勢いよくふくらみにくく、割れは出にくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硬い生地は割れが大きくなりやすい。",
+      "say": "2番は、生地が硬い場合でした。伸びにくい表面が中から押されると、裂け目が大きくなることがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長時間の蒸しは割れが大きくなる要因となります。",
+      "say": "3番は、蒸す時間が長い場合です。火が入り続け、割れが大きくなる原因になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "膨張剤が多いと膨張が強く割れが大きくなる。",
+      "say": "4番は、膨張剤が多い場合でした。生地をふくらませる力が強くなるので、割れが大きくなりやすいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄味時雨の割れ方は、生地の硬さや蒸し方によって変わります。",
+      "say": "黄身しぐれの割れ方は、生地の硬さ、ふくらむ力、蒸し方で変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸気が弱い。",
       "error_span": "蒸気が弱い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -189,6 +189,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "黄味時雨の割れ方",
+      "rows": [
+        [
+          "蒸気が弱い",
+          "割れが出にくい"
+        ],
+        [
+          "生地が硬い",
+          "大きく割れやすい"
+        ],
+        [
+          "蒸し時間が長い・膨張剤が多い",
+          "割れが大きくなる要因"
+        ]
+      ]
     }
   ]
 }

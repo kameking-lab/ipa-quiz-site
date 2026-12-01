@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。くりです。",
+      "say": "正解は3番。でん粉を多く含む栗です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "くりはでん粉を多く含む。",
+      "say": "3番は栗でした。栗の実は、ごまなどと違ってでん粉を多く含みます。加熱した栗のほくほくした食感にも関係します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ごまは脂質が多い。",
+      "say": "1番は、ごまです。ごま油が作られるように、脂質を多く含みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "松の実は脂質が多い。",
+      "say": "2番は、松の実でした。栗のようにでん粉が中心というより、油を多く含みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "落花生は脂質、たんぱく質が多い。",
+      "say": "4番は、落花生でした。脂質とたんぱく質が多い種実です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "種実類でも、脂質が多いものと、でん粉が多いものがあります。",
+      "say": "種実類には、油を多く含むものと、栗のようにでん粉を多く含むものがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,6 +191,28 @@
       "error_span": "落花生",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "種実類に多い成分",
+      "rows": [
+        [
+          "でん粉が多い",
+          "栗"
+        ],
+        [
+          "脂質が多い",
+          "ごま、松の実、落花生"
+        ]
+      ]
     }
   ]
 }

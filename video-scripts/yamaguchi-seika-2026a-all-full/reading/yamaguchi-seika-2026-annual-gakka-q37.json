@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。中双糖は、再加熱して製造するため黄褐色をしているという記述です。",
+      "say": "正解は3番。中双糖は再加熱の影響で黄褐色になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中双糖は再加熱等により黄褐色を呈します。",
+      "say": "3番は、中双糖が再加熱の工程で黄褐色になるという記述です。中双糖は、粒が大きめで黄みがかった茶色の砂糖です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "黒砂糖は含蜜糖です。",
+      "say": "1番は、黒砂糖を精製した砂糖に蜜をかけるものとしました。黒砂糖は、さとうきびの汁の糖蜜を分けずに作る含蜜糖です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビスコを加える説明は粉砂糖ではなく車糖の固結防止に関します。",
+      "say": "2番は、粉砂糖の固まりを防ぐためビスコをかけるという説明です。ビスコは糖液で、この説明は車糖の固まりを防ぐ処理です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "白双糖はグラニュー糖より結晶粒子が大きい。",
+      "say": "4番は、白双糖がグラニュー糖より小粒としました。白双糖は粒の大きな結晶からできています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砂糖は、結晶の大きさや糖蜜を含むかどうかで、風味や使い方が変わります。",
+      "say": "砂糖の種類は、糖蜜を残すか、結晶の粒の大きさや色がどう違うかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "中双糖は、再加熱して製造するため黄褐色をしている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -189,6 +189,32 @@
       "error_span": "白双糖は、グラニュー糖より粒子が小さいので使用しやすく、和洋菓子製品のほかキャンデーなどにも使用される。",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "砂糖の外見と製法",
+      "rows": [
+        [
+          "中双糖",
+          "再加熱の影響で黄褐色"
+        ],
+        [
+          "白双糖",
+          "グラニュー糖より粒が大きい"
+        ],
+        [
+          "黒砂糖",
+          "糖蜜を分けずに作る"
+        ]
+      ]
     }
   ]
 }

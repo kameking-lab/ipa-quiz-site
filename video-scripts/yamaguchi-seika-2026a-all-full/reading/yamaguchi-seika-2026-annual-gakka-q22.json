@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。この菌は、酸素がある状態でのみ発育する好気性菌であるという記述です。",
+      "say": "正解は3番。ウェルシュ菌は酸素がある場所だけで増えるという記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ウェルシュ菌は嫌気性菌です。",
+      "say": "3番は、酸素があるところでしか育たない好気性菌としています。ウェルシュ菌は嫌気性菌で、酸素が少ない場所で増えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大量調理した煮込み料理は原因となりやすい。",
+      "say": "1番は、前日に作った煮物やカレーなどが原因になりやすいという内容です。量が多い料理は中心が冷めにくいので、作ったあとの温度管理が重要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "耐熱性の芽胞が残存し、冷却過程で増殖しうる。",
+      "say": "2番は、加熱後にも増える場合があるという説明です。芽胞は、菌が厳しい環境をしのぐ形です。加熱で残ることがあるため、保存まで注意が要ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "腹痛と下痢が代表的な症状です。",
+      "say": "4番は、腹痛や下痢が主な症状という内容です。この食中毒では、胃腸の症状が中心です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大量の煮込み料理は、加熱後の冷却や保管にも注意します。",
+      "say": "鍋いっぱいの煮込み料理は、加熱後に長く置かず、適切に冷やすか温かいまま管理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "この菌は芽胞を形成するため、加熱後の食品でも時間の経過とともに菌が増殖することがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "この菌は、酸素がある状態でのみ発育する好気性菌である。",
       "error_span": "この菌は、酸素がある状態でのみ発育する好気性菌である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -189,6 +189,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "煮込み料理で気を付けること",
+      "rows": [
+        [
+          "調理後",
+          "長く室温に置かない"
+        ],
+        [
+          "保存",
+          "小分けなどで速やかに冷やす"
+        ],
+        [
+          "提供",
+          "適切な温度を保ち、早めに提供"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[4]"
       ],
-      "say": "正解は4番です。氷砂糖です。",
+      "say": "正解は4番。大きな結晶の氷砂糖です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大きく精製された結晶の氷砂糖が最も水分が少ない。",
+      "say": "4番は氷砂糖でした。精製した糖を大きな結晶にしたもので、表面に水分の多い糖液を残さないため、水分が最も少なくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "中白糖は結晶表面に水分を含む車糖です。",
+      "say": "1番は中白糖でした。結晶の表面に水分を含んだ糖液を持つ車糖の一つです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "黒砂糖は含蜜糖で氷砂糖より水分が多い。",
+      "say": "2番は黒砂糖です。原料の汁から糖蜜を分けないので、精製した結晶の氷砂糖より水分が多くなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三温糖も氷砂糖より水分が多い。",
+      "say": "3番は三温糖です。車糖の一つで、氷砂糖より水分が多い砂糖です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砂糖の水分量は、結晶の形や糖蜜を含むかどうかによって変わります。",
+      "say": "砂糖の水分は、結晶そのものに加え、まわりに付いた糖液や残った糖蜜にも関係します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,8 +187,34 @@
       "verdict": "correct",
       "judgement_span": "氷砂糖",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "砂糖の水分に関係するもの",
+      "rows": [
+        [
+          "氷砂糖",
+          "精製した大粒の結晶で水分が少ない"
+        ],
+        [
+          "車糖",
+          "結晶の表面に糖液がある"
+        ],
+        [
+          "黒砂糖",
+          "糖蜜を含む"
+        ]
+      ]
     }
   ]
 }

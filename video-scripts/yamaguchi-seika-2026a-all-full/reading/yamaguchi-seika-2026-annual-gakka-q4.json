@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。空欄エーは精神的。空欄ビーは社会的。",
+      "say": "正解は1番。精神的、社会的です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "精神的、社会的の両側面を含む健康の定義です。",
+      "say": "1番は、体に加えて心と社会での生活に目を向けた組み合わせです。病気がないことだけで健康を決めず、三つの面が満たされているかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康の定義には、体の状態に加えて、心の状態や社会生活も含まれます。",
+      "say": "世界保健機関は、健康を体だけでなく、心と社会での生活も満たされている状態と捉えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -142,7 +142,7 @@
       "verdict": "correct",
       "judgement_span": "精神的 － 社会的",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -191,6 +191,29 @@
     {
       "claim": "健康の定義",
       "source": "https://www.who.int/about/governance/constitution"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "table",
+      "title": "WHO憲章で見る健康の3つの面",
+      "rows": [
+        [
+          "肉体的",
+          "体の状態"
+        ],
+        [
+          "精神的",
+          "心の状態"
+        ],
+        [
+          "社会的",
+          "社会での生活の状態"
+        ]
+      ]
     }
   ]
 }

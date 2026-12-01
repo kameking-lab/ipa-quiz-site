@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。卵白の起泡性は、温度が低い方が良いが、泡の安定性は悪くなるという記述です。",
+      "say": "正解は3番。卵白は低温ほど泡立ちやすく、泡は壊れやすいという記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "卵白は低温だと泡立ちにくいが、できた泡は安定しやすい。",
+      "say": "3番は、冷たい卵白ほど泡立ちやすいとしています。冷たい卵白は泡立てに時間がかかりますが、できた泡は比較的安定します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "卵黄は卵白が完全に凝固する温度より低温で凝固します。",
+      "say": "1番は、卵黄と卵白の固まり方が違うという内容です。卵黄は、卵白がすっかり固まる温度より低い温度で固まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "卵黄のリン脂質等が乳化に役立つ。",
+      "say": "2番は、卵黄が油と水を混ぜる力を持つという説明です。乳化とは、油を細かい粒にして水に散らすことなどです。卵黄の成分がそれを助けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アミノ化合物と還元糖の加熱による褐変が起こる。",
+      "say": "4番は、糖と加熱して色が付くという記述です。糖とたんぱく質に関わる成分が熱で反応する、メイラード反応です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "卵白の泡は、泡立ちやすさと、立った後の安定しやすさを分けて考えます。",
+      "say": "卵白を扱うときは、泡ができやすい温度と、できた泡が長持ちする温度を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "卵黄は、強い乳化力を持つ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "卵白の起泡性は、温度が低い方が良いが、泡の安定性は悪くなる。",
       "error_span": "卵白の起泡性は、温度が低い方が良いが、泡の安定性は悪くなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -189,6 +189,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "卵を加工するときの働き",
+      "rows": [
+        [
+          "冷たい卵白",
+          "泡立ちは遅く、泡は安定しやすい"
+        ],
+        [
+          "卵黄",
+          "油と水を混ぜる乳化を助ける"
+        ],
+        [
+          "糖と加熱",
+          "メイラード反応で色付く"
+        ]
+      ]
     }
   ]
 }

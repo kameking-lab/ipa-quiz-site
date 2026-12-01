@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。原材料は甘蔗。名称は和三盆糖。",
+      "say": "正解は2番。さとうきびから作る和三盆糖です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "和三盆糖はサトウキビを原料とします。",
+      "say": "2番は、甘蔗と和三盆糖です。甘蔗はさとうきびのことです。細かく口溶けのよい和三盆糖は、さとうきびを原料に作ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "トレハロースはショ糖の分類ではありません。",
+      "say": "1番は、さとうきびからトレハロースを作る組み合わせでした。トレハロースは、ショ糖とは別の種類の糖です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アスパルテームは人工甘味料です。",
+      "say": "3番は、てんさいとアスパルテームの組み合わせです。アスパルテームは人工甘味料で、てんさいから取る砂糖ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "黒砂糖はサトウキビ由来です。",
+      "say": "4番は、てんさいから黒砂糖を作るとしています。黒砂糖を作るのは、さとうきびの汁です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砂糖の種類を判断するときは、原料と製法を確認します。",
+      "say": "砂糖の名前を覚えるときは、原料の植物と、そこから精製して作るものを結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,6 +189,32 @@
       "error_span": "甜菜 － 黒砂糖",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "甘味料の原料と種類",
+      "rows": [
+        [
+          "和三盆糖・黒砂糖",
+          "さとうきびから作る"
+        ],
+        [
+          "トレハロース",
+          "ショ糖とは別の糖"
+        ],
+        [
+          "アスパルテーム",
+          "人工甘味料"
+        ]
+      ]
     }
   ]
 }

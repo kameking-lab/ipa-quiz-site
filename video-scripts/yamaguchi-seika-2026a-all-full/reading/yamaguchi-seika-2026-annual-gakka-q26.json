@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。サルコシスティス、フェアリーによる食中毒は、豚肉の生食により起こるという記述です。",
+      "say": "正解は2番。サルコシスティス・フェアリーによる食中毒を豚肉の生食と結びつける記述です。",
       "transform_codes": [
         "format"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "サルコシスティス、フェアリーは馬肉の生食に関連します。",
+      "say": "2番は、豚肉を生で食べるとサルコシスティス・フェアリーの食中毒が起こるとしています。この寄生虫に関わるのは、生の馬肉です。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クドアはヒラメの生食に関連します。",
+      "say": "1番は、クドア・セプテンプンクタータが生のヒラメと関係するという記述です。生で食べる魚の種類が手がかりです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "マイナス20度以下で24時間以上の冷凍が、アニサキス対策として有効です。",
+      "say": "3番は、アニサキスをマイナス20度以下で24時間以上冷凍して死滅させるという内容です。温度と時間の両方を満たします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "酢で締めてもアニサキスを確実に死滅させられない。",
+      "say": "4番は、しめさばの酢ではアニサキスが残るという内容です。酢で味を付けることは、加熱や十分な冷凍の代わりにはなりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "寄生虫対策は、原因となる食材と有効な処理を対応させて覚えます。",
+      "say": "寄生虫の食中毒は、原因となる肉や魚と、予防方法をそれぞれ覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "サルコシスティス・フェアリーによる食中毒は、豚肉の生食により起こる。",
       "error_span": "サルコシスティス・フェアリーによる食中毒は、豚肉の生食により起こる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "アニサキスは、－20℃以下で24時間以上冷凍することで死滅する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -212,6 +212,32 @@
     {
       "claim": "アニサキス食中毒の予防",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000042953.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "寄生虫と食品・予防",
+      "rows": [
+        [
+          "クドア",
+          "ヒラメの生食に関係"
+        ],
+        [
+          "サルコシスティス・フェアリー",
+          "馬肉の生食に関係"
+        ],
+        [
+          "アニサキス",
+          "−20℃以下で24時間以上の冷凍など"
+        ]
+      ]
     }
   ]
 }

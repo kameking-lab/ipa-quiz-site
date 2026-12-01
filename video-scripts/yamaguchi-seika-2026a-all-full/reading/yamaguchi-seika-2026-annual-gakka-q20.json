@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。このウイルスの不活化には、消毒用エタノールが最も効果的であるという記述です。",
+      "say": "正解は3番。消毒用エタノールがノロウイルスに最も効くという記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アルコールだけでは不十分で、塩素系消毒剤や加熱を用いる。",
+      "say": "3番は、エタノールでの消毒が最も効くとしています。ノロウイルスでは、アルコールだけに頼れません。用途に応じた塩素系の消毒や、十分な加熱を行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加熱する場合は、食品の中心部を85度から90度にして90秒以上が目安です。",
+      "say": "1番は、85度から90度で90秒以上加熱する内容です。汚染のおそれがある食品では、表面だけでなく中心をその温度まで加熱します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品中では増殖せず人の腸管で増殖します。",
+      "say": "2番は、人の小腸で増えるという説明です。人の腸に入ると増えますが、食材の上で数が増えるわけではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "感染した従事者の手指から食品を汚染することがあります。",
+      "say": "4番は、感染した調理員の手から食品が汚染されるという記述です。手を洗い、汚れを食品に持ち込まないことが重要です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ノロウイルス対策は、手から食品への汚染を防ぎ、用途に合った消毒や加熱を行うことです。",
+      "say": "ノロウイルスによる食中毒の対策では、手洗い、器具の適切な消毒、食品の中心までの加熱を組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "correct",
       "judgement_span": "このウイルスは、85℃～90℃で90秒間以上の加熱で不活化する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -208,6 +208,32 @@
     {
       "claim": "ノロウイルスに関するQ&A",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ノロウイルス対策",
+      "rows": [
+        [
+          "手",
+          "よく洗い、食品への持ち込みを防ぐ"
+        ],
+        [
+          "加熱",
+          "必要な食品は中心85〜90℃で90秒以上"
+        ],
+        [
+          "消毒",
+          "エタノールだけに頼らない"
+        ]
+      ]
     }
   ]
 }

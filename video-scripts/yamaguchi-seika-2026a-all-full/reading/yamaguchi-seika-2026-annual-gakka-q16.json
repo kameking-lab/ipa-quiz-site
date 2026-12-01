@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。卵黄の色素は、カロテノイドであるという記述です。",
+      "say": "正解は1番。卵黄の色にはカロテノイドが関わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "卵黄の黄色はカロテノイドに由来します。",
+      "say": "1番は、卵黄の色素をカロテノイドとしました。カロテノイドは黄や橙などの色を持つ成分で、卵黄の色を作ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "卵白はビタミンシーの供給源ではありません。",
+      "say": "2番は、卵白にはビタミンシーが含まれるとしています。卵白の主な成分は水とたんぱく質で、ビタミンシーの供給源ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "牛乳は鉄の含有量が少ない。",
+      "say": "3番は、牛乳には鉄が多いという記述です。牛乳はカルシウムなどを含みますが、鉄の含有量は少ない食品です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この製法はヨーグルトの説明で、バターはクリームを攪拌して作る。",
+      "say": "4番は、乳酸菌で発酵させるのがバターという説明です。これはヨーグルトの作り方で、バターはクリームをかき混ぜて脂肪を集めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "卵黄の色や乳製品の性質は、材料の成分や加工の違いから説明できます。",
+      "say": "卵や牛乳では、色を付ける成分、含まれる栄養素、加工でできる製品を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "卵黄の色素は、カロテノイドである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -199,6 +199,28 @@
       "literal": "C",
       "meaning": "英字表記",
       "reading": "英字の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "乳製品の作り方",
+      "rows": [
+        [
+          "ヨーグルト",
+          "乳酸菌が牛乳などを発酵させる"
+        ],
+        [
+          "バター",
+          "クリームをかき混ぜて脂肪を集める"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。この菌が産生する毒素は、熱に対して弱く、十分な加熱により無毒となるという記述です。",
+      "say": "正解は3番。黄色ブドウ球菌の毒は、十分加熱すれば無毒になるという記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エンテロトキシンは耐熱性で通常の加熱では無毒化できません。",
+      "say": "3番は、できた毒素が熱に弱いとしています。この菌の毒素は熱に強いので、普通の調理で再加熱しても安全にはできません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "人の鼻腔や傷の化膿部に存在します。",
+      "say": "1番は、人の鼻の中やうみの出る傷にいるという記述です。調理する人から食品へ移さないよう、手洗いと傷の管理が大切です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品中で増殖しエンテロトキシンを作る。",
+      "say": "2番は、食品に付くと毒素を作るという説明です。毒素とは、体に害を及ぼす物質です。食品を清潔に扱い、適切な温度で保存します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "嘔吐が強く、発熱は通常目立たない。",
+      "say": "4番は、激しい嘔吐などがあり、発熱は目立たないという説明です。腹痛や下痢が出ることもあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄色ブドウ球菌では、食品の中で毒素を作らせないことが重要です。",
+      "say": "黄色ブドウ球菌の食中毒を防ぐには、菌を食品に付けず、加熱する前の段階から衛生管理をします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "この菌は、食品に付着して、増殖しながら毒素を産生する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "この菌が産生する毒素は、熱に対して弱く、十分な加熱により無毒となる。",
       "error_span": "この菌が産生する毒素は、熱に対して弱く、十分な加熱により無毒となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -189,6 +189,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "黄色ブドウ球菌の食中毒予防",
+      "rows": [
+        [
+          "持ち込まない",
+          "手洗いと傷の管理"
+        ],
+        [
+          "増やさない",
+          "食品を適切な温度で保存"
+        ],
+        [
+          "毒素",
+          "通常の再加熱で無毒化できない"
+        ]
+      ]
     }
   ]
 }

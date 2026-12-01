@@ -113,7 +113,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。工程は、全材料を混ぜ合わせることから、ストレート法ともいうという記述です。",
+      "say": "正解は2番。中種法を、全材料を一度に混ぜるストレート法とする記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "全材料を一度に混ぜるのはストレート法です。",
+      "say": "2番は、最初から全材料を混ぜるのでストレート法と呼ぶという説明です。中種法では、一部の粉などで作った生地を先に発酵させます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "中種法は保水性等により老化を遅らせやすい。",
+      "say": "1番は、製品が固くなるのが遅く、保存しやすいという説明です。水分を保ちやすい生地で、卸売りにも向きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "中種法は生地の機械耐性が高い。",
+      "say": "3番は、機械で扱いやすいという記述です。機械耐性とは、機械で混ぜたり分けたりしても、生地の状態を保ちやすいことです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一部の粉等で中種を発酵させた後に本捏を行う。",
+      "say": "4番は、先に中種を発酵させてから残りの材料を加える手順です。最後に本ごねを行って生地を仕上げます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中種法は、一部の材料を先に混ぜて発酵させてから本ごねします。",
+      "say": "中種法では一部の材料で発酵を始め、残りの材料を加えてから本ごねを行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "工程は、全材料を混ぜ合わせることから、ストレート法ともいう。",
       "error_span": "工程は、全材料を混ぜ合わせることから、ストレート法ともいう。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -202,6 +202,28 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "パン生地の混ぜ方",
+      "rows": [
+        [
+          "中種法",
+          "一部の材料で発酵してから残りを混ぜる"
+        ],
+        [
+          "ストレート法",
+          "初めからすべての材料を混ぜる"
+        ]
+      ]
     }
   ]
 }

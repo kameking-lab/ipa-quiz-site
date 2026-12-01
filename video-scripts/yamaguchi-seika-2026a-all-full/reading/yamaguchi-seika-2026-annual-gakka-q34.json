@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。ペプシンです。",
+      "say": "正解は2番。胃でたんぱく質を分解するペプシンです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "胃液のペプシンはたんぱく質を分解します。",
+      "say": "2番はペプシンでした。消化酵素は、食べ物の成分を小さく分けるのを助けるものです。ペプシンは胃の中でたんぱく質を分解します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アミラーゼはでん粉を分解します。",
+      "say": "1番はアミラーゼです。口や小腸などで、でん粉の分解に働きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "キモトリプシンは膵液由来で小腸において作用します。",
+      "say": "3番はキモトリプシンでした。たんぱく質を分解しますが、すい臓から出る消化液に由来し、小腸で働きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "マルターゼは麦芽糖を分解します。",
+      "say": "4番はマルターゼです。二つのブドウ糖がつながった麦芽糖を分解します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消化酵素は、働く場所と分解する栄養素を組にして押さえます。",
+      "say": "消化酵素は、どこで働くかと、何を分解するかの両方を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,6 +189,36 @@
       "error_span": "マルターゼ",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "酵素が分解するもの",
+      "rows": [
+        [
+          "ペプシン",
+          "胃でたんぱく質"
+        ],
+        [
+          "キモトリプシン",
+          "小腸でたんぱく質"
+        ],
+        [
+          "アミラーゼ",
+          "でん粉"
+        ],
+        [
+          "マルターゼ",
+          "麦芽糖"
+        ]
+      ]
     }
   ]
 }

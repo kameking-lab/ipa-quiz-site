@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。麻しんです。",
+      "say": "正解は3番。麻しんです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "麻しんウイルスによる感染症です。",
+      "say": "3番は、麻しんでした。はしかとも呼ばれます。原因は麻しんウイルスで、予防接種が対策になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "結核は結核菌による細菌感染症です。",
+      "say": "1番は、結核でした。原因は結核菌で、細菌に分類されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "トキソプラズマは原虫です。",
+      "say": "2番は、トキソプラズマ症でした。原因は、原虫と呼ばれる単細胞の寄生生物です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "白癬は真菌による感染症です。",
+      "say": "4番は、白癬でした。水虫などは、真菌と呼ばれるカビの仲間が原因です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感染症は、病原体の種類に着目すると分類できます。",
+      "say": "感染症の名前を覚えるときは、原因がウイルス、細菌、原虫、真菌のどれかも確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,6 +189,36 @@
       "error_span": "白癬（水虫）",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "感染症と病原体の種類",
+      "rows": [
+        [
+          "麻しん",
+          "ウイルス"
+        ],
+        [
+          "結核",
+          "細菌"
+        ],
+        [
+          "トキソプラズマ症",
+          "原虫"
+        ],
+        [
+          "白癬",
+          "真菌"
+        ]
+      ]
     }
   ]
 }

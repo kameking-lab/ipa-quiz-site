@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[3]"
       ],
-      "say": "正解は3番です。この菌による食中毒の主な症状は、軽い腹痛や下痢であり、発熱はほとんどないという記述です。",
+      "say": "正解は3番。痛みが軽く、熱もほとんど出ないという記述です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "発熱を伴う腹痛、下痢などを生じ、軽症、無熱に限らない。",
+      "say": "3番は、腹痛や下痢が軽く、発熱は目立たないとしています。サルモネラによる食中毒では、腹痛や下痢に加えて発熱する場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "食肉や鶏卵とその加工品が原因となります。",
+      "say": "1番は、肉、卵、それらを使った食品が原因になりやすいという内容です。触れた手や器具から別の食品に移さないようにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "菌自体は十分な加熱により死滅します。",
+      "say": "2番は、十分に加熱すれば菌が死ぬという説明です。食品の表面だけでなく、中まで必要な熱を通します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "媒介するネズミやゴキブリの駆除も予防となります。",
+      "say": "4番は、調理場でネズミやゴキブリを防ぐという記述です。菌を持ち込むことがあるため、侵入を防ぐことも衛生対策です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サルモネラの予防では、食材の加熱と、周囲からの汚染の防止が重要です。",
+      "say": "サルモネラ対策では、肉や卵の加熱と、加熱前の材料からほかの食品への汚染防止が大切です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "この菌による食中毒の主な症状は、軽い腹痛や下痢であり、発熱はほとんどない。",
       "error_span": "この菌による食中毒の主な症状は、軽い腹痛や下痢であり、発熱はほとんどない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -191,6 +191,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "サルモネラを予防する",
+      "rows": [
+        [
+          "食材",
+          "生の肉や卵を衛生的に扱う"
+        ],
+        [
+          "調理",
+          "中心まで加熱"
+        ],
+        [
+          "調理場",
+          "害虫やネズミの侵入を防ぐ"
+        ]
+      ]
     }
   ]
 }
