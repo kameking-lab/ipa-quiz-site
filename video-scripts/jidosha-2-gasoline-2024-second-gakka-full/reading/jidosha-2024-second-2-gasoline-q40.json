@@ -1,0 +1,239 @@
+{
+  "question_id": "jidosha-2024-second-2-gasoline-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "「道路運送車両法」に照らし、「特定整備記録簿の保存期間」に関する次の文章の（　）に当てはまるものとして、適切なものはどれか。特定整備記録簿は、その記載の日から（　）間保存しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1年"
+      },
+      {
+        "label_official": "2",
+        "text": "2年"
+      },
+      {
+        "label_official": "3",
+        "text": "3年"
+      },
+      {
+        "label_official": "4",
+        "text": "4年"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両法について。当てはまるものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。特定整備。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両法、に照らし、特定整備記録簿の保存期間、に関する次の文章の空欄に当てはまるものとして、適切なものはどれか。特定整備記録簿は、その記載の日から空欄間保存しなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1年。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2年。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3年。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4年。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両法について。当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q40.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2年。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2年、という内容でした。保存期間は記載日から2年。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q40.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1年、という内容でした。1年では保存期間が不足する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q40.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、3年、という内容でした。規定は3年ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q40.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、4年、という内容でした。規定は4年ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q40.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "保存期間は記載日から2年。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1年",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q40.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2年",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q40.09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3年",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q40.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4年",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q40.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q40.09",
+        "q40.10",
+        "q40.11",
+        "q40.12"
+      ],
+      "kind": "compare",
+      "title": "特定整備",
+      "rows": [
+        [
+          "2",
+          "保存期間は記載日から2年"
+        ],
+        [
+          "1",
+          "1年では保存期間が不足する"
+        ],
+        [
+          "3",
+          "規定は3年ではない"
+        ],
+        [
+          "4",
+          "規定は4年ではない"
+        ]
+      ],
+      "active": {
+        "q40.09": 0,
+        "q40.10": 1,
+        "q40.11": 2,
+        "q40.12": 3
+      }
+    }
+  ]
+}
