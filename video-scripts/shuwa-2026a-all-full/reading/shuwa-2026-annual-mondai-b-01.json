@@ -1,0 +1,208 @@
+{
+  "question_id": "shuwa-2026-annual-mondai-b-01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2026/09/s-d3_37_01-02.pdf#page=14",
+    "answer_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2026/08/37_answers.pdf"
+  },
+  "original": {
+    "prompt": "令和８（2026）年３月現在、設置者が市である特別支援学校（聴覚障害）は全国で何校あるか、下の中から一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "３校"
+      },
+      {
+        "label_official": "2",
+        "text": "４校"
+      },
+      {
+        "label_official": "3",
+        "text": "５校"
+      },
+      {
+        "label_official": "4",
+        "text": "６校"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "令和八年三月現在、市が設置する聴覚障害の特別支援学校は全国で何校か、一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。市立の聴覚特別支援学校。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和八年、西暦二千二十六年三月現在、設置者が市である特別支援学校、聴覚障害、は全国で何校あるか、下の中から一つ選びなさい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。三校。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。四校。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。五校。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。六校。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和八年三月現在、市が設置する聴覚障害の特別支援学校は全国で何校か、一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。三校です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "出題時点の市立の特別支援学校、聴覚障害、は三校であり、公式正答の一に対応する。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この設問では、特別支援学校全体の数ではなく、市が設置する学校の数を数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "３校",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "４校",
+      "error_span": "４校",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "５校",
+      "error_span": "５校",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "６校",
+      "error_span": "６校",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-anma-2026-annual-am-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_anma_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_a.html"
+  },
+  "original": {
+    "prompt": "健康日本21（第三次）で、1 日あたりの食塩摂取量の目標値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5 g"
+      },
+      {
+        "label_official": "2",
+        "text": "7 g"
+      },
+      {
+        "label_official": "3",
+        "text": "9 g"
+      },
+      {
+        "label_official": "4",
+        "text": "11 g"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "健康日本二十一、第三次で、一日あたりの食塩摂取量の目標値はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。健康日本21と食塩。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健康日本二十一、第三次で、一日あたりの食塩摂取量の目標値はどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。五グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。七グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。九グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。十一グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健康日本二十一、第三次で、一日あたりの食塩摂取量の目標値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。七グラムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "七グラムが健康日本二十一、第三次、の一日あたり食塩摂取量の目標値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この計画の栄養・食生活の目標では、一日あたり七グラムと示されています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5 g",
+      "error_span": "5 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "7 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "9 g",
+      "error_span": "9 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "11 g",
+      "error_span": "11 g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "健康日本二十一、第三次の食塩摂取量の目標",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kenkounippon21_00006.html"
+    }
+  ]
+}
