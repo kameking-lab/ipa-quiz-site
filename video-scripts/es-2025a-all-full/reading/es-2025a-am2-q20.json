@@ -1,0 +1,190 @@
+{
+  "question_id": "es-2025a-am2-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "銀行の勘定系システムといった特定の分野のシステムに対して、業務知識,再利用部品、ツールなどを体系的に整備し、再利用を促進することによって、ソフトウェア開発の効率向上を図る活動や手法はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "コンカレントエンジニアリング"
+      },
+      {
+        "label_official": "イ",
+        "text": "ドメインエンジニアリング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "フォワードエンジニアリング"
+      },
+      {
+        "label_official": "エ",
+        "text": "リバースエンジニアリング"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "特定分野のソフトウェア資産。当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。特定分野のソフトウェア資産。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "銀行の勘定系システムといった特定の分野のシステムに対して、業務知識、再利用部品、ツールなどを体系的に整備し、再利用を促進することによって、ソフトウェア開発の効率向上を図る活動や手法はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。コンカレントエンジニアリング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ドメインエンジニアリング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。フォワードエンジニアリング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。リバースエンジニアリング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定分野のソフトウェア資産。当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ドメインエンジニアリングです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "ドメインエンジニアリングは、特定のアプリケーション領域、ドメイン、において、共通の業務知識、再利用可能なソフトウェア部品、ツールなどを体系的に整備する活動です。これにより、そのドメイン内のソフトウェア開発の効率と品質を向上させ、新しいシステム構築を促進します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "分野ごとの知識や部品を体系化すると、別のシステムでも再利用できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "コンカレントエンジニアリング",
+      "error_span": "コンカレントエンジニアリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ドメインエンジニアリング",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "フォワードエンジニアリング",
+      "error_span": "フォワードエンジニアリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リバースエンジニアリング",
+      "error_span": "リバースエンジニアリング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    }
+  ]
+}

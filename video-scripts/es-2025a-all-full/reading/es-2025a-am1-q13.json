@@ -1,0 +1,200 @@
+{
+  "question_id": "es-2025a-am1-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "デジタル署名が付与されたソフトウェアをインストールするときに、そのソフトウ ェアの発行元を確認するために使用する証明書はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "EV SSL証明書"
+      },
+      {
+        "label_official": "イ",
+        "text": "クライアント証明書"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コードサイニング証明書"
+      },
+      {
+        "label_official": "エ",
+        "text": "サーバ証明書"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ソフトウェアの発行元確認。当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ソフトウェアの発行元確認。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル署名が付与されたソフトウェアをインストールするときに、そのソフトウェアの発行元を確認するために使用する証明書はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。イー ブイエスエスエル証明書。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クライアント証明書。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。コードサイニング証明書。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。サーバ証明書。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの発行元確認。当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。コードサイニング証明書です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ソフトウェアに付与されたデジタル署名を検証し、そのソフトウェアの発行元が正当なものであること、およびソフトウェアが改ざんされていないことを確認するために使用されるのは、コードサイニング証明書、です。この証明書は、ソフトウェア開発者が自身のソフトウェアにデジタル署名を行うために利用し、エンドユーザーはこれによってソフトウェアの信頼性を判断できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "発行元と配布後の改ざんの有無は、ソフトウェアの署名で確認できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "EV SSL証明書",
+      "error_span": "EV SSL証明書",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クライアント証明書",
+      "error_span": "クライアント証明書",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "コードサイニング証明書",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバ証明書",
+      "error_span": "サーバ証明書",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "EV",
+      "meaning": "英字または略称",
+      "reading": "イー ブイ"
+    },
+    {
+      "literal": "SSL",
+      "meaning": "英字または略称",
+      "reading": "エス エス エル"
+    },
+    {
+      "literal": "「",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    }
+  ]
+}

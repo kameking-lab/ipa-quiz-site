@@ -1,0 +1,250 @@
+{
+  "question_id": "es-2025a-am1-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "SOAの説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "会計,人事,製造,購買,在庫管理、販売などの企業の業務プロセスを一元管理 することによって、業務の効率化や経営資源の全体最適を図る手法"
+      },
+      {
+        "label_official": "イ",
+        "text": "企業の業務プロセス,システム化要求などのニーズと、ソフトウェアパッケージ の機能性がどれだけ適合し、どれだけかい離しているかを分析する手法"
+      },
+      {
+        "label_official": "ウ",
+        "text": "業務プロセスの問題点を洗い出して、目標設定,実行,チェック,修正行動のマ ネジメントサイクルを適用し、継続的な改善を図る手法"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の視点から業務システムの機能を幾つかの独立した部品に分けることによ って、業務プロセスとの対応付けや他ソフトウェアとの連携を容易にする手法"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "業務機能とシステム連携。当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。業務機能とシステム連携。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスオー エーの説明はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。会計、人事、製造、購買、在庫管理、販売などの企業の業務プロセスを一元管理することによって、業務の効率化や経営資源の全体最適を図る手法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。企業の業務プロセス、システム化要求などのニーズと、ソフトウェアパッケージの機能性がどれだけ適合し、どれだけかい離しているかを分析する手法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。業務プロセスの問題点を洗い出して、目標設定、実行、チェック、修正行動のマネジメントサイクルを適用し、継続的な改善を図る手法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者の視点から業務システムの機能を幾つかの独立した部品に分けることによって、業務プロセスとの対応付けや他ソフトウェアとの連携を容易にする手法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業務機能とシステム連携。当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者の視点から業務システムの機能を幾つかの独立した部品に分けることによって、業務プロセスとの対応付けや他ソフトウェアとの連携を容易にする手法という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エスオー エー、サービス指向アーキテクチャ、は、システムの機能を独立した、サービス、という部品に分割し、それらを組み合わせて新しいシステムを構築したり、既存システムと連携させたりする手法です。これにより、業務プロセスへの対応付けや他システムとの連携が柔軟かつ容易になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "会計、人事、製造、購買、在庫管理、販売などの基幹業務を統合し、経営資源を一元管理して全体最適を図る手法はイー アールピー、統合基幹業務システム、の説明です。機能を独立したサービスに分けて連携させるエスオー エーの説明ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "業務プロセスやシステム化要求とソフトウェアパッケージの機能がどれだけ適合し、どれだけかい離しているかを分析する手法は、フィットギャップ分析の説明です。パッケージ導入の検討で使う分析手法であり、エスオー エーではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "業務プロセスの問題点を洗い出し、目標設定、実行、チェック、修正行動のマネジメントサイクルを回して継続的に改善する手法は、ビー ピー エム、ビジネスプロセスマネジメント、の説明です。システム機能をサービス部品に分けるエスオー エーとは異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "独立したサービスを組み合わせて、業務に必要な機能を実現します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "会計,人事,製造,購買,在庫管理、販売などの企業の業務プロセスを一元管理 することによって、業務の効率化や経営資源の全体最適を図る手法",
+      "error_span": "会計,人事,製造,購買,在庫管理、販売などの企業の業務プロセスを一元管理 することによって、業務の効率化や経営資源の全体最適を図る手法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "企業の業務プロセス,システム化要求などのニーズと、ソフトウェアパッケージ の機能性がどれだけ適合し、どれだけかい離しているかを分析する手法",
+      "error_span": "企業の業務プロセス,システム化要求などのニーズと、ソフトウェアパッケージ の機能性がどれだけ適合し、どれだけかい離しているかを分析する手法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "業務プロセスの問題点を洗い出して、目標設定,実行,チェック,修正行動のマ ネジメントサイクルを適用し、継続的な改善を図る手法",
+      "error_span": "業務プロセスの問題点を洗い出して、目標設定,実行,チェック,修正行動のマ ネジメントサイクルを適用し、継続的な改善を図る手法",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者の視点から業務システムの機能を幾つかの独立した部品に分けることによ って、業務プロセスとの対応付けや他ソフトウェアとの連携を容易にする手法",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOA",
+      "meaning": "英字または略称",
+      "reading": "エス オー エー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "ERP",
+      "meaning": "英字または略称",
+      "reading": "イー アール ピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の区切りまたは記号",
+      "reading": "、"
+    },
+    {
+      "literal": "BPM",
+      "meaning": "英字または略称",
+      "reading": "ビー ピー エム"
+    }
+  ]
+}
