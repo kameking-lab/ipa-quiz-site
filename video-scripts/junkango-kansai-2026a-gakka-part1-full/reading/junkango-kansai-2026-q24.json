@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、尿路結石は激しい痛みを起こすです。",
+      "say": "正解は3番。尿の通り道に結石ができると、わき腹などに激しい痛みが出ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "尿管の閉塞などを伴う尿路結石は、側腹部から腰背部の激しい疝痛を起こす。",
+      "say": "3番は尿路結石で強い痛みが起きるという内容です。尿管が詰まり、尿の流れが妨げられると起こります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。慢性腎不全は一般に不可逆的な腎機能低下であり、可逆性を特徴とはしない。",
+      "say": "1番は慢性腎不全で腎機能が元に戻るとしています。長く続いて失われた腎機能は、一般には元どおりにはなりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。糸球体腎炎では濾過障壁の障害により血尿やたんぱく尿がみられる。",
+      "say": "2番では糸球体腎炎でタンパク尿が出ないとしています。腎臓のこし器が傷むと、タンパク質が尿に漏れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。膀胱炎は尿道が短い女性に多く、男性に好発するという説明は適切でない。",
+      "say": "4番は膀胱炎が男性に多いとしています。女性は尿道が短く、菌が膀胱に達しやすいため、膀胱炎が比較的多く見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "尿管の閉塞などを伴う尿路結石は、側腹部から腰背部の激しい疝痛を起こす。",
+      "say": "尿路結石は尿が流れる道にできた固まりです。尿管で詰まると腎臓から尿を流しにくくなり、激しい痛みを起こします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "慢性腎不全は可逆性である。",
       "error_span": "慢性腎不全は可逆性である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,8 +184,29 @@
       "verdict": "incorrect",
       "judgement_span": "膀胱炎は男性に好発する。",
       "error_span": "膀胱炎は男性に好発する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "尿路の痛みとタンパク尿",
+      "rows": [
+        [
+          "糸球体腎炎",
+          "タンパク質が尿に漏れることがある"
+        ],
+        [
+          "尿路結石",
+          "尿が詰まり強い痛みが出ることがある"
+        ]
+      ],
+      "caption": "腎臓でこす働きと尿の通り道を区別"
     }
   ]
 }

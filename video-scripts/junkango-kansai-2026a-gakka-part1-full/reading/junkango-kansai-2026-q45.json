@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、移乗する前にフットレストを上げるです。",
+      "say": "正解は2番。車椅子に乗り移る前に、足を載せる台を上げます。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "足の引っ掛かりや転倒を防ぐため、移乗前にフットレストを上げてブレーキも確認する。",
+      "say": "2番のフットレストは車椅子の足台です。患者が立ち上がる前に上げると、足を引っかけるのを防げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一般的にはベッドと車椅子を30から45度程度に配置し、移乗距離と身体の回転を小さくする。",
+      "say": "1番はベッドと車椅子を90度に置きます。一般には30度から45度程度で寄せ、移動の距離や体の回転を小さくします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。段差を上がるときはキャスターを浮かせて前輪を段上に乗せ、その後に後輪を上げる。",
+      "say": "3番は上り段差で後輪を先に浮かせる方法です。一般的な介助では、前輪を先に段の上に載せ、その後で後輪を上げます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。上り坂は原則として前向きに進む。急な下り坂などで後ろ向きを用いる場面と区別する。",
+      "say": "4番は上り坂で患者を後ろ向きにします。通常は前向きに上がり、急な下りで後ろ向きを使う場合と区別します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "足の引っ掛かりや転倒を防ぐため、移乗前にフットレストを上げてブレーキも確認する。",
+      "say": "移乗とは、ベッドから車椅子などへ乗り移ることです。足元に物があるとつまずくため、空間を確保して車椅子を固定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "車椅子の配置は車椅子とベッドの角度を90 度とする。",
       "error_span": "車椅子の配置は車椅子とベッドの角度を90 度とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "段差を上がるときは後輪を浮かせて進む。",
       "error_span": "段差を上がるときは後輪を浮かせて進む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "スロープを上がる場合、患者は後ろ向きになるように進む。",
       "error_span": "スロープを上がる場合、患者は後ろ向きになるように進む。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -196,6 +196,31 @@
       "literal": "〜",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "車椅子に乗り移る前の準備",
+      "rows": [
+        [
+          "位置",
+          "ベッドに30〜45°ほどで寄せる"
+        ],
+        [
+          "ブレーキ",
+          "車椅子を固定"
+        ],
+        [
+          "フットレスト",
+          "移乗前に上げる"
+        ]
+      ],
+      "caption": "足が引っかからないように整える"
     }
   ]
 }

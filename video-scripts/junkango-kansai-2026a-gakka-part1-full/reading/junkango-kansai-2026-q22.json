@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、冠状動脈の閉塞によって起こるです。",
+      "say": "正解は2番。心筋梗塞は、心臓の筋肉を養う冠状動脈が詰まって起こります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "冠状動脈の閉塞によって心筋への血流が途絶え、心筋が壊死する病態である。",
+      "say": "2番の冠状動脈の閉塞は、心臓を養う血管が詰まることです。その先の心筋に酸素が届かなくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一過性で短時間に軽快する胸痛は狭心症に典型的である。心筋梗塞では胸痛が長く続くことが多い。",
+      "say": "1番は胸の痛みが短時間で治まることが多いとしています。心筋梗塞では強い痛みが長く続くことがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。心筋の炎症を中心とする疾患は心筋炎である。梗塞の本態は虚血による壊死である。",
+      "say": "3番の心筋の炎症は心筋炎の特徴です。心筋梗塞はまず血流が途絶えて起こります。その後に炎症反応は起こりえます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。心筋肥厚は心肥大などの変化であり、心筋梗塞を定義する変化ではない。",
+      "say": "4番は心筋が厚くなるという説明です。心筋梗塞の主な変化は血流不足による心筋の傷害や壊死です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "冠状動脈の閉塞によって心筋への血流が途絶え、心筋が壊死する病態である。",
+      "say": "冠状動脈から酸素が届かなくなると、心筋が傷つきます。血流の不足が長く続くと一部の細胞が死にます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸痛発作は一過性のことが多い。",
       "error_span": "胸痛発作は一過性のことが多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,8 +182,33 @@
       "verdict": "incorrect",
       "judgement_span": "心筋組織が肥厚する。",
       "error_span": "心筋組織が肥厚する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "心筋梗塞が起きる流れ",
+      "rows": [
+        [
+          "冠状動脈",
+          "血流が止まる"
+        ],
+        [
+          "心筋",
+          "酸素が届かず傷つく"
+        ],
+        [
+          "症状",
+          "強い胸痛が続くことがある"
+        ]
+      ],
+      "caption": "心筋への酸素の供給が途絶える"
     }
   ]
 }

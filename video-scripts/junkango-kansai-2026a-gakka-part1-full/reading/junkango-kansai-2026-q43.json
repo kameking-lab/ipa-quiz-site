@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、先端は閉じて取り出すです。",
+      "say": "正解は1番。鑷子を取り出すときは、先端を閉じたままにします。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "先端を閉じて取り出すと容器の縁などへの接触を避けやすく、先端の清潔を保てる。",
+      "say": "1番は先端を閉じて取り出す方法です。開いた先端より幅が狭いので、容器の縁に当たりにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。先端を上げると液が不潔な側から先端へ流れる恐れがあるため、先端は下に向ける。",
+      "say": "2番は濡れた綿球を持つ先端を水平より上にします。液の流れで清潔な部分を汚さないよう、先端を下に向けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。受け取る側を下、渡す側を上にして、不潔な部分から清潔な先端への汚染を防ぐ。",
+      "say": "3番の受け取る側が上という受け渡しは、清潔を保ちにくくなります。この手順では受け取る側を下にします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不潔となった鑷子は使用域から分けて再処理する。そのまま予備として置かない。",
+      "say": "4番は汚染した鑷子を予備に残します。誤って清潔な処置に使わないように、清潔な器具から離して再処理します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "先端を閉じて取り出すと容器の縁などへの接触を避けやすく、先端の清潔を保てる。",
+      "say": "鑷子は物をつまむ器具です。清潔に保つ部分は先端です。容器の縁など、汚れがあるかもしれない部分に触れないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "消毒液を浸した綿球を持つ場合は、先端が水平よりも上に向くように持つ。",
       "error_span": "消毒液を浸した綿球を持つ場合は、先端が水平よりも上に向くように持つ。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "滅菌物を受け渡すときは受け取る側が上側を持つ。",
       "error_span": "滅菌物を受け渡すときは受け取る側が上側を持つ。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,8 +182,29 @@
       "verdict": "incorrect",
       "judgement_span": "不潔になってもそのまま予備として置いておく。",
       "error_span": "不潔になってもそのまま予備として置いておく。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "鑷子の先端を清潔に保つ",
+      "rows": [
+        [
+          "取り出すとき",
+          "先端を閉じて縁に触れない"
+        ],
+        [
+          "汚染したとき",
+          "分けて再処理する"
+        ]
+      ],
+      "caption": "清潔な器具と汚染した器具を分ける"
     }
   ]
 }

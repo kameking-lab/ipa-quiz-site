@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、婦人科の腫瘍性疾患のなかでは最も多いです。",
+      "say": "正解は2番。子宮筋腫は婦人科でよく見られ、腫瘍性疾患の中で最も多いものです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "子宮筋腫は婦人科領域で頻度の高い代表的な良性腫瘍である。",
+      "say": "2番は婦人科の腫瘍性疾患で最も多いという説明です。子宮筋腫はよく見られ、症状が出ないこともあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。子宮筋腫は子宮平滑筋に由来する良性腫瘍であり、悪性腫瘍ではない。",
+      "say": "1番は悪性腫瘍としています。子宮筋腫は良性で、子宮の筋肉に生じる悪性腫瘍とは区別します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。過多月経、過長月経などがみられ、貧血の原因となることもある。",
+      "say": "3番は月経の異常がないとしています。できた場所によっては月経の出血が増え、貧血につながることもあります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。女性ホルモンの影響を受け、一般に閉経後は縮小傾向となる。増大時には精査が必要である。",
+      "say": "4番は閉経後に大きくなるとしています。女性ホルモンの影響を受けるため、一般には閉経後に小さくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "子宮筋腫は婦人科領域で頻度の高い代表的な良性腫瘍である。",
+      "say": "子宮筋腫は、子宮の壁の筋肉からできる良性のこぶです。場所や大きさによって、月経の量などに影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "悪性の腫瘍である。",
       "error_span": "悪性の腫瘍である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,8 +184,34 @@
       "verdict": "incorrect",
       "judgement_span": "閉経後に増大する。",
       "error_span": "閉経後に増大する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "子宮筋腫の特徴",
+      "rows": [
+        [
+          "性質",
+          "良性"
+        ],
+        [
+          "月経",
+          "出血が増える場合がある"
+        ],
+        [
+          "閉経後",
+          "一般に小さくなる"
+        ]
+      ],
+      "caption": "症状は筋腫の場所や大きさで変わる"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、情報収集です。",
+      "say": "正解は1番。アセスメントは、まず患者についての情報を集めます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アセスメントでは情報を収集し、整理、分析して患者の状態や課題を把握する。",
+      "say": "1番の情報収集は、患者の訴えや測定値などを集める段階です。何に困っているかを考える材料になります。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。優先順位の決定は、抽出した看護上の問題から計画を立てる段階に関わる。",
+      "say": "2番の優先順位は、複数の課題のどれから対応するかを決めることです。状態を把握した後の看護計画に関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。期待される成果は看護計画における目標の設定に関わる。情報収集そのものではない。",
+      "say": "3番の期待される成果は、看護によってどんな状態を目指すかです。看護計画の目標として決めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。達成状況の判定は、実施後に成果を確かめる評価の段階に当たる。",
+      "say": "4番の達成状況の判定は、行った看護で目標に届いたかをみることです。実施後の評価に当たります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "アセスメントでは情報を収集し、整理、分析して患者の状態や課題を把握する。",
+      "say": "看護では、集めた情報から患者の状態を判断し、計画を立てます。実施した後は、目標に達したかを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "優先順位の決定",
       "error_span": "優先順位の決定",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "期待される成果",
       "error_span": "期待される成果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,6 +188,32 @@
       "error_span": "達成状況の判定",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "看護の進め方",
+      "rows": [
+        [
+          "アセスメント",
+          "情報を集め状態を判断"
+        ],
+        [
+          "計画",
+          "目標を設定"
+        ],
+        [
+          "評価",
+          "実施後に達成状況を判定"
+        ]
+      ],
+      "caption": "情報を集める段階と成果をみる段階を区別"
     }
   ]
 }

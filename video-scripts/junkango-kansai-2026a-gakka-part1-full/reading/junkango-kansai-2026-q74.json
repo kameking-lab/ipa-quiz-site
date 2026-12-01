@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、排尿時間と排尿量を把握するという記述です。",
+      "say": "正解は1番。いつ排尿し、どれだけ尿が出たかを記録します。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "排尿記録で回数、時間、量を把握し、原因と生活への影響を評価する。",
+      "say": "1番の時刻と尿量の記録が、頻尿の様子を知る手がかりです。回数と1回量を確認すると、総量も分かります。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。原因を確認せず水分を制限すると脱水などの危険がある。病態に応じて調整する。",
+      "say": "2番は飲む水を一律に減らします。水分が足りなくなる危険があるため、原因や量を確認してから対応します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。感染や排尿障害を評価せず、一律に尿を我慢させるのは適切でない。",
+      "say": "3番は尿意を我慢させます。膀胱の訓練が適する場合もありますが、まず原因や排尿の様子を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。骨盤底筋運動は主に腹圧性尿失禁などで用いる。頻尿の原因不明な段階で一律に指示しない。",
+      "say": "4番の骨盤底筋運動は、尿が漏れる症状などに用います。頻尿の原因に合うか判断する前に一律には勧めません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "排尿記録で回数、時間、量を把握し、原因と生活への影響を評価する。",
+      "say": "頻尿は尿に行く回数が多いことです。少量ずつ何度も出る場合と、1日の尿の総量が多い場合を分けて考えます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "水分摂取を控えるよう説明する。",
       "error_span": "水分摂取を控えるよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -186,8 +186,29 @@
       "verdict": "incorrect",
       "judgement_span": "骨盤底筋運動を行うよう説明する。",
       "error_span": "骨盤底筋運動を行うよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "頻尿を調べる記録",
+      "rows": [
+        [
+          "排尿時刻",
+          "いつ・何回排尿したか"
+        ],
+        [
+          "排尿量",
+          "1回量と1日の総量"
+        ]
+      ],
+      "caption": "回数と尿量を分けて把握"
     }
   ]
 }

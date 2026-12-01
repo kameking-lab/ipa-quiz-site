@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、精神疾患は含まれるという記述です。",
+      "say": "正解は3番。都道府県の医療計画には精神疾患の医療体制が含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "精神疾患は医療計画に定める主要疾病の一つとして含まれる。",
+      "say": "3番の精神疾患は、都道府県が医療の体制を確保する主な疾病の一つです。地域に必要な診療のつながりを整えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。医療計画は国の基本方針に即して都道府県が策定する。国自身が各地域の計画を策定するわけではない。",
+      "say": "1番は国が計画を作るとしています。国の方針をもとに、各都道府県が地域の事情に合わせて作ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。医療計画は在宅医療についても定める。含まれないという説明は誤りである。",
+      "say": "2番は在宅医療を含めないとしています。自宅などで診療を受けられる体制も医療計画に含まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。医療計画の計画期間は原則6年であり、10年ごとの見直しではない。",
+      "say": "4番は10年ごとの見直しです。医療計画の期間は原則6年で、項目によって中間に見直します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "精神疾患は医療計画に定める主要疾病の一つとして含まれる。",
+      "say": "医療計画は、都道府県が地域の医療体制を整えるための計画です。主な病気への対応や在宅医療も計画します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "国が策定する。",
       "error_span": "国が策定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "在宅医療は含まれない。",
       "error_span": "在宅医療は含まれない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -183,8 +183,34 @@
       "verdict": "incorrect",
       "judgement_span": "10 年ごとに見直される。",
       "error_span": "10 年ごとに見直される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "都道府県が作る医療計画",
+      "rows": [
+        [
+          "対象",
+          "精神疾患など"
+        ],
+        [
+          "在宅医療",
+          "計画に含める"
+        ],
+        [
+          "計画期間",
+          "原則6年"
+        ]
+      ],
+      "caption": "地域に必要な体制を整える"
     }
   ]
 }

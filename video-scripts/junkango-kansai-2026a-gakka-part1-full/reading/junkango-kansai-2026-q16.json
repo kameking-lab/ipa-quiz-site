@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、アンギオテンシンアイアイ受容体拮抗薬、エーアールビーです。",
+      "say": "正解は2番。アンギオテンシンツー受容体拮抗薬は血圧を下げる薬です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーアールビーはアンギオテンシンアイアイの作用を遮断し、血管収縮などを抑えて血圧を低下させる。",
+      "say": "2番のエーアールビーはアンギオテンシンツーの受け口をふさぎます。血管が縮みにくくなり、血圧が下がります。",
       "transform_codes": [
         "format",
         "label"
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ベータ受容体刺激薬は気管支拡張などに用いる。ベータ遮断薬と区別する。",
+      "say": "1番のベータ受容体刺激薬には気管支を広げたり心臓を刺激したりするものがあります。血圧を下げる目的の分類ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。抗ヒスタミン薬は主にアレルギー症状に用い、標準的な降圧薬ではない。",
+      "say": "3番の抗ヒスタミン薬は、アレルギーに関わるヒスタミンの働きを抑えます。鼻水やかゆみなどに使う薬です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。抗コリン作用薬は副交感神経作用を抑える薬であり、標準的な降圧薬には分類されない。",
+      "say": "4番の抗コリン作用薬は、アセチルコリンという神経の合図を抑えます。降圧薬の分類には入りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エーアールビーはアンギオテンシンアイアイの作用を遮断し、血管収縮などを抑えて血圧を低下させる。",
+      "say": "アンギオテンシンツーは血管を収縮させる物質です。その合図を受け取る場所を薬でふさぐと、血圧を上げる働きが弱まります。",
       "transform_codes": [
         "format",
         "label"
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗ヒスタミン薬",
       "error_span": "抗ヒスタミン薬",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗コリン作用薬",
       "error_span": "抗コリン作用薬",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -211,6 +211,31 @@
       "literal": "ARB",
       "meaning": "原文の記号または識別子",
       "reading": "エーアールビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "ARBで血圧が下がる仕組み",
+      "rows": [
+        [
+          "合図",
+          "アンギオテンシンⅡ"
+        ],
+        [
+          "ARB",
+          "受容体をふさぐ"
+        ],
+        [
+          "結果",
+          "血管の収縮が弱まる"
+        ]
+      ],
+      "caption": "血管を縮める合図を受けにくくする"
     }
   ]
 }

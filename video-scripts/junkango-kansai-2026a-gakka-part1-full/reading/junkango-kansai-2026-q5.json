@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、アルブミンです。",
+      "say": "正解は2番。アルブミンは血液の液体部分に含まれるタンパク質です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アルブミンは代表的な血漿たんぱく質で、膠質浸透圧の維持や物質運搬を担う。",
+      "say": "2番のアルブミンは肝臓で作られ、血漿に多く含まれます。血液中の水が外へ出すぎるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。マクロファージは貪食を行う免疫細胞であり、血漿に溶けたたんぱく質ではない。",
+      "say": "1番のマクロファージは異物を取り込む細胞です。細胞なので、液体に溶けた血漿タンパク質の名前ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。赤血球は酸素を運搬する血球成分であり、血漿たんぱく質ではない。",
+      "say": "3番の赤血球は酸素を運ぶ血球です。中にタンパク質のヘモグロビンを含みますが、赤血球自体は血漿と分けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。血小板は止血に関わる有形成分であり、血漿に溶けたたんぱく質ではない。",
+      "say": "4番の血小板は血管が傷ついたところに集まります。血を止める血液の成分で、血漿タンパク質とは分類が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "アルブミンは代表的な血漿たんぱく質で、膠質浸透圧の維持や物質運搬を担う。",
+      "say": "血漿は血液から血球などを除いた液体です。アルブミンは血管内に水を保ち、さまざまな物質を運びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "マクロファージ",
       "error_span": "マクロファージ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,8 +182,29 @@
       "verdict": "incorrect",
       "judgement_span": "血小板",
       "error_span": "血小板",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "血液の液体と血球",
+      "rows": [
+        [
+          "血漿タンパク質",
+          "アルブミンなど"
+        ],
+        [
+          "血球",
+          "赤血球など"
+        ]
+      ],
+      "caption": "血漿に溶けているかを確認"
     }
   ]
 }

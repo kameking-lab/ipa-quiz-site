@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、静脈路を速やかに確保するという記述です。",
+      "say": "正解は4番。二次救命処置では薬剤を使えるよう、速やかに静脈などの投与経路を確保します。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "薬剤や輸液を投与できるよう静脈路を確保する。確保困難時には状況に応じ骨髄路も検討する。",
+      "say": "4番の静脈路の確保とは、薬剤を血管内に入れられるようにすることです。胸骨圧迫などを続けながら準備します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。二次救命処置中も胸骨圧迫などの一次救命処置を継続し、中断を最小限にする。",
+      "say": "1番は一次救命処置をいったん止めます。二次救命処置を加える間も、胸骨圧迫の中断は最小限にします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。二次救命処置は薬剤投与や高度な気道管理などを含み、医療従事者が行う。",
+      "say": "2番は訓練を受けた一般市民が二次救命処置を行うとしています。一般市民が行う胸骨圧迫やエーイーディーは一次救命処置です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。可逆的な心停止原因を検索し、蘇生処置と並行して原因に対応する。",
+      "say": "3番は心肺停止の原因を後から調べる方法です。治療できる原因を早く見つけるため、蘇生と並行して調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "確保困難時には状況に応じ骨髄路も検討する。",
+      "say": "心停止ではまず胸骨圧迫などを始めます。医療者はそれを続けながら、必要な薬を投与し、原因も調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "一次救命処置は一旦中断する。",
       "error_span": "一次救命処置は一旦中断する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "訓練を受けた一般市民でも行うことができる。",
       "error_span": "訓練を受けた一般市民でも行うことができる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,6 +184,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "心停止時の救命処置",
+      "rows": [
+        [
+          "一次救命処置",
+          "胸骨圧迫やAED"
+        ],
+        [
+          "二次救命処置",
+          "投与経路の確保など"
+        ]
+      ],
+      "caption": "胸骨圧迫を続けながら処置を追加"
     }
   ]
 }

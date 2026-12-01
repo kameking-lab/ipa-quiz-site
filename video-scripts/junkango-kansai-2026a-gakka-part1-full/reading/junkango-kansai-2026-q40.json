@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、膝を伸ばして測定するという記述です。",
+      "say": "正解は3番。あおむけで腹囲を測るときは、両膝を伸ばして測ります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "仰臥位で下肢を伸ばし、身体をまっすぐにして測定する。姿勢を一定にして比較する。",
+      "say": "3番は膝を伸ばす方法です。あおむけで脚を伸ばし、同じ姿勢で測れば前回の数字と比べやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。衣服の厚みで誤差が生じるため、原則として腹部を露出して測定する。",
+      "say": "1番は服の上から測ります。布の厚さが数字に入るため、原則は腹部を出して巻尺を当てます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。腹囲は通常臍の高さで測定し、腸骨の位置を基準とはしない。",
+      "say": "2番は骨盤の腸骨の高さで巻く方法です。この測定ではへその高さに合わせ、巻尺が傾かないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。腹囲は通常、軽く息を吐いた呼気終末で読む。吸気終了時ではない。",
+      "say": "4番は息を吸い終わったところで読みます。腹部は吸うとふくらむため、通常は軽く息を吐き終えたところで読みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "姿勢を一定にして比較する。",
+      "say": "腹囲は姿勢や呼吸で変わります。比べられるように、姿勢と巻尺の位置、目盛りを読むタイミングをそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "衣服の上から測定する。",
       "error_span": "衣服の上から測定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,6 +184,32 @@
       "error_span": "吸気終了時の目盛を読む。",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "あおむけで腹囲を測る",
+      "rows": [
+        [
+          "姿勢",
+          "膝を伸ばす"
+        ],
+        [
+          "巻尺",
+          "へその高さに合わせる"
+        ],
+        [
+          "読み取り",
+          "軽く息を吐き終えたとき"
+        ]
+      ],
+      "caption": "毎回の条件をそろえる"
     }
   ]
 }

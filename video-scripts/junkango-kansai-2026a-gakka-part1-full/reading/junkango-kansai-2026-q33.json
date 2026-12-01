@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、自己実現の欲求です。",
+      "say": "正解は4番。マズローの階層では、自己実現の欲求が承認の欲求より上です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自己実現の欲求は自分の能力や可能性を実現しようとする欲求で、承認より高次に位置する。",
+      "say": "4番の自己実現は自分の能力を発揮したいという欲求です。この分類では承認より上の段階です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。安全の欲求は生理的欲求の次の階層で、承認の欲求より低次に位置する。",
+      "say": "1番の安全の欲求は、危険のない安定した生活を望むことです。承認より下の段階です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。生理的欲求は生命維持に関わる最も基礎的な階層である。承認より高次ではない。",
+      "say": "2番の生理的欲求は、食事や睡眠など命を保つための欲求です。この階層では土台にあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。所属と愛の欲求は承認の欲求より前の階層に位置する。",
+      "say": "3番の所属と愛は、仲間に受け入れられたい欲求です。安全より上ですが、承認より下に置かれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "自己実現の欲求は自分の能力や可能性を実現しようとする欲求で、承認より高次に位置する。",
+      "say": "承認は自分を認めてほしいという欲求です。さらに上の自己実現は、自分の力を生かして望むことを実現したい欲求です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "安全の欲求",
       "error_span": "安全の欲求",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "生理的欲求",
       "error_span": "生理的欲求",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,6 +186,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s09",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "承認の前後にある欲求",
+      "rows": [
+        [
+          "所属と愛",
+          "仲間に受け入れられたい"
+        ],
+        [
+          "承認",
+          "自分を価値ある存在と認めたい"
+        ],
+        [
+          "自己実現",
+          "自分の力を生かしたい"
+        ]
+      ],
+      "caption": "マズローの階層を低い方から確認"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、湿度40から60パーセントです。",
+      "say": "正解は1番。病室の湿度は40から60パーセント程度が適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "病室の湿度は40から60パーセント程度が目安であり、乾燥や過湿を避ける環境調整として適切である。",
+      "say": "1番の湿度40から60パーセントが目安です。乾燥で喉などが不快になることや、湿気が多くなることを避けます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。夜間の50から60デシベルは安眠を妨げる大きさであり、静穏な環境の目安として高すぎる。",
+      "say": "2番の夜間50から60デシベルは、眠る環境としては音が大きすぎます。昼間より静かにします。",
       "transform_codes": [
         "number_unit"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。昼間の70ルクスは病室全体の明るさとして低く、活動、観察に必要な照度を確保する。",
+      "say": "3番は昼間が70ルクスという明るさです。病室で安全に動いたり状態を観察したりする明るさとしては低すぎます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。一般病室の患者1人当たりの病床面積は原則6点4メートル2以上であり、3点4メートル2では足りない。",
+      "say": "4番の1人3.4平方メートルは基準として狭い数字です。一般的な病室の基準では1人当たり6.4平方メートル以上が原則です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "病室の湿度は40から60パーセント程度が目安であり、乾燥や過湿を避ける環境調整として適切である。",
+      "say": "病室では乾きすぎや湿りすぎを避けます。夜は休める静けさ、昼は安全に動ける明るさも必要です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "夜間の音環境50～60 デシベル（dB）",
       "error_span": "夜間の音環境50～60 デシベル（dB）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "昼間の照度70 ルクス（lx）\n",
       "error_span": "昼間の照度70 ルクス（lx）\n",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 人あたりの床面積3.4 m2以上",
       "error_span": "1 人あたりの床面積3.4 m2以上",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -251,6 +251,32 @@
       "literal": "m",
       "meaning": "数値または単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "過ごしやすい病室の環境",
+      "rows": [
+        [
+          "湿度",
+          "40〜60%程度"
+        ],
+        [
+          "夜間の音",
+          "50〜60 dBは大きい"
+        ],
+        [
+          "昼間の照度",
+          "70 lxでは暗い"
+        ]
+      ],
+      "caption": "湿度・音・光を別々に調整"
     }
   ]
 }

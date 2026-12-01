@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、抗菌薬の投与が基本となります。",
+      "say": "正解は2番。急性中耳炎では、重さに応じて抗菌薬を用います。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "本問は抗菌薬投与を正答とする。実際には年齢、重症度等により経過観察を選ぶ場合もある。",
+      "say": "2番の抗菌薬は、細菌による急性中耳炎で必要性を判断して使います。軽い例では最初に経過を見る場合もあります。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。急性期は痛みや発熱に応じて安静を図り、積極的な活動を一律に勧めない。",
+      "say": "1番は積極的に動くよう勧めています。耳が痛んだり熱があったりするときは、無理に動かず休みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。急性中耳炎は耳管の構造等から小児に多く、大人がなりやすいとする説明は適切でない。",
+      "say": "3番は大人がかかりやすいとしています。中耳とのどを結ぶ管が短いことなどから、子どもでよく見られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。鼻を強くかむと耳管を介して中耳へ影響するため、片側ずつ優しくかむよう説明する。",
+      "say": "4番は鼻を強くかみます。強い圧が耳に伝わるため、片側ずつ優しくかみます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "実際には年齢、重症度等により経過観察を選ぶ場合もある。",
+      "say": "急性中耳炎は、鼓膜の奥の中耳に急な炎症が起きる病気です。特に子どもで多く、症状の重さなどで治療を決めます。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "「積極的に動きましょう。」",
       "error_span": "「積極的に動きましょう。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "「大人がなりやすいです。」",
       "error_span": "「大人がなりやすいです。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,29 @@
       "verdict": "incorrect",
       "judgement_span": "「鼻は強くかみましょう。」",
       "error_span": "「鼻は強くかみましょう。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "急性中耳炎の特徴",
+      "rows": [
+        [
+          "多く見られる年齢",
+          "子ども"
+        ],
+        [
+          "治療",
+          "重さに応じて抗菌薬などを選ぶ"
+        ]
+      ],
+      "caption": "年齢と病気の重さを確認"
     }
   ]
 }

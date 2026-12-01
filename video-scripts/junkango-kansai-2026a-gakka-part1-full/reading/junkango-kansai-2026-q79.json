@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、肺活量です。",
+      "say": "正解は3番。最大限まで吸ってから吐き切るまでに出せる空気の量を肺活量と呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肺活量は最大吸気位から最大呼気位までに出し入れできる空気量である。",
+      "say": "3番の肺活量は、息をいっぱい吸ってから吐けるところまで吐いた空気の量です。最大の吸気と呼気の間に当たります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一秒量は努力呼出開始後1秒間に吐き出した空気量であり、最大までの総呼出量とは異なる。",
+      "say": "1番の一秒量は勢いよく吐き始めて最初の1秒に出た量です。最大限まで吐いた総量とは異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。一秒率は一秒量の努力肺活量に対する割合で、肺気量そのものではない。",
+      "say": "2番の一秒率は、一秒量を努力肺活量で割った割合です。空気の量そのものではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。残気量は最大限吐き出した後も肺に残る空気量で、通常のスパイロメトリーでは直接測れない。",
+      "say": "4番の残気量は思いきり吐いた後も肺に残る空気です。吐いた量を測る一般のスパイロメトリーでは直接測れません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肺活量は最大吸気位から最大呼気位までに出し入れできる空気量である。",
+      "say": "スパイロメトリーは、吸ったり吐いたりする空気を測る検査です。肺活量は最大で動かせる量で、吐き切っても残る量は別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "一秒量",
       "error_span": "一秒量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "一秒率",
       "error_span": "一秒率",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,8 +184,34 @@
       "verdict": "incorrect",
       "judgement_span": "残気量",
       "error_span": "残気量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "肺機能検査で区別する空気量",
+      "rows": [
+        [
+          "1秒量",
+          "吐き始めの1秒に出た量"
+        ],
+        [
+          "肺活量",
+          "最大に吸ってから吐ける量"
+        ],
+        [
+          "残気量",
+          "吐き切った後も肺に残る量"
+        ]
+      ],
+      "caption": "時間を限るか、吐いた後に残るか"
     }
   ]
 }

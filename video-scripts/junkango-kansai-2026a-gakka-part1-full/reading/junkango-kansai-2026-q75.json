@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、1日の水分出納をチェックするという記述です。",
+      "say": "正解は3番。長く点滴を受ける人は、1日に入った水分と出た水分をチェックします。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "輸液量、経口摂取量、尿量等を確認し、脱水や水分過剰を早期に把握する。",
+      "say": "3番は1日の水分出納を確認します。点滴や食事などで入る量と、尿などで出る量に偏りがないかをみます。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。関節部は動作で屈曲しやすく、漏出や閉塞を防ぐため可能な範囲で避ける。",
+      "say": "1番は針を関節近くに入れます。曲げ伸ばしで管が曲がったり抜けたりしやすく、長時間の点滴には避けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ラインは体動を妨げず安全を保てる長さとし、短くすることだけを優先しない。",
+      "say": "2番は点滴の管を短くします。長さは安全に管理しながら、体を動かしたときに引っ張られないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。必要な体動や離床を支え、ラインの牽引、抜去を防ぐ。一律の体動制限は行わない。",
+      "say": "4番は体の動きを制限します。管の位置を安全に保ち、患者の状態に応じて必要な動作を続けられるようにします。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "輸液量、経口摂取量、尿量等を確認し、脱水や水分過剰を早期に把握する。",
+      "say": "水分出納とは、飲んだ水や点滴で入る水分と、尿などで出る水分の差をみることです。水分の過不足に気づく手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "刺入部は関節部を選ぶ。",
       "error_span": "刺入部は関節部を選ぶ。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "輸液ラインは短くする。",
       "error_span": "輸液ラインは短くする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,8 +189,29 @@
       "verdict": "incorrect",
       "judgement_span": "輸液療法中は体動を制限する。",
       "error_span": "輸液療法中は体動を制限する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "水分出納で見比べる量",
+      "rows": [
+        [
+          "入る水分",
+          "飲水・食事・点滴"
+        ],
+        [
+          "出る水分",
+          "尿など"
+        ]
+      ],
+      "caption": "入り過ぎや出過ぎに気づく"
     }
   ]
 }

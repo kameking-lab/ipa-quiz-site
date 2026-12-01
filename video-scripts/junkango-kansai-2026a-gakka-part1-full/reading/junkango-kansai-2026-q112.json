@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、体重が増加しないよう説明するという記述です。",
+      "say": "正解は2番。義足を長く適切に使うため、急な体重増加を避けます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "体重変化で断端とソケットの適合が変わるため、適正体重を保つよう説明する。",
+      "say": "2番は体重が増えすぎないようにする説明です。義足をはめる部分のサイズが合わなくなるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。断端ソックスは汗や汚れが付くため、原則毎日交換、洗濯して清潔を保つ。",
+      "say": "1番は断端ソックスを1週間ごとに交換します。義足と皮膚の間の靴下は汗などで汚れるため、原則毎日交換します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。日常の清掃、点検は本人も行い、調整や修理を義肢装具士に依頼する。全てを任せきりにしない。",
+      "say": "3番は金属部分の手入れをすべて専門家に任せます。日常の手入れは指示に従って本人が行い、修理は専門家に相談します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。小さな故障も転倒につながるため、使用を控えて早めに連絡し、次回受診まで放置しない。",
+      "say": "4番は小さな故障なら次の受診まで待ちます。故障で転倒することもあるため、早めに使用を見直して相談します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "体重変化で断端とソケットの適合が変わるため、適正体重を保つよう説明する。",
+      "say": "義足と脚が接する部分は、体の形に合わせて作られています。体重や脚の太さが変わると、ずれたり皮膚を傷めたりします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "断端ソックスは1 週間ごとに取り替えるよう説明する。",
       "error_span": "断端ソックスは1 週間ごとに取り替えるよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "金属部分の手入れは義肢装具士に任せるよう説明する。",
       "error_span": "金属部分の手入れは義肢装具士に任せるよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,34 @@
       "verdict": "incorrect",
       "judgement_span": "装具の小さな故障であれば、次の受診日に医師に伝えるよう説明する。",
       "error_span": "装具の小さな故障であれば、次の受診日に医師に伝えるよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "義足を安全に使い続ける",
+      "rows": [
+        [
+          "断端ソックス",
+          "毎日取り替える"
+        ],
+        [
+          "体重",
+          "大きな変化を避ける"
+        ],
+        [
+          "故障",
+          "早めに専門家に相談"
+        ]
+      ],
+      "caption": "皮膚との接触や故障を確認"
     }
   ]
 }

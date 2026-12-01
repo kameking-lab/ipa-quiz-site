@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、看護上必要な情報を共有するという記述です。",
+      "say": "正解は3番。担当や場所が変わっても、必要な看護情報を共有してケアを続けます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "病状、生活状況、看護上の課題などを関係者間で共有し、一貫した支援につなぐ。",
+      "say": "3番は看護に必要な情報を共有するという内容です。これまでのケアや次に注意する点が分かると、支援を続けられます。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。継続看護は施設間や在宅も含めた看護のつながりであり、一施設内だけに限らない。",
+      "say": "1番は一つの医療機関の中だけとしています。医療機関と自宅、または別の施設に移る場合も対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ライフステージの変化に応じて支援内容を調整し、継続性を確保する。",
+      "say": "2番は生活の段階が変わると継続が困難という説明です。成長や加齢で必要な支援が変わるときこそ、情報をつなぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。文書で必要事項を残し、口頭で補足するなど確実な伝達が必要で、口頭が常に優れるわけではない。",
+      "say": "4番は文書より口頭が有効としています。口頭で補足しつつ、後から見直せる文書で必要な情報を残します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "病状、生活状況、看護上の課題などを関係者間で共有し、一貫した支援につなぐ。",
+      "say": "継続看護は、退院や転院などで環境が変わっても看護をつなぐことです。次の担当者に必要な記録と注意点を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 つの医療機関内で継続的に提供される看護をさす。",
       "error_span": "1 つの医療機関内で継続的に提供される看護をさす。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "ライフステージが変化した場合は継続が困難である。",
       "error_span": "ライフステージが変化した場合は継続が困難である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,34 @@
       "verdict": "incorrect",
       "judgement_span": "情報の共有は文書より口頭が有効である。",
       "error_span": "情報の共有は文書より口頭が有効である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "場所が変わっても看護をつなぐ",
+      "rows": [
+        [
+          "記録",
+          "看護の内容と注意点"
+        ],
+        [
+          "共有",
+          "必要な人に文書などで伝える"
+        ],
+        [
+          "引き継ぎ",
+          "不明点を口頭で補足する"
+        ]
+      ],
+      "caption": "必要な情報を次の担当者へ渡す"
     }
   ]
 }

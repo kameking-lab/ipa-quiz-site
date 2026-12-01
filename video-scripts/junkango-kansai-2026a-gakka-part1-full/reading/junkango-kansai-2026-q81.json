@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、検査後は、水分を多めにとってください。",
+      "say": "正解は4番。検査後は、制限がなければ水分をとるように説明します。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "造影剤排泄を促すため、制限がなければ水分摂取を勧める。心不全や腎機能等に応じ指示量を守る。",
+      "say": "4番は検査後に水分をとる説明です。水分制限がなければ、体から造影剤が排出されるのを助けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。抗凝固薬の継続、休薬は薬剤と検査内容により医師が指示する。直前の内服を一律に勧めない。",
+      "say": "1番は検査直前に抗凝固薬を飲むように勧めています。血が固まるのを抑える薬は、続けるか休むかを事前の指示で確認します。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。心臓カテーテル検査は通常、穿刺部の局所麻酔で行い、必要に応じ鎮静などを用いる。",
+      "say": "2番は全身麻酔としています。一般的な心臓カテーテル検査では、管を入れる部分に局所麻酔を使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。大腿動脈穿刺後は止血と所定の安静が必要であり、直後に歩行しない。",
+      "say": "3番は太ももの動脈を刺した後すぐ歩く方法です。出血のおそれがあるため、止血を確認し、安静の指示に従います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "心不全や腎機能等に応じ指示量を守る。",
+      "say": "心臓カテーテル検査では、細い管を血管に入れ、造影剤で血管などを映します。検査後は造影剤の排出と穿刺部の出血に注意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "「抗凝固薬は、検査直前に飲んでください。」",
       "error_span": "「抗凝固薬は、検査直前に飲んでください。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "「全身麻酔で行います。」",
       "error_span": "「全身麻酔で行います。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "「大腿動脈を穿刺した場合は、すぐに歩けます。」",
       "error_span": "「大腿動脈を穿刺した場合は、すぐに歩けます。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -190,6 +190,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "心臓カテーテル検査後の注意",
+      "rows": [
+        [
+          "穿刺部",
+          "止血と安静の指示を確認"
+        ],
+        [
+          "飲水",
+          "制限がなければ水分を補う"
+        ]
+      ],
+      "caption": "造影剤の排出と出血の防止"
     }
   ]
 }

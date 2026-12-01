@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、早期に適切な支援を行うことにより、生活機能の維持向上が図れるという記述です。",
+      "say": "正解は3番。フレイルは、早い時期に支援することで生活機能を保ったり改善したりできます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "栄養、運動、社会参加などの適切な支援で、生活機能の維持改善が期待できる。",
+      "say": "3番は早い段階の支援で生活機能を保てるという内容です。本人に合った運動や栄養の支援で、改善することもあります。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。フレイルは健康と要介護状態の中間に位置し、要介護そのものを意味しない。",
+      "say": "1番は要介護状態そのものとしています。フレイルは、健康な状態と介護を要する状態の間と考えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ジェーシーエイチエス基準では5項目中3項目以上でフレイル、1から2項目でプレフレイルと判定する。",
+      "say": "2番はジェイチェス基準で2項目だとしています。5項目のうち3項目以上がフレイルで、1から2項目はその前段階です。",
       "transform_codes": [
         "format",
         "label",
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。フレイルでは身体の予備能力が低下し、ストレスへの回復力が弱まっている。",
+      "say": "4番はストレスへの回復力が保たれるとしています。フレイルでは病気やけがなどから立ち直る余力が小さくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "栄養、運動、社会参加などの適切な支援で、生活機能の維持改善が期待できる。",
+      "say": "フレイルは加齢で体や心の余力が減り、病気などから回復しにくくなる状態です。栄養や運動、社会とのつながりを早くから支えます。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "要介護状態である。",
       "error_span": "要介護状態である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "診断基準（J-CHS 基準）のうち、2 項目に該当することで診断される。",
       "error_span": "診断基準（J-CHS 基準）のうち、2 項目に該当することで診断される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストレスへの回復力は維持される。",
       "error_span": "ストレスへの回復力は維持される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -210,6 +210,32 @@
       "literal": "〜",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "フレイルの判定と支援",
+      "rows": [
+        [
+          "1〜2項目",
+          "プレフレイル"
+        ],
+        [
+          "3項目以上",
+          "フレイル"
+        ],
+        [
+          "支援",
+          "栄養・運動・社会参加"
+        ]
+      ],
+      "caption": "体の余力が減った段階で早く支援"
     }
   ]
 }

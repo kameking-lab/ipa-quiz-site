@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、ドレーンバッグの交換時は、ドレーン鉗子、コッヘル、2本でクランプするという記述です。",
+      "say": "正解は4番。この問題のバッグ交換では、鉗子2本でドレーンを一時的に閉じます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "本問は装置交換時の一時的な二重クランプを正答とする。長時間、日常的なクランプは避け、指示と手順に従う。",
+      "say": "4番のバッグ交換では、交換中に空気が戻らないよう、指示された手順で鉗子2本を用いて一時的に管を閉じます。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。排液の逆流を防ぐため、排液装置は挿入部より低い位置に保つ。",
+      "say": "1番はバッグを挿入部より高くします。液が逆流しないよう、バッグは挿入部より低く保ちます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。水封室の呼吸性変動は胸腔内圧の変化が伝わる所見であり、変動だけで閉塞とは判断しない。",
+      "say": "2番は呼吸で水面が上下すると閉塞を疑う説明です。胸の圧の変化が伝わると水面も上下します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。吸引圧は医師の指示と装置の仕様に基づく。看護師が独自に決定、変更しない。",
+      "say": "3番は看護師が吸引圧を決めるという内容です。吸引圧は治療の指示を確認し、指示された設定を保ちます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "長時間、日常的なクランプは避け、指示と手順に従う。",
+      "say": "胸腔ドレーンは肺の周囲にたまった空気や液を外に出す管です。逆流を防ぎ、管を閉じる操作は必要な場面に限ります。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "水封室の液面が呼吸に伴い上下する場合、ドレーン閉塞を疑う。",
       "error_span": "水封室の液面が呼吸に伴い上下する場合、ドレーン閉塞を疑う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸引圧は看護師が決定する。",
       "error_span": "吸引圧は看護師が決定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -191,6 +191,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "胸腔ドレーンで逆流を防ぐ",
+      "rows": [
+        [
+          "通常",
+          "バッグを挿入部より低く保つ"
+        ],
+        [
+          "バッグ交換",
+          "設問の手順では鉗子2本を使用"
+        ]
+      ],
+      "caption": "クランプは指示された必要な場面で行う"
     }
   ]
 }

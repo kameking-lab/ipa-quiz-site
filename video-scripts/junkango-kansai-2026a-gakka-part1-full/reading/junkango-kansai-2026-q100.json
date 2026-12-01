@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、日光浴は症状を緩和します。",
+      "say": "正解は1番。適度な紫外線で乾癬の症状が和らぐことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適度な日光が改善に役立つ場合がある。ただし過度な曝露や悪化例もあり、主治医と程度を調整する。",
+      "say": "1番の日光浴は、適度な紫外線で症状が和らぐことがあるという点で合っています。強い日焼けを避け、治療は医師の指示で行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。外用薬は乾癬の基本的治療の一つであり、使わないという説明は誤りである。",
+      "say": "2番は塗り薬を使わないとしています。炎症を抑える塗り薬などは、乾癬の治療に使われます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。強くこすると皮膚刺激で皮疹が増悪し得るため、優しく洗い保湿する。",
+      "say": "3番は皮膚の剥がれを強く洗い落とします。擦って傷つけると症状が悪化することがあるため、優しく洗います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。炭水化物を増やす根拠はなく、過剰なエネルギー摂取、肥満を避け、バランスのよい食事をとる。",
+      "say": "4番は皮膚の剥がれが多ければ炭水化物を増やすという説明です。そのように症状を調整する治療ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ただし過度な曝露や悪化例もあり、主治医と程度を調整する。",
+      "say": "乾癬では皮膚の細胞が増えすぎ、赤みや皮膚の細かな剥がれが出ます。治療には塗り薬や、紫外線を管理して当てる方法があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "「外用薬は使用しません。」",
       "error_span": "「外用薬は使用しません。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "「鱗屑が多いときは、強く洗いましょう。」",
       "error_span": "「鱗屑が多いときは、強く洗いましょう。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,34 @@
       "verdict": "incorrect",
       "judgement_span": "「鱗屑が多いときは、炭水化物を多めに摂取しましょう。」",
       "error_span": "「鱗屑が多いときは、炭水化物を多めに摂取しましょう。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "乾癬の症状を悪化させない",
+      "rows": [
+        [
+          "紫外線",
+          "適度な照射で和らぐ場合がある"
+        ],
+        [
+          "外用薬",
+          "炎症を抑えるために使う"
+        ],
+        [
+          "洗い方",
+          "強くこすらない"
+        ]
+      ],
+      "caption": "皮膚を傷つけず状態に合った治療を行う"
     }
   ]
 }

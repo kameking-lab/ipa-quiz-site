@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、シーツの汚れた面が内側になるよう丸めるです。",
+      "say": "正解は3番。外すシーツは汚れた面を内側にして丸めます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "汚染面を内側に包むように丸め、病原体やほこりの拡散を防ぐ。",
+      "say": "3番はシーツの汚れた面を内側に丸めます。汚れが直接周りに触れず、ほこりも立ちにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。作業者の腰への負担を減らすため、ベッドを作業しやすい高さに調整する。",
+      "say": "1番はベッドの高さを変えない方法です。作業者が無理な姿勢にならないよう高さを調整し、終わったら安全な高さに戻します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。保温と羞恥心への配慮のため、必要な部分だけを露出し、掛け物を全て取り除かない。",
+      "say": "2番は掛け物を全部取り除きます。患者の体が冷えたり肌が見えたりしないよう、必要に応じて覆います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。頭側から足側へ進めるなど清潔側を優先し、汚れを頭側へ広げないよう扱う。",
+      "say": "4番は足元から頭へ向かって外します。一般に頭側から足元へ扱い、汚れた面を患者の顔の近くへ運ばないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "汚染面を内側に包むように丸め、病原体やほこりの拡散を防ぐ。",
+      "say": "使ったシーツを広げたり振ったりすると、ほこりなどが広がります。汚れた部分を包み込み、患者の体も冷やさないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベッドの高さは変えない。",
       "error_span": "ベッドの高さは変えない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "掛け物は全て取り除いて行う。",
       "error_span": "掛け物は全て取り除いて行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,8 +182,29 @@
       "verdict": "incorrect",
       "judgement_span": "シーツを取り除くときは、足元から頭に向かって進める。",
       "error_span": "シーツを取り除くときは、足元から頭に向かって進める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "寝ている患者のシーツ交換",
+      "rows": [
+        [
+          "患者",
+          "体の露出と冷えを防ぐ"
+        ],
+        [
+          "外すシーツ",
+          "汚れた面を内側に丸める"
+        ]
+      ],
+      "caption": "患者の体を覆い、汚れを広げない"
     }
   ]
 }

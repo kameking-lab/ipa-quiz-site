@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、関節リウマチです。",
+      "say": "正解は4番。関節リウマチは膠原病に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "関節リウマチは自己免疫を背景に関節などに炎症を起こす、膠原病に含まれる疾患である。",
+      "say": "4番の関節リウマチは免疫の異常で関節などに炎症が起こります。全身にも影響する膠原病に含まれます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。クッシング症候群は副腎皮質ホルモン過剰による内分泌疾患であり、膠原病ではない。",
+      "say": "1番のクッシング症候群は、コルチゾールというホルモンが長く過剰になる病気です。内分泌の病気に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。バセドウ病は自己免疫性の甲状腺疾患だが、膠原病の代表的分類には含めない。",
+      "say": "2番のバセドウ病も免疫が関わりますが、主に甲状腺の働きが過剰になる病気です。ここで問う膠原病とは区別します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。グリオーマは中枢神経系の腫瘍であり、膠原病ではない。",
+      "say": "3番のグリオーマは、脳などの神経を支える細胞に由来する腫瘍です。名前に膠があっても、膠原病とは種類が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "関節リウマチは自己免疫を背景に関節などに炎症を起こす、膠原病に含まれる疾患である。",
+      "say": "膠原病は免疫が自分の組織を攻撃し、全身の結合組織などに炎症が起きる病気のまとまりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "クッシング症候群",
       "error_span": "クッシング症候群",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "バセドウ病",
       "error_span": "バセドウ病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,6 +185,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "病名と病気の分類",
+      "rows": [
+        [
+          "バセドウ病",
+          "甲状腺の病気"
+        ],
+        [
+          "グリオーマ",
+          "神経を支える細胞の腫瘍"
+        ],
+        [
+          "関節リウマチ",
+          "膠原病"
+        ]
+      ],
+      "caption": "似た用語だけで分類しない"
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、体位はファーラー位にするという記述です。",
+      "say": "正解は2番。腹水を抜く腹腔穿刺では、上半身を起こすファーラー位を取ります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ファーラー位では腹水が下腹部に集まりやすく、病状や医師の指示に合わせて体位を整える。",
+      "say": "2番のファーラー位では上半身を起こします。腹水が腹部の下側にたまるようにし、処置しやすくします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。膀胱損傷を防ぐため、穿刺前に排尿を促すなどして膀胱を空にする。",
+      "say": "1番は膀胱を尿で満たします。ふくらんだ膀胱を傷つけないよう、通常は先に排尿してもらいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。臍直下を一律に選ぶのではなく、血管、膀胱等を避けて画像などで安全な部位を選ぶ。",
+      "say": "3番はへそのすぐ下を一律の穿刺位置としています。臓器や血管を避けるため、体の状態や画像などで安全な場所を選びます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。大量排液時には循環血液量の変化による血圧低下などに注意する。血圧上昇を典型とはしない。",
+      "say": "4番は排液中に血圧が上がることを注意点としています。多くの液を抜くと血圧が下がることがあり、観察します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ファーラー位では腹水が下腹部に集まりやすく、病状や医師の指示に合わせて体位を整える。",
+      "say": "腹腔穿刺は、腹部にたまった液を針などで取る処置です。姿勢で液の位置を調整し、処置後は血圧の変化にも注意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "臍窩1 横指下を穿刺する。",
       "error_span": "臍窩1 横指下を穿刺する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,34 @@
       "verdict": "incorrect",
       "judgement_span": "排液時の血圧上昇に注意する。",
       "error_span": "排液時の血圧上昇に注意する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "腹水を抜く前後の観察",
+      "rows": [
+        [
+          "事前",
+          "膀胱を空にする"
+        ],
+        [
+          "体位",
+          "上半身を起こす"
+        ],
+        [
+          "排液時",
+          "血圧低下に注意"
+        ]
+      ],
+      "caption": "穿刺する位置と循環の変化に注意"
     }
   ]
 }

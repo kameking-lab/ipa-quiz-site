@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、グルカゴンは低血糖時にグルコースを生成するという記述です。",
+      "say": "正解は4番。低血糖時にグルカゴンが働くと、肝臓がブドウ糖を作ったり放出したりします。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "グルカゴンは低血糖時に肝臓でのグリコーゲン分解や糖新生を促し、血糖を上げる。",
+      "say": "4番のグルカゴンは血糖が下がると出ます。肝臓に合図を送り、ブドウ糖の生成や放出を増やします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。インスリンはランゲルハンス島のベータ細胞から分泌される。アルファ細胞ではない。",
+      "say": "1番はインスリンをアルファ細胞としています。血糖を下げるインスリンを出すのはベータ細胞です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。グルカゴンはランゲルハンス島のアルファ細胞から分泌される。ベータ細胞ではない。",
+      "say": "2番ではグルカゴンとベータ細胞を結びつけています。グルカゴンを出すのはアルファ細胞です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。血糖を低下させる主要なホルモンはインスリンであり、数種類の一つとする表現は適切でない。",
+      "say": "3番は直接血糖を下げるホルモンが何種類もあるとしています。血糖を下げる主なホルモンはインスリンです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "グルカゴンは低血糖時に肝臓でのグリコーゲン分解や糖新生を促し、血糖を上げる。",
+      "say": "膵臓の膵島では血糖を調節するホルモンが作られます。インスリンは下げる方向、グルカゴンは上げる方向に働きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "インスリンはランゲルハンス島α 細胞から分泌される。",
       "error_span": "インスリンはランゲルハンス島α 細胞から分泌される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "グルカゴンはランゲルハンス島β 細胞から分泌される。",
       "error_span": "グルカゴンはランゲルハンス島β 細胞から分泌される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "インスリンは血糖値を下げる数種類のホルモンの1 つである。",
       "error_span": "インスリンは血糖値を下げる数種類のホルモンの1 つである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -203,6 +203,28 @@
       "literal": "β",
       "meaning": "原文の記号または識別子",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "膵島の細胞と血糖",
+      "rows": [
+        [
+          "α細胞",
+          "グルカゴン。血糖を上げる"
+        ],
+        [
+          "β細胞",
+          "インスリン。血糖を下げる"
+        ]
+      ],
+      "caption": "血糖を下げる働きと上げる働き"
     }
   ]
 }

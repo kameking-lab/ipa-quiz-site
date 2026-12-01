@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、インシデントです。",
+      "say": "正解は3番。事故には至らなかったヒヤリハットを、ここではインシデントと呼びます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "インシデントは事故に至る可能性のあった出来事を含み、ヒヤリハットの意味で用いられる。",
+      "say": "3番のインシデントは、実害がなくても事故につながりかけた事例を指します。この問題ではヒヤリハットと同じ意味です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アクシデントは実際に事故、有害事象が生じた場合などを指し、ヒヤリハットと区別される。",
+      "say": "1番のアクシデントは、この分類で実際に被害が生じた事故です。危ないと気づいて防げた場面とは区別します。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。リスクマネジメントは危険を把握、評価して対応する管理活動であり、事象そのものの名称ではない。",
+      "say": "2番のリスクマネジメントは、事故の危険を見つけて減らす取り組み全体です。個別のヒヤリハットの呼び名ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ヒューマンエラーは人の誤りを指す。ヒヤリハットは事象の分類であり、意味が異なる。",
+      "say": "4番のヒューマンエラーは、人の操作や判断の誤りを指します。事故になる手前の出来事全体を指す用語とは違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "インシデントは事故に至る可能性のあった出来事を含み、ヒヤリハットの意味で用いられる。",
+      "say": "ヒヤリハットは、例えば薬の取り違えに投与前に気づいた場面です。事例を共有すると、患者に害が及ぶ前に対策を立てられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "アクシデント",
       "error_span": "アクシデント",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "リスクマネジメント",
       "error_span": "リスクマネジメント",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,29 @@
       "verdict": "incorrect",
       "judgement_span": "ヒューマンエラー",
       "error_span": "ヒューマンエラー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "事故を防げたかを確認",
+      "rows": [
+        [
+          "アクシデント",
+          "実際に事故が起きた"
+        ],
+        [
+          "インシデント",
+          "危なかったが実害がなかった"
+        ]
+      ],
+      "caption": "被害が起きたかどうかで区別"
     }
   ]
 }

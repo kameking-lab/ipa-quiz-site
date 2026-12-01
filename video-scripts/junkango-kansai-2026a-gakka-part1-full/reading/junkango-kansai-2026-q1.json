@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、骨髄には赤色骨髄と黄色骨髄があるです。",
+      "say": "正解は3番。骨の内部にある骨髄には、赤色と黄色の2種類があります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "赤色骨髄は造血を担い、黄色骨髄は脂肪組織に富む。骨髄の基本的な区分である。",
+      "say": "3番の赤色骨髄では赤血球や白血球などが作られます。黄色骨髄には脂肪細胞が多く、黄色く見えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。形による骨の分類には長骨、短骨、扁平骨、不規則骨などがあり、立方骨を並べる分類ではない。",
+      "say": "1番は長骨、短骨、立方骨だけで分けています。形で比べると、頭蓋骨の一部などの扁平骨もあります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。骨には骨質、骨膜、骨髄などがあり、骨質を除いた二つだけでは構成を説明できない。",
+      "say": "2番は骨膜と骨髄だけを挙げています。骨の表面を覆う骨膜と、中の骨髄の間には硬い骨組織があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。肩関節は多方向に動く球関節である。車軸関節は環軸関節などにみられる。",
+      "say": "4番の車軸関節は、1本の軸を中心に回ります。肩は骨の丸い頭がくぼみに入り、いろいろな向きに動く球関節です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "骨髄の基本的な区分である。",
+      "say": "赤色骨髄は血液の細胞を作ります。黄色骨髄には主に脂肪が入っています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "骨は形によって長骨、短骨、立方骨に分けられる。",
       "error_span": "骨は形によって長骨、短骨、立方骨に分けられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "骨は骨膜と骨髄の2 つからなる。",
       "error_span": "骨は骨膜と骨髄の2 つからなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,29 @@
       "verdict": "incorrect",
       "judgement_span": "肩関節は車軸関節である。",
       "error_span": "肩関節は車軸関節である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "骨の中にある骨髄",
+      "rows": [
+        [
+          "赤色骨髄",
+          "血液の細胞を作る"
+        ],
+        [
+          "黄色骨髄",
+          "脂肪を多く含む"
+        ]
+      ],
+      "caption": "骨髄の色と主な役割を区別"
     }
   ]
 }

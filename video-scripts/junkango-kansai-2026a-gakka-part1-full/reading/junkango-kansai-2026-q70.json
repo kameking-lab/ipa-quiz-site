@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、痛みの強さの把握にはフェイススケールを用いるです。",
+      "say": "正解は2番。表情の絵から選んでもらうフェイススケールで、痛みの強さを聞き取れます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "表情の図から痛みの程度を選ぶフェイススケールは、痛みの強さを把握する方法である。",
+      "say": "2番のフェイススケールは、異なる表情の絵から本人に選んでもらいます。痛みの強さを言葉で伝えにくいときにも使えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ブレーデンスケールは褥瘡発生リスクの評価に用いる尺度で、痛みの部位の尺度ではない。",
+      "say": "1番のブレーデンスケールは、圧迫で皮膚が傷つく褥瘡の危険をみる尺度です。どこが痛いかを調べる道具ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。拍動性の痛みのある部位を下垂すると、うっ血や腫脹が増して痛みが強まることがある。",
+      "say": "3番は脈に合わせて痛む場所を下に垂らす方法です。血液がたまって腫れが強くなり、痛みが増すことがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。急性炎症の局所を温めると腫脹や痛みを増すことがあり、病態に応じた冷却などを検討する。",
+      "say": "4番は急に炎症が起きた局所を温める方法です。腫れや痛みが増すこともあるため、冷却などを病状に合わせて判断します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "表情の図から痛みの程度を選ぶフェイススケールは、痛みの強さを把握する方法である。",
+      "say": "痛みは本人にしか分からない感覚です。痛む場所と強さを分けて聞き、強さを伝えやすい方法を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "痛みの部位の把握にはブレーデンスケールを用いる。",
       "error_span": "痛みの部位の把握にはブレーデンスケールを用いる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "拍動性の痛みがある部位は下垂する。",
       "error_span": "拍動性の痛みがある部位は下垂する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,8 +182,29 @@
       "verdict": "incorrect",
       "judgement_span": "急性炎症を伴う局所の痛みは温罨法を行う。",
       "error_span": "急性炎症を伴う局所の痛みは温罨法を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "看護で使う2つの尺度",
+      "rows": [
+        [
+          "ブレーデンスケール",
+          "褥瘡ができる危険"
+        ],
+        [
+          "フェイススケール",
+          "本人が感じる痛みの強さ"
+        ]
+      ],
+      "caption": "何を評価する道具かを区別"
     }
   ]
 }

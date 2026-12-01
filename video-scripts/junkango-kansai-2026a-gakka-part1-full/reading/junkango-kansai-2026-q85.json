@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、使用するトイレを限定するという記述です。",
+      "say": "正解は3番。感染性腸炎の患者が使うトイレを決めて、感染が広がるのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "便や吐物からの感染拡大を防ぐため、専用トイレなど使用範囲を限定し、適切に消毒する。",
+      "say": "3番は使うトイレを限定する方法です。便で汚れた場所にほかの人が触れる機会を減らし、院内の感染予防に役立ちます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。腹痛の原因や状態を確認せず局所を冷却しない。まず症状、脱水、全身状態を評価する。",
+      "say": "1番は強くなった腹痛を冷やす対応です。痛みが増すなら、まず状態を確認して看護師や医師に伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。冷たい飲料は消化管を刺激し得る。嘔吐の程度に応じて補液や飲水方法を調整する。",
+      "say": "2番は冷たい飲み物を勧めます。嘔吐が続くときの飲水は、脱水と吐き気の程度を見ながら病状に合わせて判断します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。主な対策は手洗い、接触予防策、便吐物処理であり、患者のマスクだけでは感染経路を遮断できない。",
+      "say": "4番は患者がマスクを着ける方法です。排せつ物や汚れた手による広がりを防ぐには、トイレの管理と手指の衛生を重視します。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "便や吐物からの感染拡大を防ぐため、専用トイレなど使用範囲を限定し、適切に消毒する。",
+      "say": "感染性腸炎では、吐いた物や便を安全に扱う必要があります。トイレの共用を減らし、手指の衛生も保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "腹痛増強時は冷罨法を行う。",
       "error_span": "腹痛増強時は冷罨法を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "冷たい飲料をすすめる。",
       "error_span": "冷たい飲料をすすめる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,29 @@
       "verdict": "incorrect",
       "judgement_span": "マスクを着用してもらう。",
       "error_span": "マスクを着用してもらう。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "感染性腸炎の院内対策",
+      "rows": [
+        [
+          "トイレ",
+          "患者が使う場所を決める"
+        ],
+        [
+          "手指",
+          "排せつ物を扱った後などに衛生を保つ"
+        ]
+      ],
+      "caption": "患者が使う場所と手指の衛生を管理"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、血圧、上が110、下が74ミリメートル水銀柱です。",
+      "say": "正解は4番。血圧が上110、下74ミリメートル水銀柱なら、この中では正常な値です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上が110、下が74ミリメートル水銀柱の血圧は、安静時の成人の正常範囲です。",
+      "say": "4番の血圧は上が110、下が74ミリメートル水銀柱です。成人が安静にしているときの正常な範囲に入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。体温37点5度は安静時の成人として高めの値です。",
+      "say": "1番の体温37.5度は、成人の安静時として高めです。測った場所や本人の平熱なども確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。安静時の脈拍が1分当たり110回であれば、通常の範囲より速い値です。",
+      "say": "2番の脈拍は1分間に110回です。安静時の成人で、この数は通常より速くなっています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。安静時の呼吸が1分当たり10回であれば、通常の範囲より少ない値です。",
+      "say": "3番の呼吸は1分間に10回です。成人の安静時の目安より少なく、ほかの状態も確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "成人のバイタルサインは、安静時の基準と測定したときの状態を合わせて判断します。",
+      "say": "バイタルサインは、体温や呼吸などの体の基本的な状態を示す数値です。成人が安静にしているときの目安と比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "脈拍110 回/分",
       "error_span": "脈拍110 回/分",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "呼吸10 回/分",
       "error_span": "呼吸10 回/分",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -184,6 +184,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "成人のバイタルサイン",
+      "rows": [
+        [
+          "脈拍110回/分",
+          "速い"
+        ],
+        [
+          "呼吸10回/分",
+          "少ない"
+        ],
+        [
+          "血圧110/74 mmHg",
+          "正常な範囲"
+        ]
+      ],
+      "caption": "安静時の目安と比べる"
     }
   ]
 }

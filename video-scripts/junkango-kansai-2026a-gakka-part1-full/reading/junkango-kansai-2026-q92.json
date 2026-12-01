@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、靴下を履くようにしてください。",
+      "say": "正解は4番。けがや靴ずれを防ぐために、靴下を履くように説明します。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切な靴下は摩擦や小外傷から足を守る。毎日の観察と合う靴の使用も大切である。",
+      "say": "4番は靴下で足を守る方法です。靴との摩擦や小さな刺激を減らし、傷ができるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。神経障害で熱さに気づかず熱傷を起こすため、熱い湯を避け温度を確認する。",
+      "say": "1番の熱めの湯は、熱さに気づきにくい場合にやけどの原因になります。湯の温度を確かめ、ぬるめにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。深爪は皮膚損傷や陥入爪の原因となるため、切りすぎず直線的に整える。",
+      "say": "2番は爪をできるだけ短く切ります。深く切ると周りの皮膚を傷つけるため、短くしすぎないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。神経障害では傷があっても痛みが乏しい。傷を見つけたら早期に相談、受診する。",
+      "say": "3番は傷があっても痛くなければ受診しない対応です。痛みが弱くても傷が悪化することがあるので、早めに相談します。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "毎日の観察と合う靴の使用も大切である。",
+      "say": "糖尿病では足に傷ができても痛みを感じにくい場合があります。毎日確認し、やけどや小さな傷を防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "「熱めの湯をかけて洗ってください。」",
       "error_span": "「熱めの湯をかけて洗ってください。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "「爪はできるだけ短く切ってください。」",
       "error_span": "「爪はできるだけ短く切ってください。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "「傷ができても、痛くなければ受診しなくてよいです。」",
       "error_span": "「傷ができても、痛くなければ受診しなくてよいです。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -190,6 +190,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "糖尿病の足を守る行動",
+      "rows": [
+        [
+          "洗うとき",
+          "ぬるめの湯を使う"
+        ],
+        [
+          "傷があるとき",
+          "痛くなくても相談"
+        ],
+        [
+          "歩くとき",
+          "靴下を履いて摩擦を減らす"
+        ]
+      ],
+      "caption": "痛みや熱さに気づきにくいことがある"
     }
   ]
 }

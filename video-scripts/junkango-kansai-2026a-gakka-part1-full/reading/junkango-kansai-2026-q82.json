@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、頸静脈怒張です。",
+      "say": "正解は1番。右心不全では首の静脈が張って見えることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "右心不全では体静脈系がうっ血し、頸静脈怒張、浮腫、肝腫大などがみられる。",
+      "say": "1番の頸静脈怒張は、首の静脈が張ることです。右心へ戻る側の静脈の圧が上がると現れます。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。呼吸困難は肺うっ血を伴う左心不全で典型的で、右心不全の代表的所見としては頸静脈怒張を選ぶ。",
+      "say": "2番の呼吸困難は息がしにくい状態です。心不全では、左心の働きが落ち、肺に血液がたまると典型的です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。喘鳴は気道狭窄や左心不全による心臓喘息などで生じ、右心不全の代表所見ではない。",
+      "say": "3番の喘鳴は呼吸に伴うゼーゼーという音です。気道が狭いと出やすく、右心不全の代表的な所見ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。貧血はヘモグロビン低下による病態であり、右心不全を代表するうっ血所見ではない。",
+      "say": "4番の貧血は血液の酸素を運ぶ力が低下した状態です。右心不全で静脈が張る仕組みとは別です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "右心不全では体静脈系がうっ血し、頸静脈怒張、浮腫、肝腫大などがみられる。",
+      "say": "右心は体から戻った血液を肺に送ります。送り出せないと全身側の静脈に血がたまり、首の静脈や脚などに変化が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "呼吸困難",
       "error_span": "呼吸困難",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "喘　鳴",
       "error_span": "喘　鳴",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,29 @@
       "verdict": "incorrect",
       "judgement_span": "貧　血",
       "error_span": "貧　血",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "右心不全と左心不全",
+      "rows": [
+        [
+          "右心不全",
+          "全身側。頸静脈が張る"
+        ],
+        [
+          "左心不全",
+          "肺側。呼吸困難が起こる"
+        ]
+      ],
+      "caption": "どちらの手前に血液がたまるかを考える"
     }
   ]
 }

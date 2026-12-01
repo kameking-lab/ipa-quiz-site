@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、怒りです。",
+      "say": "正解は1番。キューブラー・ロスのモデルでは、怒りが第2段階です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "キューブラー、ロスの段階モデルは否認、怒り、取引、抑うつ、受容の順で、2段階目は怒りである。",
+      "say": "1番の怒りは第2段階です。死に直面して、なぜ自分なのかと悔しさや怒りを感じる状態です。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。否認はモデルの第1段階であり、第2段階ではない。実際の反応は一律の順序をたどるとは限らない。",
+      "say": "2番の否認は第1段階です。すぐには事実だと思えず、受け入れにくい状態を表します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。抑うつはモデルの第4段階に位置する。患者の反応をこの順序に当てはめて強制しない。",
+      "say": "3番の抑うつはモデルの第4段階です。失うものを意識し、悲しみや落ち込みが強くなることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。受容はモデルの第5段階であり、第2段階ではない。",
+      "say": "4番の受容は第5段階です。死が近づいている現実を受け止める反応を表します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "キューブラー、ロスの段階モデルは否認、怒り、取引、抑うつ、受容の順で、2段階目は怒りである。",
+      "say": "このモデルは否認、怒り、取引、抑うつ、受容の順に整理します。実際に表れる反応やその順番には個人差があります。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "否　認",
       "error_span": "否　認",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "抑うつ",
       "error_span": "抑うつ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,6 +193,36 @@
       "error_span": "受　容",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s13"
+      ],
+      "kind": "timeline",
+      "title": "死に直面したときの段階モデル",
+      "rows": [
+        [
+          "第1段階",
+          "否認"
+        ],
+        [
+          "第2段階",
+          "怒り"
+        ],
+        [
+          "第3段階",
+          "取引"
+        ],
+        [
+          "第4・第5段階",
+          "抑うつ、受容"
+        ]
+      ],
+      "caption": "実際の気持ちは順番どおりとは限らない"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、凝血塊によるカテーテルの閉塞に注意するという記述です。",
+      "say": "正解は2番。前立腺の手術後は、血のかたまりで尿の管が詰まらないか確認します。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "血尿や凝血塊でカテーテルが閉塞することがあり、排液の量、色、流出状態を観察する。",
+      "say": "2番の凝血塊は、血が固まったかたまりです。管に詰まると尿が出にくくなるため、流れや尿量を見ます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。灌流液の吸収などに伴う電解質異常に注意し、必要な血清ナトリウム値の確認を行う。",
+      "say": "1番は血液中のナトリウムを調べないとしています。術式によっては洗浄液の吸収で下がることがあるため、必要に応じ確認します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。膀胱刺激症状ではカテーテル閉塞、牽引等を確認し、指示に沿って対処する。体位変換だけでは不十分である。",
+      "say": "3番は膀胱の刺激症状に体位変換で対応します。尿意や下腹部の違和感が出たら、まず管の詰まりなどを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。制限がなければ水分摂取を促して尿流を保ち、血塊による閉塞や感染を予防する。",
+      "say": "4番は管を抜いた後に水分を制限します。別の理由で制限されていなければ、飲水の量や排尿について指示に従います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "血尿や凝血塊でカテーテルが閉塞することがあり、排液の量、色、流出状態を観察する。",
+      "say": "経尿道的前立腺切除術は、尿道から器具を入れて前立腺を削る手術です。術後は尿の量や色、管からの流れを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "血清ナトリウム値の把握は不要である。",
       "error_span": "血清ナトリウム値の把握は不要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "膀胱刺激症状が出現したら体位変換を行う。",
       "error_span": "膀胱刺激症状が出現したら体位変換を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,29 @@
       "verdict": "incorrect",
       "judgement_span": "カテーテル抜去後は水分を制限するよう説明する。",
       "error_span": "カテーテル抜去後は水分を制限するよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11"
+      ],
+      "kind": "steps",
+      "title": "前立腺の手術後の尿の観察",
+      "rows": [
+        [
+          "確認",
+          "尿量・色・管の流れ"
+        ],
+        [
+          "下腹部が張るとき",
+          "凝血塊などの詰まりを確認"
+        ]
+      ],
+      "caption": "詰まりの兆候がないか確認"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、嚥下運動に合わせてチューブを進めるです。",
+      "say": "正解は4番。飲み込む動きに合わせると、管を食道へ進めやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "嚥下に合わせて進めると食道へ入りやすい。苦痛や咳込み時は止め、使用前に確実に位置を確認する。",
+      "say": "4番は飲み込むときに管を進める方法です。飲み込む動きに合わせると、食道の方へ管が入りやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。可能な場合はファーラー位など上体を起こして挿入し、誤嚥や誤挿入に注意する。",
+      "say": "1番は仰臥位、つまりあおむけです。可能なら上半身を起こすと、飲み込む動きが行いやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。咽頭へ進める際は頸部を軽く前屈し、気管へ入りにくくする。後屈を維持しない。",
+      "say": "2番は首を後ろへ反らします。管をのどから食道へ進める場面では、通常は首を軽く前に曲げます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。鼻腔や消化管を通るため清潔操作で行う。無菌の体腔へ挿入する処置とは異なる。",
+      "say": "3番は完全な無菌操作としています。鼻や消化管に入れるこの処置は、手指や器具を清潔にして行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "苦痛や咳込み時は止め、使用前に確実に位置を確認する。",
+      "say": "鼻から入れる栄養チューブは、のどを通って食道へ向かいます。使う前には、先端が指示された位置にあることを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "体位は仰臥位にする。",
       "error_span": "体位は仰臥位にする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "頸部は後屈させる。",
       "error_span": "頸部は後屈させる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "無菌操作で行う。",
       "error_span": "無菌操作で行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -184,6 +184,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "経鼻栄養チューブの位置確認",
+      "rows": [
+        [
+          "姿勢",
+          "上半身を起こす"
+        ],
+        [
+          "のどを通るとき",
+          "嚥下に合わせる"
+        ],
+        [
+          "使用前",
+          "先端の位置を確認"
+        ]
+      ],
+      "caption": "誤って気道に入らないようにする"
     }
   ]
 }

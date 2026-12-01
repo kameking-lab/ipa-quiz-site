@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、テープ式おむつは、下側のテープから留めるです。",
+      "say": "正解は4番。テープ式おむつは下側のテープを先に留めます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "下側から留めて脚周りを整え、その後に上側で腹部のフィットを調節する。製品の手順も確認する。",
+      "say": "4番は下のテープから留めます。まず脚の付け根に沿わせ、次に上側を留めて腰を整えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。おむつ内は排泄物や湿気で皮膚障害が起こりやすく、異常がなくても清潔保持が必要である。",
+      "say": "1番は異常が見えなければ洗わないという対応です。尿や便が残ると皮膚が傷みやすいので、適宜拭くか洗います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。まず身体に合うサイズのおむつを選ぶ。尿とりパッドだけでサイズ不適合を補うのは適切でない。",
+      "say": "2番はサイズが合わない分をパッドで補います。まず体に合うサイズを選び、パッドは必要性に合わせて使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ギャザーは立てて排泄物の横漏れを防ぐ。寝かせると漏れや皮膚汚染につながる。",
+      "say": "3番はギャザーを寝かせます。ひだを立てて脚の周りに沿わせると、横から漏れにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "製品の手順も確認する。",
+      "say": "おむつは体に合った大きさを選びます。脚周りにすき間を作らないように下側から整え、濡れた皮膚も清潔にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "皮膚に異常がなければ、清拭や洗浄は不要である。",
       "error_span": "皮膚に異常がなければ、清拭や洗浄は不要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "サイズが合わない場合、尿とりパッドを併用する。",
       "error_span": "サイズが合わない場合、尿とりパッドを併用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "おむつのひだ（ギャザー）は、寝かせておく。",
       "error_span": "おむつのひだ（ギャザー）は、寝かせておく。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -185,6 +185,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "テープ式おむつを整える",
+      "rows": [
+        [
+          "サイズ",
+          "体に合った物を選ぶ"
+        ],
+        [
+          "ギャザー",
+          "起こして脚に沿わせる"
+        ],
+        [
+          "テープ",
+          "下側から留める"
+        ]
+      ],
+      "caption": "漏れや皮膚の傷を防ぐ"
     }
   ]
 }

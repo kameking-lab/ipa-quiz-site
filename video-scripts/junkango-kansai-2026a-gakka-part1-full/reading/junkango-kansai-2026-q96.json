@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、血圧上昇です。",
+      "say": "正解は3番。頭蓋骨の中の圧が高くなると、血圧が上がることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "頭蓋内圧の上昇ではクッシング反応として血圧上昇、徐脈、呼吸異常がみられる。",
+      "say": "3番の血圧上昇は、圧迫された脳へ血液を送ろうとする反応です。頭蓋内圧が強く上がった場合に起こります。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。クスマウル呼吸は代謝性アシドーシスでみられる深く大きな呼吸である。",
+      "say": "1番のクスマウル呼吸は、深く大きな呼吸を続ける状態です。血液が酸性に傾いたときに見られ、典型的な所見とは異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。眼瞼下垂は動眼神経障害などで生じるが、設問の代表的な頭蓋内圧亢進所見ではない。",
+      "say": "2番の眼瞼下垂は、まぶたが下がる状態です。神経や筋肉の問題などでも起こり、この設問で選ぶ典型的な変化は血圧上昇です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。頭蓋内圧亢進のクッシング反応では徐脈が代表的であり、頻脈ではない。",
+      "say": "4番の頻脈は脈が速くなることです。頭蓋内圧が進行して上がるときの典型的な組み合わせには、その逆の徐脈が入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "頭蓋内圧の上昇ではクッシング反応として血圧上昇、徐脈、呼吸異常がみられる。",
+      "say": "脳が圧迫されると、脳へ血液を送りにくくなります。進行したときは血圧上昇、脈の低下、呼吸の乱れが見られます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "クスマウル呼吸",
       "error_span": "クスマウル呼吸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "眼瞼下垂",
       "error_span": "眼瞼下垂",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,34 @@
       "verdict": "incorrect",
       "judgement_span": "頻　脈",
       "error_span": "頻　脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "頭蓋内圧が高いときの変化",
+      "rows": [
+        [
+          "血圧",
+          "上がる"
+        ],
+        [
+          "脈拍",
+          "遅くなる"
+        ],
+        [
+          "呼吸",
+          "不規則になることがある"
+        ]
+      ],
+      "caption": "脳への血流が妨げられる"
     }
   ]
 }

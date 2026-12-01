@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、寡動、無動です。",
+      "say": "正解は2番。動き始めにくく、動きが遅くなる症状は寡動です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "寡動、無動では自発的な動作が減り、開始が難しく、動きも遅くなる。",
+      "say": "2番の寡動は体を動かしにくく、動きが遅く小さくなることです。歩き出すときの最初の一歩が出にくいこともあります。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。安静時振戦は安静時に出現する震えであり、動作開始困難とは別の症状である。",
+      "say": "1番の安静時振戦は、動かさずに休めた手などが震えることです。動作を始めにくい症状を直接指しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。筋固縮は他動的に関節を動かした際の抵抗の増加であり、動作開始困難の名称ではない。",
+      "say": "3番の筋固縮は筋肉がこわばることです。人が関節を動かすと抵抗を感じます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。姿勢反射障害は姿勢の立て直しが難しく転倒しやすくなる症状である。",
+      "say": "4番の姿勢反射障害は、バランスを崩したとき体を立て直しにくいことです。転びやすさにつながります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "動作を自分から始めにくくなり、動きが乏しくなることが寡動や無動の特徴です。",
+      "say": "パーキンソン病では、動作を始める、動きを続ける、姿勢を立て直すといった働きに影響が出ます。症状の名前は現れ方で区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "安静時振戦",
       "error_span": "安静時振戦",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋固縮",
       "error_span": "筋固縮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,39 @@
       "verdict": "incorrect",
       "judgement_span": "姿勢反射障害",
       "error_span": "姿勢反射障害",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "パーキンソン病の運動症状",
+      "rows": [
+        [
+          "安静時振戦",
+          "休めた手などが震える"
+        ],
+        [
+          "寡動",
+          "動きが始まらず遅く小さくなる"
+        ],
+        [
+          "筋固縮",
+          "筋肉がこわばる"
+        ],
+        [
+          "姿勢反射障害",
+          "バランスを立て直しにくい"
+        ]
+      ],
+      "caption": "動き始めにくさと震えを区別"
     }
   ]
 }

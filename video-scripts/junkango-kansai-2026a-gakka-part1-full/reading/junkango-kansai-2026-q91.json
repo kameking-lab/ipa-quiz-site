@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ブドウ糖を飲んで検査します。",
+      "say": "正解は1番。75グラムのブドウ糖を飲み、血糖値の変化を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一定量のブドウ糖を飲み、その前後の血糖変化から糖代謝を評価する検査である。",
+      "say": "1番のブドウ糖を飲む説明が適切です。経口は口から取るという意味で、75グラムのブドウ糖を含む液を飲みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。検査は通常、前夜からの絶食後に行う。朝食を食べて開始するのではない。",
+      "say": "2番では朝食後に始めます。食事の影響を避けて空腹時の血糖から調べるため、食事をせずに検査を受けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。標準的な検査を10回の採血とする説明は誤りで、指示された時点で採血する。",
+      "say": "3番は採血を10回としています。空腹時と、飲んでから決められた時刻に採血し、施設の手順に従います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。診断の中心は負荷前後の血糖測定である。尿検査だけを求める説明では検査内容を伝えられない。",
+      "say": "4番は尿を集めるという説明です。この検査で主に調べるのは、採血して測る血糖値です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "経口ブドウ糖負荷試験では、ブドウ糖を飲む前後の血糖を比較します。",
+      "say": "経口ブドウ糖負荷試験では、空腹時と、ブドウ糖を飲んだ後の血糖を測ります。体が糖をどう処理するかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "「朝食後から開始します。」",
       "error_span": "「朝食後から開始します。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "「採血は10 回行います。」",
       "error_span": "「採血は10 回行います。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,8 +188,34 @@
       "verdict": "incorrect",
       "judgement_span": "「尿をとってください。」",
       "error_span": "「尿をとってください。」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "75 g経口ブドウ糖負荷試験",
+      "rows": [
+        [
+          "空腹時",
+          "まず採血"
+        ],
+        [
+          "負荷",
+          "75 gのブドウ糖を飲む"
+        ],
+        [
+          "その後",
+          "決められた時刻に採血"
+        ]
+      ],
+      "caption": "飲む前と飲んだ後の血糖を比べる"
     }
   ]
 }

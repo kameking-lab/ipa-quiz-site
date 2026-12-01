@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、先発医薬品と有効成分は同じであるという記述です。",
+      "say": "正解は1番。後発医薬品の有効成分は先発医薬品と同じです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "後発医薬品は先発医薬品と有効成分、含量、用法用量などが同等と認められた医薬品である。",
+      "say": "1番の有効成分が同じという説明は正しいです。効果や安全性に関わる有効成分を同じ量含むように作ります。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。後発医薬品の薬価は通常、先発医薬品より低く設定される。同等とは限らない。",
+      "say": "2番は薬価が同じとしています。後発医薬品は通常、先発品より薬価を低く設定します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。後発医薬品は先発医薬品の特許等による保護期間終了後に販売される。満了前の製造を定義とはしない。",
+      "say": "3番は特許が満了する前の製造を特徴としています。後発品の販売は、原則として特許による保護が終わった後です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。品質、有効性、安全性の同等性を確認した後発医薬品は、医療費適正化の観点から使用が推進されている。",
+      "say": "4番は積極的な使用が勧められていないとしています。日本では医療費の負担を抑えるなどの目的で使用を進めています。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "後発医薬品は先発医薬品と有効成分、含量、用法用量などが同等と認められた医薬品である。",
+      "say": "後発医薬品は、先発品と同じ有効成分を使います。薬の効き方が同等と確認され、通常は薬の価格が低く設定されます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "先発医薬品と薬価は同等である。",
       "error_span": "先発医薬品と薬価は同等である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "先発医薬品の特許期間の満了前に製造される。",
       "error_span": "先発医薬品の特許期間の満了前に製造される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,29 @@
       "verdict": "incorrect",
       "judgement_span": "積極的な使用はすすめられていない。",
       "error_span": "積極的な使用はすすめられていない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "後発医薬品の成分と価格",
+      "rows": [
+        [
+          "有効成分",
+          "先発品と同じ"
+        ],
+        [
+          "薬価",
+          "一般に先発品より低い"
+        ]
+      ],
+      "caption": "成分と薬価を区別"
     }
   ]
 }

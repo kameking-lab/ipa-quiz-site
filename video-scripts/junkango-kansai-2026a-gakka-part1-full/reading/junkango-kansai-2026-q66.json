@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、家族の心情を理解した言葉がけや説明を行うです。",
+      "say": "正解は4番。家族の不安や心配を理解したうえで、声をかけて必要なことを説明します。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "家族の驚きや不安を受け止め、理解の程度に合わせた説明と支援を行う。",
+      "say": "4番は家族の心情に合わせて話します。不安を聞き、病状や処置の説明が伝わったか、質問を受けながら確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。家族も患者の急変や生命の危険に強い不安を抱くため、不安が少ないと決めつけない。",
+      "say": "1番は家族の不安が患者より少ないと決めています。状況が分からず、本人とは違う理由で強い不安を感じる場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。家族が状況を理解できるよう、状態の変化は適時に分かりやすく説明する。",
+      "say": "2番は回復するまで経過を説明しない方法です。変化の途中でも、分かっていることを適切な時点で伝えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。面会の可否は病状、本人の希望、安全などから検討し、一律に控えるよう求めない。",
+      "say": "3番は面会をできるだけ控えさせます。患者の状態や希望、施設の条件に合わせ、無理のない面会を調整します。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "家族の驚きや不安を受け止め、理解の程度に合わせた説明と支援を行う。",
+      "say": "急に病状が変わると、家族も事情が分からず不安になります。何を知りたいかを聞き、確認できたことを分かりやすく伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "家族の不安は患者に比べると少ない。",
       "error_span": "家族の不安は患者に比べると少ない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "病状の変化の経過は、症状が落ち着いた後にまとめて説明する。",
       "error_span": "病状の変化の経過は、症状が落ち着いた後にまとめて説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "面会はできるだけ控えるよう説明する。",
       "error_span": "面会はできるだけ控えるよう説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -186,6 +186,31 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "急性期の家族への説明",
+      "rows": [
+        [
+          "聞く",
+          "家族の心配を確かめる"
+        ],
+        [
+          "説明する",
+          "状況と必要な対応を伝える"
+        ],
+        [
+          "確認する",
+          "質問を受け理解を確かめる"
+        ]
+      ],
+      "caption": "分かっていることを適切な時点で共有"
     }
   ]
 }

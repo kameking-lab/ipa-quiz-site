@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、肝細胞がんは肝臓が原発であるという記述です。",
+      "say": "正解は3番。肝細胞がんは肝臓の細胞から始まるがんです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肝細胞がんは肝細胞から発生する原発性肝がんであり、他臓器からの転移性肝がんとは異なる。",
+      "say": "3番の肝細胞がんは、肝臓を構成する肝細胞から発生します。そのため肝臓が原発です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。日本の胃がんの年齢調整死亡率は長期的に低下傾向であり、上昇しているとの一般化は適切でない。",
+      "say": "1番は胃がんの死亡率が上昇したとしています。年齢構成の違いを除いて比較した日本の死亡率は長期的に低下しています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。食道静脈瘤は肝硬変などによる門脈圧亢進が主な原因で、胃潰瘍が原因ではない。",
+      "say": "2番は胃潰瘍が食道静脈瘤の原因としています。よくある原因は、肝硬変などで肝臓へ向かう血液が流れにくくなることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。潰瘍性大腸炎では下痢や粘血便が代表的で、便秘を典型症状とはしない。",
+      "say": "4番は潰瘍性大腸炎で便秘になるとしています。大腸の内側に炎症が起こり、典型的には下痢や血便が見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肝細胞がんは肝細胞から発生する原発性肝がんであり、他臓器からの転移性肝がんとは異なる。",
+      "say": "がんが最初にできた場所を原発部位と呼びます。肝細胞から始まるがんは、別の臓器から肝臓に転移したがんと区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃がんの死亡率は上昇している。",
       "error_span": "胃がんの死亡率は上昇している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "食道静脈瘤は胃潰瘍が原因である。",
       "error_span": "食道静脈瘤は胃潰瘍が原因である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,8 +182,29 @@
       "verdict": "incorrect",
       "judgement_span": "潰瘍性大腸炎は便秘になる。",
       "error_span": "潰瘍性大腸炎は便秘になる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "食道と肝臓に関わる病変",
+      "rows": [
+        [
+          "食道静脈瘤",
+          "肝硬変などで静脈の圧が上がる"
+        ],
+        [
+          "肝細胞がん",
+          "肝細胞から発生する"
+        ]
+      ],
+      "caption": "病変の場所と原因を区別"
     }
   ]
 }

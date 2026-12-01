@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、気胸です。",
+      "say": "正解は1番。突然の胸の痛みと息苦しさが一緒に出るのは、気胸の典型的な症状です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自然気胸は突然の胸痛と呼吸困難で発症することがあり、急な症状として典型的である。",
+      "say": "1番の気胸では肺を包む空間に空気が入ります。肺が広がりにくくなり、胸の痛みと呼吸困難が突然出る場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。肺結核は長引く咳、痰、微熱などが中心で、突然の胸痛を典型的な発症とはしない。",
+      "say": "2番の肺結核は、長引く咳や痰、微熱などが手がかりです。突然の胸痛と呼吸困難の組を問う場合には気胸を選びます。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。気管支喘息は発作性の喘鳴、呼吸困難が中心で、突然の胸痛との組合せでは気胸を選ぶ。",
+      "say": "3番の気管支喘息では、狭くなった気道を空気が通るときに音が出て、息が苦しくなります。突然の胸痛は典型的ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。シーオーピーディーは慢性的な咳、痰、労作時息切れが中心で、突然の胸痛は他の合併症も考える。",
+      "say": "4番の慢性閉塞性肺疾患では、動いたときの息切れや咳、痰が続きます。突然の胸の痛みがあれば、別の合併症も考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "自然気胸は突然の胸痛と呼吸困難で発症することがあり、急な症状として典型的である。",
+      "say": "気胸では、肺の外側に空気が漏れて肺が縮みます。急に胸が痛くなり、息をしにくくなることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺結核",
       "error_span": "肺結核",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "気管支喘息",
       "error_span": "気管支喘息",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "慢性閉塞性肺疾患（COPD）",
       "error_span": "慢性閉塞性肺疾患（COPD）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,31 @@
       "literal": "COPD",
       "meaning": "原文の記号または識別子",
       "reading": "シーオーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "突然の胸痛と呼吸困難",
+      "rows": [
+        [
+          "胸の中",
+          "肺を包む空間に空気が入る"
+        ],
+        [
+          "肺",
+          "広がりにくくなる"
+        ],
+        [
+          "症状",
+          "胸痛と息苦しさが急に出る"
+        ]
+      ],
+      "caption": "気胸では肺の外に空気がたまる"
     }
   ]
 }

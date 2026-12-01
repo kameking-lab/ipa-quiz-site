@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、冷や汗です。",
+      "say": "正解は3番。血糖が低くなると、冷や汗が出ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "冷汗は低血糖に伴う自律神経症状の一つで、振戦、動悸などとともに出現する。",
+      "say": "3番の冷や汗は体が低血糖に反応して出ます。手が震えたり急に空腹を感じたりすることもあります。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。低血糖では交感神経症状として動悸、頻脈がみられやすく、徐脈は典型ではない。",
+      "say": "1番の徐脈は脈が遅い状態です。低血糖の初めは交感神経が働き、むしろ脈が速くなることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。低血糖では顔面蒼白がみられることがあり、顔面紅潮を代表所見とはしない。",
+      "say": "2番は顔が赤くなることです。低血糖では冷や汗とともに顔色が白くなることがあり、紅潮は典型的ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。発疹は低血糖の代表的症状ではなく、アレルギーなど他の原因を考える。",
+      "say": "4番の発疹は皮膚に出る変化です。血糖の低下を見つける代表的な症状ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "冷汗は低血糖に伴う自律神経症状の一つで、振戦、動悸などとともに出現する。",
+      "say": "血糖が下がると、体は血糖を上げようとして自律神経を働かせます。冷や汗や手の震え、動悸が手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "徐　脈",
       "error_span": "徐　脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "顔面紅潮",
       "error_span": "顔面紅潮",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,33 @@
       "verdict": "incorrect",
       "judgement_span": "発　疹",
       "error_span": "発　疹",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "低血糖の早いサイン",
+      "rows": [
+        [
+          "汗",
+          "冷や汗"
+        ],
+        [
+          "手",
+          "震え"
+        ],
+        [
+          "脈",
+          "速くなることがある"
+        ]
+      ],
+      "caption": "交感神経の反応が現れる"
     }
   ]
 }

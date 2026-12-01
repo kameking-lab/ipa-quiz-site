@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、脳内出血高血圧です。",
+      "say": "正解は4番。高血圧が続くと、脳内の細い血管が破れて出血することがあります。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高血圧は脳内の小動脈を障害し、脳内出血の主要な危険因子となる。",
+      "say": "4番は脳内出血と高血圧です。高い血圧が続くと血管の壁に負担がかかり、脳内で血管が破れやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。脳梗塞は血栓や塞栓による脳動脈の閉塞が主因で、頭部外傷との組合せは代表的ではない。",
+      "say": "1番は脳梗塞と頭部外傷です。脳梗塞では血管が詰まります。頭部外傷は慢性硬膜下血腫の原因になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。クモ膜下出血は脳動脈瘤破裂が代表的原因である。心房細動は心原性脳塞栓の原因となる。",
+      "say": "2番はクモ膜下出血と心房細動です。クモ膜下出血の代表的な原因は動脈のこぶが破れることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。慢性硬膜下血腫は軽微な頭部外傷後などに生じる。脳動脈瘤はクモ膜下出血と関連する。",
+      "say": "3番の慢性硬膜下血腫は、脳を覆う膜の内側に血がたまる病気です。軽い頭のけがが原因になることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "高血圧は脳内の小動脈を障害し、脳内出血の主要な危険因子となる。",
+      "say": "脳の血管が詰まると脳梗塞、破れて脳の組織に血が出ると脳内出血です。どこに出血するかで病名も変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "クモ膜下出血 　　心房細動",
       "error_span": "クモ膜下出血 　　心房細動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "慢性硬膜下血腫 　　脳動脈瘤",
       "error_span": "慢性硬膜下血腫 　　脳動脈瘤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -188,6 +188,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "頭の中の出血と原因",
+      "rows": [
+        [
+          "クモ膜下出血",
+          "脳動脈瘤の破裂など"
+        ],
+        [
+          "慢性硬膜下血腫",
+          "頭部外傷など"
+        ],
+        [
+          "脳内出血",
+          "高血圧など"
+        ]
+      ],
+      "caption": "血が出る場所で名前が違う"
     }
   ]
 }

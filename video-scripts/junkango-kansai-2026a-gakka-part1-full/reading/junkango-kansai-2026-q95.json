@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、自動車の運転は避けるよう説明するという記述です。",
+      "say": "正解は4番。発作で運転の操作ができなくなるおそれがあるため、運転は医師の判断と免許の条件を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "発作中の運転は重大事故につながる。運転の可否は発作状況と法令の条件に従い医師と確認する。",
+      "say": "4番は自動車の運転を避ける説明です。発作の危険がある間は運転せず、再開には医学的な判断と法令上の要件を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーイーディーは心停止時の除細動のための装置で、てんかん発作そのものを止める機器ではない。",
+      "say": "1番はけいれんにエーイーディーを使うと説明します。除細動器は心停止のときに使う機器で、てんかん発作そのものを止める機器ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。発作がなくても自己判断で中断せず、医師の計画に従って抗てんかん薬を継続する。",
+      "say": "2番は発作がなければ薬を休んでよいとしています。自己判断で中止すると発作が再び起きることがあるため、医師と相談します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。飲酒は発作誘発や薬との相互作用につながるため、制限不要とは説明しない。",
+      "say": "3番は飲酒に制限がないという説明です。過度の飲酒や睡眠不足などは発作と関係することがあるため、個別に確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "運転の可否は発作状況と法令の条件に従い医師と確認する。",
+      "say": "てんかんの発作では、意識や体の動きが急に変わります。薬を自分で止めず、発作を起こしやすい状況や運転の条件も確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "発作時は自動体外式除細動器（AED）の使用が有効であると説明する。",
       "error_span": "発作時は自動体外式除細動器（AED）の使用が有効であると説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "発作がなければ服薬を休止してよいと説明する。",
       "error_span": "発作がなければ服薬を休止してよいと説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "飲酒の制限はないと説明する。",
       "error_span": "飲酒の制限はないと説明する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -196,6 +196,27 @@
       "literal": "AED",
       "meaning": "原文の記号または識別子",
       "reading": "エーイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "てんかん発作と日常の安全",
+      "rows": [
+        [
+          "治療薬",
+          "中止や変更を医師に相談"
+        ],
+        [
+          "運転",
+          "発作の状態と免許の条件を確認"
+        ]
+      ],
+      "caption": "自己判断で薬や運転を変えない"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、感染症発症状況の把握を行うです。",
+      "say": "正解は4番。感染対策チームは、院内でいつどのような感染症が起きているかを把握します。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "院内の感染発生状況を把握し、対策の立案、助言、教育などにつなげる。",
+      "say": "4番の発症状況の把握は、感染の広がりに気づくための活動です。記録を確認し、いつどこで増えたかを検討します。",
       "transform_codes": [
         "format"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アイシーティーは感染発生時だけに結成するのではなく、平時から感染予防と監視を行う。",
+      "say": "1番は院内感染が起きてから作るという説明です。普段から予防と監視を続け、必要なときに早く対策します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アイシーティーは施設全体を対象とする多職種のチームであり、各病棟に一つずつ配置するものではない。",
+      "say": "2番は各病棟に置くという説明です。感染対策チームは施設の全体を対象に、病棟の担当者とも協力します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。医師、看護師のほか、薬剤師、臨床検査技師などの多職種で構成される。",
+      "say": "3番は医師と看護師だけを挙げています。薬剤師や臨床検査技師など、別の職種も専門知識を持ち寄ります。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "院内の感染発生状況を把握し、対策の立案、助言、教育などにつなげる。",
+      "say": "アイシーティーは病院全体の感染対策を担うチームです。普段から発生状況を確認し、予防策の見直しにつなげます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "院内感染を起こしたときに結成される。",
       "error_span": "院内感染を起こしたときに結成される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "各病棟に配置されている。",
       "error_span": "各病棟に配置されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "医師と看護師で構成されている。",
       "error_span": "医師と看護師で構成されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,6 +204,27 @@
       "literal": "ICT",
       "meaning": "原文の記号または識別子",
       "reading": "アイシーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "院内感染を防ぐ活動",
+      "rows": [
+        [
+          "平時",
+          "発生状況を確認"
+        ],
+        [
+          "変化があったとき",
+          "増え方を調べて対策を検討"
+        ]
+      ],
+      "caption": "感染が起きる前から取り組む"
     }
   ]
 }

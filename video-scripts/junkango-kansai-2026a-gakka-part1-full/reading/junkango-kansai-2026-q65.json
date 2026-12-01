@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、病気は身体にとどまらず、精神状態にも影響を及ぼすです。",
+      "say": "正解は1番。病気は体だけでなく、気持ちにも影響します。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "病気は痛みや機能障害だけでなく、不安、抑うつなど心理面や社会生活にも影響する。",
+      "say": "1番は病気が精神状態にも影響するという内容です。痛みが長引いたり先の予定が立たなかったりすると、気持ちも揺れます。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。同じ疾患でも価値観、生活歴、理解度などにより思いや反応は異なる。",
+      "say": "2番は同じ病気で思いや反応が同じとしています。その人の経験や暮らし、受けている支援で感じ方は変わります。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。患者と家族は影響し合うため、家族の不安が患者に波及することもある。",
+      "say": "3番は家族の不安が患者に伝わらないとしています。家族の心配や緊張が、患者の気持ちに影響する場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。入院や療養は家庭、仕事などでの役割遂行に影響し、役割変化への支援が必要となる。",
+      "say": "4番は家庭や仕事の役割に影響しないとしています。入院や症状で、以前担っていた役割を続けにくくなることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "病気は痛みや機能障害だけでなく、不安、抑うつなど心理面や社会生活にも影響する。",
+      "say": "同じ病気でも、生活や経験によって受け止め方は違います。体の症状に加え、気持ちや家族、仕事などの変化も確認します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "同じ疾患の場合は患者の思いや反応は同じである。",
       "error_span": "同じ疾患の場合は患者の思いや反応は同じである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "家族の悩みや不安は患者には波及しない。",
       "error_span": "家族の悩みや不安は患者には波及しない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,34 @@
       "verdict": "incorrect",
       "judgement_span": "役割遂行への影響はない。",
       "error_span": "役割遂行への影響はない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "病気が生活に及ぼす影響",
+      "rows": [
+        [
+          "気持ち",
+          "症状や見通しへの不安"
+        ],
+        [
+          "家族",
+          "心配が本人に伝わることがある"
+        ],
+        [
+          "役割",
+          "仕事や家事が変わることがある"
+        ]
+      ],
+      "caption": "患者の症状と周りの状況を確認"
     }
   ]
 }

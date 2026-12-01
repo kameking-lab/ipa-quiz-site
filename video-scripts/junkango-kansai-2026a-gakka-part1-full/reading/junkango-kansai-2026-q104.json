@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、老人性難聴は感音性難聴であるという記述です。",
+      "say": "正解は3番。加齢による難聴は、主に内耳の働きが弱まる感音性難聴です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加齢に伴う内耳などの変化による老人性難聴は、感音性難聴に分類される。",
+      "say": "3番の老人性難聴は、主に内耳にある感覚細胞などの働きが低下します。感音性難聴に分類されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。感音性難聴は内耳や聴神経などの障害で生じ、外耳の障害は伝音性に関わる。",
+      "say": "1番は感音性難聴が外耳の障害としています。感音性では内耳や聴神経などに問題が起きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。突発性難聴は多くが片側性に生じる。両側性を典型とはしない。",
+      "say": "2番は突発性難聴が多くの場合両耳に起こるとしています。通常は片耳の聞こえが急に下がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。伝音性難聴は外耳、中耳の伝音機構の障害であり、内耳障害ではない。",
+      "say": "4番は伝音性難聴が内耳の障害としています。伝音性では外耳や中耳で、音が内耳に届くまでに問題が起こります。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "加齢に伴う内耳などの変化による老人性難聴は、感音性難聴に分類される。",
+      "say": "音は外耳と中耳を通り、内耳で神経の信号に変わります。音を通す部分の問題と、音を感じる部分の問題を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "感音性難聴は外耳に障害がある。",
       "error_span": "感音性難聴は外耳に障害がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,8 +184,30 @@
       "verdict": "incorrect",
       "judgement_span": "伝音性難聴は内耳に障害がある。",
       "error_span": "伝音性難聴は内耳に障害がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "難聴を障害部位で分ける",
+      "rows": [
+        [
+          "伝音性",
+          "外耳・中耳で音が伝わりにくい"
+        ],
+        [
+          "感音性",
+          "内耳・聴神経などに問題"
+        ]
+      ],
+      "caption": "音が届かないか、信号に変えにくいか"
     }
   ]
 }

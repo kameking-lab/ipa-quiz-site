@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、流動食です。",
+      "say": "正解は4番。液状にして食べやすくする流動食は一般食に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "流動食は食事の形態による一般食の区分であり、特定疾患の栄養制限を目的とする名称ではない。",
+      "say": "4番の流動食は、食べ物を液状にして飲み込みやすくします。この分類では、食べ物の形を調整した一般食です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。糖尿病食は病態に応じてエネルギー量などを調整する特別治療食に当たる。",
+      "say": "1番の糖尿病食は、血糖の管理に合わせて食事量や栄養の配分を調整する治療食です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。たんぱく質コントロール食は腎疾患などに応じて栄養素を調整する特別治療食である。",
+      "say": "2番のタンパク質コントロール食は、腎臓病などで必要に応じてタンパク質量を調整する治療食です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。肝臓病食は肝疾患の病態に合わせて栄養内容を調整する特別治療食である。",
+      "say": "3番の肝臓病食は、肝臓の機能や病状に合わせて栄養を調整した治療食です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "流動食は食事の形態による一般食の区分であり、特定疾患の栄養制限を目的とする名称ではない。",
+      "say": "一般食には、食べ物の硬さや形を変えた食事があります。病気に合わせてエネルギーや栄養素を調整する食事は治療食です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖尿（病）食",
       "error_span": "糖尿（病）食",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "たんぱく質コントロール食",
       "error_span": "たんぱく質コントロール食",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝臓（病）食",
       "error_span": "肝臓（病）食",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "病院食を分ける基準",
+      "rows": [
+        [
+          "流動食",
+          "液状にする一般食"
+        ],
+        [
+          "肝臓病食など",
+          "病状に合わせた治療食"
+        ]
+      ],
+      "caption": "食べ物の形か、病気に合わせた栄養か"
     }
   ]
 }

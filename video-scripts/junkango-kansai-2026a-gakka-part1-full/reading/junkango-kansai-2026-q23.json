@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、バセドウ病では眼球突出がみられるという記述です。",
+      "say": "正解は4番。バセドウ病では、眼球が前に出る症状が現れることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "バセドウ病では甲状腺機能亢進に加え、眼球突出などの眼症を伴うことがある。",
+      "say": "4番の眼球突出は、目の奥の組織が腫れるなどして眼球が前に出ることです。バセドウ病で見られる場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。痛風は尿酸塩結晶の沈着で起こる。ビリルビンは黄疸などに関わる色素である。",
+      "say": "1番は痛風の原因をビリルビンとしています。痛風は尿酸が結晶になって関節にたまり、炎症を起こします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。原発性アルドステロン症はナトリウム貯留などにより高血圧を来す。低血圧ではない。",
+      "say": "2番はアルドステロン症で血圧が下がるとしています。このホルモンが多いと塩分や水が体に残り、血圧が上がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。1型糖尿病などは小児、若年者にも発症する。若年層では発症しないという断定は誤りである。",
+      "say": "3番は糖尿病が若い世代には起きないとしています。1型など、子どもや若い人に起こる糖尿病もあります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "バセドウ病では甲状腺機能亢進に加え、眼球突出などの眼症を伴うことがある。",
+      "say": "バセドウ病では、免疫の異常で甲状腺の働きが強くなります。目の周りの組織にも変化が起こる場合があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "痛風はビリルビンが原因である。",
       "error_span": "痛風はビリルビンが原因である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "原発性アルドステロン症では低血圧がみられる。",
       "error_span": "原発性アルドステロン症では低血圧がみられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖尿病は若年層では発症しない。",
       "error_span": "糖尿病は若年層では発症しない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -188,6 +188,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09"
+      ],
+      "kind": "compare",
+      "title": "ホルモンに関わる病気の所見",
+      "rows": [
+        [
+          "原発性アルドステロン症",
+          "高血圧"
+        ],
+        [
+          "バセドウ病",
+          "眼球突出が見られることがある"
+        ]
+      ],
+      "caption": "対応する症状を病名ごとに確認"
     }
   ]
 }

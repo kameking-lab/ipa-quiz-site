@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、社会資源の活用について説明するという記述です。",
+      "say": "正解は4番。退院後の生活も考え、利用できる制度やサービスを説明します。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "退院後の生活を見据え、介護サービス、福祉用具など利用できる社会資源を説明する。",
+      "say": "4番の社会資源は、地域で利用できるサービスや制度です。退院に向けて、生活に合う支援の使い方を説明します。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。家族は退院後の生活を支える場合があり、本人の意向に配慮して説明、相談支援を行う。",
+      "say": "1番は家族への説明はいらないとしています。本人の希望に沿って、家族にも必要な介助や注意点を共有します。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。機能の変化や将来への不安があり、回復期でも心理的に安定しているとは限らない。",
+      "say": "2番は気持ちが安定していると決めています。前と同じように動けないことへの不安や落ち込みは起こりえます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。できる動作は本人が行えるよう支援し、過剰な代行による自立の妨げを避ける。",
+      "say": "3番は日常の動作を全面的に手伝います。安全を確かめながら、本人ができる動作は続けてもらいます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "退院後の生活を見据え、介護サービス、福祉用具など利用できる社会資源を説明する。",
+      "say": "回復期は、できる動きを増やしながら生活を整えます。自宅の環境や、通所リハビリなどの支援も考えます。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "家族への説明は必要ない。",
       "error_span": "家族への説明は必要ない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "心理的には安定している。",
       "error_span": "心理的には安定している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "日常生活の援助は全面的に行う。",
       "error_span": "日常生活の援助は全面的に行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "回復期から退院後の生活へ",
+      "rows": [
+        [
+          "入院中",
+          "安全にできる動作を練習"
+        ],
+        [
+          "退院後",
+          "使えるサービスや制度を確認"
+        ]
+      ],
+      "caption": "自分でできることを増やし支援もつなぐ"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、包皮はさげて、反転して、洗うです。",
+      "say": "正解は2番。包皮は無理なく下げて内側を洗い、洗い終わったら元に戻します。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "包皮を反転して亀頭部の汚れを除去し、洗浄後は必ず元に戻して嵌頓を防ぐ。",
+      "say": "2番は包皮を下げて洗う方法です。内側の汚れを優しく落とし、終わったら包皮を戻して締め付けを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。陰部は温度刺激を受けやすく、42から43度は高すぎる。通常は体温に近い温湯を用いる。",
+      "say": "1番の42度から43度は、陰部を洗う湯として熱めです。ぬるめの湯で、患者の感じ方を確認します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。尿道口側から肛門側へ、汚染の少ない部分から洗う。肛門部を先に洗わない。",
+      "say": "3番は肛門の後に陰茎を洗います。その順だと便の菌を移すおそれがあるため、通常は陰茎を先、肛門を後に洗います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。粘膜や皮膚を傷つけないよう優しく洗い、石けんを使う場合は十分に洗い流す。",
+      "say": "4番は石けんで強くこする方法です。皮膚に傷ができやすいため、汚れはこすりすぎずに落とします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "包皮を反転して亀頭部の汚れを除去し、洗浄後は必ず元に戻して嵌頓を防ぐ。",
+      "say": "陰部の洗浄は、汚れの少ない場所から行います。皮膚を傷つけない温度と力にし、包皮は洗った後に戻します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "湯の温度は42～43 ℃とする。",
       "error_span": "湯の温度は42～43 ℃とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "肛門部の後に陰茎を洗う。",
       "error_span": "肛門部の後に陰茎を洗う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "石けんを使用して、強く洗う。",
       "error_span": "石けんを使用して、強く洗う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -212,6 +212,32 @@
       "literal": "〜",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "陰部洗浄で皮膚を守る",
+      "rows": [
+        [
+          "順序",
+          "陰茎を先、肛門を後"
+        ],
+        [
+          "包皮",
+          "洗った後に元に戻す"
+        ],
+        [
+          "力加減",
+          "強くこすらない"
+        ]
+      ],
+      "caption": "清潔な部分から優しく洗う"
     }
   ]
 }

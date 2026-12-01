@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、アンギオテンシン変換酵素、エーシーイー、阻害薬は空咳に注意するという記述です。",
+      "say": "正解は3番。エース阻害薬を使う患者では、痰の出ない咳に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーシーイー阻害薬ではブラジキニンの分解抑制により空咳が生じることがある。",
+      "say": "3番のエース阻害薬で注意するのは空咳です。体内で咳を起こしやすい物質が分解されにくくなり、痰のない咳が出ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ワルファリンではビタミンケーを多く含む食品に注意する。抗凝固薬全体で柑橘類を一律禁止とはしない。",
+      "say": "1番は抗凝固薬すべてで柑橘類を禁止します。特定の薬とグレープフルーツの相互作用はありますが、一律の注意ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。納豆のビタミンケーが問題となるのはワルファリンであり、ベータ遮断薬の基本的な食事制限ではない。",
+      "say": "2番はベータ遮断薬で納豆を避けるという内容です。納豆のビタミンケーが問題になる代表例は、ワルファリンです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ジギタリスでは徐脈、不整脈、悪心などの中毒症状に注意する。出血は抗凝固薬等で重要な観察点である。",
+      "say": "4番はジギタリス製剤の注意点を出血としています。この薬では飲み過ぎなどによる脈の乱れや吐き気などに注意します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エーシーイー阻害薬ではブラジキニンの分解抑制により空咳が生じることがある。",
+      "say": "降圧薬や抗凝固薬などは、種類によって副作用や注意する食品が違います。薬の名前と注意点を組み合わせて確認します。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗凝固薬は柑橘類の摂取を禁止する。",
       "error_span": "抗凝固薬は柑橘類の摂取を禁止する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "β 遮断薬は納豆の摂取を禁止する。",
       "error_span": "β 遮断薬は納豆の摂取を禁止する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジキタリス製剤は出血に注意する。",
       "error_span": "ジキタリス製剤は出血に注意する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -213,6 +213,32 @@
       "literal": "K",
       "meaning": "原文の記号または識別子",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "循環器の薬と注意点",
+      "rows": [
+        [
+          "ワルファリン",
+          "納豆に注意"
+        ],
+        [
+          "ACE阻害薬",
+          "空咳に注意"
+        ],
+        [
+          "ジギタリス製剤",
+          "不整脈や吐き気に注意"
+        ]
+      ],
+      "caption": "薬によって副作用や食事の注意が違う"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、食事中は座位で顎を引いた姿勢をとるです。",
+      "say": "正解は2番。食事は体を起こして座り、あごを軽く引いてとるのが基本です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "座位で体幹を安定させ、軽く顎を引く姿勢は安全な嚥下を助ける。個々の機能に合わせる。",
+      "say": "2番は座ってあごを引く姿勢です。姿勢が安定し、一般に食べ物を飲み込みやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。味覚の変化があっても塩分過剰を避け、だしや香りを活用する。一律に濃い味を勧めない。",
+      "say": "1番の濃い味付けは一律に勧めません。塩分などに配慮して、本人が食べやすい味を工夫します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。本人の咀嚼、嚥下を確認し、その人のペースに合わせて介助する。",
+      "say": "3番は看護師のペースで食べてもらいます。急がせず、飲み込み終わったことを確かめて次の食べ物を出します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。食直後に仰臥位にすると逆流、誤嚥の危険があるため、しばらく上体を起こす。",
+      "say": "4番は食後すぐあおむけにします。逆流や誤嚥を防ぐため、通常はしばらく上半身を起こしておきます。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "個々の機能に合わせる。",
+      "say": "食べ物が気管に入ることを誤嚥といいます。飲み込みやすい姿勢を整え、食べる速さは本人に合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "味付けは濃くする。",
       "error_span": "味付けは濃くする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -186,8 +186,34 @@
       "verdict": "incorrect",
       "judgement_span": "食後は仰臥位を保持する。",
       "error_span": "食後は仰臥位を保持する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "高齢者が食べるときの姿勢",
+      "rows": [
+        [
+          "食事中",
+          "座ってあごを軽く引く"
+        ],
+        [
+          "介助",
+          "飲み込んだことを確認"
+        ],
+        [
+          "食後",
+          "しばらく上半身を起こす"
+        ]
+      ],
+      "caption": "姿勢とペースを本人に合わせる"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、増殖期です。",
+      "say": "正解は3番。増殖期には、新しい皮膚の細胞が傷を覆っていきます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "増殖期には肉芽組織形成、血管新生、上皮化が進み、創面の修復が行われる。",
+      "say": "3番の増殖期では細胞が増え、新しい血管や皮膚が広がります。表面を覆う上皮化が進む段階です。",
       "transform_codes": [
         "format"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。止血期は血小板や凝固機構で出血を止める段階であり、上皮化が進む中心段階ではない。",
+      "say": "1番の止血期では、血小板などで血を止めます。表面を覆う新しい皮膚を作る段階より前です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。炎症期は好中球、マクロファージなどが異物や壊死組織を除去する段階である。",
+      "say": "2番の炎症期では、免疫の細胞が異物や壊れた組織を片付けます。次に新しい組織が育つ準備をします。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。成熟期はコラーゲンの再構築と瘢痕の成熟が中心となる。",
+      "say": "4番の成熟期では、できた組織が作り替えられて傷あとが落ち着きます。傷の表面を覆う主な段階はその前です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "増殖期には肉芽組織形成、血管新生、上皮化が進み、創面の修復が行われる。",
+      "say": "上皮化は、皮膚の表面を作る細胞が傷の端から広がることです。傷を埋める組織も増殖期に作られます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "止血期",
       "error_span": "止血期",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "炎症期",
       "error_span": "炎症期",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -190,6 +190,32 @@
       "error_span": "成熟期",
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s09",
+        "s12"
+      ],
+      "kind": "timeline",
+      "title": "止血の後に傷が修復される流れ",
+      "rows": [
+        [
+          "炎症期",
+          "壊れた組織を片付ける"
+        ],
+        [
+          "増殖期",
+          "新しい表面と血管ができる"
+        ],
+        [
+          "成熟期",
+          "組織が作り替えられる"
+        ]
+      ],
+      "caption": "上皮は増殖期に広がる"
     }
   ]
 }

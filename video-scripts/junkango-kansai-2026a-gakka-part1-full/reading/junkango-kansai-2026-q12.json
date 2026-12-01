@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、食事療法には超低エネルギー食があるです。",
+      "say": "正解は2番。肥満症の食事療法には、医療者の管理下で行う超低エネルギー食があります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "高度肥満などでは医師の管理下で超低エネルギー食を用いる場合がある。一般的な自己流制限とは異なる。",
+      "say": "2番の超低エネルギー食は、摂取するエネルギーを大きく制限する治療です。必要な場合に医療者が管理して行います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。日本の成人の肥満判定はビーエムアイ25以上である。ビーエムアイ22は標準体重を求める際の目安である。",
+      "say": "1番はビーエムアイ22を肥満としています。日本では体重を身長の2乗で割った値が25以上を肥満とします。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。内臓脂肪の蓄積はインスリン抵抗性を通じて2型糖尿病の発症と関連する。",
+      "say": "3番は内臓脂肪型肥満と糖尿病を無関係としています。内臓の周りに脂肪がたまりすぎると、インスリンが効きにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。早食いは満腹感を得る前の過食につながり、肥満との関連が指摘されている。",
+      "say": "4番は肥満者には早食いが少ないとしています。早食いは満腹を感じる前に食べ過ぎやすく、肥満と関連します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "一般的な自己流制限とは異なる。",
+      "say": "肥満症では体重の数字だけでなく、治療が必要な健康上の問題を確認します。食事療法の強さは状態に合わせて決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "BMI が22 は肥満である。",
       "error_span": "BMI が22 は肥満である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "内臓脂肪型肥満は糖尿病と関係はない。",
       "error_span": "内臓脂肪型肥満は糖尿病と関係はない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "肥満者には早食いが少ない。",
       "error_span": "肥満者には早食いが少ない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -194,6 +194,27 @@
       "literal": "BMI",
       "meaning": "原文の記号または識別子",
       "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "肥満の判定と食事療法",
+      "rows": [
+        [
+          "日本のBMI基準",
+          "25以上が肥満"
+        ],
+        [
+          "超低エネルギー食",
+          "必要に応じ医療者の管理で行う"
+        ]
+      ],
+      "caption": "指標と治療法を区別"
     }
   ]
 }

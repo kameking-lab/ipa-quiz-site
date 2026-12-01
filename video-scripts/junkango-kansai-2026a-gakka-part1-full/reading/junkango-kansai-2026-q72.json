@@ -105,7 +105,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、便秘を予防するという記述です。",
+      "say": "正解は4番。黄疸のある患者では、便秘を防ぐことが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "便秘を予防し、腸内で生じるアンモニア等の増加を抑えることは肝障害時の管理に役立つ。",
+      "say": "4番の便秘の予防では、排便の状況を確認します。肝機能が低い場合、便秘で体内のアンモニアが増えると悪影響が出ることがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。黄疸では眼球結膜、皮膚、尿便の色や掻痒感を観察する。毛髪は主要な観察部位ではない。",
+      "say": "1番は毛髪を観察します。黄疸の色は目の白い部分や皮膚に出やすく、尿や便の色も手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。肝疾患などでは病態に合った十分な栄養を確保し、黄疸だけで一律に低エネルギー食としない。",
+      "say": "2番は低エネルギー食を勧めます。黄疸だけを理由に食事を減らさず、病状に合った必要な栄養を確保します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。肝疾患では食後の安静が必要な場合があり、黄疸患者に一律の食後運動を勧めない。",
+      "say": "3番は食後の運動を勧める方法です。病状によって安静が必要なこともあるため、一律に勧めません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "便秘を予防し、腸内で生じるアンモニア等の増加を抑えることは肝障害時の管理に役立つ。",
+      "say": "黄疸は皮膚や目の白い部分が黄色くなる状態です。肝臓の働きが低下している場合は、排便や栄養の状態も観察します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "毛髪の観察を行う。",
       "error_span": "毛髪の観察を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "低エネルギー食の摂取を促す。",
       "error_span": "低エネルギー食の摂取を促す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "食後の運動を促す。",
       "error_span": "食後の運動を促す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "黄疸がある患者の観察",
+      "rows": [
+        [
+          "色",
+          "目の白い部分・皮膚・尿や便"
+        ],
+        [
+          "便通",
+          "便秘を防ぐ"
+        ]
+      ],
+      "caption": "色の変化と排便を確認"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、昼寝は30分程度にとどめるです。",
+      "say": "正解は2番。昼寝はおよそ30分にとどめ、夜の眠りを妨げないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "長すぎる昼寝は夜間睡眠を妨げるため、早い時間帯の短い昼寝にとどめる。",
+      "say": "2番の昼寝を30分ほどにする方法は、夜の眠りに響きにくくします。昼寝は遅い時間を避けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。起床後は光を取り入れて体内時計を整え、昼夜のリズムを保つ。",
+      "say": "1番は朝にカーテンを閉めたままにします。朝の光を浴びると、体が起きる時間を覚えやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。就寝直前の入浴は体温上昇で寝つきに影響し得るため、就寝まで少し時間を空ける。",
+      "say": "3番は寝る直前の入浴を勧めます。熱い風呂などで体が温まりすぎると寝つきにくいので、少し時間を空けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。夏季も冷やしすぎを避け、本人の状態に合う室温にする。20度以下を一律に目標としない。",
+      "say": "4番の夏の室温20度以下は冷やしすぎになる場合があります。体調と湿度を確認し、快適な温度に整えます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "長すぎる昼寝は夜間睡眠を妨げるため、早い時間帯の短い昼寝にとどめる。",
+      "say": "朝は光を取り入れて体のリズムを整えます。昼寝は長すぎたり遅かったりすると、夜に眠りにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "寝る直前の入浴をすすめる。",
       "error_span": "寝る直前の入浴をすすめる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "夏季の室温は20 ℃以下に調整する。",
       "error_span": "夏季の室温は20 ℃以下に調整する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -202,6 +202,32 @@
       "literal": "0°C",
       "meaning": "数値または単位",
       "reading": "0度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09",
+        "s11"
+      ],
+      "kind": "timeline",
+      "title": "眠りのリズムを整える",
+      "rows": [
+        [
+          "朝",
+          "カーテンを開けて光を入れる"
+        ],
+        [
+          "昼",
+          "昼寝は30分程度"
+        ],
+        [
+          "夜",
+          "入浴後は少し時間を空ける"
+        ]
+      ],
+      "caption": "朝の光と短い昼寝を活用"
     }
   ]
 }

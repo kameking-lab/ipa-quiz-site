@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、体位ドレナージを行うです。",
+      "say": "正解は2番。痰が出やすい向きに体を整える体位ドレナージを行います。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "排痰しやすい体位を選び、重力を利用して気道分泌物の排出を促す。",
+      "say": "2番の体位ドレナージは、痰がたまった場所に合わせて体の角度を変える方法です。重力で痰を外へ出しやすくします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。水分不足は痰を粘稠にする。心不全等の制限指示がなければ適切な水分摂取を支える。",
+      "say": "1番は水分を制限します。制限の指示がなければ適切な水分をとると、痰がかたくなりにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。呼吸を整え、腹式呼吸やハフィングなどを状態に応じて用いる。胸式深呼吸だけを一律に促さない。",
+      "say": "3番は胸式の深呼吸を一律に促す方法です。呼吸が苦しい場合もあるので、状態に合う呼吸法や痰を出す方法を選びます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。乾燥は痰の粘稠化を招くため、適切な湿度を保つ。低湿度に設定するのは適切でない。",
+      "say": "4番は部屋の湿度を低くします。乾燥すると痰が粘って出にくくなるため、適切な湿度を保ちます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "排痰しやすい体位を選び、重力を利用して気道分泌物の排出を促す。",
+      "say": "痰が気道にたまると息がしにくくなります。状態に合わせた姿勢で、重力を利用して痰を出しやすくします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "水分制限をする。",
       "error_span": "水分制限をする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "胸式深呼吸を促す。",
       "error_span": "胸式深呼吸を促す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -184,8 +184,29 @@
       "verdict": "incorrect",
       "judgement_span": "室内の湿度は低く設定する。",
       "error_span": "室内の湿度は低く設定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "痰を出しやすくする方法",
+      "rows": [
+        [
+          "体位",
+          "重力を利用し痰を動かす"
+        ],
+        [
+          "湿度",
+          "乾燥して痰が粘るのを防ぐ"
+        ]
+      ],
+      "caption": "患者の状態に合わせて調整"
     }
   ]
 }

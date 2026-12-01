@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、準備は、1患者1トレイ、で行うです。",
+      "say": "正解は2番。与薬の準備では、患者1人につきトレイを1つに分けます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "患者ごとに薬剤とトレイを分けることで、取り違えや混在を防ぐ。",
+      "say": "2番は1人につきトレイを1つ用意します。患者ごとにまとめると、別の患者の薬を取り違えにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。処方を行うのは医師、歯科医師であり、薬剤師は処方に基づく調剤などを担う。",
+      "say": "1番は薬剤師が処方するとしています。処方を出すのは医師などで、薬剤師は処方に従って薬を調剤します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。冷たい点耳薬はめまいなどを起こすことがあるため、使用時は体温に近づける。",
+      "say": "3番は点耳薬をあらかじめ冷やす方法です。冷たい薬液でめまいなどが起こることもあるため、使用時は扱い方を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。劇薬は他の医薬品と区別して保管する。毒薬の施錠要件とは分けて理解する。",
+      "say": "4番は劇薬をほかの薬と同じ場所に置きます。劇薬はほかの医薬品と区別して保管する必要があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "患者ごとに薬剤とトレイを分けることで、取り違えや混在を防ぐ。",
+      "say": "与薬は患者に薬を渡したり投与したりすることです。複数の患者の薬を混ぜないように分け、名前と処方を照合します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "薬剤は薬剤師が処方する。",
       "error_span": "薬剤は薬剤師が処方する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "点耳薬はあらかじめ冷やしておく。",
       "error_span": "点耳薬はあらかじめ冷やしておく。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,8 +185,29 @@
       "verdict": "incorrect",
       "judgement_span": "劇薬は他の医薬品と同じ場所で保管する。",
       "error_span": "劇薬は他の医薬品と同じ場所で保管する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s09"
+      ],
+      "kind": "table",
+      "title": "与薬の前に取り違えを防ぐ",
+      "rows": [
+        [
+          "処方",
+          "医師などが出す"
+        ],
+        [
+          "準備",
+          "1患者につき1トレイ"
+        ]
+      ],
+      "caption": "処方と患者を照合する"
     }
   ]
 }
