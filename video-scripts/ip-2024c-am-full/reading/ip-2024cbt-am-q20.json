@@ -1,0 +1,272 @@
+{
+  "question_id": "ip-2024cbt-am-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社では、1千万円を投資して営業支援システムを再構築することを検討している。現状の営業支援システムの運用費が5百万円/年,再構築後の営業支援システムの運用費が4百万円/年,再構築による新たな利益の増加が2百万円/年であるとき、この投資の回収期間は何年か。ここで、これら以外の効果、費用などは考慮しないものとし、計算結果は小数点以下第2位を四捨五入するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "2.5"
+      },
+      {
+        "label_official": "イ",
+        "text": "3.3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "5.0"
+      },
+      {
+        "label_official": "エ",
+        "text": "10.0"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "A社では、1千万円を投資して営業支援システムを再構築することを検討している。現状の営業支援システムの運用費が5百万円年当たり,再構築後の営業支援システムの運用費が4百万円年当たり,再構築による新たな利益の増加が2百万円年当たりであるとき、この投資の回収期間は何年か。ここで、これら以外の効果、費用などは考慮しないものとし、計算結果は小数点以下第2位を四捨五入するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、2.5。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、3.3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、5.0。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、10.0。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。3.3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "条件は、1、5百万円、4百万円、2百万円、2です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、3.3、という内容でした。運用費の削減額は5引く4イコール1百万円、利益の増加は2百万円です。年間効果は3百万円なので、10割る3を指定どおり丸めると3.3年です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、2.5、という内容でした。10割る4イコール2.5年は、再構築後の年間運用費を回収原資とみなした値です。4百万円は引き続き支払う費用で、年間の改善額ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、5.0、という内容でした。10割る2イコール5.0年は、利益の増加だけを使った計算です。旧システムとの差額である年間1百万円の費用削減も回収を早めます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、10.0、という内容でした。10割る1イコール10.0年は、運用費の削減だけを数えた結果です。投資によって得られる年間2百万円の追加利益も計算に入れます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q20.14",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "年間で得られる効果は、運用費の削減額、500万円 - 400万円イコール 100万円、と新たな利益増加額、200万円、の合計で300万円となります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "2.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "3.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "5.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "10.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/年",
+      "meaning": "単位量",
+      "reading": "年当たり"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.10"
+      ],
+      "kind": "calc",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "1段階",
+          "年間で得られる効果は、運用費の削減額（500万円 - 400万円 = 100万円）と新たな利益増加額（200万円）の合計で300万円となります"
+        ],
+        [
+          "2段階",
+          "したがって、投資額1,000万円を年間効果額300万円で割ると、回収期間は1000 ÷ 300 = 3.333...となり、小数点以下第2位を四捨五入して約3.3年となります"
+        ]
+      ],
+      "pinned_numbers": [
+        "1",
+        "5百万円",
+        "4百万円",
+        "2百万円",
+        "2"
+      ],
+      "progressive": true
+    }
+  ]
+}

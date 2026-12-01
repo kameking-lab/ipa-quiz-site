@@ -1,0 +1,324 @@
+{
+  "question_id": "ip-2024cbt-am-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスデスクを評価するためには適切な KPI を定めて評価する必要がある。顧客満足度を高めるために値が小さい方が良い KPIとして、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a SLA で合意された目標時間内に対応が完了したインシデント件数の割合",
+      "b 1回の問合せで解決ができたインシデント件数の割合",
+      "c 二次担当へエスカレーションされたインシデント件数の割合",
+      "d 利用者がサービスデスクの担当者につながるまでに費やした時間"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスデスクを評価するためには適切なケーピーアイを定めて評価する必要がある。顧客満足度を高めるために値が小さい方が良い KPIとして、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、エスエルエーで合意された目標時間内に対応が完了したインシデント件数の割合。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、1回の問合せで解決ができたインシデント件数の割合。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、二次担当へエスカレーションされたインシデント件数の割合。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー、利用者がサービスデスクの担当者につながるまでに費やした時間。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー, ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q39.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。シー, ディー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー, ディー、という内容でした。一次担当から二次担当へ回る割合が小さく、担当者につながるまでの時間も短いほど、利用者は少ない手間で対応を受けられます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q39.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aの目標時間内対応率も、bの初回解決率も、高いほど利用者を待たせにくくなります。小さい方がよい指標には当たりません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q39.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ディー、という内容でした。dの接続待ち時間は短い方がよい一方、aの目標時間内対応率は高い方が、合意した時間内に対応できた件数が多くなります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q39.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。cの二次担当への引継ぎ率は、設問の評価では低い方が望ましい指標です。一方、bの初回解決率は高い方が再度の問合せを抑えられます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q39.17",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "二次担当へエスカレーションされる割合、シー、は、一次解決率が低いことを意味し、低い方が顧客満足度を高めます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.14"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.15"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q39.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "KPI",
+      "meaning": "原文の表記「KPI」",
+      "reading": "ケーピーアイ"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "SLA",
+      "meaning": "原文の表記「SLA」",
+      "reading": "エスエルエー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の表記「d」",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.14",
+        "q39.16"
+      ],
+      "kind": "compare",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "ア",
+          "aの目標時間内対応率も、bの初回解決率も、高いほど利用者を待たせにくくなります"
+        ],
+        [
+          "ウ",
+          "cの二次担当への引継ぎ率は、設問の評価では低い方が望ましい指標です"
+        ]
+      ],
+      "active": {
+        "q39.14": 0,
+        "q39.16": 1
+      }
+    }
+  ]
+}

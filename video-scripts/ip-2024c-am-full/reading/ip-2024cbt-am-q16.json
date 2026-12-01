@@ -1,0 +1,244 @@
+{
+  "question_id": "ip-2024cbt-am-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "RPA が適用できる業務として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ゲームソフトのベンダーが、ゲームソフトのプログラムを自動で改善する業務"
+      },
+      {
+        "label_official": "イ",
+        "text": "従業員の交通費精算で、交通機関利用区間情報と領収書データから精算伝票を作成する業務"
+      },
+      {
+        "label_official": "ウ",
+        "text": "食品加工工場で、産業用ロボットを用いて冷凍食品を自動で製造する業務"
+      },
+      {
+        "label_official": "エ",
+        "text": "通信販売業で、膨大な顧客の購買データから顧客の購買行動に関する新たな法則を見つける業務"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "RPA が適用できる業務として、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。アールピーエーが適用できる業務。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アールピーエーが適用できる業務として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ゲームソフトのベンダーが、ゲームソフトのプログラムを自動で改善する業務。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、従業員の交通費精算で、交通機関利用区間情報と領収書データから精算伝票を作成する業務。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、食品加工工場で、産業用ロボットを用いて冷凍食品を自動で製造する業務。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、通信販売業で、膨大な顧客の購買データから顧客の購買行動に関する新たな法則を見つける業務。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールピーエーが適用できる業務として、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。従業員の交通費精算で、交通機関利用区間情報と領収書データから精算伝票を作成する業務。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、従業員の交通費精算で、交通機関利用区間情報と領収書データから精算伝票を作成する業務、という内容でした。利用区間や領収書の値を決まった欄に転記し、定められたルールで伝票を作る作業は手順を明示できるので、RPAで自動化しやすい業務です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ゲームソフトのベンダーが、ゲームソフトのプログラムを自動で改善する業務、という内容でした。プログラムそのものの改善では、改善目標を定めて変更の効果を評価します。決まった画面操作や転記を繰り返すRPAの典型的な対象とは異なります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、食品加工工場で、産業用ロボットを用いて冷凍食品を自動で製造する業務、という内容でした。食品の加工を産業用ロボットに任せるのは製造設備による自動化です。RPAのロボットはソフトウェアであり、主にアプリの操作などを代行します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、通信販売業で、膨大な顧客の購買データから顧客の購買行動に関する新たな法則を見つける業務、という内容でした。購買履歴から未知の傾向を見つけるのはデータ分析の仕事です。RPAは分析用データの収集や転記を助けられますが、新たな法則の発見が主目的ではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "交通費精算におけるデータ入力や伝票作成のような、ルールが決まった業務に特に適用が適しています。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ゲームソフトのベンダーが、ゲームソフトのプログラムを自動で改善する業務",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "従業員の交通費精算で、交通機関利用区間情報と領収書データから精算伝票を作成する業務",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "食品加工工場で、産業用ロボットを用いて冷凍食品を自動で製造する業務",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "通信販売業で、膨大な顧客の購買データから顧客の購買行動に関する新たな法則を見つける業務",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RPA",
+      "meaning": "原文の表記「RPA」",
+      "reading": "アールピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.10",
+        "q16.11",
+        "q16.12"
+      ],
+      "kind": "compare",
+      "title": "RPA が適用できる業務",
+      "rows": [
+        [
+          "ア",
+          "プログラムそのものの改善では、改善目標を定めて変更の効果を評価します"
+        ],
+        [
+          "ウ",
+          "食品の加工を産業用ロボットに任せるのは製造設備による自動化です"
+        ],
+        [
+          "エ",
+          "購買履歴から未知の傾向を見つけるのはデータ分析の仕事です"
+        ]
+      ],
+      "active": {
+        "q16.10": 0,
+        "q16.11": 1,
+        "q16.12": 2
+      }
+    }
+  ]
+}

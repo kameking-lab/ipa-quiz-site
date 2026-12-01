@@ -1,0 +1,266 @@
+{
+  "question_id": "ip-2024cbt-am-q66",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "PKI における CA (Certificate Authority) の役割に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インターネットと内部ネットワークの間にあって、内部ネットワーク上のコンピュータに代わってインターネットにアクセスする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "インターネットと内部ネットワークの間にあって、パケットフィルタリング機能などを用いてインターネットから内部ネットワークへの不正アクセスを防ぐ。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "利用者に指定されたドメイン名を基に IP アドレスとドメイン名の対応付けを行い、利用者を目的のサーバにアクセスさせる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の公開鍵に対する公開鍵証明書の発行や失効を行い、鍵の正当性を保証する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "PKIについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q66.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。ピーケーアイ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーケーアイにおけるシーエー 、Certificate Authority、 の役割に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q66.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、インターネットと内部ネットワークの間にあって、内部ネットワーク上のコンピュータに代わってインターネットにアクセスする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、インターネットと内部ネットワークの間にあって、パケットフィルタリング機能などを用いてインターネットから内部ネットワークへの不正アクセスを防ぐ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、利用者に指定されたドメイン名を基にアイピーアドレスとドメイン名の対応付けを行い、利用者を目的のサーバにアクセスさせる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、利用者の公開鍵に対する公開鍵証明書の発行や失効を行い、鍵の正当性を保証する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "PKIについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q66.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。利用者の公開鍵に対する公開鍵証明書の発行や失効を行い、鍵の正当性を保証する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者の公開鍵に対する公開鍵証明書の発行や失効を行い、鍵の正当性を保証する、という内容でした。認証局は、公開鍵とその持ち主を結び付ける証明書に署名して発行します。必要に応じて証明書を失効させる役割も担います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q66.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、内部ネットワーク上のコンピュータに代わってインターネットにアクセスする、という内容でした。内部の端末に代わって外部と通信するのはプロキシの役割です。認証局は通信を中継するのではなく、公開鍵の証明書を扱います。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q66.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、パケットフィルタリング機能などを用いてインターネットから内部ネットワークへの不正アクセスを防ぐ、という内容でした。通信の許可、拒否をルールに従って判断するのはファイアウォールです。公開鍵とその持ち主との結び付きを証明する認証局とは役割が異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q66.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、利用者を目的のサーバにアクセスさせる、という内容でした。ドメイン名に対応するIPアドレスなどを照会する仕組みはDNSです。この名前解決と、公開鍵証明書を発行する機能は別です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q66.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "これにより、通信相手の身元確認を可能にし、安全な通信を確立する重要な役割を担います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "内部ネットワーク上のコンピュータに代わってインターネットにアクセスする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "パケットフィルタリング機能などを用いてインターネットから内部ネットワークへの不正アクセスを防ぐ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者を目的のサーバにアクセスさせる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "利用者の公開鍵に対する公開鍵証明書の発行や失効を行い、鍵の正当性を保証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q66.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PKI",
+      "meaning": "原文の表記「PKI」",
+      "reading": "ピーケーアイ"
+    },
+    {
+      "literal": "CA",
+      "meaning": "原文の表記「CA」",
+      "reading": "シーエー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の表記「IP」",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q66.09",
+        "q66.10",
+        "q66.11",
+        "q66.12"
+      ],
+      "kind": "compare",
+      "title": "PKI",
+      "rows": [
+        [
+          "エ",
+          "認証局は、公開鍵とその持ち主を結び付ける証明書に署名して発行します"
+        ],
+        [
+          "ア",
+          "内部の端末に代わって外部と通信するのはプロキシの役割です"
+        ],
+        [
+          "イ",
+          "通信の許可・拒否をルールに従って判断するのはファイアウォールです"
+        ],
+        [
+          "ウ",
+          "ドメイン名に対応するIPアドレスなどを照会する仕組みはDNSです"
+        ]
+      ],
+      "active": {
+        "q66.09": 0,
+        "q66.10": 1,
+        "q66.11": 2,
+        "q66.12": 3
+      }
+    }
+  ]
+}

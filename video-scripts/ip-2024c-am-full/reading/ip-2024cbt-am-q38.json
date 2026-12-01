@@ -1,0 +1,270 @@
+{
+  "question_id": "ip-2024cbt-am-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2024r06_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるシステムの運用において、利用者との間でSLAを交わし、利用可能日を月曜日から金曜日,1日の利用可能時間を7時から22時まで、稼働率を98%以上で合意した。1週間の運用において、障害などでシステムの停止を許容できる時間は最大何時間か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.3"
+      },
+      {
+        "label_official": "イ",
+        "text": "1.5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1.8"
+      },
+      {
+        "label_official": "エ",
+        "text": "2.1"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるシステムの運用において、利用者との間でSLAを交わし、利用可能日を月曜日から金曜日,1日の利用可能時間を7時から22時まで、稼働率を98パーセント以上で合意した。1週間の運用において、障害などでシステムの停止を許容できる時間は最大何時間か。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q38.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、0.3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1.5。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、1.8。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、2.1。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "条件は、1日、7、22、98パーセント、1です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1.5、という内容でした。SLAの対象は、1日当たり22引く7イコール15時間の5日分で75時間です。停止を許されるのは最大2パーセントなので、75掛ける0.02イコール1.5時間です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q38.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、0.3、という内容でした。0.3時間は、1日分の15時間に停止許容率2パーセントを掛けた値です。設問は1週間なので、月曜日から金曜日までの5日分を使います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q38.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1.8、という内容でした。1.8時間は、対象時間を15時間ずつ6日分とした場合の値です。SLAで合意した利用可能日に土曜日は含まれていません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q38.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、2.1、という内容でした。2.1時間は、1日15時間を7日分として2パーセントを掛けた場合の値です。土日を除き、合意した月曜日から金曜日だけで計算します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q38.14",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "土日の時間や、合意した利用時間外の夜間を分母に含めません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.11"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "原文の表記「%」",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38.09",
+        "q38.10"
+      ],
+      "kind": "calc",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "1段階",
+          "合意した利用可能時間は1日15時間（22−7）で、月曜日から金曜日の5日間では75時間です"
+        ],
+        [
+          "2段階",
+          "したがって、許容停止時間は75×0.02＝1.5時間です"
+        ]
+      ],
+      "pinned_numbers": [
+        "1日",
+        "7",
+        "22",
+        "98%",
+        "1"
+      ],
+      "progressive": true
+    }
+  ]
+}
