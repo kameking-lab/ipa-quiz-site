@@ -1,0 +1,407 @@
+{
+  "question_id": "tohan-2024-kansai-gakka-q87",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R6tourokuhanbaisyashiken_kouhan.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R06touhankaitou.pdf"
+  },
+  "original": {
+    "prompt": "法第５０条に基づき、一般用医薬品及び要指導医薬品の直接の容器又は直接の被包に記載されていなければならない事項の正誤について、正しい組合せを選べ。ただし、厚生労働省令で定める表示の特例に関する規定は考慮しなくてよい。\n",
+    "conditions": [
+      "ａ 製造販売業者の氏名又は名称及び住所",
+      "ｂ 製造番号又は製造記号",
+      "ｃ 要指導医薬品については「要指導医薬品」の文字",
+      "ｄ 指定第二類医薬品にあっては、枠の中に「指定」の文字"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ正　ｂ正　ｃ正　ｄ誤"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ正　ｂ正　ｃ誤　ｄ正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ正　ｂ正　ｃ誤　ｄ誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ誤　ｂ誤　ｃ正　ｄ誤"
+      },
+      {
+        "label_official": "5",
+        "text": "ａ誤　ｂ正　ｃ誤　ｄ正"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "一般用医薬品等の直接の容器等の記載事項について、正しい組合せを選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q87.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問87。一般用医薬品等の直接の容器等の記載事項。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q87.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "法第50条に基づき、一般用医薬品及び要指導医薬品の直接の容器又は直接の被包に記載されていなければならない事項の正誤について、正しい組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q87.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、厚生労働省令で定める表示の特例に関する規定は考慮しなくてよい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q87.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー製造販売業者の氏名又は名称及び住所。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q87.05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー製造番号又は製造記号。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q87.06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー要指導医薬品については「要指導医薬品」の文字。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q87.07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー指定第二類医薬品にあっては、枠の中に「指定」の文字。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q87.08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー正ビー正シー正ディー誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q87.09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー正ビー正シー誤ディー正。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q87.10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー正ビー正シー誤ディー誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q87.11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー誤ビー誤シー正ディー誤。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q87.12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー誤ビー正シー誤ディー正。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q87.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一般用医薬品等の直接の容器等の記載事項について、正しい組合せを選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q87.14",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、エー正ビー正シー正ディー誤です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q87.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "一般用医薬品は、処方箋なしで購入できる薬です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q87.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー正ビー正シー正ディー誤」という内容でした。正しい組合せ。エーは正。製造販売業者の氏名または名称と住所は直接容器等に表示する。 ビーは正。製造番号または製造記号は直接容器等に表示する。 シーは正。要指導医薬品は『要指導医薬品』の文字を表示する。 ディーは誤。指定第二類は枠内に『2』を表示する。枠内に『指定』ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q87.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー正ビー正シー誤ディー正」という内容でした。誤った組合せ。合わない点、シーは正。要指導医薬品は『要指導医薬品』の文字を表示する。 ディーは誤。指定第二類は枠内に『2』を表示する。枠内に『指定』ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q87.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー正ビー正シー誤ディー誤」という内容でした。誤った組合せ。合わない点、シーは正。要指導医薬品は『要指導医薬品』の文字を表示する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q87.19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エー誤ビー誤シー正ディー誤」という内容でした。誤った組合せ。合わない点、エーは正。製造販売業者の氏名または名称と住所は直接容器等に表示する。 ビーは正。製造番号または製造記号は直接容器等に表示する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q87.20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エー誤ビー正シー誤ディー正」という内容でした。誤った組合せ。合わない点、エーは正。製造販売業者の氏名または名称と住所は直接容器等に表示する。 シーは正。要指導医薬品は『要指導医薬品』の文字を表示する。 ディーは誤。指定第二類は枠内に『2』を表示する。枠内に『指定』ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q87.21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "- エー、正、製造販売業者の氏名または名称と住所は直接容器等に表示する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q87.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q87.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q87.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q87.19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q87.20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q87.16",
+        "q87.17",
+        "q87.18",
+        "q87.19",
+        "q87.20"
+      ],
+      "kind": "compare",
+      "title": "一般用医薬品等の直接の容器等の記載事項",
+      "rows": [
+        [
+          "1番",
+          "正しい組合せ"
+        ],
+        [
+          "2番",
+          "誤った組合せ"
+        ],
+        [
+          "3番",
+          "誤った組合せ"
+        ],
+        [
+          "4番",
+          "誤った組合せ"
+        ],
+        [
+          "5番",
+          "誤った組合せ"
+        ]
+      ],
+      "active": {
+        "q87.16": 0,
+        "q87.17": 1,
+        "q87.18": 2,
+        "q87.19": 3,
+        "q87.20": 4
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "一般用医薬品等の直接の容器等の記載事項の出題時点の制度・数値の参照資料",
+      "source": "https://www.mhlw.go.jp/content/001477985.pdf"
+    }
+  ]
+}
