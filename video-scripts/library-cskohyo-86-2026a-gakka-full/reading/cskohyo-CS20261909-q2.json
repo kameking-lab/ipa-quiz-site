@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、ホです。",
+      "say": "正解は3番。防じんマスクのイと、排ガス処理装置のホが正しい組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "防じんマスクには規格と型式検定の両方が必要で、弗化水素の排ガス処理装置は特化則の定期自主検査の対象となります。",
+      "say": "3番はイとホです。イは、フィルターと顔を覆う部分を持つ防じんマスクです。これには規格と、製品の型を審査する型式検定の両方が必要です。ホのフッ化水素の排ガス処理装置は、事業者が行う定期自主検査の対象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イは正しいが、ロの電動ファン付き保護具に付された一酸化炭素用条件は規制対象から除かれる。ニも示された条件での義務ではありません。",
+      "say": "1番には、一酸化炭素用の保護具を挙げたロと、全体換気を行うアーク溶接場の局所排気装置を挙げたニが含まれます。どちらも、記述どおりの組合せで義務づけられてはいません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イ、ホは適切でも、ロには一酸化炭素用という除外対象の条件が含まれるため、すべて正しい組合せにはならない。",
+      "say": "2番はイとホに加えてロを含みます。ロの一酸化炭素用の電動ファン付き保護具は、ここで問う規格と型式検定の対象から除かれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一酸化炭素用を規格、型式検定の対象とするロは誤りであり、イとホの適切な二つの組合せも欠けている。",
+      "say": "4番のロ、ハ、ニには、正しい防じんマスクと排ガス処理装置が両方とも入っていません。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ホの定期自主検査は正しいが、エックス線装置を定期自主検査の対象とするハの組合せは適切ではありません。",
+      "say": "5番はホに加えてハを挙げています。ハの工業用エックス線装置に、記述の定期自主検査を組み合わせる点が誤りです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -208,7 +208,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規格と型式検定の両方を要するイ、および年1回の定期自主検査を要する設備としてのホが適切です。",
+      "say": "機器を譲渡・設置するときの規格、型式の審査、使い始めてからの定期検査を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ニ",
-      "error_span": "イ　ロ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -226,8 +226,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ホ",
-      "error_span": "イ　ロ　ホ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -235,14 +235,14 @@
       "verdict": "correct",
       "judgement_span": "イ　ホ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ　ハ　ニ",
-      "error_span": "ロ　ハ　ニ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -250,8 +250,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハ　ホ",
-      "error_span": "ハ　ホ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -303,6 +303,34 @@
     {
       "claim": "規格と型式検定の両方を要するイ、および年1回の定期自主検査を要する設備としてのホが適切である。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "規格・型式検定・自主検査",
+      "rows": [
+        [
+          "イ 防じんマスク",
+          "規格と型式検定"
+        ],
+        [
+          "ホ 排ガス処理装置",
+          "定期自主検査"
+        ],
+        [
+          "ロ 一酸化炭素用保護具",
+          "記述の規格・型式検定から除外"
+        ]
+      ]
     }
   ]
 }

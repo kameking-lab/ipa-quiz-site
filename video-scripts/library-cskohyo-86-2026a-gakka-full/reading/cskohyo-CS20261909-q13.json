@@ -124,7 +124,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ロです。",
+      "say": "正解は5番。対象製品の輸入時に石綿の含有量を書面で確認し、書面を保存するロだけです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "対象製品を輸入する際の書面確認、保存義務を述べたロのみが正しく、届出期日や健康管理手帳の条件を挙げた他の記述とは区別する。",
+      "say": "5番のロは、石綿を一定量より多く含むおそれがある指定製品の輸入です。販売や営業上の使用を目的とする場合、輸入時に書面を受け取ります。石綿が重量の0.1パーセントを超えないことを書面で確認し、輸入日から3年間保存します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ロは該当するが、イの届出期限、ハの報告方法、ニの健康管理手帳の交付要件は、いずれも規定に合いません。",
+      "say": "1番はロにイ、ハ、ニを加えています。除去作業の届出、試験研究の報告、健康管理手帳には、記述とは異なる条件があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。届出の期限を作業開始日とするイ、報告を一律年1回とするハ、対象業務の経験年数だけで交付されるとするニは誤っている。",
+      "say": "2番のイは、吹付け石綿などを取り除く作業の届出を開始日までとしています。規定の計画届には、着工に先立つ期限があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。吹付け石綿作業の法令上の計画届には着手に先立った期限がある。また、ニの業務に関する手帳は10年の経験だけで交付されない。",
+      "say": "3番のニは、取扱い以外の作業を10年以上経験すれば手帳が交付されるという記述です。この場合は、経験年数だけでは交付が決まりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ロの輸入時の書面確認と保存は正しいが、試験研究のための石綿製造についてハが示した一律年1回という報告は規定に合いません。",
+      "say": "4番のハは、試験研究で石綿含有物を製造した数量を年1回報告するという記述です。試験研究のための許可と、ここで書かれた定期報告を混同しています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指定された石綿含有のおそれのある製品を輸入する場合、所定の書面で含有率を確認し、輸入日から3年間保存する。",
+      "say": "指定製品の輸入では、石綿の含有割合を書面で確認し、輸入日から3年間保存します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,15 +186,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ハ　ニ",
-      "error_span": "イ　ロ　ハ　ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ハ　ニ",
-      "error_span": "イ　ハ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ　ニ",
-      "error_span": "イ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -248,6 +248,34 @@
     {
       "claim": "指定された石綿含有のおそれのある製品を輸入する場合、所定の書面で含有率を確認し、輸入日から3年間保存する。",
       "source": "https://laws.e-gov.go.jp/law/417M60000100021?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "指定製品を輸入するときの確認",
+      "rows": [
+        [
+          "対象",
+          "販売・営業上の使用を目的とする指定製品"
+        ],
+        [
+          "輸入時",
+          "0.1%を超えないことを書面で確認"
+        ],
+        [
+          "書面",
+          "輸入日から3年間保存"
+        ]
+      ]
     }
   ]
 }

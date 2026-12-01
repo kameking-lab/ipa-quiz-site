@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ハ、ニです。",
+      "say": "正解は4番。鍛造の騒音を測るハと、炭酸ガスが停滞する坑内の濃度を測るニです。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "金属鍛造の騒音測定と、炭酸ガスが停滞する坑内の濃度測定について、測定項目とそれぞれの頻度が対応する。",
+      "say": "4番はハとニです。ハの金属鍛造は、ハンマーで金属を打って形を作る作業です。等価騒音レベルは、時間で変わる音をならした大きさです。これは6か月以内ごとに測ります。ニの炭酸ガスが停滞する坑内では、その濃度を1か月以内ごとに測ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イの石油ベンジンは、この払拭作業について測定義務が生じる第一種、第二種有機溶剤に当たりません。ロの測定間隔も1年ではありません。",
+      "say": "1番のイは、石油ベンジンで拭く作業です。石油ベンジンは第3種有機溶剤で、この作業は示された定期測定の対象ではありません。ロの鉛の測定間隔を1年とした点も誤りです。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ニは該当するが、イの払拭作業には設問どおりの測定義務がなく、ホでは放射性物質取扱作業室の測定事項が違う。",
+      "say": "2番は、正しいニにイとホを加えています。ホの放射性物質取扱作業室では、空気中の放射性物質の濃度を確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。等価騒音レベルを挙げたハは正しい。鉛濃度の測定を1年ごととするロと、放射性物質取扱作業室の測定事項を線量当量率とするホが誤りです。",
+      "say": "3番は、正しいハにロとホを加えています。鉛の空気中濃度と放射性物質の空気中濃度について、頻度や測る対象が表の記述と合いません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ハとニは正しいが、放射性物質取扱作業室では空気中の放射性物質濃度を測定するため、ホを加えると誤りになる。",
+      "say": "5番はハとニに、放射性物質を扱う作業室で線量当量率を測るとしたホまで加えています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -205,7 +205,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動力ハンマーを用いる屋内の金属鍛造では等価騒音レベルを6か月以内ごとに、該当坑内では炭酸ガス濃度を1か月以内ごとに測定する。",
+      "say": "作業環境測定は、作業場所だけでなく、何をどの間隔で測るかの組合せを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ",
-      "error_span": "イ　ロ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -223,15 +223,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ニ　ホ",
-      "error_span": "イ　ニ　ホ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ　ハ　ホ",
-      "error_span": "ロ　ハ　ホ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -240,14 +240,14 @@
       "verdict": "correct",
       "judgement_span": "ハ　ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハ　ニ　ホ",
-      "error_span": "ハ　ニ　ホ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -289,6 +289,34 @@
     {
       "claim": "動力ハンマーを用いる屋内の金属鍛造では等価騒音レベルを6か月以内ごとに、該当坑内では炭酸ガス濃度を1か月以内ごとに測定する。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000041?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "作業場ごとの測定事項",
+      "rows": [
+        [
+          "ハ 金属鍛造",
+          "等価騒音レベル・6か月以内ごと"
+        ],
+        [
+          "ニ 炭酸ガスが停滞する坑内",
+          "炭酸ガス濃度・1か月以内ごと"
+        ],
+        [
+          "ホ 放射性物質取扱作業室",
+          "空気中の放射性物質の濃度"
+        ]
+      ]
     }
   ]
 }

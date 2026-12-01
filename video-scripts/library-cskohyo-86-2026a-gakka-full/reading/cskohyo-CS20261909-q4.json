@@ -123,7 +123,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、ハです。",
+      "say": "正解は3番。人事権限を持つ者の実施事務を禁じるイと、申出に応じて面接指導を行うハです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直接の人事権がある者は実施事務に従事できず、面接指導が必要とされた高ストレス者の申出には事業者が応じる。",
+      "say": "3番はイとハです。イのように解雇などの権限がある人を事務から外すのは、検査を受ける人の情報を守るためです。ハは心の負担が高く、医師等が面接を必要と認めた場合です。本人が希望を申し出ると、事業者は医師の面接指導を行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イとハは正しいが、ロの結果通知は検査を実施した医師等から本人に行い、事業者への提供には原則として本人の同意が必要です。",
+      "say": "1番はロも含めています。ロは事業者が検査結果を入手して本人に通知する流れですが、実施した医師等から本人に直接通知します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イは正しいが、事業者を介する結果通知と検査実施直後の報告は規則どおりでなく、申出に応じた面接指導のハも欠ける。",
+      "say": "2番はイにロとニを加えています。本人への直接通知と、監督署への定期報告を取り違えています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。事業者を介する結果通知は検査の秘密保持に反する。ニの報告も検査後直ちにという取扱いではなく、定期に行う。",
+      "say": "4番のロとニは、通知する人と報告の時期をそれぞれ誤っています。事業者への個人の検査結果の提供は、原則として本人の同意が必要です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ハは正しいが、報告の時期に関するニが誤っている。また、直接の人事権限のある者を実施事務から除くイが欠ける。",
+      "say": "5番はハにニを加えています。ニの報告は検査の度に遅滞なく行うという規定ではなく、常時50人以上の事業場では1年以内ごとに1回です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実施事務から人事権限を持つ者を除くイと、高ストレス者の申出に応じ面接指導を行うハが正しいです。",
+      "say": "本人への結果通知、本人の申出に応じた面接、監督署への定期報告を別々に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ハ",
-      "error_span": "イ　ロ　ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ニ",
-      "error_span": "イ　ロ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -200,23 +200,23 @@
       "verdict": "correct",
       "judgement_span": "イ　ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ　ニ",
-      "error_span": "ロ　ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハ　ニ",
-      "error_span": "ハ　ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -240,6 +240,38 @@
     {
       "claim": "実施事務から人事権限を持つ者を除くイと、高ストレス者の申出に応じ面接指導を行うハが正しい。",
       "source": "https://laws.e-gov.go.jp/law/347AC0000000057?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "ストレスチェックの情報の流れ",
+      "rows": [
+        [
+          "人事権限がある者",
+          "実施事務に加われない"
+        ],
+        [
+          "検査結果",
+          "医師等から本人に通知"
+        ],
+        [
+          "面接指導",
+          "高ストレスで必要と認められ本人が申出"
+        ],
+        [
+          "所轄署長への報告",
+          "年1回の定期報告"
+        ]
+      ]
     }
   ]
 }

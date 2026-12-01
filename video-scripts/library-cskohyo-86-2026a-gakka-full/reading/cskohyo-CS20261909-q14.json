@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ロです。",
+      "say": "正解は5番。管理2または管理3で、じん肺に続発性気管支拡張症を合併した場合のロだけです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "管理2または3の者がじん肺と合併した続発性気管支拡張症にかかったと認められるときは療養の対象となります。",
+      "say": "5番はロだけです。じん肺は、粉じんを吸い込んで肺が傷む病気です。気管支拡張症は、空気の通り道が広がったままになる病気です。じん肺の区分が管理2か管理3で、この病気が合併したと認められれば、療養が必要とされます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。管理1まで健診を毎年とするイ、手持式機器での溶射を含めるハ、坑内作業場を対象とするニはいずれも規定と異なります。",
+      "say": "1番のイは管理1を年1回の健診に含め、ハは手持式の溶射機を特定粉じん作業に含めています。どちらも設問の条件には合いません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。管理1で常時粉じん作業に従事する労働者の定期健診は3年以内ごとです。ニの測定義務も示された坑内作業場には当てはまらない。",
+      "say": "2番のイで、常時粉じん作業をする管理1の人の定期健診は、1年以内ごとではなく3年以内ごとです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ロは適切だが、特定粉じん作業として指定される金属溶射箇所の規定から手持式溶射機を用いるものは除かれている。",
+      "say": "3番のハは手持式溶射機で金属を吹き付ける場所を挙げていますが、この作業は示された特定粉じん作業から除かれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ロは適切だが、粉じん障害防止規則の定期測定は所定の屋内作業場が対象で、ニが挙げる坑内作業場を含めていない。",
+      "say": "4番のニは坑内作業場に半年ごとの測定を求めていますが、設問の規定の定期測定は所定の屋内作業場に関するものです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管理2、管理3でじん肺に合併した続発性気管支拡張症が認められる場合、じん肺法上、療養を要する。",
+      "say": "じん肺で療養が必要かは、管理区分に加えて、法律で定める合併症があるかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -197,23 +197,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ　ハ　ニ",
-      "error_span": "イ　ハ　ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ニ",
-      "error_span": "イ　ニ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ　ニ",
-      "error_span": "ロ　ニ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -230,7 +230,7 @@
       "verdict": "correct",
       "judgement_span": "ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     }
   ],
@@ -258,6 +258,38 @@
     {
       "claim": "管理2・管理3でじん肺に合併した続発性気管支拡張症が認められる場合、じん肺法上、療養を要する。",
       "source": "https://laws.e-gov.go.jp/law/354M50002000018?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "じん肺と粉じん作業の判定",
+      "rows": [
+        [
+          "ロ 管理2・管理3",
+          "所定の合併症があれば療養"
+        ],
+        [
+          "イ 管理1の定期健診",
+          "常時粉じん作業なら3年以内ごと"
+        ],
+        [
+          "ハ 手持式溶射機",
+          "記述の特定粉じん作業から除外"
+        ],
+        [
+          "ニ 定期測定",
+          "規定の対象は所定の屋内作業場"
+        ]
+      ]
     }
   ]
 }

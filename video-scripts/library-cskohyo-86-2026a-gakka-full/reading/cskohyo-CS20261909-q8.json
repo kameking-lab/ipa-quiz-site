@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。イ、ロです。",
+      "say": "正解は1番。タンク内の蒸気対策を述べたイと、側方吸引型の制御風速を述べたロです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "タンク内の吹付けに必要な発散防止設備と、外付け側方吸引型に要求される制御風速0点5、メートル毎秒の両方が規則に合っている。",
+      "say": "1番はイとロです。イの第3種有機溶剤のタンク内での吹付けは、蒸気を閉じ込めるか、発生場所から換気します。ロは横から蒸気を吸い込む外付け式のフードです。必要な制御風速は、毎秒0.5メートルです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イ、ロは適切だが、タンク等の内部での第一種有機溶剤業務についてニが挙げる防毒マスク等は必要な保護具の要件に合いません。",
+      "say": "2番はイとロにニを加えています。タンク内で第1種有機溶剤を扱うニでは、設問の防毒マスクなどではなく、外から空気を送る送気マスクが必要です。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。イは正しいが、第三種溶剤でタンク外にも健診義務があるとするハ、および第一種溶剤の保護具を挙げたニは誤りです。",
+      "say": "3番はイにハとニを加えています。ハは、タンクの外で第3種を扱う場合まで所定の健康診断の対象とする点が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ロの側方吸引型フードの基準は正しい。ハの有機溶剤等健康診断の規定は、第三種溶剤を扱うタンク外作業には適用されない。",
+      "say": "4番のロは適切ですが、ハの健康診断は、示された第3種のタンク外作業には適用されません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ハは健診の対象範囲が広すぎる。ニは送気マスク等が必要な条件を満たさず、正しいイとロを含んでいない。",
+      "say": "5番はハとニです。健康診断の対象作業と呼吸用保護具の条件が、どちらも規則に合いません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タンク内の第三種溶剤の吹付けに関するイと、側方吸引型フードの制御風速を示すロが正しいです。",
+      "say": "有機溶剤の対策は、溶剤の種類と、タンクの内外で変わる設備や保護具の条件で判定します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,7 +209,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ　ロ　ニ",
-      "error_span": "イ　ロ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ　ハ　ニ",
-      "error_span": "イ　ハ　ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -225,16 +225,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ　ハ",
-      "error_span": "ロ　ハ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハ　ニ",
-      "error_span": "ハ　ニ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -269,6 +269,38 @@
     {
       "claim": "タンク内の第三種溶剤の吹付けに関するイと、側方吸引型フードの制御風速を示すロが正しい。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000036?occasion_date=20260401"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "有機溶剤と作業条件",
+      "rows": [
+        [
+          "イ 第3種をタンク内で吹付け",
+          "密閉または排気等の設備"
+        ],
+        [
+          "ロ 側方吸引型フード",
+          "制御風速0.5 m/s"
+        ],
+        [
+          "ハ 第3種をタンク外で使用",
+          "記述の健診の対象外"
+        ],
+        [
+          "ニ 第1種をタンク内で使用",
+          "送気マスクが必要"
+        ]
+      ]
     }
   ]
 }
