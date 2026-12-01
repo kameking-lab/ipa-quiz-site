@@ -1,0 +1,228 @@
+{
+  "question_id": "naiso-kosei2-2025-early-gakka-b-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図のうち、複合基礎を表すものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図イ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図ロ"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図ハ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図ニ"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "柱と基礎の組合せで、複合基礎を表すものはどれか。一つ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。柱と基礎の配置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "柱と基礎の立体図を四つ示しています。柱の本数と、どの基礎がどの柱を支えるかを比べます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "先ほど説明した図のうち、複合基礎を表すものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一本の柱の下に四角く広がる基礎があり、横に梁が伸びます。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。一本の柱の下に広がる基礎があり、梁が十字の方向に伸びます。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。二本の柱が、一つの細長い台形断面の基礎の上に並びます。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。柱と壁の下で、四角く広い底面が複数の部分をまとめて支えています。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "柱と基礎の組合せで、複合基礎を表すものはどれか。一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。二本の柱が、一つの細長い台形断面の基礎の上に並びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "2本の柱を一つの基礎でまとめて支える複合基礎です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。1本の柱を単独で支える独立基礎を示します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。基礎と基礎を梁でつないだ構成です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。広い底面で建物を支えるべた基礎を示します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一つの基礎に複数の柱が載る形が複合基礎です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "図イ",
+      "error_span": "図イ",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "図ロ",
+      "error_span": "図ロ",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "図ハ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "図ニ",
+      "error_span": "図ニ",
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "question_id": "naiso-kosei2-2025-early-gakka-b-015",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる数値として、正しいものはどれか。\n日本産業規格(JIS)によれば、鋼製天井下地材の19形のクリップの板厚は、( )mm以上とされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.0"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0.8"
+      },
+      {
+        "label_official": "ハ",
+        "text": "0.6"
+      },
+      {
+        "label_official": "ニ",
+        "text": "0.4"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "日本産業規格で、19形クリップの板厚は何ミリメートル以上か。正しいものを一つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。天井下地のクリップの板厚。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄アに当てはまる数値として、正しいものはどれか。日本産業規格によれば、鋼製天井下地材の19形のクリップの板厚は、空欄アの数値のミリメートル以上とされている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1.0ミリメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。0.8ミリメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。0.6ミリメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。0.4ミリメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格で、19形クリップの板厚は何ミリメートル以上か。正しいものを一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。0.6ミリメートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "19形クリップの板厚は0.6ミリメートル以上が公式正答です。野縁ジョイントの数値とは区別します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "19形クリップの板厚の下限は、野縁ジョイントの値と区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": "1.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": "0.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "0.6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "0.4",
+      "error_span": "0.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋めの同一語句",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "空欄アmm",
+      "meaning": "空欄の単位",
+      "reading": "空欄アの数値のミリメートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "長さの単位",
+      "reading": "ミリメートル"
+    }
+  ]
+}
