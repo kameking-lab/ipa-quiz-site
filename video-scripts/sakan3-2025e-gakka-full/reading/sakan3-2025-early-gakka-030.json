@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。3メートル以上の高所から物を落とすときは、危険を防ぐ措置が要ります。",
       "transform_codes": [
         "format",
         "label"
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "労働安全衛生規則では、3メートル以上の高所から物体を投下するときに、投下設備や監視などで労働者への危険を防ぐ措置を求めています。",
+      "say": "問題の基準は、高さ3メートル以上です。そこから物を落とすと、下にいる作業者に当たる危険があります。事業者には、投下設備を設けたり、監視人を置いたりして、作業者への危険を防ぐ措置が求められます。",
       "transform_codes": [
         "format"
       ],
@@ -102,7 +102,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": null,
-      "say": "高さがちょうど3メートルの場合も、措置が必要な範囲に含まれます。",
+      "say": "3メートルちょうども、投下で作業者への危険を防ぐ措置が必要な範囲に入ります。",
       "transform_codes": [
         "format"
       ],
@@ -122,7 +122,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "労働安全衛生法関係法令によれば、事業者は、3m以上の高所から物体を投下するときは、適当な投下設備を設け、監視人を置く等労働者の危険を防止するための措置を講じなければならないとされている。",
-      "error_span": "労働安全衛生法関係法令によれば、事業者は、3m以上の高所から物体を投下するときは、適当な投下設備を設け、監視人を置く等労働者の危険を防止するための措置を講じなければならないとされている。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -148,6 +148,27 @@
     {
       "claim": "労働安全衛生規則第536条（高所からの物体投下）",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "table",
+      "title": "高所からの投下と安全対策",
+      "rows": [
+        [
+          "高さの条件",
+          "3 m 以上"
+        ],
+        [
+          "措置の例",
+          "投下設備、監視人"
+        ]
+      ],
+      "caption": "3 m ちょうども対象"
     }
   ]
 }
