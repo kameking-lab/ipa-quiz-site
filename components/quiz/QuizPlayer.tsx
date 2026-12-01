@@ -77,6 +77,7 @@ interface Props {
   backLabel?: string;
   exam?: string;
   onNext: () => void;
+  onPrevious?: () => void;
   onFinish?: () => void;
   showPlanInstall?: boolean;
   onReviewed?: (id: string, correct: boolean) => void;
@@ -103,6 +104,7 @@ function ScoredQuizPlayer({
   backLabel = "モード選択に戻る",
   exam = "ap",
   onNext,
+  onPrevious,
   onFinish,
   showPlanInstall,
   onReviewed,
@@ -112,27 +114,19 @@ function ScoredQuizPlayer({
   const pet = usePetLearning();
   const router = useRouter();
   const history = React.useMemo(() => createHistoryStore(), []);
-  const [selected, setSelected] = React.useState<ChoiceKey | undefined>(undefined);
-  // 「二つとも答えなさい」形式で選択中の肢。規定数そろった時点で採点する。
-  const [picked, setPicked] = React.useState<ChoiceKey[]>([]);
-  const [numericSelected, setNumericSelected] = React.useState<string | undefined>(undefined);
-  const [orderedSelected, setOrderedSelected] = React.useState<ChoiceKey[] | undefined>(undefined);
-  const [nativeBResult, setNativeBResult] = React.useState<NativeBGrade | undefined>();
-  const [revealed, setRevealed] = React.useState(false);
   const questionId = question?.id;
-  const [attempt, setAttempt] = React.useState(() => ({ questionId, index }));
-  const finalizedAttempt = React.useRef<{ attempt: typeof attempt; correct: boolean } | null>(null);
-  if (attempt.questionId !== questionId || attempt.index !== index) {
-    // Reset before the next question commits, keeping session statistics alive.
-    setAttempt({ questionId, index });
-    setNativeBResult(undefined);
-    setSelected(undefined);
-    setPicked([]);
-    setNumericSelected(undefined);
-    setOrderedSelected(undefined);
-    setRevealed(false);
-  }
-  const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed);
+  const [answers, setAnswers] = React.useState<Record<string, {
+    selected?: ChoiceKey; picked?: ChoiceKey[]; numericSelected?: string;
+    orderedSelected?: ChoiceKey[]; nativeBResult?: NativeBGrade; revealed?: boolean;
+  }>>({});
+  const { selected, picked = [], numericSelected, orderedSelected, nativeBResult, revealed = false } = answers[questionId ?? ""] ?? {};
+  const updateAnswer = React.useCallback((patch: Partial<(typeof answers)[string]>) => {
+    if (questionId) setAnswers(previous => ({ ...previous, [questionId]: { ...previous[questionId], ...patch } }));
+  }, [questionId]);
+  // Keep the synchronous submission guard across visits, including events from
+  // the same render. Navigation itself never creates another learning attempt.
+  const finalizedAttempts = React.useRef(new Map<string, { correct: boolean; reviewed: boolean }>());
+  const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed, true);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const [preparedExplanationId, setPreparedExplanationId] = React.useState<string | null>(null);
   const [completed, setCompleted] = React.useState(false);
@@ -203,13 +197,24 @@ function ScoredQuizPlayer({
     question?.id ?? "",
   );
 
-  const goNext = React.useCallback(() => {
-    if (answerPending) return;
-    const finalized = finalizedAttempt.current;
-    if (onReviewed && question && finalized?.attempt === attempt) {
+  const leaveQuestion = React.useCallback(() => {
+    const finalized = question && finalizedAttempts.current.get(question.id);
+    if (onReviewed && question && finalized && !finalized.reviewed) {
+      finalizedAttempts.current.set(question.id, { ...finalized, reviewed: true });
       onReviewed(question.id, finalized.correct);
     }
     recordExplanation();
+  }, [onReviewed, question, recordExplanation]);
+
+  const goPrevious = React.useCallback(() => {
+    if (answerPending || index === 0 || !onPrevious) return;
+    leaveQuestion();
+    onPrevious();
+  }, [answerPending, index, onPrevious, leaveQuestion]);
+
+  const goNext = React.useCallback(() => {
+    if (answerPending) return;
+    leaveQuestion();
     if (index + 1 >= total) {
       onFinish?.();
       setCompleted(true);
@@ -217,14 +222,14 @@ function ScoredQuizPlayer({
       return;
     }
     onNext();
-  }, [answerPending, attempt, index, total, onNext, onFinish, onReviewed, question, recordExplanation]);
+  }, [answerPending, index, total, onNext, onFinish, leaveQuestion]);
 
   const commitAnswer = React.useCallback(
     (selection: string, correct: boolean, petAnswer: Extract<PetLearningSubmission, { source: "question" }>["answer"], nativeBResult?: NativeBGrade) => {
-      if (!question || answerPending || finalizedAttempt.current?.attempt === attempt) return;
+      if (!question || answerPending || finalizedAttempts.current.has(question.id)) return;
       // Click, shortcut and form events can share the same ungraded render.
-      finalizedAttempt.current = { attempt, correct };
-      setRevealed(true);
+      finalizedAttempts.current.set(question.id, { correct, reviewed: false });
+      updateAnswer({ revealed: true });
       const now = Date.now();
       recordActivityAnswer(correct, now);
       posthogCapture("question_answered", {
@@ -270,45 +275,45 @@ function ScoredQuizPlayer({
         setBurst({ level, nonce: Date.now() });
       }
     },
-    [question, answerPending, attempt, history, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
+    [question, answerPending, updateAnswer, history, combo, pendingAchievement, pet, recordActivityAnswer, recordMoment],
   );
 
   const onNativeBAnswer = React.useCallback((selections: NativeBSelections) => {
-    if (!question?.nativeB || question.type !== "native-b" || answerPending || finalizedAttempt.current?.attempt === attempt) return;
+    if (!question?.nativeB || question.type !== "native-b" || answerPending || finalizedAttempts.current.has(question.id)) return;
     const result = gradeNativeB(question.nativeB, selections);
-    setNativeBResult(result);
+    updateAnswer({ nativeBResult: result });
     const selectedSlots = Object.fromEntries(Object.entries(selections).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
     commitAnswer(serializeNativeBSelections(question.nativeB, selections), result.isCorrect, { kind: "native-b", selections: selectedSlots }, result);
-  }, [question, answerPending, attempt, commitAnswer]);
+  }, [question, answerPending, updateAnswer, commitAnswer]);
 
   const onSelect = React.useCallback(
     (key: ChoiceKey) => {
-      if (!question || answerPending || finalizedAttempt.current?.attempt === attempt || question.type === "ordering") return;
+      if (!question || answerPending || finalizedAttempts.current.has(question.id) || question.type === "ordering") return;
       const required = requiredSelectionCount(question);
       if (question.acceptedAnswerCombinations && !picked.includes(key) && picked.length >= required) return;
       if (required > 1) {
         const next = picked.includes(key) ? picked.filter((k) => k !== key) : [...picked, key];
-        setPicked(next);
+        updateAnswer({ picked: next });
         if (!question.acceptedAnswerCombinations && next.length === required) commitAnswer(formatSelection(next), isCompleteSelectionCorrect(question.answer, next, required, question.acceptedAnswerCombinations), { kind: "multiple-choice", selected: [...next] });
         return;
       }
-      setSelected(key);
+      updateAnswer({ selected: key });
       commitAnswer(key, isAcceptedAnswer(question.answer, key), { kind: "multiple-choice", selected: [key] });
     },
-    [question, answerPending, attempt, picked, commitAnswer],
+    [question, answerPending, updateAnswer, picked, commitAnswer],
   );
 
   const onNumericAnswer = React.useCallback((value: string) => {
-    if (question?.type !== "numeric" || answerPending || finalizedAttempt.current?.attempt === attempt) return;
-    setNumericSelected(value);
+    if (question?.type !== "numeric" || answerPending || finalizedAttempts.current.has(question.id)) return;
+    updateAnswer({ numericSelected: value });
     commitAnswer(value, isNumericAnswerCorrect(question, value), { kind: "numeric", value });
-  }, [question, answerPending, attempt, commitAnswer]);
+  }, [question, answerPending, updateAnswer, commitAnswer]);
 
   const onOrderingAnswer = React.useCallback((value: ChoiceKey[]) => {
-    if (question?.type !== "ordering" || answerPending || finalizedAttempt.current?.attempt === attempt) return;
-    setOrderedSelected(value);
+    if (question?.type !== "ordering" || answerPending || finalizedAttempts.current.has(question.id)) return;
+    updateAnswer({ orderedSelected: value });
     commitAnswer(value.join("→"), isOrderingAnswerCorrect(question, value), { kind: "ordering", selected: [...value] });
-  }, [question, answerPending, attempt, commitAnswer]);
+  }, [question, answerPending, updateAnswer, commitAnswer]);
 
   React.useLayoutEffect(() => {
     const handler = (e: KeyboardEvent) => {
@@ -353,24 +358,39 @@ function ScoredQuizPlayer({
     return () => window.removeEventListener("keydown", handler);
   }, [question, answerPending, revealed, onSelect, goNext, showKeyboardHelp]);
 
-  const touchStart = React.useRef<{ x: number; y: number } | null>(null);
+  const touchStart = React.useRef<{ x: number; y: number; at: number } | null>(null);
+  const suppressClickUntil = React.useRef(0);
   const onTouchStart = (e: React.TouchEvent) => {
-    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    touchStart.current = null;
+    if (e.touches.length !== 1 || (e.target instanceof Element && e.target.closest('button, a, input, select, textarea, summary, [role="radio"], [role="checkbox"], [contenteditable="true"]'))) return;
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY, at: Date.now() };
   };
   const onTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStart.current || !revealed) return;
-    const dx = e.changedTouches[0].clientX - touchStart.current.x;
-    const dy = e.changedTouches[0].clientY - touchStart.current.y;
-    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 2 && dx < 0) {
-      // Suppress the synthetic click the browser fires after touchend. Without
-      // it, a left-swipe that began on a choice both advances to the next
-      // question AND lets the simulated click land on the next question's
-      // (now-enabled) choice — selecting an answer the user never intended.
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || !e.changedTouches[0] || e.touches.length > 0 || Date.now() - start.at > 600 || window.getSelection()?.toString()) return;
+    const dx = e.changedTouches[0].clientX - start.x;
+    const dy = e.changedTouches[0].clientY - start.y;
+    if (Math.abs(dx) <= 60 || Math.abs(dy) > 30 || Math.abs(dx) <= Math.abs(dy) * 2) return;
+    if (dx < 0 && index + 1 < total && (onPrevious || revealed)) {
+      suppressClickUntil.current = Date.now() + 400;
       e.preventDefault();
       goNext();
+    } else if (dx > 0 && index > 0 && onPrevious) {
+      suppressClickUntil.current = Date.now() + 400;
+      e.preventDefault();
+      goPrevious();
     }
-    touchStart.current = null;
   };
+
+  const isLastQuestion = index + 1 >= total;
+  const nextLabel = isLastQuestion ? "結果を見る" : "次の問題へ";
+  const renderNavigation = (showNext: boolean) => onPrevious && (
+    <nav aria-label="問題の移動" className="sticky bottom-0 z-20 mx-auto flex w-full max-w-2xl gap-3 border-t border-border bg-card p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+      <Button variant="outline" className="min-h-12 flex-1" disabled={index === 0 || answerPending} onClick={goPrevious}>前の問題</Button>
+      {showNext && <Button variant="primary" className="min-h-12 flex-1" disabled={answerPending} onClick={goNext}>{isLastQuestion ? nextLabel : "次の問題"}</Button>}
+    </nav>
+  );
 
   if (total === 0) {
     return (
@@ -401,6 +421,7 @@ function ScoredQuizPlayer({
     return (
       <QuizCompleteScreen
         stats={stats}
+        unanswered={onPrevious ? Math.max(0, total - stats.answered) : undefined}
         showBatchScore={!!onFinish}
         showPlanInstall={showPlanInstall}
         elapsed={elapsed}
@@ -429,10 +450,12 @@ function ScoredQuizPlayer({
         {!answerPending && <DescriptiveAnswerCard
           key={question.id}
           question={question}
-          onReveal={setRevealed}
-          onNext={goNext}
-          nextLabel={index + 1 >= total ? "結果を見る" : "次の問題へ"}
+          defaultOpen={revealed}
+          onReveal={open => updateAnswer({ revealed: open })}
+          onNext={!onPrevious || revealed ? goNext : undefined}
+          nextLabel={nextLabel}
         />}
+        {renderNavigation(!revealed)}
       </main>
     );
   }
@@ -448,8 +471,9 @@ function ScoredQuizPlayer({
         </div>
         <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
           <Markdown>{question.explanation}</Markdown>
-          <Button onClick={goNext} className="min-h-11">{index + 1 >= total ? "結果を見る" : "次の問題へ"}</Button>
+          <Button onClick={goNext} className="min-h-11">{nextLabel}</Button>
         </section>
+        {renderNavigation(false)}
       </main>
     );
   }
@@ -530,7 +554,14 @@ function ScoredQuizPlayer({
         <main aria-label="問題と解説"
           className="min-w-0 w-full flex-1 px-3 pb-12 pt-3 sm:px-6"
           onTouchStart={onTouchStart}
+          onTouchMove={event => {
+            if (touchStart.current && (event.touches.length !== 1 || Math.abs(event.touches[0].clientY - touchStart.current.y) > 30)) touchStart.current = null;
+          }}
+          onTouchCancel={() => { touchStart.current = null; }}
           onTouchEnd={onTouchEnd}
+          onClickCapture={event => {
+            if (Date.now() < suppressClickUntil.current) { event.preventDefault(); event.stopPropagation(); }
+          }}
         >
           <div ref={questionStartRef} tabIndex={-1} className="relative mx-auto max-w-2xl scroll-mt-24 space-y-4 outline-none">
             <QuestionCard
@@ -551,11 +582,11 @@ function ScoredQuizPlayer({
               </p>
             )}
             {native ? (
-              <NativeBAnswerInput key={question.id} data={question.nativeB!} displayedImageUrls={question.imageUrls} disabled={revealed || answerPending} onAnswer={onNativeBAnswer} />
+              <NativeBAnswerInput initialValue={nativeBResult ? Object.fromEntries(nativeBResult.slotResults.map(slot => [slot.label, slot.selectedCandidateId ?? ""])) : undefined} key={question.id} data={question.nativeB!} displayedImageUrls={question.imageUrls} disabled={revealed || answerPending} onAnswer={onNativeBAnswer} />
             ) : ordering ? (
-              <OrderingAnswerInput key={question.id} question={question} disabled={revealed || answerPending} onAnswer={onOrderingAnswer} />
+              <OrderingAnswerInput initialValue={orderedSelected} key={question.id} question={question} disabled={revealed || answerPending} onAnswer={onOrderingAnswer} />
             ) : numeric ? (
-              <NumericAnswerInput key={question.id} unit={question.numericAnswer!.unit} specification={question.numericAnswer} disabled={revealed || answerPending} onAnswer={onNumericAnswer} />
+              <NumericAnswerInput initialValue={numericSelected} key={question.id} unit={question.numericAnswer!.unit} specification={question.numericAnswer} disabled={revealed || answerPending} onAnswer={onNumericAnswer} />
             ) : <div
               role={multiSelect ? "group" : "radiogroup"}
               aria-label={multiSelect ? `選択肢（${requiredSelections}つ選ぶ。数字キー1〜9・0・Enter/スペースで選択・解除）` : "選択肢（矢印キーで移動、数字キー1〜9・0・Enter/スペースで選択）"}
@@ -601,7 +632,7 @@ function ScoredQuizPlayer({
                   selected={selectionLabel}
                   isCorrect={isCorrect}
                   onNext={goNext}
-                  nextLabel={index + 1 >= total ? "結果を見る" : "次の問題へ"}
+                  nextLabel={nextLabel}
                 />
                 {revealed && <AnswerStudyShare moment={moment} id={question.id} path={questionPagePath(question)} title={questionShareTitle(question.question)} />}
                 <span ref={explanationEndRef} aria-hidden="true" className="block h-px" />
@@ -618,6 +649,8 @@ function ScoredQuizPlayer({
 
       </div>
 
+
+      {renderNavigation(!revealed)}
 
       {!quiet && burst && <FireworksBurst
         active
@@ -685,6 +718,7 @@ function KeyboardShortcutHelp({ onClose }: { onClose: () => void }) {
 
 export function QuizCompleteScreen({
   stats,
+  unanswered,
   elapsed,
   exam,
   mode,
@@ -695,6 +729,7 @@ export function QuizCompleteScreen({
   showPlanInstall = false,
 }: {
   stats: { answered: number; correct: number };
+  unanswered?: number;
   elapsed: number;
   exam: string;
   mode: string;
@@ -747,6 +782,8 @@ export function QuizCompleteScreen({
             <div className="text-xs text-zinc-500 dark:text-zinc-400">経過時間</div>
           </div>
         </div>
+
+        {unanswered !== undefined && unanswered > 0 && <p className="mb-4 text-center text-sm text-muted-foreground">未回答 {unanswered}問</p>}
 
         <Button variant="primary" onClick={onBack} className="w-full min-h-11 min-w-11 h-auto whitespace-normal py-2.5">
           <ArrowLeft className="h-4 w-4" /> {backLabel}

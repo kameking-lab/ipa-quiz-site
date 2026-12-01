@@ -1,13 +1,33 @@
-import {act,render,screen} from "@testing-library/react";
+import {act,render,renderHook,screen} from "@testing-library/react";
 import {afterEach,beforeEach,expect,it,vi} from "vitest";
 const m=vi.hoisted(()=>({authorize:vi.fn(),practice:vi.fn()}));
 vi.mock("@/mobile/shared/contracts",()=>({nativeClient:()=>true}));
 vi.mock("@/mobile/src/downloads",()=>({downloads:{authorize:m.authorize}}));
 vi.mock("@/lib/billing/guest-client",()=>({fetchPracticeQuestion:m.practice}));
 vi.mock("next/dynamic",()=>({default:()=>()=>null}));
-import {NativeQuestionGate} from "@/mobile/shared/NativeQuestionGate";
+import {NativeQuestionGate,useNativeQuestionGrant} from "@/mobile/shared/NativeQuestionGate";
 beforeEach(()=>{vi.resetAllMocks();vi.stubGlobal("location",{protocol:"capacitor:"});});
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();});
+it("reuses online mock grants on revisits but invalidates them after entitlement changes",async()=>{
+  vi.stubGlobal("location",{protocol:"https:"});
+  m.practice.mockResolvedValue({});
+  const hook=renderHook(({id})=>useNativeQuestionGrant(id,undefined,true),{initialProps:{id:"ip-1"}});
+  await act(async()=>{});
+  hook.rerender({id:"ip-2"});await act(async()=>{});
+  hook.rerender({id:"ip-1"});await act(async()=>{});
+  expect(m.practice.mock.calls.map(call=>call[0])).toEqual(["ip-1","ip-2"]);
+  await act(async()=>{window.dispatchEvent(new Event("mobile:entitlement-changed"));});
+  expect(m.practice.mock.calls.map(call=>call[0])).toEqual(["ip-1","ip-2","ip-1"]);
+});
+it("continues to authorize downloaded questions on every visit even in a mock session",async()=>{
+  m.authorize.mockResolvedValue({validatedUntil:Date.now()+60000});
+  const hook=renderHook(({id})=>useNativeQuestionGrant(id,undefined,true),{initialProps:{id:"ip-1"}});
+  await act(async()=>{});
+  hook.rerender({id:"ip-2"});await act(async()=>{});
+  hook.rerender({id:"ip-1"});await act(async()=>{});
+  expect(m.authorize).toHaveBeenCalledTimes(3);
+  expect(m.practice).not.toHaveBeenCalled();
+});
 it("removes an already visible offline question as soon as rights are revoked",async()=>{
   m.authorize.mockResolvedValueOnce({validatedUntil:Date.now()+60000});
   render(<NativeQuestionGate id="ip-1"><p>saved question content</p></NativeQuestionGate>);

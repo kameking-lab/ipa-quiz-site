@@ -61,6 +61,21 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const [purchaseSignIn, setPurchaseSignIn] = useState(false);
   const [manageWebPurchase, setManageWebPurchase] = useState(false);
   const [signingIn, setSigningIn] = useState<"" | "opening" | "finishing">("");
+  const signInReset = useRef<{ timer?: ReturnType<typeof setTimeout> } | null>(null);
+  useEffect(() => {
+    const reset: NonNullable<typeof signInReset.current> = {};
+    signInReset.current = reset;
+    return () => {
+      clearTimeout(reset.timer);
+      signInReset.current = null;
+    };
+  }, []);
+  const scheduleSignInReset = () => {
+    const reset = signInReset.current;
+    if (!reset) return;
+    clearTimeout(reset.timer);
+    reset.timer = setTimeout(() => setSigningIn(state => state === "opening" ? "" : state), 1500);
+  };
   const [purchasePending,setPurchasePending]=useState<PendingPurchaseStatus>(null);
   // Why the price could not be shown. Kept apart from `notice`, which every
   // later action clears, so the reason stays on screen until it is fixed.
@@ -268,7 +283,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (action === "buy") sendConversion("signin_viewed");
     await Preferences.set({key:INTENT_KEY,value:JSON.stringify({action,owner,createdAt:Date.now(),returnTo:purchaseReturn.current})});
     setSigningIn("opening");
-    try { await signIn(returnHere()); } finally { setTimeout(()=>setSigningIn(s=>s==="opening"?"":s),1500); }
+    try { await signIn(returnHere()); } finally { scheduleSignInReset(); }
     setNotice(action==="buy"?"ログインが終わると、そのまま購入画面に進みます。":"ログインが終わると、そのまま購入を復元します。");
   };
   const purchase = (expectedOwner?: string)=>void run(async()=>{
@@ -387,7 +402,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
     if (signingIn) return;
     setSigningIn("opening"); setNotice("");
     const login = switchAccount ? signIn(returnHere(), true) : beginLogin(SITE_ORIGIN);
-    void login.catch(error=>setNotice(error instanceof Error?error.message:"ログイン画面を開けませんでした。")).finally(()=>setTimeout(()=>setSigningIn(s=>s==="opening"?"":s),1500));
+    void login.catch(error=>setNotice(error instanceof Error?error.message:"ログイン画面を開けませんでした。")).finally(scheduleSignInReset);
   };
   if (!inSite) return null;
   const pill = "inline-flex min-h-11 shrink-0 items-center justify-center rounded-full border border-border bg-background px-3 text-sm font-medium text-foreground disabled:opacity-50";

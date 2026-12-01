@@ -76,7 +76,14 @@ describe("App Store promo", () => {
     expect(screen.queryByRole("link")).toBeNull();
   });
 
-  it("does not repeat the footer badge on the home page", () => {
+  it("keeps the footer badge on the PC home page", () => {
+    nav.pathname = "/";
+    render(<AppStorePromo hideOnHome />);
+    expect(screen.getByRole("link", { name: "過去問AIをApp Storeでダウンロード" })).toBeInTheDocument();
+  });
+
+  it("does not repeat the footer badge on the iPhone home page", () => {
+    vi.stubGlobal("navigator", { ...navigator, userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) Safari/605.1" });
     nav.pathname = "/";
     const { unmount } = render(<AppStorePromo hideOnHome />);
     expect(screen.queryByRole("link")).toBeNull();
