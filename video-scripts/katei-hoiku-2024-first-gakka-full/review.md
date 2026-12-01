@@ -1,4 +1,4 @@
-# katei-hoiku-2024f-gakka-full 台本の点検
+# katei-hoiku-2024-first-gakka-full 台本の点検
 
 台本段階の機械検査 **PASS**。台本 62 問、保留 16 問、解説スライド 61 問。
 
