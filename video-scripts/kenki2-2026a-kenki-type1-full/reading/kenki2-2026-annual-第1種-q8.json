@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。タイヤの空気圧が低すぎると、ショックバースト、衝撃による破裂、の原因となりやすいです。",
+      "say": "正解は3番。空気圧が低すぎるとショックバーストが起こりやすい、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ショックバーストは一般に空気圧が高すぎる場合に起こりやすい。低圧は屈曲や発熱等の損傷を招く。",
+      "say": "3番は「低い空気圧がショックバーストの原因になる」でした。ショックバーストは、岩などの衝撃でタイヤが破裂することです。この問題では、空気圧が高すぎる場合に結びつけます。低すぎる場合は、タイヤが大きく曲がって熱を持ちやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。低速と点検により岩盤から受ける衝撃損傷を抑える。",
+      "say": "1番は「き裂に注意して原則低速」でした。速度を抑えると、岩を越えるたびに車体にかかる衝撃を減らせます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ガードで石の侵入、かみ込みから足回りを保護する。",
+      "say": "2番の「下部に鋼板のガードを付ける」は、石が足回りに入り込み、帯や車輪の動きを妨げるのを防ぐためです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高圧で接地性が悪くなると空転や摩耗が増えることがあります。",
+      "say": "4番は「空気圧が高すぎると滑りや摩耗が増えることがある」でした。地面の凹凸にタイヤがなじみにくくなり、空転しやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空気圧は低すぎても高すぎても、タイヤの損傷につながります。",
+      "say": "岩場でのタイヤの損傷は、衝撃による破裂と、曲がり過ぎによる発熱を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "振動および衝撃による車体各部のき裂または破損に注意し、原則として低速で作業する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,15 +186,15 @@
       "verdict": "incorrect",
       "judgement_span": "足周りへの石のかみ込みを防止するために、トラックフレームの下部に鋼板製のガードを取り付ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "タイヤの空気圧が低すぎると、ショックバースト（衝撃による破裂）の原因となりやすい。",
-      "error_span": "タイヤの空気圧が低すぎると、ショックバースト（衝撃による破裂）の原因となりやすい。",
-      "reason_mode": "brief",
+      "judgement_span": "空気圧が低すぎると、ショックバースト（衝撃による破裂）の原因",
+      "error_span": "空気圧が低すぎると、ショックバースト（衝撃による破裂）の原因",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイヤの空気圧が高すぎると、掘削中にスリップが多くなり、タイヤの摩耗が早くなることがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -241,6 +241,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "タイヤ空気圧と損傷",
+      "rows": [
+        [
+          "低すぎる",
+          "たわみと発熱が増える"
+        ],
+        [
+          "高すぎる",
+          "衝撃による破裂や空転に注意"
+        ]
+      ],
+      "caption": "低圧と高圧で起きやすい損傷が違う"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。湿地での押土作業での後退時は、押土時のクローラの軌跡上を通るようにする。",
+      "say": "正解は1番。湿地で土を押したときと同じ跡を、後退時にも通るという記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "湿地では同じ軌跡の繰返しで沈下、こね返しが進むため、後退経路をずらす。",
+      "say": "1番は「湿地ではクローラの跡をたどって戻る」でした。クローラは地面に接する帯です。湿った地面の同じ所を繰り返し通ると、土がかき混ぜられ、わだちが深くなります。後退時は跡から少しずらします。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。安全な範囲で後退を速くし、空走時間を短くする。",
+      "say": "2番は「低速で押し、戻る時間を短くする」でした。土に力をかける押し作業と、荷のない戻りでは、必要な速さが違います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。交差するリッピングで割れ残りを減らす。",
+      "say": "3番は「一方向で割れ残ったら直角に爪を入れる」でした。地面に入れた溝を横から切ると、残った部分をほぐしやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。掘削の進行に合わせて法面を仕上げ、崩落を防ぎます。",
+      "say": "4番は「崩落に備えながら盤下げに合わせて法切りする」でした。盤下げは掘る面を低くすることです。掘り進むのに合わせ、斜面の形を整えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軟らかい地盤では、繰り返し走行による沈下にも注意します。",
+      "say": "湿地では同じ軌跡に重さを繰り返しかけると沈みやすくなるため、戻る位置をずらします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,9 +176,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "湿地での押土作業での後退時は、押土時のクローラの軌跡上を通るようにする。",
-      "error_span": "湿地での押土作業での後退時は、押土時のクローラの軌跡上を通るようにする。",
-      "reason_mode": "brief",
+      "judgement_span": "押土時のクローラの軌跡上を通る",
+      "error_span": "押土時のクローラの軌跡上を通る",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "押土作業は低速で押し、後退はできるだけ高速で行うことでサイクルタイムを短縮する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "一方向のリッピング作業では不十分な場合、軌跡が十文字となるように直角方向にもリッピング作業を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "法切り作業は、法面の崩壊や落石を防止する対策をとりながら掘削地盤の盤下げに合わせて行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "湿地での押土と後退",
+      "rows": [
+        [
+          "押す",
+          "土を運ぶ方向に進む"
+        ],
+        [
+          "戻る",
+          "押した跡から少しずらす"
+        ]
+      ],
+      "caption": "同じ位置に荷重をかけ続けない"
     }
   ]
 }

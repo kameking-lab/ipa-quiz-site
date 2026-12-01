@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。下部ローラは、終減速装置から伝達された動力でクローラを回転させるです。",
+      "say": "正解は4番。下部ローラがクローラを回す、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "クローラを駆動するのはスプロケットであり、下部ローラは機体荷重を支持する。",
+      "say": "クローラは、車輪の周りを回る帯です。4番は「下部ローラが動力で帯を回す」でした。帯を引くのは、歯がかみ合うスプロケットです。下部ローラは、地面側の帯の上で車体の重さを支えます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アイドラを前後に移動させてクローラ張力を調整する。",
+      "say": "1番は「前のアイドラを動かして帯の張りを調整する」でした。前端の従動輪を前後にずらすと、帯の張りが変わります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。車体と足回りの相対運動で衝撃を緩和する。",
+      "say": "2番は「イコライザバーで衝撃を和らげる」でした。車体と足回りの間で動けるので、片側が段差に乗っても衝撃を受け流せます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上部ローラは上側のクローラを支持する。",
+      "say": "3番は「上部ローラが帯の垂れ下がりを防ぐ」でした。上を通って戻ってくる帯は、上部ローラが下から支えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "足回りには動力を伝える部品と機体を支持する部品があります。",
+      "say": "帯を回す歯車と、帯や車体を支えるローラの役割を分けて覚えましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "フロントアイドラは、前後に動いてクローラの張りを調整する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "イコライザバーは、不整地走行や障害物の乗越え等による衝撃を緩和する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,15 +194,15 @@
       "verdict": "incorrect",
       "judgement_span": "上部ローラは、クローラの垂れ下がりを防止する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "下部ローラは、終減速装置から伝達された動力でクローラを回転させる。",
-      "error_span": "下部ローラは、終減速装置から伝達された動力でクローラを回転させる。",
-      "reason_mode": "brief",
+      "judgement_span": "下部ローラは、終減速装置から伝達された動力でクローラを回転させる",
+      "error_span": "下部ローラは、終減速装置から伝達された動力でクローラを回転させる",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -226,6 +226,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "クローラを動かす部品と支える部品",
+      "rows": [
+        [
+          "スプロケット",
+          "歯で帯を回す"
+        ],
+        [
+          "下部ローラ",
+          "車体を支える"
+        ],
+        [
+          "上部ローラ",
+          "戻ってくる帯を支える"
+        ],
+        [
+          "フロントアイドラ",
+          "帯の張りを調整"
+        ]
+      ],
+      "caption": "動力を伝えるのはスプロケット"
     }
   ]
 }

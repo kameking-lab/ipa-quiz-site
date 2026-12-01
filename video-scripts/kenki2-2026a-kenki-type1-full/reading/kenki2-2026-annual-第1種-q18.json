@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。土砂の積込みは、荷台に対して直角に入り、荷台の端から順に行う。",
+      "say": "正解は2番。ダンプの荷台の端から順に土を積む、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "荷台の中央を狙って均等に積み、端からの偏積みを避ける。",
+      "say": "2番は「荷台に直角に入り、端から順に積む」でした。注意する点は積む場所です。端に荷重がかたよると、車体の釣り合いが悪くなります。荷台の中央を狙い、全体に均等に積みます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。急制動、急な方向切換えは荷崩れや転倒を招く。",
+      "say": "1番は「積んで走るときに急ブレーキや急な方向切換えをしない」でした。急に止まったり向きを変えたりすると、積んだ土が動き、車体も不安定になります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。バケットと荷台の接触を避ける余裕が必要。",
+      "say": "3番は「ダンピングクリアランスに余裕を取る」でした。これは荷を落とすときのバケットと荷台のすき間です。十分に空けて接触を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。積込み中の操向は安定性を損なうため避ける。",
+      "say": "4番は「ハンドルで向きを変えながら積まない」でした。荷物を持ち上げた状態で車体の向きを変えると、安定性を保ちにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積荷を片側に寄せないことが、トラックの安定につながります。",
+      "say": "荷台には荷重が偏らないように積み、荷を落とす間は車体を安定させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,15 +178,15 @@
       "verdict": "incorrect",
       "judgement_span": "土砂を積んで走行するときは、急ブレーキや前後進の急激な切換えをしない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "土砂の積込みは、荷台に対して直角に入り、荷台の端から順に行う。",
-      "error_span": "土砂の積込みは、荷台に対して直角に入り、荷台の端から順に行う。",
-      "reason_mode": "brief",
+      "judgement_span": "荷台の端から順",
+      "error_span": "荷台の端から順",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダンピングクリアランスは、荷台に接触しないよう十分な余裕を確保する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ステアリングをしながらの積込みは、行ってはならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "ダンプの荷台へ積み込む",
+      "rows": [
+        [
+          "進入",
+          "荷台に直角に近づく"
+        ],
+        [
+          "位置",
+          "荷台とのすき間を確保"
+        ],
+        [
+          "積込み",
+          "中央を狙い全体に均等に積む"
+        ]
+      ],
+      "caption": "荷重の偏りと接触を防ぐ"
     }
   ]
 }

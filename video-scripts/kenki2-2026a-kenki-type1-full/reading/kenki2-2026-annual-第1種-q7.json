@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。通常作業で用いる常用ブレーキは、ディスクブレーキによる後輪制動が多く採用されている。",
+      "say": "正解は1番。常用ブレーキで後輪を制動する方式が多い、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "常用ブレーキは一般に四輪制動とする。後輪だけとする説明が不適切。",
+      "say": "常用ブレーキは、ふだん速度を落としたり止まったりするためのブレーキです。1番は「後輪だけをディスクで制動する方式が多い」でした。ホイールローダでは一般に4輪を制動します。前後の車輪で制動力を受け持ちます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大型機は油圧ポンプの圧力を制動に利用する。",
+      "say": "2番は「大型機はエンジンで回すポンプの油圧を使う」でした。重い機械を止めるための力を、ポンプで作った油の圧力から得ます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。中小型機ではマスタシリンダ等による比較的簡単な構成もある。",
+      "say": "3番は「中小型機にマスタシリンダ方式やリンク式がある」でした。前者はペダルの操作を油の圧力に変え、後者はつながった部品で力を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。圧力低下時に自動作動する方式で非常時の停止を確保する。",
+      "say": "4番の「油圧が低下すると自動で非常ブレーキがかかる」は、通常のブレーキ系統に異常が起きたときに停止させる仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブレーキは作業中の制動と、駐車中に機体を保持する場合とで役割が違います。",
+      "say": "ふだん使うブレーキの制動範囲と、圧力低下で働く非常ブレーキを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,9 +176,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "通常作業で用いる常用ブレーキは、ディスクブレーキによる後輪制動が多く採用されている。",
-      "error_span": "通常作業で用いる常用ブレーキは、ディスクブレーキによる後輪制動が多く採用されている。",
-      "reason_mode": "brief",
+      "judgement_span": "後輪制動",
+      "error_span": "後輪制動",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "大型機の常用ブレーキは、エンジン駆動による油圧ポンプからの油圧により制動力を得ている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブレーキ系統の油圧が低下した場合に自動的に作動する非常ブレーキを備えたものがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ブレーキの用途",
+      "rows": [
+        [
+          "常用・大型",
+          "ポンプの油圧を利用"
+        ],
+        [
+          "常用・中小型",
+          "マスタシリンダ方式やリンク式"
+        ],
+        [
+          "非常",
+          "油圧低下で自動作動する機種もある"
+        ]
+      ],
+      "caption": "常用ブレーキは一般に4輪制動"
     }
   ]
 }

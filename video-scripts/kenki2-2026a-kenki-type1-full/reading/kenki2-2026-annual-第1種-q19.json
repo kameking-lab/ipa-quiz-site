@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。運搬は、バケットを山積み状態にして低速で走行して行う。",
+      "say": "正解は4番。バケットを山積みにして運ぶ、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "運搬は平積みとし、山積みによるこぼれや不安定化を避ける。",
+      "say": "4番は「山積みのバケットで低速走行する」でした。速度を落としても、土や岩が容器の縁より上にあれば、揺れたときにこぼれやすくなります。運ぶときは縁から盛り上げず、平積みにします。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ローダ単独で掘削、運搬、荷下ろしを行う方式。",
+      "say": "1番は「ホイールローダだけで掘る、運ぶ、下ろす」でした。機械を持ち替えずに荷物を目的地まで運ぶのが、ロードアンドキャリ工法です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。こぼれやすい旋回を掘削場近くで済ませ、運搬路への散乱を減らす。",
+      "say": "2番は「旋回はできるだけ掘削場所の近くで行う」でした。曲がるときに荷が動きやすいので、運搬路に入る前に向きを整えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。戻り時に落石を除去し、タイヤ損傷を防ぎます。",
+      "say": "3番は「こぼれた岩を戻るときにバケットで拾う」でした。タイヤの通る所に岩を残さないことで、損傷を防げます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ機械で土砂をすくい、運んで降ろす工法です。",
+      "say": "ローダだけで運ぶときは、平積みで荷こぼれを抑え、帰りに運搬路を整えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホイールローダだけで掘削から運搬、ダンプ作業までを行う工法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,15 +194,15 @@
       "verdict": "incorrect",
       "judgement_span": "運搬中にこぼれた岩石等は、掘削場所に戻るときにバケットでさらう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "運搬は、バケットを山積み状態にして低速で走行して行う。",
-      "error_span": "運搬は、バケットを山積み状態にして低速で走行して行う。",
-      "reason_mode": "brief",
+      "judgement_span": "バケットを山積み状態",
+      "error_span": "バケットを山積み状態",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "ロードアンドキャリ工法",
+      "rows": [
+        [
+          "掘削場所",
+          "すくい、近くで向きを整える"
+        ],
+        [
+          "運搬路",
+          "平積みで運ぶ"
+        ],
+        [
+          "戻り",
+          "こぼれた岩を取り除く"
+        ]
+      ],
+      "caption": "ホイールローダだけで掘削から荷下ろしまで"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。けん引力は、運転質量に関係なく、地面とクローラとの摩擦係数およびエンジン出力で決まるです。",
+      "say": "正解は4番。けん引力は運転質量に関係しない、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "けん引力には運転質量も影響する。摩擦限界は接地荷重に比例する。",
+      "say": "4番は「けん引力は運転質量に関係ない」でした。けん引力は、機械が引っ張る力です。地面を強く押すほど、滑り出すまでに使える摩擦力は大きくなります。そこで、機械の運転時の質量も影響します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。中心線付近の低い部分と地面の間隔を示します。",
+      "say": "1番の「中心線付近の最も低い部分までの高さ」は、地面とのすき間です。段差が車体の下に当たるかを考えるときの寸法です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。左右の履帯中心線間の距離をいう。",
+      "say": "2番の「左右のクローラの中心間」は、帯状の足回り2本の真ん中同士の間隔です。車体全体の外側の幅とは測る場所が違います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。荷重を左右の接地面積で除して接地圧を求めます。",
+      "say": "3番は「荷重を左右の接地面積の合計で割る」でした。同じ重さでも、地面に触れる面が広いほど、面積当たりの力は小さくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "けん引力を考えるときは、エンジンの出力と地面の摩擦の両方を見ます。",
+      "say": "けん引力の上限を考えるときは、エンジンの力に加えて足回りの滑りにくさも見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "最低地上高さは、車体の中心線付近の最も低い部分までの地表面からの高さである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "履帯（クローラ）中心距離は、左右のクローラの中心間の距離である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,15 +194,15 @@
       "verdict": "incorrect",
       "judgement_span": "接地圧は、運転質量に相当する荷重を左右のクローラの接地面積の合計で除した値である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "けん引力は、運転質量に関係なく、地面とクローラとの摩擦係数およびエンジン出力で決まる。",
-      "error_span": "けん引力は、運転質量に関係なく、地面とクローラとの摩擦係数およびエンジン出力で決まる。",
-      "reason_mode": "brief",
+      "judgement_span": "運転質量に関係なく",
+      "error_span": "運転質量に関係なく",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "車体寸法と性能の見方",
+      "rows": [
+        [
+          "最低地上高さ",
+          "地面から車体下部まで"
+        ],
+        [
+          "履帯中心距離",
+          "左右の帯の中心間"
+        ],
+        [
+          "接地圧",
+          "荷重 ÷ 左右の接地面積"
+        ],
+        [
+          "けん引力",
+          "地面を蹴って引っ張る力"
+        ]
+      ],
+      "caption": "けん引力は運転質量にも影響される"
     }
   ]
 }

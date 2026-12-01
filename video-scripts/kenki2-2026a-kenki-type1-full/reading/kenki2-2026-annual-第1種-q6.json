@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。終減速装置には、小さなスペースで大きな減速比が得られる傘歯車式が用いられている。",
+      "say": "正解は4番。終減速装置に傘歯車式を用いる、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "終減速には一般に遊星歯車式を用います。傘歯車式との混同。",
+      "say": "終減速は、車輪の手前で回転を遅くして回す力を増す仕組みです。4番は「狭い所で大きく減速できる傘歯車式」でした。この用途には一般に遊星歯車式を使います。中心の歯車を囲む小さな歯車で力を伝えるので、狭い所に収めやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ポンプで発生させた油圧をモータの回転へ変える。",
+      "say": "1番は「エンジンの力を油圧に変えてモータを回す」でした。油圧ポンプが油を送り、その油でモータを回して車輪に力を渡します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。差動を制限し、片輪空転時にも駆動力を確保する。",
+      "say": "2番は「片輪が滑るとき差動を制限する」でした。空回りする側と回転差を抑えると、接地している側にも力をかけられます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。屈折部でも角度変化に追従して動力を伝達する。",
+      "say": "3番の「車体が折れ曲がっても軸が動力を伝える」は、車体の中央で向きを変える方式の特徴です。軸の継ぎ目が角度の変化に対応します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "終減速装置は、駆動輪の近くでさらに回転速度を落とします。",
+      "say": "終減速は車輪直前の力を増す部分で、狭い所では遊星歯車式が使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハイドロスタティックトランスミッション（HST）方式は、エンジンの動力を油圧力に変換して油圧モータを駆動する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "ディファレンシャルロック装置は、片側のホイールがスリップしたときに左右の差動を制限してけん引力の低下を防ぐ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,15 +194,15 @@
       "verdict": "incorrect",
       "judgement_span": "アーティキュレート式のプロペラシャフトには、車体の屈折時の動力伝達に支障がない機構が備えられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "終減速装置には、小さなスペースで大きな減速比が得られる傘歯車式が用いられている。",
-      "error_span": "終減速装置には、小さなスペースで大きな減速比が得られる傘歯車式が用いられている。",
-      "reason_mode": "brief",
+      "judgement_span": "傘歯車式",
+      "error_span": "傘歯車式",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -241,6 +241,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "ホイールローダの動力伝達",
+      "rows": [
+        [
+          "HST",
+          "油圧でモータを回す"
+        ],
+        [
+          "差動ロック",
+          "左右の回転差を制限"
+        ],
+        [
+          "プロペラシャフト",
+          "車体が折れても動力を伝達"
+        ],
+        [
+          "終減速装置",
+          "遊星歯車で大きく減速"
+        ]
+      ],
+      "caption": "車輪の手前で回転を落として力を増す"
     }
   ]
 }

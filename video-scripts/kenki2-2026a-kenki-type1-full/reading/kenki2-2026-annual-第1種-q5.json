@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。前後の車軸には、旋回時の内外輪の回転差を調整するオシレーション機構を採用している。",
+      "say": "正解は2番。旋回時に内輪と外輪の回転差を調整するのはオシレーション機構だ、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "左右輪の回転差を調整するのは差動装置。オシレーションは車軸の上下揺動で接地を保ちます。",
+      "say": "曲がるとき、外側の車輪は内側より長い距離を進みます。2番は「その回転差をオシレーション機構で調整する」でした。回転差を受け持つのは差動装置です。オシレーションは車軸を上下に揺らし、凹凸でも車輪を地面につける仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。後部エンジンは積載時の前後バランスと前方視界に有利。",
+      "say": "1番は「重さの釣り合いと前の視界のためエンジンを後ろに置く」でした。前のバケットに積む荷物と釣り合いやすくなり、前も見やすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。油圧等の補助力で運転者の操舵負担を小さくする。",
+      "say": "3番は「パワーステアリングで操舵力を軽くする」でした。操舵力とは、進む向きを変えるのに必要な力です。油圧などで助けると、大きな車体でもハンドルを回しやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。左右の駆動速度差で旋回する方式です。",
+      "say": "4番の「片側の前輪と後輪を同じ帯のように駆動する」は、左右の車輪の速さに差をつけて向きを変える方式です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "旋回中の車輪の回転差と、凹凸に合わせた車軸の揺れを区別します。",
+      "say": "差動装置は車輪の回転差、オシレーションは道の凹凸に対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,15 +178,15 @@
       "verdict": "incorrect",
       "judgement_span": "エンジンは、車体の重量バランスと前方の視界確保のため、車体後部にあるものが多い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "前後の車軸には、旋回時の内外輪の回転差を調整するオシレーション機構を採用している。",
-      "error_span": "前後の車軸には、旋回時の内外輪の回転差を調整するオシレーション機構を採用している。",
-      "reason_mode": "brief",
+      "judgement_span": "内外輪の回転差を調整するオシレーション機構",
+      "error_span": "内外輪の回転差を調整するオシレーション機構",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "パワーステアリング装置は、不整地での使用や車体の質量の大きさから必要となる大きな操舵力を軽減する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "スキッドステア式のステアリング装置は、車体の左右それぞれの前輪と後輪をひとつのクローラのように駆動させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "回転差と車軸の上下動",
+      "rows": [
+        [
+          "差動装置",
+          "内輪と外輪の回転差を許す"
+        ],
+        [
+          "オシレーション",
+          "車軸が傾いて接地を保つ"
+        ]
+      ],
+      "caption": "曲がるときと段差を越えるときで役割が違う"
     }
   ]
 }

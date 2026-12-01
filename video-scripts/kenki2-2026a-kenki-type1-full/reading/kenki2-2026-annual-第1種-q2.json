@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。トルコンパワーシフト方式は、負荷変動の大きなリッパ作業等には適していない。",
+      "say": "正解は2番。トルコンパワーシフトはリッパ作業に適さない、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "トルコンは負荷変動に自動的に対応し、リッパ作業にも適する。",
+      "say": "リッパは、後ろの爪で硬い地面をほぐす装置です。2番は「負荷が大きく変わるリッパ作業に適さない」でした。トルコンは油の流れで動力を伝える装置です。爪にかかる抵抗が急に大きくなっても追従しやすい方式です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。機械的な直接伝達はトルコンの流体損失が少ない。",
+      "say": "1番は「直接伝達の方が効率がよい」でした。歯車などで直接伝えると、油を介して動力を伝えるときの損失がありません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直接伝達の効率と動力変速の操作性を兼ね備える。",
+      "say": "3番は「直接伝達とパワーシフトの長所を持つ」でした。機械で直接伝える効率に、動力を使って変速しやすい利点が加わります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。独立した油圧駆動系で左右クローラを制御する。",
+      "say": "4番は「油圧ポンプとモータが独立した2組」でした。左右の履帯、つまり帯状の足回りを、別々の油圧回路で駆動できます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動力伝達方式を見分けるには、伝達効率と負荷変動への対応を押さえます。",
+      "say": "地面の抵抗が急に変わる作業では、油を介するトルコンが変化に追従します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,15 +178,15 @@
       "verdict": "incorrect",
       "judgement_span": "ダイレクトドライブ方式は、トルコンパワーシフト方式よりも動力伝達効率がよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "トルコンパワーシフト方式は、負荷変動の大きなリッパ作業等には適していない。",
-      "error_span": "トルコンパワーシフト方式は、負荷変動の大きなリッパ作業等には適していない。",
-      "reason_mode": "brief",
+      "judgement_span": "負荷変動の大きなリッパ作業等には適していない",
+      "error_span": "負荷変動の大きなリッパ作業等には適していない",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイレクトパワーシフト方式は、ダイレクトドライブ方式とパワーシフト方式の両方のよさを兼ね備えている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハイドロスタティックトランスミッション（HST）方式は、独立した2組の油圧ポンプと油圧モータで構成されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -241,6 +241,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "動力を伝える4つの方式",
+      "rows": [
+        [
+          "ダイレクト",
+          "機械で直接伝える"
+        ],
+        [
+          "トルコン",
+          "油を介して負荷に追従"
+        ],
+        [
+          "ダイレクトパワーシフト",
+          "直接伝達と動力変速"
+        ],
+        [
+          "HST",
+          "左右を独立した油圧系で駆動"
+        ]
+      ],
+      "caption": "負荷の変化に対応しやすい方式を見分ける"
     }
   ]
 }

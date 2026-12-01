@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。一般に、押土距離を100から150メートル程度にすると作業能率がよくなるとされている。",
+      "say": "正解は2番。土を押す距離を100メートルから150メートルほどにすると能率がよい、という記述が不適切です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ブルドーザの経済的な押土距離は一般により短く、100から150メートルは長すぎる。",
+      "say": "2番は「100メートルから150メートルほどが能率的」でした。押土は、板を地面に近づけて土を押す作業です。距離が長くなるほど、進む時間も戻る時間も延びます。一般にブルドーザはもっと短い距離の押土に向きます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。凹凸で履帯の接地が悪化すると空転しやすい。",
+      "say": "1番は「凹凸や勾配の変化で滑り、押す速度が落ちる」でした。帯状の足回りが地面を十分に踏めないと、動力を進む力に変えにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。少量を長距離押す無駄を避け、次の土とまとめる。",
+      "say": "3番は「土が半分になったら戻って次の分とまとめる」でした。少ない土をそのまま長く押すより、まとめて運ぶと無駄な往復を減らせます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。適度な下り勾配では重力を押土に利用できます。",
+      "say": "4番は「20パーセントほどの下り勾配が効率的」でした。この条件では、重力が土を押す向きにも働きます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "押土距離が伸びると、往復にかかる時間も増えます。",
+      "say": "押土の能率は、進む時間、戻る時間、1回に運ぶ土の量で考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,15 +178,15 @@
       "verdict": "incorrect",
       "judgement_span": "掘削面に凹凸や勾配変化があるとスリップが発生し、押土速度が低下することがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "一般に、押土距離を100〜150m程度にすると作業能率がよくなるとされている。",
-      "error_span": "一般に、押土距離を100〜150m程度にすると作業能率がよくなるとされている。",
-      "reason_mode": "brief",
+      "judgement_span": "100〜150m程度",
+      "error_span": "100〜150m程度",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "押土中に土量が半減したときは、いったんその位置で引き返し、次の作業でまとめて押土する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "掘削は、20％程度の下り勾配を保って作業すると効率がよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -241,6 +241,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "押土の能率を左右する条件",
+      "rows": [
+        [
+          "距離が長い",
+          "押す時間と戻る時間が延びる"
+        ],
+        [
+          "途中で土が減る",
+          "次の分とまとめる"
+        ],
+        [
+          "下り勾配",
+          "重力を押す力に使える"
+        ]
+      ],
+      "caption": "100〜150 mを一般的な適距離とはしない"
     }
   ]
 }

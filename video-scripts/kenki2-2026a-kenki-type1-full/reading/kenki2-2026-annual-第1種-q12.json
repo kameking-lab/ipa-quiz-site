@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スロット押土法における掘削深さは、ブレード高さの2倍程度とする。",
+      "say": "正解は2番。スロット押土でブレードの高さの2倍ほど掘る、という記述が不適切です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "掘削深さをブレード高さの2倍とはしない。溝の側壁を利用しつつ過大な抵抗を避ける。",
+      "say": "2番は「溝の深さを板の高さの2倍ほどにする」でした。スロットは掘った溝です。ブルドーザの板で土を押し、溝の側壁で横へのこぼれを防ぎます。側壁を使うことと、板の2倍まで深くすることは別です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブレードをそろえて土砂の側方散逸を減らす方法。",
+      "say": "1番は「並列押土で複数の土工板を一列にそろえる」でした。板が横につながるように並ぶので、土が横から逃げにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。竹の根が張る範囲より深く掘り、根を取り残さない。",
+      "say": "3番は「竹の根が地表から30から40センチメートルほどまで張るので深く起こす」でした。根を取り残さないよう、根が張る深さまで考えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。レーキで根を引っ掛け、直接掘り起こす。",
+      "say": "4番の「樹木の根をレーキドーザで直接起こす」は、くしのような爪を根に掛けて持ち上げる方法です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スロット押土では、溝の側壁で土が横に逃げるのを抑えます。",
+      "say": "横へ逃げる土を防ぐために、並列押土は板を並べ、スロット押土は溝の壁を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,15 +178,15 @@
       "verdict": "incorrect",
       "judgement_span": "並列押土法は、複数台のブルドーザのブレードを一線にそろえて押土作業を行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "スロット押土法における掘削深さは、ブレード高さの2倍程度とする。",
-      "error_span": "スロット押土法における掘削深さは、ブレード高さの2倍程度とする。",
-      "reason_mode": "brief",
+      "judgement_span": "ブレード高さの2倍程度",
+      "error_span": "ブレード高さの2倍程度",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "竹の根の除根作業は、地表面から30〜40cm程度の深さまで根を張るので、深く掘り起こす。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "樹木の除根作業は、レーキドーザで直接根を起こす。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -236,6 +236,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "押土で土を横へ逃がさない方法",
+      "rows": [
+        [
+          "並列押土",
+          "複数の板を横にそろえる"
+        ],
+        [
+          "スロット押土",
+          "溝の中で土を押す"
+        ]
+      ],
+      "caption": "スロット押土では溝の側壁を使う"
     }
   ]
 }

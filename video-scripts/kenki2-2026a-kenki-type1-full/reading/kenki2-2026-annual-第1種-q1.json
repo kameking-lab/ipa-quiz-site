@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ユードーザは、鉄鉱石等の比重の大きなものを大量に処理する作業に適している。",
+      "say": "正解は4番。鉄鉱石のような重い材料にユードーザが向くという記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ユードーザは比較的軽い土砂等の大量押土に適しています。高比重の鉄鉱石用という説明が不適切。",
+      "say": "土工板は、車体の前で土を押す板です。4番は「比重の大きい鉄鉱石を大量に処理する」でした。ユードーザは板の左右が前に出ていて、土を抱え込めます。この形は、比較的軽い土をまとめて押すのに向きます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。チルトで刃先へ力を集中し、硬い地盤へ切り込める。",
+      "say": "1番の「硬い地盤をチルトで掘る」は、板を左右に傾ける使い方です。刃の片側に力を集めると、硬い地面にも切り込めます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ブレードを斜めにして土を横へ送れる。",
+      "say": "2番の「土砂を左右に寄せる」は、板を進行方向に対して斜めにする使い方です。押された土は板に沿って横に逃げます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。前後方向の集積ができ、方向転換の少ない作業に適しています。",
+      "say": "3番の「方向転換しにくい場所で集める」は、前後に土を寄せられる板の使い方です。車体の向きを変える場所が少なくて済みます。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "土工板は、土砂の性質や集め方に応じて使い分けます。",
+      "say": "板の傾きは切り込み、板の向きは横送り、左右の張り出しは土を抱えるのに役立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストレートドーザは、チルト動作による硬い地盤の掘削等に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "アングルドーザは、掘削した土砂を左側や右側に寄せる作業に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -192,15 +192,15 @@
       "verdict": "incorrect",
       "judgement_span": "トリミング（ツーウェイ）ドーザは、方向転換が困難な狭あい部での集積作業に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "Uドーザは、鉄鉱石等の比重の大きなものを大量に処理する作業に適している。",
-      "error_span": "Uドーザは、鉄鉱石等の比重の大きなものを大量に処理する作業に適している。",
-      "reason_mode": "brief",
+      "judgement_span": "鉄鉱石等の比重の大きなもの",
+      "error_span": "鉄鉱石等の比重の大きなもの",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -239,6 +239,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "土工板の形と使い道",
+      "rows": [
+        [
+          "ストレート",
+          "刃を傾けて切り込む"
+        ],
+        [
+          "アングル",
+          "板を斜めにして横へ送る"
+        ],
+        [
+          "トリミング",
+          "狭い場所で前後に集める"
+        ],
+        [
+          "Uドーザ",
+          "板の両端で土を抱える"
+        ]
+      ],
+      "caption": "比較的軽い土を抱えて押す"
     }
   ]
 }
