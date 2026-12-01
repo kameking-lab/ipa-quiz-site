@@ -1,0 +1,240 @@
+{
+  "question_id": "jidosha-2025-first-2-motorcycle-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20251005_2n.pdf#page=12",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20251005_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジン回転速度3,000min⁻¹、ピストンのストローク60mmの平均ピストン速度として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "10m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "18m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "23m/s"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "計算について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン回転速度毎分3000回転、ピストンのストローク60ミリメートルの平均ピストン速度として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。18メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23メートル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計算について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。6メートル毎秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、6メートル毎秒、という内容でした。ピストンは、燃焼ガスの力を受けて筒の中を往復する部品です。条件は、毎分3000回転、60ミリメートルです。ストロークはピストンが片道で動く距離です。60ミリメートルを0.06メートルに直します。クランクの1回転で、ピストンは往復して0.12メートル動きます。毎分3000回転は1秒に50回転です。0.12に50をかけて、毎秒6メートルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "ピストンはクランク1回転で往復するため、片道の距離の2倍を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "6m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10m/s",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "18m/s",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23m/s",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "min⁻¹",
+      "meaning": "数値の単位",
+      "reading": "毎分回転"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "数値の単位",
+      "reading": "メートル毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "計算の計算",
+      "pinned_numbers": [
+        "3,000 min⁻¹",
+        "60 mm"
+      ],
+      "rows": [
+        [
+          "条件",
+          "3,000 min⁻¹、60 mm"
+        ],
+        [
+          "式 1",
+          "2 × 0.06 = 0.12 m"
+        ],
+        [
+          "式 2",
+          "3,000 ÷ 60 = 50 回転/秒"
+        ],
+        [
+          "式 3",
+          "0.12 × 50 = 6 m/s"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
