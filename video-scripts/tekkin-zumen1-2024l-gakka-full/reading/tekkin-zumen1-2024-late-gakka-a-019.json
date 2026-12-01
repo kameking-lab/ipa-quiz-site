@@ -1,0 +1,172 @@
+{
+  "question_id": "tekkin-zumen1-2024-late-gakka-a-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48B49-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B48-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、異形棒鋼のSD345の降伏点又は耐力は、295～345N/mm²とされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "日本産業規格に照らして、この記述は正しいか、誤っているか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。異形棒鋼の降伏点と耐力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジスによれば、異形棒鋼のエスディー345の降伏点又は耐力は、295から345ニュートン毎平方ミリメートルとされている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格に照らして、この記述は正しいか、誤っているか。まるかばつを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "エスディー345の規定で、降伏点又は耐力の下限は345ニュートン毎平方ミリメートルです。問題文の295はこの鋼種の下限ではありません。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-8",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "異形棒鋼の規格では、鋼種ごとに降伏点または耐力の範囲が決まっています。",
+      "transform_codes": [],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "reading": "から",
+      "meaning": "範囲"
+    },
+    {
+      "literal": "5N",
+      "reading": "5ニュートン",
+      "meaning": "数値の単位"
+    },
+    {
+      "literal": "JIS",
+      "reading": "ジェイ・アイ・エス",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "SD",
+      "reading": "エス・ディー",
+      "meaning": "アルファベット表記"
+    },
+    {
+      "literal": "²",
+      "reading": "の2乗",
+      "meaning": "指数"
+    },
+    {
+      "literal": "/",
+      "reading": "、",
+      "meaning": "記号の読み"
+    },
+    {
+      "literal": "(",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    },
+    {
+      "literal": ")",
+      "reading": "、",
+      "meaning": "補足・括弧の区切り"
+    }
+  ]
+}
