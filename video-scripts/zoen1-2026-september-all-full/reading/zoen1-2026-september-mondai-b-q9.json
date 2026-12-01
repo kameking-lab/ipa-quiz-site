@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。二方落とし、1.2、15です。",
+      "say": "正解は1番。割石は二方落としで1.2倍以上、板石の厚さは15センチメートル未満です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "割石の控えは二方落としで、面の最小辺の1.2倍以上です。",
+      "say": "割石は二方落としで、控えは面の最小辺の1.2倍以上、板石の厚さは15センチメートル未満という組合せでした。控えは、石の表から裏へ向かう長さです。板石では薄さを確認し、幅も厚さの3倍以上かを見ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適当です。四方落とし、1.5倍以上は間知石の形状条件です。割石の条件ではなく、板石の厚さも20センチメートル未満ではありません。",
+      "say": "2番の四方落としと1.5倍は、間知石の条件です。板石の20センチメートル未満も、設問の規格と違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。板石の15センチメートル未満は適当ですが、割石の控えが違います。割石は二方落とし、1.2倍以上であり、四方落とし、1.5倍以上は間知石の条件です。",
+      "say": "3番の板石の厚さは合います。四方落としと1.5倍は、別の石材の条件です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。二方落とし、1.2倍以上は適当ですが、板石の厚さが違います。板石は15センチメートル未満であり、20センチメートル未満とする組合せは選べません。",
+      "say": "4番は割石の部分が合っています。板石の厚さは20でなく、15センチメートル未満です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "板石は厚さ15センチメートル未満かつ幅が厚さの3倍以上なので、二方落とし、1.2、15を組み合わせた1番が適当です。",
+      "say": "石材は正面の形だけでなく、裏側の奥行きや板の厚さでも区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "二方落とし 1.2 15",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -258,6 +258,28 @@
       "source": [
         "https://www.city.sakai.lg.jp/kurashi/doro/doboku/gijutsukanri/df_filename_kizyunsyo.files/R7bessatu.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "割石・間知石・板石の規格",
+      "caption": "控えは石の表から裏へ向かう長さ",
+      "rows": [
+        [
+          "割石",
+          "二方落とし。控えは正面の最小辺の1.2倍以上"
+        ],
+        [
+          "間知石",
+          "四方落とし。控えは1.5倍以上"
+        ],
+        [
+          "板石",
+          "厚さ15 cm未満。幅は厚さの3倍以上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

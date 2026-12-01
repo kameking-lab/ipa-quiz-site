@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。施工体制台帳は、工事現場の最寄りの営業所に備え置き、発注者から請求があれば閲覧に供しなければならない、という記述です。",
+      "say": "正解は3番。施工体制台帳を工事現場の最寄りの営業所に備えるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "施工体制台帳の備置き場所は工事現場であり、最寄りの営業所ではありません。",
+      "say": "施工体制台帳を現場の近くの営業所に置く内容でした。台帳は、誰が工事を受け持ち、どういう体制で施工するかを記録します。建設業法は、工事現場に備え置くことを求めています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適当です。台帳には作成建設業者の健康保険等の加入状況に加え、施工に当たる下請負人の加入状況も記載します。元請だけ又は一次下請だけの確認では足りません。",
+      "say": "1番は台帳に健康保険などの加入状況を記す内容でした。台帳を作る業者と、工事に関わるすべての下請負人について記載します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。適当です。公共工事を直接受注して下請契約を締結する場合、施工体制台帳は下請金額にかかわらず作成します。民間工事の金額要件を公共工事へそのまま当てはめることはできません。",
+      "say": "2番は公共工事を直接受けて下請契約を結ぶときの台帳でした。下請代金の額にかかわらず作成します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。適当です。作成建設業者が保存する完成図、発注者との打合せ記録、施工体系図は、工事目的物の引渡しから10年間が保存期間です。施工体制台帳の一部を添付する帳簿の原則5年間と混同しないようにします。",
+      "say": "4番は施工体系図などを引渡しから10年間保存する内容でした。現場の備付けと、引渡し後の保存は別の決まりです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "営業所で保存する帳簿、図書の制度と、施工中の台帳の備置きを区別します。",
+      "say": "施工体制台帳は、誰が工事を担当しているかをその場で確認できるよう、工事現場に備えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "施工体制台帳には，台帳の作成義務のある建設業者及び当該工事の施工にあたる全ての下請負人の健康保険等の加入状況を記載しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -177,15 +177,15 @@
       "verdict": "incorrect",
       "judgement_span": "発注者から直接，公共工事を受注した建設業者が，当該工事を施工するために下請契約を締結したときは，下請契約の請負代金の額にかかわらず，施工体制台帳を作成しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "施工体制台帳は，工事現場の最寄りの営業所に備え置き，発注者から請求があれば閲覧に供しなければならない。",
-      "error_span": "施工体制台帳は，工事現場の最寄りの営業所に備え置き，発注者から請求があれば閲覧に供しなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "工事現場の最寄りの営業所",
+      "error_span": "工事現場の最寄りの営業所",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,8 +193,30 @@
       "verdict": "incorrect",
       "judgement_span": "施工体制台帳を作成した建設業者は，完成図や発注者との打合せ記録簿とともに施工体系図を工事目的物の引渡しから 10 年間保存しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "施工体制台帳と施工体系図",
+      "caption": "備付けと保存期間の区分を確認",
+      "rows": [
+        [
+          "施工体制台帳",
+          "工事現場に備え置く"
+        ],
+        [
+          "公共工事の下請契約",
+          "下請代金の額にかかわらず台帳を作成"
+        ],
+        [
+          "施工体系図など",
+          "引渡しから10年間保存"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -207,7 +207,7 @@
         "choices[1]",
         "choices[3]"
       ],
-      "say": "正解は1番と3番です。1番。エゴノキ。3番。ハナミズキ。",
+      "say": "正解は1番と3番。ウメの後、サルスベリより前に咲く高木のエゴノキとハナミズキです。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
         "choices[1]",
         "choices[3]"
       ],
-      "say": "エゴノキとハナミズキはウメの後、夏のサルスベリより前に開花します。サツキツツジも花期はその間ですが低木であり、この高木植栽工に当てはめる樹木ではありません。",
+      "say": "エゴノキとハナミズキが、ウメの後でサルスベリより前に咲くという内容でした。ウメは早春、サルスベリは夏です。エゴノキとハナミズキは春から初夏に開花するので間に入り、どちらも高木として植えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -231,7 +231,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。キンモクセイは秋に咲き、夏に咲くサルスベリより後です。",
+      "say": "2番のキンモクセイは秋に咲きます。夏に咲くサルスベリの後です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -239,7 +239,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。サツキツツジの花期は条件に合いますが低木であり、問題の高木植栽工には該当しません。",
+      "say": "4番のサツキツツジは開花の時期は合いますが、丈の低い木です。設問は高木を選びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -250,7 +250,7 @@
         "choices[1]",
         "choices[3]"
       ],
-      "say": "キンモクセイは秋咲きです。",
+      "say": "花期が合うかを見たあと、その木が設問の高木植栽に使えるかも確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -261,7 +261,7 @@
       "verdict": "correct",
       "judgement_span": "エゴノキ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "キンモクセイ",
       "error_span": "キンモクセイ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "correct",
       "judgement_span": "ハナミズキ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
     {
@@ -285,7 +285,7 @@
       "verdict": "incorrect",
       "judgement_span": "サツキツツジ",
       "error_span": "サツキツツジ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
   ],
@@ -294,6 +294,32 @@
       "literal": "(A)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "空欄エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "高木植栽に使う花木の開花順",
+      "caption": "春から初夏の高木を選ぶ",
+      "rows": [
+        [
+          "早春",
+          "ウメ"
+        ],
+        [
+          "春〜初夏",
+          "ハナミズキ・エゴノキ"
+        ],
+        [
+          "夏",
+          "サルスベリ"
+        ],
+        [
+          "秋〜冬",
+          "サザンカ"
+        ]
+      ],
+      "after_segment": "reason-16"
     }
   ]
 }

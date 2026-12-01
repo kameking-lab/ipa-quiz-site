@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述イは正しい、記述ロは誤りです。",
+      "say": "正解は2番。もたれ式を説明したイは正しく、重力式を一般に10メートル以上としたロは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "もたれ式は安定した地山、切土部と堅固な基礎に適するため記述イは正です。重力式の一般的な適用高さは5メートル程度以下で、10メートル以上とする記述ロは誤です。",
+      "say": "イは安定した地山にもたせる内容、ロは重力式を10メートル以上に使う内容でした。擁壁は土が崩れないように支える壁です。もたれ式は背面と基礎の地盤が良い場所に向きます。重力式は壁の重さで土の力を受け止めるため、高くすると必要な壁が大きくなります。一般には5メートルくらいまでが目安です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述イは正ですが、記述ロは誤です。重力式を一般に10メートル以上で用いるという高さの説明が合っていません。",
+      "say": "1番は重力式が一般に10メートル以上だとするロも正とします。壁が高いと必要な自重も大きく、通常の目安と違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正誤が逆です。安定した地山、切土部と良好な基礎地盤に用いるもたれ式の説明は正しく、重力式の10メートル以上という説明は誤りです。",
+      "say": "3番はもたれ式を述べたイを誤りとします。背面の地山が比較的安定していることは、もたれ式の条件に合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述ロを誤とする点は正しいですが、記述イまで誤とする点が不適当です。もたれ式は比較的安定した地山、切土部で基礎が堅固な場合に適します。",
+      "say": "4番はどちらも誤りとしますが、基礎と背面が安定しているところにもたれ式を使うイは正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "正、誤の組合せを選びます。",
+      "say": "擁壁を選ぶときは、背面の地盤が安定しているかと、壁の高さを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,33 +167,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正 ／ 正",
-      "error_span": null,
-      "reason_mode": "detailed",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "正 ／ 誤",
-      "error_span": "正 ／ 誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤 ／ 正",
-      "error_span": null,
-      "reason_mode": "detailed",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤 ／ 誤",
-      "error_span": null,
-      "reason_mode": "detailed",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -210,6 +210,24 @@
       "source": [
         "https://www.cbr.mlit.go.jp/road/sekkeiyouryou/pdf/cb004_dokou_v201503.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "もたれ式擁壁と重力式擁壁",
+      "caption": "地盤の安定性と高さを確認",
+      "rows": [
+        [
+          "もたれ式",
+          "背面の地山と基礎が安定した場所"
+        ],
+        [
+          "重力式",
+          "自重で土を受ける。通常は高さ5 m程度まで"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

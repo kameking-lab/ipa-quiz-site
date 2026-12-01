@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。延段の施工手順は、中央部の石を据えてから、高さをそろえながら周辺部に向かって石を張り付けるです。",
+      "say": "正解は4番。延段を中央から周辺へ向かって張る、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "延段は外側の角石、耳石などで輪郭を定め、中央へ向かって石を納めます。",
+      "say": "延段で中央の石を先に据える内容でした。延段は石を連ねて張った庭の通路です。先に角や縁の石を据えると、通路の幅や高さが決まります。それに合わせて内側の石を納めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。飛石には二連打ち、千鳥打ちなどの配置があります。",
+      "say": "1番は飛石の二連打ちや千鳥打ちと、石の間隔の目安でした。足を運びやすいよう石を並べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。分岐点に据える大きめの石が踏分石です。",
+      "say": "2番は踏分石の説明でした。分かれ道にある大きめの石で、歩く方向を変えやすくします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。延段では目地幅をそろえ、四つ目地、八つ巻きを避けます。",
+      "say": "3番は延段の目地の幅をそろえ、石のすき間が十字などに集まる配置を避けるという内容でした。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "中央から周辺へ張るとする選択肢4は施工順序が逆です。",
+      "say": "延段を施工するときは、外側の石で輪郭と高さを決め、内側の石を納めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,9 +193,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "延段の施工手順は，中央部の石を据えてから，高さをそろえながら周辺部に向かって石を張り付ける。",
-      "error_span": "延段の施工手順は，中央部の石を据えてから，高さをそろえながら周辺部に向かって石を張り付ける。",
-      "reason_mode": "brief",
+      "judgement_span": "中央部の石を据えてから",
+      "error_span": "中央部の石を据えてから",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -209,6 +209,24 @@
       "literal": "~",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "延段を施工する順序",
+      "caption": "石をつなげた庭の通路の幅をそろえる",
+      "rows": [
+        [
+          "外側",
+          "角石や耳石で輪郭と高さを先に決める"
+        ],
+        [
+          "内側",
+          "決めた輪郭に合わせ石を納める"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

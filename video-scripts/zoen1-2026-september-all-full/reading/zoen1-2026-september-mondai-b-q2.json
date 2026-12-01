@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。10日です。",
+      "say": "正解は4番。必要な日数は、10日です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1台は30分で1サイクルなので、1時間に2サイクルです。積載量5立方メートルに2と作業効率0.9をかけると、1台は毎時9立方メートルを運べます。3台が1日6時間働くと162立方メートルなので、1500を162で割ると約9.26日です。",
+      "say": "10日という選択肢でした。土は1500立方メートルで、車は3台です。1台には5立方メートル積め、往復30分で、作業効率0.9、1日6時間です。1時間で2往復できます。5に2と0.9を掛けると、1台が1時間に運ぶ量は9立方メートルです。3台が6時間働くと、1日162です。1500を162で割ると約9.26日で、端数を切り上げて10日です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。7日間の運搬量は162かける7イコール1134立方メートルで、必要な1500立方メートルに足りません。",
+      "say": "1番の7日では、162掛ける7で1134立方メートルしか運べません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。8日間では162かける8イコール1296立方メートルとなり、必要量を運搬し終えられません。",
+      "say": "2番の8日では1日あたり162を8倍して1296立方メートルで、1500に届きません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。9日間では162かける9イコール1458立方メートルです。42立方メートルが残るため、約9.26日を9日に切り捨てることはできません。",
+      "say": "3番の9日では1458立方メートルで、まだ42立方メートル残ります。そのため、もう1日必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "1日未満の端数も作業日として数えるため、最低10日が必要です。",
+      "say": "端数の日が必要なら、残った量を運び終える日を数えて切り上げます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "10 日",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -233,6 +233,36 @@
       "source": [
         "https://www.rinya.maff.go.jp/j/sekou/gijutu/attach/pdf/bugakarisankou-58.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "土を運び終えるまでの日数",
+      "caption": "9日では42 m³残る",
+      "rows": [
+        [
+          "1台・1時間",
+          "5 × (60 ÷ 30) × 0.9 ＝ 9 m³"
+        ],
+        [
+          "3台・1日",
+          "9 × 3 × 6 ＝ 162 m³"
+        ],
+        [
+          "必要日数",
+          "1,500 ÷ 162 ≒ 9.26。切り上げて10日"
+        ]
+      ],
+      "pinned_numbers": [
+        "1,500 m³（ほぐした土）",
+        "3台・5 m³/台（車と積載量）",
+        "30分（1往復）",
+        "0.9（作業効率）",
+        "6時間/日（作業時間）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

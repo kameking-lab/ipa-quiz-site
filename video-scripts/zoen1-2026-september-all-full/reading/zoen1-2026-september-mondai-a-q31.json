@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。原価はいったん下がってから上がるです。",
+      "say": "正解は1番。工程と原価が谷の形で、原価を増やしたときの品質改善が次第に小さくなる組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "工程を早めると原価は一度低下し、過度な突貫施工では再び上がります。品質を良くすると工程は遅くなり、原価を増やすと品質の改善幅は次第に小さくなります。",
+      "say": "1番は工程と原価が谷の形で、品質と原価では改善の幅が小さくなっていく組合せでした。作業を少し早くすれば現場を維持する日数が減りますが、無理に急ぐと人や機械を追加し、費用が増えます。品質を高めるには手間と時間がかかります。原価を増やしたとき、最初は品質がよく上がり、次第に同じ追加額で得られる改善は小さくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。不適当です。左が原価の山型で、突貫施工で原価が再上昇する関係と逆です。右も原価が高くなるほど品質改善が加速する形で、一般的な逓減する改善幅を表していません。",
+      "say": "2番は工程と原価を山の形にしています。強く急ぐほど追加の人手などで原価が上がるので、一般的な関係は谷の形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。左のユー字型は適当ですが、中と右の曲線が不適当です。中は高品質側で工程の速さが急激に落ちる形、右は原価増加に対して品質改善が加速する形となり、図1番の一般的関係と異なります。",
+      "say": "3番は工程と原価に谷の形を示していますが、原価を増やすほど品質の改善が大きくなる曲線です。改善幅は次第に小さくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。右の品質、原価曲線は適当ですが、左が山型で工程、原価の関係が逆です。中も品質を高める際の一般的な工程曲線と異なるため、3図の組合せとして選べません。",
+      "say": "4番は品質の改善幅を小さく描く点は合いますが、工程と原価が山の形です。短くし過ぎた工程では原価が上がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "この3つの曲線がそろうのは図1番です。",
+      "say": "工程、原価、品質は、増やした分だけ同じ割合で変わるとは限りません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "図（1）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（2）",
       "error_span": "図（2）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（3）",
       "error_span": "図（3）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（4）",
       "error_span": "図（4）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "工程・原価・品質の関係",
+      "caption": "短工期と高品質には追加の費用がかかり得る",
+      "rows": [
+        [
+          "工程と原価",
+          "急がな過ぎても急ぎ過ぎても費用が増える"
+        ],
+        [
+          "品質と工程",
+          "品質を高めるため手間と時間が増える"
+        ],
+        [
+          "原価と品質",
+          "追加の支出による改善が次第に小さくなる"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

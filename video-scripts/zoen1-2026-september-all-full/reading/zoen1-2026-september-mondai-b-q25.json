@@ -135,7 +135,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は1番と2番と4番です。1番。運搬に際し、梢から下方へ、幹に近い内側の枝から外枝へという順序で、枝をまとめて縄で幹に引きつけて結びとめた。2番。植え穴は、根鉢が余裕をもって入る大きさとし、穴の底は土を細かく砕いて柔らかくし、中央をやや高く仕上げた。4番。埋め戻した後に、雨水や灌水を集めて浸透しやすくするため、鉢の外周に沿って浅い溝を掘って水鉢を切った。",
+      "say": "正解は1番と2番と4番。枝を縄でまとめ、根鉢に合う穴を用意し、埋め戻した後に水鉢を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "運搬時の枝の結束、根鉢に余裕を持たせた植え穴、水鉢の施工は適当です。",
+      "say": "1番は運ぶ前に枝をまとめ、2番は根鉢が入る植え穴を用意し、4番は水鉢を作る内容でした。枝を幹に寄せると運ぶ途中で折れにくくなります。根鉢は根の周りの土のかたまりです。それが余裕をもって入る穴に置きます。埋め戻した後の浅い水鉢には水が集まり、根の周りへしみ込みます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。肥料を根に直接触れさせると傷害につながるため、適当ではありません。",
+      "say": "3番は肥料を直接根に触れさせる内容でした。肥料が濃い状態で根に当たると、根を傷めるおそれがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "根に肥料を直接触れさせると傷害のおそれがあるため、3は適当ではありません。",
+      "say": "木を運ぶ間は枝と根を守り、植えた後は水が根に届くようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "運搬に際し，梢から下方へ，幹に近い内側の枝から外枝へという順序で，枝をまとめて縄で幹に引きつけて結びとめた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -192,15 +192,15 @@
       "verdict": "correct",
       "judgement_span": "植え穴は，根鉢が余裕をもって入る大きさとし，穴の底は土を細かく砕いて柔らかくし， 中央をやや高く仕上げた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "埋め戻す際に，養分を吸収しやすいように，根に直接触れるように肥料を施した。",
-      "error_span": "埋め戻す際に，養分を吸収しやすいように，根に直接触れるように肥料を施した。",
-      "reason_mode": "brief",
+      "judgement_span": "根に直接触れる",
+      "error_span": "根に直接触れる",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -208,8 +208,30 @@
       "verdict": "correct",
       "judgement_span": "埋め戻した後に，雨水や灌水を集めて浸透しやすくするため，鉢の外周に沿って浅い溝を掘って水鉢を切った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "シラカシの移植で枝と根を守る",
+      "caption": "根に水が届くように植える",
+      "rows": [
+        [
+          "運搬前",
+          "枝を幹に寄せて結ぶ"
+        ],
+        [
+          "植え付け",
+          "根鉢に余裕を持たせた穴に置く"
+        ],
+        [
+          "埋戻し後",
+          "周りに浅い水鉢を作る"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

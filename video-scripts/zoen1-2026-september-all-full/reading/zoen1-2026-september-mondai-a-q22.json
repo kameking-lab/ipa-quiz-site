@@ -120,7 +120,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。普通ポルトランドセメントを用いたコンクリートの養生に当たり、日平均気温が、10度、以上、15度、未満の日が続いたので、湿潤養生期間を5日としたです。",
+      "say": "正解は3番。日平均気温が10度以上15度未満のとき、普通ポルトランドセメントの湿潤養生を5日とした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "普通ポルトランドセメントの湿潤養生は、日平均気温が10度以上15度未満なら7日が目安です。",
+      "say": "日平均気温が10度以上15度未満で、普通ポルトランドセメントを湿った状態に5日保つという内容でした。セメントは水と反応して固まります。気温が低いと強度が出るまで時間がかかるので、この区分では7日が目安です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。所要の施工性を確保しつつ単位水量を抑える考え方です。",
+      "say": "1番は平均が4度以下になる見込みなので水の量を減らす内容でした。作業に必要な扱いやすさを保ちつつ、水を少なくします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。層を分けて打ち込み、棒状バイブレータで締め固める施工です。",
+      "say": "2番は1層を45センチメートルにして棒状の機械で振動を与える内容でした。厚くし過ぎず、各層の空気を抜いて締め固めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。初期に生じたひび割れを、硬化前にタンピングで修復する記述です。",
+      "say": "4番は固まり始める前のひびを、こてでたたいて修復する内容でした。この作業をタンピングと呼びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "5日で終える選択肢3は期間が短く、不適当です。",
+      "say": "湿潤養生の日数はセメントの種類と日平均気温で選び、設問の条件では7日が目安です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,9 +187,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "普通ポルトランドセメントを用いたコンクリートの養生に当たり，日平均気温が 10 ℃ 以上 15 ℃ 未満の日が続いたので，湿潤養生期間を5 日とした。",
-      "error_span": "普通ポルトランドセメントを用いたコンクリートの養生に当たり，日平均気温が 10 ℃ 以上 15 ℃ 未満の日が続いたので，湿潤養生期間を5 日とした。",
-      "reason_mode": "brief",
+      "judgement_span": "湿潤養生期間を5 日",
+      "error_span": "湿潤養生期間を5 日",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -219,6 +219,24 @@
       "source": [
         "https://www.mlit.go.jp/tec/r08dobokukoujikyoutsuusiyousyo/honbun01_syo03_setsu06.html"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "普通ポルトランドセメントの湿潤養生",
+      "caption": "日平均気温の区分で日数を選ぶ",
+      "rows": [
+        [
+          "日平均気温",
+          "10 ℃以上15 ℃未満"
+        ],
+        [
+          "湿潤養生",
+          "7日が目安"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

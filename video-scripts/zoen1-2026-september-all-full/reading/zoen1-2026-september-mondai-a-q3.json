@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。土壌水のうち、植物が吸収可能な有効水には、土壌中の孔隙を移動する重力水と、土壌粒子表面に吸着している吸湿水がある、という記述です。",
+      "say": "正解は2番。重力水と吸湿水を植物が使える有効水とする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "植物が利用しやすい土壌水は主に毛管水です。",
+      "say": "重力で落ちていく水と、土の粒に強くつく水を有効水とする記述でした。重力水は下へ抜けやすく、吸湿水は粒に強くついて根が取りにくいです。細いすき間にとどまる毛管水が、根に利用されやすい水です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。三相分布は固相、液相、気相の容積割合で、保水、通気と根の生育に関係します。",
+      "say": "1番は土を、粒と水と空気の体積で分ける内容でした。水で全部のすき間が埋まると、根に空気が届きにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。酸性土壌ではアルミニウムによるリン酸の固定が起こり、リン酸を利用しにくくなります。",
+      "say": "3番は酸性の土でリン酸が不足しやすい内容でした。溶け出したアルミニウムと結び付くと、根が利用しにくい形になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。土壌ピーエイチは化学性の基本項目で、多くの植物は中性から微酸性の土壌で生育しやすくなります。",
+      "say": "4番のピーエイチは酸性かアルカリ性かを表します。多くの植物は中性から弱い酸性の土で育ちやすいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "重力水は排水されやすく、吸湿水は土壌粒子に強く保持されるため、両者を有効水とする選択肢2が不適当です。",
+      "say": "根がよく利用できるのは、土の細いすき間に保たれた毛管水です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,9 +173,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "土壌水のうち，植物が吸収可能な有効水には，土壌中の孔隙を移動する重力水と， 土壌粒子表面に吸着している吸湿水がある。",
-      "error_span": "土壌水のうち，植物が吸収可能な有効水には，土壌中の孔隙を移動する重力水と， 土壌粒子表面に吸着している吸湿水がある。",
-      "reason_mode": "brief",
+      "judgement_span": "重力水",
+      "error_span": "重力水",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "土壌の pH は，土壌の化学性を特徴づける基本的な項目であり，一般に中性ないし微酸性であれば植物の生育に適している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -200,6 +200,28 @@
       "literal": "pH",
       "meaning": "英字・式・略語の読み",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "土の中の水と植物の吸収",
+      "caption": "根が水を取れるかで区別",
+      "rows": [
+        [
+          "重力水",
+          "重力で下へ流れやすい"
+        ],
+        [
+          "毛管水",
+          "細いすき間に残り根が利用しやすい"
+        ],
+        [
+          "吸湿水",
+          "粒の表面に強く付き取りにくい"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

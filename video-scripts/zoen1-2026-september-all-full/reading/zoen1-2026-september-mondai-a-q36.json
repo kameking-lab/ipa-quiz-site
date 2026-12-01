@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2日です。",
+      "say": "正解は2番。全体の工期は、11日から9日になり、2日短縮されます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "短縮前の最長経路は、ビー、ディー、ダミー、エフ、エイチの順で、3足す2足す0足す2足す4で11日です。短縮後はこの経路が8日になります。一方、ビー、ダミー、イー、アイの順の経路は、3足す0足す3足す3で9日のままで、これが最長です。",
+      "say": "2日短くなるという選択肢でした。条件は、エーを2日、ディーを1日、エイチを2日縮めます。初めの最長経路は、ビーの3日、ディーの2日、順番だけを表すダミーの0日、エフの2日、エイチの4日で、合計11日です。ディーとエイチを短くすると、この経路は8日です。一方、ビー、ダミー、イー、アイは3足す0足す3足す3で9日のままです。短縮後の最長が9日なので、11と9の差は2日です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。1日ではありません。短縮後の最長経路は9日で、短縮前の11日との差は2日です。",
+      "say": "1番は短縮を1日としています。元の最長11日と、短縮後の最長9日との差は2日です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。3日は旧最長経路だけを比較した差です。その経路が11日から8日になっても、9日を要する別経路が残るため全体は3日短縮されません。",
+      "say": "3番の3日は元の最長経路だけを見た差です。その経路が8日になっても、9日の別経路が残ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -178,7 +178,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。4日ではありません。エー、の2日短縮が、エー、を通らない経路にも加わるわけではありません。全経路を再計算すると9日の経路が全体工期を決めます。",
+      "say": "4番は全体が4日短くなるとしています。エーを短くしてもエーを通らない作業には影響しないので、経路別に計算します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "全体工期は11日から9日になり、短縮は2日です。",
+      "say": "作業を縮めたあとは、短縮前と別の経路が工期を決めることがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "2 日",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "3 日",
       "error_span": "3 日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "4 日",
       "error_span": "4 日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -306,6 +306,39 @@
       "source": [
         "https://courses.ems.psu.edu/geog871/book/export/html/1745"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "工事の最長経路の変化",
+      "caption": "短縮後は別の経路が工期を決める",
+      "rows": [
+        [
+          "短縮前の最長",
+          "3 ＋ 2 ＋ 0 ＋ 2 ＋ 4 ＝ 11日"
+        ],
+        [
+          "同じ経路を短縮",
+          "3 ＋ 1 ＋ 0 ＋ 2 ＋ 2 ＝ 8日"
+        ],
+        [
+          "短縮後の最長",
+          "3 ＋ 0 ＋ 3 ＋ 3 ＝ 9日"
+        ],
+        [
+          "全体の短縮",
+          "11 − 9 ＝ 2日"
+        ]
+      ],
+      "pinned_numbers": [
+        "Aを2日短縮",
+        "Dを1日短縮",
+        "Hを2日短縮",
+        "ダミーの所要は0日"
+      ],
+      "progressive": true,
+      "after_segment": "reason-11"
     }
   ]
 }

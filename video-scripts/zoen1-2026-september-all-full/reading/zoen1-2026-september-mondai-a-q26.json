@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは大きな三角形の上に小屋根、ビーは長方形の屋根の上に小さな長方形の屋根。名称は越屋根です。",
+      "say": "正解は2番。大きな屋根の上に小さな屋根を載せた、越屋根です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図2番は大きな屋根の上に小さな屋根を持ち上げた越屋根で、図と名称が一致します。",
+      "say": "大屋根の上に、もう一つ小さな屋根が持ち上がった形でした。この形式は越屋根です。大きな面の上に、小さい屋根とその下の空間があることが見分ける手がかりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。不適当です。図は棟の両側に屋根面が下がり、妻側が三角形になる切妻屋根です。水平に近い屋根面を持つ陸屋根とは形が違います。",
+      "say": "1番は陸屋根としていますが、形には棟があり、その両側が下がります。端に三角形の壁のある切妻屋根です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -162,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不適当です。図は上部に切妻の三角形の妻、下部に四方へ下がる屋根面を持つ入母屋屋根です。寄棟屋根という名称は一致しません。",
+      "say": "3番は寄棟としていますが、上部に三角形の壁があり、その下の屋根面は四方へ下がります。入母屋屋根です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。不適当です。図は四方に屋根面が下がる寄棟屋根です。妻側に垂直な三角形の壁がある切妻屋根とは異なります。",
+      "say": "4番は切妻としていますが、屋根面が四方へ下がる寄棟です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "図1番は切妻、図3番は入母屋、図4番は寄棟であり、それぞれ付された名称と一致しません。",
+      "say": "屋根を横からと正面から見たときの、傾き方や屋根が載る位置を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（1）／陸屋根",
       "error_span": "図（1）／陸屋根",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "図（2）／越屋根",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（3）／寄棟屋根",
       "error_span": "図（3）／寄棟屋根",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "図（4）／切妻屋根",
       "error_span": "図（4）／切妻屋根",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -263,6 +263,32 @@
       "source": [
         "https://www.env.go.jp/earth/report/h26-05/full.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "屋根を形で区別",
+      "caption": "棟の上と端の形を見る",
+      "rows": [
+        [
+          "越屋根",
+          "大屋根の上に小屋根"
+        ],
+        [
+          "切妻屋根",
+          "2方向に傾き、端に三角形の壁"
+        ],
+        [
+          "寄棟屋根",
+          "4方向に屋根面が傾く"
+        ],
+        [
+          "入母屋屋根",
+          "上が切妻状で下は4方向に傾く"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

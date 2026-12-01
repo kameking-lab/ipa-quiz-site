@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。景養木は、枝葉が橋上に差しかかり、水面に影を落とすように橋の手前に植栽する樹木で、カエデ、シダレヤナギなどが用いられる、という記述です。",
+      "say": "正解は3番。橋の手前に植えて枝を橋にかける木を、景養木とした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "橋のたもとに植えて枝を橋の上や水面に差しかけるのは、橋本木、の役割です。",
+      "say": "橋の手前で枝葉を橋や水面に差しかける木を景養木としていました。この場所で橋や水辺の見え方を整える役木は、橋本木です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適当です。夕陽木は南庭の西側に植え、夕日を受ける花や紅葉を見せる役木です。ウメ、サクラ、カエデなど、花や葉色を楽しめる樹種が使われます。",
+      "say": "1番の夕陽木は南庭の西側に植え、夕日の方向に花や紅葉を見せます。ウメやカエデなどが使われます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。適当です。見越しの松は塀や築山の向こうから枝をのぞかせ、庭の背景をつくって前景を引き立てます。樹形の整った常緑針葉樹としてモミやコウヤマキで代えることもあります。",
+      "say": "2番の見越しの松は背景に置き、枝が庭の奥から見えるようにして前の景色を引き立てます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。適当です。滝囲いの木は滝組の背後や脇に植え、樹影で滝口を暗く奥深く見せる役木です。常緑で枝葉の密なマツ、ヒノキ、カシなどが用いられます。",
+      "say": "4番の滝囲いの木は、滝組の背後などに植えます。枝葉の陰が滝口を奥深く見せます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "記述は橋本木の役割を景養木の名で説明しており、名称と役割の組合せが誤っています。",
+      "say": "日本庭園の役木は、植える場所や周りに見せる景色によって名前が付きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "夕陽木は，南庭の西側に植栽される樹木で，ウメ，サクラ，カエデなどが用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -175,15 +175,15 @@
       "verdict": "incorrect",
       "judgement_span": "見越しの松は，庭の背景を構成し，前面の景を引き立てる役割を持つ樹木で，マツ以外にも，モミやコウヤマキなどが用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "景養木は，枝葉が橋上に差しかかり，水面に影を落とすように橋の手前に植栽する樹木で，カエデ，シダレヤナギなどが用いられる。",
-      "error_span": "景養木は，枝葉が橋上に差しかかり，水面に影を落とすように橋の手前に植栽する樹木で，カエデ，シダレヤナギなどが用いられる。",
-      "reason_mode": "brief",
+      "judgement_span": "景養木",
+      "error_span": "景養木",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -191,8 +191,34 @@
       "verdict": "incorrect",
       "judgement_span": "滝囲いの木は，滝口に深みを与えるために，滝組の背後に植える樹木で，マツ，ヒノキ，カシなどが用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "日本庭園の役木と位置",
+      "caption": "木がどの景色を引き立てるか",
+      "rows": [
+        [
+          "橋本木",
+          "橋のたもとで枝を橋や水面に伸ばす"
+        ],
+        [
+          "夕陽木",
+          "南庭の西側"
+        ],
+        [
+          "見越しの松",
+          "庭の背景"
+        ],
+        [
+          "滝囲いの木",
+          "滝組の背後など"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

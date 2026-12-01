@@ -124,7 +124,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.4、立方メートル毎秒です。",
+      "say": "正解は2番。雨水流出量は、毎秒0.4立方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "合理式では、流出係数0.25、降雨強度80ミリメートル毎時、排水面積7.2ヘクタールをかけて、360で割ります。計算結果は毎秒0.4立方メートルです。",
+      "say": "毎秒0.4立方メートルという選択肢でした。条件は、雨の強さが毎時80ミリメートル、面積7.2ヘクタール、流れ出す割合0.25です。80ミリメートルは0.08メートルで、7.2ヘクタールは7万2千平方メートルです。掛けると毎時5760立方メートル降ります。0.25を掛けると毎時1440立方メートルが流れ出ます。1時間は3600秒なので、割ると毎秒0.4です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。合理式に条件を代入すると0.4、立方メートル毎秒です。0.04、立方メートル毎秒はその10分の1で、提示された流出係数、面積、降雨強度に一致しません。",
+      "say": "1番の0.04は、求めた流出量の10分の1です。雨と面積を換算すると、1時間に流れ出す量は1440立方メートルです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2.4、立方メートル毎秒は正しい流出量0.4、立方メートル毎秒の6倍です。面積がエイチエーの場合の換算係数1割る360を用いると、この値にはなりません。",
+      "say": "3番の2.4にはなりません。1時間分の流出量を、60分ではなく3600秒で割ると0.4です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。6.4、立方メートル毎秒は正しい流出量0.4、立方メートル毎秒の16倍です。0.25かける80かける7.2イコール144に、単位換算のため1割る360を掛ける必要があります。",
+      "say": "4番の6.4は大き過ぎます。雨の全量をそのまま流出とせず、その25パーセントを取る条件です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "分母の360は、ここで使った強度と面積の単位を流量に換算するための値です。",
+      "say": "流出量は、雨の強さと面積で降る量を出し、地表を流れ出す割合を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.04（m³/sec）",
       "error_span": "0.04（m³/sec）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "0.4 （m³/sec）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.4 （m³/sec）",
       "error_span": "2.4 （m³/sec）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.4 （m³/sec）",
       "error_span": "6.4 （m³/sec）",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -253,6 +253,34 @@
       "source": [
         "https://www.mlit.go.jp/common/000113728.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "雨水の流出量を求める",
+      "caption": "面積は平方メートル、時間は秒に換算",
+      "rows": [
+        [
+          "雨の体積",
+          "0.08 m/h × 72,000 m² ＝ 5,760 m³/h"
+        ],
+        [
+          "流出する分",
+          "5,760 × 0.25 ＝ 1,440 m³/h"
+        ],
+        [
+          "1秒あたり",
+          "1,440 ÷ 3,600 ＝ 0.4 m³/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.25（流出係数）",
+        "80 mm/h（降雨強度）",
+        "7.2 ha（排水面積）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-9"
     }
   ]
 }

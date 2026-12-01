@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。階段に代わり傾斜路を設け、縦断勾配を、10パーセント、横断勾配を2パーセント、としたです。",
+      "say": "正解は3番。階段代わりの傾斜路を縦断10パーセント、横断2パーセントとした記述が基準に合いません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "試験日、2026年9月6日、時点の、移動等円滑化のために必要な特定公園施設の設置に関する基準を定める省令、第3条第5号では、階段、段に代わる傾斜路の縦断勾配は8パーセント以下、横断勾配は設けないこととされています。",
+      "say": "階段に代わる傾斜路で、進む方向10パーセント、横2パーセントという記述でした。都市公園移動等円滑化基準では、進む向きの縦断勾配は8パーセント以下です。左右に傾く横断勾配は設けません。横に傾くと、車いすなどで進む向きを保ちにくいためです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適合します。同省令第3条第1号は、車止めを設ける場合は相互の間隔のうち一以上を90センチメートル以上とし、出入口から水平距離150センチメートル以上の水平面を確保することを求めています。記述はこの数値を満たしています。",
+      "say": "1番は車止めの間を90センチメートル空け、前後に150センチメートルの水平な面を作る内容でした。通り抜ける幅と平らな場所を確保しています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。適合します。同省令第3条第3号は階段の両側に手すりを設けることを求めています。上下2段の手すりを連続させる配置は、両側設置という基準を満たしたうえで、子どもや杖使用者にも握りやすくする配慮です。",
+      "say": "2番は階段の両側に連続する手すりを設ける内容でした。高さが違う2段にすると、使う人が合う高さを選べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。適合します。同省令第7条第2項は車いす使用者用駐車施設の幅を350センチメートル以上とし、その表示を求めています。幅350センチメートルは基準を満たし、後部に車いすで通れる120センチメートルの通路を設けることも基準に反しません。",
+      "say": "4番の幅350センチメートルの駐車施設は車いすで乗り降りするための幅を確保しています。後部にも通れる場所を設けています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "縦断10パーセント、横断2パーセントはどちらも基準を外れます。",
+      "say": "階段の代わりの傾斜路は、進む方向が8パーセント以下で、横方向には勾配を設けません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "園路の出入口について，車止めを有効幅 90 cm の間隔で設置し，車止めの前後に長さ 150 cm の水平面を設けた。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -183,15 +183,15 @@
       "verdict": "incorrect",
       "judgement_span": "階段について，高齢者や杖使用者などに配慮して，階段の両側に，上段 85 cm，下段 65 cm の高さの2段の手すりを連続して設けた。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "階段に代わり傾斜路を設け，縦断勾配を 10 ％，横断勾配を2 ％ とした。",
-      "error_span": "階段に代わり傾斜路を設け，縦断勾配を 10 ％，横断勾配を2 ％ とした。",
-      "reason_mode": "brief",
+      "judgement_span": "縦断勾配を 10 ％，横断勾配を2 ％",
+      "error_span": "縦断勾配を 10 ％，横断勾配を2 ％",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "駐車場について，車いす使用者が円滑に利用できるように幅を 350 cm とし，駐車施設の後部に有効幅 120 cm の通路を設けた。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -221,6 +221,24 @@
       "source": [
         "https://laws.e-gov.go.jp/law/418M60000800115?occasion_date=20260906"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "階段に代わる公園の傾斜路",
+      "caption": "特定公園施設の国土交通省令の基準",
+      "rows": [
+        [
+          "縦断・進む方向",
+          "8%以下"
+        ],
+        [
+          "横断・左右方向",
+          "勾配を設けない"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

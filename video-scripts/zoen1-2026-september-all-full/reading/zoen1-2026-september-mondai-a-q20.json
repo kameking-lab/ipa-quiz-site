@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。底石は、滝の役石であり、滝つぼに置き、落水による音やしぶきを表現する、という記述です。",
+      "say": "正解は2番。滝つぼで落水を受ける石を、底石とした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "滝つぼに置いて落水を受け、音やしぶきを生む石は、水受石、です。",
+      "say": "滝の水を受け、音やしぶきを出す石を底石としていました。その働きをするのは、水受石です。落ちる水が石に当たることで、流れだけでなく音やしぶきも見せられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。適当です。脇石は滝の水落石、鏡石、の左右に据える一対の石で、滝口を守るように立つことから守護石とも呼ばれます。",
+      "say": "1番の脇石は水が落ちる石の左右に置きます。滝口を両側から守るように見えるので、守護石ともいいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。適当です。横石は流れの両岸から張り出すように置いて流れ幅を狭め、流速を速めて瀬をつくる流れの役石です。",
+      "say": "3番の横石は、流れの両側から張り出すように置きます。幅を狭めて水を速くし、瀬をつくります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。適当です。水越石は流れの中に据え、水がその上面を薄く越えて流れ落ちるようにして、水の表情を見せる流れの役石です。",
+      "say": "4番の水越石は、石の表面を水が薄く乗り越えるように置きます。水の薄い流れを見せるのが役割です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "底石は流れの底に据えて水面に変化を与える流れの役石であり、滝の役石とする記述は誤りです。",
+      "say": "庭園の滝や流れでは、石を置く場所と水の見せ方によって役石の名が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,15 +167,15 @@
       "verdict": "incorrect",
       "judgement_span": "脇石は，滝の役石であり，水落石の両側に据え，守護石とも呼ばれる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "底石は，滝の役石であり，滝つぼに置き，落水による音やしぶきを表現する。",
-      "error_span": "底石は，滝の役石であり，滝つぼに置き，落水による音やしぶきを表現する。",
-      "reason_mode": "brief",
+      "judgement_span": "底石",
+      "error_span": "底石",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "横石は，流れの役石であり，瀬を作るため流れの幅を狭めるように置く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -191,8 +191,34 @@
       "verdict": "incorrect",
       "judgement_span": "水越石は，流れの役石であり，水がその表面を薄く乗り越えて流れるように設ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "滝と流れの役石",
+      "caption": "石が水にどう働くかを確認",
+      "rows": [
+        [
+          "水受石",
+          "滝つぼで落水を受ける"
+        ],
+        [
+          "脇石",
+          "水落石の両側に置く"
+        ],
+        [
+          "横石",
+          "流れ幅を狭め瀬をつくる"
+        ],
+        [
+          "水越石",
+          "石の表面を水が薄く越える"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

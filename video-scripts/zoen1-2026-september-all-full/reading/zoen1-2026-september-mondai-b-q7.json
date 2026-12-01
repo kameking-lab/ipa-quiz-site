@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは不良、空欄ビーは不良です。",
+      "say": "正解は4番。土の硬さも、水の抜けやすさも、不良です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "深さ20から30センチメートルの10センチメートルにわたりエス値0.6から0.8一打撃当たりセンチメートルが続く土層は、根系の発達を阻害する硬い層です。最終減水能8ミリメートル毎時も10ミリメートル毎時以下の不良区分に当たります。",
+      "say": "硬さと透水性がともに不良という組合せでした。エス値は土に道具を打ち込んだとき、1打でどれだけ入るかです。値が小さいと硬い土です。深さ20から30センチメートルで、1打あたり0.6から0.8センチメートルしか入らない層が続き、根を妨げます。水が減る速さも毎時8ミリメートルで、毎時10以下の不良に当たります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記号エーも記号ビーも良ではありません。10センチメートル連続する低いエス値と8ミリメートル毎時の減水能は、ともに植栽基盤の不良を示します。",
+      "say": "1番は両方を良としました。土の硬い層が続くことと、水の抜け方が遅いことの両方を判定に入れます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。記号ビーの不良判定は合っていますが、記号エーを良とする点が誤りです。エス値1.0以下の層が10センチメートル連続しているため、土壌硬度も不良です。",
+      "say": "2番は水の抜け方を不良とする点は合っています。硬さも、低いエス値の層が10センチメートル続くため不良です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記号エーの不良判定は合っていますが、記号ビーを良とする点が誤りです。最終減水能8ミリメートル毎時は10ミリメートル毎時以下であり、排水性が不良です。",
+      "say": "3番は硬さを不良とする点は合っています。水が減る速さも毎時8ミリメートルで、不良です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "したがって記号エー不良、記号ビー不良です。",
+      "say": "植物の根が伸びるためには、土が硬過ぎず、水が適切に抜ける必要があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "不良 ― 不良",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -256,6 +256,24 @@
         "https://www.greenery-niigata.or.jp/center/documents/manual01.pdf",
         "https://www.daitoutg.co.jp/images/dlmanual/tousui.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "植栽基盤の硬さと排水性",
+      "caption": "測った値をそれぞれの判定基準と比較",
+      "rows": [
+        [
+          "硬さ",
+          "深さ20〜30 cmでS値0.6〜0.8 cm/打。根が伸びにくい"
+        ],
+        [
+          "水の抜け方",
+          "最終減水能8 mm/h。10 mm/h以下の不良"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
