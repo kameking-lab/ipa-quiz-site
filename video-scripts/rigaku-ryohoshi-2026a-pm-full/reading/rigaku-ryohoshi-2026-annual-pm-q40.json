@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。評価項目にはタンデム立位保持が含まれる。",
+      "say": "答えは4番です。片方の足のすぐ前にもう片方の足を置く立ち方を評価します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビービーエス、Berg Balance Scale、は14項目で構成されます。各項目を0、から、4点の5段階で採点し、満点は56点です。",
+      "say": "4番のタンデム立位は、綱渡りのように両足を前後に並べて立つ姿勢です。バランスを測るBBSでは、支える幅が狭いこの姿勢をどの程度保てるかを見ます。",
       "transform_codes": [
         "formula",
         "label"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビービーエスは14項目であり、16項目ではありません。",
+      "say": "1番は16項目という記述です。立つ、座る、物を拾うなど、全部で14項目です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、各項目は0、から、4点の5段階評価です。1、から、4の4段階ではありません。",
+      "say": "2番の採点は、0点も含めた0から4点の5段階です。",
       "transform_codes": [
         "formula"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビービーエスに歩行時間の測定項目はありません。歩行速度は10メートル歩行試験などで評価します。",
+      "say": "3番の4メートルの歩行時間は測りません。BBSは限られた動作で姿勢を保てるかを見ます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、56点は満点です。転倒リスクのカットオフ値として一般に報告されるのは45点前後で、56点ではありません。",
+      "say": "5番の56点は、14項目にそれぞれ4点を掛けた満点です。転倒リスクの境目は対象に応じて異なります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "評価項目には、立位保持、開脚立位、タンデム立位、継ぎ足位、片脚立位などが含まれます。",
+      "say": "BBSは立位など14の課題を採点します。タンデム立位で、足を狭く前後に並べたときのバランスを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -196,31 +196,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "16 項目からなる。",
-      "error_span": "16 項目からなる",
-      "reason_mode": "brief",
+      "judgement_span": "16 項目",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "1 ～4 の4 段階評価である。",
-      "error_span": "1 ～4 の4 段階評価である",
+      "judgement_span": "1 ～4 の4 段階評価",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "評価項目には4 m 歩行時間が含まれる。",
-      "error_span": "評価項目には4 m 歩行時間が含まれる",
+      "judgement_span": "4 m 歩行時間",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "評価項目にはタンデム立位保持が含まれる。",
+      "judgement_span": "タンデム立位保持",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -228,8 +228,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "転倒リスクを示すカットオフ値は56 点である。",
-      "error_span": "転倒リスクを示すカットオフ値は56 点である",
+      "judgement_span": "カットオフ値は56 点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -259,6 +259,35 @@
       "literal": "10 m",
       "meaning": "数値・単位",
       "reading": "10メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "BBSの項目と満点",
+      "rows": [
+        [
+          "満点を計算",
+          "14 × 4 = 56点"
+        ],
+        [
+          "タンデム立位",
+          "足を前後に並べて姿勢を保持"
+        ]
+      ],
+      "progressive": true,
+      "caption": "タンデム立位は14項目のうちの1つ",
+      "pinned_numbers": [
+        [
+          "項目数",
+          "14項目"
+        ],
+        [
+          "1項目の得点",
+          "0〜4点"
+        ]
+      ]
     }
   ]
 }

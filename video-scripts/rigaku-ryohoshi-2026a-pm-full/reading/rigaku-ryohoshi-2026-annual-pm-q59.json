@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。半規管は頭部の回転運動を感知する。",
+      "say": "答えは4番です。半規管は頭が回る動きを感じ取ります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "半規管は膨大部稜、クプラ、の有毛細胞が内リンパの流動を感知し、頭部の回転、角加速度、を検出する。",
+      "say": "4番の半規管は耳の奥の輪のような管です。頭が回り始めると中の液がずれ、その動きで感覚を受ける細胞が曲げられます。これで回転の変化を感じます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、耳石、平衡砂、は卵形嚢と球形嚢の平衡斑にあり、蝸牛管にはない。",
+      "say": "1番の耳石は、上下や直線の動きを感じる袋にあります。聞こえを担う蝸牛管にはありません。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コルチ器、らせん器、は蝸牛管にある聴覚受容器で、半規管にはない。",
+      "say": "2番のコルチ器は、音を受ける細胞が並ぶ蝸牛管の中にあります。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、半規管は前庭神経の支配を受ける。蝸牛神経は聴覚を伝える。",
+      "say": "3番は蝸牛神経と結び付けていますが、半規管の信号は平衡を伝える前庭神経を通ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、蝸牛管では外リンパの振動で基底板が振動し、有毛細胞の不動毛が蓋膜との間で曲がって刺激される。内リンパの流れそのものが刺激ではない。この点はやや発展的な記述で、4が明確な正答である。",
+      "say": "5番の蝸牛管では、音で膜が振動して感覚細胞の毛が曲がります。回転を感じる半規管のように液の流れを読む説明とは違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直線加速度や重力方向は耳石器、卵形嚢、球形嚢、が検出する。",
+      "say": "耳の奥では、半規管が回転、耳石器が重力や直線の動き、蝸牛が音を受け取ります。",
       "transform_codes": [
         "format"
       ],
@@ -190,31 +190,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "蝸牛管には耳石が存在する。",
-      "error_span": "蝸牛管には耳石が存在する",
-      "reason_mode": "brief",
+      "judgement_span": "耳石が存在",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "半規管にはコルチ器が存在する。",
-      "error_span": "半規管にはコルチ器が存在する",
-      "reason_mode": "brief",
+      "judgement_span": "コルチ器",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "半規管は蝸牛神経の支配を受ける。",
-      "error_span": "半規管は蝸牛神経の支配を受ける",
+      "judgement_span": "蝸牛神経",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "半規管は頭部の回転運動を感知する。",
+      "judgement_span": "頭部の回転運動",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -222,10 +222,33 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "蝸牛管は内リンパの流れが受容器の刺激となる。",
-      "error_span": "蝸牛管は内リンパの流れが受容器の刺激となる",
+      "judgement_span": "内リンパの流れ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "耳の奥で受け取る3種類の情報",
+      "rows": [
+        [
+          "半規管",
+          "頭の回転の変化"
+        ],
+        [
+          "耳石器",
+          "重力や直線の動き"
+        ],
+        [
+          "蝸牛",
+          "音の振動"
+        ]
+      ],
+      "progressive": true,
+      "caption": "器官ごとに得意な動きを分ける"
     }
   ]
 }

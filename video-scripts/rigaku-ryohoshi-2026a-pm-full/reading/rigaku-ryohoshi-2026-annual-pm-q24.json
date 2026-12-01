@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。音、叉。",
+      "say": "答えは1番の音叉です。骨を伝わる振動を感じるか調べます。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "深部感覚の振動覚は、音叉、シーいちにはち、を骨突出部に当てて検査します。したがって1が正解です。",
+      "say": "1番の音叉は、たたくと一定の速さで振動する器具です。足首など骨が出っ張る所に当て、その振動が分かるかを見ます。振動覚は体の奥の情報を伝える深部感覚です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、試験管は温度覚、温冷覚、の検査に用いる器具で、表在感覚です。",
+      "say": "2番の試験管に冷水や温水を入れると、皮膚が冷たさや温かさを区別できるかを見られます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ノギスは2点識別覚の検査に用いる器具で、表在感覚、識別覚、です。",
+      "say": "3番のノギスで先端の間の距離を変えると、触れた場所が2つあると区別できる間隔を測れます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、つまようじは痛覚の検査に用います。痛覚は表在感覚です。",
+      "say": "4番のつまようじは皮膚が鋭い刺激を痛みとして感じるかを調べる道具です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、モノフィラメントは触覚・圧覚の検査に用い、表在感覚です。",
+      "say": "5番のモノフィラメントは細い糸状の器具です。一定の力で皮膚を押し、触れたことが分かるかを調べます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1が正解です。",
+      "say": "深部感覚のうち振動を調べるときは、音叉を骨の出っ張りに当てます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "試験管",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "ノギス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "モノフィラメント",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -232,6 +232,33 @@
       "literal": "C128",
       "meaning": "ラベルまたは略号",
       "reading": "シーいちにはち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "調べる感覚と道具",
+      "rows": [
+        [
+          "振動覚",
+          "音叉"
+        ],
+        [
+          "温度覚",
+          "水を入れた試験管"
+        ],
+        [
+          "痛覚",
+          "つまようじなど"
+        ],
+        [
+          "皮膚の触覚、圧覚",
+          "モノフィラメント"
+        ]
+      ],
+      "progressive": true,
+      "caption": "骨を伝わる振動は音叉で調べる"
     }
   ]
 }

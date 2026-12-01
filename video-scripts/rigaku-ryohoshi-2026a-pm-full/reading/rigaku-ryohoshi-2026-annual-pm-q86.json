@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ワルファリン。",
+      "say": "答えは5番のワルファリンです。納豆に多いビタミンKで効きが弱くなります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ワルファリンはビタミンケー依存性凝固因子、アイアイ, ブイアイアイ, アイエックス, エックス、の合成を阻害する抗凝固薬です。納豆菌はビタミンケーを腸内で大量に産生するため、納豆を食べるとワルファリンの効果が減弱します。したがって5が正答です。",
+      "say": "5番のワルファリンは、血を固めるために使われるビタミンKの働きを抑える薬です。納豆にはビタミンKが多いため、薬の効きが弱まります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーシーイー阻害薬の降圧作用はビタミンケーによる影響を受けません。納豆による作用減弱はないため誤りです。",
+      "say": "1番のACE阻害薬は、血圧を上げる物質ができるのを抑えます。ビタミンKはこの仕組みに関わりません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、インスリンの血糖降下作用は納豆の成分と拮抗しません。誤りです。",
+      "say": "2番のインスリンは、血液の糖を細胞へ移すのを助けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、カルシウム拮抗薬の相互作用で知られる食品はグレープフルーツ、作用増強、です。納豆とは関係がないため誤りです。",
+      "say": "3番のカルシウム拮抗薬は、血管の筋などに作用します。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ループ利尿薬は納豆のビタミンケーと拮抗しません。誤りです。",
+      "say": "4番のループ利尿薬は、腎臓で塩や水を尿へ出しやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって5が正答です。",
+      "say": "血を固める仕組みにビタミンKが必要なことから、ワルファリンと納豆の関係を説明できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -258,6 +258,25 @@
       "literal": "ACE",
       "meaning": "ラベルまたは略号",
       "reading": "エーシーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ワルファリンと納豆の作用",
+      "rows": [
+        [
+          "ワルファリン",
+          "ビタミンKを使う反応を抑える"
+        ],
+        [
+          "納豆",
+          "ビタミンKが多く、薬の効きが弱まる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "血液を固める反応にビタミンKが関わる"
     }
   ]
 }

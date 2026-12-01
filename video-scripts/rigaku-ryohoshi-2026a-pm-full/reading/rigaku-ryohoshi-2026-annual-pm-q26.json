@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。0.75。",
+      "say": "答えは5番の0.75です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "症状がある100人のうち、検査陽性は30人なので、感度は0.30です。症状がない100人のうち、検査陽性は40人なので、偽陽性率は0.40です。陽性尤度比は感度を偽陽性率で割って求めます。",
+      "say": "陽性尤度比は、症状のある人の方が、症状のない人より何倍、検査で陽性になりやすいかを示します。図では各組が100人です。症状ありの陽性は30人なので、30を100で割って0.30です。症状なしの陽性は40人なので、40を100で割って0.40です。最後に0.30を0.40で割ると、5番の0.75になります。1番の0.30は、症状のある組だけの陽性率です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "0.30を0.40で割ると0.75です。",
+      "say": "それぞれの組の陽性率を出してから、症状のある組の値を、症状のない組の値で割ります。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.30",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -216,6 +216,39 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08b_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "陽性尤度比を3段階で出す",
+      "rows": [
+        [
+          "症状ありの陽性率",
+          "30 ÷ 100 = 0.30"
+        ],
+        [
+          "症状なしの陽性率",
+          "40 ÷ 100 = 0.40"
+        ],
+        [
+          "陽性尤度比",
+          "0.30 ÷ 0.40 = 0.75"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2組の陽性率を比べる",
+      "pinned_numbers": [
+        [
+          "症状あり",
+          "100人中30人が陽性"
+        ],
+        [
+          "症状なし",
+          "100人中40人が陽性"
+        ]
+      ]
     }
   ]
 }

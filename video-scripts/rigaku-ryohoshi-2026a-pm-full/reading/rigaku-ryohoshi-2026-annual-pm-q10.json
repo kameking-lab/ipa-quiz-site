@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ボストンブレース。",
+      "say": "答えは4番のボストンブレースです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "設問では35度の思春期特発性側弯症に装具療法が選ばれています。",
+      "say": "4番は、わきの下までの硬い装具で胸や腰を支え、背骨の曲がりに横から力を加えます。この女子は成長期で胸の背骨に35度の曲がりがあり、画像の曲がりの頂点は、この高さの装具で対応できる位置です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ジュエット装具は体幹の前屈を制限する過伸展装具で、側弯カーブを矯正する目的とは異なります。",
+      "say": "1番のジュエット装具は体が前に曲がるのを抑えるもので、背骨が横に曲がる側弯を直す装具ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ソミは胸骨・後頭部・下顎を支持する頸椎装具です。",
+      "say": "2番のソミ装具は胸と後頭部、あごで頸椎を支えます。ここで力を加えたいのは胸椎の曲がりです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、軟性装具は体幹支持に使われますが、このカーブを矯正する硬性装具の選択とは異なります。",
+      "say": "3番は体幹を柔らかい材料で支える装具です。この曲がりを矯正するには硬い装具で力を加えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ミルウォーキーブレースは頸部リングを備え、より高い部位の胸椎カーブなどで考慮されます。",
+      "say": "5番のミルウォーキーブレースには首の周りの輪があり、頂点がより高い胸椎の曲がりなどで使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "別冊では矯正を要するカーブの頂椎は上位胸椎ではなく、腋窩の下までの胸腰仙椎装具で矯正力を加えるボストンブレースが適します。",
+      "say": "側弯の装具は、曲がりの角度に加え、曲がりの頂点に力を加えられる高さかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Jewett 装具",
-      "error_span": "Jewett 装具",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -217,16 +217,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "SOMI ブレース",
-      "error_span": "SOMI ブレース",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "胸腰仙椎装具（軟性）",
-      "error_span": "胸腰仙椎装具（軟性）",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -234,15 +234,15 @@
       "verdict": "correct",
       "judgement_span": "ボストンブレース",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ミルウォーキーブレース",
-      "error_span": "ミルウォーキーブレース",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -291,6 +291,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08b_02.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "側弯の曲がりの高さと装具",
+      "rows": [
+        [
+          "ボストンブレース",
+          "わきの下までの硬い装具"
+        ],
+        [
+          "ミルウォーキーブレース",
+          "頸部リングがあり、より高い曲がりに対応"
+        ]
+      ],
+      "progressive": true,
+      "caption": "この35°の曲がりはわきの下までで対応"
     }
   ]
 }

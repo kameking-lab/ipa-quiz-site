@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。失血性。",
+      "say": "答えは1番の失血性ショックです。出血で血が減ると、末梢の血管を縮めて血圧を保とうとします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "失血性ショックは循環血液量減少性ショックである。循環血液量の低下による血圧低下に対し、交感神経の亢進で末梢血管が収縮し、末梢血管抵抗は上昇する。他の選択肢はいずれも血管が拡張する、血液分布異常性、か、血管緊張が低下する病態である。したがって1が正しい。",
+      "say": "1番の失血性では、血の量が減ると、交感神経が働いて手足などの血管が細くなります。細い管は血液が通りにくいため、血管抵抗が上がります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脊髄損傷などで交感神経の緊張が失われ、血管が拡張して末梢血管抵抗は低下する。",
+      "say": "2番の神経原性では、交感神経からの信号が弱くなり、血管が広がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、敗血症性ショックでは、サイトカインなどによる血管拡張で末梢血管抵抗が低下する、ウォームショック。",
+      "say": "3番の敗血症性では、感染に対する全身の反応で血管が広がり、抵抗が下がるのが典型です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、副腎不全ではコルチゾール欠乏により血管のカテコラミン反応性が低下し、血管緊張が低下する。末梢血管抵抗が上昇するショックではない。",
+      "say": "4番の副腎機能低下性では、血管を縮める信号に反応しにくくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アナフィラキシーではヒスタミンなどによる血管拡張と透過性亢進が起こり、末梢血管抵抗は低下する。",
+      "say": "5番のアナフィラキシーでは、ヒスタミンなどの作用で血管が広がります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1が正しい。",
+      "say": "血管が細くなれば血液は通りにくくなります。その反応が典型なのは失血性です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "神経原性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -222,6 +222,29 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "出血で血管抵抗が上がる順序",
+      "rows": [
+        [
+          "失血",
+          "血管の中の血が減る"
+        ],
+        [
+          "交感神経が働く",
+          "手足などの血管が縮む"
+        ],
+        [
+          "血液が通る抵抗",
+          "細い血管で上がる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "血圧を保つための体の反応"
     }
   ]
 }

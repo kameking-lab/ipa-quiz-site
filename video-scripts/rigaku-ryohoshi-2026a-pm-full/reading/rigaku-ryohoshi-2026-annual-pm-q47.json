@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。脊髄小脳変性症。4番。閉塞性動脈硬化症。",
+      "say": "答えは3番の脊髄小脳変性症と、4番の閉塞性動脈硬化症です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "特定疾病は、40歳以上65歳未満の第2号被保険者が介護保険の給付を受けられる疾病です。",
+      "say": "3番の脊髄小脳変性症では、動作を調整する神経などが次第に傷みます。4番の閉塞性動脈硬化症では、動脈が狭くなり脚などに血が届きにくくなります。どちらも、40歳から65歳未満の人が介護保険を利用する場合の原因として指定された病気です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、拡張型心筋症は特定疾病に含まれません。",
+      "say": "1番の拡張型心筋症は心臓の筋が弱り、心臓が広がる病気です。この指定には含まれません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、肺の疾患で特定疾病とされるのは慢性閉塞性肺疾患、シーオーピーディー、です。間質性肺疾患は含まれません。",
+      "say": "2番の間質性肺疾患は肺の細かい組織に起こる病気です。指定にある肺疾患は慢性閉塞性肺疾患です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、特定疾病に含まれる関節疾患は、両側の膝関節または股関節に著しい変形を伴う変形性関節症です。肘関節は含まれません。",
+      "say": "5番の変形したひじの関節は指定外です。変形性関節症では、両側のひざ、または両側の股関節に著しい変形がある場合が対象です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脊髄小脳変性症と閉塞性動脈硬化症はこれに含まれます。",
+      "say": "40歳から65歳未満では、介護が必要になった原因が指定された病気か確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "拡張型心筋症",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -223,6 +223,29 @@
       "literal": "COPD",
       "meaning": "ラベルまたは略号",
       "reading": "シーオーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "介護保険の特定疾病",
+      "rows": [
+        [
+          "脊髄小脳変性症",
+          "動きを調整する神経などが傷む"
+        ],
+        [
+          "閉塞性動脈硬化症",
+          "動脈が狭くなり血が届きにくい"
+        ],
+        [
+          "指定される関節症",
+          "両側のひざ、または股関節の著しい変形"
+        ]
+      ],
+      "progressive": true,
+      "caption": "40歳以上65歳未満の給付で確認"
     }
   ]
 }

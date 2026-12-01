@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。下肢の靴下型感覚障害。",
+      "say": "答えは4番です。両足で靴下をはく範囲の感覚が鈍くなるのが典型です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "糖尿病性神経障害は、慢性高血糖に伴って緩徐に進行する左右対称性の多発神経障害が典型です。",
+      "say": "4番の靴下型は、足先から足首へ広がる分布です。血糖が高い状態が長く続くと、体の先まで伸びる長い神経が傷みやすく、足先にしびれや感覚の低下が出ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、典型例は緩徐に進行します。急激な発症は特徴的ではありません。",
+      "say": "1番の急激な発症と違い、典型例は長い時間をかけて進みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、自律神経障害は起立性低血圧、発汗異常、胃腸障害など機能低下が主体です。過反射は特徴ではありません。",
+      "say": "2番の自律神経過反射は、刺激に対し血圧などが過剰に反応する現象です。糖尿病では、立ったときに血圧を保てないなどの障害が見られます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、末梢神経障害では深部腱反射は低下または消失します、特にアキレス腱反射。亢進は中枢性病変で見られます。",
+      "say": "3番の腱反射は、神経が傷むと強くならず弱くなります。足首のアキレス腱反射で見られます。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、運動障害は遠位優位で、軽度にとどまることが多い所見です。近位筋優位の筋力低下は典型的ではありません。",
+      "say": "5番の近位筋は体の中心に近い筋です。典型的な障害は足先など、体の中心から遠い場所に先に出ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "長い神経から障害されるため、足先から始まる手袋靴下型の感覚障害、しびれ、疼痛、感覚鈍麻、が特徴です。",
+      "say": "長い末梢神経が傷むため、感覚の変化が左右の足先から起こることに注目します。",
       "transform_codes": [
         "format"
       ],
@@ -210,7 +210,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "下肢の靴下型感覚障害",
+      "judgement_span": "靴下型感覚障害",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -218,10 +218,29 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "近位筋優位の筋力低下",
+      "judgement_span": "近位筋優位",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "糖尿病で足先がしびれる理由",
+      "rows": [
+        [
+          "血糖が高い状態が続く",
+          "末梢神経が傷む"
+        ],
+        [
+          "長い神経の先",
+          "両足の先から感覚が鈍くなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "靴下をはく範囲に症状が出やすい"
     }
   ]
 }

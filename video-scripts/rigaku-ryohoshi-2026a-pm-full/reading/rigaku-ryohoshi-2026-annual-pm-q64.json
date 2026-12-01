@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。動脈血二酸化炭素分圧が増加するとpH は低下する。",
+      "say": "答えは5番です。動脈の血液に二酸化炭素が増えると、pHは下がります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二酸化炭素は水に溶けて炭酸になり、炭酸はエイチのプラス乗とエイチシーオーの添字3のマイナス乗に解離します。動脈血二酸化炭素分圧、PaCOの添字2、が上がるとエイチのプラス乗が増えるため、pH は低下します、呼吸性アシドーシス。したがって、正しいのは 5です。",
+      "say": "5番は血液に溶ける二酸化炭素の量の変化です。二酸化炭素が水に溶けると炭酸になり、酸性を強める水素イオンが増えます。そのためpHが下がります。",
       "transform_codes": [
         "formula",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。シャントは、血液が換気されない肺胞を通る状態です。この場合、換気血流比は低下します、極端な場合は 0に近づきます。",
+      "say": "1番のシャントは、空気の入らない所を血液が通る状態です。血の量に対して空気の量が少なく、換気血流比は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。肺伸展受容器は、肺が過膨張したときに興奮します。その興奮は迷走神経を介して吸気を抑制します、ヘーリング・ブロイアー反射。",
+      "say": "2番の肺伸展受容器は、肺が伸びすぎたことを感じます。信号が出ると、吸う動きは抑えられます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。二酸化炭素は水への溶解度が高く、肺胞での拡散能は酸素より約 20倍高いです。酸素のほうが高いという記述は逆です。",
+      "say": "3番は酸素の方が通りやすいという説明です。二酸化炭素は水に溶けやすいため、肺胞と血液の間を移りやすい性質があります。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。pH が上昇、アルカリ性、すると、酸素解離曲線は左方に移動します。右方移動を起こすのは、pH の低下、ピーシーオーの添字2の上昇、体温の上昇、2、3、マイナス、ディーピージー の増加です。",
+      "say": "4番のpHが上がる場合、血液中のヘモグロビンが酸素を離しにくくなり、曲線は左へ動きます。",
       "transform_codes": [
         "formula",
         "label"
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、正しいのは 5です。",
+      "say": "二酸化炭素がたまると血液が酸性に傾き、pHが下がります。",
       "transform_codes": [
         "format"
       ],
@@ -196,39 +196,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "シャント時の換気血流比は増加している。",
-      "error_span": "シャント時の換気血流比は増加している",
+      "judgement_span": "換気血流比は増加",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "肺伸展受容器の興奮は吸気促進に作用する。",
-      "error_span": "肺伸展受容器の興奮は吸気促進に作用する",
+      "judgement_span": "吸気促進",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "肺胞の酸素の拡散能は二酸化炭素よりも高い。",
-      "error_span": "肺胞の酸素の拡散能は二酸化炭素よりも高い",
+      "judgement_span": "二酸化炭素よりも高い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "pH が増加すると酸素解離曲線は右方へ移動する。",
-      "error_span": "pH が増加すると酸素解離曲線は右方へ移動する",
+      "judgement_span": "右方へ移動",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "動脈血二酸化炭素分圧が増加するとpH は低下する。",
+      "judgement_span": "二酸化炭素分圧が増加するとpH は低下",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -284,6 +284,29 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "二酸化炭素が血液のpHを下げる",
+      "rows": [
+        [
+          "動脈血",
+          "二酸化炭素が増える"
+        ],
+        [
+          "血液中の変化",
+          "水素イオンが増える"
+        ],
+        [
+          "酸性とアルカリ性の目安",
+          "pHが下がる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "二酸化炭素と水が反応する"
     }
   ]
 }

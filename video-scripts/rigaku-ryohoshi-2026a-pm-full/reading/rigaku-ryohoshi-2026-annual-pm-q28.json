@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。大腿四頭筋の萎縮を認める。",
+      "say": "答えは5番です。ひざが痛むと、太ももの前の大腿四頭筋が細くなりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "変形性膝関節症は、中高年の女性に多い一次性の疾患です。疼痛や関節水腫に伴い、大腿四頭筋の萎縮を認めます。したがって5が正解です。",
+      "say": "5番の大腿四頭筋はひざを伸ばす筋です。変形性膝関節症ではひざの軟骨がすり減り、痛みや腫れで動かしづらくなります。脚を使う量が減ると、この筋が細くなって力が落ちます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、加齢や肥満などによる一次性が大部分で、二次性は少数です。",
+      "say": "1番の二次性は、けがなど原因を特定できる型です。多いのは加齢など複数の要因が重なる一次性です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、女性に多い疾患です。",
+      "say": "2番の性別では、中高年の女性に多い病気です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、日本人ではオー脚、内反変形、が多いです。",
+      "say": "3番の外反変形は、立つとひざが内側に寄る形です。日本ではO脚になる内反変形が多く見られます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、好発年齢は中高年、50歳代以降、で、20歳代ではありません。",
+      "say": "4番の20歳代はよくみられる年齢ではなく、加齢に伴い中高年で増えます。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって5が正解です。",
+      "say": "ひざの痛みで脚を使いにくくなると、ひざを伸ばす大腿四頭筋に力の低下や萎縮が現れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,39 +186,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "二次性が多い。",
-      "error_span": "二次性が多い",
-      "reason_mode": "brief",
+      "judgement_span": "二次性が多い",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "男性に好発する。",
-      "error_span": "男性に好発する",
-      "reason_mode": "brief",
+      "judgement_span": "男性に好発",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "外反変形を生じやすい。",
-      "error_span": "外反変形を生じやすい",
-      "reason_mode": "brief",
+      "judgement_span": "外反変形",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "好発年齢は20 歳代である。",
-      "error_span": "好発年齢は20 歳代である",
-      "reason_mode": "brief",
+      "judgement_span": "20 歳代",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "大腿四頭筋の萎縮を認める。",
+      "judgement_span": "大腿四頭筋の萎縮",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -229,6 +229,25 @@
       "literal": "O",
       "meaning": "ラベルまたは略号",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "ひざの痛みから筋が細くなるまで",
+      "rows": [
+        [
+          "関節の軟骨がすり減る",
+          "ひざが痛み、腫れることもある"
+        ],
+        [
+          "脚を使う量が減る",
+          "大腿四頭筋が細くなりやすい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ひざを伸ばす筋に注目"
     }
   ]
 }

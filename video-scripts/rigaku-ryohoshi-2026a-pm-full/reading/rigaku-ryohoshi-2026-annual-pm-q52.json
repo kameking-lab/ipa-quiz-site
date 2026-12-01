@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。内側毛帯。",
+      "say": "答えは2番の内側毛帯です。体から受けた感覚を視床へ運びます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "内側毛帯は後索核、薄束核・楔状束核、から起こる。延髄で交叉して上行し、視床腹側後外側核、ブイピーエル、に終わる。",
+      "say": "2番の内側毛帯は、骨を伝わる振動や手足の位置などを伝える道です。情報は延髄で反対側へ渡り、内側毛帯を通って上へ進み、感覚の中継地点である視床に届きます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、副神経は胸鎖乳突筋と僧帽筋を支配する運動性の脳神経で、視床に上行する路ではない。",
+      "say": "1番の副神経は首を回したり肩をすくめたりする筋への運動の神経です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、皮質橋路は大脳皮質から橋核へ向かう下行路で、小脳との連絡に関与する。",
+      "say": "3番の皮質橋路は大脳から下の橋へ向かい、小脳への連絡に関わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、赤核脊髄路は中脳の赤核から脊髄へ向かう下行路である。",
+      "say": "4番の赤核脊髄路は脳幹の赤核から脊髄へ下る運動の道です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、皮質脊髄路は大脳皮質から脊髄へ向かう下行性の運動路である。",
+      "say": "5番の皮質脊髄路も、大脳から脊髄へ運動の信号を下ろします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "触圧覚や深部覚を伝える上行性の感覚路である。",
+      "say": "視床へ上るか、脳から下りるかを区別します。体の位置や振動の感覚は内側毛帯で視床に上ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "副神経",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "皮質橋路",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤核脊髄路",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "皮質脊髄路",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -227,6 +227,29 @@
       "literal": "VPL",
       "meaning": "ラベルまたは略号",
       "reading": "ブイピーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "内側毛帯を通る感覚の経路",
+      "rows": [
+        [
+          "脊髄を上る",
+          "延髄で中継"
+        ],
+        [
+          "延髄で反対側へ渡る",
+          "内側毛帯として上る"
+        ],
+        [
+          "視床に届く",
+          "大脳へ送るための中継"
+        ]
+      ],
+      "progressive": true,
+      "caption": "手足の位置や振動の情報"
     }
   ]
 }

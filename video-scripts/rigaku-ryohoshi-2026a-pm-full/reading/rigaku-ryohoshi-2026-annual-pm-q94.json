@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。骨壊死。",
+      "say": "答えは2番の骨壊死です。放射線を当てた後、時間がたって現れる副作用です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "放射線の有害事象は、照射中から照射後数週間以内に出る急性期、早期、反応と、数か月、から、数年後に出る晩期反応に分けられます。",
+      "say": "2番の骨壊死は、骨の組織の一部が生きていけなくなることです。照射で細い血管や組織が傷み、血が届きにくくなると、数か月から数年後に起こることがあります。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、結膜炎は粘膜炎の一種で、照射中、から、直後に出る急性期反応です。",
+      "say": "1番の結膜炎は目の表面の炎症で、照射の早い時期に出ます。",
       "transform_codes": [
         "formula"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、脱毛は照射開始後2、から、3週頃に出る急性期反応です。",
+      "say": "3番の脱毛は毛を作る細胞が影響を受け、照射から数週間ほどで起こります。",
       "transform_codes": [
         "formula"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、脳浮腫は急性期に生じる反応です。晩期にみられる脳壊死などとは区別されます。",
+      "say": "4番の脳浮腫は、脳に水分がたまってむくむことです。照射に伴い早い時期にも起こり、ここで問われる晩期の代表は骨壊死です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、放射線宿酔、悪心・嘔吐・倦怠感など、は照射直後から数日以内にみられる急性期症状です。",
+      "say": "5番の放射線宿酔は、照射後の早い時期に出る吐き気やだるさなどです。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "骨壊死は、血流低下や線維化により生じる晩期障害の代表例です。",
+      "say": "照射から早く出る炎症などと、時間がたって血管や組織が傷んで出る骨壊死を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "結膜炎",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "脱　毛",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線宿酔",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -233,6 +233,25 @@
       "literal": "～",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "放射線治療の副作用が出る時期",
+      "rows": [
+        [
+          "早い時期",
+          "粘膜の炎症、脱毛、吐き気など"
+        ],
+        [
+          "数か月から数年後",
+          "血流障害などに伴う骨壊死"
+        ]
+      ],
+      "progressive": true,
+      "caption": "照射部位や治療法でも変わる"
     }
   ]
 }

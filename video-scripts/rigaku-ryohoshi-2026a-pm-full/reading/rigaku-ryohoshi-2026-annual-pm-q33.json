@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。股屈曲テストでは座位保持を介助しても構わない。",
+      "say": "答えは4番です。股関節を曲げるテストでは、座る姿勢を支えても構いません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エスアイエーエスの股屈曲テストでは座位で大腿を挙げる動作を評価します。",
+      "say": "4番の股屈曲テストは、脳卒中後の障害を調べるSIASの項目です。座った姿勢から、本人が太ももを持ち上げる力を見ます。体が倒れないよう支えても、脚は本人が動かします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、上肢触覚は手掌を刺激して評価します。手背ではありません。",
+      "say": "1番の手の甲で触覚を調べる案では、刺激する場所が違います。手のひらで調べます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、上肢関節可動域の項目は肩関節の外転で評価します。",
+      "say": "2番は肩を前に上げる屈曲です。この関節の動く範囲は、腕を横に上げる外転で見ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、集団伸展は1Bです。1クーロンはわずかでも分離した指の動きがみられる段階です。",
+      "say": "3番は指がまとまって伸びる動きです。これは1Bで、1Cは指を分けてわずかでも動かせる段階です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、膝・口テストの開始位置は対側の膝です。同側の大腿から挙げるという記述は合いません。",
+      "say": "5番の膝と口を結ぶテストでは、麻痺側と反対のひざから手を口へ上げます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測りたいのは股関節を屈曲する運動なので、必要に応じて座位保持を助けても、下肢の動き自体は本人が行います。",
+      "say": "姿勢を保てるかと、調べたい関節を自分で動かせるかを区別して測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,40 +187,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "上肢触覚は手背で評価する。",
-      "error_span": "上肢触覚は手背で評価する",
+      "judgement_span": "手背で評価",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "上肢関節可動域は肩関節屈曲で評価する。",
-      "error_span": "上肢関節可動域は肩関節屈曲で評価する",
-      "reason_mode": "brief",
+      "judgement_span": "肩関節屈曲",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "手指テストで集団伸展が可能なら1 C である。",
-      "error_span": "手指テストで集団伸展が可能なら1 C である",
+      "judgement_span": "集団伸展が可能なら1 C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "股屈曲テストでは座位保持を介助しても構わない。",
+      "judgement_span": "座位保持を介助しても",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "膝・口テストは麻痺肢手部を同側大腿上より挙上する。",
-      "error_span": "膝・口テストは麻痺肢手部を同側大腿上より挙上する",
+      "judgement_span": "同側大腿上",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -250,6 +250,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://journals.sagepub.com/doi/pdf/10.1177/0888439002239279"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "SIASで見る動きと測る場所",
+      "rows": [
+        [
+          "股屈曲",
+          "座って太ももを上げる"
+        ],
+        [
+          "上肢の触覚",
+          "手のひらを刺激"
+        ],
+        [
+          "肩の可動域",
+          "横に腕を上げる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "体を支えても脚は本人が動かす"
     }
   ]
 }

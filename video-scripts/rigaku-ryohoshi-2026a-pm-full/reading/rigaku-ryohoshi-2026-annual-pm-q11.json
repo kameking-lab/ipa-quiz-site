@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エムアールアイ。",
+      "say": "答えは1番のMRIです。発症直後の脳梗塞を見つけるのに適しています。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "突然発症の右片麻痺と構音障害から、左半球の脳梗塞、急性期、が疑われる。発症 1時間ほどで撮影した単純シーティーは、脳出血の除外には有用だが、超急性期の虚血性変化は写りにくい。次に行うべきはエムアールアイで、拡散強調画像、ディーダブリューアイ、により発症直後から梗塞巣を高感度に検出できる。",
+      "say": "1番のMRIは、磁石を使って体の中を写します。突然、右の手足に力が入らず話しにくくなったので、脳に血が届かない脳梗塞を疑います。拡散強調画像では、水の動きの変化から早い時期の脳梗塞を見つけられます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピーイーティー は糖代謝や受容体の機能画像で、急性期の救急診断には用いない。時間も設備も要する。誤り。",
+      "say": "2番のPETは、主に糖などの使われ方を写す検査です。救急で梗塞の場所を早く確認する目的には向きません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エスピーイーシーティー は脳血流を評価できるが、救急の初期診断で次に行う検査としては標準的でない。誤り。",
+      "say": "3番のSPECTは、脳の血流の分布を調べられます。この場面で次に行う標準の検査ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、造影シーティー は腫瘍や炎症の評価などに用いる。超急性期梗塞の検出にはエムアールアイの方が優れる。誤り。",
+      "say": "4番の造影CTは使い方によって血管の詰まりなどを調べられます。この設問では、発症直後の脳の組織の変化を捉えやすいMRIを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、頭部のエックス線検査では脳実質の病変を評価できない。誤り。",
+      "say": "5番のX線検査は頭の骨などを写します。脳の中の早い梗塞は判別できません。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エムアールエー を併用すれば血管の閉塞や狭窄も評価できる。",
+      "say": "発症から約1時間では、最初の単純CTで脳梗塞が写らなくても、拡散強調MRIで見つかることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "PET",
-      "error_span": "PET",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SPECT",
-      "error_span": "SPECT",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "造影CT",
-      "error_span": "造影CT",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "X 線検査",
-      "error_span": "X 線検査",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -272,6 +272,29 @@
       "literal": "MRA",
       "meaning": "ラベルまたは略号",
       "reading": "エムアールエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "発症直後の脳梗塞を調べる",
+      "rows": [
+        [
+          "18時に発症",
+          "右の手足の脱力、ろれつの異常"
+        ],
+        [
+          "19時に単純CT",
+          "出血の確認に有用"
+        ],
+        [
+          "次にMRI",
+          "水の動きの変化から梗塞を探す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "単純CTと拡散強調MRIの役割"
     }
   ]
 }

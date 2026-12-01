@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。不随意運動。",
+      "say": "答えは5番です。アテトーゼ型では、自分の意思と関係なく手足などが動きます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アテトーゼ型脳性麻痺は大脳基底核、錐体外路系、の障害が主体で、姿勢や情動に伴って生じる不随意運動、アテトーゼ様運動、筋緊張の動揺、が特徴です。",
+      "say": "5番の不随意運動は、自分で命令していないのに起こる動きです。アテトーゼ型では、指などがゆっくりねじれるように動くことがあります。痙直型では、むしろ筋のこわばりが目立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、視覚障害、斜視・屈折異常など、は脳性麻痺全般に合併しうるものです。アテトーゼ型に特徴的とはいえません。",
+      "say": "1番の視覚の問題は、どちらの型にも伴うことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、知的障害は脳性麻痺全般に合併します。一般に痙直型四肢麻痺などで頻度が高く、アテトーゼ型に特有ではありません。アテトーゼ型では知能が比較的保たれることも多いです。",
+      "say": "2番の知的障害も、アテトーゼ型だけの特徴ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、てんかんは痙直型、特に四肢麻痺・片麻痺、で合併頻度が高いです。アテトーゼ型で特徴的なものではありません。",
+      "say": "3番のてんかんは脳の電気活動の乱れによる発作で、痙直型にもみられます。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、歩行障害は痙直型・アテトーゼ型のどちらにもみられます。アテトーゼ型に特徴的な症状ではありません。",
+      "say": "4番の歩きづらさは、いずれの型にも起きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "痙直型は錐体路障害による痙縮が中心なので、痙直型と比べてアテトーゼ型で特徴的なのは不随意運動です。",
+      "say": "歩けるかだけでなく、意図しない動きと筋のこわばりのどちらが目立つかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,6 +224,25 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "脳性麻痺の2つの型で目立つこと",
+      "rows": [
+        [
+          "アテトーゼ型",
+          "意思と関係なく手足などが動く"
+        ],
+        [
+          "痙直型",
+          "筋に強いこわばりが出る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "動き方の特徴を比べる"
     }
   ]
 }

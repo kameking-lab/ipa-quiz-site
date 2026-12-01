@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。チームでのケアマネジメントを行う。4番。短時間であっても頻回に利用者への訪問を行う。",
+      "say": "答えは3番のチームで支援全体を組み立てることと、4番の短い時間でもこまめに訪問することです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーシーティー、包括的地域生活支援プログラムは、重い精神障害のある人が地域で暮らし続けられるよう、多職種チームが訪問を中心に支援する方法です。チーム全体でケアマネジメントを行い、短時間でも頻回に訪問します。",
+      "say": "3番のチームの支援では、異なる職種が情報を共有し、生活や治療の困りごとに一緒に対応します。4番のこまめな訪問は、重い精神障害があっても地域で生活を続けられるよう、必要な支援を届けるためです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーシーティーは日中に限らず、24時間365日の危機対応体制をとります。",
+      "say": "1番は日中だけの支援としています。夜間も、急に困ったときに連絡できる体制を取ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対象は軽度の人ではなく、入退院を繰り返すなど従来の外来支援では地域生活の維持が難しい重度の精神障害者です。",
+      "say": "2番は軽度の人を対象としていますが、主な対象は従来の支援だけでは地域で生活しにくい人です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーシーティーでは少人数担当を重視し、スタッフ1人当たりの利用者数は約10人程度です。25人程度というのは多すぎます。",
+      "say": "5番のスタッフ1人に25人は多すぎます。少人数を担当し、必要な訪問ができるようにします。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "24時間365日の対応が特徴で、担当者あたりの利用者数は少なく、おおむね10人程度、抑えます。",
+      "say": "包括的地域生活支援では、複数の職種で協力し、一人ひとりに十分な頻度で支援を届けます。",
       "transform_codes": [
         "format"
       ],
@@ -186,23 +186,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "日中に限定した支援を行う。",
-      "error_span": "日中に限定した支援を行う",
-      "reason_mode": "brief",
+      "judgement_span": "日中に限定",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "精神障害が軽度な患者が対象である。",
-      "error_span": "精神障害が軽度な患者が対象である",
+      "judgement_span": "精神障害が軽度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "チームでのケアマネジメントを行う。",
+      "judgement_span": "チームでのケアマネジメント",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -210,7 +210,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "短時間であっても頻回に利用者への訪問を行う。",
+      "judgement_span": "頻回に利用者への訪問",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -218,8 +218,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "スタッフ1人当たりの受持患者数を25人程度に抑えることが推奨される。",
-      "error_span": "スタッフ1人当たりの受持患者数を25人程度に抑えることが推奨される",
+      "judgement_span": "25人程度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -229,6 +229,29 @@
       "literal": "ACT",
       "meaning": "ラベルまたは略号",
       "reading": "エーシーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "ACTが地域へ届ける支援",
+      "rows": [
+        [
+          "支援の組み立て",
+          "異なる職種のチーム"
+        ],
+        [
+          "利用者との接点",
+          "短くてもこまめに訪問"
+        ],
+        [
+          "急な困りごと",
+          "夜間も対応できる体制"
+        ]
+      ],
+      "progressive": true,
+      "caption": "重い精神障害のある人の暮らしを支える"
     }
   ]
 }

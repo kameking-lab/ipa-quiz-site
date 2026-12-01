@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。Wearing、マイナス、off 現象。",
+      "say": "答えは5番のウェアリングオフ現象です。",
       "transform_codes": [
         "formula",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エルドパ長期服用中に、薬の効果持続時間が短縮して、次の服薬前に症状が悪化する現象をwearing、マイナス、off 現象という。",
+      "say": "5番のウェアリングオフは、パーキンソン病の薬が効いている時間が短くなり、次の服薬前に震えや動きにくさが戻る現象です。この人は薬が早く切れるようになったので一致します。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Cushing 現象は頭蓋内圧亢進に伴う血圧上昇と徐脈などの反応で、パーキンソン病の薬効とは無関係。",
+      "say": "1番のクッシング現象は頭の中の圧が高くなり、血圧が上がり脈が遅くなる反応です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、オーエヌ、マイナス、off 現象は、服薬時間とは無関係に急に症状が良くなったり、on、悪くなったり、off、する現象である。本症例は薬効時間の短縮であり、これはwearing、マイナス、off に当たる。",
+      "say": "2番のオンオフ現象は、薬を飲んだ時刻に合わせて予測しにくい急な切替えです。この症例は効く時間が短くなっています。",
       "transform_codes": [
         "formula",
         "label"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、Pusher 現象は脳卒中後に麻痺側へ押す傾きがみられる現象で、パーキンソン病の薬効とは別。",
+      "say": "3番のプッシャー現象は脳卒中後、体を麻痺した側へ押すように傾ける現象です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Raynaud 現象は寒冷などで指先の血管が攣縮して色調が変化する現象で、本症例とは関係がない。",
+      "say": "4番のレイノー現象は、寒さなどで指先の血管が縮み、指の色が変わる現象です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本症例の、薬の効用時間が短縮し、症状悪化、という記載に一致する。",
+      "say": "次の服薬前に薬の効果が早く切れるのがウェアリングオフです。",
       "transform_codes": [
         "format"
       ],
@@ -255,6 +255,25 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "ウェアリングオフの時間の流れ",
+      "rows": [
+        [
+          "薬を飲む",
+          "動きやすくなる"
+        ],
+        [
+          "次の服薬より前",
+          "薬の効果が切れ、症状が戻る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "薬が効く時間が前より短くなる"
     }
   ]
 }

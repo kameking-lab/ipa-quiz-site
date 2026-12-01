@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。支持基底面は足底とその間を含む面である。",
+      "say": "答えは3番です。立って体を支える範囲は、両足の裏とその間を含みます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "支持基底面は、足底と両足の間の部分を含めて囲んだ面です。したがって3が正答です。",
+      "say": "3番の支持基底面は、床に触れる所を外側から囲んだ面です。両足で立てば、足裏だけでなく、どちらの足にも触れない両足の間も囲まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、成人の重心が仙骨のやや前方、第2仙椎前方、にあります。幼児は頭部の比率が大きく、重心は成人より高い位置、胸椎下部付近、にあります。",
+      "say": "1番の幼児は頭が体に対して大きいため、重心が成人より高くなります。仙骨のすぐ前は成人の目安です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、安静立位の重心線は、耳垂付近、肩峰、大転子付近、股関節のやや後方、膝関節の前方、外果の前方を通ります。上前腸骨棘は通りません。",
+      "say": "2番の骨盤前面の出っ張りは、横から見た安静立位の重心線の目安ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Romberg 肢位は両足をそろえた閉脚立位で、支持基底面が狭く、開脚立位より安定性は低いです。",
+      "say": "4番のロンベルグの立ち方では足をそろえます。足を開いた場合より支える面が狭く、安定しにくくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、安静立位でも重心は前後左右にわずかに動揺し続けています。",
+      "say": "5番は前後に揺れないとしていますが、静かに立っていても体は前後左右に少し揺れます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって3が正答です。",
+      "say": "床に触れる両足の外側を結んで、立つときに体を支える範囲を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,23 +186,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "幼児の重心は仙骨のやや前方に位置する。",
-      "error_span": "幼児の重心は仙骨のやや前方に位置する",
+      "judgement_span": "仙骨のやや前方",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "安静立位時では重心線は上前腸骨棘を通る。",
-      "error_span": "安静立位時では重心線は上前腸骨棘を通る",
+      "judgement_span": "上前腸骨棘",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "支持基底面は足底とその間を含む面である。",
+      "judgement_span": "足底とその間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -210,18 +210,37 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Romberg 肢位は開脚立位より安定性が高い。",
-      "error_span": "Romberg 肢位は開脚立位より安定性が高い",
+      "judgement_span": "開脚立位より安定性が高い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "安静立位時では身体重心は前後に動揺しない。",
-      "error_span": "安静立位時では身体重心は前後に動揺しない",
-      "reason_mode": "brief",
+      "judgement_span": "前後に動揺しない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "足の広さと体の支え",
+      "rows": [
+        [
+          "足をそろえる",
+          "支える面が狭くなる"
+        ],
+        [
+          "左右に開く",
+          "支える面が広くなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "支える面には両足の間も入る"
     }
   ]
 }

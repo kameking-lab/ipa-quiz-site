@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Item Map を作成できる。",
+      "say": "答えは2番です。GMFMでは、課題の難しさを並べたアイテムマップを作れます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ジーエムエフエムは脳性麻痺児などの粗大運動能力の変化を評価します。",
+      "say": "2番のアイテムマップは、立つ、歩くなどの動作を難しさの順に置いた図です。GMFMの66項目版では、本人の点数をその図に当てはめ、次にできそうな動作を知る手がかりにします。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ジーエムエフエムは脳性麻痺児の粗大運動機能の変化を測るために開発されました。二分脊椎を開発対象とした尺度ではありません。",
+      "say": "1番の二分脊椎を対象に作った尺度ではありません。主に脳性麻痺児の大きな動作の変化を測るために開発されました。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対象の適否は粗大運動能力などで判断され、0、から、18歳と一律に定義する記述ではありません。",
+      "say": "3番の0歳から18歳は、一律の対象範囲ではありません。調べたい動作や運動の力で適用を考えます。",
       "transform_codes": [
         "formula"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、座位・立位・歩行などの粗大運動が対象です。セルフケアを評価する尺度とは目的が異なります。",
+      "say": "4番のセルフケアは食事や着替えなどです。GMFMは座る、立つ、走るなど体全体を動かす課題を測ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、レベル1から5の分類はジーエムエフシーエスの特徴です。ジーエムエフエムは機能の変化を得点で評価します。",
+      "say": "5番の5レベルに分けるのはGMFCSです。GMFMは動作を試して、点数で変化を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ジーエムエフエム、マイナス、66では各課題の難しさと本人の得点をItem Mapに示して、どの課題ができそうかを把握できます。",
+      "say": "GMFMは大きな動作がどのくらいできるかを点数で測り、アイテムマップで次の目標を考えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -195,40 +195,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "二分脊椎が対象である。",
-      "error_span": "二分脊椎が対象である",
+      "judgement_span": "二分脊椎が対象",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Item Map を作成できる。",
+      "judgement_span": "Item Map",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "対象年齢は0 ～18 歳である。",
-      "error_span": "対象年齢は0 ～18 歳である",
-      "reason_mode": "brief",
+      "judgement_span": "0 ～18 歳",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "セルフケアの評価が含まれる。",
-      "error_span": "セルフケアの評価が含まれる",
+      "judgement_span": "セルフケア",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "重症度をレベルⅠ～Ⅴに分類する。",
-      "error_span": "重症度をレベルⅠ～Ⅴに分類する",
+      "judgement_span": "レベルⅠ～Ⅴ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -282,6 +282,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://canchild.ca/resources/321-gmfm-scoring/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "GMFMとGMFCSの違い",
+      "rows": [
+        [
+          "GMFM",
+          "動作を採点し、変化を追う"
+        ],
+        [
+          "GMFMの66項目版",
+          "課題の難しさと点数を図で照らす"
+        ],
+        [
+          "GMFCS",
+          "普段の移動を5レベルに分ける"
+        ]
+      ],
+      "progressive": true,
+      "caption": "測る仕組みと分類する仕組み"
     }
   ]
 }
