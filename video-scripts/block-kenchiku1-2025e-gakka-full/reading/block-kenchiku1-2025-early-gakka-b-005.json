@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。四つの屋根面が一つの頂点に集まる屋根です。",
+      "say": "正解はロ。4つの面が1つの頂点に集まる屋根です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "図ロは四つの屋根面が一つの頂点に集まる方形屋根です。",
+      "say": "ロは「4つの面が1つの頂点に集まる屋根」でした。方形屋根では、四方の屋根が上の1点で出会います。水平に長い棟はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。図イは棟が直線となる形状で、方形屋根ではありません。",
+      "say": "イは「直線の棟がある屋根」でした。面が集まる場所が1点ではなく線になっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。図ハは一方向に傾いた片流れの形状です。",
+      "say": "ハは「1方向に傾く屋根」でした。片流れは、屋根面が1つの方向に下がる形です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。図ニは直線状の棟を持ち、方形屋根とは異なります。",
+      "say": "ニも「直線の棟がある屋根」でした。面が線で出会うので、頂点に集まる方形とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方形屋根では四つの屋根面が、一つの頂点に集まります。",
+      "say": "方形を探すときは、4つの屋根面と、その面が出会う1つの頂点を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "図イ",
       "error_span": "図イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -229,6 +229,32 @@
       "error_span": "図ニ",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "屋根面が集まる所",
+      "rows": [
+        [
+          "方形",
+          "4面が1点に集まる"
+        ],
+        [
+          "図イ・図ニ",
+          "直線の棟がある"
+        ],
+        [
+          "片流れ",
+          "1方向に傾く"
+        ]
+      ]
     }
   ]
 }

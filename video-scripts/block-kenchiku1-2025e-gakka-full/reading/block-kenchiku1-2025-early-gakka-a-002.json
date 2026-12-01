@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。1階の耐力壁は、ディー13以上の縦筋を400ミリメートル以下の間隔で入れます。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "本問では、3階建の1階耐力壁について、縦筋ディー13以上、間隔400ミリメートル以下の組合せが正しいとされています。鉄筋径と間隔を一組で押さえます。",
+      "say": "3階建ての1階で、縦筋がディー13以上、間隔は400ミリメートル以下という記述でした。耐力壁は建物に加わる力を受ける壁です。縦筋はその中に縦に入る鉄筋です。鉄筋の太さの下限と、間隔の上限を同時に満たします。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3階建ての1階耐力壁では、縦筋の呼び名と間隔の両方に条件があります。",
+      "say": "縦筋は太さだけでなく、隣の縦筋までの間隔も確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本建築学会補強コンクリートブロック造設計規準によれば、3階建補強コンクリートブロック造の1階の耐力壁の縦筋は、呼び名がD13以上で、間隔を400mm以下とする。",
+      "judgement_span": "D13以上で、間隔を400mm以下",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本建築学会補強コンクリートブロック造設計規準によれば、3階建補強コンクリートブロック造の1階の耐力壁の縦筋は、呼び名がD13以上で、間隔を400mm以下とする。",
+      "judgement_span": "D13以上で、間隔を400mm以下",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -154,6 +154,23 @@
       "literal": "・",
       "meaning": "並列する語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "3階建ての1階耐力壁に入れる縦筋",
+      "rows": [
+        [
+          "鉄筋の呼び名",
+          "D13以上"
+        ],
+        [
+          "縦筋の間隔",
+          "400 mm以下"
+        ]
+      ]
     }
   ]
 }

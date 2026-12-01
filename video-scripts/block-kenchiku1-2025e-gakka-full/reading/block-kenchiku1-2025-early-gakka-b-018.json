@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。フランス積みです。",
+      "say": "正解はハ。長い面と短い面が同じ段で交互に並ぶ、フランス積みです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "図は同じ段に長手と小口が交互に現れるフランス積みです。",
+      "say": "ハの「フランス積み」が当てはまります。れんがの長い側面は長手、短い側面は小口です。同じ1段の中で、この2つを交互に正面へ向けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。小口だけを並べた積み方とは異なります。",
+      "say": "イは「小口積み」でした。正面に見えるのは短い面で、長い面と交互には並びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。長手だけを並べた積み方とは異なります。",
+      "say": "ロは「長手積み」でした。これは長い面を正面へそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。長手の段と小口の段を交互にするイギリス積みとは異なります。",
+      "say": "ニは「イギリス積み」でした。長い面の段と短い面の段を交互に重ねます。交互になる単位が段です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ段で長手と小口を交互に置く積み方が、フランス積みです。",
+      "say": "長手と小口を交互にするのが、同じ段の中か、段ごとかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,6 +225,36 @@
       "error_span": "イギリス積み",
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "れんがを正面から見た並び方",
+      "rows": [
+        [
+          "フランス積み",
+          "同じ段で長手と小口が交互"
+        ],
+        [
+          "小口積み",
+          "小口を並べる"
+        ],
+        [
+          "長手積み",
+          "長手を並べる"
+        ],
+        [
+          "イギリス積み",
+          "長手の段と小口の段が交互"
+        ]
+      ]
     }
   ]
 }

@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。ディー13の質量は、長さ1メートル当たり995グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "異形棒鋼ディー13の単位質量は、1メートル当たり0.995キログラム、つまり995グラムです。560グラムはディー10の単位質量に当たります。",
+      "say": "ディー13が1メートルで560グラム、という記述でした。異形棒鋼は表面に節のある鉄筋です。日本産業規格では、呼び名ごとに1メートル当たりの質量が違います。560グラムはディー10の値で、ディー13には995グラムを使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "異形棒鋼の呼び名と、1メートル当たりの質量は組にして確認します。",
+      "say": "1メートル当たりの質量は、鉄筋の呼び名に対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,15 +115,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、異形棒鋼の呼び名D13の長さ1m当たりの質量は、560gである。",
-      "error_span": "日本産業規格(JIS)によれば、異形棒鋼の呼び名D13の長さ1m当たりの質量は、560gである。",
+      "judgement_span": "560g",
+      "error_span": "560g",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、異形棒鋼の呼び名D13の長さ1m当たりの質量は、560gである。",
+      "judgement_span": "560g",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -165,6 +165,23 @@
     {
       "claim": "異形棒鋼の単位質量はディー13が1メートル当たり0.995キログラム、ディー10が0.560キログラムです。",
       "source": "https://www.jisf.or.jp/business/standard/jis/documents/docs_kouzai_0700_JISG3112_20241220.pdf#page=11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "異形棒鋼1 m当たりの質量",
+      "rows": [
+        [
+          "D10",
+          "560 g"
+        ],
+        [
+          "D13",
+          "995 g"
+        ]
+      ]
     }
   ]
 }

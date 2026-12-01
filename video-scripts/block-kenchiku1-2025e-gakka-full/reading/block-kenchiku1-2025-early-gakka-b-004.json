@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。大引きです。",
+      "say": "正解はイ。下から床束で支えられ、上で根太を受ける大引きです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エーは根太を下から支える大引きです。",
+      "say": "イの「大引き」が当てはまります。大引きは、床下の短い柱である床束に載る太い横材です。その上に、床板を直接支える細い横材が直角に並びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。根太は床板を受け、大引きの上に配置される部材です。",
+      "say": "ロの「根太」は、床板のすぐ下の細い横材です。大引きの上に並び、床から受けた力を大引きへ渡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。鴨居は建具の上側などに設ける横材です。",
+      "say": "ハの「鴨居」は、引き戸などの上に取り付ける横材です。床を支える位置にはありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。なげしは柱に沿って水平に取り付ける部材で、エーとは異なります。",
+      "say": "ニの「なげし」は、柱に沿って水平に取り付ける部材です。床下で根太を受ける大引きとは位置が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床板を支える根太は、さらにその下の大引きで受けます。",
+      "say": "床板の重みは、根太、大引き、床束の順に伝わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "なげし",
       "error_span": "なげし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -235,6 +235,32 @@
       "literal": "A",
       "meaning": "原文の記号、型番、または略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "木の床組を支える順序",
+      "rows": [
+        [
+          "根太",
+          "床板を直接支える"
+        ],
+        [
+          "大引き",
+          "根太の下で受ける"
+        ],
+        [
+          "床束",
+          "短い柱で大引きを支える"
+        ]
+      ]
     }
   ]
 }

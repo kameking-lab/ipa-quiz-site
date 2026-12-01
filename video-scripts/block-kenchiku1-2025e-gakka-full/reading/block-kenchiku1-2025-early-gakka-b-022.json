@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。矩計図です。",
+      "say": "正解はロ。設計図書に当たるのは、建物各部の納まりを断面で示す矩計図です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "矩計図は各部の断面や納まりを示す設計図書です。",
+      "say": "ロの「矩計図」が当てはまります。矩計図は、基礎から屋根などまでを切ったように描く図です。高さや、材料同士がどうつながるかを示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。現寸図は本問で求める設計図書の正答ではありません。",
+      "say": "イは「現寸図」でした。現寸図は、部材などを実際と同じ大きさで描いて、加工や確認に使う図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。鉄筋加工図は加工、施工用の具体的な寸法などを示す図です。",
+      "say": "ハは「鉄筋加工図」でした。これは鉄筋の形や曲げる寸法を、加工するために具体的に示します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ブロック割付図は施工の割付けを具体化する図です。",
+      "say": "ニは「ブロック割付図」でした。壁のどこへどのブロックを配置するかを、施工できるように決めた図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "矩計図は、建物を縦に切った断面から各部の寸法と納まりを伝える設計図です。",
+      "say": "設計図が決める建物の構成と、現場で使う加工や配置の図を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋加工図",
       "error_span": "鉄筋加工図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,6 +203,36 @@
       "literal": "・",
       "meaning": "並列する語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "図面が示す範囲",
+      "rows": [
+        [
+          "矩計図",
+          "建物の断面と高さ、各部の納まり"
+        ],
+        [
+          "現寸図",
+          "加工や確認で使う実物大の形"
+        ],
+        [
+          "鉄筋加工図",
+          "鉄筋の曲げ方や寸法"
+        ],
+        [
+          "ブロック割付図",
+          "壁のブロック配置"
+        ]
+      ]
     }
   ]
 }

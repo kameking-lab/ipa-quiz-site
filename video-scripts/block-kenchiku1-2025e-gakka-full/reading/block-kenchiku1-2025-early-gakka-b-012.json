@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。水道配管は、目地部分を利用して埋込み配管となるようにするという選択肢です。",
+      "say": "正解はロ。水道管を目地に埋め込む、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "目地を利用して水道配管を埋め込む記述が誤りです。",
+      "say": "ロは「水道管を目地に埋める」でした。目地は、ブロックをつないで積むためのすき間です。目地に管の経路を入れると、本来つなぐ場所を管が占めます。この仕様では、目地をその経路に使いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。切断ブロックを中間の適切な位置に置く記述は適切です。",
+      "say": "イは「寸法を切り合わせたブロックを壁の途中に置く」でした。端数とは、同じ寸法のブロックだけでは納まらない分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。横方向の端数を取合部などの寸法で調整する記述は適切です。",
+      "say": "ハは「横の端数を壁端や交わる所のコンクリートで調整」でした。横の残り分は、端部や取合部の幅でも合わせられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。縦方向の端数を基礎や臥梁などの高さで調整する記述は適切です。",
+      "say": "ニは「縦の端数を基礎や臥梁などで調整」でした。臥梁は壁の上などに水平に通す梁です。上下の寸法で高さを調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "割付けの調整と配管の計画は、壁の目地を適切に確保できるように行います。",
+      "say": "ブロックを割り付けるときは、横の残り寸法と縦の残り寸法を分けて処理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,14 +173,14 @@
       "verdict": "incorrect",
       "judgement_span": "割付けの端数は、必要な寸法に切断したブロックを壁の中間の適当な位置に配置する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "水道配管は、目地部分を利用して埋込み配管となるようにする。",
-      "error_span": "水道配管は、目地部分を利用して埋込み配管となるようにする。",
+      "judgement_span": "目地部分を利用して埋込み配管",
+      "error_span": "目地部分を利用して埋込み配管",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "横方向の割付けで端数が出る場合は、壁の端部、L形、T形、十形の取合部のコンクリート寸法で調整する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -216,6 +216,32 @@
       "literal": "T",
       "meaning": "原文の記号、型番、または略号",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "空洞ブロックの寸法調整",
+      "rows": [
+        [
+          "途中の端数",
+          "必要な寸法の切断ブロック"
+        ],
+        [
+          "横方向",
+          "端部や取合いの幅で調整"
+        ],
+        [
+          "縦方向",
+          "布基礎・下り壁・臥梁の高さで調整"
+        ]
+      ]
     }
   ]
 }

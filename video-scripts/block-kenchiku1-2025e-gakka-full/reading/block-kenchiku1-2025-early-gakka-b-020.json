@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。防水性ブロックの透水性は、1平方メートル、1時間当たり300ミリリットル以下です。",
+      "say": "正解はロ。防水性ブロックの透水性は、1平方メートルにつき1時間で300ミリリットル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "防水性ブロックでは、単位面積を単位時間に通る水の量を基準にします。上限は1平方メートル、1時間当たり300ミリリットルです。",
+      "say": "ロは「防水性ブロックの透水性は300以下」でした。透水性は、材料を通り抜ける水の量です。比較できるように面積と時間をそろえ、1平方メートル当たり、1時間当たりで表します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。化粧部分を含めた最大厚さとする定義が不適切です。",
+      "say": "イは「化粧部分を含む最大厚さが正味厚さ」でした。正味厚さは、見た目の仕上げを足した最大寸法で判断する値ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。全断面積圧縮強さを一律12平方ミリメートル当たりニュートン以上とする記述は不適切です。",
+      "say": "ハは「全断面積圧縮強さは一律12以上」でした。押しつぶす力への強さは、ブロックの区分に対応させて確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。区分シー16番の質量吸水率を5パーセント以下とする数値が不適切です。",
+      "say": "ニは「シー16の質量吸水率は5パーセント以下」でした。吸水率は水を吸った分を重さで表します。水が通り抜ける量とは別で、5パーセントという限度は設問の区分に当てはまりません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "透水性は、通り抜ける水の量を面積と時間で割って表します。",
+      "say": "吸った水を重さで測る指標と、通った水を体積で測る指標を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "防水性ブロックの透水性は、300mL/(m²・h)以下である。",
+      "judgement_span": "300mL/(m²・h)以下",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "全断面積圧縮強さは、12N/mm²以上である。",
       "error_span": "全断面積圧縮強さは、12N/mm²以上である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -244,6 +244,28 @@
       "literal": "C",
       "meaning": "原文の記号、型番、または略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "ブロックと水の関係を測る指標",
+      "rows": [
+        [
+          "透水性",
+          "通った水。防水性ブロックは300 mL/(m²・h)以下"
+        ],
+        [
+          "質量吸水率",
+          "吸い込んだ水を質量の割合で表す"
+        ]
+      ]
     }
   ]
 }
