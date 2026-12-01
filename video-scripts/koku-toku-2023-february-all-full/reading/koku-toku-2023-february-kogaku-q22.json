@@ -1,0 +1,299 @@
+{
+  "question_id": "koku-toku-2023-february-kogaku-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20230610211505/https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku.pdf",
+    "answer_url": "https://web.archive.org/web/20230610211435/https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、ATC トランスポンダの動作について述べたものである。［　］内に入れるべき字句の組合せで、正しいのはどれか。",
+    "conditions": [
+      "SSR からの［A］の質問信号に対し自動的にB の情報パルスを応答信号として送信するこ\n\nとができる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "MTI／高度"
+      },
+      {
+        "label_official": "2",
+        "text": "MTI／速度"
+      },
+      {
+        "label_official": "3",
+        "text": "モードC／高度"
+      },
+      {
+        "label_official": "4",
+        "text": "モードC／速度"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "モードCの応答情報の空欄に入るものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。モードCの応答情報。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、エー、ティー、シー トランスポンダの動作について述べたものである。空欄内に入れるべき字句の組合せで、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス、エス、アール からの空欄エーの質問信号に対し自動的に空欄ビーの情報パルスを応答信号として送信することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、エム、ティー、アイ。空欄ビー、高度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、エム、ティー、アイ。空欄ビー、速度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、モードシー。空欄ビー、高度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、モードシー。空欄ビー、速度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モードCの応答情報の空欄に入るものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。空欄エー、モードシー。空欄ビー、高度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『空欄エー、モードシー。空欄ビー、高度』という内容でした。エス、エス、アールからモードシーの質問を受けると、トランスポンダは気圧高度に対応する符号を含む応答を返す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『空欄エー、エム、ティー、アイ。空欄ビー、高度』という内容でした。高度の情報は正しいが、エス、エス、アールが高度を求める質問の種類はモードシーである。エム、ティー、アイは移動目標表示の技術名である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『空欄エー、エム、ティー、アイ。空欄ビー、速度』という内容でした。エム、ティー、アイは固定物からの反射を抑えて移動目標を表示するものであり、速度を答えるトランスポンダ質問ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『空欄エー、モードシー。空欄ビー、速度』という内容でした。質問モードはモードシーで合うが、応答情報は速度ではなく高度に関する符号である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.summary13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エス、エス、アールからモードシーの質問を受けると、トランスポンダは気圧高度に対応する符号を含む応答を返す。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "MTI／高度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "MTI／速度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "モードC／高度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "モードC／速度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ATC",
+      "meaning": "エー、ティー、シー",
+      "reading": "エー、ティー、シー"
+    },
+    {
+      "literal": "SSR",
+      "meaning": "エス、エス、アール",
+      "reading": "エス、エス、アール"
+    },
+    {
+      "literal": "MTI",
+      "meaning": "エム、ティー、アイ",
+      "reading": "エム、ティー、アイ"
+    },
+    {
+      "literal": "モードC",
+      "meaning": "モードシー",
+      "reading": "モードシー"
+    },
+    {
+      "literal": "［A］",
+      "meaning": "空欄エー",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "［　］",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "こ\n\nと",
+      "meaning": "こと",
+      "reading": "こと"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason09"
+      ],
+      "kind": "compare",
+      "title": "モードCの応答情報",
+      "rows": [
+        [
+          "判断の対象",
+          "モードCの応答情報"
+        ],
+        [
+          "判断の根拠",
+          "エス、エス、アールからモードシーの質問を受けると、トランスポンダは気圧高度に対応する符号を含む応答を返す"
+        ]
+      ],
+      "progressive": false,
+      "caption": "モードCの応答情報"
+    }
+  ]
+}

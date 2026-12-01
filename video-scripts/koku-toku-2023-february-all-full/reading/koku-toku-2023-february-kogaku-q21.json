@@ -1,0 +1,314 @@
+{
+  "question_id": "koku-toku-2023-february-kogaku-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20230610211505/https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku.pdf",
+    "answer_url": "https://web.archive.org/web/20230610211435/https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述の［　］内に入れるべき字句の組合せで、正しいのはどれか。",
+    "conditions": [
+      "SSR モードS システムは、現在使用されているATCRBS と［A］、ICAO の国際標準方式の新しいシス\n\nテムである。この方式は、目的とする航空機にのみ［B］を指\n\n定して質問ができるため、交通量の多い空域でも目的機を見つけやすく、管制側と航空機間とでメッセージやデータ交換ができ、音声の通信量が少なくてすむ等の特徴がある。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "互換性はなく／時間"
+      },
+      {
+        "label_official": "2",
+        "text": "互換性はなく／アドレス"
+      },
+      {
+        "label_official": "3",
+        "text": "互換性があり／時間"
+      },
+      {
+        "label_official": "4",
+        "text": "互換性があり／アドレス"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "SSRモードSの選択質問の空欄に入るものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。SSRモードSの選択質問。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄内に入れるべき字句の組合せで、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス、エス、アール モードエス システムは、現在使用されているエー、ティー、シー、アール、ビー、エス と空欄エー、イカオ の国際標準方式の新しいシステムである。この方式は、目的とする航空機にのみ空欄ビーを指定して質問ができるため、交通量の多い空域でも目的機を見つけやすく、管制側と航空機間とでメッセージやデータ交換ができ、音声の通信量が少なくてすむ等の特徴がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エー、互換性はなく。空欄ビー、時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エー、互換性はなく。空欄ビー、アドレス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エー、互換性があり。空欄ビー、時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エー、互換性があり。空欄ビー、アドレス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "SSRモードSの選択質問の空欄に入るものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄エー、互換性があり。空欄ビー、アドレス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.reason09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『空欄エー、互換性があり。空欄ビー、アドレス』という内容でした。モードエスはエー、ティー、シー、アール、ビー、エスとの互換性を備え、固有の航空機アドレスを指定することで特定機だけに質問できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『空欄エー、互換性はなく。空欄ビー、時間』という内容でした。モードエスとエー、ティー、シー、アール、ビー、エスには互換性がある。選択的な質問に使うのも時間ではなく航空機ごとのアドレスである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『空欄エー、互換性はなく。空欄ビー、アドレス』という内容でした。機体ごとのアドレスを指定する点は正しいが、エー、ティー、シー、アール、ビー、エスと互換性がないとする点が誤りである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『空欄エー、互換性があり。空欄ビー、時間』という内容でした。エー、ティー、シー、アール、ビー、エスとの互換性を備える点は正しい。個々の機体を選ぶために指定するのは時間ではなくアドレスである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.summary13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "モードエスはエー、ティー、シー、アール、ビー、エスとの互換性を備え、固有の航空機アドレスを指定することで特定機だけに質問できる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "互換性はなく／時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "互換性はなく／アドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "互換性があり／時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "互換性があり／アドレス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ATCRBS",
+      "meaning": "エー、ティー、シー、アール、ビー、エス",
+      "reading": "エー、ティー、シー、アール、ビー、エス"
+    },
+    {
+      "literal": "ATC",
+      "meaning": "エー、ティー、シー",
+      "reading": "エー、ティー、シー"
+    },
+    {
+      "literal": "ICAO",
+      "meaning": "イカオ",
+      "reading": "イカオ"
+    },
+    {
+      "literal": "SSR",
+      "meaning": "エス、エス、アール",
+      "reading": "エス、エス、アール"
+    },
+    {
+      "literal": "モードS",
+      "meaning": "モードエス",
+      "reading": "モードエス"
+    },
+    {
+      "literal": "［A］",
+      "meaning": "空欄エー",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "［B］",
+      "meaning": "空欄ビー",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "［　］",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "シス\n\nテム",
+      "meaning": "システム",
+      "reading": "システム"
+    },
+    {
+      "literal": "指\n\n定",
+      "meaning": "指定",
+      "reading": "指定"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.reason09"
+      ],
+      "kind": "compare",
+      "title": "SSRモードSの選択質問",
+      "rows": [
+        [
+          "判断の対象",
+          "SSRモードSの選択質問"
+        ],
+        [
+          "判断の根拠",
+          "モードエスはエー、ティー、シー、アール、ビー、エスとの互換性を備え、固有の航空機アドレスを指定することで特定機だけに質問でき"
+        ]
+      ],
+      "progressive": false,
+      "caption": "SSRモードSの選択質問"
+    }
+  ]
+}
