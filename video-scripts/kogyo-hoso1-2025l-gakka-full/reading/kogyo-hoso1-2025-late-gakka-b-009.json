@@ -1,0 +1,199 @@
+{
+  "question_id": "kogyo-hoso1-2025-late-gakka-b-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、適切なものはどれか。\n合板の日本農林規格(JAS)によれば、表示厚さ15.0mm未満の構造用合板における単板の積層数は、(　)以上と規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "3"
+      },
+      {
+        "label_official": "ロ",
+        "text": "4"
+      },
+      {
+        "label_official": "ハ",
+        "text": "5"
+      },
+      {
+        "label_official": "ニ",
+        "text": "7"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本農林規格で表示厚さ15.0ミリメートル未満の構造用合板の積層数を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。構造用合板の積層数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、適切なものはどれか。合板の日本農林規格、ジェーエーエス、によれば、表示厚さ15.0ミリメートル未満の構造用合板における単板の積層数は、空欄以上と規定されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本農林規格で表示厚さ15.0ミリメートル未満の構造用合板の積層数を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。3層以上です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "表示厚さが15.0ミリメートル未満の厚さ区分では、単板の積層数の下限は3です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "「未満」は15.0ミリメートルちょうどを含まない条件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": "7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "解答欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "JAS",
+      "meaning": "英字の読み",
+      "reading": "ジェーエーエス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "表示厚さ15.0ミリメートル未満の構造用合板の単板積層数は3以上",
+      "source": "https://www.maff.go.jp/j/jas/kaigi/attach/pdf/221018-14.pdf#page=45"
+    }
+  ]
+}

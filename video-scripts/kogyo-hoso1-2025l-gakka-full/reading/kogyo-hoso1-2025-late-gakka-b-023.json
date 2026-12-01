@@ -1,0 +1,221 @@
+{
+  "question_id": "kogyo-hoso1-2025-late-gakka-b-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B69-%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%EF%BC%88%E5%B7%A5%E6%A5%AD%E5%8C%85%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、「∟ A×B×t－L」によって表される形鋼はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "等辺山形鋼又は不等辺山形鋼"
+      },
+      {
+        "label_official": "ロ",
+        "text": "軽溝形鋼"
+      },
+      {
+        "label_official": "ハ",
+        "text": "不等辺不等厚山形鋼"
+      },
+      {
+        "label_official": "ニ",
+        "text": "I形鋼"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "日本産業規格による直角記号と辺の寸法、厚さ、長さで表す形鋼を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。形鋼の寸法表記。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジスによれば、直角の形の記号に続けて、エー掛けるビー掛ける小文字のティーと表記し、区切りの後にエルを置く。この表記で表される形鋼はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、等辺山形鋼又は不等辺山形鋼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、軽溝形鋼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、不等辺不等厚山形鋼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、アイ形鋼。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格による直角記号と辺の寸法、厚さ、長さで表す形鋼を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。等辺山形鋼又は不等辺山形鋼です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "直角の断面記号は山形鋼に対応します。二つの辺の寸法を表し、厚さは一つの記号で示しています。辺の長さが同じ場合と異なる場合の両方を含む表記です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "辺の寸法が二つあり、厚さが一つなのが、この形鋼の表し方です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "等辺山形鋼又は不等辺山形鋼",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "軽溝形鋼",
+      "error_span": "軽溝形鋼",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "不等辺不等厚山形鋼",
+      "error_span": "不等辺不等厚山形鋼",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "I形鋼",
+      "error_span": "I形鋼",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "∟",
+      "meaning": "直角の形の記号",
+      "reading": "直角の形の記号"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "t",
+      "meaning": "小文字のティー",
+      "reading": "小文字のティー"
+    },
+    {
+      "literal": "－",
+      "meaning": "長さの表記の前の区切り",
+      "reading": "長さの表記の前の区切り"
+    },
+    {
+      "literal": "L",
+      "meaning": "エル",
+      "reading": "エル"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の読み",
+      "reading": "アイ"
+    }
+  ]
+}
