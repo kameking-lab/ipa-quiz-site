@@ -1,0 +1,295 @@
+{
+  "question_id": "shino-kunrenshi-2023-annual-am-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-10a_01.pdf#page=18",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "医師の具体的指示が必要な視能訓練士の業務はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "眼位検査"
+      },
+      {
+        "label_official": "2",
+        "text": "視力検査"
+      },
+      {
+        "label_official": "3",
+        "text": "OCT 検査"
+      },
+      {
+        "label_official": "4",
+        "text": "散瞳薬点眼"
+      },
+      {
+        "label_official": "5",
+        "text": "涙道通水通色素検査"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医師の具体的指示が必要な視能訓練士の業務はどれか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q39.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。医師の具体的指示が必要な視能訓練士の業務。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医師の具体的指示が必要な視能訓練士の業務はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q39.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。眼位検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。視力検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オーシーティー 検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。散瞳薬点眼。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。涙道通水通色素検査。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q39.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医師の具体的指示が必要な視能訓練士の業務はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q39.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番、散瞳薬点眼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、散瞳薬点眼という内容でした。散瞳薬を用いる検査は具体的な指示が必要である。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q39.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、眼位検査という内容でした。通常の眼位検査は薬剤を用いる検査と異なる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q39.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、視力検査という内容でした。通常の視力測定はこの具体的指示を要する検査の指定に当たらない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q39.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、オーシーティー 検査という内容でした。通常のOCT撮影そのものに、散瞳薬の使用は必須ではない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q39.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、涙道通水通色素検査という内容でした。色素の点眼を除く涙道通水通色素検査は、視能訓練士が行える眼科検査の範囲から除かれる。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q39.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "視能訓練士法第18条と施行規則では、散瞳薬を用いる検査には医師の具体的な指示を要する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "眼位検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "視力検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "OCT 検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q39.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "散瞳薬点眼",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "涙道通水通色素検査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q39.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39.10",
+        "q39.11",
+        "q39.12",
+        "q39.13"
+      ],
+      "kind": "compare",
+      "title": "医師の具体的指示が必要な視能訓練士の業務",
+      "rows": [
+        [
+          "4番",
+          "散瞳薬を用いる検査は具体的な指示が必要である"
+        ],
+        [
+          "1番",
+          "通常の眼位検査は薬剤を用いる検査と異なる"
+        ],
+        [
+          "2番",
+          "通常の視力測定はこの具体的指示を要する検査の指定に当たらない"
+        ],
+        [
+          "3番",
+          "通常のOCT撮影そのものに、散瞳薬の使用は必須ではない"
+        ]
+      ],
+      "active": {
+        "q39.10": 0,
+        "q39.11": 1,
+        "q39.12": 2,
+        "q39.13": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の参照資料",
+      "source": "https://www.mhlw.go.jp/content/10800000/000826743.pdf"
+    }
+  ]
+}
