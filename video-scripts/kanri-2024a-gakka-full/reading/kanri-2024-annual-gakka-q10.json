@@ -1,0 +1,300 @@
+{
+  "question_id": "kanri-2024-annual-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "以下の表は、甲管理組合の令和6年3月末日の決算で作成された一般（管理費）会計の未完成の貸借対照表である。（A）から（D）に入る科目の組合せとして最も適切なものはどれか。\n\n| 資産の部（科目） | 金額 | 負債・繰越金の部（科目） | 金額 |\n| --- | --- | --- | --- |\n| 現金預金 | 300,000円 | 預り金 | 100,000円 |\n| （A） | 100,000円 | （C） | 300,000円 |\n| （B） | 200,000円 | （D） | 100,000円 |\n| 什器及び備品 | 400,000円 | 次期繰越金 | 500,000円 |\n| 合計 | 1,000,000円 | 合計 | 1,000,000円 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A＝未払金、B＝前受金、C＝未収入金、D＝前払金"
+      },
+      {
+        "label_official": "2",
+        "text": "A＝未収入金、B＝前受金、C＝未払金、D＝前払金"
+      },
+      {
+        "label_official": "3",
+        "text": "A＝未払金、B＝前払金、C＝未収入金、D＝前受金"
+      },
+      {
+        "label_official": "4",
+        "text": "A＝未収入金、B＝前払金、C＝未払金、D＝前受金"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "最も適切なものの組合せはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。会計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の表は、甲管理組合の令和6年3月末日の決算で作成された一般、管理費、会計の未完成の貸借対照表である。単位はアンペア、から空欄ディーに入る科目の組合せとして最も適切なものはどれか。資産の部、科目、金額、負債・繰越金の部、科目、金額。現金預金、300000円、預り金、100000円。単位はアンペア、100000円、空欄シー、300000円。空欄ビー、200000円、空欄ディー、100000円。什器及び備品、400000円、次期繰越金、500000円。合計、1000000円、合計、1000000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーイコール未払金、ビーイコール前受金、シーイコール未収入金、ディーイコール前払金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーイコール未収入金、ビーイコール前受金、シーイコール未払金、ディーイコール前払金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーイコール未払金、ビーイコール前払金、シーイコール未収入金、ディーイコール前受金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーイコール未収入金、ビーイコール前払金、シーイコール未払金、ディーイコール前受金。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものの組合せはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーイコール未収入金、ビーイコール前払金、シーイコール未払金、ディーイコール前受金という内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "管理組合とは、所有者が建物の維持管理を行う団体です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エーイコール未収入金、ビーイコール前払金、シーイコール未払金、ディーイコール前受金」という内容でした。単位はアンペア、未収入金と空欄ビー前払金はどちらも資産科目であり、資産の部に適合します。空欄シー未払金と空欄ディー前受金はどちらも負債科目であり、負債の部に適合します。よって本肢が正解です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーイコール未払金、ビーイコール前受金、シーイコール未収入金、ディーイコール前払金」という内容でした。単位はアンペア、と空欄ビーは資産の部であるため、負債科目である未払金や前受金は入りません。本肢は資産の部に未払金が含まれており、また負債の部に資産科目を含んでいるため誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーイコール未収入金、ビーイコール前受金、シーイコール未払金、ディーイコール前払金」という内容でした。単位はアンペア、は資産の部ですが、空欄ビーに負債科目である前受金が入っています。また負債の部の空欄ディーに資産科目である前払金が入っており、貸借対照表の区分と一致しないため誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーイコール未払金、ビーイコール前払金、シーイコール未収入金、ディーイコール前受金」という内容でした。資産の部の、単位はアンペア、に負債科目である未払金が入っており、負債の部の空欄シーに資産科目である未収入金が入っています。資産と負債の科目の位置が逆転しているため本肢は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "空欄シー未払金と空欄ディー前受金はどちらも負債科目であり、負債の部に適合します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A＝未払金、B＝前受金、C＝未収入金、D＝前払金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A＝未収入金、B＝前受金、C＝未払金、D＝前払金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A＝未払金、B＝前払金、C＝未収入金、D＝前受金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "A＝未収入金、B＝前払金、C＝未払金、D＝前受金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "括弧内の単位",
+      "reading": "、単位はアンペア、"
+    },
+    {
+      "literal": "(D)",
+      "meaning": "空欄の記号",
+      "reading": "空欄ディー"
+    },
+    {
+      "literal": "(C)",
+      "meaning": "空欄の記号",
+      "reading": "空欄シー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "空欄の記号",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "=",
+      "meaning": "数学・単位・楽譜の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "アルファベットの記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "アルファベットの記号",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "会計",
+      "rows": [
+        [
+          "資産の部（科目）",
+          "金額",
+          "負債・繰越金の部（科目）",
+          "金額"
+        ],
+        [
+          "現金預金",
+          "300,000円",
+          "預り金",
+          "100,000円"
+        ],
+        [
+          "（A）",
+          "100,000円",
+          "（C）",
+          "300,000円"
+        ],
+        [
+          "（B）",
+          "200,000円",
+          "（D）",
+          "100,000円"
+        ]
+      ],
+      "caption": "空欄シー未払金と空欄ディー前受金はどちらも負債科目であり、負債の部に適合します"
+    }
+  ]
+}
