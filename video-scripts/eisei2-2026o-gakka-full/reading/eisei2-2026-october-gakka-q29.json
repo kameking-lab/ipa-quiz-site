@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エーは増加、空欄ビーは減少、空欄シーは副腎髄質、空欄ディーは副腎皮質、空欄イーは増加です。",
+      "say": "正解は5番。グルカゴンは増加、インスリンは減少。アドレナリンは副腎髄質、コルチゾールは副腎皮質から出て、どちらも血糖量を増加させます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "膵臓のグルカゴンは血糖量を増加させ、インスリンは減少させます。副腎髄質のアドレナリンと副腎皮質のコルチゾールは、どちらも血糖量を増加させます。",
+      "say": "5番は、膵臓の2つのホルモンが反対向きで、副腎の2つは血糖量を増やすという組合せでした。血糖量は、血液の中にあるブドウ糖の量です。グルカゴンは、肝臓に糖を放出させます。インスリンは、細胞が血液から糖を取り込むのを助けます。副腎の内側を髄質、外側を皮質といいます。内側のアドレナリンも、外側のコルチゾールも、血糖量を上げる方向に働きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "膵臓からの二つは反対に働き、副腎からの二つは血糖量を上げる方向に働きます。",
+      "say": "血糖量が下がるのはインスリンの働きで、副腎では髄質が内側、皮質が外側です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,32 +158,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "減少 ／ 増加 ／ 副腎皮質 ／ 副腎髄質 ／ 減少",
-      "error_span": "減少 ／ 増加 ／ 副腎皮質 ／ 副腎髄質 ／ 減少",
+      "judgement_span": "減少 ／ 増加",
+      "error_span": "減少 ／ 増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "減少 ／ 増加 ／ 副腎髄質 ／ 副腎皮質 ／ 増加",
-      "error_span": "減少 ／ 増加 ／ 副腎髄質 ／ 副腎皮質 ／ 増加",
+      "judgement_span": "減少 ／ 増加",
+      "error_span": "減少 ／ 増加",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "増加 ／ 減少 ／ 副腎皮質 ／ 副腎髄質 ／ 増加",
-      "error_span": "増加 ／ 減少 ／ 副腎皮質 ／ 副腎髄質 ／ 増加",
+      "judgement_span": "副腎皮質 ／ 副腎髄質",
+      "error_span": "副腎皮質 ／ 副腎髄質",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "増加 ／ 減少 ／ 副腎皮質 ／ 副腎髄質 ／ 減少",
-      "error_span": "増加 ／ 減少 ／ 副腎皮質 ／ 副腎髄質 ／ 減少",
+      "judgement_span": "副腎皮質 ／ 副腎髄質 ／ 減少",
+      "error_span": "副腎皮質 ／ 副腎髄質 ／ 減少",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "増加 ／ 減少 ／ 副腎髄質 ／ 副腎皮質 ／ 増加",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -236,6 +236,32 @@
       "literal": "~",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "血糖量を調節するホルモン",
+      "rows": [
+        [
+          "膵臓・グルカゴン",
+          "血糖量を増やす"
+        ],
+        [
+          "膵臓・インスリン",
+          "血糖量を減らす"
+        ],
+        [
+          "副腎髄質・アドレナリン",
+          "血糖量を増やす"
+        ],
+        [
+          "副腎皮質・コルチゾール",
+          "血糖量を増やす"
+        ]
+      ],
+      "caption": "副腎の髄質は内側、皮質は外側"
     }
   ]
 }

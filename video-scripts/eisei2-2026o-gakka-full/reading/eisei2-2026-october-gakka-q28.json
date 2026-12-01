@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エーは抗原、空欄ビーは体液性、空欄シーは免疫グロブリンです。",
+      "say": "正解は5番。空欄エーは抗原、ビーは体液性、シーは免疫グロブリンです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "抗体は侵入した抗原を特異的に認識して結合します。抗体が働くのは体液性免疫で、その抗体に当たる蛋白質は免疫グロブリンです。",
+      "say": "5番は、抗原に対して体液性免疫で免疫グロブリンが作られる、という組合せでした。抗原は、抗体が見分けて結びつく目印です。体液性免疫では、血液などの体液を通じて抗体が働きます。その抗体のたんぱく質としての名前が、免疫グロブリンです。たとえば3番のアルブミンは、血液中で物質を運ぶ役などを担う別のたんぱく質です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "結合される側が抗原、結合する側が抗体です。",
+      "say": "抗原は結びつく相手、免疫グロブリンは相手を見分けて結びつく抗体です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,32 +158,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "化学物質 ／ 体液性 ／ アルブミン",
-      "error_span": "化学物質 ／ 体液性 ／ アルブミン",
+      "judgement_span": "アルブミン",
+      "error_span": "アルブミン",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "化学物質 ／ 細胞性 ／ 免疫グロブリン",
-      "error_span": "化学物質 ／ 細胞性 ／ 免疫グロブリン",
+      "judgement_span": "細胞性",
+      "error_span": "細胞性",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "抗原 ／ 体液性 ／ アルブミン",
-      "error_span": "抗原 ／ 体液性 ／ アルブミン",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "アルブミン",
+      "error_span": "アルブミン",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "抗原 ／ 細胞性 ／ アルブミン",
-      "error_span": "抗原 ／ 細胞性 ／ アルブミン",
+      "judgement_span": "細胞性",
+      "error_span": "細胞性",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "抗原 ／ 体液性 ／ 免疫グロブリン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "~",
       "meaning": "記号の読み",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "term_list",
+      "title": "抗体の説明に出る3語",
+      "rows": [
+        [
+          "A 抗原",
+          "抗体が認識する目印"
+        ],
+        [
+          "B 体液性免疫",
+          "抗体が働く仕組み"
+        ],
+        [
+          "C 免疫グロブリン",
+          "抗体のタンパク質"
+        ]
+      ],
+      "caption": "認識する側とされる側を確認"
     }
   ]
 }

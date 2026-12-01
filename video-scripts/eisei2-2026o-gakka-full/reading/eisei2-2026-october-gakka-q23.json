@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビリルビンを分解する、という記述です。",
+      "say": "正解は3番。肝臓の働きはビリルビンを分解すること、という選択肢です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肝臓はビリルビンを処理して、胆汁へ排泄します。そのため、ビリルビンを分解するという記述が、この設問で問われた誤りです。",
+      "say": "3番は、肝臓でビリルビンを分解するという内容でした。ビリルビンは、古い赤血球が壊れたあとにできる黄色い色素です。肝臓は水になじむ形に変え、消化液の胆汁に入れて送り出します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。肝臓には、血液で運ばれた有害な物質を処理する働きがあります。",
+      "say": "1番は、血液に混じった有害な物質を分解するという内容でした。血液が肝臓を通ると、肝臓の細胞が一部の有害な物質を変化させ、体から出しやすくします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。肝臓はブドウ糖をグリコーゲンに変えて蓄え、血糖の調節に関わります。",
+      "say": "2番は、ブドウ糖をグリコーゲンに変えて蓄えるという内容でした。グリコーゲンは、ブドウ糖をたくさんつないだものです。肝臓は、血液中の糖が足りなくなったときに備えて蓄えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。肝臓では、アミノ酸の代謝で生じるアンモニアを尿素に変えます。",
+      "say": "4番は、アンモニアを尿素に変えるという内容でした。アミノ酸を利用するときに出るアンモニアは、体に有害です。肝臓で尿素に変えると、尿で出せます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。コレステロールやリン脂質の合成も、肝臓が担う働きに含まれます。",
+      "say": "5番は、肝臓でコレステロールとリン脂質をつくるという内容でした。どちらも細胞を包む膜の材料になる脂質です。肝臓には、要らないものを処理するほかに、体の材料をつくる役割もあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肝臓では、物質を分解する働きのほか、蓄積、合成、排泄のための処理も行われます。",
+      "say": "肝臓でビリルビンが受ける処理は、胆汁に出しやすい形への変化です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,17 +188,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "血液中の身体に有害な物質を分解する。",
+      "judgement_span": "有害な物質を分解する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ブドウ糖をグリコーゲンに変えて蓄える。",
+      "judgement_span": "グリコーゲンに変えて蓄える",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -206,24 +206,46 @@
       "verdict": "correct",
       "judgement_span": "ビリルビンを分解する",
       "error_span": "ビリルビンを分解する",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "アミノ酸の分解で生じたアンモニアから尿素を合成する。",
+      "judgement_span": "アンモニアから尿素を合成する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "コレステロールとリン脂質を合成する。",
+      "judgement_span": "コレステロールとリン脂質を合成する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "ビリルビンが排出される流れ",
+      "rows": [
+        [
+          "古い赤血球",
+          "分解されて色素が生じる"
+        ],
+        [
+          "肝臓",
+          "ビリルビンを処理"
+        ],
+        [
+          "胆汁",
+          "ビリルビンを腸へ運ぶ"
+        ]
+      ],
+      "caption": "肝臓で水になじむ形に変わる"
     }
   ]
 }
