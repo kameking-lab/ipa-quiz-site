@@ -214,7 +214,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。タンジェントの逆関数に、ミュー添字1を入れた値です。",
+      "say": "正解は2番。ミュー添字1の逆正接が、滑り始める境界の角度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "滑り始めの境界ではミリグラムエスアイエヌシータ添字1イコールミュー添字1ミリグラムシーオーエスシータ添字1となります。",
+      "say": "板の質量はエム、静止摩擦係数はミュー添字1です。重力エムジーを、坂に沿う向きと坂に垂直な向きに分けます。坂を下る向きは、エムジーにサインシータを掛けた値です。坂を押す力は、エムジーにコサインシータを掛けた値です。板が止まっていられる摩擦の最大値は、押す力にミュー添字1を掛けます。境界では、下る向きの重力とこの最大値が等しくなります。エムジーを両方から消し、コサインシータで割ります。サインをコサインで割るとタンジェントなので、タンジェントシータがミュー添字1に等しくなります。そこから角度を求めるのが逆正接です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -237,7 +237,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ミリグラムを消してティーエーエヌシータ添字1イコールミュー添字1となるので、シータ添字1イコールティーエーエヌのマイナス1乗ミュー添字1です。",
+      "say": "坂を下る向きに働く重力が、静止摩擦の最大値に達すると滑り始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,7 +249,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "cot⁻¹μ₁",
-      "error_span": "cot⁻¹μ₁",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -265,7 +265,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "cot⁻¹(mμ₁)",
-      "error_span": "cot⁻¹(mμ₁)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -273,7 +273,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "tan⁻¹(mμ₁)",
-      "error_span": "tan⁻¹(mμ₁)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -281,7 +281,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "cos⁻¹(mμ₁)",
-      "error_span": "cos⁻¹(mμ₁)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -384,6 +384,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "坂で滑り始める角度",
+      "rows": [
+        [
+          "斜面を下る力",
+          "mg sin θ₁"
+        ],
+        [
+          "最大の静止摩擦力",
+          "μ₁ mg cos θ₁"
+        ],
+        [
+          "境界で等しい",
+          "tan θ₁＝μ₁"
+        ],
+        [
+          "角度",
+          "θ₁＝tan⁻¹ μ₁"
+        ]
+      ],
+      "caption": "板の質量は両辺から消える",
+      "pinned_numbers": [
+        "板の質量 m",
+        "静止摩擦係数 μ₁",
+        "傾角 0≦θ＜π/2"
+      ],
+      "progressive": true
     }
   ]
 }

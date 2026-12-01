@@ -238,7 +238,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。低温0、高温エヌケー添字ビーエルオージー3です。",
+      "say": "正解は1番。低温の極限ではゼロ、高温ではエヌかけるボルツマン定数かけるログ3です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "低温極限ではすべてのスピンの値が1になる最低エネルギー状態だけを取るため、エントロピーは0です。高温極限では各スピンの3通りが等確率で、全体の状態数は3のエヌ乗です。",
+      "say": "ここでは、独立なエヌ個のスピンがあり、各スピンはマイナス1、ゼロ、プラス1の3通りです。磁場エイチと定数ミューは正です。エネルギーはスピンの合計にマイナスを付けて決まります。だからエネルギーが最小なのは、すべてプラス1の1通りです。温度がゼロに近づくと、この状態だけが残ります。エントロピーは、等しく現れる状態の数の対数に、ボルツマン定数を掛けたものです。1通りではログ1がゼロなので、エントロピーもゼロです。とても高温では、1個につき3通りがほぼ同じ確率です。エヌ個では3のエヌ乗通り。その対数はエヌかけるログ3です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -261,7 +261,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "その自然対数にボルツマン定数を掛けると、エヌかけるケー添字ビーかけるログ3になります。",
+      "say": "温度が低いときは最低エネルギーの状態を、高いときは等しく現れる状態の数を数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -281,7 +281,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "低温0・高温k_B log N",
-      "error_span": "低温0・高温k_B log N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -289,7 +289,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "低温k_B log 3・高温0",
-      "error_span": "低温k_B log 3・高温0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -297,7 +297,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "低温k_B log 3・高温Nk_B log 3",
-      "error_span": "低温k_B log 3・高温Nk_B log 3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -305,7 +305,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "低温k_B log 3・高温k_B log N",
-      "error_span": "低温k_B log 3・高温k_B log N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -350,6 +350,38 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "低温と高温で状態の数を比べる",
+      "rows": [
+        [
+          "低温",
+          "全スピンが＋1。状態は1通り"
+        ],
+        [
+          "低温のエントロピー",
+          "S＝k_B log 1＝0"
+        ],
+        [
+          "高温",
+          "各スピン3通り。全体で3ᴺ通り"
+        ],
+        [
+          "高温のエントロピー",
+          "S＝k_B log(3ᴺ)＝Nk_B log 3"
+        ]
+      ],
+      "caption": "温度が高い極限では状態のエネルギー差が効かなくなる",
+      "pinned_numbers": [
+        "独立なスピン N個",
+        "各スピン −1、0、＋1",
+        "磁場 H＞0"
+      ],
+      "progressive": true
     }
   ]
 }

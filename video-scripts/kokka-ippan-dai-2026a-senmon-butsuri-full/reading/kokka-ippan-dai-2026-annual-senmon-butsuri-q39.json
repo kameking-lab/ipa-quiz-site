@@ -193,7 +193,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述3。7電子ボルトです。",
+      "say": "正解は2番。飛び出す電子の運動エネルギーは最大で約3.7電子ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "光子のエネルギーは1.2かける10のマイナス6乗割る、2.0かける10のマイナス7乗、イコール6.0電子ボルトです。",
+      "say": "光を小さなエネルギーの粒として考え、その粒を光子と呼びます。波長は、2.0かける10のマイナス7乗メートルです。問題で与えられたエイチシーをこの波長で割ると、光子1個のエネルギーが6.0電子ボルトになります。カリウムから電子が外に出るのに、最低でも2.3電子ボルトが必要です。これが仕事関数です。6.0から2.3を引いた残りが、飛び出す電子に与えられる運動エネルギーの最大値です。よって3.7電子ボルトです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "仕事関数2.3電子ボルトを引いた残りの3.7電子ボルトが最大運動エネルギーになる。",
+      "say": "光から受け取ったエネルギーから、表面を抜け出すのに使う分を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,7 +228,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2.7 eV",
-      "error_span": "2.7 eV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -244,7 +244,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5.7 eV",
-      "error_span": "5.7 eV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -252,7 +252,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7.3 eV",
-      "error_span": "7.3 eV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -260,7 +260,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8.3 eV",
-      "error_span": "8.3 eV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -325,6 +325,34 @@
       "literal": "/",
       "meaning": "文脈に応じた除算や区切り",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "光子のエネルギーから仕事関数を引く",
+      "rows": [
+        [
+          "光子のエネルギー",
+          "hc/λ＝(1.2×10⁻⁶)/(2.0×10⁻⁷)＝6.0 eV"
+        ],
+        [
+          "表面から出る最低限のエネルギー",
+          "2.3 eV"
+        ],
+        [
+          "運動エネルギーの最大値",
+          "6.0−2.3＝3.7 eV"
+        ]
+      ],
+      "caption": "金属の中で失うエネルギーが最少の場合",
+      "pinned_numbers": [
+        "波長 2.0×10⁻⁷ m",
+        "hc＝1.2×10⁻⁶ eV·m",
+        "仕事関数 2.3 eV"
+      ],
+      "progressive": true
     }
   ]
 }

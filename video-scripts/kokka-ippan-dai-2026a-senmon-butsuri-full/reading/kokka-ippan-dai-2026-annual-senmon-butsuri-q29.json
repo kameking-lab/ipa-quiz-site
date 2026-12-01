@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。キュー小なり0、ディーイコール2エムブイ割る、キュー、ビーです。",
+      "say": "正解は5番。電荷は負で、直径は2エムブイを、電荷の絶対値とビーの積で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "円の右端で速度が足すワイ方向なら、ブイかけるビーは足すエックス方向を向くので、中心向きの力を得るにはキュー小なり0です。",
+      "say": "質量エム、電荷キューの粒子が、磁場のある平面で速さブイの円運動をします。磁場はゼット軸の正の向きです。円の右端では、反時計回りなので粒子は上、つまりワイの正の向きへ進みます。速度と磁場の外積は、この点ではエックスの正の向きです。円の中心は左なので、力は逆に向きます。それには、掛ける電荷キューが負でなければなりません。磁場による力の大きさは、電荷の絶対値かける速さかける磁場です。一方、円を描くための中心向きの力は、質量かける速さの2乗を半径で割ります。等しいと置くと速さが1つ消えます。半径はエムブイを電荷の大きさとビーの積で割り、直径はその2倍です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エムブイの2乗割るアールイコール、キュー、ブイビーより直径は2エムブイ割る、キュー、ビー、となります。",
+      "say": "円を描くには、速さを変える力ではなく、進む向きを中心へ曲げる力が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "q＞0・d＝2mv²B/｜q｜",
-      "error_span": "q＞0・d＝2mv²B/｜q｜",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -204,7 +204,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "q＞0・d＝2mv/(｜q｜B)",
-      "error_span": "q＞0・d＝2mv/(｜q｜B)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "q＜0・d＝2mv²B/｜q｜",
-      "error_span": "q＜0・d＝2mv²B/｜q｜",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "q＜0・d＝2mv²/(｜q｜B)",
-      "error_span": "q＜0・d＝2mv²/(｜q｜B)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,6 +328,38 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "円を描く電荷の符号と直径",
+      "rows": [
+        [
+          "右端での向き",
+          "vは＋y、Bは＋z → v×Bは＋x"
+        ],
+        [
+          "中心向きの力",
+          "−x向きなのでq＜0"
+        ],
+        [
+          "力の大きさ",
+          "|q|vB＝mv²/r"
+        ],
+        [
+          "直径",
+          "d＝2r＝2mv/(|q|B)"
+        ]
+      ],
+      "caption": "力は円の中心を向く",
+      "pinned_numbers": [
+        "磁束密度 Bは＋z方向",
+        "質量 m、速さ v",
+        "＋z側から反時計回り"
+      ],
+      "progressive": true
     }
   ]
 }

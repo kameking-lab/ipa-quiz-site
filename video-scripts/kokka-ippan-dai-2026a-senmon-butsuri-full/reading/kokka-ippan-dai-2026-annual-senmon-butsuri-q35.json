@@ -238,7 +238,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。固有値はエイチバーかけるケー添字エヌ。固有関数は指数がアイかけるケー添字エヌかけるエックスの指数関数を、ルートエルで割ったものです。",
+      "say": "正解は3番。運動量はエイチバーかける波数。波動関数は指数関数をエルの平方根で割った形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "指数がアイかけるケー添字エヌかけるエックスの指数関数を、エックスで微分し、マイナスアイとエイチバーを掛けます。元の関数にエイチバーかけるケー添字エヌが掛かるので、これが運動量の固有値です。指数関数の絶対値は1なので、ルートエルで割った関数の絶対値の2乗は1割るエルです。長さエルにわたる積分は1になります。",
+      "say": "粒子はエックス方向に自由に動き、長さエルで波動関数が繰り返します。使える波数は、2パイに整数エヌを掛け、エルで割った値です。波を、指数がアイかける波数かける位置の指数関数で表します。位置で微分すると、元の波にアイと波数が掛かります。それに運動量の演算であるマイナスアイとエイチバーを掛けます。マイナスアイとアイを掛けた値は1です。だから元の波に掛かる係数はエイチバーと波数の積です。これが運動量の値になります。波の絶対値はどこでも1です。エルの平方根で割ると、絶対値の2乗が1割るエルになり、長さエルで足すと1になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -261,7 +261,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "運動量の固有値は微分で、規格化の定数は存在確率の積分で決まります。",
+      "say": "運動量を測る演算で残る係数を求め、次に長さエルで確率が1になるように大きさを調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -273,7 +273,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "固有値ℏ²kₙ²/(2m)・固有関数exp(ikₙx)/√L",
-      "error_span": "固有値ℏ²kₙ²/(2m)・固有関数exp(ikₙx)/√L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -281,7 +281,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "固有値ℏ²kₙ²/(2m)・固有関数√(2/L) sin(kₙx)",
-      "error_span": "固有値ℏ²kₙ²/(2m)・固有関数√(2/L) sin(kₙx)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -297,7 +297,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "固有値ℏkₙ・固有関数√(2/L) sin(kₙx)",
-      "error_span": "固有値ℏkₙ・固有関数√(2/L) sin(kₙx)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -305,7 +305,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "固有値ℏkₙ・固有関数exp(ikₙx)/√(2L)",
-      "error_span": "固有値ℏkₙ・固有関数exp(ikₙx)/√(2L)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -415,6 +415,38 @@
       "literal": "L",
       "meaning": "単位",
       "reading": "リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "運動量と波の大きさを決める",
+      "rows": [
+        [
+          "周期条件",
+          "kₙ＝2πn/L、nは整数"
+        ],
+        [
+          "運動量演算",
+          "−iℏ d/dx［exp(ikₙx)］＝ℏkₙ exp(ikₙx)"
+        ],
+        [
+          "存在確率を1に",
+          "|exp(ikₙx)/√L|²＝1/L"
+        ],
+        [
+          "長さLで積分",
+          "L×(1/L)＝1"
+        ]
+      ],
+      "caption": "ℏ²kₙ²/(2m)はエネルギー",
+      "pinned_numbers": [
+        "周期 L",
+        "波数 kₙ＝2πn/L",
+        "運動量演算子 −iℏ d/dx"
+      ],
+      "progressive": true
     }
   ]
 }

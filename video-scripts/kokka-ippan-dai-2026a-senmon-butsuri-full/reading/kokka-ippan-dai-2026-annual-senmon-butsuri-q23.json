@@ -203,7 +203,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0.28ジュール毎グラム毎ケルビンです。",
+      "say": "正解は3番。金属1グラムを1ケルビン温めるには、0.28ジュール必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "80回の落下による重力の仕事は80かける2.5かける9.8かける1.0イコール1960ジュールです。",
+      "say": "金属は2.5キログラムです。高さ1.0メートルから80回落とすと、温度が2.8ケルビン上がりました。重力加速度は9.8です。1回の落下で重力がする仕事は、質量2.5に、9.8と高さ1.0を掛けた24.5ジュールです。80回で1,960ジュールになります。比熱の単位は1グラム当たりです。質量を2,500グラムに直します。1,960を2,500と温度上昇2.8の積で割ると、1グラムを1ケルビン上げるのに必要な量は0.28ジュールです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -226,7 +226,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "金属の質量を2500グラムとして、比熱は1960割る、2500かける2.8、イコール0.28ジュール毎グラム毎ケルビンとなります。",
+      "say": "落下で重力がした仕事がすべて熱になり、金属を温めたと考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +238,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.16 J/(g·K)",
-      "error_span": "0.16 J/(g·K)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -246,7 +246,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.22 J/(g·K)",
-      "error_span": "0.22 J/(g·K)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -262,7 +262,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.34 J/(g·K)",
-      "error_span": "0.34 J/(g·K)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -270,7 +270,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.40 J/(g·K)",
-      "error_span": "0.40 J/(g·K)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -325,6 +325,35 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "重力の仕事を比熱に換算",
+      "rows": [
+        [
+          "1回に重力がする仕事",
+          "2.5×9.8×1.0＝24.5 J"
+        ],
+        [
+          "80回分",
+          "24.5×80＝1,960 J"
+        ],
+        [
+          "比熱",
+          "1,960÷(2,500×2.8)＝0.28 J/(g·K)"
+        ]
+      ],
+      "caption": "2.5 kgは2,500 gに直して割る",
+      "pinned_numbers": [
+        "金属 2.5 kg、高さ1.0 m",
+        "80回落下",
+        "温度上昇2.8 K",
+        "重力加速度9.8 m/s²"
+      ],
+      "progressive": true
     }
   ]
 }

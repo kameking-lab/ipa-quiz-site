@@ -208,7 +208,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アキュービーワイの時間微分、イマイナスキュービーエックスの時間微分、ウ0です。",
+      "say": "正解は3番。エックス方向はキュービーかけるワイ方向の速さ、ワイ方向はマイナスキュービーかけるエックス方向の速さ、ゼット方向はゼロです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "オイラー、ラグランジュ方程式をエックスに適用すると、ラグランジアンのエックスによる偏微分が、キューかけるビーかけるワイの時間微分です。ワイに適用すると、エムかけるワイの時間微分にキューかけるビーかけるエックスを足したものの時間微分が0です。ゼット方向の力は0なので、運動方程式の右辺は順に、キューかけるビーかけるワイの時間微分、マイナスキューかけるビーかけるエックスの時間微分、0になります。",
+      "say": "ラグランジアンは、運動方程式を作るために使う量です。問題では磁場はゼットの正の向きで、運動エネルギーにキュービーかけるエックスかけるワイの速度が足されています。エックスについて、速さで微分した部分は質量かけるエックスの速度です。これを時間で微分し、質量かける加速度になります。座標エックスで微分した部分は、キュービーかけるワイの速度です。ワイでは、速さで微分すると質量かけるワイの速度に、キュービーかけるエックスが加わります。時間で微分した結果はゼロなので、追加分を右へ移すとマイナスキュービーかけるエックスの速度です。ゼットの位置に直接関わる項はなく、ゼット方向の力はゼロです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -231,7 +231,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "速度と磁場の向きから、ローレンツ力はゼット方向の成分を持ちません。",
+      "say": "それぞれの座標そのものが式にあるか、座標の時間変化が式にあるかを分けて微分します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -243,7 +243,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア −qBẏ・イ qBẋ・ウ 0",
-      "error_span": "ア −qBẏ・イ qBẋ・ウ 0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -251,7 +251,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア −qBẏ・イ qBẋ・ウ qBż",
-      "error_span": "ア −qBẏ・イ qBẋ・ウ qBż",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -267,7 +267,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア qBẏ・イ −qBẋ・ウ qBż",
-      "error_span": "ア qBẏ・イ −qBẋ・ウ qBż",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -275,7 +275,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア qBẏ・イ qBẋ・ウ 0",
-      "error_span": "ア qBẏ・イ qBẋ・ウ 0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -380,6 +380,34 @@
       "literal": "xy",
       "meaning": "英字の記号または略語",
       "reading": "エックスワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ラグランジアンから力を求める",
+      "rows": [
+        [
+          "エックス方向",
+          "d(mẋ)/dt＝qBẏ"
+        ],
+        [
+          "ワイ方向",
+          "d(mẏ＋qBx)/dt＝0 → mÿ＝−qBẋ"
+        ],
+        [
+          "ゼット方向",
+          "d(mż)/dt＝0"
+        ]
+      ],
+      "caption": "座標と速度を別々に微分",
+      "pinned_numbers": [
+        "磁場 Bは＋z方向",
+        "質量 m、電荷 q",
+        "磁場に関わる項 qBxẏ"
+      ],
+      "progressive": true
     }
   ]
 }

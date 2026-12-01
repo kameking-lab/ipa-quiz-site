@@ -259,7 +259,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは微小長さディーエックスに、エフをパイかけるイーかける、半径の式の全体の2乗で割った値を掛ける。半径の式は、ビーひくエーにエックス割るエルを掛けてエーを足したもの。イはエフかけるエルを、パイかけるイーかけるエーかけるビーで割るです。",
+      "say": "正解は4番。短い部分の縮みは断面の半径の2乗で割り、全体は両端の半径の積で割る組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -270,7 +270,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "棒の微小部分には、力エフを断面積パイアールの2乗で割った応力がかかります。これをヤング率イーで割るとひずみが出るので、微小長さを掛けて縮みを求めます。半径の式を分母に代入し、左端の0から右端のエルまで積分すると、半径の2乗の逆数の積分がエル割るエーとビーの積になります。これにエフ割るパイイーを掛けると、棒全体の縮みです。",
+      "say": "棒の長さはエル、左の半径はエー、右の半径はビー。両端から力エフで押し、材料のヤング率はイーです。ヤング率は材料の伸び縮みのしにくさです。細かく切った部分の半径をアールとすると、円の断面積はパイかけるアールの2乗です。力を面積で割り、ヤング率で割ると、その部分の縮む割合になります。さらに短い長さを掛けると、その部分の縮みです。半径はエーからビーまで直線的に変わります。縮みを足す積分では、半径の2乗で割る部分を半径の逆数の差に直せます。左端の半径の逆数から右端の逆数を引き、半径の変わり方で割ります。整理すると、エルをエーとビーの積で割った値です。残りのエフをパイとイーで割った係数を掛けて、4番になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -282,7 +282,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "断面積が変わる棒では、場所ごとの微小な縮みを積分して足し合わせます。",
+      "say": "太さが変わる棒は、短く切ったと考え、各部分の縮みを全て足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -294,7 +294,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア F dx/{4πE[a＋(b−a)x/L]²}・イ FL/(πEab)",
-      "error_span": "ア F dx/{4πE[a＋(b−a)x/L]²}・イ FL/(πEab)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -302,7 +302,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア F dx/{4πE[a＋(b−a)x/L]²}・イ 4FL/[πE(a＋b)²]",
-      "error_span": "ア F dx/{4πE[a＋(b−a)x/L]²}・イ 4FL/[πE(a＋b)²]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -310,7 +310,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア F dx/{πE[a＋(b−a)x/L]²}・イ FL/[πE(a＋b)²]",
-      "error_span": "ア F dx/{πE[a＋(b−a)x/L]²}・イ FL/[πE(a＋b)²]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -326,7 +326,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア F dx/{πE[a＋(b−a)x/L]²}・イ 4FL/[πE(a＋b)²]",
-      "error_span": "ア F dx/{πE[a＋(b−a)x/L]²}・イ 4FL/[πE(a＋b)²]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -429,6 +429,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "短い部分の縮みを足す",
+      "rows": [
+        [
+          "断面積",
+          "S(x)＝πr(x)²"
+        ],
+        [
+          "部分の縮み",
+          "F dx / [Eπr(x)²]"
+        ],
+        [
+          "半径の項を積分",
+          "∫₀ᴸ dx/r(x)²＝L(1/a−1/b)/(b−a)＝L/(ab)"
+        ],
+        [
+          "棒全体の縮み",
+          "FL/(πEab)"
+        ]
+      ],
+      "caption": "両端の半径が等しい場合も全体の式は同じ",
+      "pinned_numbers": [
+        "棒の長さ L",
+        "両端の半径 a、b",
+        "軸方向の力 F",
+        "ヤング率 E"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -189,7 +189,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述1。5倍です。",
+      "say": "正解は4番。容器の圧力は最初の1.5倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "初めの二原子分子をエヌ個とすると、半減期後にはトリチウム分子がエヌ割る2個、ヘリウム原子がエヌ個になる。",
+      "say": "封入直後のトリチウム分子をエヌ個とすると、1分子に原子が2個あるので、トリチウム原子は2エヌ個です。半減期は12.3年です。その期間がたつと、原子は半分が残り、半分がヘリウム3になります。残ったトリチウム原子エヌ個は、問題の二原子分子として数えると、エヌの半分の分子です。ヘリウムは1原子で1粒なので、エヌ粒です。気体の粒は合計で、エヌの半分とエヌを足して1.5エヌです。密閉容器で温度と体積が一定なので、圧力も最初の1.5倍になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -212,7 +212,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "温度と体積が一定なので、圧力は合計粒子数に比例して1.5倍となります。",
+      "say": "温度と容器の体積が一定なら、圧力はガスの粒子の数に比例します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.5倍",
-      "error_span": "0.5倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -232,7 +232,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.75倍",
-      "error_span": "0.75倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -240,7 +240,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1倍",
-      "error_span": "1倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -256,7 +256,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2倍",
-      "error_span": "2倍",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -271,6 +271,38 @@
       "literal": "/",
       "meaning": "文脈に応じた除算や区切り",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "原子と気体の粒子の数を区別",
+      "rows": [
+        [
+          "最初",
+          "³H₂がN分子。³H原子は2N個"
+        ],
+        [
+          "半減期が経過",
+          "³H原子N個、³He原子N個"
+        ],
+        [
+          "気体の粒子数",
+          "³H₂はN/2分子、³HeはN原子"
+        ],
+        [
+          "圧力の比",
+          "(N/2＋N)/N＝1.5"
+        ]
+      ],
+      "caption": "ヘリウムは1原子で1粒",
+      "pinned_numbers": [
+        "経過 12.3年＝半減期1回分",
+        "初めの³H₂はN分子",
+        "温度・体積一定"
+      ],
+      "progressive": true
     }
   ]
 }

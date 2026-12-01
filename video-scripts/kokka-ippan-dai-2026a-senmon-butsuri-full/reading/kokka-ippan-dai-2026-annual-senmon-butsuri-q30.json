@@ -229,7 +229,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2シーブイ割る3です。",
+      "say": "正解は2番。2番目のコンデンサーの電気量は、シーブイの3分の2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "初めはシー添字1にシーブイが蓄えられ、その後はエス添字1が開いているため、二つの左側極板の電荷の和シーブイが保たれる。",
+      "say": "コンデンサーは、2枚の板に電気をたくわえる部品です。たくわえる電気量は、電気容量と電圧の積です。最初に、容量シーの1番目だけを電圧ブイの電源につなぐので、シーかけるブイがたまります。次に、電源を切って2つを並列につなぎます。合わせた電気量は、外へ出ないので同じシーブイです。2つの両端がつながっているので、電圧は等しくなります。容量はシーと2シーで、2番目の方が2倍です。よって電気量も1対2に分かれます。2番目には全体の3分の2、つまりシーブイの3分の2がたまります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -252,7 +252,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "並列の合成容量は3シーなので、シー添字2には2シーかけるかっこ、ブイ割る3、かっこ閉じイコール2シーブイ割る3が蓄えられる。",
+      "say": "電源を切り離してから並列につなぐと、合わせた電荷を保ちながら同じ電圧になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -264,7 +264,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "CV/3",
-      "error_span": "CV/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -280,7 +280,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "CV",
-      "error_span": "CV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -288,7 +288,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2CV",
-      "error_span": "2CV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -296,7 +296,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3CV",
-      "error_span": "3CV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -354,6 +354,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "切り離した電荷が2つに分かれる",
+      "rows": [
+        [
+          "最初",
+          "C₁の電荷 CV、C₂は0"
+        ],
+        [
+          "つないだ後",
+          "合計容量 C＋2C＝3C"
+        ],
+        [
+          "共通の電圧",
+          "CV÷3C＝V/3"
+        ],
+        [
+          "C₂の電荷",
+          "2C×(V/3)＝2CV/3"
+        ]
+      ],
+      "caption": "電源から切り離した後は電荷の合計が一定",
+      "pinned_numbers": [
+        "電源電圧 V",
+        "C₁の容量 C、C₂の容量 2C",
+        "最初は2つとも電荷0"
+      ],
+      "progressive": true
     }
   ]
 }

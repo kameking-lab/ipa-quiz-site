@@ -147,7 +147,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述0。59メガ電子ボルトです。",
+      "say": "正解は4番。動いている電子の全エネルギーは約0.59メガ電子ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "全エネルギーはガンマエムシーの2乗で、ガンマイコール1割るルート、1ひくブイの2乗割るシーの2乗、です。",
+      "say": "電子の速さは光の速さの半分です。静止質量は、0.511メガ電子ボルトを光速の2乗で割った値です。質量に光速の2乗を掛けると、静止しているときのエネルギー0.511メガ電子ボルトが出ます。全エネルギーは、これに相対論による倍率を掛けた値です。倍率は、1から速さと光速の比の2乗を引き、平方根を取って、その逆数を求めます。速さの比は2分の1なので、2乗すると4分の1です。倍率は約1.155です。0.511に掛けると約0.59メガ電子ボルトです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ブイイコールシー割る2を代入すると0.511かける2割るルート3ほぼイコール0.59メガ電子ボルトになる。",
+      "say": "全エネルギーには、動くことで増えた分と、静止していても質量が持つ分が含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.006 MeV",
-      "error_span": "0.006 MeV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.06 MeV",
-      "error_span": "0.06 MeV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.29 MeV",
-      "error_span": "0.29 MeV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -214,7 +214,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1.1 MeV",
-      "error_span": "1.1 MeV",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -284,6 +284,37 @@
       "literal": "√",
       "meaning": "平方根",
       "reading": "ルート"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "静止エネルギーを相対論で補正",
+      "rows": [
+        [
+          "静止エネルギー",
+          "mc²＝0.511 MeV"
+        ],
+        [
+          "速さの比",
+          "v/c＝1/2"
+        ],
+        [
+          "倍率",
+          "γ＝1/√(1−1/4) ≈ 1.155"
+        ],
+        [
+          "全エネルギー",
+          "γmc² ≈ 0.59 MeV"
+        ]
+      ],
+      "caption": "静止エネルギーを差し引くと運動エネルギー",
+      "pinned_numbers": [
+        "速さ v＝c/2",
+        "静止エネルギー 0.511 MeV"
+      ],
+      "progressive": true
     }
   ]
 }

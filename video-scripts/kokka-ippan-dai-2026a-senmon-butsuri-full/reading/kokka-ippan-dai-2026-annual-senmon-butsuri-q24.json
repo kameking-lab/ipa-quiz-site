@@ -214,7 +214,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1から、シー添字ブイかける、ティー添字シーからティー添字ディーを引いた差を分子とし、シー添字ピーかける、ティー添字ビーからティー添字エーを引いた差を分母とする分数を引くです。",
+      "say": "正解は1番。加えた熱のうち、放出した熱の割合を1から引いた式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エヌモルの気体は定圧のエーからビーでキュー添字1イコールエヌシー添字ピー、ティー添字ビーひくティー添字エー、を受け取り、定積のシーからディーでキュー添字2イコールエヌシー添字ブイ、ティー添字シーひくティー添字ディー、を放出する。",
+      "say": "熱機関が1周で外に仕事をするのは、入った熱から出ていった熱を引いた分です。エーからビーでは、圧力が一定のまま熱を受け取り、温度はティー添字ビーまで上がります。このときの熱は、気体の量エヌに、圧力一定の場合の比熱シー添字ピーと、上がった温度を掛けた値です。シーからディーでは、体積を変えずに熱を外へ出します。出た熱の大きさは、エヌに、体積一定の場合の比熱シー添字ブイと、下がった温度を掛けた値です。効率は、仕事を最初に入れた熱で割ります。1から出た熱と入れた熱の比を引きます。どちらも気体の量エヌが入るので、その量は約分できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -237,7 +237,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "効率1ひくキュー添字2割るキュー添字1を計算するとエヌが約分される。",
+      "say": "受け取る熱と放出する熱では、一定なのが圧力か体積かを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -257,7 +257,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1−C_V(T_C−T_D)/[C_P(T_A−T_B)]",
-      "error_span": "1−C_V(T_C−T_D)/[C_P(T_A−T_B)]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -265,7 +265,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1−C_P(T_C−T_D)/[C_V(T_B−T_A)]",
-      "error_span": "1−C_P(T_C−T_D)/[C_V(T_B−T_A)]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -273,7 +273,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1−C_P(T_C−T_D)/[C_V(T_A−T_B)]",
-      "error_span": "1−C_P(T_C−T_D)/[C_V(T_A−T_B)]",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -281,7 +281,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -404,6 +404,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "効率を受熱と放熱から求める",
+      "rows": [
+        [
+          "A→Bは定圧加熱",
+          "Q₁＝nC_P(T_B−T_A)"
+        ],
+        [
+          "C→Dは定積放熱",
+          "Q₂＝nC_V(T_C−T_D)"
+        ],
+        [
+          "効率",
+          "η＝(Q₁−Q₂)/Q₁＝1−Q₂/Q₁"
+        ]
+      ],
+      "caption": "定圧にはC_P、定積にはC_Vを使う",
+      "pinned_numbers": [
+        "受け取る熱 Q₁",
+        "外に出る熱 Q₂",
+        "定圧比熱 C_P、定積比熱 C_V"
+      ],
+      "progressive": true
     }
   ]
 }

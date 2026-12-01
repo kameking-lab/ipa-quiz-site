@@ -214,7 +214,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ラムダの絶対値を、4かけるパイかけるイプシロン添字0で割った値に、マイナスエーからエーまでの次の積分を掛ける。積分するのは、エーを、エックスの2乗足すエーの2乗の全体の2分の3乗で割った式をエックスで積分したものです。",
+      "say": "正解は2番。線分と垂直な電場だけを足すため、分子にエー、分母に距離の3乗が入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "距離アールイコールルート、エックスの2乗足すエーの2乗、にある微小電荷の電場の大きさは、ラムダ、ディーエックス割る、4パイイプシロン添字0アールの2乗、です。",
+      "say": "長さ2エーの線分に、1メートル当たりラムダの電荷があります。点ピーは中点から垂直にエー離れています。中点から横へエックスの場所にある短い部分を考えます。そこからピーまでの距離アールは、エックスの2乗とエーの2乗の和の平方根です。電場の強さは距離の2乗に反比例します。中点の左右で反対側にある同じ量の電荷を比べると、横向きの成分が打ち消し合います。垂直な成分は全体にエー割るアールを掛けた量です。元の距離の2乗と合わせると、分母にアールの3乗が来ます。端から端までこの値を足すので、分子がエーの2番です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -237,7 +237,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "左右の平行成分が打ち消すため、垂直方向への射影エー割るアールを掛けてひくエーからエーまで積分する。",
+      "say": "左右の小さな電荷を組にすると、線分に沿う電場は打ち消し、垂直な成分だけが残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,7 +249,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ 1/(x²＋a²) dx",
-      "error_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ 1/(x²＋a²) dx",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -265,7 +265,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ x/(x²＋a²)^(3/2) dx",
-      "error_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ x/(x²＋a²)^(3/2) dx",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -273,7 +273,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ a²/(x²＋a²)² dx",
-      "error_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ a²/(x²＋a²)² dx",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -281,7 +281,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ x²/(x²＋a²)² dx",
-      "error_span": "(｜λ｜/(4πε₀))∫₋ₐᵃ x²/(x²＋a²)² dx",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -369,6 +369,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "垂直な電場の成分だけを足す",
+      "rows": [
+        [
+          "小片からPまで",
+          "r＝√(x²＋a²)"
+        ],
+        [
+          "電場の大きさ",
+          "dE＝|λ|dx/(4πε₀r²)"
+        ],
+        [
+          "垂直な成分",
+          "dE×a/r＝|λ|a dx/(4πε₀r³)"
+        ],
+        [
+          "範囲",
+          "x＝−aからaまで積分"
+        ]
+      ],
+      "caption": "電場の大きさを求めるので電荷は絶対値",
+      "pinned_numbers": [
+        "線分の長さ 2a",
+        "中点からPまで a",
+        "線密度 λ",
+        "真空の誘電率 ε₀"
+      ],
+      "progressive": true
     }
   ]
 }

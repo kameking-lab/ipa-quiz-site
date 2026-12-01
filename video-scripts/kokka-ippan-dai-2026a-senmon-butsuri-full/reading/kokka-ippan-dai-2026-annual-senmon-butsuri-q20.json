@@ -193,7 +193,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述0。5メートル毎秒です。",
+      "say": "正解は2番。波は1秒におよそ0.5メートル進みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "式のティー割る8とエックス割る4から、周期8秒、波長4メートルと読める。",
+      "say": "波の式では、時間ティーを8で割り、位置エックスを4で割っています。場所を固定して時間を8秒増やすと、サインの中の角は2パイ増えて、形が1回繰り返します。周期は8秒です。時間を固定して、場所を4メートルずらしても、角が2パイの分だけ変わり、同じ形になります。波長は4メートルです。8秒間に波の山が4メートル進むので、波の速さは4を8で割った毎秒0.5メートルです。式の最初の2は上下の振れ幅で、波の速さには使いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "波の速さは4割る8イコール0.5メートル毎秒です。",
+      "say": "波の山は、1周期が過ぎる間に1波長だけ進むので、距離を時間で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,7 +228,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.25 m/s",
-      "error_span": "0.25 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -244,7 +244,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2 m/s",
-      "error_span": "2 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -252,7 +252,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4 m/s",
-      "error_span": "4 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -260,7 +260,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8 m/s",
-      "error_span": "8 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -315,6 +315,33 @@
       "literal": "m",
       "meaning": "英字の記号または略語",
       "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "正弦波の速さを式から読む",
+      "rows": [
+        [
+          "時間の項 t/8",
+          "周期8 s"
+        ],
+        [
+          "位置の項 x/4",
+          "波長4 m"
+        ],
+        [
+          "波長÷周期",
+          "4 m ÷ 8 s＝0.5 m/s"
+        ]
+      ],
+      "caption": "式の先頭の2は振幅",
+      "pinned_numbers": [
+        "周期 8 s",
+        "波長 4 m"
+      ],
+      "progressive": true
     }
   ]
 }
