@@ -1,0 +1,260 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-pm-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "青色の撮影光で網膜色素上皮を評価するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "眼底自発蛍光"
+      },
+      {
+        "label_official": "2",
+        "text": "光干渉断層計"
+      },
+      {
+        "label_official": "3",
+        "text": "光干渉断層血管撮影"
+      },
+      {
+        "label_official": "4",
+        "text": "フルオレセイン蛍光眼底造影検査"
+      },
+      {
+        "label_official": "5",
+        "text": "インドシアニングリーン蛍光眼底造影検査"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "青色の撮影光で網膜色素上皮を評価するのはどれか。2つ選びます。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。青色光を使う眼底検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "青色の撮影光で網膜色素上皮を評価するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。眼底自発蛍光。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。光干渉断層計。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。光干渉断層血管撮影。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フルオレセイン蛍光眼底造影検査。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。インドシアニングリーン蛍光眼底造影検査。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "青色の撮影光で網膜色素上皮を評価するのはどれか。2つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[4]"
+      ],
+      "say": "正解は1番と4番です。1番。眼底自発蛍光。4番。フルオレセイン蛍光眼底造影検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "1",
+        "4"
+      ]
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": [
+        "choices[1]",
+        "choices[4]"
+      ],
+      "say": "青色光、約480から500ナノメートル、を用いる検査は、眼底自発蛍光、青色励起、とフルオレセイン蛍光眼底造影です。眼底自発蛍光ではリポフスチンを反映し、網膜色素上皮の代謝、障害を評価します。フルオレセイン蛍光眼底造影では、色素上皮の障害を窓状欠損や蛍光漏出として見ることができます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。光干渉断層計は近赤外の低コヒーレンス光、波長約800から1000ナノメートル台、を用い、青色光ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。光干渉断層血管撮影もオーシーティーと同じ近赤外光を用い、血流の変化を検出します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。インドシアニングリーンは近赤外光で励起し、蛍光も近赤外です。脈絡膜循環の評価に適します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": [
+        "choices[1]",
+        "choices[4]"
+      ],
+      "say": "オーシーティーとオーシーティーエーは近赤外光を使い、インドシアニングリーンも近赤外の励起、蛍光です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "眼底自発蛍光",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "光干渉断層計",
+      "error_span": "光干渉断層計",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "光干渉断層血管撮影",
+      "error_span": "光干渉断層血管撮影",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "フルオレセイン蛍光眼底造影検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "インドシアニングリーン蛍光眼底造影検査",
+      "error_span": "インドシアニングリーン蛍光眼底造影検査",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "nm",
+      "meaning": "単位",
+      "reading": "ナノメートル"
+    },
+    {
+      "literal": "OCT",
+      "meaning": "英字・式・略語の読み",
+      "reading": "オーシーティー"
+    },
+    {
+      "literal": "OCTA",
+      "meaning": "英字・式・略語の読み",
+      "reading": "オーシーティーエー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "記号の読み",
+      "reading": "から"
+    }
+  ]
+}

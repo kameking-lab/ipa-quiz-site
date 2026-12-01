@@ -1,0 +1,238 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-pm-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "網膜正常対応の患者の右眼前方に赤ガラスを置き、ペンライトで眼前33 cm から両眼を照らした。\n患者から見て白い光が右、赤い光が左に見えるとき、この患者の眼位はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "右眼下斜視"
+      },
+      {
+        "label_official": "2",
+        "text": "右眼上斜視"
+      },
+      {
+        "label_official": "3",
+        "text": "外斜視"
+      },
+      {
+        "label_official": "4",
+        "text": "内斜視"
+      },
+      {
+        "label_official": "5",
+        "text": "正　位"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "患者から見て白い光が右、赤い光が左に見えるとき、この患者の眼位はどれか。一つ選びます。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。赤ガラス試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "網膜正常対応の患者の右眼前方に赤ガラスを置き、ペンライトで眼前33センチメートル、から両眼を照らした。患者から見て白い光が右、赤い光が左に見えるとき、この患者の眼位はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。右眼下斜視。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。右眼上斜視。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外斜視。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。内斜視。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。正位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者から見て白い光が右、赤い光が左に見えるとき、この患者の眼位はどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。外斜視です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "赤ガラスは右眼の前に置かれているので、赤い光は右眼が見ている像で、白い光は左眼が見ている像です。赤い光、右眼の像、が左側、白い光、左眼の像、が右側に見えるため、像の位置が眼の左右と逆になる交差性複視です。網膜正常対応では、交差性複視は外斜視で生じます。外斜視では右眼の視線が外にずれ、ペンライトの像は右眼の鼻側網膜に結ばれます。鼻側網膜の像は耳側、外側、にあるものとして投影されるので、右眼の像は左側に見えます。したがって答えは3です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。右眼下斜視は垂直方向のずれで、主に上下に像がずれる垂直複視を生じます。本問では像が左右にずれているので合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。右眼上斜視も垂直複視を生じる状態です。左右に分かれて見える本問の所見とは異なります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。内斜視では右眼の像が右側に見える同側性、非交差性、複視になります。本問は交差性なので逆です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。正位であれば融像や像の一致が得られ、通常は複視になりません。本問のように像が左右に分離して見える所見とは合いません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "上下のずれはなく、水平方向のずれだけが問題になっています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "右眼下斜視",
+      "error_span": "右眼下斜視",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "右眼上斜視",
+      "error_span": "右眼上斜視",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "外斜視",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "内斜視",
+      "error_span": "内斜視",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "正　位",
+      "error_span": "正　位",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    }
+  ]
+}
