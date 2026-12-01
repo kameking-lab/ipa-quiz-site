@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。シールド工法は、推進工法に比べて大型の工事であるため、蛇行修正は容易ではない。",
+      "say": "正解は一番。シールド工法では進む方向を修正しにくい、という説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "選択肢の、蛇行修正は容易ではない、という記述が誤りです。",
+      "say": "一番は、シールド工法は大きな工事なので、進む方向の修正が難しいという文でした。シールド工法は、地中を掘り進む機械の後ろで、トンネルの壁を組む方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "シールド工法はシールドジャッキ等による方向制御ができ、一般に推進工法に比べ蛇行修正が容易です。",
+      "say": "前へ押す装置を調節して、機械の進む方向を変えられます。一般に推進工法より曲がりを修正しやすく、工事が大きいことから修正の難しさは決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。既設管内に新管を挿入し、周囲の空隙を充填して支持、一体性を確保する工法です。",
+      "say": "二番は、古い管の中に新しい管を通すという文です。古い管を外側のさやとして残し、間のすき間をモルタルなどで埋めて支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。推進後の管そのものを水道本管とする点が、別途さや管の中に本管を入れる方式との違いです。",
+      "say": "三番は、地中へ押し込んだ管そのものを水道管にするという文です。先にさや管を入れて後から本管を通す工法とは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。周辺条件や施工時の影響を比較し、道路等の掘削を抑えられる非開削工法を選ぶ場合があります。",
+      "say": "四番は、地下に別の管が多い場合など、地上を掘らない工法を選ぶという文です。道路を長く掘ると、交通や周囲の生活に影響が出るためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。通水を継続したまま施工するため、取付け部の適合性、密着性と作業空間を事前に確認する必要があります。",
+      "say": "五番は、水を止めず施工するときに、元の管の外径や丸さ、工具の空間を確かめるという文です。器具が隙間なく付き、安全に穴を開けられることを事前に確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "工事規模の大小から修正の難易を直接決めない。",
+      "say": "地上を大きく掘らずに管を通す工法でも、方向の制御や、掘った後に使う管の違いがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,8 +221,8 @@
     {
       "choice_label": "①",
       "verdict": "correct",
-      "judgement_span": "シールド工法は、推進工法に比べて大型の工事であるため、蛇行修正は容易ではない。",
-      "error_span": null,
+      "judgement_span": "蛇行修正は容易ではない",
+      "error_span": "蛇行修正は容易ではない",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -257,6 +257,35 @@
       "error_span": "不断水工法を採用するときは、試験掘等により既設管の管種、外径、真円度、穿孔機の設置スペース等を確認する。",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "compare",
+      "title": "配水管を地中に通す工法",
+      "caption": "工事規模と方向修正のしやすさは別",
+      "rows": [
+        [
+          "シールド工法",
+          "押す装置を調節して方向を制御"
+        ],
+        [
+          "既設管内挿入",
+          "古い管を外側に残して新管を通す"
+        ],
+        [
+          "本管推進",
+          "押し込んだ管がそのまま水道管"
+        ]
+      ]
     }
   ]
 }

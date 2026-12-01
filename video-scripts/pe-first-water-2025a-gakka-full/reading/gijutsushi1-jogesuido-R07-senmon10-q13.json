@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。無収水量には、管洗浄用水、漏水防止作業用水等配水施設に係る事業に使用した水量が含まれるです。",
+      "say": "正解は三番。管の洗浄など、水道事業のために実際に使った水は無収水量です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。漏水量、が誤りです。料金水量は有収水量だが、配水本支管等からの漏水は無効水量に区分する。",
+      "say": "一番は、有収水量には料金の対象になる水と漏水の両方が入るという文でした。漏水は有効に使われずに失われた水です。料金を得た水とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。無効水量が含まれる、が誤りです。この国内の配水量分析では有効水量を有収水量と無収水量に分け、無効水量は別区分とします。国際的なエヌオーエヌマイナスアールイーブイイーエヌユーイーダブリューエーティーイーアールの範囲と混同しません。",
+      "say": "二番は、無収水量に無効水量も含めるという文です。この分類では、有効だった水の中で、収入を得た分と得なかった分に分けます。漏水などは最初から無効水量として別にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。無収水量、が誤りです。赤水等による調定減額水量はこの分類では無効水量であり、正常に有効使用された無収水量とは扱いが異なります。",
+      "say": "四番は、赤水などが原因で料金を減らした水を無収水量としました。赤水は、さびなどで赤く濁った水です。この分類で、減額の対象になった水は無効水量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。無効水量、が誤りです。メータ不感水量は使用自体は有効なので無収水量です。計量されないことと漏れて失われることを区別する。",
+      "say": "五番は、メータの不感で測れなかった水を無効としました。水は実際に使われており、計量や請求ができなかっただけなので、無収水量に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-intro",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "管洗浄等の事業用水は有効に使われるが料金収入を生まないため。",
+      "say": "三番は、管を洗ったり、漏水を防ぐ作業に使ったりした水のことでした。水道を維持する目的に使われているので有効です。ただし利用者から料金は取りません。よって無収水量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "有効水量のうち無収水量となります。",
+      "say": "水を有効に使ったかと、その水で料金を得たかを順に判定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,16 +210,16 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "有収水量には、料金水量や漏水量が含まれる。",
-      "error_span": "有収水量には、料金水量や漏水量が含まれる。",
+      "judgement_span": "漏水量",
+      "error_span": "漏水量",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "無収水量には、無効水量が含まれる。",
-      "error_span": "無収水量には、無効水量が含まれる。",
+      "judgement_span": "無効水量が含まれる",
+      "error_span": "無効水量が含まれる",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -268,6 +268,34 @@
       "literal": "Water",
       "meaning": "原文の記号または技術表記",
       "reading": "ダブリューエーティーイーアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-intro"
+      ],
+      "kind": "table",
+      "title": "配水した水の分類",
+      "caption": "有効に使われた無収水と、無効水を区別",
+      "rows": [
+        [
+          "有収水量",
+          "有効に使われて料金になる"
+        ],
+        [
+          "無収水量",
+          "管洗浄用水、メータ不感など"
+        ],
+        [
+          "無効水量",
+          "漏水、赤水などによる減額分"
+        ]
+      ]
     }
   ]
 }

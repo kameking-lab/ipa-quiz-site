@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。予防保全は、設備などの故障を未然に防止するために、運転時間に関わらず機器を無作為に抽出し、点検や部品交換を行うことをいうです。",
+      "say": "正解は一番。予防保全を、機器を無作為に選んで点検や交換を行うこととした点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "選択肢の、運転時間に関わらず…無作為に抽出、という記述が誤りです。",
+      "say": "一番は、運転時間とは関係なく無作為に機器を選ぶという文でした。予防保全は、故障する前に手を打つことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "予防保全は時間、使用状況や状態診断等に基づき計画的に点検、交換を行う。",
+      "say": "設備をいつ点検するかは、どれだけ使ったか、今どのくらい傷んでいるかをもとに決めます。これで、交換前に故障する危険を減らします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。蓄積データを分析して故障や劣化を予測し、優先度、更新時期を決めることで、経験に客観的根拠を加える。",
+      "say": "二番は、経験だけでなくデータや統計で将来を予測するという文です。傷みが速い設備を先に直すなど、優先度を判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。点検記録を蓄積、分析することにより、劣化の進行と補修、更新の必要性を判断できる。",
+      "say": "三番は、定期点検の記録を集めて補修や更新に使うという文でした。過去と比べると傷み方の変化が分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。同種の施設を比較できる項目、尺度で評価することにより、主観的なばらつきを抑え、優先順位を説明できる。",
+      "say": "四番は、同種の施設を同じ項目や数値で評価するという文です。調べ方をそろえると、違う施設を公平に比べられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。事後保全は故障後の修復であり、予備品や連絡体制などにより停止時間を短くする備えが必要になります。",
+      "say": "五番は、故障した後に直す事後保全では、早く修理できる備えが必要という文です。交換部品や連絡方法を用意しておけば、停止時間を短くできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "無作為の抽出を定義としません。",
+      "say": "予防保全は壊れる前に状態や使用期間を見て手を打ち、事後保全は壊れた後に修理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,8 +221,8 @@
     {
       "choice_label": "①",
       "verdict": "correct",
-      "judgement_span": "予防保全は、設備などの故障を未然に防止するために、運転時間に関わらず機器を無作為に抽出し、点検や部品交換を行うことをいう。",
-      "error_span": null,
+      "judgement_span": "無作為に抽出",
+      "error_span": "無作為に抽出",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -257,6 +257,28 @@
       "error_span": "事後保全は、故障などが発生した後に修理する方法をいい、できるだけ短時間に修理できる体制を整えておく。",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-6"
+      ],
+      "kind": "compare",
+      "title": "予防保全と事後保全",
+      "caption": "無作為に設備を選ぶことではない",
+      "rows": [
+        [
+          "予防保全",
+          "故障前に、使用時間や状態を見て点検・交換"
+        ],
+        [
+          "事後保全",
+          "故障後に修理する"
+        ]
+      ]
     }
   ]
 }

@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。非常用発電設備は、電力会社からの電力供給支障、停電、時に、全施設の電力を確保するために設置する。",
+      "say": "正解は四番。非常用発電設備で全施設の電力を確保するとした点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "選択肢の、全施設、という記述が誤りです。",
+      "say": "四番は、停電時に全施設の電力を確保するという文でした。非常用発電機は、平常時と同じ運転を全部続けるためのものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "停電時に必要な揚排水、最低限の処理、監視等の重要負荷を選定し、機能維持に必要な電力を確保する。",
+      "say": "停電しても水をくみ上げて排水したり、最低限の処理や監視をしたりする必要があります。その重要な設備を選び、必要な電力を確保します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。災害時に使う設備自体が被災しないよう、設置高さ、場所や構造等を事業継続計画に整合させる。",
+      "say": "一番は、災害時に発電機自身が壊れないよう、設置場所や構造を考えるという文でした。津波や浸水で使えなくなると、非常時の電力を失います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。停電時の迅速な立上げと、複数設備の負荷分担等に対応できる制御、並列運転構成とします。",
+      "say": "二番は、自動制御にし、複数の発電機は並列で使えるようにするという文です。停電時に早く立ち上げ、複数台に負荷を分けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。短時間の大きな需要を自家発電で補い、受電のピークや契約電力を抑える用途があります。",
+      "say": "三番は、常用の自家発電で短時間に大きくなる電力需要を補うという文でした。これにより、電力会社から買う電力のピークを抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。発電機の運転で生じる騒音、振動の影響を抑えるため、敷地境界での条件を満たす対策を行う。",
+      "say": "五番は、敷地の境界で騒音や振動を規制より低く抑えるという文です。周囲に伝わる音を抑える装置なども計画します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "全設備の平常運転を必ずまかなう規模とするわけではない。",
+      "say": "停電中に先に必要な機能を決め、その機器が動き続けるように非常用電力を計画します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,8 +247,8 @@
     {
       "choice_label": "④",
       "verdict": "correct",
-      "judgement_span": "非常用発電設備は、電力会社からの電力供給支障(停電)時に、全施設の電力を確保するために設置する。",
-      "error_span": null,
+      "judgement_span": "全施設の電力",
+      "error_span": "全施設",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -266,6 +266,28 @@
       "literal": "BCP",
       "meaning": "原文の記号または技術表記",
       "reading": "ビーシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "自家発電の目的を区別",
+      "caption": "非常用は必要な設備を選んで給電",
+      "rows": [
+        [
+          "非常用",
+          "停電時に排水、処理、監視などを維持"
+        ],
+        [
+          "常用",
+          "需要のピーク時に電力を補う"
+        ]
+      ]
     }
   ]
 }

@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。短絡流の防止、バルキング対策としての反応タンク前段部の嫌気運転等を考慮し、タンクの流れ方向に対して平行に阻流壁を設けるという記述です。",
+      "say": "正解は一番。流れと平行に阻流壁を設ける、という説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "選択肢の、平行に阻流壁、という記述が誤りです。",
+      "say": "一番は、流れと平行に阻流壁を設けるという文でした。阻流壁は、入ってきた水が途中の処理を飛ばして出口に流れるのを防ぐ壁です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "短絡流防止等のための阻流壁は流れ方向に直角に設け、槽を分割する。",
+      "say": "水の進行方向を横切る向きに設けると、槽をいくつかに分けられます。横切るので、流れに対して直角です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。旋回流を形成する導流板は、短絡流防止用の阻流壁と機能、向きが異なります。壁の名称だけで同一の配置にしません。",
+      "say": "二番は、旋回流式では、平行に導流板を設けるという文でした。導流板は水が回る流れを整える板です。流れを横切って止める阻流壁とは役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。槽形状と曝気による混合、循環性能を考慮した標準的な幅の目安です。深槽式で幅も一律に2倍とするわけではない。",
+      "say": "三番は、標準式の幅を水深の一から二倍、深槽式では水深と同程度とする文です。槽が深くても、幅を無条件に広げるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。水面の変動等に備える空間を確保し、覆蓋や梁の下面との関係も考慮する。構造物までの実際の空間を評価する。",
+      "say": "四番は、水面より上に余裕を取るという文です。天井の床や梁がある場合は、水面から実際に空いている高さを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。標準式と深槽式の代表的な水深であり、曝気、混合装置も各水深に適合させる。両形式の深さを逆に覚えない。",
+      "say": "五番は、標準式の水深が四から六メートルで、深槽式は十メートル程度とする文です。槽の深さに合う空気の送り方や混ぜ方も選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "旋回流を整える平行な導流板とは区別する。",
+      "say": "水が近道をしないように槽を分ける壁と、流れを導く板は、目的も向きも異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,8 +225,8 @@
     {
       "choice_label": "①",
       "verdict": "correct",
-      "judgement_span": "短絡流の防止、バルキング対策としての反応タンク前段部の嫌気運転等を考慮し、タンクの流れ方向に対して平行に阻流壁を設ける。",
-      "error_span": null,
+      "judgement_span": "平行に阻流壁",
+      "error_span": "平行",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -288,6 +288,28 @@
       "literal": "4～6",
       "meaning": "原文の記号または技術表記",
       "reading": "4から6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "阻流壁と導流板を見分ける",
+      "caption": "流れを遮るか導くかで向きが変わる",
+      "rows": [
+        [
+          "阻流壁",
+          "流れに直角、槽を分けて近道を防止"
+        ],
+        [
+          "旋回流の導流板",
+          "流れに平行、回る流れを整える"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。配水管の管径の算定に当たっては、配水池、配水塔及び高架タンクの水位はいずれも高水位をとるです。",
+      "say": "正解は二番。配水管の太さを見積もるときに、高水位を使うという説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "選択肢の、高水位、という記述が誤りです。",
+      "say": "二番は、配水池やタンクの水面が高いときの条件で、管の太さを決めるという文でした。水面が高いほど、高さによって水を押す力が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "管径算定では低水位で必要な動水圧を確保できるか検討する。",
+      "say": "実際に管径を決めるときは水位が低いときの条件を使います。高いときだけで計算すると、使える圧力を大きく見積もり、水位が低いときに末端まで届かないおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。曲管等に働く不平均力の防護では、静水圧だけでなく過渡的な水撃圧も考慮する。",
+      "say": "一番は、曲がりや枝分かれのある異形管に、普段の最大の水圧と水撃圧を見込むという文です。水撃は流れが急に変わって圧力の波が生じることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。維持管理や工事時の相互影響を避けるため、他の埋設物との離隔を確保する。交差部も例外扱いしません。",
+      "say": "三番は、他の地下の設備と少なくとも〇点三メートル間隔を取るという文でした。交差する所でも、工事や点検で互いを傷つけないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。露出した水管橋等の被災リスクを比較し、地中で横断する伏越しも検討する。実際には洗掘や施工、保守条件も評価する。",
+      "say": "四番は、洪水などのおそれがある横断で伏越しを検討するという文です。伏越しでは、水路の下をくぐるように管を通します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。地盤と構造物の変位差を継手で吸収し、管や接続部への過大な力を避ける。剛結して変位を拘束するだけでは不十分です。",
+      "say": "五番は、地盤の沈み方が違う所に、曲がったり伸びたりできる継手を入れるという文です。部分ごとの動きの違いを吸収し、管に大きな力がかかるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "高水位だけを使うと利用できる水頭を過大に見積もる。",
+      "say": "配水管は、水面が低くても、必要な量の水を必要な圧力で届けられるように太さを決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,8 +230,8 @@
     {
       "choice_label": "②",
       "verdict": "correct",
-      "judgement_span": "配水管の管径の算定に当たっては、配水池、配水塔及び高架タンクの水位はいずれも高水位をとる。",
-      "error_span": null,
+      "judgement_span": "高水位",
+      "error_span": "高水位",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -265,6 +265,27 @@
       "literal": "3m",
       "meaning": "原文の記号または技術表記",
       "reading": "3メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "配水管の管径を計算する水位",
+      "caption": "水位が低いときにも必要な圧力を確保",
+      "rows": [
+        [
+          "高水位",
+          "使える圧力を大きく見積もりやすい"
+        ],
+        [
+          "低水位",
+          "厳しい条件で必要な管径を求める"
+        ]
+      ]
     }
   ]
 }

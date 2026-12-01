@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。ダクタイル鋳鉄管は、剛性管で、管体強度が大きく、靭性に富み、衝撃に強く、耐久性があるが、内外の防食面に損傷を受けると腐食しやすい。",
+      "say": "正解は二番。ダクタイル鋳鉄管を剛性管としたところが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "選択肢の、剛性管、という記述が誤りです。",
+      "say": "二番は、ダクタイル鋳鉄管を剛性管としました。剛性管は、たわみを小さく保ち、主に管自体で荷重に耐える種類です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "下水道埋設管の構造上の分類ではダクタイル鋳鉄管はとう性管です。",
+      "say": "ダクタイル鋳鉄管は強く衝撃に耐えますが、埋設の分類では、ある程度たわんで周りの土と一緒に荷重を支える可とう性管です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。硬質塩化ビニル管はとう性管として周辺地盤とともに荷重に抵抗する。軽量、耐食性、加工性に利点があります。",
+      "say": "一番は、硬い塩化ビニルの管が可とう性管という文でした。材料が硬いという名前でも、埋設した管の分類としては可とう性です。軽くて加工しやすい特徴もあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。管自体の剛性で抵抗するが、重量や硫酸等によるコンクリート腐食に注意する。酸への耐性が高いという記述ではない。",
+      "say": "三番は、鉄筋コンクリート管を剛性管としました。自らの硬い構造で荷重を支えます。重く、下水の条件によっては酸による腐食にも注意します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。軽量で耐食性、可とう性を持つ一方、温度変化等による伸縮や金属管との強度の違いを設計、施工に反映する。",
+      "say": "四番は、ポリエチレン管が可とう性で伸び縮みするという文です。軽く腐食しにくくても、温度の変化や金属より低い強度を考慮します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。繊維強化等により強度を確保しつつ、埋設管としてはとう性管に分類される。高強度であることを剛性管と取り違えない。",
+      "say": "五番は、強化プラスチック複合管が強くても可とう性管という文でした。材料の強度と、埋設した状態での支え方は別々に判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "材料の強度、靭性が大きいことと、埋設管の剛性管、とう性管の区分は別です。",
+      "say": "埋設管では、材料の強さだけでなく、管がたわんで周りの土と一緒に荷重を支えるかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,8 +229,8 @@
     {
       "choice_label": "②",
       "verdict": "correct",
-      "judgement_span": "ダクタイル鋳鉄管は、剛性管で、管体強度が大きく、靭性に富み、衝撃に強く、耐久性があるが、内外の防食面に損傷を受けると腐食しやすい。",
-      "error_span": null,
+      "judgement_span": "剛性管",
+      "error_span": "剛性管",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -257,6 +257,31 @@
       "error_span": "強化プラスチック複合管は、可とう性管で、管体強度が大きく、耐食性に優れている。また、重量が軽く施工性がよい。",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "compare",
+      "title": "埋設管は荷重の支え方で分類",
+      "caption": "強い管でも可とう性管に当たる場合がある",
+      "rows": [
+        [
+          "可とう性管",
+          "ダクタイル鋳鉄管、硬質塩化ビニル管など"
+        ],
+        [
+          "剛性管",
+          "鉄筋コンクリート管など"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。フロック形成池の滞留時間は、計画浄水量の60分程度を標準とする。",
+      "say": "正解は四番。フロック形成池の標準の滞留時間を六十分とした箇所が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "選択肢の、60分程度、という記述が誤りです。",
+      "say": "四番は、フロック形成池で水が六十分とどまるのが標準という文でした。フロックとは、水に浮く細かな粒が集まってできる塊です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "標準は計画浄水量に対して20から40分です。",
+      "say": "フロックを作る池では、塊が大きくなるように、水をゆっくり混ぜます。計画浄水量に対し、滞留時間は二十分から四十分程度が標準です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。凝集は薬品の量だけでは決まらず、化学条件と混和条件に左右されるため、原水条件の変化に応じた調整が必要です。",
+      "say": "一番は、濁りや水温、ピーエイチなどが薬品の必要量に影響するという文でした。水の条件で粒が集まる反応が変わります。二番のジャーテストは、実際に処理する水で薬品の量を変えて試します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。初期の急速混和で凝集剤を均一に分散させる。その後の緩速撹拌によるフロック成長とは目的、強さが異なります。",
+      "say": "三番は、薬品を入れた後にすぐ速く混ぜるという文です。最初は全体に薬品を広げるために速く混ぜます。その後で、できた塊を壊さず育てるため、ゆっくり混ぜます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "フロックを成長させる時間を確保するが、沈殿池の滞留時間と混同しません。",
+      "say": "凝集剤をすばやく混ぜる工程と、小さな粒が集まって大きくなるまでの工程を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,10 +210,10 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "凝集剤の注入率は、原水の水質状況や沈殿池、ろ過池等の施設の違いによっても異なることから、注入率の決定に当たっては、処理する原水を用いてジャーテストを行うのが基本である。",
-      "error_span": "凝集剤の注入率は、原水の水質状況や沈殿池、ろ過池等の施設の違いによっても異なることから、注入率の決定に当たっては、処理する原水を用いてジャーテストを行うのが基本である。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "judgement_span": "ジャーテスト",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "③",
@@ -226,8 +226,8 @@
     {
       "choice_label": "④",
       "verdict": "correct",
-      "judgement_span": "フロック形成池の滞留時間は、計画浄水量の60分程度を標準とする。",
-      "error_span": null,
+      "judgement_span": "60分程度",
+      "error_span": "60分程度",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -250,6 +250,33 @@
       "literal": "20～40",
       "meaning": "原文の記号または技術表記",
       "reading": "20から40"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "凝集剤を混ぜて塊を育てる",
+      "caption": "フロック形成池の標準は20〜40分",
+      "rows": [
+        [
+          "注入後",
+          "急速にかくはんして薬品を広げる"
+        ],
+        [
+          "フロック形成",
+          "ゆっくりかくはんして塊を育てる"
+        ],
+        [
+          "次の工程",
+          "大きくなった塊を沈める"
+        ]
+      ]
     }
   ]
 }

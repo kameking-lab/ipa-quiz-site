@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。200平方メートルです。",
+      "say": "正解は三番。濃縮タンクの水面積は二百平方メートル必要です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "一日に入る汚泥の質量は1200に1000を掛けた値です。",
+      "say": "三番の二百平方メートルを求めます。条件は一日に千二百立方メートルを入れ、一立方メートル当たり千キログラムです。まず二つを掛け、入る汚泥全体は一日に百二十万キログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "固形物濃度1パーセントを0.01として掛けると、一日当たり12000キログラムの固形物です。",
+      "say": "固形分は全体の一パーセントです。百二十万に〇点〇一を掛けると、一日当たり一万二千キログラムの固形分です。水面一平方メートルは、一日に六十キログラムを受け持ちます。一万二千を六十で割って、二百平方メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "これを一日一平方メートル当たり60キログラムで割れば、200平方メートルです。",
+      "say": "濃縮タンクの面積は、水を含む汚泥全体ではなく、一日に入る乾いた固形分の量から求めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "50平方メートル",
-      "error_span": "50平方メートル",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -234,6 +234,38 @@
       "error_span": "720平方メートル",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "重力濃縮タンクの必要水面積",
+      "caption": "水を除いた固形分だけで面積を計算",
+      "pinned_numbers": [
+        "汚泥 1,200 m³/日",
+        "1,000 kg/m³",
+        "固形物濃度 1%",
+        "負荷 60 kg/(m²·日)"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "流入質量",
+          "1,200 × 1,000 ＝ 1,200,000 kg/日"
+        ],
+        [
+          "固形分",
+          "1,200,000 × 0.01 ＝ 12,000 kg/日"
+        ],
+        [
+          "水面積",
+          "12,000 ÷ 60 ＝ 200 m²"
+        ]
+      ]
     }
   ]
 }

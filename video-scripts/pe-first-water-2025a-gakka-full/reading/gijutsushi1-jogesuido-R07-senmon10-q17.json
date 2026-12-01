@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。残留塩素です。",
+      "say": "正解は五番。残留塩素は、この省令が定める水質基準項目の一覧にはありません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "残留塩素は、水質基準に関する省令が定める水質基準の一覧にはありません。",
+      "say": "五番は残留塩素です。残留塩素とは、水道水を消毒した後も水に残る塩素です。この問が聞くのは、水質基準に関する省令の一覧です。蛇口で残留塩素を保つ決まりは、水道法施行規則の衛生上の措置として、別に設けられています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。省令の水質基準項目に含まれる。両者を合計して扱うこの項目と、亜硝酸態窒素の個別項目を区別する。",
+      "say": "三番は、硝酸態窒素と亜硝酸態窒素を合わせた項目です。これは水質基準に入ります。亜硝酸態窒素だけに適用される項目もあり、合計と個別の基準を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "水道法施行規則が定める衛生上の措置として、給水栓で残留塩素を確保します。",
+      "say": "残留塩素は、水質基準項目の一覧とは別に、蛇口まで消毒を保つ衛生上の措置で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "硝酸態窒素及び亜硝酸態窒素",
-      "error_span": "硝酸態窒素及び亜硝酸態窒素",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -223,6 +223,27 @@
     {
       "claim": "給水栓の残留塩素を確保する衛生上の措置。",
       "source": "https://laws.e-gov.go.jp/law/332M50000100045#Mp-At_17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "水質基準と衛生上の措置",
+      "caption": "残留塩素は蛇口で確保する措置",
+      "rows": [
+        [
+          "水質基準項目の例",
+          "硝酸態窒素及び亜硝酸態窒素"
+        ],
+        [
+          "衛生上の措置",
+          "残留塩素の確保"
+        ]
+      ]
     }
   ]
 }
