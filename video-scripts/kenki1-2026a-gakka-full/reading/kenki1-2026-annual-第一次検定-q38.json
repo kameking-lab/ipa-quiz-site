@@ -1,0 +1,271 @@
+{
+  "question_id": "kenki1-2026-annual-第一次検定-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/1_1kyu_1ji_shikenmondai_260721.pdf#page=14",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/17_1kyu_1ji_seikai.pdf",
+    "attribution": "一般社団法人日本建設機械施工協会 令和8年度 1級建設機械施工管理技術検定 第一次検定"
+  },
+  "original": {
+    "prompt": "下記の条件で、モータグレーダ1台で敷ならし作業を行う場合の所要時間として次のうち、適切なものはどれか。",
+    "conditions": [
+      "敷ならし作業面積：75,000m²ブレード有効幅：3m平均作業速度：5km/h敷ならし作業回数：6回作業効率：0.6"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30時間"
+      },
+      {
+        "label_official": "2",
+        "text": "34時間"
+      },
+      {
+        "label_official": "3",
+        "text": "50時間"
+      },
+      {
+        "label_official": "4",
+        "text": "54時間"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "モータグレーダの作業時間の記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。モータグレーダの作業時間。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読み上げる条件で、モータグレーダ1台で敷ならし作業を行う場合の所要時間として次のうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "敷ならし作業面積、75000平方メートルブレード有効幅、3メートル平均作業速度、5キロメートル毎時敷ならし作業回数、6回作業効率、0.6。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。34時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。50時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。54時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モータグレーダの作業時間の記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。50時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "75000平方メートルを6回敷きならすので、延べ面積は450000平方メートルです。幅3メートルに毎時5000メートルと作業効率0.6を掛け、施工量は毎時9000平方メートルです。延べ面積を毎時の施工量で割ると50時間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、必要時間は75000かける6、3かける5000かける0.6、イコール50時間であり30時間ではないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、速度をメートル毎時へ換算し、6回施工する面積を考慮すると34時間ではないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、全条件を用いた計算値は50時間であり54時間ではないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "モータグレーダの作業時間の設問の答えは3番です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30時間",
+      "error_span": "30時間",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "34時間",
+      "error_span": "34時間",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "50時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "54時間",
+      "error_span": "54時間",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "km/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "イコール"
+    },
+    {
+      "literal": "m/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "メートル毎時"
+    },
+    {
+      "literal": "m²/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "平方メートル毎時"
+    }
+  ]
+}
