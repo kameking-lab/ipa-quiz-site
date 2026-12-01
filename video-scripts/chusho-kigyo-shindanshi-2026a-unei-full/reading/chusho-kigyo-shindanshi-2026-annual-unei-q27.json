@@ -154,7 +154,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。カテゴリーシーの相乗積は、カテゴリービーよりも大きい。",
+      "say": "正解はイ。全体の粗利益率は22点9パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "相乗積は売上構成比ばつ粗利益率。",
+      "say": "イで使う相乗積は、その商品の売上構成比と粗利益率を掛けたものです。売上全体を100円と考えると、エーは15円の25パーセントで3点75円の粗利益です。同じようにビーは2点7、シーは4点2、ディーは6、イーは6点25円です。足すと22点9円です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ビーイコール18パーセント掛ける15パーセントイコール2点70はエーイコール15パーセント掛ける25パーセントイコール3点75より小さい。",
+      "say": "アはビーがエーより大きいとしますが、2点7は3点75より小さいです。",
       "transform_codes": [
         "format",
         "label",
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ディーイコール30パーセント掛ける20パーセントイコール6点00はイーイコール25パーセント掛ける25パーセントイコール6点25より小さい。",
+      "say": "ウのディーとイーを比べると、6より6点25の方が大きいです。",
       "transform_codes": [
         "format",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。シーイコール4点20で最大ではなく、イーイコール6点25。",
+      "say": "エはシーが最大としますが、4点2を超えるカテゴリーがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。ディーイコール6点00よりイーイコール6点25が大きい。",
+      "say": "オはディーが最大としますが、イーが0点25ポイント上回ります。",
       "transform_codes": [
         "format",
         "label",
@@ -229,7 +229,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "エーイコール3点75、ビーイコール2点70、シーイコール4点20、ディーイコール6点00、イーイコール6点25、各パーセントポイント、でイーが最大。",
+      "say": "カテゴリー別の利益率をそのまま足さず、売上の重みを掛けてから足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,8 +241,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "カテゴリーＢの相乗積は、カテゴリーＡよりも大きい。",
-      "error_span": "カテゴリーＢの相乗積は、カテゴリーＡよりも大きい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -257,24 +257,24 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "カテゴリーＤの相乗積は、カテゴリーＥよりも大きい。",
-      "error_span": "カテゴリーＤの相乗積は、カテゴリーＥよりも大きい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "相乗積が最も大きいのは、カテゴリーＣである。",
-      "error_span": "相乗積が最も大きいのは、カテゴリーＣである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "相乗積が最も大きいのは、カテゴリーＤである。",
-      "error_span": "相乗積が最も大きいのは、カテゴリーＤである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -331,6 +331,37 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "売上100円当たりの粗利益",
+      "rows": [
+        [
+          "A・B",
+          "15 × 0.25 = 3.75円／18 × 0.15 = 2.70円"
+        ],
+        [
+          "C・D",
+          "12 × 0.35 = 4.20円／30 × 0.20 = 6.00円"
+        ],
+        [
+          "E",
+          "25 × 0.25 = 6.25円"
+        ],
+        [
+          "全体",
+          "3.75 + 2.70 + 4.20 + 6.00 + 6.25 = 22.90円"
+        ]
+      ],
+      "caption": "売上100円に対する22.90円は22.9%",
+      "pinned_numbers": [
+        "100円",
+        "22.9%"
+      ],
+      "progressive": true
     }
   ]
 }

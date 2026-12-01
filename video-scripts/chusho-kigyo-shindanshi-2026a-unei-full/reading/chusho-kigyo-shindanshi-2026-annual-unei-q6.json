@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。作業者の安全を確保するために、炉内の温度が一定値に下がるまで加熱炉の扉が開かないようにすることは、フールプルーフの考えに則っている。",
+      "say": "正解はイ。炉の温度が下がるまで扉が開かない仕組みは、フールプルーフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "安全条件を満たさなければ扉を開けられないので、誤操作を許しても危険を防ぐフールプルーフに該当する。",
+      "say": "イのフールプルーフとは、人が操作を間違えても危険を避ける仕組みです。熱いまま扉を開けようとしても、決めた温度まで下がらなければ開かないので、作業者を守れます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エスエイチイーエルエルの最後のエルは周囲の人を含むLivewareでありLiabilityではない。",
+      "say": "アのモデルの最後のエルは周りの人を含む人間の要素で、ライアビリティという信頼性の項目ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ハインリッヒの分析では不安全行動を軽視して不安全状態だけに重点を置く説明は導けない。",
+      "say": "ウは作業者の危険な行動より、危険な状態だけを重視します。その結論は分析からは導けません。",
       "transform_codes": [
         "format",
         "label",
@@ -191,7 +191,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。両手押しは危険部に手を置いたまま起動する誤操作を防ぐフールプルーフ。故障しても機能を維持するフォールトトレランスではない。",
+      "say": "エの両手で押す装置も、危険な所に手を置いて動かす誤操作を防ぎます。故障しても動かせるようにする方法とは別です。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。リーズンの分類にはMistakeもあり、エスエルアイピー、Lapse、Violationの三つだけでは不完全。",
+      "say": "オの分類には、判断を誤るミステイクも含まれます。",
       "transform_codes": [
         "format",
         "label",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "安全条件を満たさなければ扉を開けられないので、誤操作を許しても危険を防ぐフールプルーフに該当する。",
+      "say": "誤操作による事故を防ぐのか、故障しても機能を保つのかで仕組みを見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -229,8 +229,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "SHELL モデルの考え方に基づいて、事故の原因を、Software（手順書等）、\n   Hardware（設備等）、Environment（作業環境）、Liveware（作業者の個人特性）、\n   Liability（信頼性）の観点で分析した。",
-      "error_span": "SHELL モデルの考え方に基づいて、事故の原因を、Software（手順書等）、\n   Hardware（設備等）、Environment（作業環境）、Liveware（作業者の個人特性）、\n   Liability（信頼性）の観点で分析した。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -245,24 +245,24 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "ハインリッヒ（H. W. Heinrich）による事故調査の分析結果に基づいて、不安全\n  行動よりも発生頻度が高いことが予想される不安全状態への対策に重点的に取り\n  組んだ。",
-      "error_span": "ハインリッヒ（H. W. Heinrich）による事故調査の分析結果に基づいて、不安全\n  行動よりも発生頻度が高いことが予想される不安全状態への対策に重点的に取り\n  組んだ。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "フォールトトレランスの考えに則って、両手で同時にプッシュスイッチを押さ\n  ないと設備が稼働しない仕組みをプレス装置に設けた。",
-      "error_span": "フォールトトレランスの考えに則って、両手で同時にプッシュスイッチを押さ\n  ないと設備が稼働しない仕組みをプレス装置に設けた。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "リーズン（J. Reason）のエラー分類モデルに従って、職場内のヒューマンエラー\n    をSlip、Lapse、Violation に分類して防止対策を講じた。",
-      "error_span": "リーズン（J. Reason）のエラー分類モデルに従って、職場内のヒューマンエラー\n    をSlip、Lapse、Violation に分類して防止対策を講じた。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -321,6 +321,24 @@
       "literal": "(ジェイ. Reason)",
       "meaning": "式または注記の範囲",
       "reading": "、ジェイ. Reason、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "設備の安全を考える2つの仕組み",
+      "rows": [
+        [
+          "フールプルーフ",
+          "人が誤操作しても危険を避ける"
+        ],
+        [
+          "フォールトトレランス",
+          "部品などが故障しても機能を保つ"
+        ]
+      ],
+      "caption": "扉の仕組みは誤操作を防ぐ"
     }
   ]
 }
