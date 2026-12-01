@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。光沢度計は、数値が高いほど、汚れや傷が多いと判断される。",
+      "say": "正解は4番です。光沢度の数値が高いことは、汚れや傷が多いことを示しません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "光沢度が高いほど汚れや傷が多いとはいえません。",
+      "say": "4番の「光沢度が高いと汚れや傷が多い」は誤りです。光沢度計は、当てた光がどれだけ一定の方向へ返るかを調べます。数値が高いほど、表面につやがあることを示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーティーピー測定は、生物由来の汚れ等について目視を補う評価方法になります。",
+      "say": "1番の「エーティーピー測定で目視を補う」は妥当です。目で分からない生物由来の汚れを調べる手がかりです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。点検結果を作業方法や計画の改善へ戻すことが、作業管理の目的です。",
+      "say": "2番の「作業を確認して改善につなげる」は正しいです。手順と結果のどこを直すかに使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ダストフィルタに捕集した堆積物の状態を見て、繊維床の汚れを評価します。",
+      "say": "3番の「吸い取ったほこりのフィルタの色が濃いほど汚れが多い」は、この検査での見方です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。臭気の測定結果は、保管場所の状態や清掃前後の改善を評価する資料になります。",
+      "say": "5番の「臭いを測って清掃の前後を比較」も妥当です。ごみ置場などで、清掃の効果を確かめます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "一般に汚れや傷で光沢が低下するため、指標の読み方が逆です。",
+      "say": "清掃の評価では、機器が何を測った値なのかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "目視点検を補う方法として、ATP測定器を用いる方法がある。",
+      "judgement_span": "ATP測定器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "作業点検の目的は、作業計画・作業手順書どおりに履行されているかを点検・評価し、その結果を改善に結び付けることである。",
+      "judgement_span": "その結果を改善に結び付ける",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "繊維床の堆積物検査は、吸引したダストフィルタの色が濃いほど、汚れが多いと判断される。",
+      "judgement_span": "ダストフィルタの色が濃いほど",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "光沢度計は、数値が高いほど、汚れや傷が多いと判断される。",
-      "error_span": "光沢度計は、数値が高いほど、汚れや傷が多いと判断される。",
+      "judgement_span": "数値が高いほど、汚れや傷が多い",
+      "error_span": "数値が高いほど、汚れや傷が多い",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "臭気検査器は、ごみ保管場所等の臭いを測定し、臭いの有無及び清掃等による改善の効果測定に使用する。",
+      "judgement_span": "清掃等による改善の効果測定",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -263,6 +263,32 @@
     {
       "claim": "光沢度が高いほど汚れや傷が多いとはいえません。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "清掃を評価する測り方",
+      "rows": [
+        [
+          "光沢度計",
+          "表面のつや"
+        ],
+        [
+          "ATP測定",
+          "生物由来の汚れの目安"
+        ],
+        [
+          "フィルタ",
+          "吸引したほこり"
+        ],
+        [
+          "臭気検査器",
+          "臭いの変化"
+        ]
+      ],
+      "caption": "測った量と汚れを結び付ける"
     }
   ]
 }

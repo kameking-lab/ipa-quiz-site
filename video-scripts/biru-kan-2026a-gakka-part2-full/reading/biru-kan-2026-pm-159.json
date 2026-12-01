@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは、市町村長、空欄イは、占有者、空欄ウは、減量。",
+      "say": "正解は3番です。市町村長が、占有者に減量計画などを指示できます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "廃棄物処理法第6条の2第5項は、市町村長が占有者に減量計画等を指示できると定めます。",
+      "say": "3番の「市町村長、占有者、減量」が条文に合います。市町村長は、その地域で事業ごみが大量に出る土地や建物の占有者に指示できます。占有者はその場所を実際に使い、管理している人です。ごみを減らす計画や運び方などが指示の対象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。主体と相手方が異なります。市町村長が占有者に対して指示する条文です。",
+      "say": "2番の「知事が所有者に指示」は違います。指示するのは市町村長で、受けるのは占有者です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イは占有者、ウは減量です。所有者、有効利用の組合せではありません。",
+      "say": "5番の「有効利用の計画」は、ここの条文の語とは違います。「減量」に関する計画です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。指示する主体は都道府県知事ではなく、市町村長です。",
+      "say": "1番の「指示するのは都道府県知事」は違います。この区域の市町村長です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。市町村長は合いますが、イは占有者、ウは減量が入ります。",
+      "say": "4番の「所有者、適正処理」の組は違います。実際に使う占有者と、減量計画が入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ア、イ、ウがすべて一致します。",
+      "say": "誰が誰に、何の計画を指示できるかを三つに分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,17 +184,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア：都道府県知事／イ：占有者／ウ：減量",
-      "error_span": "ア：都道府県知事／イ：占有者／ウ：減量",
+      "judgement_span": "ア：都道府県知事",
+      "error_span": "ア：都道府県知事",
       "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア：都道府県知事／イ：所有者／ウ：適正処理",
-      "error_span": "ア：都道府県知事／イ：所有者／ウ：適正処理",
-      "reason_mode": "detailed",
+      "judgement_span": "ア：都道府県知事／イ：所有者",
+      "error_span": "ア：都道府県知事／イ：所有者",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -208,17 +208,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア：市町村長／イ：所有者／ウ：適正処理",
-      "error_span": "ア：市町村長／イ：所有者／ウ：適正処理",
+      "judgement_span": "イ：所有者／ウ：適正処理",
+      "error_span": "イ：所有者／ウ：適正処理",
       "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア：市町村長／イ：所有者／ウ：有効利用",
-      "error_span": "ア：市町村長／イ：所有者／ウ：有効利用",
-      "reason_mode": "detailed",
+      "judgement_span": "ウ：有効利用",
+      "error_span": "ウ：有効利用",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -298,6 +298,28 @@
     {
       "claim": "廃棄物処理法第6条の2第5項は、市町村長が占有者に減量計画等を指示できると定めます。",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/345AC0000000137"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "一般廃棄物の減量",
+      "rows": [
+        [
+          "指示をする",
+          "市町村長"
+        ],
+        [
+          "指示を受ける",
+          "土地や建物の占有者"
+        ],
+        [
+          "指示の内容",
+          "減量計画、運搬先や方法など"
+        ]
+      ],
+      "caption": "事業活動で多量に出る場合"
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。特定建築物内で薬剤処理を行う場合、処理区域の入口に、処理前後とも3日間はその旨の掲示を行う。",
+      "say": "正解は2番です。特定建築物で薬剤処理をするときは、その区域の利用者に前もって知らせ、処理後も掲示を続けます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "厚労省マニュアルでは、薬剤処理の前後少なくとも3日間の掲示を示しています。",
+      "say": "2番の「処理区域の入口に前後とも3日間掲示」が適当です。厚生労働省の防除マニュアルでは、処理の前後とも少なくとも3日間掲示するよう示しています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エヌ95は粒子用で、有機溶剤等の蒸気を防ぐ防毒マスクとは異なります。薬剤の性状に合う保護具を選びます。",
+      "say": "1番の「エヌ95マスクを使用」は、薬剤の性状に合う保護具を選んでいません。これは粒子用で、有機溶剤の蒸気を防ぐには適した防毒マスクが必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。配電盤への水性の希釈液の直接散布は、漏電等につながります。電気設備に適した方法を選びます。",
+      "say": "3番の「配電盤内に乳剤の希釈液を直接散布」は危険です。水を含む液が電気部品に付くと、漏電などにつながります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。第2種酸素欠乏危険作業では酸素と硫化水素を確認します。一酸化炭素だけを測る説明ではありません。",
+      "say": "4番の「一酸化炭素濃度を測る」は対象のガスが違います。第2種酸素欠乏危険作業では、酸素と硫化水素の濃度を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。軍手では薬剤の浸透を防げません。薬剤に耐える不浸透性の保護手袋等を用います。",
+      "say": "5番の「軍手を着用」は薬液がしみ込むため不適当です。使用する薬剤に対応した不浸透性の保護手袋を使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "利用者へ処理の実施を知らせる対応です。",
+      "say": "利用者への掲示は前後少なくとも3日間です。作業者の保護具は薬剤や作業場所に合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,15 +184,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "室内の狭い場所で薬剤散布を行う場合は、N95マスクを使用する。",
-      "error_span": "室内の狭い場所で薬剤散布を行う場合は、N95マスクを使用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "N95マスク",
+      "error_span": "N95マスク",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "特定建築物内で薬剤処理を行う場合、処理区域の入口に、処理前後とも3日間はその旨の掲示を行う。",
+      "judgement_span": "処理前後とも3日間",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -200,25 +200,25 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "配電盤内のゴキブリを駆除する場合、乳剤の希釈液を直接散布するとよい。",
-      "error_span": "配電盤内のゴキブリを駆除する場合、乳剤の希釈液を直接散布するとよい。",
-      "reason_mode": "detailed",
+      "judgement_span": "乳剤の希釈液を直接散布",
+      "error_span": "乳剤の希釈液を直接散布",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "第2種酸素欠乏危険作業にかかる作業場にあっては、内部の一酸化炭素濃度を測定し、基準値以下であることを確認したのち作業を行う。",
-      "error_span": "第2種酸素欠乏危険作業にかかる作業場にあっては、内部の一酸化炭素濃度を測定し、基準値以下であることを確認したのち作業を行う。",
-      "reason_mode": "detailed",
+      "judgement_span": "一酸化炭素濃度を測定",
+      "error_span": "一酸化炭素濃度を測定",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "薬剤の散布を行う際は、軍手を着用する。",
-      "error_span": "薬剤の散布を行う際は、軍手を着用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "軍手を着用",
+      "error_span": "軍手を着用",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -259,5 +259,6 @@
       "claim": "厚労省マニュアルでは、薬剤処理の前後少なくとも3日間の掲示を示しています。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03g.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

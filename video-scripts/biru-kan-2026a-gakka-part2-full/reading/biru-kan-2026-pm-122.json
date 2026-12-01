@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。器具のワッシャには、細菌の繁殖を防止するために天然ゴム製のものを使用する。",
+      "say": "正解は4番です。天然ゴムを選ぶことは、細菌の繁殖対策にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "天然ゴムは微生物の増殖を助けることがあるため、細菌対策として優先使用するという説明は逆です。",
+      "say": "4番の「細菌を防ぐため天然ゴム製のワッシャを使う」は誤りです。ワッシャは部品の隙間をふさぐものです。天然ゴムには微生物が増えやすい場合があり、衛生対策として選ぶ理由になりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。開放式ではマンホールや越流管等から汚染が入らないよう、閉鎖状態や防虫網を点検します。",
+      "say": "1番の「点検口の閉まり方と越流管の防虫網を点検」は妥当です。虫やごみが湯の槽に入る経路をふさぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。槽の漏れや配管の異常を外観から確認し、劣化や故障を早期に把握します。",
+      "say": "2番の「外見から漏れや配管の状態を調べる」は妥当です。外側から分かる変化を定期的に確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。休止後は停滞中の汚染を考え、清掃、点検と加熱を行ってから再開します。",
+      "say": "3番の「休止後は清掃・点検し、設定温度まで加熱」も妥当です。長く止めていた給湯設備を、そのまま使い始めません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。使用しない槽の水を抜き、長期間停滞する水を残さないようにします。",
+      "say": "5番の「使わない槽は水を抜く」も妥当です。入れっぱなしの水で微生物が増えるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "給湯設備の保守管理の問いでは、4番を選びます。",
+      "say": "貯湯槽は、外から汚れが入る経路と、中に水が長く残る状態を管理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "開放式の貯湯槽においては、外部からの汚染の経路となりやすいマンホールの気密性、オーバフロー管の防虫網の完全性を点検する。",
+      "judgement_span": "マンホールの気密性、オーバフロー管の防虫網",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "定期に貯湯槽の外観検査を行い、漏れや周囲の配管の状態を確認する。",
+      "judgement_span": "漏れや周囲の配管の状態",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "休止中の貯湯槽を再開するときには、点検・清掃を行い、設定温度になるまで加熱してから使用する。",
+      "judgement_span": "設定温度になるまで加熱",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "器具のワッシャには、細菌の繁殖を防止するために天然ゴム製のものを使用する。",
-      "error_span": "器具のワッシャには、細菌の繁殖を防止するために天然ゴム製のものを使用する。",
+      "judgement_span": "細菌の繁殖を防止するために天然ゴム製",
+      "error_span": "細菌の繁殖を防止するために天然ゴム製",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "使用していない貯湯槽の水は、停滞水の防止のため抜いておく。",
+      "judgement_span": "停滞水の防止のため抜いておく",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -259,5 +259,6 @@
       "claim": "天然ゴムは微生物の増殖を助けることがあるため、細菌対策として優先使用するという説明は逆です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03c.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

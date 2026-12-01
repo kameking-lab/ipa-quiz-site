@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。屋内消火栓のうち、工場や倉庫等に設置されるのは2号消火栓である。",
+      "say": "正解は2番です。工場や倉庫で一般に用いるのは1号消火栓です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "工場や倉庫等では一般に1号消火栓を用います。",
+      "say": "2番の「工場や倉庫で2号消火栓」は誤りです。この用途では、一定の放水量がある1号消火栓を使うのが一般的です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不活性ガス放出前に無人を確認し、在室者がガスにさらされることを防ぎます。",
+      "say": "1番の「不活性ガスを出す前に人がいないか確認」は正しいです。酸素を減らして火を消すため、室内に人がいると危険です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。屋内消火栓は、建物内の自衛消防隊員等が火災を抑えるために使用します。",
+      "say": "4番の「建物の自衛消防隊などが屋内消火栓を使う」は妥当です。火が広がるのを抑えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。連結送水管は公設消防隊が放水等に利用する設備で、利用主体の説明は適当です。",
+      "say": "5番の「連結送水管は公設消防隊が使う」は妥当です。消防隊が建物内の必要な場所へ送水するための設備です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。消火器は、火災が小さい初期の段階に対応するための設備です。",
+      "say": "3番の「消火器は火災の初期に使う」も正しいです。発見した小さな火を抑えるためです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "2号消火栓との用途の取り違えです。",
+      "say": "消火設備は、使う人と、どの段階で使うかによって役割が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,23 +184,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "不活性ガス消火設備は、対象室が無人になったことを確認してから不活性ガスを放出して消火するものである。",
+      "judgement_span": "対象室が無人になったことを確認",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "屋内消火栓のうち、工場や倉庫等に設置されるのは2号消火栓である。",
-      "error_span": "屋内消火栓のうち、工場や倉庫等に設置されるのは2号消火栓である。",
+      "judgement_span": "工場や倉庫等に設置されるのは2号消火栓",
+      "error_span": "工場や倉庫等に設置されるのは2号消火栓",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "消火器は、火災の初期発見段階での消火を目的としたものである。",
+      "judgement_span": "火災の初期発見段階",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -208,17 +208,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "屋内消火栓設備は、自衛消防隊員等が拡大抑制、消火を目的として使用するものである。",
+      "judgement_span": "自衛消防隊員等が拡大抑制、消火",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "連結送水管は、公設消防隊が使用するもので、消防隊専用栓とも呼ばれる。",
+      "judgement_span": "公設消防隊が使用する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     }
   ],
@@ -247,6 +247,32 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "建物の消火設備",
+      "rows": [
+        [
+          "工場・倉庫の屋内消火栓",
+          "一般に1号"
+        ],
+        [
+          "消火器",
+          "発見段階の初期消火"
+        ],
+        [
+          "屋内消火栓",
+          "自衛消防隊などが使用"
+        ],
+        [
+          "連結送水管",
+          "公設消防隊が使用"
+        ]
+      ],
+      "caption": "設備ごとの用途を区別"
     }
   ]
 }

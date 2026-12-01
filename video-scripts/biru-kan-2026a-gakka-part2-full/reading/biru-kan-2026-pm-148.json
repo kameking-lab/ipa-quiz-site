@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カーペットスイーパは、パイル内部のほこりを除去するのに適している。",
+      "say": "正解は1番です。カーペットスイーパは、主に表面のごみを集めます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カーペットスイーパは主に表面のごみ等を回収します。",
+      "say": "1番の「スイーパで毛の奥のほこりを取る」は不適当です。パイルはカーペットから立つ毛です。スイーパは表面を掃いて、上にあるごみを集める道具です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。洗剤供給式床磨き機は、化学繊維タフテッドカーペットの洗浄に用いられます。",
+      "say": "2番の「洗剤を送りながら磨く機械は、化学繊維のタフテッドカーペットに使える」は妥当です。毛を基布に植え込んだカーペットです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ファンで低圧域をつくり、空気とともにほこりを吸い込むのが真空掃除機の仕組みです。",
+      "say": "3番の「ファンで低圧をつくり、ごみを空気と一緒に吸う」は真空掃除機の仕組みです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アップライト型はブラシによるかき出しと吸引を組み合わせて清掃します。",
+      "say": "4番の「アップライト型は回転ブラシで掃きながら吸う」は妥当です。ブラシで毛の間からほこりをかき出します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。スチーム洗浄機は、素材や汚れの条件に応じてしみ取り等にも用います。",
+      "say": "5番の「スチーム洗浄機はしみ取りにも使う」も妥当です。素材やしみの種類が蒸気による洗浄に合う場合に使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "パイル内部のほこりの除去に適するという説明が不適当です。",
+      "say": "表面のごみを掃く場合と、毛の間のほこりをかき出して吸う場合では器具が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "カーペットスイーパは、パイル内部のほこりを除去するのに適している。",
-      "error_span": "カーペットスイーパは、パイル内部のほこりを除去するのに適している。",
+      "judgement_span": "パイル内部のほこりを除去するのに適している",
+      "error_span": "パイル内部のほこりを除去するのに適している",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "洗剤供給式床磨き機は、化学繊維のタフテッドカーペットの洗浄に適している。",
+      "judgement_span": "化学繊維のタフテッドカーペット",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "真空掃除機は、電気ファンによって機械内部に空気の低圧域を作り、ホース等を通じてほこりと空気を吸い込んで捕捉する機械である。",
+      "judgement_span": "空気の低圧域",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "アップライト型真空掃除機は、床を回転ブラシで掃きながら、ごみやほこりを機内に吸い込む構造である。",
+      "judgement_span": "床を回転ブラシで掃きながら",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "スチーム洗浄機は、カーペットのしみ取りにも使われる。",
+      "judgement_span": "しみ取りにも使われる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -258,6 +258,24 @@
     {
       "claim": "カーペットスイーパは主に表面のごみ等を回収します。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "カーペットのごみを取る器具",
+      "rows": [
+        [
+          "スイーパ",
+          "主に表面のごみを掃いて集める"
+        ],
+        [
+          "アップライト型",
+          "回転ブラシで毛の間をかき出し吸う"
+        ]
+      ],
+      "caption": "ごみのある深さを考える"
     }
   ]
 }

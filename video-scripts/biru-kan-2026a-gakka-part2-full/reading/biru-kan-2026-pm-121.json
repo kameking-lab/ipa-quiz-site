@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。排水を熱源水として熱回収する場合、熱効率を向上させるため、直接熱交換する。",
+      "say": "正解は3番です。排水の熱は、給湯水と混ぜずに回収します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "排水と給湯水は混ざらないよう間接熱交換します。",
+      "say": "3番の「排水を使って直接熱交換する」は誤りです。排水には汚れが含まれます。熱交換器の壁を介して、排水と給湯水を混ぜずに熱だけを移します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。定流量弁は過大な出湯を抑え、使う湯量と加熱エネルギーを減らします。",
+      "say": "1番の「器具ごとに定流量弁」は妥当です。流れる湯の量を抑えれば、暖めるための熱も減らせます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。定格時だけでなく、実際に多い部分負荷時の効率も考えて熱源を選びます。",
+      "say": "2番の「部分負荷でも効率の良い機器」は妥当です。最大より少ない量を使うときの効率も、年間の消費量に関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ヒートポンプで排熱を回収すると、その熱を給湯等へ有効に利用できます。",
+      "say": "5番の「ヒートポンプで排熱を回収」は妥当です。捨てられる熱を、給湯に使える温度まで引き上げて使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。配管を短くすれば放熱面積や湯待ち時の損失を減らせます。",
+      "say": "4番の「配管を短くする」も妥当です。管から逃げる熱と、湯を待つ間に流す水を減らせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "効率だけを理由に直接熱交換すると、給湯水の汚染につながります。",
+      "say": "給湯を省エネにするには、湯の使いすぎや熱の逃げを抑え、排水からは熱だけを回収します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,31 +184,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "器具ごとに定流量弁を設置する。",
+      "judgement_span": "定流量弁を設置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "部分負荷を考慮し、エネルギー利用効率の高い熱源機器を採用する。",
+      "judgement_span": "部分負荷を考慮",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "排水を熱源水として熱回収する場合、熱効率を向上させるため、直接熱交換する。",
-      "error_span": "排水を熱源水として熱回収する場合、熱効率を向上させるため、直接熱交換する。",
+      "judgement_span": "直接熱交換する",
+      "error_span": "直接熱交換する",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "配管経路を短縮する。",
+      "judgement_span": "配管経路を短縮",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -216,9 +216,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "温排熱が多量に生じる施設において、ヒートポンプにより排熱を回収する。",
+      "judgement_span": "ヒートポンプにより排熱を回収",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     }
   ],
@@ -253,6 +253,24 @@
     {
       "claim": "排水と給湯水は混ざらないよう間接熱交換します。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03c.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "排水の熱を給湯に使う",
+      "rows": [
+        [
+          "直接熱交換",
+          "水が混ざるおそれがある"
+        ],
+        [
+          "間接熱交換",
+          "壁を介して熱だけ移す"
+        ]
+      ],
+      "caption": "給湯水への汚染を防ぐ"
     }
   ]
 }

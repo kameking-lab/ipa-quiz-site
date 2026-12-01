@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。一般に厨芥の処理には圧縮機が用いられる。",
+      "say": "正解は1番です。ごみの材質と水分を見て、体積を減らす機械を使い分けます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "厨芥は水分が多く、一般的な圧縮機による減容の対象として挙げるのは不適当です。",
+      "say": "1番の「厨芥には圧縮機」が不適当です。厨芥とは調理くずや食べ残しのことです。水分を多く含み、一般的なごみ圧縮機でつぶして減容する対象とは性質が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。貯留排出機は、圧縮と貯留を行い、収集車へ排出する機能を備える設備です。",
+      "say": "2番の「圧縮、貯留、排出」は貯留排出機の機能です。つぶしてため、対応する収集車へ積み替えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。建物内のごみ圧縮では、原文の3分の1から4分の1程度へ減容する機器が多いという説明に対応します。",
+      "say": "3番の「3分の1から4分の1」は建物で使う圧縮機に多い目安です。圧縮後の体積を元の体積と比較した値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。発泡スチロールは大きな体積を占めるため、溶融固形化で減容できます。",
+      "say": "4番の「溶融固形化装置は発泡スチロール」が適当です。熱で溶かすと中の空気が抜け、小さい固形物になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。材質ごとに缶を分別して圧縮すると、減容と資源回収を進めやすくなります。",
+      "say": "5番の「缶を材質ごとに分けて圧縮」は適当です。別々に資源化しやすく、つぶすと容積も減ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ごみの性状に適した処理を選びます。",
+      "say": "同じ減容でも、容器をつぶす処理と、発泡材を溶かす処理では設備が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "一般に厨芥の処理には圧縮機が用いられる。",
-      "error_span": "一般に厨芥の処理には圧縮機が用いられる。",
+      "judgement_span": "厨芥の処理には圧縮機",
+      "error_span": "厨芥の処理には圧縮機",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "貯留排出機は、圧縮・貯留・排出する機能を有し、機械式収集車に自動的に積み替えができる設備である。",
+      "judgement_span": "圧縮・貯留・排出する機能",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "建築物内で用いられる圧縮機の圧縮率は、1/3~1/4のものが多い。",
+      "judgement_span": "1/3~1/4",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "溶融固形化装置は、発泡スチロールに用いられる。",
+      "judgement_span": "溶融固形化装置は、発泡スチロール",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "缶圧縮機は、スチール缶とアルミ缶に分別し圧縮することで減容ができる。",
+      "judgement_span": "スチール缶とアルミ缶に分別し圧縮",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -272,6 +272,37 @@
       "literal": "～",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "13-reason",
+        "14-reason"
+      ],
+      "kind": "table",
+      "title": "廃棄物と処理設備",
+      "rows": [
+        [
+          "水分の多い厨芥",
+          "一般的なごみ圧縮機の対象としない"
+        ],
+        [
+          "発泡スチロール",
+          "溶融固形化"
+        ],
+        [
+          "スチール缶・アルミ缶",
+          "材質ごとに分けて圧縮"
+        ]
+      ],
+      "caption": "材質と水分を見て設備を選ぶ",
+      "active": {
+        "10-reason": 0,
+        "13-reason": 1,
+        "14-reason": 2
+      }
     }
   ]
 }

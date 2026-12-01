@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビルクリーニング作業基準表。",
+      "say": "正解は3番、ビルクリーニング作業基準表です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "作業内容を詳しく図表にして示すものは、ビルクリーニング作業基準表です。",
+      "say": "3番の「作業基準表」が空欄に入ります。仕様書には、全体の方針や範囲を書く部分があります。作業基準表は、場所ごとの作業内容などの詳細を図表で示します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。作業計画表は、実施時期や配置等を整理するもので、空欄の名称とは異なります。",
+      "say": "1番の「作業計画表」は使う時間や人の配置など、どう実施するかを整理する資料です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。品質管理表は点検や評価の管理に用い、具体的な作業内容を表す基準表と区別します。",
+      "say": "2番の「品質管理表」は、仕上がりなどの品質を管理するときに使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。作業予定表は日程等を示すもので、詳細な作業の基準を示す空欄には入りません。",
+      "say": "4番の「作業予定表」は、作業の日程を知らせるものです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。点検評価表は実施後の品質等を確認するためのもので、仕様書の作業基準表とは異なります。",
+      "say": "5番の「点検評価表」は、作業が計画に沿っていて、品質を満たすか確かめます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ビルクリーニング仕様書の問いでは、3番を選びます。",
+      "say": "仕様書の全体方針を具体的な清掃内容にするのが、作業基準表です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,17 +184,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ビルクリーニング作業計画表",
-      "error_span": "ビルクリーニング作業計画表",
-      "reason_mode": "detailed",
+      "judgement_span": "作業計画表",
+      "error_span": "作業計画表",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ビルクリーニング品質管理表",
-      "error_span": "ビルクリーニング品質管理表",
-      "reason_mode": "detailed",
+      "judgement_span": "品質管理表",
+      "error_span": "品質管理表",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -208,17 +208,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ビルクリーニング作業予定表",
-      "error_span": "ビルクリーニング作業予定表",
-      "reason_mode": "detailed",
+      "judgement_span": "作業予定表",
+      "error_span": "作業予定表",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ビルクリーニング点検評価表",
-      "error_span": "ビルクリーニング点検評価表",
-      "reason_mode": "detailed",
+      "judgement_span": "点検評価表",
+      "error_span": "点検評価表",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -258,6 +258,24 @@
     {
       "claim": "作業内容を詳しく図表にして示すものは、ビルクリーニング作業基準表です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "ビルクリーニング仕様書",
+      "rows": [
+        [
+          "総括的な部分",
+          "管理方針、作業範囲、時間など"
+        ],
+        [
+          "作業基準表",
+          "詳しい作業内容を図表化"
+        ]
+      ],
+      "caption": "日程表や点検表とは用途が違う"
     }
   ]
 }

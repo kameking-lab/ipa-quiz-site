@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。排水横管から通気管を取り出す場合通気管は排水管断面の水平中心から30度以内の角度で取り出す。",
+      "say": "正解は2番です。通気管は、横の排水管の真上を基準に45度以内で取り出します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "通気は排水が流れ込まないよう管の上部から取り出します。",
+      "say": "2番の「水平中心から30度以内」は誤りです。横の排水管を輪切りにして考えます。真上から45度以内にすると、流れる排水が通気管へ入りにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。多数の大便器等をつなぐ横枝管では、逃がし通気を設けて圧力変動を抑えます。",
+      "say": "1番の「大便器などが8個以上なら逃がし通気管」は妥当です。多くの器具から水が流れるときの圧力の変化を抑えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。最高位器具のあふれ縁より150ミリメートル以上高い位置で接続し、通気管への汚水流入を防ぎます。",
+      "say": "3番の「一番高い器具のあふれ縁より150ミリ以上でつなぐ」は妥当です。器具から水があふれる高さより上で通気をつなぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。立て管脚部の急な方向転換による流れの乱れを抑えるため、大曲がりベンドを用います。",
+      "say": "4番の「立て管と横主管を大きな曲がりの継手でつなぐ」も妥当です。落ちてきた水の向きを急に変えずに流します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。高層の立て管では、一定のブランチ間隔ごとに結合通気を設けて圧力を調整します。",
+      "say": "5番の「高層の立て管では10以内の区間ごとに結合通気」も妥当です。立て管を通る空気の圧力を途中で調整します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "水平中心から30度以内という位置では不適当です。",
+      "say": "通気は空気を通すためにあるので、水が流れ込みにくい場所で取り出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ループ通気方式において、大便器及びこれと類似の器具が8個以上接続される排水横枝管には、逃がし通気管を設ける。",
+      "judgement_span": "器具が8個以上接続される排水横枝管",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "排水横管から通気管を取り出す場合通気管は排水管断面の水平中心から30°以内の角度で取り出す。",
-      "error_span": "排水横管から通気管を取り出す場合通気管は排水管断面の水平中心から30°以内の角度で取り出す。",
+      "judgement_span": "水平中心から30°以内",
+      "error_span": "水平中心から30°以内",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "通気立て管の上部は、最高位の衛生器具のあふれ縁から150mm以上高い位置で、伸頂通気管に接続する。",
+      "judgement_span": "あふれ縁から150mm以上高い位置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "伸頂通気方式では、排水立て管と排水横主管の接続には、大曲がりベンドを用いる。",
+      "judgement_span": "大曲がりベンドを用いる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "結合通気管は、高層建築物でブランチ間隔10以上の排水立て管において、最上階から数えてブランチ間隔10以内ごとに設ける。",
+      "judgement_span": "ブランチ間隔10以内ごと",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -263,6 +263,32 @@
     {
       "claim": "通気は排水が流れ込まないよう管の上部から取り出します。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03e.pdf"
+    },
+    {
+      "claim": "排水ますへの合流接続と角度の判断",
+      "source": "https://www.city.nagasaki.lg.jp/uploaded/attachment/10628.pdf#page=58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "横の排水管から通気を取る角度",
+      "rows": [
+        [
+          "基準にする向き",
+          "管断面の真上"
+        ],
+        [
+          "範囲",
+          "真上から45°以内"
+        ],
+        [
+          "設問の誤り",
+          "水平から30°以内"
+        ]
+      ],
+      "caption": "管の側面近くから取り出さない"
     }
   ]
 }

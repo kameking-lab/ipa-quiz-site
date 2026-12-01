@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。浄化槽設備士を置くこと。",
+      "say": "正解は2番です。管理者が浄化槽設備士を置く義務にはなっていません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "浄化槽設備士は工事を実地に監督する資格者です。",
+      "say": "2番の「浄化槽設備士を置く」は、管理者の責務として誤りです。設備士は工事を現場で監督する資格者です。使い始めた後に清掃や点検を確保する管理者とは役割が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。浄化槽管理者は、保守点検と清掃を適切に実施する責務を負います。",
+      "say": "3番の「保守点検と清掃」は管理者の責務です。処理が安定し、たまった汚泥が残りすぎないようにします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。設置後や使用中に法定の水質検査を受け、適正に機能していることを確認します。",
+      "say": "4番の「法定検査を受ける」も必要です。適正に働いているか、設置後や使用中に確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浄化槽の設置等では、浄化槽法に基づく届出が必要です。",
+      "say": "1番の「設置の届出」は法律に基づく手続きです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。浄化槽を廃止した際には、所定の廃止届を提出します。",
+      "say": "5番の「廃止届を出す」も正しいです。使用をやめた事実を届けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "管理者が日常管理のため必ず置く者とは異なります。",
+      "say": "浄化槽の工事の監督は設備士、使用中の保守や検査は管理者の役割です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "設置届を提出すること",
+      "judgement_span": "設置届を提出",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "13-reason"
@@ -200,23 +200,23 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "保守点検及び清掃を実施すること",
+      "judgement_span": "保守点検及び清掃",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "法定検査を受検すること",
+      "judgement_span": "法定検査を受検",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "廃止届を提出すること",
+      "judgement_span": "廃止届を提出",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -253,6 +253,24 @@
     {
       "claim": "浄化槽設備士は工事を実地に監督する資格者です。",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/358AC1000000043"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "浄化槽を扱う人の役割",
+      "rows": [
+        [
+          "浄化槽設備士",
+          "現場で工事を監督"
+        ],
+        [
+          "浄化槽管理者",
+          "使用中の保守点検・清掃・検査など"
+        ]
+      ],
+      "caption": "設置工事と使用中の管理を区別"
     }
   ]
 }

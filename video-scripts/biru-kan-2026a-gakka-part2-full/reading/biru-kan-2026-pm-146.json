@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。改善において、改善内容や具体的な対策を示して、清掃従事者に指示をする。",
+      "say": "正解は3番です。評価者は改善策を提案し、従事者への作業指示は現場の管理者が行います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "評価者は改善点や対策を提案します。",
+      "say": "3番の「評価者が清掃従事者に直接指示をする」は不適当です。評価者の仕事は、清掃の出来を同じ基準で確かめ、改善点と対策を提案することです。具体的な作業の指示は現場を管理する側が行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。評価範囲と実施計画を決めておくことで、点検の対象や方法を統一できます。",
+      "say": "1番の「評価する範囲を決め、実施計画を立てる」は妥当です。確認する場所や手順を先にそろえます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。利用者、顧客の視点を持ちながら、客観的な評価と改善提案を行います。",
+      "say": "5番の「利用する側の視点で客観的に評価し、提案する」は妥当です。印象だけで決めず、基準に照らします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。評価シートを用い、計画に従って客観的な確認を進めます。",
+      "say": "2番の「準備した評価シートで点検」も妥当です。項目ごとに同じ方法で確認できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。改善後の再点検により、指摘が解消されたかを確認します。",
+      "say": "4番の「改善したかをもう一度点検」も妥当です。指摘した箇所の変化を確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "清掃従事者への具体的な作業指示は現場責任者等が行うため、役割を混同しています。",
+      "say": "評価は、範囲を決めて点検し、改善を提案したあと見直すまでの流れです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,15 +184,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "準備において、具体的に評価範囲を決め、インスペクションを行うための実施計画を立案する。",
+      "judgement_span": "具体的に評価範囲を決め",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "インスペクション実施計画に従って、事前に準備した品質評価シートを用いて点検を実施する。",
+      "judgement_span": "事前に準備した品質評価シート",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "13-reason"
@@ -200,15 +200,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "改善において、改善内容や具体的な対策を示して、清掃従事者に指示をする。",
-      "error_span": "改善において、改善内容や具体的な対策を示して、清掃従事者に指示をする。",
+      "judgement_span": "清掃従事者に指示をする",
+      "error_span": "清掃従事者に指示をする",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "改善を指示した箇所について、指示どおりに改善できているか、再度点検する。",
+      "judgement_span": "再度点検",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -216,9 +216,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "顧客視点に立ち、業務の精度を向上させるためのものと認識し、客観的評価と提案を心掛ける。",
+      "judgement_span": "客観的評価と提案",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -258,6 +258,32 @@
     {
       "claim": "評価者は改善点や対策を提案します。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "清掃品質の評価",
+      "rows": [
+        [
+          "準備",
+          "範囲と計画を決める"
+        ],
+        [
+          "点検",
+          "評価シートを使う"
+        ],
+        [
+          "改善",
+          "問題点と対策を提案"
+        ],
+        [
+          "再点検",
+          "改善できたか確認"
+        ]
+      ],
+      "caption": "従事者への作業指示は現場管理の役割"
     }
   ]
 }

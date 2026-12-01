@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。中間集積所には、専用処理設備が設置されており、在館者の立ち入りを禁止する。",
+      "say": "正解は4番です。ごみを途中でまとめる場所と、搬出前に集める場所を分けます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "専用処理設備等を設ける中央集積所との取り違えです。",
+      "say": "4番の「中間集積所に専用処理設備を置き、在館者の立ち入りを禁止」が不適当です。それは建物全体のごみをまとめて処理する中央集積所の説明です。中間集積所は各階などでごみをいったん集める場所です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不連続方式では、台車や昇降設備等を使った水平、垂直の運搬が工程に含まれます。",
+      "say": "1番の「水平移動や垂直移動」は不連続方式に含まれます。台車で廊下を運び、昇降設備で別の階へ移します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。中央集積所では、ごみの性状に応じた冷蔵や、排出量を把握する計量を行うことがあります。",
+      "say": "5番の「中央集積所に冷蔵庫や計量装置」は適当です。必要なごみを冷やして保管し、搬出前に量を測れます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。真空収集は配管内の気流で廃棄物を運ぶ連続方式の一つです。",
+      "say": "2番の「真空収集システム」は連続方式です。空気の流れでごみを配管の中で移動させます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。コレクタは廃棄物を一時的にため、運搬する際にも使われます。",
+      "say": "3番の「一時貯留と運搬にコレクタ」は適当です。コレクタはごみを入れてため、そのまま移動できる容器です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "中間集積所を一律にそのような場所とする説明が不適当です。",
+      "say": "各所のごみは中間集積所でいったんまとめ、中央集積所で建物全体の分を扱います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,15 +184,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "不連続方式では、水平移動や垂直移動が工程に含まれる。",
+      "judgement_span": "水平移動や垂直移動",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "連続方式には、真空収集システムが含まれる。",
+      "judgement_span": "真空収集システム",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "13-reason"
@@ -200,7 +200,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "建築物内での一時貯留と運搬には、コレクタが多く使用される。",
+      "judgement_span": "一時貯留と運搬には、コレクタ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -208,17 +208,17 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "中間集積所には、専用処理設備が設置されており、在館者の立ち入りを禁止する。",
-      "error_span": "中間集積所には、専用処理設備が設置されており、在館者の立ち入りを禁止する。",
+      "judgement_span": "中間集積所には、専用処理設備",
+      "error_span": "中間集積所には、専用処理設備",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "中央集積所には、冷蔵庫や計量装置などが設置されることがある。",
+      "judgement_span": "中央集積所には、冷蔵庫や計量装置",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -252,6 +252,24 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "建物内の集積所",
+      "rows": [
+        [
+          "中間集積所",
+          "各階などで一時的に集める"
+        ],
+        [
+          "中央集積所",
+          "建物全体のごみを集めて保管・処理"
+        ]
+      ],
+      "caption": "冷蔵や計量の設備は中央集積所に置くことがある"
     }
   ]
 }

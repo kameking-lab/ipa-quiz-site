@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。劇薬と、医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律で定められた毒薬よりも、毒性が強い薬剤である。",
+      "say": "正解は5番です。毒性の試験値と、法律で定める薬の区分を区別します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "一般に毒薬の方が劇薬より毒性が強い区分です。",
+      "say": "5番の「劇薬のほうが毒薬より毒性が強い」が逆です。毒薬のほうが劇薬よりも毒性が強い区分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エルディー50は、一定条件で動物集団の半数が死亡する投与量を表す指標です。",
+      "say": "1番の「半数が死亡する薬量」はエルディー50です。動物集団、投与の方法など、試験の条件と一緒に示します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーディーアイは、生涯毎日摂取しても健康への悪影響がないと判断される、体重当たりの1日量です。",
+      "say": "2番の「生涯にわたる体重当たりの1日摂取量」はエーディーアイです。健康に悪影響がないと判断される量を、体重1キログラム当たりで表します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エヌオーエーイーエルは、試験で有害な影響が認められなかった最大の投与量を表します。",
+      "say": "3番の「有害作用が見られない最大薬量」はノーエーイーエル、無毒性量です。試験で調べた投与量の中から、有害作用が観察されなかった最大量を指します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。生物種によって毒性の現れ方が異なる性質が選択毒性で、その差の大きさを利用します。",
+      "say": "4番の「毒性が生物種によって異なる」は選択毒性です。同じ量でも、種が違えば影響の現れ方が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "原文は強弱を逆にしています。",
+      "say": "毒薬と劇薬は法律上の区分です。半数致死量、許容一日摂取量、無毒性量はそれぞれ測るものが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,40 +184,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "LD50 — ある動物集団に投与したとき、その半数が致死する薬量",
+      "judgement_span": "その半数が致死する薬量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ADI — ヒトが一生の間に毎日体内に取り込んでも、健康に悪影響がないと判断される体重1kg当たりの1日摂取薬量",
+      "judgement_span": "体重1kg当たりの1日摂取薬量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "NOAEL — 実験動物に長期間にわたって連日投与しても、なんら有害作用が認められない最大薬量",
+      "judgement_span": "なんら有害作用が認められない最大薬量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "選択毒性 — 化合物の毒性が生物種によって異なることで、その差が大きいほど影響の違いは大きい",
+      "judgement_span": "生物種によって異なる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "劇薬 — 医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律で定められた毒薬よりも、毒性が強い薬剤である",
-      "error_span": "劇薬 — 医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律で定められた毒薬よりも、毒性が強い薬剤である",
+      "judgement_span": "毒薬よりも、毒性が強い",
+      "error_span": "毒薬よりも、毒性が強い",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -278,6 +278,37 @@
     {
       "claim": "一般に毒薬の方が劇薬より毒性が強い区分です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03g.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11-reason",
+        "12-reason",
+        "13-reason"
+      ],
+      "kind": "table",
+      "title": "毒性と安全性を表す量",
+      "rows": [
+        [
+          "LD50",
+          "試験で半数が死亡する投与量"
+        ],
+        [
+          "ADI",
+          "生涯毎日摂取できる体重当たりの1日量"
+        ],
+        [
+          "NOAEL",
+          "試験で有害作用が認められなかった最大量"
+        ]
+      ],
+      "caption": "ADIは人の摂取量の目安",
+      "active": {
+        "11-reason": 0,
+        "12-reason": 1,
+        "13-reason": 2
+      }
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。管径65ミリメートルの排水横管の最小勾配は、100分の1とする。",
+      "say": "正解は4番です。管径65ミリの横の排水管の最小勾配は50分の1です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "管径65ミリメートルの排水横管の最小勾配は50分の1です。",
+      "say": "4番の「65ミリの排水横管は100分の1」は緩すぎます。勾配は横に進む長さに対し、どれだけ下がるかです。50分の1なら横1メートルにつき2センチ下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。立て管脚部付近は流れと圧力が乱れやすいため、近接した水平曲がりを避けます。",
+      "say": "1番の「立て管の下端から3メートル以内に横主管の曲がりを置かない」は妥当です。縦から横へ変わる場所では流れが乱れやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。窓や換気口から排水系の空気が室内へ入らないよう、通気末端の高さを確保します。",
+      "say": "2番の「通気管の口を窓などの上端より600ミリ以上高くする」は妥当です。排水管の空気が室内に戻りにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。最上流器具の下流から通気を取り出し、横枝管内の圧力変動を抑えます。",
+      "say": "3番の「ループ通気を最上流の器具のすぐ下流から立ち上げる」は妥当です。横の枝管に空気を通し、圧力を調整します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。特殊継手排水方式は、集合住宅やホテルのように接続器具が比較的少ない系統に適します。",
+      "say": "5番の「特別な継手を使う排水方式は集合住宅やホテルで多い」も妥当です。比較的少ない器具をつなぐ系統に使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "100分の1では緩すぎます。",
+      "say": "65ミリの横管では、水を流すために50分の1以上の下りを取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "伸頂通気方式において、排水横主管の水平曲がりは、排水立て管の底部より3m以内に設けてはならない。",
+      "judgement_span": "排水立て管の底部より3m以内",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "通気管の末端を、窓・換気口等の付近に設ける場合は、その上端から600mm以上立ち上げて大気に開放する。",
+      "judgement_span": "その上端から600mm以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ループ通気管は、最上流の器具排水管が排水横枝管に接続される位置のすぐ下流から立ち上げて、通気立て管に接続する。",
+      "judgement_span": "位置のすぐ下流から立ち上げて",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "管径65mmの排水横管の最小勾配は、1/100とする。",
-      "error_span": "管径65mmの排水横管の最小勾配は、1/100とする。",
+      "judgement_span": "最小勾配は、1/100",
+      "error_span": "最小勾配は、1/100",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "特殊継手排水システムは、排水横枝管への接続器具数が比較的少ない集合住宅やホテルの客室系統に多く採用されている。",
+      "judgement_span": "集合住宅やホテルの客室系統",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -278,6 +278,29 @@
     {
       "claim": "管径65mmの排水横管の最小勾配は1/50です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03e.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "calc",
+      "title": "管径65 mmの排水横管の勾配",
+      "rows": [
+        [
+          "最小勾配",
+          "1/50"
+        ],
+        [
+          "横1 mの高さの差",
+          "1000 mm ÷ 50 = 20 mm"
+        ]
+      ],
+      "caption": "1/100より急な下りが必要",
+      "progressive": true,
+      "pinned_numbers": [
+        "管径65 mm",
+        "水平距離1 m"
+      ]
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。トイレ、洗面所の換気口の除じんは、定期清掃で実施する。",
+      "say": "正解は5番です。トイレや洗面所の換気口の除じんは、定期清掃に分類されます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "トイレ、洗面所の換気口の除じんは定期清掃に分類します。",
+      "say": "5番の「トイレと洗面所の換気口のほこり取りは定期清掃」は、この標準的な分類に合います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。廊下壁面のスポット洗浄は、この標準的な分類では定期清掃に含めます。",
+      "say": "1番の「廊下の壁の部分洗浄は日常清掃」は違います。標準の区分では、定期清掃です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。スイッチ回りの洗剤拭きも、標準的な分類では定期清掃として扱います。",
+      "say": "2番の「廊下のスイッチ回りを洗剤で拭くのは日常清掃」も、この区分では定期清掃です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エレベーターかご内部の除じんは日常清掃で行う作業です。定期清掃との取り違えです。",
+      "say": "3番の「エレベーターの中のほこり取りは定期清掃」は逆です。日常清掃で行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エスカレーターパネルの洗剤拭きは、標準的な分類では定期清掃です。",
+      "say": "4番の「エスカレーターのパネルを洗剤で拭くのは日常」も違い、定期清掃に入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "各部の汚れ方に応じて計画します。",
+      "say": "同じほこり取りでも、エレベーターのかご内部と換気口では区分が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,39 +184,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "廊下壁面のスポット洗浄は、日常清掃で実施する。",
-      "error_span": "廊下壁面のスポット洗浄は、日常清掃で実施する。",
-      "reason_mode": "detailed",
+      "judgement_span": "廊下壁面のスポット洗浄",
+      "error_span": "廊下壁面のスポット洗浄",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "廊下壁面のスイッチ回りの洗剤拭きは、日常清掃で実施する。",
-      "error_span": "廊下壁面のスイッチ回りの洗剤拭きは、日常清掃で実施する。",
-      "reason_mode": "detailed",
+      "judgement_span": "スイッチ回りの洗剤拭き",
+      "error_span": "スイッチ回りの洗剤拭き",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "エレベーターカゴ内部の除じんは、定期清掃で実施する。",
-      "error_span": "エレベーターカゴ内部の除じんは、定期清掃で実施する。",
-      "reason_mode": "detailed",
+      "judgement_span": "エレベーターカゴ内部の除じん",
+      "error_span": "エレベーターカゴ内部の除じん",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "エスカレーターパネルの洗剤拭きは、日常清掃で実施する。",
-      "error_span": "エスカレーターパネルの洗剤拭きは、日常清掃で実施する。",
-      "reason_mode": "detailed",
+      "judgement_span": "エスカレーターパネルの洗剤拭き",
+      "error_span": "エスカレーターパネルの洗剤拭き",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "トイレ・洗面所の換気口の除じんは、定期清掃で実施する。",
+      "judgement_span": "換気口の除じんは、定期清掃",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -258,6 +258,24 @@
     {
       "claim": "トイレ・洗面所の換気口の除じんは定期清掃に分類します。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "清掃の頻度を分ける",
+      "rows": [
+        [
+          "日常清掃",
+          "エレベーターかご内の除じん"
+        ],
+        [
+          "定期清掃",
+          "換気口の除じん、パネルの洗剤拭きなど"
+        ]
+      ],
+      "caption": "設問の標準的な作業区分"
     }
   ]
 }

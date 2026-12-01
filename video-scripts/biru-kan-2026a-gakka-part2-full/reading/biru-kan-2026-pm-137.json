@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アンモニアと、活性炭吸着法。",
+      "say": "正解は5番です。アンモニアを除く一般的な組み合わせは、活性炭への吸着ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アンモニアを主に活性炭吸着で除去するという組合せは不適当です。",
+      "say": "5番の「アンモニアを活性炭で吸着する」は不適当です。アンモニアを含む窒素成分は、微生物で形を変える処理などで除きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浮遊性有機物は粒子として存在するため、ろ過による分離が利用できます。",
+      "say": "1番の「浮いている有機物を急速ろ過」は妥当です。水に溶けずに浮く粒を、ろ材で受け止めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。窒素は硝化で硝酸態等へ変え、脱窒で窒素ガスとして除く処理を組み合わせます。",
+      "say": "2番の「窒素化合物は硝化と脱窒で除く」は妥当です。微生物が形を変え、最後に窒素ガスとして水から出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リンは凝集剤等で沈殿しやすい形にし、固液分離で除去できます。",
+      "say": "3番の「リンは凝集沈殿」は妥当です。粒を集め、底に沈みやすくします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。溶解性有機物は、接触ばっ気等の生物処理で分解して除去します。",
+      "say": "4番の「溶けた有機物は接触ばっ気」も妥当です。空気を供給し、表面に付いた微生物に汚れを分解させます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "窒素処理では生物学的な硝化等を用います。",
+      "say": "水に浮く粒を取る方法と、水に溶けている物質の形を変える方法を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,15 +186,15 @@
       "verdict": "incorrect",
       "judgement_span": "浮遊性の有機物質 — 急速ろ過法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "窒素化合物 — 生物学的硝化法及び生物学的脱窒法",
+      "judgement_span": "生物学的硝化法及び生物学的脱窒法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "リン化合物 — 凝集沈殿法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶解性の有機物質 — 接触ばっ気法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
@@ -252,6 +252,32 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "浄化槽の高度処理",
+      "rows": [
+        [
+          "浮遊性有機物",
+          "急速ろ過"
+        ],
+        [
+          "窒素化合物",
+          "硝化と脱窒"
+        ],
+        [
+          "リン化合物",
+          "凝集沈殿"
+        ],
+        [
+          "溶解性有機物",
+          "接触ばっ気"
+        ]
+      ],
+      "caption": "汚れの形に合う方法を選ぶ"
     }
   ]
 }

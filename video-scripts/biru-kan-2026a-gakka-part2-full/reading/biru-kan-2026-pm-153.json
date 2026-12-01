@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。磁器、陶器、炻器の中では、陶器が最も吸水率が低い。",
+      "say": "正解は1番です。磁器、陶器、せっ器の中で、水を最も吸いにくいのは磁器です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最も吸水率が低いのは磁器です。",
+      "say": "1番の「陶器が最も水を吸いにくい」は逆です。磁器は高い温度で焼き締まり、小さな穴が少なく、水が入りにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大理石は比較的軟らかく、土砂による擦り傷等で光沢を失いやすい材料です。",
+      "say": "2番の「大理石は土砂でつやを失いやすい」は妥当です。硬い砂粒で表面がこすられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。油が石材等へしみ込むことを避けるため、油を含ませたダストモップは使用しません。",
+      "say": "3番の「油を含ませたモップは使わない」は妥当です。床材に油がしみ込み、汚れになるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。セラミックタイルは硬く、摩耗に強いという性質に対応しています。",
+      "say": "4番の「セラミックタイルはこすれても減りにくい」も妥当です。硬い焼き物の性質です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。大理石を含むテラゾは、酸や強いアルカリ等による影響を考慮して維持管理します。",
+      "say": "5番の「大理石を混ぜたテラゾは酸やアルカリに弱い」も妥当です。洗剤を選ぶときは、混ぜてある石の性質も見ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "陶器を挙げた点が不適当です。",
+      "say": "焼き物の吸水性と、石材の傷つきやすさや洗剤への強さを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "磁器、陶器、炻器の中では、陶器が最も吸水率が低い。",
-      "error_span": "磁器、陶器、炻器の中では、陶器が最も吸水率が低い。",
+      "judgement_span": "陶器が最も吸水率が低い",
+      "error_span": "陶器が最も吸水率が低い",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "大理石は、土砂により表面の艶がなくなる傾向にある。",
+      "judgement_span": "土砂により表面の艶がなくなる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "油分をしみ込ませたダストモップは使用しない。",
+      "judgement_span": "油分をしみ込ませたダストモップは使用しない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "セラミックタイルは、耐摩耗性に優れる。",
+      "judgement_span": "耐摩耗性に優れる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "大理石を種石に用いているテラゾは、耐酸性・耐アルカリ性に乏しい。",
+      "judgement_span": "耐酸性・耐アルカリ性に乏しい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -252,6 +252,24 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "焼き物の吸水性",
+      "rows": [
+        [
+          "磁器",
+          "焼き締まり、吸水率が最も低い"
+        ],
+        [
+          "陶器",
+          "磁器より水を吸いやすい"
+        ]
+      ],
+      "caption": "細かな穴の多さが関わる"
     }
   ]
 }

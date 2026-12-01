@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。7点ゼロ。",
+      "say": "正解は5番、7.0です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ごみの三成分の合計を100パーセントとします。水分20パーセントと灰分10パーセントを引くと、可燃分は70パーセントです。不燃分は灰分の10パーセントなので、70を10で割って7です。",
+      "say": "5番の「7.0」を求めます。ごみの三成分は水分、灰分、可燃分です。水分20パーセントと灰分10パーセントを100から引き、可燃分は70パーセントです。燃えずに残る灰分10が、この比の不燃分です。70を10で割って7です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。0点五は、三成分から求めた可燃分70パーセントと不燃分10パーセントの比に合いません。",
+      "say": "1番の「0.5」は灰分10を水分20で割った値です。求めるのは可燃分と灰分の比です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。2点ゼロは水分20パーセントと灰分10パーセントの比です。求める可燃分と不燃分の比ではありません。",
+      "say": "2番の「2.0」は水分20を灰分10で割った値です。分子は水分ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。2点三は70を水分と灰分の合計30で割った値に近く、不燃分の取り方が違います。",
+      "say": "3番の「2.3」は70を水分と灰分の合計30で割った値に近くなります。ここでは水分は別に扱います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3点五は可燃分70パーセントを水分20パーセントで割った値です。不燃分は灰分10パーセントとして扱います。",
+      "say": "4番の「3.5」は可燃分70を水分20で割った値です。分母には灰分10を入れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "水分を除いたうえで、可燃分と灰分の比を取ります。",
+      "say": "足して100にして可燃分を出し、灰分と比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5",
       "error_span": "0.5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0",
       "error_span": "2.0",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.3",
       "error_span": "2.3",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.5",
       "error_span": "3.5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
@@ -277,6 +277,34 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "calc",
+      "title": "可燃分と不燃分の比",
+      "rows": [
+        [
+          "可燃分",
+          "100 − 20 − 10 = 70%"
+        ],
+        [
+          "不燃分",
+          "灰分の10%"
+        ],
+        [
+          "比",
+          "70 ÷ 10 = 7.0"
+        ]
+      ],
+      "caption": "水分は別に数える",
+      "progressive": true,
+      "pinned_numbers": [
+        "水分20%",
+        "灰分10%",
+        "3成分の合計100%"
+      ]
     }
   ]
 }

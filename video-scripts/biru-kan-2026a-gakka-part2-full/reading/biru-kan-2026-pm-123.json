@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水栓のこま部の定期点検と、1年に1回以上。",
+      "say": "正解は2番です。水栓のこま部は、6か月に1回以上が点検の目安です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水栓のこま部は6か月に1回以上の定期点検が示されています。",
+      "say": "2番の「水栓のこま部を年1回以上」は間隔が長すぎます。こま部は水の通り道を閉じる部品で、減ったり傷んだりすると漏れます。6か月に1回以上点検します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。給湯配管類は、飲料水系統配管の洗浄に準じ、年1回以上の管洗浄が望ましいとされています。",
+      "say": "1番の「給湯配管の洗浄は年1回以上」は目安に合います。管の中に付いた汚れを落とします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。第一種圧力容器の定期自主検査は、原則として1か月以内ごとに1回です。",
+      "say": "3番の「第一種圧力容器は1か月以内ごとに検査」は原則に合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。第二種圧力容器の定期自主検査は、原則として1年以内ごとに1回です。",
+      "say": "4番の「第二種圧力容器は1年以内ごとに検査」は原則に合います。容器の種類で周期が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。小型圧力容器の定期自主検査は、原則として1年以内ごとに1回です。",
+      "say": "5番の「小型圧力容器も1年以内ごと」は正しいです。容器の状態を定期的に確かめます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "年1回以上の分解、清掃と点検周期を区別します。",
+      "say": "水栓のこま部の点検と、管の洗浄、圧力容器の検査を別々に覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "給湯配管類の管洗浄 — 1年に1回以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "第一種圧力容器の定期自主検査 — 1か月以内ごとに1回",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "第二種圧力容器の定期自主検査 — 1年以内ごとに1回",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "小型圧力容器の定期自主検査 — 1年以内ごとに1回",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -263,6 +263,32 @@
     {
       "claim": "水栓のこま部は6か月に1回以上の定期点検が示されています。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03c.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "給湯設備の管理間隔",
+      "rows": [
+        [
+          "水栓のこま部",
+          "6か月に1回以上"
+        ],
+        [
+          "給湯管洗浄",
+          "1年に1回以上"
+        ],
+        [
+          "第1種圧力容器",
+          "1か月以内ごとに1回"
+        ],
+        [
+          "第2種・小型圧力容器",
+          "1年以内ごとに1回"
+        ]
+      ],
+      "caption": "点検と検査で間隔が異なる"
     }
   ]
 }
