@@ -1,0 +1,259 @@
+{
+  "question_id": "gas-kou-2026-technology-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_kou_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_kou_R8.pdf",
+    "question_path": "data/questions/gas/kou/ready.json"
+  },
+  "original": {
+    "prompt": "ガス機器の給排気に関する次の記述のうち、正しいものはいくつあるか。\nイ　自然排気式(CF式)機器の排気筒に排気用送風機を取り付け、強制的に排気を行うものを強制排気システムといい、その給排気方式は強制排気式(FE式)として取り扱う。\nロ　自然排気式(CF式)機器には、排気筒から屋外の風が逆進入してきたときに、炎が吹き消されないよう、逆風止めが組み込まれている。\nハ　自然給排気式(BF式)機器には、外壁式、チャンバー式、ダクト式がある。\nニ　強制給排気式(FF式)機器は給排気筒を延長できるので、自然給排気式(BF式)に比べ設置位置の制約が少ない。\nホ　強制排気式(FE式)機器の排気筒は、屋外に向かつて先下がり勾配とし、凝縮水等がたまりにくいよう取り付ける。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1個"
+      },
+      {
+        "label_official": "2",
+        "text": "2個"
+      },
+      {
+        "label_official": "3",
+        "text": "3個"
+      },
+      {
+        "label_official": "4",
+        "text": "4個"
+      },
+      {
+        "label_official": "5",
+        "text": "5個"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ガス機器の給排気について、正しいものはいくつあるか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ガス機器の給排気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガス機器の給排気に関する次の記述のうち、正しいものはいくつあるか。イ、自然排気式、シーエフ式、機器の排気筒に排気用送風機を取り付け、強制的に排気を行うものを強制排気システムといい、その給排気方式は強制排気式、エフイー式、として取り扱う。ロ、自然排気式、シーエフ式、機器には、排気筒から屋外の風が逆進入してきたときに、炎が吹き消されないよう、逆風止めが組み込まれている。ハ、自然給排気式、ビーエフ式、機器には、外壁式、チャンバー式、ダクト式がある。ニ、強制給排気式、エフエフ式、機器は給排気筒を延長できるので、自然給排気式、ビーエフ式、に比べ設置位置の制約が少ない。ホ、強制排気式、エフイー式、機器の排気筒は、屋外に向かつて先下がり勾配とし、凝縮水等がたまりにくいよう取り付ける。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、3個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、4個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、5個。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガス機器の給排気について、正しいものはいくつあるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。5個です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "正しい記述はイ、ロ、ハ、ニ、ホの5件。イ、自然排気式に送風機を付ける強制排気システムはエフイー式として取り扱う。ロ、シーエフ式には逆風による吹消えを防ぐ逆風止めが組み込まれる。ハ、ビーエフ式の設置形態には外壁式、チャンバー式、ダクト式がある。ニ、エフエフ式は給排気筒を延長でき、ビーエフ式より設置位置の自由度が高い。ホ、エフイー式の排気筒は屋外へ先下がりにして凝縮水が滞留しないようにする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "正しい記述はイ、ロ、ハ、ニ、ホの5件。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1個",
+      "error_span": "1個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2個",
+      "error_span": "2個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3個",
+      "error_span": "3個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4個",
+      "error_span": "4個",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "5個",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "イ、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "記述のラベル",
+      "reading": "ロ、"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "記述のラベル",
+      "reading": "ハ、"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "記述のラベル",
+      "reading": "ニ、"
+    },
+    {
+      "literal": "ホ",
+      "meaning": "記述のラベル",
+      "reading": "ホ、"
+    },
+    {
+      "literal": "CF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シーエフ"
+    },
+    {
+      "literal": "FE",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフイー"
+    },
+    {
+      "literal": "BF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビーエフ"
+    },
+    {
+      "literal": "FF",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エフエフ"
+    }
+  ]
+}
