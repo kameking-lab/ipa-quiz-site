@@ -1,0 +1,270 @@
+{
+  "question_id": "kyoin-hiroshima-2026-annual-senmon-12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/676990.pdf",
+    "answer_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/677016.pdf"
+  },
+  "original": {
+    "prompt": "図に示された①～⑤の都道府県について、都道府県名と県庁所在地名の組合せとして適切でないものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "岩手県／盛岡市"
+      },
+      {
+        "label_official": "②",
+        "text": "石川県／金沢市"
+      },
+      {
+        "label_official": "③",
+        "text": "栃木県／栃木市"
+      },
+      {
+        "label_official": "④",
+        "text": "愛媛県／松山市"
+      },
+      {
+        "label_official": "⑤",
+        "text": "福岡県／福岡市"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "都道府県名と県庁所在地の組合せとして、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。都道府県と県庁所在地。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "都道府県境を示した日本地図です。一番と三番は本州東部、二番は本州の日本海側、四番は四国、五番は九州北部を指しています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した地図の一から五の都道府県について、都道府県名と県庁所在地名の組合せとして適切でないものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。岩手県、盛岡市。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。石川県、金沢市。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。栃木県、栃木市。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。愛媛県、松山市。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "9",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。福岡県、福岡市。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都道府県名と県庁所在地の組合せとして、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は三番。栃木県、栃木市です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "三番が指すのは栃木県です。県庁があるのは宇都宮市です。選択肢は栃木市と組み合わせているため、この組合せが適切でありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "県の位置と、県庁が置かれている市の名前をそれぞれ確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "岩手県／盛岡市",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "石川県／金沢市",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "栃木県／栃木市",
+      "error_span": "栃木県／栃木市",
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "愛媛県／松山市",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "福岡県／福岡市",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    }
+  ]
+}

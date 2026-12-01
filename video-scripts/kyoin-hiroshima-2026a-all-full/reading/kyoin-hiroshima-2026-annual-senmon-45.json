@@ -1,0 +1,270 @@
+{
+  "question_id": "kyoin-hiroshima-2026-annual-senmon-45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/676990.pdf",
+    "answer_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/677016.pdf"
+  },
+  "original": {
+    "prompt": "広島に住む広海さんは「野菜のベーコン巻き」を作る。1人分のベーコンは30 gで、11月8日（土）に2人分を作り、翌日にもう1人にも食べてもらう。地産地消が望ましく、税込300円以内とするとき、図の中から最も適切なベーコンを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "ハーフ5枚入り3パック、1パック50 g、広島県産、11月26日、300円"
+      },
+      {
+        "label_official": "②",
+        "text": "スライス3枚60 g、スペイン産、11月9日、500円の半額"
+      },
+      {
+        "label_official": "③",
+        "text": "スライス4枚80 g、カナダ産、11月20日、150円"
+      },
+      {
+        "label_official": "④",
+        "text": "角切り100 g、広島県産、11月22日、300円"
+      },
+      {
+        "label_official": "⑤",
+        "text": "角切り100 g、広島県産、11月8日、500円の半額"
+      }
+    ],
+    "answer_official_label": "①"
+  },
+  "ask": {
+    "text": "必要な量、期限、産地、予算を考え、最も適切なベーコンを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。ベーコンの購入条件。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ベーコンの包装が五つ並んでいます。条件を比べられるよう、切り方、量、産地、賞味期限、価格を順に読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "広島に住む広海さんは野菜のベーコン巻きを作る。一人分のベーコンは三十グラムで、十一月八日、土、に二人分を作り、翌日にもう一人にも食べてもらう。地産地消が望ましく、税込三百円以内とするとき、包装の表示を読み上げる候補から最も適切なベーコンを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。ハーフサイズのスライス、五枚入りが三パック。一パック五十グラム。広島県産。賞味期限は十一月二十六日。税込三百円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。スライス三枚、六十グラム。スペイン産。賞味期限は十一月九日。税込五百円の半額。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。スライス四枚、八十グラム。カナダ産。賞味期限は十一月二十日。税込百五十円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。角切り百グラム。広島県産。賞味期限は十一月二十二日。税込三百円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "9",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。角切り百グラム。広島県産。賞味期限は十一月八日。税込五百円の半額。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "必要な量、期限、産地、予算を考え、最も適切なベーコンを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11",
+      "role": "reveal",
+      "source_ref": "choices[①]",
+      "say": "正解は一番。ハーフサイズのスライス、五枚入りが三パック。一パック五十グラム。広島県産。賞味期限は十一月二十六日。税込三百円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "三人分には三十グラムを三倍した九十グラムが必要です。一番は五十グラムのパックが三つで、合計百五十グラムです。野菜に巻けるスライスで、広島県産、翌日まで賞味期限内、税込三百円という条件も満たします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[①]",
+      "say": "食材は、人数分の量、使う日、料理に合う形、産地、価格で比較します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "correct",
+      "judgement_span": "ハーフ5枚入り3パック、1パック50 g、広島県産、11月26日、300円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "スライス3枚60 g、スペイン産、11月9日、500円の半額",
+      "error_span": "スライス3枚60 g、スペイン産、11月9日、500円の半額",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "スライス4枚80 g、カナダ産、11月20日、150円",
+      "error_span": "スライス4枚80 g、カナダ産、11月20日、150円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "角切り100 g、広島県産、11月22日、300円",
+      "error_span": "角切り100 g、広島県産、11月22日、300円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "角切り100 g、広島県産、11月8日、500円の半額",
+      "error_span": "角切り100 g、広島県産、11月8日、500円の半額",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "測定値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}
