@@ -1,0 +1,293 @@
+{
+  "question_id": "au-2025a-am1-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf",
+    "data_paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_au_am1_qs.pdf",
+    "question_path": "data/questions/au/by-year/2025-autumn-am1.ts",
+    "attribution": "出典：IPA 令和7年度秋期 システム監査技術者試験。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "表のような製品 A, B を製造、販売する場合、考えられる利益は最大で何円になるか。ここで、機械の年間使用可能時間は延べ 15,000 時間とし、年間の固定費は製品 A, Bに関係なく 15,000,000円とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "3,750,000"
+      },
+      {
+        "label_official": "イ",
+        "text": "7,500,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "16,250,000"
+      },
+      {
+        "label_official": "エ",
+        "text": "18,750,000"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "考えられる利益は最大で何円になるか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "figures": [
+    {
+      "id": "table-products",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "2製品の販売単価・変動費・製造時間を全て読む。省略なし。"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "3,750,000",
+      "error_span": "3,750,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "7,500,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "16,250,000",
+      "error_span": "16,250,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "18,750,000",
+      "error_span": "18,750,000",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前いち、問29。製品の組合せと利益。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "table-products",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表に示す製品エーと製品ビーを製造、販売する場合、考えられる利益は最大で何円になるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、機械の年間使用可能時間は延べ15000時間とし、年間の固定費は製品エー、ビーに関係なく15000000円とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "table-products",
+      "say": "二つの製品の販売単価、変動費、製造時間を比べる表です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "table-a",
+      "role": "condition",
+      "source_ref": "table-products",
+      "say": "製品エー。販売単価は30000円。変動費は一個当たり18000円。製造時間は一個当たり8時間です。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "table-b",
+      "role": "condition",
+      "source_ref": "table-products",
+      "say": "製品ビー。販売単価は25000円。変動費は一個当たり10000円。製造時間は一個当たり12時間です。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3750000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。7500000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。16250000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。18750000円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "考えられる利益は最大で何円になるか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。7500000円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "製品エーの一個当たりの限界利益は三万円から一万八千円を引いた一万二千円。機械一時間当たりでは千五百円です。製品ビーは一万五千円を十二時間で割り、千二百五十円です。時間当たりの利益が高いエーだけを作ると、限界利益は一万五千時間掛ける千五百円で二千二百五十万円。固定費の千五百万円を引くと、七百五十万円になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "機械一時間当たりの限界利益を比べ、最後に固定費を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の略語又は識別子。正解前に意味を追加せず読み方のみを示す。",
+      "reading": "ビー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解のラベルと選択肢の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問29"
+    },
+    {
+      "claim": "originalにない表を全行補完。A:販売単価30000円、変動費18000円/個、製造時間8時間/個。B:25000円、10000円/個、12時間/個。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf#page=16"
+    }
+  ]
+}
