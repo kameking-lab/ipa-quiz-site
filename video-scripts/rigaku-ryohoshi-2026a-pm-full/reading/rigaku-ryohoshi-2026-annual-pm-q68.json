@@ -1,0 +1,260 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-pm-q68",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf",
+    "attribution": "出典：厚生労働省『第61回理学療法士国家試験』午後 第68問（原問・正答）。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "男性生殖器で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "勃起中枢は腰髄にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "射精は交感神経の作用による。"
+      },
+      {
+        "label_official": "3",
+        "text": "機能的な精子形成は50 日かかる。"
+      },
+      {
+        "label_official": "4",
+        "text": "射精時は膀胱内括約筋が収縮する。"
+      },
+      {
+        "label_official": "5",
+        "text": "精子の射精後腟内での寿命は12 時間である。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ],
+    "accepted_answer_sets": [
+      [
+        "2"
+      ],
+      [
+        "4"
+      ]
+    ]
+  },
+  "ask": {
+    "text": "男性生殖器で正しいのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問68。男性生殖器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "男性生殖器で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、勃起中枢は腰髄にある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、射精は交感神経の作用による。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、機能的な精子形成は50日かかる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、射精時は膀胱内括約筋が収縮する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、精子の射精後腟内での寿命は12時間である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "男性生殖器で正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "公式正答は、2番、射精は交感神経の作用による、または、4番、射精時は膀胱内括約筋が収縮する。どちらか一つで正解です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "射精のうち精管・精囊などから後部尿道へ精液を送る過程は主として交感神経によって起こる。また、射精時には膀胱頸部の内尿道括約筋が収縮し、精液の膀胱内への逆流を防ぐ。このため、厚生労働省の正答値表では2と4の双方が正答として示されている。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、勃起に関与する副交感神経性の脊髄中枢は仙髄エスに、から、エスよんにあり、腰髄ではない。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ヒトの精子形成には一般に約64、から、74日を要し、50日ではない。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、腟内の酸性環境では多くの精子が早期に生存能力を失う。子宮・卵管へ到達した精子が数日生存し得ることとは区別する必要があり、腟内での寿命を一律に12時間とする説明は適切でない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "このため、厚生労働省の正答値表では2と4の双方が正答として示されている。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "勃起中枢は腰髄にある。",
+      "error_span": "勃起中枢は腰髄にある",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "射精は交感神経の作用による。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "機能的な精子形成は50 日かかる。",
+      "error_span": "機能的な精子形成は50 日かかる",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "射精時は膀胱内括約筋が収縮する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "精子の射精後腟内での寿命は12 時間である。",
+      "error_span": "精子の射精後腟内での寿命は12 時間である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "50 日",
+      "meaning": "数値・単位",
+      "reading": "50日"
+    },
+    {
+      "literal": "S2",
+      "meaning": "ラベルまたは略号",
+      "reading": "エスに"
+    },
+    {
+      "literal": "S4",
+      "meaning": "ラベルまたは略号",
+      "reading": "エスよん"
+    },
+    {
+      "literal": "～",
+      "meaning": "式または演算",
+      "reading": "、から、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken08_09/dl/kyoutu_PM68.pdf"
+    }
+  ]
+}
