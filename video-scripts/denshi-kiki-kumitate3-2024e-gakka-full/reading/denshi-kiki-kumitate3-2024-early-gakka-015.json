@@ -1,0 +1,267 @@
+{
+  "question_id": "denshi-kiki-kumitate3-2024-early-gakka-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D17-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D17-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "attribution": "出典：中央職業能力開発協会 令和6年度前期 3級電子機器組立て（電子機器組立て作業）学科試験 15。解説は過去問AIの独自作成。",
+    "official_question_label": "15"
+  },
+  "original": {
+    "prompt": "下図に示す回路の電球を1時間点灯したときの消費電力量は、400 Whである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。電球の消費電力量。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の問題の図にある回路の電球を1時間点灯したときの消費電力量は、400ワット時である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100ボルト電源につないだ電球に0.4アンペアが流れる回路。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算で使う数を確認します。1、時間、400ワット時、100ボルト、0.4アンペアです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reason2",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題の記述は、下図に示す回路の電球を1時間点灯したときの消費電力量は、400ワット時である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.reason3",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "電力は100ボルトかける0.4アンペアイコール40ワットです。1時間の電力量は40ワットかける1時間イコール40ワット時で、400ワット時ではありません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1時間の電力量は40ワットかける1時間イコール40ワット時で、400ワット時ではありません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.reason3"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.reason3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Wh",
+      "meaning": "単位",
+      "reading": "ワット時"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の選択肢ラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "W",
+      "meaning": "単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "h",
+      "meaning": "単位",
+      "reading": "時間"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/denshi-kiki-kumitate3/2024-early-15.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.reason3",
+        "q15.summary1"
+      ],
+      "kind": "calc",
+      "title": "電球の消費電力量の条件と式",
+      "rows": [
+        [
+          "式 1",
+          "電力は100 V×0.4 A=40 Wです"
+        ],
+        [
+          "式 2",
+          "1時間の電力量は40 W×1 h=40 Whで、400 Whではありません"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1 時間",
+        "400 Wh",
+        "100 V",
+        "0.4 A"
+      ],
+      "caption": "与えられた値と求める量"
+    }
+  ],
+  "display_title": "問15。電球の消費電力量。"
+}

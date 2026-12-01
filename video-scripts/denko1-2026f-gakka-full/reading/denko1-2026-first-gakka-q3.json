@@ -1,0 +1,386 @@
+{
+  "question_id": "denko1-2026-first-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20260401_co_first_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20260401_co_first_a01.pdf",
+    "attribution": "出典：令和8年度第一種電気工事士上期学科試験（出題例）問3（電気技術者試験センター）。改行・空白と表記を整え、元のイ・ロ・ハ・ニをア・イ・ウ・エに置換。図のみの選択肢は識別用説明を追加。図・写真は問題PDFから該当部分を切り出し、選択肢の図からは記号の文字を除いた。",
+    "official_question_label": "問3"
+  },
+  "original": {
+    "prompt": "図のような正弦波交流電圧がある。波形の周期が20ms(周波数50Hz)であるとき、角速度ω[rad/s]の値は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "50"
+      },
+      {
+        "label_official": "ロ",
+        "text": "100"
+      },
+      {
+        "label_official": "ハ",
+        "text": "314"
+      },
+      {
+        "label_official": "ニ",
+        "text": "628"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "正弦波交流について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。正弦波交流。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題の図にある正弦波交流電圧がある。波形の周期が20ミリ秒、周波数50ヘルツ、であるとき、角速度オメガ、単位はラジアン毎秒、の値は。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は角度、縦軸は瞬時電圧です。波形は角度0で上昇しながら0を通り、最大値は141ボルトです。パイで下降しながら0を通り、2パイで1周期になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。50。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。100。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。314。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。628。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正弦波交流について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。314。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算で使う数を確認します。20ミリ秒、50ヘルツ、141ボルトです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、314、という内容でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "オメガイコール2パイエフイコール2パイかける50およそ314ラジアン毎秒。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.reason4",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、50、という内容でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.reason5",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "50は周波数エフ、単位はヘルツ、の値そのもので、角速度オメガイコール2パイエフではありません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.reason6",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、100、という内容でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3.reason7",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "100は2エフで、パイを掛けていない値。オメガイコール2パイエフおよそ314ラジアン毎秒です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3.reason8",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、628、という内容でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.reason9",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "628は2パイかける100で、周波数を100ヘルツとした値にあたる。本問の周波数は50ヘルツです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図の最大値141ボルトは角速度の計算には関係しない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.reason5"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q3.reason7"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "314",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "628",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.reason9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "rad/s",
+      "meaning": "単位",
+      "reading": "ラジアン毎秒"
+    },
+    {
+      "literal": "ms",
+      "meaning": "単位",
+      "reading": "ミリ秒"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "ω",
+      "meaning": "ギリシャ文字・記号",
+      "reading": "オメガ"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "≈",
+      "meaning": "記号の読み",
+      "reading": "およそ"
+    },
+    {
+      "literal": "f",
+      "meaning": "英字・記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "π",
+      "meaning": "ギリシャ文字・記号",
+      "reading": "パイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/denko1/2026-first/q3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.reason3",
+        "q3.summary1"
+      ],
+      "kind": "calc",
+      "title": "正弦波交流の条件と式",
+      "rows": [
+        [
+          "式 1",
+          "ω=2πf=2π×50≈314rad/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "20 ms",
+        "50 Hz",
+        "141 V"
+      ],
+      "caption": "与えられた値と求める量"
+    }
+  ],
+  "display_title": "問3。正弦波交流。"
+}
