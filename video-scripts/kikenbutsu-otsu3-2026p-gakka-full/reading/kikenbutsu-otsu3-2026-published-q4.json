@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。製造所屋外タンク貯蔵所です。",
+      "say": "正解は1番。製造所と屋外タンク貯蔵所の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "製造所と屋外タンク貯蔵所は、いずれも保安距離の規定がある施設です。",
+      "say": "1番は、製造所と屋外タンク貯蔵所を挙げています。保安距離とは、学校や病院など、周囲の建物との間に取る必要がある距離です。敷地の周りに空地を取る保有空地とは別の基準です。この2施設には、保安距離の規定があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。屋内タンク貯蔵所と地下タンク貯蔵所を保安距離の対象として並べるのは誤り。",
+      "say": "2番の屋内タンクと地下タンクの貯蔵所は、この保安距離を両方に求める組合せではありません。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。地下タンク貯蔵所と給油取扱所は、この組合せの対象ではありません。",
+      "say": "3番の地下タンク貯蔵所と給油取扱所は、どちらもこの規定がある施設の組合せではありません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。移動タンク貯蔵所と第2種販売取扱所は、この組合せの対象ではありません。",
+      "say": "4番の移動タンク貯蔵所と第2種販売取扱所は、この保安距離の対象として挙げられません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。製造所は該当するが、第1種販売取扱所は該当せず、両者の組合せは成立しません。",
+      "say": "5番の製造所は対象ですが、第1種販売取扱所には同じ保安距離の規定はありません。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "施設と保安距離では、製造所屋外タンク貯蔵所が判断の要点です。",
+      "say": "保安距離は、学校や病院など外部の建物までの距離なので、規定のある施設を確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -201,15 +201,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "屋内タンク貯蔵所　地下タンク貯蔵所",
-      "error_span": "屋内タンク貯蔵所　地下タンク貯蔵所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "地下タンク貯蔵所　給油取扱所",
-      "error_span": "地下タンク貯蔵所　給油取扱所",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,17 +217,45 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "移動タンク貯蔵所　第2種販売取扱所",
-      "error_span": "移動タンク貯蔵所　第2種販売取扱所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "製造所　第1種販売取扱所",
-      "error_span": "製造所　第1種販売取扱所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "保安距離の対象の例",
+      "rows": [
+        [
+          "製造所",
+          "対象"
+        ],
+        [
+          "屋外タンク貯蔵所",
+          "対象"
+        ],
+        [
+          "第1種販売取扱所",
+          "設問の規定の対象外"
+        ]
+      ]
     }
   ]
 }

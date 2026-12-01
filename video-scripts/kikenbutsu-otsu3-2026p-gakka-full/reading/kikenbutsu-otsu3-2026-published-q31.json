@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。比重は1より小さい。",
+      "say": "正解は1番。妥当でないのは、黄リンの比重が1より小さいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "黄リンの固体の比重は水を基準とし、1より大きい。",
+      "say": "1番は、黄リンを水より軽い固体としています。固体の比重とは、同じ体積の水と重さを比べた値です。黄リンの固体は水より重く、比重は1より大きくなります。蒸気比重は空気との比較なので、基準が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。蒸気の比重は空気を基準としており、黄リンの蒸気は空気より重い。",
+      "say": "2番の蒸気比重は空気を基準にした値で、黄リンの蒸気は空気より重いです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。空気に触れると酸化し、条件によって外部の火源なしに発火します。",
+      "say": "3番の空気に置くと自然発火することがあるため、空気と触れないように取り扱います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。黄リンは水に溶けにくい一方、ベンゼンには溶ける。",
+      "say": "4番のベンゼンへの溶けやすさは、水に対する比重とは別の性質です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。融点は約44度セルシウスなので、20度セルシウスでは固体です。",
+      "say": "5番の20度で固体という記述は、20度が黄リンの融点より低いことに対応します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "蒸気比重は空気を基準とし、黄リンの蒸気は空気より重い。",
+      "say": "黄リンの固体の比重は水と比べ、蒸気の比重は空気と比べます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "比重は1より小さい。",
-      "error_span": "比重は1より小さい。",
+      "judgement_span": "1より小さい",
+      "error_span": "1より小さい",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸気比重は1より大きい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -228,6 +228,38 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "黄リンの性状",
+      "rows": [
+        [
+          "固体の比重",
+          "水より重い"
+        ],
+        [
+          "蒸気比重",
+          "空気より重い"
+        ],
+        [
+          "20 °Cでの状態",
+          "固体"
+        ],
+        [
+          "取扱い",
+          "空気との接触に注意"
+        ]
+      ]
     }
   ]
 }

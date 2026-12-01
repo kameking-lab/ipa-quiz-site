@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。指定数量の倍数が30を超える危険物を容器に詰め替える一般取扱所です。",
+      "say": "正解は2番。指定数量の30倍を超える危険物を、容器に詰め替える一般取扱所です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "指定数量の倍数30を超える危険物を容器に詰め替える一般取扱所は、保安監督者の選任対象です。",
+      "say": "2番は、危険物の量が指定数量の30倍を超える詰替えの一般取扱所です。保安監督者は、危険物の取扱いが安全に行われるよう監督します。詰替えの施設の例外は、指定数量の倍数が30以下の場合です。この肢はそれを超えるため、選任が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。屋外貯蔵所は、記載の指定数量の倍数30という条件では本問の選任対象にならない。",
+      "say": "1番の屋外貯蔵所は、指定数量の30倍ちょうどという条件では、ここで問う対象に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。移動タンク貯蔵所は、貯蔵量が30倍を超えることだけで選任対象にはならない。",
+      "say": "3番の移動タンク貯蔵所は、30倍を超えることだけで、保安監督者の選任義務が生じるわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。引火点40度セルシウス以上の第4類のみを扱う販売取扱所は、本問の選任対象ではありません。",
+      "say": "4番の販売取扱所では、問題の引火点40度以上の第4類だけを扱う条件は、選任の例外に入ります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。引火点40度セルシウス以上の第4類のみの屋内タンク貯蔵所は、本問の条件では選任対象ではありません。",
+      "say": "5番の屋内タンク貯蔵所も、引火点40度以上の第4類だけを貯蔵するという条件が、この判断に関わります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "危険物保安監督者では、指定数量の倍数が30を超える危険物を容器に詰め替える一般取扱所が判断の要点です。",
+      "say": "保安監督者の選任は、施設の種類と、扱う量や品目による例外を合わせて見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -189,8 +189,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "指定数量の倍数が30の屋外貯蔵所",
-      "error_span": "指定数量の倍数が30の屋外貯蔵所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -205,24 +205,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "指定数量の倍数が30を超える移動タンク貯蔵所",
-      "error_span": "指定数量の倍数が30を超える移動タンク貯蔵所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "指定数量の倍数が30を超える引火点が40℃以上の第4類の危険物のみを取り扱う販売取扱所",
-      "error_span": "指定数量の倍数が30を超える引火点が40℃以上の第4類の危険物のみを取り扱う販売取扱所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "指定数量の倍数が30を超える引火点が40℃以上の第4類の危険物のみを貯蔵する屋内タンク貯蔵所",
-      "error_span": "指定数量の倍数が30を超える引火点が40℃以上の第4類の危険物のみを貯蔵する屋内タンク貯蔵所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -231,6 +231,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "保安監督者の選任判断",
+      "rows": [
+        [
+          "詰替えの一般取扱所",
+          "指定数量の30倍を超えると対象"
+        ],
+        [
+          "30倍ちょうどの屋外貯蔵所",
+          "この条件では対象外"
+        ],
+        [
+          "対象を左右する要素",
+          "施設区分・量・品目"
+        ]
+      ]
     }
   ]
 }

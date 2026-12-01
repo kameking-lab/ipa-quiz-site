@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。書換えの申請、交付した知事又は居住地若しくは勤務地を管轄する知事再交付の申請、交付した知事又は書換えをした知事です。",
+      "say": "正解は4番。書換えは交付、居住地、勤務地の知事、再交付は交付または書換えをした知事です。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "書換えは交付知事または居住地・勤務地の知事、再交付は交付知事または書換えをした知事です。",
+      "say": "4番は、書換えと再交付で申請先が違う組合せです。書換えは、免状にある情報や写真を更新する手続きです。交付した知事のほか、居住地や勤務地の知事にも申請できます。再交付は、失ったり傷めたりした免状を出し直す手続きです。交付または書換えをした知事に申請します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。再交付先に居住地の知事を含めている部分が一致しません。",
+      "say": "1番の再交付に居住地の知事を加える点が誤りで、書換えの申請先も居住地だけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。書換えの申請先が狭すぎ、再交付先には居住地・勤務地を加えてしまっている。",
+      "say": "2番の書換えを交付した知事だけに絞り、再交付に居住地や勤務地の知事を加えています。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。再交付先に居住地の知事を加えている部分が誤りです。",
+      "say": "3番の書換えは住む場所や働く場所からも申請できますが、再交付に居住地の知事を加える点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。書換え先から勤務地を除き、再交付先を居住地・勤務地としているため一致しません。",
+      "say": "5番の書換えの勤務地を抜き、再交付先を居住地や勤務地としているので、両方が違います。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "免状の書換えと再交付の設問の答えは4番です。",
+      "say": "今の居住地や勤務地で申請できる書換えと、免状を扱った知事に申請する再交付を区別します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -203,7 +203,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "書換えの申請：居住地を管轄する知事　再交付の申請：交付した知事又は居住地を管轄する知事",
-      "error_span": "書換えの申請：居住地を管轄する知事　再交付の申請：交付した知事又は居住地を管轄する知事",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -211,15 +211,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "書換えの申請：交付した知事　再交付の申請：交付した知事又は居住地若しくは勤務地を管轄する知事",
-      "error_span": "書換えの申請：交付した知事　再交付の申請：交付した知事又は居住地若しくは勤務地を管轄する知事",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "書換えの申請：居住地又は勤務地を管轄する知事　再交付の申請：交付した知事若しくは書換えをした知事又は居住地を管轄する知事",
-      "error_span": "書換えの申請：居住地又は勤務地を管轄する知事　再交付の申請：交付した知事若しくは書換えをした知事又は居住地を管轄する知事",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,9 +235,33 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "書換えの申請：交付した知事又は居住地を管轄する知事　再交付の申請：居住地又は勤務地を管轄する知事",
-      "error_span": "書換えの申請：交付した知事又は居住地を管轄する知事　再交付の申請：居住地又は勤務地を管轄する知事",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "危険物取扱者免状の申請先",
+      "rows": [
+        [
+          "書換え",
+          "交付・居住地・勤務地の知事"
+        ],
+        [
+          "再交付",
+          "交付または書換えをした知事"
+        ]
+      ]
     }
   ]
 }

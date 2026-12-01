@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。消火にはハロゲン化物消火剤による消火が最も有効である。",
+      "say": "正解は5番。誤りは、ハロゲン化物消火剤が最も有効という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ハロゲン化物消火剤を最も有効とする記述は誤りです。",
+      "say": "5番は、ハロゲン化物消火剤を最も有効としています。トリクロロシランは、蒸気に火がつきやすく、水などとも反応します。火を消す薬剤も、物質との反応を考えて選ぶ必要があります。ここでは、ハロゲン化物消火剤を最も有効とはできません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。トリクロロシランは揮発しやすい無色の液体で、その蒸気は引火しやすい。",
+      "say": "1番の無色で蒸気になりやすい液体なので、蒸気に火がつく危険があります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水に触れると加水分解して塩化水素が発生します。",
+      "say": "2番の水と接触すると、刺激性のあるガスが出るため、水との接触を避けます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。酸化性物質との混触は激しい反応を招くため、接触を避ける。",
+      "say": "3番の酸化性のある物質は、接触すると反応を進めるので、混ざらないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。吸入や皮膚への付着などで人体に害を及ぼすため、暴露を防ぐ必要があります。",
+      "say": "4番の有害性は吸い込んだ場合だけでなく、飲み込んだ場合や皮膚に付いた場合にもあります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "禁水性を踏まえて適合する消火剤を選ぶ。",
+      "say": "トリクロロシランは、引火のしやすさに加え、水や酸化性物質に触れた場合の危険を考えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "無色で揮発性の大きい引火性の液体である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -209,16 +209,44 @@
       "verdict": "incorrect",
       "judgement_span": "体内への摂取、皮膚との接触、吸入等は有害である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "消火にはハロゲン化物消火剤による消火が最も有効である。",
-      "error_span": "消火にはハロゲン化物消火剤による消火が最も有効である。",
+      "judgement_span": "ハロゲン化物消火剤による消火が最も有効",
+      "error_span": "ハロゲン化物消火剤による消火が最も有効",
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "トリクロロシランの取扱い",
+      "rows": [
+        [
+          "蒸気",
+          "引火しやすい"
+        ],
+        [
+          "混触",
+          "水や酸化性物質との接触を避ける"
+        ],
+        [
+          "消火剤",
+          "相性を確認"
+        ]
+      ]
     }
   ]
 }

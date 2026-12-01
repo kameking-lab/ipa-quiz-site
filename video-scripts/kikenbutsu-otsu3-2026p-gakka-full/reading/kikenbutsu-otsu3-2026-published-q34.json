@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空気中で加熱すると黄色の炎をあげて燃える。",
+      "say": "正解は3番。誤りは、カリウムが黄色の炎を上げる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "カリウムを炎に入れると淡紫色の炎色反応を示します。",
+      "say": "3番は、カリウムの炎を黄色とする記述です。炎色反応は、熱を受けた元素が決まった色の光を出す現象です。カリウムの炎色は淡い紫色です。黄色はナトリウムの炎色なので、両方の金属を取り違えた記述です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。カリウムの新しい切断面は銀白色で、金属としては軟らかい。",
+      "say": "1番の銀白色の光沢があり軟らかいという説明は、この金属の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。カリウムの密度は水より小さい。水との反応性とは区別します。",
+      "say": "2番の比重が1より小さいとは、同じ体積なら水より軽いことです。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水と反応して水酸化カリウムと水素を生じます。",
+      "say": "4番の水と接触すると激しく反応するので、密度が小さいことだけで安全とは判断できません。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。反応性の高いアルカリ金属なので、ハロゲンとは常温でも反応します。",
+      "say": "5番のハロゲンは別の元素のグループで、反応しやすいカリウムとは常温でも反応します。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "黄色の炎色反応を示すのは同じアルカリ金属のナトリウムです。",
+      "say": "カリウムは淡紫色、ナトリウムは黄色という、元素に特有の炎色を区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -194,14 +194,14 @@
       "verdict": "incorrect",
       "judgement_span": "比重は1より小さい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "空気中で加熱すると黄色の炎をあげて燃える。",
-      "error_span": "空気中で加熱すると黄色の炎をあげて燃える。",
+      "judgement_span": "黄色の炎",
+      "error_span": "黄色の炎",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハロゲンと20℃で反応する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -227,6 +227,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "アルカリ金属の炎色",
+      "rows": [
+        [
+          "カリウム",
+          "淡紫色"
+        ],
+        [
+          "ナトリウム",
+          "黄色"
+        ],
+        [
+          "カリウムの取扱い",
+          "水との接触を避ける"
+        ]
+      ]
     }
   ]
 }

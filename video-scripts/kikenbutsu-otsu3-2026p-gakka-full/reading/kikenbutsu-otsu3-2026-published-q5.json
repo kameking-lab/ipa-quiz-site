@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。膨張真珠岩です。",
+      "say": "正解は4番。この選択肢では、膨張真珠岩です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "膨張真珠岩は、この設問で全種類に適応するとされる第5種消火設備です。",
+      "say": "4番は、膨張真珠岩です。膨張真珠岩は、鉱物を膨らませた軽い粒です。覆うことで消火に使い、法令の適応表では、問われた全種類に適応する設備として扱われます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。粉末消火器でも、すべての種類の危険物に適応するわけではありません。",
+      "say": "1番のりん酸塩類の粉末の消火器は、粉末の種類により、適応する危険物が決まっています。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。霧状強化液は、水と反応する危険物なども含めた全種類への適応ではありません。",
+      "say": "2番の霧状の強化液は水を使う消火剤で、水と反応する危険物まで全部に適応するわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。泡は水を含み、すべての種類の危険物への適応ではありません。",
+      "say": "3番の泡の消火器も水分を含むので、全種類に対応する組合せにはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ハロゲン化物消火器も、すべての種類に適応するわけではありません。",
+      "say": "5番のハロゲン化物の消火器も、適応する危険物の範囲が限られます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "第5種の消火設備では、膨張真珠岩が判断の要点です。",
+      "say": "消火設備は、消火剤の名前から判断せず、法令で適応する危険物を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "霧状の強化液を放射する消火器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -220,6 +220,30 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "第5種消火設備の適応",
+      "rows": [
+        [
+          "膨張真珠岩",
+          "設問の全種類に適応"
+        ],
+        [
+          "その他の消火剤",
+          "危険物の種類により適応を確認"
+        ]
+      ]
     }
   ]
 }

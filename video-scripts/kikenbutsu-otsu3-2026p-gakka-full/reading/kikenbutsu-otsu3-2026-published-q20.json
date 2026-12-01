@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、分解ビー、吸着シー、酸化です。",
+      "say": "正解は5番。エーは分解、ビーは吸着、シーは酸化です。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーは分解熱、ビーは吸着熱、シーは酸化熱であり、この順に対応します。",
+      "say": "5番は、分解、吸着、酸化の順です。分解は、物質が別の物質に分かれる反応です。セルロイドなどは分解で熱を出す例です。吸着は、気体などの成分が物の表面に付くことです。活性炭は吸着で発熱する例です。ゴム粉や石炭では、酸素と反応する酸化によって熱が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーを吸着、ビーを酸化、シーを分解としており、各物質の発熱機構に合わない。",
+      "say": "1番のエーを吸着とする組合せでは、セルロイドの分解熱と合いません。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーの分解はよいが、ビーとシーの酸化・吸着が逆です。",
+      "say": "2番のエーは合いますが、活性炭は吸着、ゴム粉や石炭は酸化なので、ビーとシーが逆です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーの吸着はよいが、エーとシーの酸化・分解が逆です。",
+      "say": "3番のビーの吸着は合いますが、エーの分解とシーの酸化が入れ替わっています。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。セルロイドを吸着、活性炭を分解としているため一致しません。",
+      "say": "4番の活性炭に分解を当てはめていますが、ここで問うのは表面に成分が付く吸着です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "自然発火の機構では、エー、分解ビー、吸着シー、酸化が判断の要点です。",
+      "say": "自然発火のきっかけとなる熱は、物質ごとに、分解、吸着、酸化などのどの作用かを確認します。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -207,15 +207,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A：吸着　B：酸化　C：分解",
-      "error_span": "A：吸着　B：酸化　C：分解",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A：分解　B：酸化　C：吸着",
-      "error_span": "A：分解　B：酸化　C：吸着",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A：酸化　B：吸着　C：分解",
-      "error_span": "A：酸化　B：吸着　C：分解",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -231,7 +231,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A：吸着　B：分解　C：酸化",
-      "error_span": "A：吸着　B：分解　C：酸化",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -284,6 +284,34 @@
       "literal": "B",
       "meaning": "英字・変数",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "自然発火につながる発熱",
+      "rows": [
+        [
+          "A セルロイドなど",
+          "分解熱"
+        ],
+        [
+          "B 活性炭など",
+          "吸着熱"
+        ],
+        [
+          "C ゴム粉・石炭など",
+          "酸化熱"
+        ]
+      ]
     }
   ]
 }

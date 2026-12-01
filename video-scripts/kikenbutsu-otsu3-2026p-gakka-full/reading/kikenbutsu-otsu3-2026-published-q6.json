@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。危険物を加熱し、又は乾燥する設備は、高温で、かつ、早期に乾燥するため、すべて直火を用いて加熱する構造としなければならない。",
+      "say": "正解は3番。誤りは、加熱や乾燥の設備をすべて直火にするという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "すべて直火を用いるという部分が誤り。",
+      "say": "3番は、乾燥を早めるため、直火を必ず使うという説明です。直火とは、燃えている火の熱を直接当てることです。加熱する設備は、危険物に火がつかない安全な構造を取ります。直火を一律に用いる規定ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。もれ・あふれ・飛散を防ぐ構造は、危険物の流出防止のための基準です。",
+      "say": "1番の漏れ、あふれ、飛散を防ぐ構造は、危険物が設備の外に出ないようにする基準です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加熱・冷却などで温度が変化する設備には、温度を測定する装置が必要となります。",
+      "say": "2番の温度が変わる設備の測定装置は、加熱や冷却の状態を確かめるために必要です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。圧力上昇に備え、圧力計と安全装置を設ける説明は正しい。",
+      "say": "4番の圧力が上がる設備には、圧力計と、異常な圧力を防ぐ安全装置を設けます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。静電気を発生するおそれのある設備では、有効な除去装置を設ける。",
+      "say": "5番の静電気が発生する設備には、たまった電気で火花が出ないよう、除去装置を設けます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "危険物を直接着火させない加熱構造が基本となります。",
+      "say": "製造所では、漏れ、温度、圧力、静電気など、それぞれの事故の原因に応じた設備が求められます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "危険物を取り扱う機械器具その他の設備は、危険物のもれ、あふれ又は飛散を防止する構造としなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -194,14 +194,14 @@
       "verdict": "incorrect",
       "judgement_span": "危険物を加熱し、若しくは冷却する設備又は危険物の取扱により温度の変化が起る設備には、温度測定装置を設けなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "危険物を加熱し、又は乾燥する設備は、高温で、かつ、早期に乾燥するため、すべて直火を用いて加熱する構造としなければならない。",
-      "error_span": "危険物を加熱し、又は乾燥する設備は、高温で、かつ、早期に乾燥するため、すべて直火を用いて加熱する構造としなければならない。",
+      "judgement_span": "すべて直火を用いて",
+      "error_span": "すべて直火を用いて",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -218,8 +218,40 @@
       "verdict": "incorrect",
       "judgement_span": "危険物を取り扱うにあたって静電気が発生するおそれのある設備には、静電気を有効に除去する装置を設けなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "製造所の設備基準",
+      "rows": [
+        [
+          "流出",
+          "漏れ・あふれ・飛散を防止"
+        ],
+        [
+          "温度変化",
+          "温度測定装置"
+        ],
+        [
+          "圧力上昇",
+          "圧力計と安全装置"
+        ],
+        [
+          "静電気",
+          "除去装置"
+        ]
+      ]
     }
   ]
 }

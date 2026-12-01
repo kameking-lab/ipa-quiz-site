@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。沸点は外圧が高くなると低くなる。",
+      "say": "正解は3番。誤りは、外の圧力が高いほど沸点が下がる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "外圧が高くなると沸点は一般に高くなる。",
+      "say": "3番は、外の圧力が上がると、低い温度で沸騰するとしています。沸騰は、液の中にできる蒸気の泡が、外の圧力を押し返せるようになることです。外の圧力が高いほど、蒸気の圧力が高くなるまで温める必要があり、沸点は高くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水は気体・液体・固体の各状態をとる。",
+      "say": "1番の水の3つの状態は、水蒸気、液体の水、氷です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。融解や蒸発などの状態変化には熱の出入りを伴う。",
+      "say": "2番の状態の変化では、たとえば氷が融けるときに熱を吸い、凍るときに熱を放ちます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。固体から直接気体になる変化は昇華です。",
+      "say": "4番の昇華は、固体から液体を経ずに気体になる変化です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。固体から液体が融解、液体から固体が凝固であり、対応は正しい。",
+      "say": "5番の融解は固体から液体、凝固は液体から固体になる変化です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "低くなるという向きが逆です。",
+      "say": "外の圧力が高いと蒸気の泡ができにくくなるので、沸騰に必要な温度が上がります。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "沸点は外圧が高くなると低くなる。",
-      "error_span": "沸点は外圧が高くなると低くなる。",
+      "judgement_span": "低くなる",
+      "error_span": "低くなる",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -219,6 +219,38 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "状態変化と沸点",
+      "rows": [
+        [
+          "外圧が高い",
+          "沸点が高い"
+        ],
+        [
+          "固体 → 液体",
+          "融解"
+        ],
+        [
+          "液体 → 固体",
+          "凝固"
+        ],
+        [
+          "固体 → 気体",
+          "昇華"
+        ]
+      ]
     }
   ]
 }

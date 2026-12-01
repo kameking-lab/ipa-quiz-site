@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。107キロジュール毎モルです。",
+      "say": "正解は1番。プロパンの生成熱は、1モル当たり107キロジュールです。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "3かける394プラス4かける286マイナス2219イコール107キロジュール毎モル。",
+      "say": "1番は、107キロジュール毎モルです。燃焼熱は、炭素394、水素286、プロパン2219キロジュール毎モルです。プロパン1モルに含まれる原子をそろえると、炭素3モルと水素分子4モルです。炭素の3倍と水素の4倍の燃焼熱を足すと2326です。同じ生成物に至る経路なら、熱の合計は同じです。2326からプロパンの燃焼熱2219を引くと、生成で出る熱107が残ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。215キロジュール毎モルでは、問題で与えられた燃焼熱の収支と一致しません。",
+      "say": "2番の215では、元素から直接燃やす場合と、プロパンを経由する場合の熱の差になりません。",
       "transform_codes": [
         "format",
         "label",
@@ -189,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。1539キロジュール毎モルは、3モルの炭素と4モルの水素の燃焼熱から求めた差ではありません。",
+      "say": "3番の1539は、炭素3モルと水素分子4モルを使って計算した熱の差と合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -201,7 +201,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2899キロジュール毎モルは、本問のヘスの法則による差107キロジュール毎モルと異なる。",
+      "say": "4番の2899では、燃焼後の物質が同じになる経路の熱の収支に合いません。",
       "transform_codes": [
         "format",
         "label",
@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。4545キロジュール毎モルは、燃焼熱を経路に合わせて差し引く計算になっていない。",
+      "say": "5番の4545は、2つの経路の熱を足した値です。求める生成熱には、2つの値の差を使います。",
       "transform_codes": [
         "format",
         "label",
@@ -225,7 +225,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "元素からの生成と燃焼の経路を比べる。",
+      "say": "燃焼後の物質をそろえ、元素を燃やす熱からプロパンを燃やす熱を引くと、生成熱になります。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -243,31 +243,31 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "215 kJ/mol",
-      "error_span": "215 kJ/mol",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1539 kJ/mol",
-      "error_span": "1539 kJ/mol",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2899 kJ/mol",
-      "error_span": "2899 kJ/mol",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4545 kJ/mol",
-      "error_span": "4545 kJ/mol",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -352,6 +352,44 @@
       "literal": "mol",
       "meaning": "物理量の単位",
       "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "プロパン1 molの生成熱",
+      "rows": [
+        [
+          "炭素3 mol",
+          "3 × 394 = 1,182 kJ"
+        ],
+        [
+          "水素4 mol",
+          "4 × 286 = 1,144 kJ"
+        ],
+        [
+          "元素を燃やす熱",
+          "1,182 ＋ 1,144 = 2,326 kJ"
+        ],
+        [
+          "生成熱",
+          "2,326 − 2,219 = 107 kJ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "炭素394 kJ/mol",
+        "水素286 kJ/mol",
+        "プロパン2,219 kJ/mol"
+      ]
     }
   ]
 }

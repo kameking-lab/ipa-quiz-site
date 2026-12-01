@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。第4類の危険物にあっては、火気厳禁です。",
+      "say": "正解は3番。第4類の運搬容器に「火気厳禁」と表示する組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "第4類の運搬容器には火気厳禁と表示します。",
+      "say": "3番は、第4類の容器に火気厳禁と表示する決まりです。第4類は、蒸気に火がつきやすい液体です。そのため、運搬容器には周囲の火気を避ける注意を表示します。表示する語句は、危険物の類と性質に応じて法令が定めています。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。第2類の表示を一律に衝撃注意とするのは誤りです。",
+      "say": "1番の第2類は、引火性固体なら火気厳禁、ほかの品目では火気注意など、性質で違います。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第3類の注意事項は性状に応じており、火気・衝撃注意と一括しません。",
+      "say": "2番の第3類の表示は、空気に触れて発火する性質や、水を避ける性質に応じて決まります。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。第5類の注意事項を単に取扱注意とするのは誤りです。",
+      "say": "4番の第5類は、火気厳禁と衝撃注意を表示します。単に取扱注意とするのでは足りません。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。第6類に火気注意を対応させるのは誤りです。",
+      "say": "5番の第6類は、ほかの物質の燃焼を助ける酸化性液体です。表示は可燃物接触注意です。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "運搬容器の表示では、第4類の危険物にあっては、火気厳禁が判断の要点です。",
+      "say": "第4類の容器に表示する語句は火気厳禁で、別の類の表示とは区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -196,17 +196,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "第2類の危険物にあっては、「衝撃注意」",
-      "error_span": "第2類の危険物にあっては、「衝撃注意」",
+      "judgement_span": "衝撃注意",
+      "error_span": "衝撃注意",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "第3類の危険物にあっては、「火気・衝撃注意」",
-      "error_span": "第3類の危険物にあっては、「火気・衝撃注意」",
-      "reason_mode": "detailed",
+      "judgement_span": "火気・衝撃注意",
+      "error_span": "火気・衝撃注意",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -220,18 +220,46 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "第5類の危険物にあっては、「取扱注意」",
-      "error_span": "第5類の危険物にあっては、「取扱注意」",
-      "reason_mode": "brief",
+      "judgement_span": "取扱注意",
+      "error_span": "取扱注意",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "第6類の危険物にあっては、「火気注意」",
-      "error_span": "第6類の危険物にあっては、「火気注意」",
-      "reason_mode": "brief",
+      "judgement_span": "火気注意",
+      "error_span": "火気注意",
+      "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "運搬容器の注意表示",
+      "rows": [
+        [
+          "第4類",
+          "火気厳禁"
+        ],
+        [
+          "第5類",
+          "火気厳禁・衝撃注意"
+        ],
+        [
+          "第6類",
+          "可燃物接触注意"
+        ]
+      ]
     }
   ]
 }

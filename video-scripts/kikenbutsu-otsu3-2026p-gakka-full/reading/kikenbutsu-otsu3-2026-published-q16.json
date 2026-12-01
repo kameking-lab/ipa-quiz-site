@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。静電気火花、ヘリウム、酸素です。",
+      "say": "正解は1番。燃焼が起こらないのは、静電気火花、ヘリウム、酸素の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ヘリウムは可燃物ではありません。",
+      "say": "1番は、火花と酸素はあるものの、ヘリウムが燃える材料になりません。燃焼には、可燃物、酸素の供給、点火源が必要です。ヘリウムは、通常の条件で燃えない気体です。この組合せでは、可燃物の条件が欠けています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水素は可燃性で、空気と炎があるため燃焼が起こり得る。",
+      "say": "2番の水素は燃える気体なので、ヘリウムとは違い、燃料の条件を満たします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。揚げかすには可燃物があり、酸化による蓄熱と酸素によって燃焼が起こり得る。",
+      "say": "3番の揚げかすに含まれる油は可燃物で、酸化でたまった熱が火災につながることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。一酸化炭素は可燃性の気体であり、空気中で火花を着火源として燃焼し得る。",
+      "say": "4番の一酸化炭素は有毒なだけでなく燃える気体でもあり、燃料の条件を満たします。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。二硫化炭素は可燃性で、酸素と火花があるため燃焼が起こり得る。",
+      "say": "5番の二硫化炭素も可燃性で、ヘリウムとは物質の性質が異なります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "酸素と着火源があっても、燃焼の3要素がそろわない。",
+      "say": "燃焼の組合せを見たら、火花と酸素だけでなく、燃える物質があるか確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -184,7 +184,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "静電気火花……ヘリウム……酸素",
-      "error_span": "静電気火花……ヘリウム……酸素",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化熱……天ぷらの揚げかす……酸素",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "電気火花……一酸化炭素……空気",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,6 +219,34 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "燃焼に必要な条件",
+      "rows": [
+        [
+          "可燃物",
+          "ヘリウムは該当しない"
+        ],
+        [
+          "酸素供給源",
+          "燃焼に必要な酸素"
+        ],
+        [
+          "点火源",
+          "燃焼が始まるきっかけ"
+        ]
+      ]
     }
   ]
 }

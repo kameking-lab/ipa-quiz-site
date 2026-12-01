@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。青色です。",
+      "say": "正解は2番。灯油用の設備に彩色する場合は青色です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "灯油を扱う顧客用固定注油設備に彩色する場合の色は青色です。",
+      "say": "2番は、青色です。顧客用固定注油設備とは、客が自分で灯油などを容器に入れるための、固定された設備です。油種を間違えないよう、法令は色を付ける場合の区分を定めています。灯油に対応するのは青色です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。赤色は、この灯油用の顧客用固定注油設備の指定色ではありません。",
+      "say": "1番の赤色は、定められた油種の色ではレギュラーガソリンに対応します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。白色は、本問で問う灯油用設備の色ではありません。",
+      "say": "3番の白色は、この規定で灯油に割り当てられた色ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。黄色は、本問で問う灯油用設備の色ではありません。",
+      "say": "4番の黄色はハイオクガソリンに対応する色で、灯油の区分とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。緑色は、本問で問う灯油用設備の色ではありません。",
+      "say": "5番の緑色は軽油の区分に対応し、灯油は青色です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "セルフ式の灯油注油設備では、青色が判断の要点です。",
+      "say": "セルフ式の灯油用設備に彩色するなら青色で、ガソリンや軽油の色と区別します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,7 +185,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "赤色",
-      "error_span": "赤色",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "白色",
-      "error_span": "白色",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "黄色",
-      "error_span": "黄色",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -217,9 +217,41 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "緑色",
-      "error_span": "緑色",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "設備に彩色する場合の油種",
+      "rows": [
+        [
+          "灯油",
+          "青"
+        ],
+        [
+          "レギュラーガソリン",
+          "赤"
+        ],
+        [
+          "ハイオクガソリン",
+          "黄"
+        ],
+        [
+          "軽油",
+          "緑"
+        ]
+      ]
     }
   ]
 }

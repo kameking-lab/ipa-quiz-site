@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。トルエン重油アルコール類です。",
+      "say": "正解は1番。トルエン、重油、アルコール類の3つです。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "トルエン・重油・アルコール類は、この設問の屋外貯蔵所で貯蔵できる組合せです。",
+      "say": "1番は、トルエンと重油、アルコール類の組合せです。屋外貯蔵所は、屋外で危険物を貯蔵する区分で、置ける品目が決められています。トルエンは、第1石油類のうち引火点が0度以上です。重油とアルコール類も、この規定で貯蔵できる品目です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジエチルエーテルは特殊引火物で、この貯蔵対象に含まれない。",
+      "say": "2番の硫黄や軽油に加えたジエチルエーテルは、特殊引火物で対象外です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。動植物油類とギヤー油に加えたジエチルエーテルが対象外です。",
+      "say": "3番の動植物油類とギヤー油の組合せにも、対象外のジエチルエーテルが入っています。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。二硫化炭素は特殊引火物で、屋外貯蔵所の貯蔵対象に含まれない。",
+      "say": "4番の二硫化炭素は特殊引火物なので、シリンダー油などと並んでいても、この組合せは合いません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。アセトンが対象外であり、灯油などが含まれていても組合せ全体は正しくない。",
+      "say": "5番のアセトンは第1石油類ですが、引火点が0度未満なので、ここでは対象外です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "屋外貯蔵所の危険物では、トルエン重油アルコール類が判断の要点です。",
+      "say": "屋外貯蔵所の品目は、石油類の番号だけでなく、引火点などの条件も確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -200,7 +200,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "硫黄　軽油　ジエチルエーテル",
-      "error_span": "硫黄　軽油　ジエチルエーテル",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "動植物油類　ギヤー油　ジエチルエーテル",
-      "error_span": "動植物油類　ギヤー油　ジエチルエーテル",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "二硫化炭素　シリンダー油　クレオソート油",
-      "error_span": "二硫化炭素　シリンダー油　クレオソート油",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,8 +224,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "アセトン　灯油　引火性固体（引火点0℃以上のもの。）",
-      "error_span": "アセトン　灯油　引火性固体（引火点0℃以上のもの。）",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -234,6 +234,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "屋外貯蔵所の品目の例",
+      "rows": [
+        [
+          "該当する組合せ",
+          "トルエン・重油・アルコール類"
+        ],
+        [
+          "特殊引火物",
+          "ジエチルエーテル・二硫化炭素は対象外"
+        ],
+        [
+          "第1石油類",
+          "引火点0 °C以上の条件"
+        ]
+      ]
     }
   ]
 }

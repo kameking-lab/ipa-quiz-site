@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ビーです。",
+      "say": "正解は1番。誤りは、燃焼を分解反応としたビーだけです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "誤りはビーのみ。",
+      "say": "1番は、分解反応としたビーだけを選んでいます。分解反応とは、ひとつの物質が別の物質に分かれることです。燃焼は、燃える物質が酸素などと反応し、熱や光を出す酸化反応です。燃える前に熱で分解する物質もありますが、燃焼そのものとは分けます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーの酸素供給源は燃焼の3要素の一つであり、誤りではありません。",
+      "say": "2番のシーは酸素供給源を燃焼の条件としており、適切です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーの熱と光を伴うという部分は正しく、ビーだけが誤りです。",
+      "say": "3番のエーの熱と光は燃焼で一般に生じるので、ビーと合わせて誤りにはできません。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーとシーはいずれも正しく、誤りとして選べない。",
+      "say": "4番のエーの熱と光も、シーの酸素供給源も、説明として適切です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エーとシーまで誤りにしており、ビーのみという判定に合わない。",
+      "say": "5番の組合せには正しいエーとシーまで入っており、誤りだけを選んでいません。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "一般的な燃焼は、分解反応ではなく酸化反応として説明します。",
+      "say": "物質が熱で分かれる分解と、酸素などと反応して熱や光を出す燃焼を区別します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "B",
-      "error_span": "B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -301,6 +301,34 @@
       "literal": "A",
       "meaning": "英字・変数",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "燃焼の記述を判定",
+      "rows": [
+        [
+          "A 熱と光",
+          "燃焼に伴う"
+        ],
+        [
+          "B 分解反応",
+          "燃焼自体は酸化反応"
+        ],
+        [
+          "C 酸素供給源",
+          "燃焼の条件に含まれる"
+        ]
+      ]
     }
   ]
 }

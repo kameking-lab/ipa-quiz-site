@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。可燃性物質である。",
+      "say": "正解は4番。3つに共通するのは、可燃性を持つことです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "三者とも燃焼する性質を持つ。",
+      "say": "4番は、3つとも燃える性質がある、という記述です。可燃性は、物質が燃えることです。黄リン、ナトリウム、トリエチルアルミニウムでは、空気や水に対する反応のしかたが違います。それでも、燃える性質を持つ点は共通です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。トリエチルアルミニウムは常温で液体なので、三者共通の性状ではありません。",
+      "say": "1番の固体という性質は、常温で液体のトリエチルアルミニウムには当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水分を吸って溶液になるという潮解性は、三者に共通しません。",
+      "say": "2番の潮解性は空気中の水分を吸って溶ける性質で、3つすべてには共通しません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。黄リンは空気を遮断するため水中に保管する物質であり、三者すべてが禁水性とはいえない。",
+      "say": "3番の禁水性は、水との接触が危険な性質です。黄リンは問題では水で空気から隔てるため、共通ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。有機金属化合物はトリエチルアルミニウムのみで、黄リンとナトリウムは単体です。",
+      "say": "5番の有機金属化合物なのはトリエチルアルミニウムで、黄リンとナトリウムは単体です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "発火条件や水との反応はそれぞれ異なる。",
+      "say": "3物質の共通点は可燃性で、状態や保管条件まで同じではありません。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -184,15 +184,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "固体である。",
-      "error_span": "固体である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "潮解性がある。",
-      "error_span": "潮解性がある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "禁水性物質である。",
-      "error_span": "禁水性物質である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -216,9 +216,41 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "有機金属化合物である。",
-      "error_span": "有機金属化合物である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "3物質の比較",
+      "rows": [
+        [
+          "共通",
+          "可燃性"
+        ],
+        [
+          "常温の状態",
+          "液体の物質もある"
+        ],
+        [
+          "水との関係",
+          "品目で異なる"
+        ],
+        [
+          "有機金属化合物",
+          "トリエチルアルミニウム"
+        ]
+      ]
     }
   ]
 }

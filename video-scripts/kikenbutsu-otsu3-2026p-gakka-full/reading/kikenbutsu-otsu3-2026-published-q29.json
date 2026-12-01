@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーとイーです。",
+      "say": "正解は2番。乾燥砂で覆うエーと、膨張ひる石で覆うイーです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "乾燥砂と膨張ひる石は、いずれも水分を与えず燃焼物を覆って消火します。",
+      "say": "2番は、乾燥砂と膨張ひる石です。膨張ひる石は、鉱物を膨らませた軽い粒です。ナトリウムは水分のある消火剤と反応します。この問題の2つの方法では、水分を持ち込まずに、燃えている物を乾いた材料で覆います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは乾燥砂による被覆で適切だが、ビーの消火剤はナトリウムと反応するおそれがあります。",
+      "say": "1番のエーは合っていますが、ビーのハロゲン化物はナトリウムと反応するおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ハロゲン化物は反応の危険があり、泡は水分を含むため、ビーとシーは両方とも不適切です。",
+      "say": "3番のビーのハロゲン化物に加え、シーの泡消火剤も水分を含むため合いません。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。泡の水分も二酸化炭素も、ナトリウムの火災で反応するおそれがあります。",
+      "say": "4番のシーの泡とディーの二酸化炭素は、どちらもナトリウムの火災には適しません。",
       "transform_codes": [
         "label"
       ],
@@ -218,7 +218,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イーの被覆は適切である。ディーの二酸化炭素は高温のナトリウムと反応し得る。",
+      "say": "5番のイーは合いますが、ディーの二酸化炭素は熱いナトリウムと反応するおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ナトリウム火災の消火では、エーとイーが判断の要点です。",
+      "say": "ナトリウムの火災では、水分を与えず、反応しにくい乾いた材料で覆う選択肢を選びます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -238,8 +238,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "AとB",
-      "error_span": "AとB",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -254,24 +254,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "BとC",
-      "error_span": "BとC",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "CとD",
-      "error_span": "CとD",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "DとE",
-      "error_span": "DとE",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -330,6 +330,34 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "ナトリウム火災の組合せ",
+      "rows": [
+        [
+          "A・E",
+          "乾燥砂・膨張ひる石で覆う"
+        ],
+        [
+          "C 泡",
+          "水分があるため不適切"
+        ],
+        [
+          "B・D",
+          "燃えている物と反応するおそれ"
+        ]
+      ]
     }
   ]
 }

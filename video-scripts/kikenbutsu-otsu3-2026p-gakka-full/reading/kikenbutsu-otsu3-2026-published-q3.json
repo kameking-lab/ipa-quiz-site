@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。括弧、エーの貯蔵量割るエーの指定数量、括弧閉じプラス括弧、ビーの貯蔵量割るビーの指定数量、括弧閉じプラス括弧、シーの貯蔵量割るシーの指定数量、括弧閉じです。",
+      "say": "正解は4番。危険物ごとに貯蔵量を指定数量で割り、3つの値を足す式です。",
       "transform_codes": [
         "format",
         "formula",
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー・ビー・シーそれぞれについて貯蔵量割る指定数量を求め、その3つを足す。",
+      "say": "4番は、エー、ビー、シーごとに割ってから足す式です。指定数量は、品目ごとに決められた基準量です。同じ場所で違う品目を貯蔵するのが条件です。各品目の貯蔵量を、その品目の基準量で割ります。すると基準の何倍かが出るので、その倍数を全部足します。",
       "transform_codes": [
         "formula"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。貯蔵量の合計を指定数量の合計で割る方法では、危険物ごとの倍数を反映できない。",
+      "say": "1番の貯蔵量と指定数量を先に集計して割る式では、品目ごとの倍数が出ません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。指定数量を掛け合わせた値で貯蔵量の合計を割る計算ではありません。",
+      "say": "2番の指定数量同士を掛けてから割る式では、各品目を基準量と比べていません。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。分子と分母が逆である。各危険物の貯蔵量をその指定数量で割る。",
+      "say": "3番の指定数量を貯蔵量で割る式は、分子と分母を取り違えています。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。個別に求めた指定数量の倍数は掛けず、足し合わせる。",
+      "say": "5番の式は品目ごとの倍数までは合いますが、最後は掛け算ではなく足し算です。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "指定数量の倍数の設問の答えは4番です。",
+      "say": "同じ場所にある複数品目は、貯蔵量を品目ごとの基準で割り、最後に倍数を合計します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -201,15 +201,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（Aの貯蔵量＋Bの貯蔵量＋Cの貯蔵量）/（Aの指定数量＋Bの指定数量＋Cの指定数量）",
-      "error_span": "（Aの貯蔵量＋Bの貯蔵量＋Cの貯蔵量）/（Aの指定数量＋Bの指定数量＋Cの指定数量）",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（Aの貯蔵量＋Bの貯蔵量＋Cの貯蔵量）/（Aの指定数量×Bの指定数量×Cの指定数量）",
-      "error_span": "（Aの貯蔵量＋Bの貯蔵量＋Cの貯蔵量）/（Aの指定数量×Bの指定数量×Cの指定数量）",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,8 +217,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（Aの指定数量/Aの貯蔵量）＋（Bの指定数量/Bの貯蔵量）＋（Cの指定数量/Cの貯蔵量）",
-      "error_span": "（Aの指定数量/Aの貯蔵量）＋（Bの指定数量/Bの貯蔵量）＋（Cの指定数量/Cの貯蔵量）",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -233,7 +233,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "（Aの貯蔵量/Aの指定数量）×（Bの貯蔵量/Bの指定数量）×（Cの貯蔵量/Cの指定数量）",
-      "error_span": "（Aの貯蔵量/Aの指定数量）×（Bの貯蔵量/Bの指定数量）×（Cの貯蔵量/Cの指定数量）",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -273,6 +273,35 @@
       "literal": "÷",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "指定数量の倍数の合計",
+      "rows": [
+        [
+          "各品目",
+          "貯蔵量 ÷ その品目の指定数量"
+        ],
+        [
+          "合計",
+          "Aの倍数 ＋ Bの倍数 ＋ Cの倍数"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A・B・Cは異なる品目",
+        "同一場所で貯蔵"
+      ]
     }
   ]
 }

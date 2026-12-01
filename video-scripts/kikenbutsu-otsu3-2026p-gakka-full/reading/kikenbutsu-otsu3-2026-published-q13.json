@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。屋外タンク貯蔵所移送取扱所です。",
+      "say": "正解は2番。政令で定める規模の、屋外タンク貯蔵所と移送取扱所です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "政令で定める規模の屋外タンク貯蔵所・移送取扱所が保安検査の対象となります。",
+      "say": "2番は、屋外タンク貯蔵所と移送取扱所です。保安検査は、特定の施設が使われている間も、安全上の条件を満たしているか確認する検査です。この2つは、政令に定める規模などの要件に当たる場合に対象になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地下タンク貯蔵所と給油取扱所は、本問の保安検査の組合せではありません。",
+      "say": "1番の地下タンク貯蔵所と給油取扱所は、ここで問われている保安検査の対象の組合せではありません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。屋外タンク貯蔵所は該当するが、地下タンク貯蔵所を含めた組合せは誤り。",
+      "say": "3番の屋外タンク貯蔵所には対象となるものがありますが、地下タンク貯蔵所はこの組合せに入りません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。製造所と給油取扱所は、この保安検査の対象の組合せではありません。",
+      "say": "4番の製造所と給油取扱所の両方を、この保安検査の対象として挙げることはできません。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。移送取扱所は該当するが、製造所との組合せは誤り。",
+      "say": "5番の移送取扱所には対象となるものがありますが、製造所との組合せではありません。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "市町村長等の保安検査では、屋外タンク貯蔵所移送取扱所が判断の要点です。",
+      "say": "保安検査は、法令の対象施設の種類を確認したうえで、規模などの条件を見ます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "地下タンク貯蔵所　給油取扱所",
-      "error_span": "地下タンク貯蔵所　給油取扱所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,15 +207,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "地下タンク貯蔵所　屋外タンク貯蔵所",
-      "error_span": "地下タンク貯蔵所　屋外タンク貯蔵所",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "製造所　給油取扱所",
-      "error_span": "製造所　給油取扱所",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,9 +223,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "製造所　移送取扱所",
-      "error_span": "製造所　移送取扱所",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "保安検査を受ける施設",
+      "rows": [
+        [
+          "屋外タンク貯蔵所",
+          "政令の対象となる規模"
+        ],
+        [
+          "移送取扱所",
+          "政令の対象となる規模"
+        ],
+        [
+          "定期点検",
+          "保安検査とは別の制度"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アルキルアルミニウムです。",
+      "say": "正解は4番。第4類の品名に当たらないのは、アルキルアルミニウムです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アルキルアルミニウムは第3類であり、第4類の品名ではありません。",
+      "say": "4番は、アルキルアルミニウムです。消防法は、危険物の性質によって類を分けています。この物質は、自然発火性や水との反応に注意する第3類に挙げられています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。特殊引火物は第4類に含まれる品名です。",
+      "say": "1番の特殊引火物は、特に引火しやすい液体で、第4類に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第1石油類は第4類の品名です。",
+      "say": "2番の第1石油類は、引火点の低い液体の区分で、第4類です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アルコール類は第4類の品名です。",
+      "say": "3番のアルコール類も、法令では第4類の品名に挙げられています。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。第4石油類は第4類の品名です。",
+      "say": "5番の第4石油類の「第4」は品名の中の番号で、危険物の類も第4類です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "第4類の危険物の品名では、アルキルアルミニウムが判断の要点です。",
+      "say": "類の番号と品名の番号を区別し、消防法の別表で物質の区分を確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -209,7 +209,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "アルキルアルミニウム",
-      "error_span": "アルキルアルミニウム",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -220,6 +220,30 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "消防法別表の品名",
+      "rows": [
+        [
+          "第3類",
+          "アルキルアルミニウム"
+        ],
+        [
+          "第4類",
+          "特殊引火物・石油類・アルコール類"
+        ]
+      ]
     }
   ]
 }

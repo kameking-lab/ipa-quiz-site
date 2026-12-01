@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。引火点です。",
+      "say": "正解は4番。蒸気に口火を近づけて引火する最低温度は、引火点です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "蒸気に口火を近づけて引火する液体の最低温度が引火点です。",
+      "say": "4番は、引火点です。引火性のある液体では、液体から出た蒸気に火がつきます。口火とは、火をつけるきっかけになる火です。蒸気に口火を近づけ、火がつくようになる液体の最低温度を引火点といいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。燃焼点は、引火後も燃焼を継続する条件を表す温度であり、本問の定義ではありません。",
+      "say": "1番の燃焼点は、火をつけた後も燃焼が続く条件を表す温度です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。三重点は3相が共存する状態に関する語で、着火の最低温度ではありません。",
+      "say": "2番の三重点は固体、液体、気体が同時に存在できる温度と圧力の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。発火点は外部の口火なしで発火する温度であり、口火を用いる本問と異なる。",
+      "say": "3番の発火点は、口火を近づけずに、一定の温度まで熱することで燃え出す温度です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。沸点は蒸気圧が外圧と等しくなる温度であり、引火の定義ではありません。",
+      "say": "5番の沸点は液体が沸騰する温度で、発生した蒸気に火がつく温度ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "燃焼と消火の基礎では、引火点が判断の要点です。",
+      "say": "引火点は口火がある場合、発火点は口火なしに燃え始める場合の温度です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -198,24 +198,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "燃焼点",
-      "error_span": "燃焼点",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "三重点",
-      "error_span": "三重点",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "発火点",
-      "error_span": "発火点",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "沸点",
-      "error_span": "沸点",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -240,6 +240,38 @@
       "literal": "【 】",
       "meaning": "識別記号",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "温度の用語を区別",
+      "rows": [
+        [
+          "引火点",
+          "口火で蒸気が着火する最低温度"
+        ],
+        [
+          "燃焼点",
+          "着火後の燃焼が続く温度"
+        ],
+        [
+          "発火点",
+          "口火なしで燃え始める温度"
+        ],
+        [
+          "沸点",
+          "液体が沸騰する温度"
+        ]
+      ]
     }
   ]
 }

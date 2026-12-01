@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。点検を実施した日を市町村長等へ報告した年月日です。",
+      "say": "正解は5番。記載事項にないのは、点検日を市町村長等に報告した年月日です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "市町村長等へ点検実施日を報告した年月日は、この記録の法定記載事項ではありません。",
+      "say": "5番は、市町村長等に報告した日を記録するという記述です。定期点検の記録は、どの施設を、誰が、いつ、どのように点検したかを後で確認するものです。点検をした年月日は必要ですが、その実施日を役所に報告した日は記載事項にありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。点検した製造所等の名称は、点検記録に記載する事項です。",
+      "say": "1番の製造所等の名称を記載すると、どの施設を点検したか分かります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。点検の方法と結果は、実施内容を明らかにする記載事項です。",
+      "say": "2番の点検の方法と結果を残すと、何を調べ、異常があったか確認できます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。点検年月日は、点検記録に必要な事項です。",
+      "say": "3番の点検年月日は、いつ設備を点検したかを記録する項目です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。点検者または立会者の氏名は、点検の実施体制を示す記載事項です。",
+      "say": "4番の点検した人や立ち会った取扱者の氏名は、誰が点検に関わったかを示します。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "定期点検の記録では、点検を実施した日を市町村長等へ報告した年月日が判断の要点です。",
+      "say": "点検をした日と、点検日を報告した日は区別し、記録には実際の点検を記します。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -210,16 +210,44 @@
       "verdict": "incorrect",
       "judgement_span": "点検を行った危険物取扱者若しくは危険物施設保安員又は点検に立ち会った危険物取扱者の氏名",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "点検を実施した日を市町村長等へ報告した年月日",
-      "error_span": "点検を実施した日を市町村長等へ報告した年月日",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "定期点検の記録",
+      "rows": [
+        [
+          "施設",
+          "点検した施設の名称"
+        ],
+        [
+          "実施",
+          "点検日・方法・結果"
+        ],
+        [
+          "担当",
+          "点検者または立会者の氏名"
+        ]
+      ]
     }
   ]
 }
