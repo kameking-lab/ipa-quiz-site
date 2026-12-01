@@ -15,6 +15,9 @@ from pathlib import Path
 import re
 import subprocess
 
+BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
+OFFICIAL = {'am1': {1: 'ア', 11: 'イ', 21: 'ウ', 2: 'イ', 12: 'ウ', 22: 'ウ', 3: 'ウ', 13: 'イ', 23: 'イ', 4: 'ウ', 14: 'イ', 24: 'エ', 5: 'イ', 15: 'ウ', 25: 'イ', 6: 'ウ', 16: 'ア', 26: 'ウ', 7: 'ウ', 17: 'イ', 27: 'イ', 8: 'ウ', 18: 'イ', 28: 'エ', 9: 'イ', 19: 'エ', 29: 'ウ', 10: 'ア', 20: 'イ', 30: 'イ'}, 'am2': {1: 'イ', 11: 'イ', 21: 'エ', 2: 'ウ', 12: 'イ', 22: 'イ', 3: 'ウ', 13: 'ウ', 23: 'エ', 4: 'エ', 14: 'エ', 24: 'エ', 5: 'イ', 15: 'エ', 25: 'ウ', 6: 'ウ', 16: 'ア', 7: 'ウ', 17: 'ウ', 8: 'エ', 18: 'ア', 9: 'イ', 19: 'ア', 10: 'エ', 20: 'エ'}}
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -64,6 +67,7 @@ def main():
     roles = set('title figure_notice prompt condition figure_overview choice ask reveal reason summary recap opening_note cta'.split())
     codes = set('format label number_unit formula figure oral_reference oral_syntax'.split())
     raw_symbols = re.compile(r'[⇒⇐⇔→←↑↓≦≧≤≥≠≈≒①-⑳ΩΩµμ₀-₉⁰-⁹α-ωΑ-Ω<>＝=＋+×÷−*/|~～∧∨¬]|[\[\]{}()]|[,:;]')
+    held = {q['question_id']: q for q in manifest['held']}
     results = []
     for qid in expected['questionIds']:
         failures, warnings = [], []
@@ -80,6 +84,7 @@ def main():
         path = unit / 'reading' / (qid + '.json')
         try:
             d = json.loads(path.read_text())
+            is_held = qid in held
             q = source[qid]
             for key in ['question_id', 'source_revision', 'source', 'original', 'ask', 'segments', 'explanations']:
                 require(bool(d.get(key)), 'required_fields', 'required: ' + key)
@@ -132,9 +137,19 @@ def main():
                             s['say'].startswith(label + '。') and len(s['say']) > 2 for s in choices),
                         'source_refs_prompt_and_all_choices', 'missing choice reading: ' + label)
             reveal = d['segments'][reveals[0]]
-            require(d['original']['answer_official_label'] == q['answer'] and reveal['choice_label'] == q['answer'],
-                    'data_answer_label_match', 'data answer/reveal mismatch: data=' + q['answer'] + ', reveal=' + str(reveal['choice_label']))
+            question_number = int(qid.rsplit('-q', 1)[1])
             official = manifest['official_answer_labels'][qid]
+            require(official == OFFICIAL[q['session']][question_number],
+                    'official_answer_label_match', 'answer differs from IPA official PDF')
+            data_match = d['original']['answer_official_label'] == q['answer'] == reveal['choice_label']
+            if is_held:
+                checks['data_answer_label_match'] = False
+                require(q['answer'] == held[qid]['data_label'] and official == held[qid]['official_label'] and
+                        q['answer'] != official and bool(held[qid]['reason']),
+                        'hold_record', 'hold reason or answer labels are inconsistent')
+            else:
+                require(data_match, 'data_answer_label_match',
+                        'data answer/reveal mismatch')
             require(reveal['choice_label'] == official and reveal['say'].startswith('正解は' + official + '。') and
                     reveal['source_ref'] == 'choices[' + official + ']',
                     'official_answer_label_match', 'official answer/reveal mismatch')
@@ -169,19 +184,66 @@ def main():
                 require(bool(d.get('figures')), 'segment_order_and_figures', 'source image not handled')
             if d.get('answer_discrepancy'):
                 warnings.append('原文データはエ、公式解答はウ。originalを保持し公式解答を発話。当該問の合成はデータ不一致の解消まで保留。')
+
+            original_doc = json.loads(show(BASELINE, path.relative_to(unit.parent.parent).as_posix()))
+            editable = {'reveal', 'reason', 'summary'}
+
+            def protected(doc):
+                return {key: (
+                    [dict(seg, say=None) if seg['role'] in editable else seg for seg in value]
+                    if key == 'segments' else value
+                ) for key, value in doc.items()
+                    if key not in {'explanations', 'visuals', 'imageUrls', 'original_pages'}}
+
+            if is_held:
+                require(d == original_doc, 'hold_record', 'a held script was changed')
+            else:
+                require(protected(d) == protected(original_doc),
+                        'pre_answer_preserving', 'pre-answer narration, original, or segment metadata changed')
+                require(all(a['say'] != b['say'] for a, b in zip(d['segments'], original_doc['segments'])
+                            if a['role'] in editable), 'post_answer_rewrite', 'post-answer segment was not revised')
+            if len(d['ask']['text']) > 60:
+                warnings.append('元の問い直しが60字を超えるため、読み上げを保持。')
+            require(d.get('imageUrls', []) == (q.get('imageUrls') or []),
+                    'figure_asset', 'figure URLs differ from data')
+            for url in d.get('imageUrls', []):
+                require((unit.parent.parent / 'public' / url.lstrip('/')).is_file(),
+                        'figure_asset', 'source image unavailable: ' + url)
+            if q['session'] == 'am1' and question_number == 15:
+                require(any(p['kind'] == 'figure' and (unit / p['path']).is_file()
+                            for p in d.get('original_pages', [])), 'figure_asset', 'official diagram missing')
+            eligible = {seg['id'] for seg in d['segments'] if seg['role'] in {'reason', 'summary', 'recap'}}
+            used = set()
+            visuals = d.get('visuals', [])
+            for v in visuals:
+                refs = v['after_segment'] if isinstance(v['after_segment'], list) else [v['after_segment']]
+                require(bool(refs) and set(refs) <= eligible and not used.intersection(refs),
+                        'visual_refs', 'invalid or overlapping slide targets')
+                used.update(refs)
+                rows = v['rows']
+                require(1 <= len(rows) <= 4 and all(len(row) >= 2 and all(row) for row in rows),
+                        'visual_rows', 'visual requires 1 to 4 short rows')
+                if v['kind'] == 'calc':
+                    require(bool(v.get('pinned_numbers')), 'visual_pins', 'calculation input values missing')
+            needs_pins = {'am1': {1, 3, 4, 5, 6, 7, 18, 20, 29}, 'am2': {22}}
+            if question_number in needs_pins[q['session']]:
+                require(any(v.get('pinned_numbers') for v in visuals),
+                        'visual_pins', 'required pinned inputs absent')
         except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
             checks['required_fields'] = False
             failures.append(type(error).__name__ + ': ' + str(error))
-        results.append(dict(question_id=qid, status='FAIL' if failures else 'PASS', checks=checks,
+        results.append(dict(question_id=qid, status='FAIL' if failures else 'HELD' if qid in held else 'PASS', checks=checks,
                             failures=failures, warnings=warnings,
                             sha256=hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None))
     failed = sum(r['status'] == 'FAIL' for r in results)
     report = dict(unitId=manifest['unitId'], checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                   source_revision=manifest['source_revision'], brief_revision=manifest['brief_revision'],
-                  status='FAIL' if failed or global_failures else 'PASS',
+                  revision_baseline=BASELINE, held=manifest['held'],
+                  status='FAIL' if failed or global_failures else 'PASS_WITH_HELD' if held else 'PASS',
                   scope='台本JSONの機械検査。source_ref網羅は意味の完全一致を保証しない。音声・かなquery・ASR・映像・別モデル査読は未実施。',
                   summary=dict(expected_questions=len(expected['questionIds']), checked_questions=len(results),
-                               passed_questions=len(results)-failed, failed_questions=failed,
+                               passed_questions=sum(r['status'] == 'PASS' for r in results), failed_questions=failed,
+                               held_questions=sum(r['status'] == 'HELD' for r in results),
                                excluded_questions=len(excluded), global_failures=len(global_failures)),
                   global_failures=global_failures,
                   source_retrieval=manifest['source_retrieval'],

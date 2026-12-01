@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。中断したアイティーサービスを24時間以内に復旧させることです。",
+      "say": "正解はエ。中断したアイティーサービスを、24時間以内に使える状態へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "目標復旧時間は、サービスが中断してから復旧するまでに許容する時間です。中断したサービスを24時間以内に復旧させるエが、そのまま目標を表しています。",
+      "say": "エは、止まったサービスを24時間以内に復旧する、でした。目標復旧時間、アールティーオーは、中断が起きてから、どれだけの時間でサービスを戻すかという目標です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはリリース展開のための中断時間で、障害などによるサービス中断からの目標復旧時間とは異なります。",
+      "say": "アは、新しいソフトを入れるために計画した中断を24時間以内にする、でした。予定した作業のために停止できる時間の条件です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イはインシデント解決後の原因となった問題の解決期限です。",
+      "say": "イは、いったんサービスを戻した後、原因となった問題を24時間以内に解決する、でした。目標復旧時間で見るのは、まずサービスを使えるようにするまでです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、障害発生時点からどこまでさかのぼったデータに復旧するかを定めています。これは目標復旧時点、アールピーオーの考え方です。復旧作業に何時間かけられるかとは区別します。",
+      "say": "ウは、障害の24時間前以降のデータに戻す、でした。復元したデータが何時点かを決める、目標復旧時点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アールティーオーは復旧するまでの時間、アールピーオーはどの時点のデータまで戻すかです。",
+      "say": "復旧時間は再開までの長さ、復旧時点は復元できるデータの新しさを示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "インシデントの解決後、その原因となった問題を24時間以内に解決させる。",
       "error_span": "インシデントの解決後、その原因となった問題を24時間以内に解決させる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -252,6 +252,29 @@
     {
       "claim": "主催団体の公式正答",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_ans.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "「24時間」の意味を区別する",
+      "rows": [
+        [
+          "RTO｜目標復旧時間",
+          "中断から24時間以内にサービスを再開"
+        ],
+        [
+          "RPO｜目標復旧時点",
+          "障害の24時間前以降のデータに復元"
+        ]
+      ],
+      "caption": "サービスをいつ戻すか、データを何時点に戻すか"
     }
   ]
 }
