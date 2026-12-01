@@ -1,0 +1,204 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=9",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "変電所に用いられる機器に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "遮断器は，機器などの故障時に回路を遮断するために設置されるが，平常時は回路の開閉操作に用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "分路リアクトルは，送電系統の進相無効電力による電圧上昇を抑制するために用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "断路器は，無負荷時に，回路を切り離したり系統の接続変更をするために用いられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "接地開閉器は，送電系統の残留電荷や誘導電圧を解消するため，遮断器や断路器の開放操作前に閉路する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "変電所に用いられる機器に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。変電所の開閉機器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変電所に用いられる機器に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。遮断器は、機器などの故障時に回路を遮断するために設置されるが、平常時は回路の開閉操作に用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分路リアクトルは、送電系統の進相無効電力による電圧上昇を抑制するために用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。断路器は、無負荷時に、回路を切り離したり系統の接続変更をするために用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。接地開閉器は、送電系統の残留電荷や誘導電圧を解消するため、遮断器や断路器の開放操作前に閉路する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変電所に用いられる機器に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。接地開閉器は、送電系統の残留電荷や誘導電圧を解消するため、遮断器や断路器の開放操作前に閉路する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "接地開閉器は遮断器、断路器で切り離してから閉じる。開放前に閉じると地絡させる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。遮断器は負荷電流を開閉し、事故電流も遮断する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。分路リアクトルは遅れ無効電力を吸収し、軽負荷時の電圧上昇を抑える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。断路器は電流を遮断する機器ではなく、無負荷状態で回路を分離する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "開放前に閉じると地絡させる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "遮断器は，機器などの故障時に回路を遮断するために設置されるが，平常時は回路の開閉操作に用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "分路リアクトルは，送電系統の進相無効電力による電圧上昇を抑制するために用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "断路器は，無負荷時に，回路を切り離したり系統の接続変更をするために用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "接地開閉器は，送電系統の残留電荷や誘導電圧を解消するため，遮断器や断路器の開放操作前に閉路する。",
+      "error_span": "接地開閉器は，送電系統の残留電荷や誘導電圧を解消するため，遮断器や断路器の開放操作前に閉路する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=10",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44"
+  },
+  "original": {
+    "prompt": "送電系統の保護に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "保護継電器は，故障区間を高速かつ正確に検出し，動作が確実に行われることが要求される。"
+      },
+      {
+        "label_official": "2",
+        "text": "後備保護継電器は，主保護継電器が動作しない場合に備えた保護継電器である。"
+      },
+      {
+        "label_official": "3",
+        "text": "回線選択継電方式は，平行2 回線送電線の場合，1 回線のみに故障が発生したとき，健全回線と故障回線の電流又は電力潮流の差により，故障回線を選択遮断する\nものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "距離継電方式は，事故時の電圧と位相により故障点までの線路インピーダンスを測定し，その値が保護範囲内のインピーダンスよりも大きい場合は事故と判断する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "送電系統の保護に関する記述として、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。送電線保護。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "送電系統の保護に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。保護継電器は、故障区間を高速かつ正確に検出し、動作が確実に行われることが要求される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。後備保護継電器は、主保護継電器が動作しない場合に備えた保護継電器である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。回線選択継電方式は、平行2回線送電線の場合、1回線のみに故障が発生したとき、健全回線と故障回線の電流又は電力潮流の差により、故障回線を選択遮断するものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。距離継電方式は、事故時の電圧と位相により故障点までの線路インピーダンスを測定し、その値が保護範囲内のインピーダンスよりも大きい場合は事故と判断する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "送電系統の保護に関する記述として、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。距離継電方式は、事故時の電圧と位相により故障点までの線路インピーダンスを測定し、その値が保護範囲内のインピーダンスよりも大きい場合は事故と判断する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "距離継電器は電圧と電流から見掛けインピーダンスを求め、整定値より小さいときに保護範囲内と判断する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。保護装置には故障区間の選択性、高速性、確実性が要求される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。主保護や遮断器が動作しない場合に後備保護が故障を除去する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。平行回線の電流や電力の差を利用して事故回線を選択する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "距離継電器は電圧と電流から見掛けインピーダンスを求め、整定値より小さいときに保護範囲内と判断する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "保護継電器は，故障区間を高速かつ正確に検出し，動作が確実に行われることが要求される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "後備保護継電器は，主保護継電器が動作しない場合に備えた保護継電器である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "回線選択継電方式は，平行2 回線送電線の場合，1 回線のみに故障が発生したとき，健全回線と故障回線の電流又は電力潮流の差により，故障回線を選択遮断する\nものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "距離継電方式は，事故時の電圧と位相により故障点までの線路インピーダンスを測定し，その値が保護範囲内のインピーダンスよりも大きい場合は事故と判断する。",
+      "error_span": "距離継電方式は，事故時の電圧と位相により故障点までの線路インピーダンスを測定し，その値が保護範囲内のインピーダンスよりも大きい場合は事故と判断する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ]
+}
