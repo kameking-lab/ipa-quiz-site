@@ -1,0 +1,246 @@
+{
+  "question_id": "caremanager-2025-annual-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7shikenmondai#page=11",
+    "answer_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7seitoubangou1-25",
+    "law_reference_date": "2025-10-12"
+  },
+  "original": {
+    "prompt": "要介護認定の有効期間について正しいものはどれか。3つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "新規認定の場合には，6月間が原則である。"
+      },
+      {
+        "label_official": "2",
+        "text": "更新認定の場合には，3月間の設定が可能である。"
+      },
+      {
+        "label_official": "3",
+        "text": "更新認定の場合には，36月間の設定が可能である。"
+      },
+      {
+        "label_official": "4",
+        "text": "要介護状態区分の変更の認定の場合には，12月間が原則である。"
+      },
+      {
+        "label_official": "5",
+        "text": "要介護状態区分の変更の認定の場合には，48月間の設定が可能である。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "2",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "要介護認定の有効期間について、正しいものを三つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。要介護認定の有効期間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "要介護認定の有効期間について正しいものはどれか。3つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。新規認定の場合には、6月間が原則である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。更新認定の場合には、3月間の設定が可能である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。更新認定の場合には、36月間の設定が可能である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。要介護状態区分の変更の認定の場合には、12月間が原則である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。要介護状態区分の変更の認定の場合には、48月間の設定が可能である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "要介護認定の有効期間について、正しいものを三つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[1]",
+        "choices[2]",
+        "choices[3]"
+      ],
+      "say": "正解は1番、2番、3番です。1番。新規認定の場合には、6月間が原則であるという記述です。2番。更新認定の場合には、3月間の設定が可能であるという記述です。3番。更新認定の場合には、36月間の設定が可能であるという記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "新規の要介護認定の有効期間は原則6月間であり、認定審査会の意見に基づき市町村が特に必要と認める場合は3月間から12月間の範囲で定めることができる、介護保険法施行規則第38条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "更新認定の有効期間は原則12月間であるが、市町村が認定審査会の意見に基づき特に必要と認める場合は、3月間から設定することができる、施行規則第41条第2項による第38条の読替え準用。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "更新認定の有効期間は3月間から36月間の範囲で設定でき、更新前と同一の要介護状態区分と判定された場合には48月間まで設定できる、施行規則第41条第2項。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "要介護状態区分の変更の認定の有効期間は、新規認定と同様に原則6月間、3月間から12月間の範囲で設定可能、であり、12月間が原則ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "48月間の設定が認められるのは、更新認定で直前と同一の要介護状態区分と判定された場合に限られる。区分変更の認定の有効期間の上限は12月間です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "認定の有効期間は、新規か更新か、また更新前と状態区分が同じかを確認して判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "新規認定の場合には，6月間が原則である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "更新認定の場合には，3月間の設定が可能である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "更新認定の場合には，36月間の設定が可能である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "要介護状態区分の変更の認定の場合には，12月間が原則である。",
+      "error_span": "要介護状態区分の変更の認定の場合には，12月間が原則である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "要介護状態区分の変更の認定の場合には，48月間の設定が可能である。",
+      "error_span": "要介護状態区分の変更の認定の場合には，48月間の設定が可能である。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の判断に用いた法令・公的資料",
+      "source": "https://laws.e-gov.go.jp/law/411M50000100036"
+    }
+  ]
+}

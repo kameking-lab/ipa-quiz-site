@@ -1,0 +1,242 @@
+{
+  "question_id": "caremanager-2025-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7shikenmondai#page=3",
+    "answer_url": "https://www.fukushi.metro.tokyo.lg.jp/documents/d/fukushi/r7seitoubangou1-25",
+    "law_reference_date": "2025-10-12"
+  },
+  "original": {
+    "prompt": "日本の社会保険制度について適切なものはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "営利企業が保険者となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "公的扶助と比較して，救貧的機能が強い。"
+      },
+      {
+        "label_official": "3",
+        "text": "制度への加入手続をとらない者や保険料を納付しない者は，給付を受けられないことがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "税方式と比較して，給付と負担の関係が明確である。"
+      },
+      {
+        "label_official": "5",
+        "text": "介護保険は，職域保険に位置付けられる。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "日本の社会保険制度について、適切なものを二つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。日本の社会保険制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の社会保険制度について適切なものはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。営利企業が保険者となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。公的扶助と比較して、救貧的機能が強い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。制度への加入手続をとらない者や保険料を納付しない者は、給付を受けられないことがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。税方式と比較して、給付と負担の関係が明確である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。介護保険は、職域保険に位置付けられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の社会保険制度について、適切なものを二つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": [
+        "choices[3]",
+        "choices[4]"
+      ],
+      "say": "正解は3番、4番です。3番。制度への加入手続をとらない者や保険料を納付しない者は、給付を受けられないことがあるという記述です。4番。税方式と比較して、給付と負担の関係が明確であるという記述です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "社会保険は被保険者としての加入と保険料の拠出を前提とする仕組みであり、手続をとらない者や保険料を滞納した者には、給付の制限などの措置がとられることがあります。介護保険にも保険料滞納者に対する給付制限の規定があります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "社会保険では、保険料を負担した被保険者が、その見返りとして給付を受ける権利を持つ。財源が一般税で使途との対応が見えにくい税方式に比べ、拠出と給付の対応関係、給付と負担の関係、がわかりやすい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "日本の社会保険の保険者は、国、市町村などの地方公共団体、健康保険組合、共済組合などの公法人であり、営利企業が保険者となることはありません。介護保険の保険者も市町村及び特別区である、介護保険法第3条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "すでに生活に困窮した人を事後的に救済する救貧的機能が強いのは、生活保護などの公的扶助です。社会保険は、病気や要介護などのリスクに事前に備えて困窮を防ぐ防貧的機能が中心です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "職域保険は、健康保険のように職業や勤務先を単位とする保険です。介護保険は、市町村の区域内に住所を有する者を被保険者とし、市町村が保険者となる地域保険に位置付けられる、介護保険法第3条、第9条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "社会保険では、保険料による負担と、要件を満たしたときの給付が結び付いています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "営利企業が保険者となる。",
+      "error_span": "営利企業が保険者となる。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "公的扶助と比較して，救貧的機能が強い。",
+      "error_span": "公的扶助と比較して，救貧的機能が強い。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "制度への加入手続をとらない者や保険料を納付しない者は，給付を受けられないことがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "税方式と比較して，給付と負担の関係が明確である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "介護保険は，職域保険に位置付けられる。",
+      "error_span": "介護保険は，職域保険に位置付けられる。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "この問の判断に用いた法令・公的資料",
+      "source": "https://laws.e-gov.go.jp/law/409AC0000000123"
+    }
+  ]
+}
