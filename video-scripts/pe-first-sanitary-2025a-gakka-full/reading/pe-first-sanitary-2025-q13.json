@@ -137,7 +137,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。各個通気管の管径は、それが接続される排水管の管径の三分の一より小さくしてはならない。",
+      "say": "正解は三番。各個通気管の太さは、排水管の三分の一以上では足りません。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "正答3番。",
+      "say": "三番は、各個通気管が排水管の三分の一以上ならよいという文でした。各個通気管は、流しなどの器具ごとに空気を通して、管の圧力を保つものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "各個通気管の管径は接続する排水管の管径の2分の1以上を基本とします。",
+      "say": "つなぐ排水管の管径の二分の一以上が基本です。三分の一とした数字が小さすぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。排水立て管の上端を延長した伸頂通気管は、大気開放で管内圧力を緩和する。",
+      "say": "一番の伸頂通気管は、縦の排水管の上端を延ばした管です。外の空気へ開き、管内の圧力が上がったり下がったりするのを和らげます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。オフセット付近では流れや圧力が乱れるため、通気措置と横枝管接続位置への配慮が必要となります。",
+      "say": "二番は、縦管が横へずれる部分の近くに枝管をつながないという文です。流れと圧力が変わりやすい所だからです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。掃除口の標準的な設置間隔は、管径100ミリメートル以下で15メートル以内、それを超える場合は30メートル以内。",
+      "say": "四番は掃除口の間隔です。管径が百ミリ以下なら十五メートル以内、それより太ければ三十メートル以内です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -205,7 +205,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。ループ通気管の長さは、排水横枝管との接続部から通気立て管との接続部までで扱う。",
+      "say": "五番はループ通気管の長さです。横の排水枝管との接続から、通気の縦管との接続までを考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "3分の1という割合が誤りです。",
+      "say": "器具ごとの通気管は、つなぐ排水管の太さを確認し、その二分の一以上とします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -245,8 +245,8 @@
     {
       "choice_label": "③",
       "verdict": "correct",
-      "judgement_span": "各個通気管の管径は，それが接続される排水管の管径の1/3より小さくしてはならない。",
-      "error_span": null,
+      "judgement_span": "1/3より小さくしてはならない",
+      "error_span": "1/3",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -297,6 +297,32 @@
       "literal": "1/3",
       "meaning": "原文の単位・式・型式",
       "reading": "三分の一"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "通気と清掃のための寸法",
+      "caption": "各個通気管は排水管の1/2以上",
+      "rows": [
+        [
+          "各個通気管",
+          "排水管径の1/2以上"
+        ],
+        [
+          "掃除口・管径100 mm以下",
+          "15 m以内ごと"
+        ],
+        [
+          "掃除口・管径100 mmを超える",
+          "30 m以内ごと"
+        ]
+      ]
     }
   ]
 }

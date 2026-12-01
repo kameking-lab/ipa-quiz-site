@@ -139,7 +139,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。97.8パーセントです。",
+      "say": "正解は四番。二種類の汚泥を混ぜた後の含水率は、九十七点八パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "この問では二種類の汚泥の密度を同程度とみなします。",
+      "say": "四番の九十七点八パーセントを求めます。条件は、含水率九十六パーセントの汚泥が十立方メートル、九十九パーセントが十五立方メートルです。湿量基準は、水と固形分を含む全体に対して水の重さを比べます。この問では二種類の密度が同程度とみなせるので、体積の比で重みを付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "体積10に0.96を掛け、体積15に0.99を掛けて足すと、水分に相当する量は24.45です。",
+      "say": "水分に相当する量は、十に〇点九六を掛けた九点六と、十五に〇点九九を掛けた十四点八五です。足して二十四点四五。全体は二十五なので、割って百を掛けると九十七点八パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "混合体積25で割ると、湿量基準で97.8パーセントとなります。",
+      "say": "含水率の単純な平均ではなく、汚泥ごとの量を重みにして、水分の割合を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -202,7 +202,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "97.5％",
-      "error_span": "97.5％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -228,6 +228,36 @@
       "literal": "％",
       "meaning": "原文の記号または技術表記",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "混合後の汚泥の含水率",
+      "caption": "密度は同程度とみなし量で重み付け",
+      "pinned_numbers": [
+        "汚泥A 10 m³・96%",
+        "汚泥B 15 m³・99%"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "水分に相当する量",
+          "10 × 0.96 ＋ 15 × 0.99 ＝ 24.45"
+        ],
+        [
+          "混合量",
+          "10 ＋ 15 ＝ 25 m³"
+        ],
+        [
+          "含水率",
+          "24.45 ÷ 25 × 100 ＝ 97.8%"
+        ]
+      ]
     }
   ]
 }

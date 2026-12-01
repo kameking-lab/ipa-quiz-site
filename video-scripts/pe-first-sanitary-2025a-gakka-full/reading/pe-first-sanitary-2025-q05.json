@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。内部結露の防止には、壁体内に水蒸気が侵入しないようにすることが第一であり、壁体内に防湿層を入れる場合です。",
+      "say": "正解は二番。冬の結露を防ぐ防湿層を、断熱材の室外側に置くという説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "正答2番。",
+      "say": "二番は、防湿層を断熱材の外側へ置くという文でした。防湿層は水蒸気を通しにくい層です。冬は暖かい室内側に置き、水蒸気が壁に入る前に止めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。暖かい室から移動した水蒸気が、非暖房室の低温表面で露点に達すると結露する。",
+      "say": "一番は、暖かい部屋から湿った空気が暖房のない部屋へ移る例です。冷たい外壁の表面まで来ると、水滴になる温度に達します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。断熱層の室外側に通気層を設けると、壁体内の水蒸気を排出しやすい。",
+      "say": "三番は、外側に通気層を設けるという文でした。壁に入った水蒸気を室外へ逃がしやすくする層です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。高温多湿の空気が低温部に入って冷やされると、相対湿度が上がり結露し得る。",
+      "say": "四番は、高温多湿の空気が冷たい所で結露する例です。同じ水分を含む空気でも、冷えると水分を気体のまま保てなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。発湿抑制、換気、表面温度向上は、露点温度と表面温度の関係を改善する。",
+      "say": "五番は、水蒸気の発生を抑え、換気し、表面温度を上げる対策です。水滴が生じ始める温度を下げたり、表面をそれより高くしたりします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "冬季の内部結露対策では防湿層を断熱材の暖かい室内側に設け、水蒸気が低温部へ入る前に抑える。",
+      "say": "冬の内部結露を防ぐには、室内の水蒸気が壁の冷たい部分に達する前に抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,8 +218,8 @@
     {
       "choice_label": "②",
       "verdict": "correct",
-      "judgement_span": "内部結露の防止には，壁体内に水蒸気が侵入しないようにすることが第一であり，壁体内に防湿層を入れる場合，温度の高い断熱材の室外側に配置しなければならない。",
-      "error_span": null,
+      "judgement_span": "室外側に配置しなければならない",
+      "error_span": "室外側",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -253,6 +253,27 @@
       "literal": "②",
       "meaning": "原文の記号または技術表記",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "冬の壁の内部結露を防ぐ",
+      "caption": "室内の水蒸気を冷たい層まで通しにくくする",
+      "rows": [
+        [
+          "断熱材の室内側",
+          "防湿層を置く"
+        ],
+        [
+          "断熱層の室外側",
+          "通気層で湿気を排出"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。容積率、パーセントです。",
+      "say": "正解は五番。建物の容積率は、浄化槽の処理対象人員の算定単位ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "正答5番。",
+      "say": "五番は容積率です。容積率は、敷地に対する建物の延べ床面積の割合です。建物をどれだけ使うかを直接表す算定単位ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。1番の総便器数は、用途に応じて処理対象人員の算定に用いられる設備数の指標です。",
+      "say": "一番の便器数は、便所の利用に関わる設備の数です。用途によって処理対象人員の目安になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。2番の定員は、利用人数に対応する用途の処理対象人員の算定単位として用いる。",
+      "say": "二番の定員や三番のベッド数は、その建物を何人が利用するかを見積もるために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。4番の駐車ます数は、自動車関連施設などの用途で処理対象人員の算定に用いる。",
+      "say": "四番の駐車ます数は、車を止める区画の数です。自動車関連の施設などでは、この数で利用の規模を見積もります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "処理対象人員は用途に応じて便器数、定員、ベッド数、駐車ます数等から算定し、容積率は算定単位ではない。",
+      "say": "浄化槽が何人分を処理するかは、建物の用途に応じて、利用の規模を示す単位で見積もります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "choice_label": "⑤",
       "verdict": "correct",
       "judgement_span": "容積率(%)",
-      "error_span": null,
+      "error_span": "容積率",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     }
@@ -279,6 +279,33 @@
       "literal": "④",
       "meaning": "原文の記号または技術表記",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "浄化槽の処理対象人員を算定",
+      "caption": "算定単位は建物の用途による",
+      "rows": [
+        [
+          "利用人数の目安",
+          "定員、ベッド数"
+        ],
+        [
+          "設備から見積もる例",
+          "便器数、駐車ます数"
+        ],
+        [
+          "対象外",
+          "容積率"
+        ]
+      ]
     }
   ]
 }

@@ -137,7 +137,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。波長380ナノメートル以下の範囲を赤外放射と呼ぶです。",
+      "say": "正解は一番。三百八十ナノメートル以下を赤外放射と呼ぶ説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "正答1番。",
+      "say": "一番は、三百八十ナノメートル以下を赤外線としました。ナノメートルは波の長さを表す単位です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "380ナノメートル以下は紫外域であり、赤外域ではない。",
+      "say": "三百八十ナノメートル付近は見える光の短い側の境目です。それより短い側は紫外線です。赤外線は見える光より長い側です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。雲から地表への下向き長波放射が増すので、晴天時より正味の夜間放射は減る。",
+      "say": "二番は、雲がある夜には地面から失われる熱が減るという文でした。雲から地面へ放射される熱が増え、差し引いて逃げる量が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。壁内部では熱伝導、壁面と周囲との間では対流と放射が熱移動を担う。",
+      "say": "三番は、壁の中では熱伝導、壁の表面では対流と放射で熱が移るという文です。場所によって熱が移る仕組みが違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。ステファン、ボルツマン則は黒体の全放射発散度をシグマ掛けるティーの四乗とします。",
+      "say": "四番は、黒体が放出する放射の量は絶対温度の四乗に比例するという文です。絶対温度を二倍にすると、全体の放射は十六倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。一般的な建材の長波放射率は約0.9で、同じ波長条件の吸収率と対応する。",
+      "say": "五番は、多くの建材の放射率が〇点九程度という文でした。放射率は、同じ温度の黒体と比べて放射しやすい割合です。同じ波長での吸収しやすさとも関係します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -217,7 +217,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "黒体放射の全放射量は絶対温度の4乗に比例する。",
+      "say": "波長が見える光より短い側が紫外線で、長い側が赤外線です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -230,8 +230,8 @@
     {
       "choice_label": "①",
       "verdict": "correct",
-      "judgement_span": "波長380nm以下の範囲を赤外放射と呼ぶ。",
-      "error_span": null,
+      "judgement_span": "赤外放射",
+      "error_span": "赤外放射",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -293,6 +293,27 @@
       "literal": "σT⁴",
       "meaning": "原文の単位・式・型式",
       "reading": "シグマ掛けるティーの四乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "光の波長と放射の種類",
+      "caption": "380 nm以下は紫外側",
+      "rows": [
+        [
+          "短い波長側",
+          "紫外放射"
+        ],
+        [
+          "長い波長側",
+          "赤外放射"
+        ]
+      ]
     }
   ]
 }

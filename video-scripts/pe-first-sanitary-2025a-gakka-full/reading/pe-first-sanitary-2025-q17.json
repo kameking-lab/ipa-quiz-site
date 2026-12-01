@@ -209,7 +209,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。36平方メートルです。",
+      "say": "正解は三番。材料の放散面積は、約三十六平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "換気量は室容積60に換気回数0.5を掛けて、一時間当たり30立方メートルです。",
+      "say": "三番の三十六平方メートルを求めます。条件は、室が六十立方メートル。換気回数は一時間当たり〇点五回です。体積に回数を掛け、換気量は一時間に三十立方メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -231,7 +231,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "室内外の濃度差は24マイクログラム毎立方メートルなので、放散量は一時間当たり720マイクログラムです。",
+      "say": "室内は一立方メートル当たり三十マイクログラム、外は六なので、差は二十四です。換気で一時間に三十立方メートル入れ替えるので、差し引き一時間当たり七百二十マイクログラムが出ていきます。材料から出る量も同じです。面積当たりの放散速度二十で割ると、三十六平方メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -243,7 +243,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "面積当たりの放散速度20で割ると36平方メートルです。",
+      "say": "室内濃度が変わらないなら、換気で取り除く正味の量が、材料から出る量と釣り合います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -265,7 +265,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "27 m²",
-      "error_span": "27 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -319,6 +319,42 @@
       "literal": "2 m²",
       "meaning": "原文の記号または技術表記",
       "reading": "2平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "材料の放散面積を求める",
+      "caption": "定常時は放散と換気による除去がつり合う",
+      "pinned_numbers": [
+        "室容積 60 m³",
+        "換気0.5回/h",
+        "室内30・外6 µg/m³",
+        "放散20 µg/(m²·h)"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "換気量",
+          "60 × 0.5 ＝ 30 m³/h"
+        ],
+        [
+          "濃度差",
+          "30 − 6 ＝ 24 µg/m³"
+        ],
+        [
+          "放散量",
+          "30 × 24 ＝ 720 µg/h"
+        ],
+        [
+          "面積",
+          "720 ÷ 20 ＝ 36 m²"
+        ]
+      ]
     }
   ]
 }

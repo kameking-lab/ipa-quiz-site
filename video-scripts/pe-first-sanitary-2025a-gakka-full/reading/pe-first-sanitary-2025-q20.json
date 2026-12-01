@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。便所と連結してし尿及びこれと併せて雨水を処理する。",
+      "say": "正解は一番。し尿と合わせて雨水を処理するという説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "浄化槽が処理するのは、し尿及びこれと併せて処理する生活雑排水です。",
+      "say": "一番は、浄化槽で便所からのし尿と雨水を一緒に処理するという文でした。し尿と組み合わせるのは、台所や風呂などの生活雑排水です。雨水を混ぜると流入する量が増え、処理に影響します。三番にある工場廃水のような特殊な排水も流しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "みなし浄化槽を除くという設問の条件でも、雨水を合わせて処理するという記述は当てはまりません。",
+      "say": "浄化槽に流すのは、便所からの汚水と家庭の生活雑排水で、雨水は別に扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,8 +168,8 @@
     {
       "choice_label": "①",
       "verdict": "correct",
-      "judgement_span": "便所と連結してし尿及びこれと併せて雨水を処理する。",
-      "error_span": null,
+      "judgement_span": "雨水を処理する",
+      "error_span": "雨水",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -184,9 +184,9 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "工場廃水等の特殊な排水を流入させない。",
-      "error_span": "工場廃水等の特殊な排水を流入させない。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "工場廃水等の特殊な排水",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -217,6 +217,24 @@
     {
       "claim": "浄化槽の定義はし尿と生活雑排水を処理する設備。",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000043#Mp-At_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "浄化槽に入る水",
+      "caption": "雨水でなく生活雑排水を処理",
+      "rows": [
+        [
+          "対象",
+          "し尿、台所や風呂などの生活雑排水"
+        ],
+        [
+          "対象外",
+          "雨水、工場廃水など"
+        ]
+      ]
     }
   ]
 }

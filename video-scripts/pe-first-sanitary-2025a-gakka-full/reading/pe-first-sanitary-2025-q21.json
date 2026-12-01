@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。全シアンです。",
+      "say": "正解は二番。全シアンは、一年の平均ではなく最高値で判断します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "人の健康保護に関する水質環境基準は原則として年間平均値で評価します。",
+      "say": "二番は全シアンです。水質の健康に関する基準は、原則として一年間の平均で判定します。全シアンでは、高い測定値が平均に埋もれないよう、最高値を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。4番の総水銀は原則として年平均値を用います。全シアンの最高値による評価と区別する。",
+      "say": "四番の総水銀は、選択肢中で似た形の名前ですが、原則どおり年平均値で評価します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "全シアンについては最高値で評価するため、年平均値ではありません。",
+      "say": "水質環境基準は原則の平均値と例外の最高値のどちらで判定するかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "総水銀",
-      "error_span": "総水銀",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -226,6 +226,27 @@
     {
       "claim": "全シアンの基準値は年間平均値ではなく最高値。",
       "source": "https://www.env.go.jp/kijun/mizu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "水質環境基準の値のまとめ方",
+      "caption": "全シアンは年平均値の例外",
+      "rows": [
+        [
+          "原則の例・総水銀",
+          "年平均値"
+        ],
+        [
+          "全シアン",
+          "最高値"
+        ]
+      ]
     }
   ]
 }

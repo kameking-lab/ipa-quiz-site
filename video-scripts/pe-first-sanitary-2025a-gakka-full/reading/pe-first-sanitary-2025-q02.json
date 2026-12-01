@@ -169,7 +169,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。31ルクスです。",
+      "say": "正解は五番。水平面の点エーの照度は約三十一ルクスです。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "光源の高さ2メートルを60度の余弦0.5で割ると、点エーまでの距離は4メートルです。",
+      "say": "五番の三十一ルクスを求めます。条件は光度が千カンデラ、光源の高さが二メートルで、真下の線から六十度です。六十度の余弦は〇点五なので、高さ二を〇点五で割ると、点エーまでの距離は四メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "光度1000カンデラを距離の二乗の16で割り、さらに余弦0.5を掛けます。",
+      "say": "面に垂直なら、照度は光度千を距離の二乗、十六で割った値です。ただし水平面へ斜めに当たるので、同じ光が広い面積に広がります。さらに余弦の〇点五を掛け、三十一点二五ルクスです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -203,7 +203,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "水平面照度は31.25ルクスと求まり、最も近いのは31ルクスです。",
+      "say": "斜めに光が当たる面の照度は、光源までの距離と光が当たる角度の両方で小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -225,7 +225,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "63 lx",
-      "error_span": "63 lx",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -287,6 +287,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "点Aの水平面照度",
+      "caption": "距離だけでなく入射角も入れる",
+      "pinned_numbers": [
+        "光度 1,000 cd",
+        "高さ 2 m",
+        "鉛直線との角度 60°",
+        "cos 60° ＝ 0.5"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "光源からの距離",
+          "2 ÷ 0.5 ＝ 4 m"
+        ],
+        [
+          "垂直に当たる場合",
+          "1,000 ÷ 4² ＝ 62.5 lx"
+        ],
+        [
+          "水平面",
+          "62.5 × 0.5 ＝ 31.25 lx"
+        ]
+      ]
     }
   ]
 }

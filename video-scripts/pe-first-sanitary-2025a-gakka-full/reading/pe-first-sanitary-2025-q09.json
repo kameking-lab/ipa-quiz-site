@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。一時間当たり1296立方メートルです。",
+      "say": "正解は四番。一時間当たり千二百九十六立方メートルの換気が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "室内外の温度差は15度です。",
+      "say": "四番の換気量を求めます。条件は、機器が六千四百八十ワット。室内三十四度、外気十九度なので、温度差は十五度です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "空気密度1.2に比熱1000ジュール毎キログラム毎ケルビンと温度差15を掛け、顕熱発熱量6480ワットをその値で割ります。",
+      "say": "空気一立方メートルは一点二キログラムです。一キログラムを一度上げる熱が千ジュールなので、空気一立方メートルが十五度上がると、一万八千ジュールを受け取ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "一秒当たり0.36立方メートルです。",
+      "say": "機器は毎秒六千四百八十ジュール出します。一万八千で割ると、毎秒〇点三六立方メートルです。一時間は三千六百秒なので、掛けると千二百九十六立方メートル毎時です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "3600を掛けると一時間当たり1296立方メートルです。",
+      "say": "外から入る空気が室温まで暖まるときに受け取る熱を、機器から出る熱とつり合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "1023 m³/h",
-      "error_span": "1023 m³/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -246,6 +246,43 @@
       "error_span": "1555 m³/h",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "機器から出る熱を換気で運ぶ",
+      "caption": "毎秒の体積を毎時に換算",
+      "pinned_numbers": [
+        "発熱 6,480 W",
+        "室温 34 °C・外気19 °C",
+        "密度 1.2 kg/m³",
+        "比熱 1.0 kJ/(kg·K)"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "温度差",
+          "34 − 19 ＝ 15 K"
+        ],
+        [
+          "空気1 m³が受け取る熱",
+          "1.2 × 1,000 × 15 ＝ 18,000 J/m³"
+        ],
+        [
+          "毎秒の換気量",
+          "6,480 ÷ 18,000 ＝ 0.36 m³/s"
+        ],
+        [
+          "毎時の換気量",
+          "0.36 × 3,600 ＝ 1,296 m³/h"
+        ]
+      ]
     }
   ]
 }

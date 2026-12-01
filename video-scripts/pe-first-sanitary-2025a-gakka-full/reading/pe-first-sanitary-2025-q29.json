@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。廃棄物、資源循環対策の優先順位として、高い方から、再生利用、再使用、熱回収、適正処分の順であるべきとされているです。",
+      "say": "正解は四番。再生利用を、再使用より優先するとした順番が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "正答4番。",
+      "say": "四番は、再生利用を再使用より優先するとしました。再使用は物をそのまま繰り返し使うことです。再生利用は原料などに作り直すことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "原則の優先順位は発生抑制、再使用、再生利用、熱回収、適正処分。",
+      "say": "原則では、まず発生を抑え、次に再使用し、その後に再生利用します。それもできない物では、熱を回収し、最後に適正に処分します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。天然資源消費の抑制と環境負荷の低減は、循環型社会の定義の中心となります。",
+      "say": "一番は、天然の資源の消費と環境への負担を抑える社会の定義です。この順で利用する目的に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。廃棄物等には廃棄物だけでなく、使用済み物品や活動に伴って得られる物品等も含む。",
+      "say": "二番の廃棄物等は、捨てた物のほかに、使用済みの物や活動の途中で得た物なども含む広い言葉です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。廃棄物等のうち有用なものを循環資源として位置付けている。",
+      "say": "三番の循環資源は、その廃棄物等の中で、役に立つ物を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。拡大生産者責任は、使用後の適正な循環利用、処分にも生産者が一定の責任を負う考え方です。",
+      "say": "五番は、製品を作る側が、使い終わった後の利用や処分にも一定の責任を負うという考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "再生利用と再使用の順序が逆です。",
+      "say": "まずごみを出さないようにし、出たものはそのまま使えるか、原料に戻せるかを順に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,8 +245,8 @@
     {
       "choice_label": "④",
       "verdict": "correct",
-      "judgement_span": "廃棄物・資源循環対策の優先順位として，高い方から，再生利用，再使用，熱回収，適正処分の順であるべきとされている。",
-      "error_span": null,
+      "judgement_span": "再生利用，再使用",
+      "error_span": "再生利用，再使用",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -270,6 +270,31 @@
     {
       "claim": "再使用、再生利用、熱回収、処分の順序は循環型社会形成推進基本法第七条による。",
       "source": "https://laws.e-gov.go.jp/law/412AC0000000110#Mp-At_7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "循環型社会での対策の優先順位",
+      "caption": "再使用は再生利用より先",
+      "rows": [
+        [
+          "最初",
+          "発生抑制"
+        ],
+        [
+          "次に",
+          "再使用 → 再生利用"
+        ],
+        [
+          "その後",
+          "熱回収 → 適正処分"
+        ]
+      ]
     }
   ]
 }

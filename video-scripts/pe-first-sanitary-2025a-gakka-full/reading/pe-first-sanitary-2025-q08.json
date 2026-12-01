@@ -185,7 +185,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。58メガジュールです。",
+      "say": "正解は二番。湿り空気が受け取った熱は、約五十八メガジュールです。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "式に加熱前の温度と湿度を入れると、比エンタルピーは乾き空気一キログラム当たり20.072キロジュールです。",
+      "say": "二番の五十八メガジュールを求めます。条件は乾き空気が千キログラム。加熱前は十度、絶対湿度〇点〇〇四。加熱後は四十二度、絶対湿度〇点〇一四です。比エンタルピーは、水蒸気を含む空気のエネルギーを、乾き空気一キログラム当たりで表したものです。初めの条件を式に入れると約二十点〇七です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "加熱後は78.0584キロジュールです。",
+      "say": "後の条件を入れると約七十八点〇六です。差は一キログラム当たり約五十八キロジュールです。乾き空気の千キログラムを掛けると、約五万八千キロジュール。千で割ってメガジュールに直すと、約五十八です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "差の57.9864に乾き空気の質量1000を掛けて、メガジュールに換算すると約58メガジュールです。",
+      "say": "空気が得た熱は、加熱と加湿の前後の一キログラム当たりのエネルギーの差に、空気の質量を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -233,7 +233,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "58 kJ",
-      "error_span": "58 kJ",
+      "error_span": "kJ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -290,6 +290,37 @@
       "literal": "0 kJ",
       "meaning": "原文の記号または技術表記",
       "reading": "0キロジュール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "空気を加熱・加湿したときの熱量",
+      "caption": "比エンタルピーの差に乾き空気の質量を掛ける",
+      "pinned_numbers": [
+        "乾き空気 1,000 kg",
+        "初め 10 °C・0.004 kg/kg",
+        "後 42 °C・0.014 kg/kg"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "加熱前",
+          "10 ＋ (2,500 ＋ 1.8 × 10) × 0.004 ＝ 20.072 kJ/kg"
+        ],
+        [
+          "加熱後",
+          "42 ＋ (2,500 ＋ 1.8 × 42) × 0.014 ≒ 78.058 kJ/kg"
+        ],
+        [
+          "熱量",
+          "(78.058 − 20.072) × 1,000 ≒ 58 MJ"
+        ]
+      ]
     }
   ]
 }

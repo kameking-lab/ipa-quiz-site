@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。ビーイーエムエスは、性能検証、コミッショニング、を助ける手段の1つである。",
+      "say": "正解は二番。設備の運転を記録するビーイーエムエスは、性能検証に使えます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "正答2番。",
+      "say": "二番は、ビーイーエムエスがコミッショニングの手段になるという文です。前者は建物のエネルギーを監視する仕組みで、後者は求められた性能が出ているかを確かめる活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "ビーイーエムエスの計測、監視情報はコミッショニングを支援する。",
+      "say": "温度や設備の運転状況を記録すると、予想より多く電気を使う時間帯などが分かり、性能を検証できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。コージェネレーションは一般に低負荷で効率が低下し、負荷率低下で発電効率が上がるとはいえない。",
+      "say": "一番は、コージェネレーションは負荷が減ると発電効率が上がるという文です。電気と使える熱を一緒に作る設備ですが、低い負荷では発電効率が落ちるのが一般的です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。エアフローウィンドウは窓内空間への通風で窓負荷を処理する方式で、二重外壁による空調省略そのものではない。",
+      "say": "三番は、外壁を二重にして窓辺の空調をなくすと説明しました。エアフローウインドウでは、窓の間に空気を流して窓から入る熱に対処します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。外気冷房時に不要な熱回収をすると冷房効果を妨げ得るため、常に省エネルギーとはいえない。",
+      "say": "四番は、涼しい外気を使った冷房のときも全熱交換で省エネになるという文です。室内の熱を外気に戻すと、冷たい外気をそのまま使う利点を失うことがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。必要換気量の需要制御には通常、室内、還気の二酸化炭素濃度を用います。給気濃度だけでは在室負荷を把握できません。",
+      "say": "五番は、送る空気の二酸化炭素濃度から外気量を決めるという文です。在室人数の影響を知るには、通常、室内や室内から戻る空気を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "全熱交換は外気冷房が有利なときにはバイパスを検討する。",
+      "say": "建物の省エネ性能は、設計通りに動いているかを、運転記録と計測した値から確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,10 +230,10 @@
     {
       "choice_label": "②",
       "verdict": "correct",
-      "judgement_span": "BEMSは，性能検証(コミッショニング)を助ける手段の1つである。",
+      "judgement_span": "性能検証(コミッショニング)を助ける",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
@@ -280,6 +280,27 @@
       "literal": "CO₂",
       "meaning": "原文の単位・式・型式",
       "reading": "二酸化炭素"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "計測記録で建物の性能を確認",
+      "caption": "BEMSが性能検証を支援",
+      "rows": [
+        [
+          "BEMS",
+          "温度、消費電力、設備の動きを記録"
+        ],
+        [
+          "性能検証",
+          "求められた性能が出ているか確認"
+        ]
+      ]
     }
   ]
 }

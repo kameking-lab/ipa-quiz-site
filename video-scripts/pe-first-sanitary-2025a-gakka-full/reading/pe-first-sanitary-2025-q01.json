@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。天空日射の光源は日射の大気による散乱であるため、大気透過率が大きいほど天空日射量は大きくなり、直達日射量は小さくなる。",
+      "say": "正解は三番。大気の透過率が大きいほど直達日射が減る、という説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "正答3番。",
+      "say": "三番は、大気を通りやすいほど、散らされた天空日射が増え、太陽から直接来る日射は減るという文です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "透過率が高ければ大気による散乱が減り、直達日射が増える。",
+      "say": "大気の透過率は、光がそのまま通る割合です。透過率が高いと、太陽の方向から直接届く光は増えます。散らされて空から来る光と取り違えています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。正面から入る日射は、角度を変えない縦型遮蔽物の間を通りやすい。",
+      "say": "一番は、縦型の遮光板は向きを調整しないと正面から来る日射を遮れないという文です。光が板のすき間を通ってしまいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。大気による吸収、散乱を受け、地表に届く太陽放射の主要な範囲は約0.3から2.5マイクロメートルとなります。",
+      "say": "二番は、宇宙から来る太陽光のうち地表に届く波長の範囲を述べています。大気に光が吸収されたり、向きが変わったりするためです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。夏至は太陽高度が高く、南鉛直面より朝夕の東西鉛直面が強い直達日射を受ける。",
+      "say": "四番は、夏至には朝と夕方、東面と西面に直達日射が強く当たるという文です。昼は太陽が高く、南の垂直な壁に対して浅い角度で光が当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。明色仕上げは一般に日射吸収率が低く、暗色仕上げより壁の日射熱取得を抑える。",
+      "say": "五番は、色の明るい壁は暗い壁より日射熱を受け取りにくいという文です。一般に明るい面は光をより多く反射します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "天空日射と直達日射の増減が逆です。",
+      "say": "地面に届く日射は、太陽からまっすぐ来る分と、大気に散らされ空全体から届く分に分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,8 +239,8 @@
     {
       "choice_label": "③",
       "verdict": "correct",
-      "judgement_span": "天空日射の光源は日射の大気による散乱であるため，大気透過率が大きいほど天空日射量は大きくなり，直達日射量は小さくなる。",
-      "error_span": null,
+      "judgement_span": "天空日射量は大きくなり，直達日射量は小さくなる",
+      "error_span": "直達日射量は小さくなる",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -276,6 +276,27 @@
       "literal": "③",
       "meaning": "原文の記号または技術表記",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "日射がどこから届くか",
+      "caption": "大気が光をよく通すと直達日射が増える",
+      "rows": [
+        [
+          "直達日射",
+          "太陽の方向から直接届く"
+        ],
+        [
+          "天空日射",
+          "大気で散らされ空の各方向から届く"
+        ]
+      ]
     }
   ]
 }

@@ -162,7 +162,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。4.0パーセントです。",
+      "say": "正解は二番。大型不燃物を含む元の試料での熱しゃく減量は、四パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "大型不燃物を除いた試料は、強熱前40グラムから強熱後38グラムへ減りました。",
+      "say": "二番の四パーセントを求めます。条件は、乾いた試料が十キログラムで、大きな燃えない物が二キログラムです。それを取り除いた部分の試料は、強く加熱する前が四十グラム、後が三十八グラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "減量は2グラムで、40グラムに対して5パーセントです。",
+      "say": "加熱で減ったのは二グラムです。四十で割ると、燃えない大きな物を除いた部分に対して五パーセントです。元の試料に占めるこの部分は十キログラムのうち八キログラムなので、〇点八を掛けます。全体については四パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "元の試料10キログラムから大型不燃物2キログラムを引いた8キログラムの割合を掛けて、全体の熱しゃく減量は4パーセントです。",
+      "say": "加熱した部分だけの減量率を出し、元の試料に占めるその部分の割合を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -234,9 +234,9 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "5.0％",
-      "error_span": "5.0％",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "⑤",
@@ -272,6 +272,41 @@
       "literal": "％",
       "meaning": "原文の記号または技術表記",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "大型不燃物を含む試料の熱しゃく減量",
+      "caption": "加熱した部分の比率で補正",
+      "pinned_numbers": [
+        "乾燥試料 10 kg",
+        "大型不燃物 2 kg",
+        "強熱前40 g・後38 g"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "加熱で減った質量",
+          "40 − 38 ＝ 2 g"
+        ],
+        [
+          "不燃物を除いた部分の減少率",
+          "2 ÷ 40 ＝ 5%"
+        ],
+        [
+          "全体に占める割合",
+          "(10 − 2) ÷ 10 ＝ 0.8"
+        ],
+        [
+          "全体の減少率",
+          "5% × 0.8 ＝ 4.0%"
+        ]
+      ]
     }
   ]
 }

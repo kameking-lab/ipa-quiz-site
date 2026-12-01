@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。試験結果の単位は、一リットル当たりのシーエフユーで表すです。",
+      "say": "正解は五番。大腸菌数の単位を、一リットル当たりとした説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "生活環境の保全に関する環境基準は、大腸菌数を100ミリリットル当たりのコロニー形成単位で表します。",
+      "say": "五番は、一リットル当たりで結果を表すという文です。この水質環境基準では、菌の数は水百ミリリットル当たりで示します。シーエフユーはコロニー形成単位です。判定表の数値と比べるには、分母となる水の量が合っていることが必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "選択肢五は、分母を一リットルとしている点が不適切です。",
+      "say": "水質の環境基準と比べるときは、菌の数を水百ミリリットル当たりでそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,8 +201,8 @@
     {
       "choice_label": "⑤",
       "verdict": "correct",
-      "judgement_span": "試験結果の単位は，CFU/Lで表す。",
-      "error_span": null,
+      "judgement_span": "CFU/L",
+      "error_span": "CFU/L",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     }
@@ -211,6 +211,24 @@
     {
       "claim": "生活環境の保全に関する項目の大腸菌数は100ミリリットル当たりで表す。",
       "source": "https://www.env.go.jp/kijun/mizu.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "水質環境基準の大腸菌数の単位",
+      "caption": "分母を100 mLにそろえて比較",
+      "rows": [
+        [
+          "設問の誤り",
+          "CFU/L"
+        ],
+        [
+          "基準に用いる単位",
+          "CFU/100 mL"
+        ]
+      ]
     }
   ]
 }

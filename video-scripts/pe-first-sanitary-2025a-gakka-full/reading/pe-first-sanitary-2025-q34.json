@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。ゴムくずです。",
+      "say": "正解は四番。選択肢のうち安定型最終処分場に埋められるのは、ゴムくずです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "正答4番。",
+      "say": "四番はゴムくずです。設問でいう安定型は、処分場へ入れられる産業廃棄物が、定められた種類に限られています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "安定型処分場の対象は安定型品目に限られ、この選択肢ではゴムくずが該当する。",
+      "say": "選択肢の繊維くず、鉱さい、汚泥はこの指定に入りません。指定品目に当たるゴムくずを選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。5番の燃え殻は安定型の対象品目ではなく、燃焼済みだから無害、安定と判断することはできません。",
+      "say": "五番は燃え殻です。すでに燃えた物でも、埋めてよい安定型の品目になるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "繊維くず、鉱さい、汚泥、燃え殻は該当しません。",
+      "say": "安定型処分場に入れられるかは、見た目や燃やした後かどうかではなく、指定された品目で判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "燃え殻",
-      "error_span": "燃え殻",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     }
@@ -236,6 +236,28 @@
       "literal": "⑤",
       "meaning": "原文の記号または技術表記",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "安定型最終処分場の対象",
+      "caption": "品目として指定されているかを確認",
+      "rows": [
+        [
+          "選択肢で対象",
+          "ゴムくず"
+        ],
+        [
+          "選択肢で対象外",
+          "繊維くず、鉱さい、汚泥、燃え殻"
+        ]
+      ]
     }
   ]
 }
