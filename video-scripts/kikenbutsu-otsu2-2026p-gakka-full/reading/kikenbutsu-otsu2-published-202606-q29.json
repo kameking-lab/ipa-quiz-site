@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。金属粉の粒径が大きいものほど発火しやすいです。",
+      "say": "正解は二番。金属粉は粒が大きいほど火がつきやすい、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じ材質なら一般に、粒が細かいほど質量当たりの表面積が大きくなり、酸素と触れやすくなります。粒径が大きいほど発火しやすいとした二番が誤りです。",
+      "say": "二番は、金属粉の粒が大きいほど発火しやすいという文でした。同じ重さの粉なら、細かな粒ほど空気に触れる面が広くなります。酸素と触れる場所が増えるため、細かな粉のほうが火がつきやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。堆積していた粉も、舞い上がって空気中に分散すると粉じん爆発の危険があります。",
+      "say": "四番は、積もった金属粉が舞い上がると爆発のおそれがあるという文でした。粉が空気中に散ると、火が一つの粒から周囲の粒へ急に広がります。加工現場では、堆積にも舞い上がりにも注意します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "細かい粉では着火に加え、舞い上がった粉が広い範囲で燃える危険もあります。",
+      "say": "金属の加工で出た細かな粉は熱源から離し、堆積した粉を舞い上がらせないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "金属粉の粒径が大きいものほど発火しやすい。",
-      "error_span": "金属粉の粒径が大きいものほど発火しやすい。",
+      "judgement_span": "粒径が大きいものほど発火しやすい",
+      "error_span": "粒径が大きいものほど発火しやすい",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -196,7 +196,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "堆積した金属粉が舞い上がると、粉じん爆発を起こすおそれがある。",
+      "judgement_span": "堆積した金属粉が舞い上がる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -235,6 +235,27 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "金属粉をためない理由",
+      "caption": "細かい粉の堆積と飛散に注意",
+      "rows": [
+        [
+          "細かい粒",
+          "同じ質量でも空気に触れる面が広い"
+        ],
+        [
+          "舞い上がった粉",
+          "周囲の粒へ火が広がるおそれ"
+        ]
+      ]
     }
   ]
 }

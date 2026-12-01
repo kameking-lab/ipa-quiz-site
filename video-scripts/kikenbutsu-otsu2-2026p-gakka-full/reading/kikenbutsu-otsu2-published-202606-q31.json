@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「腐卵臭を有している」です。",
+      "say": "正解は二番。硫黄に腐った卵のような臭いがある、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硫黄そのものは無臭です。腐った卵に似た臭いは硫化水素の特徴です。硫黄の燃焼で生じるのは、さらに別の物質である二酸化硫黄です。",
+      "say": "二番は、硫黄に腐った卵のような臭いがあるという文でした。硫黄そのものは無臭です。その臭いは、硫黄と水素からなる硫化水素という気体の特徴です。五番は、硫黄が燃えると二酸化硫黄になるという文でした。こちらは硫黄が酸素と結びついてできる別の気体です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "硫黄、硫化水素、二酸化硫黄はそれぞれ異なる物質です。",
+      "say": "固体の硫黄そのもの、腐卵臭のある硫化水素、燃焼で生じる二酸化硫黄は別の物質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,8 +169,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "腐卵臭を有している。",
-      "error_span": "腐卵臭を有している。",
+      "judgement_span": "腐卵臭",
+      "error_span": "腐卵臭",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -193,9 +193,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "燃焼すると二酸化硫黄を生じる。",
+      "judgement_span": "二酸化硫黄を生じる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -224,6 +224,28 @@
       "literal": "5",
       "meaning": "公式の選択肢ラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "硫黄を含む3つの物質",
+      "caption": "腐卵臭があるのは硫化水素",
+      "rows": [
+        [
+          "硫黄",
+          "固体で無臭"
+        ],
+        [
+          "硫化水素",
+          "腐卵臭のある気体"
+        ],
+        [
+          "二酸化硫黄",
+          "硫黄の燃焼で生じる気体"
+        ]
+      ]
     }
   ]
 }
