@@ -1,0 +1,257 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "食後にインスリン分泌を促進して血糖値を下げるホルモンはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "グルカゴン"
+      },
+      {
+        "label_official": "b",
+        "text": "アドレナリン"
+      },
+      {
+        "label_official": "c",
+        "text": "ソマトスタチン"
+      },
+      {
+        "label_official": "d",
+        "text": "グルカゴン類似ペプチド〈GLP-1〉"
+      },
+      {
+        "label_official": "e",
+        "text": "糖依存性インスリン放出ペプチド〈GIP〉"
+      }
+    ],
+    "answer_official_label": [
+      "d",
+      "e"
+    ]
+  },
+  "ask": {
+    "text": "2つ選べ。二つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。食後の血糖調節ホルモン。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食後にインスリン分泌を促進して血糖値を下げるホルモンはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、グルカゴン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、アドレナリン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、ソマトスタチン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、グルカゴン類似ペプチド、ジーエルピー、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、糖依存性インスリン放出ペプチド、ジーアイピー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つ選べ。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解の1つはディー。食後に働くジーエルピーワンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "もう1つはイー。糖依存性インスリン放出ペプチド、ジーアイピーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーのジーエルピーワンとイーのジーアイピーは、食後に腸から出るホルモンです。インスリンは血の中の糖を減らすホルモンです。この2つがその分泌を助けます。エーのグルカゴンは、血糖を上げる方向に働きます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食後は腸から出るホルモンが、すい臓へ血糖を下げる指示を送ります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "グルカゴン",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "アドレナリン",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "ソマトスタチン",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "グルカゴン類似ペプチド〈GLP-1〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "糖依存性インスリン放出ペプチド〈GIP〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "型番、名称または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "GLP",
+      "meaning": "文字、略号または型番",
+      "reading": "ジーエルピー"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "GIP",
+      "meaning": "文字、略号または型番",
+      "reading": "ジーアイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "steps",
+      "title": "食後に血糖を調節する",
+      "rows": [
+        [
+          "食後",
+          "腸からGLP-1とGIPが出る"
+        ],
+        [
+          "すい臓",
+          "インスリンが出やすくなる"
+        ],
+        [
+          "結果",
+          "血糖が下がる方向に働く"
+        ]
+      ]
+    }
+  ]
+}

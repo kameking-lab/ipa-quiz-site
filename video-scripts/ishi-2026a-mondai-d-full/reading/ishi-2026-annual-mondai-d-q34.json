@@ -1,0 +1,311 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "57 歳の女性。口腔内の白色病変を主訴に来院した。約2 週間前から、のどの違和感を自覚していたがそのままにしていた。昨日、鏡で見ると口蓋垂の周辺が点状に白くなっていることに気付いた。ざらざらとする違和感はあるが咽頭痛や発熱はない。約2 年前から気管支喘息のため気管支拡張薬と副腎皮質ステロイド吸入薬を使用している。身長157 cm、体重63 kg。尿所見と血液所見とに異常を認めない。白色病変を綿棒でこすると、剝離可能である。口腔内の写真（別冊No. 13）を別に示す。最も考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "白斑症"
+      },
+      {
+        "label_official": "b",
+        "text": "扁平苔癬"
+      },
+      {
+        "label_official": "c",
+        "text": "単純ヘルペス"
+      },
+      {
+        "label_official": "d",
+        "text": "アフタ性口内炎"
+      },
+      {
+        "label_official": "e",
+        "text": "口腔カンジダ症"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "最も考えられるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。口腔内の白色病変。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "57歳の女性。口腔内の白色病変を主訴に来院した。約2週間前から、のどの違和感を自覚していたがそのままにしていた。昨日、鏡で見ると口蓋垂の周辺が点状に白くなっていることに気付いた。ざらざらとする違和感はあるが咽頭痛や発熱はない。約2年前から気管支喘息のため気管支拡張薬と副腎皮質ステロイド吸入薬を使用している。身長157センチメートル、体重63キログラム。尿所見と血液所見とに異常を認めない。白色病変を綿棒でこすると、剝離可能である。口腔内の写真、別冊第13図、を別に示す。最も考えられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "口の奥を写した写真です。口蓋垂の周囲と軟口蓋の赤い粘膜の表面に、白い小さな斑状の付着物が多数あります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、白斑症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、扁平苔癬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、単純ヘルペス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、アフタ性口内炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、口腔カンジダ症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。こすると取れる白い付着物は、口腔カンジダ症に合います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの口腔カンジダ症は、カビの仲間が口の中で増える病気です。この人は吸入ステロイドを使い、白いものが表面に付いています。綿棒でこすると取れることが手がかりです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの白斑症は、粘膜にできる白い部分です。一般に、こすっただけでは取れません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの扁平苔癬では、口の粘膜に白い細い線が網のように並ぶことがあります。付着物がはがれる所見とは違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの単純ヘルペスでは、小さな水ぶくれや、その後に粘膜がはがれた傷が見られます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーのアフタ性口内炎では、丸く浅くえぐれた傷が中心です。表面の広い白い付着物とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "口の白い病変では、粘膜そのものが白いか、表面の付着物が取れるかを見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "白斑症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "扁平苔癬",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "単純ヘルペス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "アフタ性口内炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "口腔カンジダ症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 13",
+      "meaning": "別冊の図番号",
+      "reading": "第13図"
+    },
+    {
+      "literal": "157 cm",
+      "meaning": "数値と単位",
+      "reading": "157センチメートル"
+    },
+    {
+      "literal": "63 kg",
+      "meaning": "数値と単位",
+      "reading": "63キログラム"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig13.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "口の中の白い病変",
+      "rows": [
+        [
+          "口腔カンジダ症",
+          "白い付着物がこすると取れる"
+        ],
+        [
+          "白斑症",
+          "こすっても取れにくい"
+        ],
+        [
+          "扁平苔癬",
+          "白い網目状の線がみられることがある"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig13.webp"
+  ]
+}

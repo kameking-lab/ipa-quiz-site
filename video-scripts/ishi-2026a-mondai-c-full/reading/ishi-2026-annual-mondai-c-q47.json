@@ -1,0 +1,278 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "78 歳の男性。意識障害のため救急車で搬入された。独居。外気温35 ℃の中で、自宅居室で動けなくなっているところを町内会の迎えに来た知人に発見された。居室に設置してあるエアコンの電源は入っておらず、室内は高温であったという。意識レベルはJCSⅠ-2。身長158 cm、体重70 kg。体温37.2 ℃。心拍数108/分、整。血圧96/54　mmHg。呼吸数18/分。皮膚、口腔粘膜、舌および腋窩は乾燥している。頸静脈の虚脱を認める。輸液とクーリングにより症状は軽快し、2 日後に退院予定となった。\n 　退院時の指導で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「お風呂のお湯は42 ℃以上にしましょう」"
+      },
+      {
+        "label_official": "b",
+        "text": "「1 日5 リットルを目標に水分を摂りましょう」"
+      },
+      {
+        "label_official": "c",
+        "text": "「息が上がる程度の速さのジョギングを始めましょう」"
+      },
+      {
+        "label_official": "d",
+        "text": "「身体に扇風機の風が直接あたるようにして就寝しましょう」"
+      },
+      {
+        "label_official": "e",
+        "text": "「室内の気温が28 ℃を超えないようにエアコンで調整しましょう」"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "退院時の指導で適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。高温の室内での体調悪化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "78歳の男性。意識障害のため救急車で搬入された。独居。外気温35度の中で、自宅居室で動けなくなっているところを町内会の迎えに来た知人に発見された。居室に設置してあるエアコンの電源は入っておらず、室内は高温であったという。意識レベルはジェーシーエス1桁の2。身長158センチメートル、体重70キログラム。体温37.2度。心拍数108毎分、整。血圧上が96、下が54ミリメートル水銀柱。呼吸数18毎分。皮膚、口腔粘膜、舌および腋窩は乾燥している。頸静脈の虚脱を認める。輸液とクーリングにより症状は軽快し、2日後に退院予定となった。退院時の指導で適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、お風呂のお湯は42度以上にしましょう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、1日5リットルを目標に水分を摂りましょう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、息が上がる程度の速さのジョギングを始めましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、身体に扇風機の風が直接あたるようにして就寝しましょう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、室内の気温が28度を超えないようにエアコンで調整しましょう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "退院時の指導で適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。冷房で部屋の気温が28度を超えないように調整します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーはエアコンを使うように勧めています。この人は気温35度の日に冷房を使わず、自宅で熱中症になりました。扇風機の風だけに頼らず、冷房で部屋そのものを冷やすことが再発を防ぐ対策です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "室内でも暑さで体調を崩すので、部屋の温度を下げて同じ状況を避けます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "42 ℃以上",
+      "error_span": "42 ℃以上",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "1 日5 リットル",
+      "error_span": "1 日5 リットル",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "ジョギング",
+      "error_span": "ジョギング",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "扇風機の風が直接あたる",
+      "error_span": "扇風機の風が直接あたる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "「室内の気温が28 ℃を超えないようにエアコンで調整しましょう」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JCSI-2",
+      "meaning": "意識レベルの区分と数値",
+      "reading": "ジェーシーエス1桁の2"
+    },
+    {
+      "literal": "96/54 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が96、下が54ミリメートル水銀柱"
+    },
+    {
+      "literal": "35  °C",
+      "meaning": "数値と単位",
+      "reading": "35度"
+    },
+    {
+      "literal": "158 cm",
+      "meaning": "数値と単位",
+      "reading": "158センチメートル"
+    },
+    {
+      "literal": "70 kg",
+      "meaning": "数値と単位",
+      "reading": "70キログラム"
+    },
+    {
+      "literal": "37.2  °C",
+      "meaning": "数値と単位",
+      "reading": "37.2度"
+    },
+    {
+      "literal": "108/分",
+      "meaning": "数値と単位",
+      "reading": "108毎分"
+    },
+    {
+      "literal": "18/分",
+      "meaning": "数値と単位",
+      "reading": "18毎分"
+    },
+    {
+      "literal": "42  °C",
+      "meaning": "数値と単位",
+      "reading": "42度"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "28  °C",
+      "meaning": "数値と単位",
+      "reading": "28度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "自宅で熱中症を繰り返さない",
+      "rows": [
+        [
+          "原因",
+          "高温の部屋で冷房を使用していなかった"
+        ],
+        [
+          "対策",
+          "エアコンで室温を28 ℃以下に調整"
+        ]
+      ]
+    }
+  ]
+}

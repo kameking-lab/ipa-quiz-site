@@ -1,0 +1,169 @@
+{
+  "question_id": "diecast1-2025-early-gakka-a-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "トグル機構を有するダイカストマシンでは、金型の厚さ（ダイハイト）が変わった場合でも、金型厚さの調整をすることなく型締めすることが可能である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "トグル機構と型締めの記述は正しいですか。まるか、ばつか、一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。トグル機構と型締め。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トグル機構を有するダイカストマシンでは、金型の厚さ、ダイハイト、が変わった場合でも、金型厚さの調整をすることなく型締めすることが可能である。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トグル機構と型締めの記述は正しいですか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。金型の厚さが変わったら、トグル機構の型締め位置を調整します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "金型の厚さが変わっても調整せずに型締めできる、という記述でした。トグル機構は、折れ曲がった腕を伸ばして大きな力を出します。型の厚さが変わると閉じる位置がずれるので、腕が力を出せる位置に調整します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "トグル方式では、型が閉じる位置と、リンクが力を出せる位置を合わせます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "金型厚さの調整をすることなく型締め",
+      "error_span": "金型厚さの調整をすることなく型締め",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "金型厚さの調整をすることなく型締め",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "steps",
+      "title": "金型の厚みが変わったとき",
+      "rows": [
+        [
+          "取り付け",
+          "使う型の厚さを確認"
+        ],
+        [
+          "調整",
+          "型が閉じる位置を変更"
+        ],
+        [
+          "型締め",
+          "リンクが力を出せる位置で締める"
+        ]
+      ]
+    }
+  ]
+}

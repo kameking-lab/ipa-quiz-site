@@ -1,0 +1,261 @@
+{
+  "question_id": "tobi1-2025-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf",
+    "law_reference_date": "2025-08-24"
+  },
+  "original": {
+    "prompt": "単管足場に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "建地の脚部には、ベース金具を使用する。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "地上第一の布の高さは、2.4m以下とする。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "建地の間隔は、けた行方向1.85m以下、はり間方向1.5m以下とする。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "布の継手部は、千鳥となるように配置する。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "単管足場に関する記述として、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。単管足場の部材と寸法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "単管足場に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、建地の脚部には、ベース金具を使用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、地上第一の布の高さは、2.4メートル以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、建地の間隔は、けた行方向1.85メートル以下、はり間方向1.5メートル以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、布の継手部は、千鳥となるように配置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "単管足場に関する記述として、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "不適切なのはロ。地上で最初の布の高さは、2.4メートルではなく2メートル以下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは最初の布を地上2.4メートル以下としています。布は足場が長く続く方向の横材です。いちばん下の布を高くし過ぎないように、2メートル以下に設けます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは建地の脚にベース金具を使うという記述です。建地は縦のパイプで、金具で下から支えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは建地の間隔の規定です。けた行は足場に沿う方向で1.85メートル以下、はり間は奥行きの方向で1.5メートル以下です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは横材の継手を千鳥に置くという記述です。千鳥は場所を交互にずらすことで、つなぎ目の集中を避けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単管足場は、縦の建地を支え、足元に近い位置から横の布でつなぎます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "建地の脚部には、ベース金具を使用する。",
+      "error_span": "建地の脚部には、ベース金具を使用する。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "2.4m以下",
+      "error_span": "2.4m以下",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "建地の間隔は、けた行方向1.85m以下、はり間方向1.5m以下とする。",
+      "error_span": "建地の間隔は、けた行方向1.85m以下、はり間方向1.5m以下とする。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "布の継手部は、千鳥となるように配置する。",
+      "error_span": "布の継手部は、千鳥となるように配置する。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2.4m",
+      "meaning": "数値と単位",
+      "reading": "2.4メートル"
+    },
+    {
+      "literal": "1.85m",
+      "meaning": "数値と単位",
+      "reading": "1.85メートル"
+    },
+    {
+      "literal": "1.5m",
+      "meaning": "数値と単位",
+      "reading": "1.5メートル"
+    },
+    {
+      "literal": "2m",
+      "meaning": "数値と単位",
+      "reading": "2メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "単管足場の寸法",
+      "rows": [
+        [
+          "地上の最初の布",
+          "2 m以下"
+        ],
+        [
+          "建地間隔のけた行",
+          "1.85 m以下"
+        ],
+        [
+          "建地間隔のはり間",
+          "1.5 m以下"
+        ]
+      ]
+    }
+  ]
+}

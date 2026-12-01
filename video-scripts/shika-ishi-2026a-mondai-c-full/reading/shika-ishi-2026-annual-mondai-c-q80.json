@@ -1,0 +1,295 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-c-q80",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "セツキシマブの標的分子はどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "CD 20"
+      },
+      {
+        "label_official": "b",
+        "text": "EGFR"
+      },
+      {
+        "label_official": "c",
+        "text": "HER 2"
+      },
+      {
+        "label_official": "d",
+        "text": "PD-1"
+      },
+      {
+        "label_official": "e",
+        "text": "VEGF"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "セツキシマブの標的分子はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。セツキシマブの標的分子。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セツキシマブの標的分子はどれか。1つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。シーディー20。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。イージーエフアール。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。エイチイーアール2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。ピーディー、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。ブイイージーエフ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セツキシマブの標的分子はどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はビー。セツキシマブの標的はイージーエフアールです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "イージーエフアールは細胞の表面にあり、増殖を促す信号を受け取ります。セツキシマブは抗体としてここに結び付きます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーのシーディー二十を標的とする薬には、リツキシマブがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーのハーツーを標的とする薬には、トラスツズマブがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーのピーディーワンは免疫細胞の働きにブレーキをかける分子で、ニボルマブなどの標的です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーのブイイージーエフは、血管が新しく作られるのに関わり、ベバシズマブなどが標的にします。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "セツキシマブは、細胞の増殖を促す信号を受け取る受容体を標的にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "CD 20",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "EGFR",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "HER 2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "PD-1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "VEGF",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CD",
+      "meaning": "英字の読み",
+      "reading": "シーディー"
+    },
+    {
+      "literal": "EGFR",
+      "meaning": "英字の読み",
+      "reading": "イージーエフアール"
+    },
+    {
+      "literal": "HER",
+      "meaning": "英字の読み",
+      "reading": "エイチイーアール"
+    },
+    {
+      "literal": "PD",
+      "meaning": "英字の読み",
+      "reading": "ピーディー"
+    },
+    {
+      "literal": "VEGF",
+      "meaning": "英字の読み",
+      "reading": "ブイイージーエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "抗体薬と標的",
+      "rows": [
+        [
+          "セツキシマブ",
+          "EGFR"
+        ],
+        [
+          "リツキシマブ",
+          "CD20"
+        ],
+        [
+          "トラスツズマブ",
+          "HER2"
+        ],
+        [
+          "ニボルマブ",
+          "PD-1"
+        ]
+      ]
+    }
+  ]
+}

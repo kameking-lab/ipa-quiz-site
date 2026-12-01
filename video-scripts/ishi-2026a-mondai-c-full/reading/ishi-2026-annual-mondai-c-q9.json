@@ -1,0 +1,260 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "2023（令和5 ）年国民生活基礎調査で高齢者世帯のうち単独世帯の割合に最も近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "10 %"
+      },
+      {
+        "label_official": "b",
+        "text": "20 %"
+      },
+      {
+        "label_official": "c",
+        "text": "30 %"
+      },
+      {
+        "label_official": "d",
+        "text": "40 %"
+      },
+      {
+        "label_official": "e",
+        "text": "50 %"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "2023、令和5、年国民生活基礎調査で高齢者世帯のうち単独世帯の割合に最も近いのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。高齢者世帯の構成。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2023、令和5、年国民生活基礎調査で高齢者世帯のうち単独世帯の割合に最も近いのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、10パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、20パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、30パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、40パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、50パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2023、令和5、年国民生活基礎調査で高齢者世帯のうち単独世帯の割合に最も近いのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。調査の高齢者世帯のうち、1人暮らしの割合は50パーセントに最も近いです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの50パーセントが最も近いです。2023年の調査で、全世帯ではなく、高齢者世帯だけを集めます。その中で1人だけで暮らす世帯の割合を見ると、ほぼ半分です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "割合を読むときは、分母が人の数なのか、世帯の数なのかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "10 %",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "20 %",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "30 %",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "40 %",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "50 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "10 %",
+      "meaning": "数値と単位",
+      "reading": "10パーセント"
+    },
+    {
+      "literal": "20 %",
+      "meaning": "数値と単位",
+      "reading": "20パーセント"
+    },
+    {
+      "literal": "30 %",
+      "meaning": "数値と単位",
+      "reading": "30パーセント"
+    },
+    {
+      "literal": "40 %",
+      "meaning": "数値と単位",
+      "reading": "40パーセント"
+    },
+    {
+      "literal": "50 %",
+      "meaning": "数値と単位",
+      "reading": "50パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "2023年の国民生活基礎調査",
+      "rows": [
+        [
+          "分母",
+          "高齢者世帯"
+        ],
+        [
+          "分子",
+          "そのうち単独世帯"
+        ],
+        [
+          "最も近い割合",
+          "約50%"
+        ]
+      ]
+    }
+  ]
+}

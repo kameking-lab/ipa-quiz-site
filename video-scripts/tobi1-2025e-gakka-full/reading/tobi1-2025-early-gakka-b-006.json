@@ -1,0 +1,274 @@
+{
+  "question_id": "tobi1-2025-early-gakka-b-006",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf"
+  },
+  "original": {
+    "prompt": "普通コンクリートを使用した無筋コンクリート5m³の質量として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "約7.5トン"
+      },
+      {
+        "label_official": "ロ",
+        "text": "約9.0トン"
+      },
+      {
+        "label_official": "ハ",
+        "text": "約10.0トン"
+      },
+      {
+        "label_official": "ニ",
+        "text": "約11.5トン"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "普通コンクリートを使用した無筋コンクリート5立方メートルの質量として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。無筋コンクリートの質量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "普通コンクリートを使用した無筋コンクリート5メートルの3乗の質量として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、約7.5トン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、約9.0トン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、約10.0トン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、約11.5トン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "普通コンクリートを使用した無筋コンクリート5立方メートルの質量として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。無筋の普通コンクリート5立方メートルの質量は、約11.5トンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの11.5トンが、無筋コンクリート5立方メートルに対応します。無筋は鉄筋が入っていないことです。普通コンクリートは1立方メートル当たり約2.3トンとし、5をかけます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの7.5トンを5で割ると、1立方メートル当たり1.5トンです。本問の普通コンクリートには軽過ぎます。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの9.0トンは、1立方メートル当たり1.8トンで計算した値です。使う単位体積あたりの値が異なります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの10.0トンは、1立方メートル当たり2.0トンです。設問では2.3トンを目安にします。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コンクリート全体の質量は、1立方メートル当たりの質量に体積をかけて求めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "約7.5トン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "約9.0トン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "約10.0トン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "約11.5トン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "5m",
+      "meaning": "数値と単位",
+      "reading": "5メートル"
+    },
+    {
+      "literal": "^3",
+      "meaning": "指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "5m3",
+      "meaning": "数値と単位",
+      "reading": "5立方メートル"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "/",
+      "meaning": "併記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字、略号または型番",
+      "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "無筋の普通コンクリートの質量",
+      "rows": [
+        [
+          "体積あたり",
+          "約2.3 t/m³"
+        ],
+        [
+          "体積",
+          "5 m³"
+        ],
+        [
+          "全体",
+          "2.3 × 5 ＝ 約11.5 t"
+        ]
+      ],
+      "pinned_numbers": [
+        "体積 5 m³",
+        "普通コンクリート 約2.3 t/m³"
+      ]
+    }
+  ]
+}

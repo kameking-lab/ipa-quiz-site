@@ -1,0 +1,227 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "我が国の出生数の低下に最も影響しているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "核家族の増加"
+      },
+      {
+        "label_official": "b",
+        "text": "離婚率の増加"
+      },
+      {
+        "label_official": "c",
+        "text": "平均寿命の延伸"
+      },
+      {
+        "label_official": "d",
+        "text": "人工妊娠中絶件数の増加"
+      },
+      {
+        "label_official": "e",
+        "text": "女性人口（15～49 歳）の減少"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "我が国の出生数の低下に最も影響しているのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。出生数の低下。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の出生数の低下に最も影響しているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、核家族の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、離婚率の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、平均寿命の延伸。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、人工妊娠中絶件数の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、女性人口、15から49歳の減少。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の出生数の低下に最も影響しているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。15歳から49歳の女性人口が減ることが、出生数の減少に大きく影響します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは15歳から49歳の女性人口の減少です。出生率が同じでも、出産が多い年代の人口が少なくなれば、生まれる子どもの数は減ります。平均寿命などと比べ、この関係が出生数に直接影響します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出生数は、年齢ごとの出生率と、その年齢の人の数の両方で変わります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "核家族の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "離婚率の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "平均寿命の延伸",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "人工妊娠中絶件数の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "女性人口（15～49 歳）の減少",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "出生数が変わる要因",
+      "rows": [
+        [
+          "年齢層ごと",
+          "出生率と女性人口の両方を見る"
+        ],
+        [
+          "出生率が同じでも",
+          "女性人口が減ると出生数が減る"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "我が国の精神保健医療福祉の現状で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "自殺による死亡数は、男性より女性の方が多い。"
+      },
+      {
+        "label_official": "b",
+        "text": "自殺の原因・動機で最も多いのは、家庭問題である。"
+      },
+      {
+        "label_official": "c",
+        "text": "精神疾患を有する入院患者数は、年々減少している。"
+      },
+      {
+        "label_official": "d",
+        "text": "精神疾患を有する外来患者の疾患別内訳は、統合失調症が最も多い。"
+      },
+      {
+        "label_official": "e",
+        "text": "精神科病棟に入院している患者の疾患別内訳で、認知症の割合は、年々減少している。"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "我が国の精神保健医療福祉の現状で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。精神保健医療福祉の現状。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の精神保健医療福祉の現状で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、自殺による死亡数は、男性より女性の方が多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、自殺の原因、動機で最も多いのは、家庭問題である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、精神疾患を有する入院患者数は、年々減少している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、精神疾患を有する外来患者の疾患別内訳は、統合失調症が最も多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、精神科病棟に入院している患者の疾患別内訳で、認知症の割合は、年々減少している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "我が国の精神保健医療福祉の現状で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。精神疾患で入院している人は、長期的に減少する傾向です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは精神疾患がある入院患者の減少についてです。患者調査の推計では、長い期間で見ると入院患者数は減る傾向です。ディーの外来患者を病名で比べる場合は別の集計で、統合失調症を最多とする記述は合いません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医療の調査を読むときは、入院と外来を分け、長い期間の推移を見ます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "女性の方が多い",
+      "error_span": "女性の方が多い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "家庭問題",
+      "error_span": "家庭問題",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "精神疾患を有する入院患者数は、年々減少している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "統合失調症が最も多い",
+      "error_span": "統合失調症が最も多い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "年々減少している",
+      "error_span": "年々減少している",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "患者調査の読み方",
+      "rows": [
+        [
+          "設問の対象",
+          "精神疾患がある入院患者"
+        ],
+        [
+          "長期傾向",
+          "減少"
+        ],
+        [
+          "別の集計",
+          "外来で受診する患者の病名別内訳"
+        ]
+      ]
+    }
+  ]
+}

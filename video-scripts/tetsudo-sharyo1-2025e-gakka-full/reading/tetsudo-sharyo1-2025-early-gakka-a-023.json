@@ -1,0 +1,155 @@
+{
+  "question_id": "tetsudo-sharyo1-2025-early-gakka-a-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "転がり軸受の潤滑油の選定は、一般に、運転速度が速いほど高粘度油を用いる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "転がり軸受の潤滑油の記述は正しいですか。まるか、ばつか、一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。転がり軸受の潤滑油。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "転がり軸受の潤滑油の選定は、一般に、運転速度が速いほど高粘度油を用いる。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "転がり軸受の潤滑油の記述は正しいですか。まるか、ばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。転がり軸受の回転が速いほど、一般に粘りの小さい油を選びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "運転が速いほど高粘度油を使う、という記述でした。粘度は液の流れにくさです。粘りが強い油で高速回転すると、油をかき混ぜる抵抗が増えて熱が出やすくなります。一般に速い場合は低粘度の油を選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回転速度と油の粘りを合わせて、油が部品の動きを妨げないようにします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "運転速度が速いほど高粘度油",
+      "error_span": "運転速度が速いほど高粘度油",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "運転速度が速いほど高粘度油",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "軸受が速く回る場合",
+      "rows": [
+        [
+          "高粘度油",
+          "油の抵抗が大きくなりやすい"
+        ],
+        [
+          "低粘度油",
+          "回転による抵抗を抑えやすい"
+        ]
+      ]
+    }
+  ]
+}

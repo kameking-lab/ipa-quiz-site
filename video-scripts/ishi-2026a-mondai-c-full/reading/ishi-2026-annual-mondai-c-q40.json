@@ -1,0 +1,272 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "9 歳の男児。陰毛発生を主訴に母親に連れられて来院した。6 歳ごろからクラスで一番背が高かった。1 年前から陰毛が発生し、最近、腋毛もみられるようになったため、母親が不安になり来院した。既往歴に特記すべきことはない。意識は清明。身長150 cm（＋3.6 SD）、体重52 kg。肥満度30 %。体温36.8 ℃。血圧116/78　mmHg。口腔内に異常を認めない。甲状腺と頸部リンパ節の腫大を認めない。心音と呼吸音とに異常を認めない。腹部は平坦、軟で、肝・脾を触知しない。皮疹を認めない。頭部単純MRI で視床下部から鞍上部にかけて径3 cm の腫瘤を認める。\n 　この児に認めるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "多　汗"
+      },
+      {
+        "label_official": "b",
+        "text": "頻　脈"
+      },
+      {
+        "label_official": "c",
+        "text": "小陰茎"
+      },
+      {
+        "label_official": "d",
+        "text": "女性化乳房"
+      },
+      {
+        "label_official": "e",
+        "text": "精巣容積増大"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "この児に認めるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。小児の性成熟の評価。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "9歳の男児。陰毛発生を主訴に母親に連れられて来院した。6歳ごろからクラスで一番背が高かった。1年前から陰毛が発生し、最近、腋毛もみられるようになったため、母親が不安になり来院した。既往歴に特記すべきことはない。意識は清明。身長150センチメートル、プラス3.6エスディー、体重52キログラム。肥満度30パーセント。体温36.8度。血圧上が116、下が78ミリメートル水銀柱。口腔内に異常を認めない。甲状腺と頸部リンパ節の腫大を認めない。心音と呼吸音とに異常を認めない。腹部は平坦、軟で、肝、脾を触知しない。皮疹を認めない。頭部単純エムアールアイで視床下部から鞍上部にかけて径3センチメートルの腫瘤を認める。この児に認めるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、多汗。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、頻脈。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、小陰茎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、女性化乳房。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、精巣容積増大。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この児に認めるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。精巣が大きくなる所見を認めます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは精巣容積の増大です。幼い時期から背が伸び、陰毛などが早く出て、視床下部付近にできものがあります。脳から性腺を育てる信号が早く働く場合、男子では精巣の大きさが増します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "男子で思春期の変化が早く始まったかは、毛の変化に加えて、精巣の大きさも見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "多　汗",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "頻　脈",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "小陰茎",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "女性化乳房",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "精巣容積増大",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "116/78 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が116、下が78ミリメートル水銀柱"
+    },
+    {
+      "literal": "150 cm",
+      "meaning": "数値と単位",
+      "reading": "150センチメートル"
+    },
+    {
+      "literal": "52 kg",
+      "meaning": "数値と単位",
+      "reading": "52キログラム"
+    },
+    {
+      "literal": "30 %",
+      "meaning": "数値と単位",
+      "reading": "30パーセント"
+    },
+    {
+      "literal": "36.8  °C",
+      "meaning": "数値と単位",
+      "reading": "36.8度"
+    },
+    {
+      "literal": "3 cm",
+      "meaning": "数値と単位",
+      "reading": "3センチメートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "SD",
+      "meaning": "文字、略号または型番",
+      "reading": "エスディー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "文字、略号または型番",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "男子の早い思春期の手がかり",
+      "rows": [
+        [
+          "見た目の変化",
+          "早い身長の伸びや陰毛の出現"
+        ],
+        [
+          "脳の所見",
+          "視床下部付近に腫瘤"
+        ],
+        [
+          "性腺の変化",
+          "精巣容積が増える"
+        ]
+      ]
+    }
+  ]
+}

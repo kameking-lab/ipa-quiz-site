@@ -1,0 +1,257 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "健康日本21（第三次）で定義されている「生活習慣病のリスクを高める飲酒量」で男性の1 日平均純アルコール量の下限に相当するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "焼酎1 合（180 mL、アルコール濃度35 %）/日"
+      },
+      {
+        "label_official": "b",
+        "text": "清酒1 合（180 mL、アルコール濃度15 %）/日"
+      },
+      {
+        "label_official": "c",
+        "text": "ワイン1 杯（120 mL、アルコール濃度12 %）/日"
+      },
+      {
+        "label_official": "d",
+        "text": "ウイスキー2 杯（1 杯45 mL、アルコール濃度43 %）/日"
+      },
+      {
+        "label_official": "e",
+        "text": "ビール中瓶2 本（1 本500 mL、アルコール濃度5 %）/日"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "健康日本21第三次で、生活習慣病のリスクを高める男性の純アルコール量の下限はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。飲酒量と生活習慣病リスク。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健康日本21、第三次、で定義されている、生活習慣病のリスクを高める飲酒量、で男性の1日平均純アルコール量の下限に相当するのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、1日当たり焼酎1合、180ミリリットル、アルコール濃度35パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、1日当たり清酒1合、180ミリリットル、アルコール濃度15パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、1日当たりワイン1杯、120ミリリットル、アルコール濃度12パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、1日当たりウイスキー2杯、1杯45ミリリットル、アルコール濃度43パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、1日当たりビール中瓶2本、1本500ミリリットル、アルコール濃度5パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健康日本21第三次で、生活習慣病のリスクを高める男性の純アルコール量の下限はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。ビール中瓶2本が、男性で示される純アルコール1日40グラムに当たります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは、1本500ミリリットルで濃度5パーセントのビールを2本です。合計1000ミリリットルに、濃度を小数にした0.05をかけます。さらにアルコールの密度0.8をかけると40グラムです。これが設問で問う男性の下限です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "お酒は、飲んだ量と濃さを、純アルコールの重さにそろえて比較します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "焼酎1 合（180 mL、アルコール濃度35 %）/日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "清酒1 合（180 mL、アルコール濃度15 %）/日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "ワイン1 杯（120 mL、アルコール濃度12 %）/日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "ウイスキー2 杯（1 杯45 mL、アルコール濃度43 %）/日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "ビール中瓶2 本（1 本500 mL、アルコール濃度5 %）/日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.mhlw.go.jp/content/001680137.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "ビール中瓶2本の純アルコール量",
+      "rows": [
+        [
+          "飲んだ量",
+          "500 mL × 2 ＝ 1,000 mL"
+        ],
+        [
+          "濃度を反映",
+          "1,000 mL × 0.05 ＝ 50 mL"
+        ],
+        [
+          "質量に換算",
+          "50 mL × 0.8 g/mL ＝ 40 g"
+        ]
+      ],
+      "pinned_numbers": [
+        "1本 500 mL",
+        "2本",
+        "濃度 5%",
+        "アルコールの密度 0.8 g/mL"
+      ]
+    }
+  ]
+}

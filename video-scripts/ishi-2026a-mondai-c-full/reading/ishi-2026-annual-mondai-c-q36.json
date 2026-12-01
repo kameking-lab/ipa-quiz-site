@@ -1,0 +1,253 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q36",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "救急外来で小児を診察した研修医から指導医への報告を以下に示す。\n\n研修医：「1 歳の女児です。3 日前から発熱、咳嗽、鼻汁、眼脂が続き、本日から四肢、体幹に皮疹が出現したため来院しました。意識は清明で、体温39.9 ℃。咽頭発赤があり、頰粘膜に白い斑点があります。咳嗽がひどくroom air でSpO2 が92 % です。10 日前に家族で東南アジアに旅行に行き、5 日前に帰国しています」指導医：「保健所への対応はどうしますか」\n\n\n 　これに続く研修医の返答で最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「届け出る必要はありません」"
+      },
+      {
+        "label_official": "b",
+        "text": "「直ちに届け出る必要があります」"
+      },
+      {
+        "label_official": "c",
+        "text": "「3 日以内に届け出る必要があります」"
+      },
+      {
+        "label_official": "d",
+        "text": "「7 日以内に届け出る必要があります」"
+      },
+      {
+        "label_official": "e",
+        "text": "「症状の改善後に届け出る必要があります」"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "発熱と皮疹を呈した小児について、保健所への対応として最も適切な返答はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。小児の発熱と皮疹への対応。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "救急外来で小児を診察した研修医から指導医への報告を以下に示す。研修医、1歳の女児です。3日前から発熱、咳嗽、鼻汁、眼脂が続き、本日から四肢、体幹に皮疹が出現したため来院しました。意識は清明で、体温39.9度。咽頭発赤があり、頰粘膜に白い斑点があります。咳嗽がひどく室内気でエスピーオーツーが92パーセントです。10日前に家族で東南アジアに旅行に行き、5日前に帰国しています、指導医、保健所への対応はどうしますか。これに続く研修医の返答で最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、届け出る必要はありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、直ちに届け出る必要があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、3日以内に届け出る必要があります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、7日以内に届け出る必要があります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、症状の改善後に届け出る必要があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "発熱と皮疹を呈した小児について、保健所への対応として最も適切な返答はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。麻疹と診断した場合は、直ちに保健所に届け出ます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは直ちに届け出る、という答えです。発熱、せき、鼻水、目の症状の後に発疹が出る経過から麻疹を考えます。麻疹は、診断した医師が保健所を通じて直ちに届け出る病気です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "感染症の届出は、症状がよくなるのを待つかどうかではなく、病気ごとの法令で判断します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "必要はありません",
+      "error_span": "必要はありません",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "「直ちに届け出る必要があります」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "3 日以内",
+      "error_span": "3 日以内",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "7 日以内",
+      "error_span": "7 日以内",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "症状の改善後",
+      "error_span": "症状の改善後",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "39.9  °C",
+      "meaning": "数値と単位",
+      "reading": "39.9度"
+    },
+    {
+      "literal": "92 %",
+      "meaning": "数値と単位",
+      "reading": "92パーセント"
+    },
+    {
+      "literal": "room air",
+      "meaning": "用語または略号",
+      "reading": "室内気"
+    },
+    {
+      "literal": "SpO2",
+      "meaning": "用語または略号",
+      "reading": "エスピーオーツー"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "麻疹と届出",
+      "rows": [
+        [
+          "疑う所見",
+          "発熱・せき・鼻水・目の症状に続く発疹"
+        ],
+        [
+          "診断後",
+          "医師が直ちに保健所へ届出"
+        ]
+      ]
+    }
+  ]
+}

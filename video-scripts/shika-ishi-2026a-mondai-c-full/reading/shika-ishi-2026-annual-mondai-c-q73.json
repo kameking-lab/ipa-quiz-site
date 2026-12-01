@@ -1,0 +1,268 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-c-q73",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "施設とその根拠法の組合せで正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "保育所 ― 母子保健法"
+      },
+      {
+        "label_official": "b",
+        "text": "特別支援学校 ― 学校教育法"
+      },
+      {
+        "label_official": "c",
+        "text": "介護老人福祉施設 ― 介護保険法"
+      },
+      {
+        "label_official": "d",
+        "text": "口腔保健支援センター ― 地域保健法"
+      },
+      {
+        "label_official": "e",
+        "text": "周産期母子医療センター ― 児童福祉法"
+      }
+    ],
+    "answer_official_label": [
+      "b",
+      "c"
+    ]
+  },
+  "ask": {
+    "text": "施設とその根拠法の組合せで正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。施設と根拠法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施設とその根拠法の組合せで正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。保育所、母子保健法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。特別支援学校、学校教育法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。介護老人福祉施設、介護保険法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。口腔保健支援センター、地域保健法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。周産期母子医療センター、児童福祉法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施設とその根拠法の組合せで正しいのはどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はビーとシー。特別支援学校は学校教育法、介護老人福祉施設は介護保険法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ビーの特別支援学校は、学校の種類の一つです。シーの介護老人福祉施設は、介護保険が適用される施設の一つです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": [
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの周産期母子医療センターは、妊娠や出産前後の医療体制に関わる制度です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの保育所は、子どもを預かる施設として児童福祉法に規定されます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの口腔保健支援センターは、歯科口腔保健の推進に関する法律に基づきます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "施設が学校、介護、児童福祉のどの制度に属するかを考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "母子保健法",
+      "error_span": "母子保健法",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "特別支援学校 ― 学校教育法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "介護老人福祉施設 ― 介護保険法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "地域保健法",
+      "error_span": "地域保健法",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "児童福祉法",
+      "error_span": "児童福祉法",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "施設と根拠法",
+      "rows": [
+        [
+          "特別支援学校",
+          "学校教育法"
+        ],
+        [
+          "介護老人福祉施設",
+          "介護保険法"
+        ],
+        [
+          "保育所",
+          "児童福祉法"
+        ],
+        [
+          "口腔保健支援センター",
+          "歯科口腔保健の推進に関する法律"
+        ]
+      ]
+    }
+  ]
+}

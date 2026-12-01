@@ -1,0 +1,282 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=9",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "手段的日常動作〈IADL〉の評価項目はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "更 衣"
+      },
+      {
+        "label_official": "b",
+        "text": "整 容"
+      },
+      {
+        "label_official": "c",
+        "text": "入 浴"
+      },
+      {
+        "label_official": "d",
+        "text": "歩 行"
+      },
+      {
+        "label_official": "e",
+        "text": "服薬管理"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "手段的日常動作、アイエーディーエルの評価項目はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。手段的日常生活動作。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手段的日常動作、アイエーディーエルの評価項目はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、更衣。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、整容。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、入浴。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、歩行。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、服薬管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手段的日常動作、アイエーディーエルの評価項目はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。薬を決まったとおり飲めるようにする服薬管理です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの服薬管理では、薬の種類と時間を確かめ、自分で飲み続けられるかを見ます。手段的日常動作は、このように計画や道具が必要な、生活を支える行動です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの更衣は服を着替えることです。ここで扱うのは身の回りの基本動作です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの整容は、顔を洗ったり髪を整えたりすることです。自分の身なりを保つ基本動作です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの入浴は、体を洗うなどの基本動作です。薬を適切な時間に管理する行動とは区分が違います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの歩行は歩いて移動する基本動作です。買物の計画や服薬管理のような行動は手段的日常動作に入ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "生活を自分で営むための少し複雑な動作と、身の回りの基本動作を分けます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "更 衣",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "整 容",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "入 浴",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "歩 行",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "服薬管理",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IADL",
+      "meaning": "文字、略号または型番",
+      "reading": "アイエーディーエル"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "文字、略号または型番",
+      "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "日常生活の動作を区別する",
+      "rows": [
+        [
+          "手段的日常動作",
+          "服薬管理・買物など"
+        ],
+        [
+          "基本的日常動作",
+          "着替え・整容・入浴・歩行など"
+        ]
+      ]
+    }
+  ]
+}

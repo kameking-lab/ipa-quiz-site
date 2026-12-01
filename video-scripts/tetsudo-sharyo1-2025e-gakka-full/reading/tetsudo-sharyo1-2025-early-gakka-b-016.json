@@ -1,0 +1,269 @@
+{
+  "question_id": "tetsudo-sharyo1-2025-early-gakka-b-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。\n労働安全衛生法関係法令では、研削といしの覆いについて、「事業者は、回転中の研削といしが労働者に危険を及ぼすおそれのあるときは、覆いを設けなければならない。ただし、直径が（　）未満の研削といしについては、この限りでない。」と規定している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "50mm"
+      },
+      {
+        "label_official": "ロ",
+        "text": "70mm"
+      },
+      {
+        "label_official": "ハ",
+        "text": "90mm"
+      },
+      {
+        "label_official": "ニ",
+        "text": "120mm"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令で、研削といしに覆いが不要となる直径の正しい境界値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。研削といしの覆い。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。労働安全衛生法関係法令では、研削といしの覆いについて、事業者は、回転中の研削といしが労働者に危険を及ぼすおそれのあるときは、覆いを設けなければならない。ただし、直径が空欄未満の研削といしについては、この限りでない。と規定している。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、50ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、70ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、90ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、120ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令で、研削といしに覆いが不要となる直径の正しい境界値を一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。法令の例外は、といしの直径が50ミリメートル未満です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの50ミリメートルが覆いを設ける規定の境目です。砥石が回って労働者に危険を及ぼすおそれがあるとき、事業者は覆いを設けます。条文の例外は直径50ミリメートル未満です。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの70ミリメートルでは、法律が例外に含めていない50ミリメートル以上の砥石まで対象に入ってしまいます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの90ミリメートルも、規定の50ミリメートルより大きい値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの120ミリメートルはさらに大きく、例外の境界ではありません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "規定の未満は、ちょうど50ミリメートルのものを含みません。",
+      "transform_codes": [
+        "number_unit",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "50mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "70mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "90mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "120mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "記入欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "50mm",
+      "meaning": "数値と単位",
+      "reading": "50ミリメートル"
+    },
+    {
+      "literal": "70mm",
+      "meaning": "数値と単位",
+      "reading": "70ミリメートル"
+    },
+    {
+      "literal": "90mm",
+      "meaning": "数値と単位",
+      "reading": "90ミリメートル"
+    },
+    {
+      "literal": "120mm",
+      "meaning": "数値と単位",
+      "reading": "120ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "研削といしの覆い",
+      "rows": [
+        [
+          "事業者の義務",
+          "危険を及ぼすおそれがある場合は覆いを設ける"
+        ],
+        [
+          "規定の例外",
+          "直径50 mm未満"
+        ]
+      ]
+    }
+  ]
+}

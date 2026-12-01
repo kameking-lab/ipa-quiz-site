@@ -1,0 +1,233 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "肝臓で合成されるのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "アルブミン"
+      },
+      {
+        "label_official": "b",
+        "text": "アンモニア"
+      },
+      {
+        "label_official": "c",
+        "text": "間接ビリルビン"
+      },
+      {
+        "label_official": "d",
+        "text": "γ-グロブリン"
+      },
+      {
+        "label_official": "e",
+        "text": "プロトロンビン"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "e"
+    ]
+  },
+  "ask": {
+    "text": "2つ選べ。二つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。肝臓で合成される成分。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肝臓で合成されるのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、アルブミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、アンモニア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、間接ビリルビン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、ガンマ、グロブリン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、プロトロンビン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つ選べ。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解のエーは、血液中のたんぱく質であるアルブミンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "もう1つはイー。血液を固める因子のプロトロンビンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーのアルブミンは血液に多く含まれ、水分を血管の中に保つ働きがあります。イーのプロトロンビンは、血液が固まるときに働くたんぱく質です。どちらも肝臓で作られます。アンモニアやビリルビンは、肝臓で処理する働きと区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肝臓は血液の成分を作り、ほかの場所で生じた物を処理する働きも持ちます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "アルブミン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "アンモニア",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "間接ビリルビン",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "γ-グロブリン",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "プロトロンビン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "γ",
+      "meaning": "ギリシャ文字または単位",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "-",
+      "meaning": "型番、名称または区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "table",
+      "title": "肝臓で合成する2つのたんぱく質",
+      "rows": [
+        [
+          "アルブミン",
+          "血管内に水分を保つ"
+        ],
+        [
+          "プロトロンビン",
+          "血液を固めるしくみに関わる"
+        ]
+      ]
+    }
+  ]
+}

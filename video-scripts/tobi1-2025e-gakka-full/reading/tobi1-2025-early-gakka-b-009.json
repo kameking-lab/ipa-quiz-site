@@ -1,0 +1,225 @@
+{
+  "question_id": "tobi1-2025-early-gakka-b-009",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf",
+    "law_reference_date": "2025-08-24"
+  },
+  "original": {
+    "prompt": "手袋を使用してはならない作業はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "丸のこ盤の操作"
+      },
+      {
+        "label_official": "ロ",
+        "text": "トランシットの操作"
+      },
+      {
+        "label_official": "ハ",
+        "text": "パイプサポートの整理"
+      },
+      {
+        "label_official": "ニ",
+        "text": "水平つなぎの取外し"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "手袋を使用してはならない作業はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。作業時の手袋。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "手袋を使用してはならない作業はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、丸のこ盤の操作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、トランシットの操作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、パイプサポートの整理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、水平つなぎの取外し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手袋を使用してはならない作業はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。丸のこ盤の操作では、手袋が回る刃に巻き込まれる危険があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの丸のこ盤には、速く回る刃があります。手袋が刃に引っかかると手も引き込まれるおそれがあるため、手袋を着けて操作しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロのトランシットは角度を測る機器です。回転刃に手袋を引き込まれる丸のこ盤とは作業が違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのパイプサポート整理は、支柱を取り扱う作業です。手を擦り傷などから守ることが必要な場面があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの水平つなぎの取外しは、足場の横材を扱う作業です。この設問で問う回転刃への巻き込まれは、丸のこ盤の問題です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手の保護は、作業に合う方法を選び、回転する工具では巻き込まれを防ぎます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "丸のこ盤の操作",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "トランシットの操作",
+      "error_span": "トランシットの操作",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "パイプサポートの整理",
+      "error_span": "パイプサポートの整理",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "水平つなぎの取外し",
+      "error_span": "水平つなぎの取外し",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.javada.or.jp/jigyou/gino/kokusai/jp_anzen_ver_1_2.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "作業と手袋",
+      "rows": [
+        [
+          "丸のこ盤の操作",
+          "巻き込まれ防止のため手袋を使わない"
+        ],
+        [
+          "部材の取扱い",
+          "作業に応じて手を保護する"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "生後30 分の男児。新生児仮死のためNICU に入院した。妊娠経過は問題なかった。在胎39 週5 日、体重3,300 g。常位胎盤早期剝離のため緊急帝王切開で出生した。Apgar スコア1 点（1 分）、3 点（5 分）、5 点（10 分）であった。新生児蘇生術が行われ、現在は人工呼吸療法中である。傾眠状態である。体温36.8 ℃。心拍数160/分、整。呼吸数50/分（呼吸器設定：換気回数50/分、FIO2 0.3）。SpO2 96 %。心音は異常を認めず、呼吸は努力呼吸を認める。四肢の筋緊張は低下している。吸啜は認めない。外表に形態異常は認めない。臍帯動脈血のpH は6.9 であった。適切な治療はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "交換輸血"
+      },
+      {
+        "label_official": "b",
+        "text": "低体温療法"
+      },
+      {
+        "label_official": "c",
+        "text": "一酸化窒素投与"
+      },
+      {
+        "label_official": "d",
+        "text": "胸腔ドレナージ"
+      },
+      {
+        "label_official": "e",
+        "text": "肺サーファクタント気管内投与"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "適切な治療はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。新生児仮死後の治療。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生後30分の男児。新生児仮死のためエヌアイシーユーに入院した。妊娠経過は問題なかった。在胎39週5日、体重3300グラム。常位胎盤早期剝離のため緊急帝王切開で出生した。アプガースコア1点、1分、3点、5分、5点、10分、であった。新生児蘇生術が行われ、現在は人工呼吸療法中である。傾眠状態である。体温36.8度。心拍数160毎分、整。呼吸数50毎分、呼吸器設定、換気回数50毎分、吸入気酸素濃度0.3。エスピーオーツー96パーセント。心音は異常を認めず、呼吸は努力呼吸を認める。四肢の筋緊張は低下している。吸啜は認めない。外表に形態異常は認めない。臍帯動脈血のペーハーは6.9であった。適切な治療はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、交換輸血。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、低体温療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、一酸化窒素投与。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、胸腔ドレナージ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、肺サーファクタント気管内投与。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な治療はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。酸素不足で脳が傷つくのを抑えるため、低体温療法を行います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの低体温療法では、体温を管理して脳への障害を減らすことを目指します。出生時に強い酸素不足があり、へその緒の動脈の血はペーハー6.9と強く酸性です。体の力が入りにくく、吸う反射もありません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの交換輸血は、重い黄疸などの場合に血を入れ替える治療です。この症例の中心は、酸素不足の後の神経の所見です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの一酸化窒素は、肺の血管を広げる目的などに使います。この設問で優先するのは脳の保護です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの胸腔ドレナージは、肺の周りの空気や液を外へ出します。そうした所見が根拠の症例ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの肺サーファクタントは、肺の小さな袋が広がりやすくなる物質です。この赤ちゃんの神経症状への治療としては低体温療法を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出生時に強い酸素不足があり、筋肉の張りや吸う反射も弱いときは、脳への影響を考えます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "交換輸血",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "低体温療法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "一酸化窒素投与",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "胸腔ドレナージ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "肺サーファクタント気管内投与",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "3300 g",
+      "meaning": "数値と単位",
+      "reading": "3300グラム"
+    },
+    {
+      "literal": "36.8  °C",
+      "meaning": "数値と単位",
+      "reading": "36.8度"
+    },
+    {
+      "literal": "160/分",
+      "meaning": "数値と単位",
+      "reading": "160毎分"
+    },
+    {
+      "literal": "50/分",
+      "meaning": "数値と単位",
+      "reading": "50毎分"
+    },
+    {
+      "literal": "96 %",
+      "meaning": "数値と単位",
+      "reading": "96パーセント"
+    },
+    {
+      "literal": "Apgar",
+      "meaning": "用語または略号",
+      "reading": "アプガー"
+    },
+    {
+      "literal": "FIO2",
+      "meaning": "用語または略号",
+      "reading": "吸入気酸素濃度"
+    },
+    {
+      "literal": "SpO2",
+      "meaning": "用語または略号",
+      "reading": "エスピーオーツー"
+    },
+    {
+      "literal": "pH",
+      "meaning": "用語または略号",
+      "reading": "ペーハー"
+    },
+    {
+      "literal": "NICU",
+      "meaning": "文字、略号または型番",
+      "reading": "エヌアイシーユー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "出生時の強い酸素不足",
+      "rows": [
+        [
+          "所見",
+          "臍帯動脈血pH 6.9"
+        ],
+        [
+          "神経の変化",
+          "筋緊張低下・吸啜の消失"
+        ],
+        [
+          "治療",
+          "低体温療法で脳を保護"
+        ]
+      ]
+    }
+  ]
+}

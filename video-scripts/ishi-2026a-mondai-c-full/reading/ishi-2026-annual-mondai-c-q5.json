@@ -1,0 +1,211 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "地球環境の変化により懸念されているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "気候変動によるデング熱の増加"
+      },
+      {
+        "label_official": "b",
+        "text": "海洋汚染によるクレチン症の増加"
+      },
+      {
+        "label_official": "c",
+        "text": "酸性雨による抗酸菌感染症の増加"
+      },
+      {
+        "label_official": "d",
+        "text": "オゾン層の破壊による呼吸器疾患の増加"
+      },
+      {
+        "label_official": "e",
+        "text": "森林面積の減少によるアレルギー疾患の増加"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "地球環境の変化により懸念されているのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。地球環境と健康。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地球環境の変化により懸念されているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、気候変動によるデング熱の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、海洋汚染によるクレチン症の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、酸性雨による抗酸菌感染症の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、オゾン層の破壊による呼吸器疾患の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、森林面積の減少によるアレルギー疾患の増加。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地球環境の変化により懸念されているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。気候の変化に伴い、デング熱が増えることが心配されています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは気候変動とデング熱です。デング熱は蚊を介して感染する病気です。気温や降水量が変わると、蚊が生きられる場所や活動期間が変わり、感染が問題になる地域にも影響します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "環境の変化は、感染症を媒介する生き物の分布に影響します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "気候変動によるデング熱の増加",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "海洋汚染によるクレチン症の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "酸性雨による抗酸菌感染症の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "オゾン層の破壊による呼吸器疾患の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "森林面積の減少によるアレルギー疾患の増加",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "気候変動と媒介する蚊",
+      "rows": [
+        [
+          "気候",
+          "気温・降水量が変化"
+        ],
+        [
+          "影響",
+          "蚊が活動する期間や地域が変わる"
+        ],
+        [
+          "懸念",
+          "デング熱の発生に影響する"
+        ]
+      ]
+    }
+  ]
+}

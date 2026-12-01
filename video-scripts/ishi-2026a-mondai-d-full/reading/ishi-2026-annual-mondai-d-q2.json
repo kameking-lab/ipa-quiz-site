@@ -1,0 +1,285 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "妊娠30 週における標準的な胎児体重はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "900 g"
+      },
+      {
+        "label_official": "b",
+        "text": "1,200 g"
+      },
+      {
+        "label_official": "c",
+        "text": "1,500 g"
+      },
+      {
+        "label_official": "d",
+        "text": "1,800 g"
+      },
+      {
+        "label_official": "e",
+        "text": "2,100 g"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "妊娠30週における標準的な胎児体重はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。妊娠30週の胎児体重。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "妊娠30週における標準的な胎児体重はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、900グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、1200グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、1500グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、1800グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、2100グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠30週における標準的な胎児体重はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。妊娠30週の胎児体重の目安は約1500グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの1500グラムが妊娠30週の標準に近い値です。胎児の体重は週数が進むにつれて増えるため、同じ週数の目安と比べます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの900グラムは、1500グラムより600グラム軽い値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの1200グラムは、ここで求める30週の目安より300グラム軽いです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの1800グラムは、本問で選ぶ1500グラムより300グラム重い値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの2100グラムは、30週の目安より600グラム重い値です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "胎児の体重は、妊娠が何週かと組み合わせて見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "900 g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "1,200 g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "1,500 g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "1,800 g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "2,100 g",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "900 g",
+      "meaning": "数値と単位",
+      "reading": "900グラム"
+    },
+    {
+      "literal": "1200 g",
+      "meaning": "数値と単位",
+      "reading": "1200グラム"
+    },
+    {
+      "literal": "1500 g",
+      "meaning": "数値と単位",
+      "reading": "1500グラム"
+    },
+    {
+      "literal": "1800 g",
+      "meaning": "数値と単位",
+      "reading": "1800グラム"
+    },
+    {
+      "literal": "2100 g",
+      "meaning": "数値と単位",
+      "reading": "2100グラム"
+    },
+    {
+      "literal": "600 g",
+      "meaning": "数値と単位",
+      "reading": "600グラム"
+    },
+    {
+      "literal": "300 g",
+      "meaning": "数値と単位",
+      "reading": "300グラム"
+    }
+  ]
+}

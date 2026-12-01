@@ -1,0 +1,349 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "この患者の身体診察で、苦痛に配慮した適切な体位はどれか。",
+    "conditions": [
+      "78 歳の男性。呼吸困難を主訴に救急車で搬入された。\n現病歴 ： 昨日まで特に問題なく過ごしていた。深夜から急に喘鳴を伴う呼吸困難が出現したため救急車を要請した。\n既往歴 ： 40 歳時から高血圧症、2 型糖尿病に対して内服治療を受けている。\n生活歴 ： 喫煙は20 歳から50歳まで20 本/日、以後は禁煙している。飲酒歴はない。\n現 症 ： 意識は清明。顔貌は苦悶様。身長165 cm、体重72 kg。体温36.5 ℃。心拍数128/分、整。血圧220/112 mmHg。呼吸数32/分。SpO2 95 %（マスク5 L/分 酸素投与下）。眼瞼結膜と眼球結膜とに異常を認めない。頸静脈の怒張を認める。心音は奔馬調律。両肺野にwheezes を認める。四肢は冷たく、浮腫は認めない。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "座 位"
+      },
+      {
+        "label_official": "b",
+        "text": "仰臥位"
+      },
+      {
+        "label_official": "c",
+        "text": "右側臥位"
+      },
+      {
+        "label_official": "d",
+        "text": "左側臥位"
+      },
+      {
+        "label_official": "e",
+        "text": "Trendelenburg 位"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "呼吸困難時の診察体位について、適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。呼吸困難時の診察体位。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "78歳の男性。呼吸困難を主訴に救急車で搬入された。現病歴、昨日まで特に問題なく過ごしていた。深夜から急に喘鳴を伴う呼吸困難が出現したため救急車を要請した。既往歴、40歳時から高血圧症、2型糖尿病に対して内服治療を受けている。生活歴、喫煙は20歳から50歳まで1日20本、以後は禁煙している。飲酒歴はない。現症、意識は清明。顔貌は苦悶様。身長165センチメートル、体重72キログラム。体温36.5度。心拍数128毎分、整。血圧上が220、下が112ミリメートル水銀柱。呼吸数32毎分。エスピーオーツー95パーセント、マスク5リットル毎分酸素投与下。眼瞼結膜と眼球結膜とに異常を認めない。頸静脈の怒張を認める。心音は奔馬調律。両肺野にダブリューエイチイーイーゼットイーエスを認める。四肢は冷たく、浮腫は認めない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者の身体診察で、苦痛に配慮した適切な体位はどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、座位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、仰臥位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、右側臥位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、左側臥位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、ティーアールイーエヌディーイーエルイーエヌビーユーアールジー位。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "呼吸困難時の診察体位について、適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。上体を起こした座位で診察します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの座位は上体を起こして座る姿勢です。患者は息が速く、呼吸が苦しい状態です。上体を起こして息がしやすい姿勢のまま診察します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの仰臥位は、あお向けに平らに寝る姿勢です。心不全などが疑われる息苦しさでは、横になると症状が強くなることがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの右側臥位は、右を下にして横になる姿勢です。この場面では片側を下にするより上体を起こします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの左側臥位は、左を下にして横になります。症例では、左を下にすることが症状を和らげるポイントではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーのトレンデレンブルグ位は、頭が脚より低い姿勢です。頭を下げると、息が苦しい患者の負担が増えることがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "息が苦しい人の診察では、無理に寝かせず、呼吸しやすい姿勢を取ってもらいます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "座 位",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "仰臥位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "右側臥位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "左側臥位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "Trendelenburg 位",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "20 本/日",
+      "meaning": "1日当たりの本数",
+      "reading": "1日20本"
+    },
+    {
+      "literal": "220/112 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が220、下が112ミリメートル水銀柱"
+    },
+    {
+      "literal": "165 cm",
+      "meaning": "数値と単位",
+      "reading": "165センチメートル"
+    },
+    {
+      "literal": "72 kg",
+      "meaning": "数値と単位",
+      "reading": "72キログラム"
+    },
+    {
+      "literal": "36.5  °C",
+      "meaning": "数値と単位",
+      "reading": "36.5度"
+    },
+    {
+      "literal": "128/分",
+      "meaning": "数値と単位",
+      "reading": "128毎分"
+    },
+    {
+      "literal": "32/分",
+      "meaning": "数値と単位",
+      "reading": "32毎分"
+    },
+    {
+      "literal": "95 %",
+      "meaning": "数値と単位",
+      "reading": "95パーセント"
+    },
+    {
+      "literal": "5 L/分",
+      "meaning": "数値と単位",
+      "reading": "5リットル毎分"
+    },
+    {
+      "literal": "SpO2",
+      "meaning": "用語または略号",
+      "reading": "エスピーオーツー"
+    },
+    {
+      "literal": "wheezes",
+      "meaning": "文字、略号または型番",
+      "reading": "ダブリューエイチイーイーゼットイーエス"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "Trendelenburg",
+      "meaning": "文字、略号または型番",
+      "reading": "ティーアールイーエヌディーイーエルイーエヌビーユーアールジー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=28"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "息が苦しい患者の診察姿勢",
+      "rows": [
+        [
+          "座位",
+          "上体を起こして息をしやすくする"
+        ],
+        [
+          "平らに寝かせる姿勢",
+          "症状が悪くなることがある"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,309 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "回転切削工具の直径（mm）と回転速度（rpm）の組合せで周速が最も大きいのはど\nれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "1  \n 15,000"
+      },
+      {
+        "label_official": "b",
+        "text": "2  \n 10,000"
+      },
+      {
+        "label_official": "c",
+        "text": "4  \n 8,000"
+      },
+      {
+        "label_official": "d",
+        "text": "5  \n 6,000"
+      },
+      {
+        "label_official": "e",
+        "text": "6  \n 4,000"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "回転切削工具の直径と回転速度の組合せで周速が最も大きいのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。回転切削工具の周速。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回転切削工具の直径をミリメートル、回転速度を毎分の回転数で示します。直径と回転速度の組合せで周速が最も大きいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。直径1ミリメートル、回転速度は毎分15000回転。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。直径2ミリメートル、回転速度は毎分10000回転。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。直径4ミリメートル、回転速度は毎分8000回転。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。直径5ミリメートル、回転速度は毎分6000回転。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。直径6ミリメートル、回転速度は毎分4000回転。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回転切削工具の直径と回転速度の組合せで周速が最も大きいのはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はシー。直径四ミリで、毎分八千回転です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "周速は外周上の一点が一分に進む距離です。円周は直径に円周率を掛けた値です。シーは直径四ミリと毎分八千回転なので、積は三万二千。円周率は共通なので、この積が最大の選択肢を選びます。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの直径一ミリと毎分一万五千回転では、積は一万五千です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの直径二ミリと毎分一万回転では、積は二万です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの直径五ミリと毎分六千回転では、積は三万。シーより小さくなります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの直径六ミリと毎分四千回転では、積は二万四千です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "周速を比べるときは、直径に毎分の回転数を掛ければ大小がわかります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "1  ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "2  ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "4  ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "5  ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "6  ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "直径の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "rpm",
+      "meaning": "回転速度の単位",
+      "reading": "毎分の回転数"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または縦横の寸法",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "は"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字の読み",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "直径と回転数の積を比較",
+      "rows": [
+        [
+          "A・B",
+          "1 × 15,000 = 15,000／2 × 10,000 = 20,000"
+        ],
+        [
+          "C",
+          "4 × 8,000 = 32,000"
+        ],
+        [
+          "D・E",
+          "5 × 6,000 = 30,000／6 × 4,000 = 24,000"
+        ]
+      ],
+      "pinned_numbers": [
+        "4 mm",
+        "8,000 rpm",
+        "32,000π mm/分"
+      ]
+    }
+  ]
+}

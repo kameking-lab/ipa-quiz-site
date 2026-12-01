@@ -1,0 +1,255 @@
+{
+  "question_id": "diecast1-2025-early-gakka-b-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "マルエージング鋼に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "約18％のCrと約8％のNiを含む。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "溶体化処理後、時効処理によって高い硬さ及びじん性が得られる。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ダイカスト金型では溶接棒に用いられる。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "中子ピンに用いられる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マルエージング鋼に関する記述として、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。マルエージング鋼。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マルエージング鋼に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、約18パーセントのシーアールと約8パーセントのエヌアイを含む。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、溶体化処理後、時効処理によって高い硬さ及びじん性が得られる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、ダイカスト金型では溶接棒に用いられる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、中子ピンに用いられる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マルエージング鋼に関する記述として、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "不適切なのはイ。クロム約18パーセントとニッケル約8パーセントは、マルエージング鋼を表す組成ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イはクロムが約18、ニッケルが約8パーセントとしています。この組成は、代表的なステンレス鋼の説明です。マルエージング鋼は、加熱する時効処理によって強くする鋼です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは溶体化の後に時効処理して、硬さとじん性を得るという記述です。じん性とは、力が加わっても簡単に割れない性質です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハはダイカスト金型の溶接棒に使うという記述です。金型を補修するときに使う溶接材料の用途です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは中子ピンに使うという記述です。中子ピンは製品に穴などの形を作る部品で、強さが必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マルエージング鋼は、加熱して性質を変える時効処理で、硬さと割れにくさを得る鋼です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "約18％のCrと約8％のNi",
+      "error_span": "約18％のCrと約8％のNi",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "溶体化処理後、時効処理によって高い硬さ及びじん性が得られる。",
+      "error_span": "溶体化処理後、時効処理によって高い硬さ及びじん性が得られる。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ダイカスト金型では溶接棒に用いられる。",
+      "error_span": "ダイカスト金型では溶接棒に用いられる。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "中子ピンに用いられる。",
+      "error_span": "中子ピンに用いられる。",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "18%",
+      "meaning": "数値と単位",
+      "reading": "18パーセント"
+    },
+    {
+      "literal": "8%",
+      "meaning": "数値と単位",
+      "reading": "8パーセント"
+    },
+    {
+      "literal": "Cr",
+      "meaning": "文字、略号または型番",
+      "reading": "シーアール"
+    },
+    {
+      "literal": "Ni",
+      "meaning": "文字、略号または型番",
+      "reading": "エヌアイ"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "マルエージング鋼の特徴",
+      "rows": [
+        [
+          "性質",
+          "時効処理で硬さとじん性を得る"
+        ],
+        [
+          "金型での用途",
+          "溶接棒・中子ピン"
+        ]
+      ]
+    }
+  ]
+}

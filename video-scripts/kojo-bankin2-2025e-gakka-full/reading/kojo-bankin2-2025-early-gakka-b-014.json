@@ -1,0 +1,238 @@
+{
+  "question_id": "kojo-bankin2-2025-early-gakka-b-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B26-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、正しいものはどれか。\n労働安全衛生法関係法令によれば、プレスブレーキ用レーザー式安全装置にあっては、プレスブレーキのスライドの速度を毎秒(　)以下の性能を有することと定められている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "5mm"
+      },
+      {
+        "label_official": "ロ",
+        "text": "10mm"
+      },
+      {
+        "label_official": "ハ",
+        "text": "15mm"
+      },
+      {
+        "label_official": "ニ",
+        "text": "20mm"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令によるプレスブレーキ用レーザー式安全装置で、スライド速度は毎秒いくつ以下ですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。プレスブレーキの安全装置。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "択一法の問14。文中の空欄に当てはまる数値として、正しいものはどれか。労働安全衛生法関係法令によれば、プレスブレーキ用レーザー式安全装置にあっては、プレスブレーキのスライドの速度を毎秒空欄以下の性能を有することと定められている。",
+      "transform_codes": [
+        "oral_reference",
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。5ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。10ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。15ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。20ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によるプレスブレーキ用レーザー式安全装置で、スライド速度は毎秒いくつ以下ですか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はロ。規定の速度は毎秒10ミリメートル以下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ロは毎秒10ミリメートルです。スライドはプレスで上下に動く部分です。規格が求めるレーザー式安全装置の性能では、この速度以下にできることが定められています。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの毎秒5ミリメートルは上限より遅い値です。規定の上限を埋める数字は10です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの毎秒15ミリメートルは、規定の上限より速いです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの毎秒20ミリメートルは、毎秒10ミリメートルの2倍で、上限を超えます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "速度が10ミリメートル毎秒以下なので、10ちょうどを含みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "5mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "10mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "15mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "20mm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "レーザー式安全装置の速度条件",
+      "rows": [
+        [
+          "規定",
+          "スライドの速度を10 mm/s以下にできること"
+        ],
+        [
+          "境界",
+          "10 mm/sちょうども含む"
+        ]
+      ]
+    }
+  ]
+}

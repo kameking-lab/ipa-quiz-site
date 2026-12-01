@@ -1,0 +1,264 @@
+{
+  "question_id": "tetsudo-sharyo1-2025-early-gakka-b-015",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B43-%E9%89%84%E9%81%93%E8%BB%8A%E4%B8%A1%E8%A3%BD%E9%80%A0%E3%83%BB%E6%95%B4%E5%82%99%EF%BC%88%E6%A9%9F%E5%99%A8%E3%81%8E%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "品質管理における新QC7つ道具の一つで、問題の原因を掘り下げて下図のように因果関係を図示し、解決の糸口を見いだすことに使用する図はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "パレート図"
+      },
+      {
+        "label_official": "ロ",
+        "text": "特性要因図"
+      },
+      {
+        "label_official": "ハ",
+        "text": "マトリックス図"
+      },
+      {
+        "label_official": "ニ",
+        "text": "連関図"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "品質管理の図法について、当てはまるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。品質管理の図法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品質管理における新キューシー7つ道具の一つで、問題の原因を掘り下げて記載の図のように因果関係を図示し、解決の糸口を見いだすことに使用する図はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "さまざまな大きさの四角い枠が並び、複数の枠に向かって矢印が集まっています。枠から枠へ複数の矢印をたどれる配置です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、パレート図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、特性要因図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、マトリックス図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、連関図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質管理の図法について、当てはまるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。原因と結果を矢印でたどる図は、連関図です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの連関図は、問題に関係する事柄を枠に書き、原因から結果へ矢印で結びます。複数の原因が集まったり、結果が別の問題の原因になったりする関係も示せます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのパレート図は、起きた回数が多い順に項目を並べ、割合などを示す図です。原因同士を矢印でつなぐ図ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの特性要因図は、魚の骨のような形で問題の原因候補を分類します。矢印で複雑なつながりをたどる連関図と区別します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのマトリックス図は、縦と横の項目がどう関係するかを表にします。原因が次の原因につながる順序は矢印の方が表しやすいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原因が複数あって絡み合うとき、連関図で直接の原因とその先の原因をつなげます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "パレート図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "特性要因図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "マトリックス図",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "連関図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "QC7",
+      "meaning": "文字、略号または型番",
+      "reading": "キューシー7"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/tetsudo-sharyo1/2025-early/b-015.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "term_list",
+      "title": "品質管理で使う図",
+      "rows": [
+        [
+          "連関図",
+          "原因と結果を矢印で結ぶ"
+        ],
+        [
+          "パレート図",
+          "多い順に並べる"
+        ],
+        [
+          "特性要因図",
+          "原因候補を魚の骨の形で整理"
+        ],
+        [
+          "マトリックス図",
+          "縦横の表で対応を整理"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/tetsudo-sharyo1/2025-early/b-015.png"
+  ]
+}

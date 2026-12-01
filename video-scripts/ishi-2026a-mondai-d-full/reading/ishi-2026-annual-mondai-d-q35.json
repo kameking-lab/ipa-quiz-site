@@ -1,0 +1,289 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "35 歳の女性。全身性エリテマトーデス〈SLE〉を発症したが、ほぼ同時期にループス腎炎を併発したため入院し、グルココルチコイドによる治療が開始された。入院前から頭痛や気分の落ち込みの訴えがあったが、入院3 日目から、日付や病室を間違えるようになり不安のため頻回にナースコールをするようになった。既往歴に統合失調症があり、10 年くらい前からリスペリドン2 mg/日を服用している。脳波検査で全般性徐波がみられる。頭部単純MRI 及び脳脊髄液検査では異常を認めない。最も考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "うつ病"
+      },
+      {
+        "label_official": "b",
+        "text": "パニック症"
+      },
+      {
+        "label_official": "c",
+        "text": "症状性精神障害"
+      },
+      {
+        "label_official": "d",
+        "text": "遅発性ジスキネジア"
+      },
+      {
+        "label_official": "e",
+        "text": "統合失調症の症状再燃"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "最も考えられるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。基礎疾患治療中の精神症状。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "35歳の女性。全身性エリテマトーデス、エスエルイーを発症したが、ほぼ同時期にループス腎炎を併発したため入院し、グルココルチコイドによる治療が開始された。入院前から頭痛や気分の落ち込みの訴えがあったが、入院3日目から、日付や病室を間違えるようになり不安のため頻回にナースコールをするようになった。既往歴に統合失調症があり、10年くらい前からリスペリドン2ミリグラム、日を服用している。脳波検査で全般性徐波がみられる。頭部単純エムアールアイ及び脳脊髄液検査では異常を認めない。最も考えられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、うつ病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、パニック症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、症状性精神障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、遅発性ジスキネジア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、統合失調症の症状再燃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。体の病気や治療に伴う症状性精神障害を考えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの症状性精神障害は、体の病気などに伴って精神や意識の変化が出る状態です。腎臓にも影響する免疫の病気で入院し、急に日付や場所を間違えました。脳波も全体に遅くなっています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーのうつ病は気分が落ち込む病気です。気分の落ち込みだけでは、急に場所が分からなくなる変化や脳波の所見を説明しにくいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーのパニック症では、強い不安が突然起きる発作を繰り返します。この経過の中心は場所や時間を取り違えることです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの遅発性ジスキネジアは、薬を使ううちに口や手足などが勝手に動く副作用です。設問の急な混乱とは症状が違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは統合失調症が再び悪化したという選択肢です。既往だけで判断せず、新しい身体疾患と脳波の変化を重視します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "精神疾患の治療歴があっても、急に場所や日付を取り違えたら、新しい体の病気と治療の影響を考えます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "うつ病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "パニック症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "症状性精神障害",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "遅発性ジスキネジア",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "統合失調症の症状再燃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2 mg",
+      "meaning": "数値と単位",
+      "reading": "2ミリグラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "併記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "SLE",
+      "meaning": "文字、略号または型番",
+      "reading": "エスエルイー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "文字、略号または型番",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "入院中の急な精神症状",
+      "rows": [
+        [
+          "背景",
+          "新しい身体疾患の治療中"
+        ],
+        [
+          "変化",
+          "日にちや病室を間違える"
+        ],
+        [
+          "検査",
+          "脳波が全体に遅くなる"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,329 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "50 歳の女性。顔面の皮疹を主訴に来院した。3 日前から38 ℃台の発熱、悪寒を認め、顔面に熱感を伴う皮疹が出現し、急速に両側に拡大した。右耳後部リンパ節の腫大を認めた。血液所見：赤血球458 万、Hb 12.5 g/dL、白血球12,100、血小板34 万。CRP 7.8 mg/dL。右顔面の皮疹の写真（別冊No. 6）を別に示す。最も考えられる診断はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "せ つ"
+      },
+      {
+        "label_official": "b",
+        "text": "丹 毒"
+      },
+      {
+        "label_official": "c",
+        "text": "ひょう疽"
+      },
+      {
+        "label_official": "d",
+        "text": "ブドウ球菌性熱傷様皮膚症候群"
+      },
+      {
+        "label_official": "e",
+        "text": "蜂窩織炎"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "最も考えられる診断はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。発熱を伴う顔面の皮疹。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "50歳の女性。顔面の皮疹を主訴に来院した。3日前から38度台の発熱、悪寒を認め、顔面に熱感を伴う皮疹が出現し、急速に両側に拡大した。右耳後部リンパ節の腫大を認めた。血液所見、赤血球458万、エイチビー12.5グラム毎デシリットル、白血球12100、血小板34万。シーアールピー7.8ミリグラム毎デシリットル。右顔面の皮疹の写真、別冊第6図、を別に示す。最も考えられる診断はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "顔の側面を写した写真です。頬から耳の周囲にかけて広い赤い部分があり、一部で周囲の皮膚と境目が分かります。頬の表面は腫れて光沢があります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、せつ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、丹毒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、ひょう疽。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、ブドウ球菌性熱傷様皮膚症候群。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、蜂窩織炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられる診断はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。急な発熱と、境目がはっきりした顔の赤みは、丹毒に合います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの丹毒は、皮膚の浅い部分の細菌感染です。顔が熱を持ち、赤みが急に広がりました。赤い場所と周りの境がはっきりしていることが手がかりです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーのせつは、毛の根元を中心にうみがたまる感染です。顔全体へ広がる境のはっきりした赤みとは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーのひょう疽は、指などに起こる感染です。この症例は顔に広がった皮疹です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの熱傷様皮膚症候群は、広い範囲で皮膚の表面がはがれる病気です。設問の赤みの特徴とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの蜂窩織炎は、皮膚のより深い部分にも及ぶ感染です。丹毒ほどはっきりした赤みの境目がないことが多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "顔の皮膚の感染では、赤くなった部分と周りの皮膚の境がはっきりしているかを見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "せ つ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "丹 毒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "ひょう疽",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "ブドウ球菌性熱傷様皮膚症候群",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "蜂窩織炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 6",
+      "meaning": "別冊の図番号",
+      "reading": "第6図"
+    },
+    {
+      "literal": "38  °C",
+      "meaning": "数値と単位",
+      "reading": "38度"
+    },
+    {
+      "literal": "12.5 g/dL",
+      "meaning": "数値と単位",
+      "reading": "12.5グラム毎デシリットル"
+    },
+    {
+      "literal": "7.8 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "7.8ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "Hb",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチビー"
+    },
+    {
+      "literal": "CRP",
+      "meaning": "文字、略号または型番",
+      "reading": "シーアールピー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig6.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "皮膚の感染で赤みを見る",
+      "rows": [
+        [
+          "丹毒",
+          "浅い部分。赤みの境がはっきりしやすい"
+        ],
+        [
+          "蜂窩織炎",
+          "深い部分にも及び、境が明瞭でないことが多い"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig6.webp"
+  ]
+}

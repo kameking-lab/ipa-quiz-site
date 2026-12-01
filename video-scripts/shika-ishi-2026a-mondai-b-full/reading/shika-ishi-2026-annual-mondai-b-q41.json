@@ -1,0 +1,267 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-b-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "口腔に水疱が出現するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "風　疹"
+      },
+      {
+        "label_official": "b",
+        "text": "麻　疹"
+      },
+      {
+        "label_official": "c",
+        "text": "手足口病"
+      },
+      {
+        "label_official": "d",
+        "text": "ヘルパンギーナ"
+      },
+      {
+        "label_official": "e",
+        "text": "流行性耳下腺炎"
+      }
+    ],
+    "answer_official_label": [
+      "c",
+      "d"
+    ]
+  },
+  "ask": {
+    "text": "口腔に水疱が出現するのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。口腔の水疱。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "口腔に水疱が出現するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。風疹。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。麻疹。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。手足口病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。ヘルパンギーナ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。流行性耳下腺炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "口腔に水疱が出現するのはどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はシーとディー。手足口病とヘルパンギーナです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "シーの手足口病では、口のほか手や足にも発疹が出ます。ディーのヘルパンギーナでは、のどの奥に小さな水疱が出やすくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": [
+        "c",
+        "d"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの風疹では、皮膚の発疹やリンパ節の腫れが手がかりです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの麻疹では、頬の内側に白いコプリック斑が出ることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの流行性耳下腺炎では、耳の下にある唾液腺の腫れが目立ちます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "口の中の小さな水疱は、手足口病とヘルパンギーナに共通します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "風　疹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "麻　疹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "手足口病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "ヘルパンギーナ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "流行性耳下腺炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Koplik",
+      "meaning": "英字の読み",
+      "reading": "ケーオーピーエルアイケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "口の中にできる水疱",
+      "rows": [
+        [
+          "手足口病",
+          "口・手・足に所見"
+        ],
+        [
+          "ヘルパンギーナ",
+          "のどの奥に小水疱"
+        ],
+        [
+          "麻疹",
+          "頬の内側にコプリック斑"
+        ]
+      ]
+    }
+  ]
+}

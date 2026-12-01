@@ -1,0 +1,313 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q91",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677928.pdf#page=2",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf#page=1"
+  },
+  "original": {
+    "prompt": "ファンデルワールスの状態方程式（1）は、理想気体の状態方程式を実在気体について補正した式の1つである。理想気体とファンデルワールスの状態方程式に関する記述として正しいのはどれか。２つ選べ。\n（p + an²/V²）（V − nb）= nRT　　（1）\np：圧力、V：体積、n：物質量（mol）、R：気体定数、T：絶対温度",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "理想気体では、気体分子間の相互作用の大きさを正の一定の値と仮定している。"
+      },
+      {
+        "label_official": "2",
+        "text": "a は気体分子の衝突頻度を表す。"
+      },
+      {
+        "label_official": "3",
+        "text": "b は気体分子1 mol がもつ排除体積を表す。"
+      },
+      {
+        "label_official": "4",
+        "text": "p + an²/V² は、気体分子間の相互作用を考慮して補正した圧力である。"
+      },
+      {
+        "label_official": "5",
+        "text": "（V − nb）は、気体分子間の相互作用を考慮して補正した体積である。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "理想気体とファンデルワールスの状態方程式に関する記述として正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。気体の状態方程式。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ファンデルワールスの状態方程式、式1は、理想気体の状態方程式を実在気体について補正した式の1つである。理想気体とファンデルワールスの状態方程式に関する記述として正しいのはどれか。2つ選べ。式1。ピーに、ブイの二乗を分母、エーかけるエヌの二乗を分子とした項を足します。その和に、ブイからエヌかけるビーを引いた値をかけると、エヌかけるアールかけるティーに等しくなります。ピーは圧力、ブイは体積、エヌは物質量で単位はモル、アールは気体定数、ティーは絶対温度です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、理想気体では、気体分子間の相互作用の大きさを正の一定の値と仮定している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーは気体分子の衝突頻度を表す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビーは気体分子1モルがもつ排除体積を表す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ピーに、分母がブイの二乗、分子がエーかけるエヌの二乗の項を足した値は、気体分子間の相互作用を考慮して補正した圧力である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ブイからエヌかけるビーを引いた値は、気体分子間の相互作用を考慮して補正した体積である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "理想気体とファンデルワールスの状態方程式に関する記述として正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーは気体分子一モル当たりの排除体積です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "4番も正解です。ピーに項を足すと、引力を考慮した圧力になります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の排除体積とは、分子が場所を取るため自由に使えない体積です。4番では、引力で測定圧が小さくなる分を、ピーに足し戻します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は理想気体に一定の分子間力を仮定しています。理想気体では分子間力を無視します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番ではエーが衝突の頻度を表すとしています。エーは分子間の引力の強さに関係します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のブイからエヌビーを引く補正は、分子の大きさを考慮し、自由に動ける体積を求めるものです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実在気体では、分子そのものの大きさと、分子同士の引力を別々に補います。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正の一定の値",
+      "error_span": "正の一定の値",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "衝突頻度",
+      "error_span": "衝突頻度",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "b は気体分子1 mol がもつ排除体積を表す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "p + an²/V² は、気体分子間の相互作用を考慮して補正した圧力である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "気体分子間の相互作用",
+      "error_span": "気体分子間の相互作用",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "1 mol",
+      "meaning": "数値と単位",
+      "reading": "1モル"
+    },
+    {
+      "literal": "b",
+      "meaning": "文字、略号または型番",
+      "reading": "ビー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または電荷",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "V",
+      "meaning": "文字、略号または型番",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "nb",
+      "meaning": "文字、略号または型番",
+      "reading": "エヌビー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "実在気体の2つの補正",
+      "rows": [
+        [
+          "圧力",
+          "引力の分を加える"
+        ],
+        [
+          "体積",
+          "分子が占める分を引く"
+        ],
+        [
+          "b",
+          "1 mol当たりの排除体積"
+        ]
+      ]
+    }
+  ]
+}

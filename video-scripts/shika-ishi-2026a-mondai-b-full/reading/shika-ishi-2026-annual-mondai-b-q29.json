@@ -1,0 +1,284 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-b-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "収縮期血圧が130　mmHg、拡張期血圧が70　mmHg の時の平均血圧はどれか。\n1 つ選べ。\n　ただし、小数点以下第1 位を四捨五入すること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "87　mmHg"
+      },
+      {
+        "label_official": "b",
+        "text": "90　mmHg"
+      },
+      {
+        "label_official": "c",
+        "text": "100　mmHg"
+      },
+      {
+        "label_official": "d",
+        "text": "110　mmHg"
+      },
+      {
+        "label_official": "e",
+        "text": "113 mmHg"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "収縮期130、拡張期70ミリメートル水銀柱のときの平均血圧はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。平均血圧の計算。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "収縮期血圧が130ミリメートル水銀柱、拡張期血圧が70ミリメートル水銀柱の時の平均血圧はどれか。1つ選べ。ただし、小数点以下第1位を四捨五入すること。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。87ミリメートル水銀柱。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。90ミリメートル水銀柱。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。100ミリメートル水銀柱。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。110ミリメートル水銀柱。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。113ミリメートル水銀柱。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "収縮期130、拡張期70ミリメートル水銀柱のときの平均血圧はどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はビー。平均血圧は九十ミリメートル水銀柱です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "上の血圧は百三十、下の血圧は七十です。差は六十です。その三分の一は二十です。下の七十に二十を足すと九十です。四捨五入しても値は変わりません。",
+      "transform_codes": [],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの八十七では、下の血圧に足す量が二十より小さくなります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの百は上下の血圧の単純な平均です。下の血圧に差の三分の一を足す計算を使います。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの百十では、下に四十を足す計算になります。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの百十三も、下の血圧に足す量が二十を超えます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "拡張期血圧に、上と下の血圧の差の三分の一を足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "87　mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "90　mmHg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "100　mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "110　mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "113 mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "　mmHg",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": " mmHg",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル水銀柱"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "平均血圧の概算",
+      "rows": [
+        [
+          "脈圧",
+          "130 − 70 = 60 mmHg"
+        ],
+        [
+          "脈圧の1/3",
+          "60 ÷ 3 = 20 mmHg"
+        ],
+        [
+          "平均血圧",
+          "70 + 20 = 90 mmHg"
+        ]
+      ],
+      "pinned_numbers": [
+        "130 mmHg",
+        "70 mmHg",
+        "90 mmHg"
+      ]
+    }
+  ]
+}

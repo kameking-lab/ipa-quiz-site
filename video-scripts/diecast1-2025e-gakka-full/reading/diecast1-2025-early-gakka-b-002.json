@@ -1,0 +1,237 @@
+{
+  "question_id": "diecast1-2025-early-gakka-b-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B34-%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%EF%BC%88%E3%83%9B%E3%83%83%E3%83%88%E3%83%81%E3%83%A3%E3%83%B3%E3%83%90%E3%83%80%E3%82%A4%E3%82%AB%E3%82%B9%E3%83%88%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図は、射出における低速から高速への切換を、溶湯がゲートに達した時点で行った三変化射出の圧力と移動距離を示している。下図中の、t（時間）が表しているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "増圧昇圧時間"
+      },
+      {
+        "label_official": "ロ",
+        "text": "充填時間"
+      },
+      {
+        "label_official": "ハ",
+        "text": "充填昇圧時間"
+      },
+      {
+        "label_official": "ニ",
+        "text": "増圧タイムラグ"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "三変化射出で、プランジャー停止直後の圧力曲線に示したティーは何の時間か。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。三変化射出の圧力と距離。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "模式図は、射出における低速から高速への切換を、溶湯がゲートに達した時点で行った三変化射出の圧力と移動距離を示している。記載の図中の、ティー、時間、が表しているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は時間です。プランジャーの移動距離を示す破線は、停止点で水平になります。ティーはその停止点の直後に相当する、溶湯圧力の実線が一度ほぼ水平になってから再び急に上がり始めるまでの区間です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、増圧昇圧時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、充填時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、充填昇圧時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、増圧タイムラグ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三変化射出で、プランジャー停止直後の圧力曲線に示したティーは何の時間か。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。充填が終わってから増圧が始まるまでの遅れです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの増圧タイムラグは、金属が型をいっぱいにして押し棒が止まってから、再び圧力が上がり始めるまでです。ロの充填時間は、型を満たしている間です。イとハの昇圧時間は、圧力が実際に上がっている間なので、待ち時間ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "金属が型を満たす時間と、満ちた後に再び圧力を上げるまでの待ち時間を区別します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "増圧昇圧時間",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "充填時間",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "充填昇圧時間",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "増圧タイムラグ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "文字、略号または型番",
+      "reading": "ティー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/diecast1/2025-early/b-002.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "timeline",
+      "title": "金型を満たした後の圧力",
+      "rows": [
+        [
+          "充填完了",
+          "押し棒が止まる"
+        ],
+        [
+          "増圧タイムラグ",
+          "圧力が再び上がるまでの遅れ"
+        ],
+        [
+          "昇圧",
+          "圧力が上がる区間"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/diecast1/2025-early/b-002.png"
+  ]
+}

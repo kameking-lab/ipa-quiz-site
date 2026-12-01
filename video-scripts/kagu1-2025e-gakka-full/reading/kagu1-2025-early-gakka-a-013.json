@@ -1,0 +1,169 @@
+{
+  "question_id": "kagu1-2025-early-gakka-a-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "さしがねの裏目は、表目の√2倍の目盛になっている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "さしがねの裏目は、表目のルート2倍の目盛になっていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。さしがねの表目と裏目。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真偽法の問13。さしがねの裏目は、表目のルート2倍の目盛になっている。",
+      "transform_codes": [
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "さしがねの裏目は、表目のルート2倍の目盛になっていますか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はまる。さしがねの裏の1目盛は、表の1目盛のルート2倍です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "さしがねの裏目は表目のルート2倍、という記述でした。さしがねは直角に曲がったものさしです。正方形の辺を1とすると、三平方の定理で対角線はルート2です。この関係と同じ比で、裏目と表目の間隔を取っています。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "さしがねの裏目は、正方形の辺の長さを対角線の長さへ換算できる目盛りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "表目の√2倍の目盛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "表目の√2倍の目盛",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "ルート"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽を示す印",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽を示す印",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "calc",
+      "title": "表目と裏目の間隔",
+      "rows": [
+        [
+          "基準",
+          "表目の1目盛"
+        ],
+        [
+          "正方形の対角線",
+          "√(1² ＋ 1²) ＝ √2"
+        ],
+        [
+          "対応",
+          "裏目の1目盛は表目の√2倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "表目の間隔 1",
+        "√2 ≈ 1.414"
+      ]
+    }
+  ]
+}

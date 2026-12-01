@@ -1,0 +1,234 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "成人に対するアドバンス・ケア・プランニング〈ACP〉の実施において正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "医療チームの方針を優先する。"
+      },
+      {
+        "label_official": "b",
+        "text": "終末期に入ってから実施する。"
+      },
+      {
+        "label_official": "c",
+        "text": "安易に希望を変更しないように説明する。"
+      },
+      {
+        "label_official": "d",
+        "text": "患者の意思決定能力が不十分な場合は実施しない。"
+      },
+      {
+        "label_official": "e",
+        "text": "病状が進行すると出現するかもしれない症状を説明する。"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "成人に対するアドバンス、ケア、プランニング、エーシーピーの実施において正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。アドバンスケアプランニング。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成人に対するアドバンス、ケア、プランニング、エーシーピーの実施において正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、医療チームの方針を優先する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、終末期に入ってから実施する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、安易に希望を変更しないように説明する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、患者の意思決定能力が不十分な場合は実施しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、病状が進行すると出現するかもしれない症状を説明する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "成人に対するアドバンス、ケア、プランニング、エーシーピーの実施において正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。病状が進んだ場合に出るかもしれない症状を説明します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは、今後出るかもしれない症状を伝えるという記述です。アドバンス・ケア・プランニングは、将来受けたい医療や支援を本人と考える取組です。終末期を待たず、状況が変われば希望を聞き直します。本人が意思を伝えにくいときも、分かる方法で伝えたり、家族などから希望を知ったりします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "今後の治療や暮らしの希望は、病状の見通しを共有し、本人と繰り返し話し合います。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "医療チームの方針を優先",
+      "error_span": "医療チームの方針を優先",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "終末期に入ってから",
+      "error_span": "終末期に入ってから",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "希望を変更しない",
+      "error_span": "希望を変更しない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "実施しない",
+      "error_span": "実施しない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "病状が進行すると出現するかもしれない症状を説明する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ACP",
+      "meaning": "文字、略号または型番",
+      "reading": "エーシーピー"
+    },
+    {
+      "literal": "〈",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "〉",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "これからの医療やケアを話し合う",
+      "rows": [
+        [
+          "共有",
+          "今後起こり得る症状を説明"
+        ],
+        [
+          "確認",
+          "本人が大事にしたいことを聞く"
+        ],
+        [
+          "見直し",
+          "状況や希望が変われば話し合う"
+        ]
+      ]
+    }
+  ]
+}

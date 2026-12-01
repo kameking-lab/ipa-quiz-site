@@ -1,0 +1,284 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q150",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677928.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "症状を教えてください。"
+      },
+      {
+        "label_official": "2",
+        "text": "医師から何と言われましたか。"
+      },
+      {
+        "label_official": "3",
+        "text": "これまでにお薬を飲んで、副作用を経験したことはありますか。"
+      },
+      {
+        "label_official": "4",
+        "text": "お薬の効果や副作用について、どのようなご不安をお持ちですか。"
+      },
+      {
+        "label_official": "5",
+        "text": "お薬を服用するにあたって、どのような支援が必要だとお考えですか。"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。二つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問150。服薬指導での解釈モデル。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、症状を教えてください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、医師から何と言われましたか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、これまでにお薬を飲んで、副作用を経験したことはありますか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、お薬の効果や副作用について、どのようなご不安をお持ちですか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、お薬を服用するにあたって、どのような支援が必要だとお考えですか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。薬についてどんな不安があるかを聞きます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "5番も正解です。必要だと考える支援を聞きます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "解釈モデルは、病気をどう考え、薬に何を期待し、何を心配するかという、患者の考え方です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の効果や副作用への不安は、薬を本人がどう受け止めているかを聞く質問です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の必要な支援は、薬を使うために本人が何を求めているかを尋ねています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の症状を尋ねる質問は、体に起きた変化を確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の医師から言われた内容は、すでに伝えられた説明を聞く質問です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の副作用の有無は、薬を使ったときの過去の経験を確認します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "解釈モデルを知るには、患者自身が薬や治療をどう受け止めているかを聞きます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "症状を教えてください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "医師から何と言われましたか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "これまでにお薬を飲んで、副作用を経験したことはありますか。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "お薬の効果や副作用について、どのようなご不安をお持ちですか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "お薬を服用するにあたって、どのような支援が必要だとお考えですか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "患者の考えを聞く質問",
+      "rows": [
+        [
+          "不安",
+          "薬の効果・副作用をどう考えるか"
+        ],
+        [
+          "期待",
+          "どのような支援が必要か"
+        ],
+        [
+          "事実の確認",
+          "症状・医師の説明・副作用歴"
+        ]
+      ]
+    }
+  ]
+}

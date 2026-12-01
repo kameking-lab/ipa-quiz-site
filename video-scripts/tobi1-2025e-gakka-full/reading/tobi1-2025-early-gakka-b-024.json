@@ -1,0 +1,235 @@
+{
+  "question_id": "tobi1-2025-early-gakka-b-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%2Epdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07%2D1%2DB62%2D%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89%2D1%E7%B4%9A%2D%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8%2Epdf",
+    "law_reference_date": "2025-08-24"
+  },
+  "original": {
+    "prompt": "保護帽に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "足場の解体作業中は、必ず着用する。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "保護帽内の換気用に穴を空けるなどの改造加工をしてもよい。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "着用にあたっては、あごひもを確実に締める。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "衝撃吸収ライナーに著しい傷や割れがないものを使用する。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "保護帽に関する記述として、適切でないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。保護帽の扱い。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保護帽に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、足場の解体作業中は、必ず着用する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、保護帽内の換気用に穴を空けるなどの改造加工をしてもよい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、着用にあたっては、あごひもを確実に締める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、衝撃吸収ライナーに著しい傷や割れがないものを使用する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保護帽に関する記述として、適切でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "不適切なのはロ。換気のために保護帽へ穴を開けるなど、改造してはいけません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは換気用の穴を開けてもよいとしています。保護帽は、落下物などの衝撃を受け止める形と強さで作られています。穴を開けると強さが変わり、保護できなくなるおそれがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは足場の解体時に着用するという記述です。部材などが落ちる危険があるので、頭を守ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのあごひもは確実に締めます。作業中に帽子がずれたり、衝撃で外れたりするのを防ぎます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの衝撃吸収ライナーは帽子の内側で衝撃を和らげる部品です。大きな傷や割れがないものを使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保護帽の性能を保つには、手を加えず、傷を点検し、あごひもを締めます。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "足場の解体作業中は、必ず着用する。",
+      "error_span": "足場の解体作業中は、必ず着用する。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "改造加工をしてもよい",
+      "error_span": "改造加工をしてもよい",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "着用にあたっては、あごひもを確実に締める。",
+      "error_span": "着用にあたっては、あごひもを確実に締める。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "衝撃吸収ライナーに著しい傷や割れがないものを使用する。",
+      "error_span": "衝撃吸収ライナーに著しい傷や割れがないものを使用する。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "保護帽を使う前に",
+      "rows": [
+        [
+          "点検",
+          "傷や割れがないか見る"
+        ],
+        [
+          "着用",
+          "あごひもを確実に締める"
+        ],
+        [
+          "管理",
+          "穴を開けるなどの改造をしない"
+        ]
+      ]
+    }
+  ]
+}

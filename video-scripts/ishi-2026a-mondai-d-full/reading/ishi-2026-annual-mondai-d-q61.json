@@ -1,0 +1,354 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q61",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "40 歳の初妊婦（1 妊0 産）。妊娠33 週0 日、持続する下腹部痛と頭痛を主訴に来院した。既往歴に特記すべきことはない。喫煙は25 歳から現在まで10 本/日。血圧154/98 mmHg。腟鏡診で少量の出血を認め、子宮口は3 cm 開大している。尿蛋白3 ＋。経腹超音波像（別冊No. 28Ａ）と胎児心拍数陣痛図（別冊No. 28Ｂ）とを別に示す。帝王切開を施行する方針とした。帝王切開の適切な施行時期はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "直ちに"
+      },
+      {
+        "label_official": "b",
+        "text": "頭部単純CT 後"
+      },
+      {
+        "label_official": "c",
+        "text": "輸血製剤到着後"
+      },
+      {
+        "label_official": "d",
+        "text": "ベタメタゾン投与後"
+      },
+      {
+        "label_official": "e",
+        "text": "凝固・線溶検査の結果到着後"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "帝王切開の適切な施行時期はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。妊娠後期の腹痛と出血。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "40歳の初妊婦、1妊0産。妊娠33週0日、持続する下腹部痛と頭痛を主訴に来院した。既往歴に特記すべきことはない。喫煙は25歳から現在まで1日10本。血圧上が154、下が98ミリメートル水銀柱。腟鏡診で少量の出血を認め、子宮口は3センチメートル開大している。尿蛋白3プラス。経腹超音波像、別冊第28図エー、と胎児心拍数陣痛図、別冊第28図ビー、とを別に示す。帝王切開を施行する方針とした。帝王切開の適切な施行時期はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "経腹超音波像には胎児と胎盤の位置が示されています。胎盤が厚く見える部分があり、子宮壁との間に内部の見え方が不均一な領域があります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "胎児心拍数と子宮収縮を同じ時間軸で記録しています。上段の心拍数が毎分160前後から一時的に下がる箇所が繰り返され、下段の子宮収縮の山との前後関係が読み取れます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、直ちに。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、頭部単純シーティー後。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、輸血製剤到着後。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、ベタメタゾン投与後。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、凝固、線溶検査の結果到着後。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "帝王切開の適切な施行時期はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。母体と胎児の状態から、直ちに帝王切開を行います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは直ちに帝王切開を行う答えです。下腹部の痛みと出血があり、超音波と胎児の心拍にも異常があります。胎盤が早くはがれて赤ちゃんの状態が悪くなる可能性を考え、娩出を急ぎます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは頭部シーティーの後にする対応です。胎児の状態が悪いので、頭の検査が終わるまで待つ状況ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは輸血用の血が届いた後です。輸血の準備は必要でも、届くまで娩出を止めずに並行して進めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーのベタメタゾンは胎児の肺の成熟を助けます。その効果を待つ時間の余裕がありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは血の固まり方の結果を待つ対応です。必要な検査と、急いで出産させる対応は同時に進めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "母体の出血と胎児の状態が緊急なら、検査や輸血の準備は手術を遅らせずに進めます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "直ちに",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "頭部単純CT 後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "輸血製剤到着後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "ベタメタゾン投与後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "凝固・線溶検査の結果到着後",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No. 28",
+      "meaning": "別冊の図番号",
+      "reading": "第28図"
+    },
+    {
+      "literal": "10 本/日",
+      "meaning": "1日当たりの本数",
+      "reading": "1日10本"
+    },
+    {
+      "literal": "154/98 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が154、下が98ミリメートル水銀柱"
+    },
+    {
+      "literal": "3 cm",
+      "meaning": "数値と単位",
+      "reading": "3センチメートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "付加または電荷",
+      "reading": "プラス"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "文字、略号または型番",
+      "reading": "ビー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "CT",
+      "meaning": "文字、略号または型番",
+      "reading": "シーティー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig28a.webp"
+    },
+    {
+      "id": "figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/ishi/2026-d-fig28b.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "母体と胎児に緊急所見がある",
+      "rows": [
+        [
+          "手がかり",
+          "持続する腹痛・出血・胎児心拍異常"
+        ],
+        [
+          "対応",
+          "直ちに帝王切開"
+        ],
+        [
+          "並行して行う",
+          "検査や輸血の準備"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig28a.webp",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig28b.webp"
+  ]
+}

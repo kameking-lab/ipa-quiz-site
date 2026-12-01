@@ -1,0 +1,271 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q44",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "75 歳の女性。最近①疲れやすく、②日中も眠気が強いことを主訴に来院した。③歩く速度が遅くなり、脚が細くなったと感じている。身長150 cm、体重40 kg（④半年間で3 kg の体重減少）。⑤握力は右14 kg、左11 kg であった。\n 　下線部のうち、身体的フレイルか否かを判断する上で、必要な項目として誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "①"
+      },
+      {
+        "label_official": "b",
+        "text": "②"
+      },
+      {
+        "label_official": "c",
+        "text": "③"
+      },
+      {
+        "label_official": "d",
+        "text": "④"
+      },
+      {
+        "label_official": "e",
+        "text": "⑤"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "身体的フレイルを判断する上で、必要な項目として誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。身体的フレイルの評価。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "75歳の女性。最近1番疲れやすく、2番日中も眠気が強いことを主訴に来院した。3番歩く速度が遅くなり、脚が細くなったと感じている。身長150センチメートル、体重40キログラム、4番半年間で3キログラムの体重減少。5番握力は右14キログラム、左11キログラムであった。下線部のうち、身体的フレイルか否かを判断する上で、必要な項目として誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、下線1、疲れやすい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、下線2、日中も眠気が強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、下線3、歩く速度が遅くなった。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、下線4、半年間で3キログラムの体重減少。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、下線5、握力は右14キログラム、左11キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身体的フレイルを判断する上で、必要な項目として誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "誤っているのはビー。2番の日中の眠気は、身体的フレイルの判定項目に入りません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは日中に眠気が強いことです。フレイルは年齢とともに体の予備の力が低下する状態です。身体面では、体重が減る、歩く速度が遅い、握力が弱い、疲れやすいといった項目を見ます。日中の眠気自体はその項目ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "身体的フレイルでは、体重が減ったか、疲れやすくなったか、歩く力や握力が弱くなったかなどを見ます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "①",
+      "error_span": "①",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "②",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "③",
+      "error_span": "③",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "④",
+      "error_span": "④",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "⑤",
+      "error_span": "⑤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸で囲んだ記号",
+      "reading": "1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸で囲んだ記号",
+      "reading": "2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸で囲んだ記号",
+      "reading": "3番"
+    },
+    {
+      "literal": "④",
+      "meaning": "丸で囲んだ記号",
+      "reading": "4番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸で囲んだ記号",
+      "reading": "5番"
+    },
+    {
+      "literal": "150 cm",
+      "meaning": "数値と単位",
+      "reading": "150センチメートル"
+    },
+    {
+      "literal": "40 kg",
+      "meaning": "数値と単位",
+      "reading": "40キログラム"
+    },
+    {
+      "literal": "3 kg",
+      "meaning": "数値と単位",
+      "reading": "3キログラム"
+    },
+    {
+      "literal": "14 kg",
+      "meaning": "数値と単位",
+      "reading": "14キログラム"
+    },
+    {
+      "literal": "11 kg",
+      "meaning": "数値と単位",
+      "reading": "11キログラム"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "身体的フレイルの確認",
+      "rows": [
+        [
+          "項目の例",
+          "疲れやすさ・歩行速度・体重減少・握力"
+        ],
+        [
+          "項目にない",
+          "日中の眠気そのもの"
+        ]
+      ]
+    }
+  ]
+}

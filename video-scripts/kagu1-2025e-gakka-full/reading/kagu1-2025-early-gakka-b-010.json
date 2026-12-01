@@ -1,0 +1,263 @@
+{
+  "question_id": "kagu1-2025-early-gakka-b-010",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B51-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "板材の変形とその名称の組合せとして、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "図イ：弓反り"
+      },
+      {
+        "label_official": "ロ",
+        "text": "図ロ：うねり反り"
+      },
+      {
+        "label_official": "ハ",
+        "text": "図ハ：幅(樋)反り"
+      },
+      {
+        "label_official": "ニ",
+        "text": "図ニ：盆反り"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "板材の変形とその名称の組合せとして、誤っているものはどれか。1つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。板材の変形。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "択一法の問10。板材の変形とその名称の組合せとして、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "四枚の板の変形を斜め上から描いています。長さ方向と幅方向の形を順に読み、付けられた名称も読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。長い辺が全体になだらかな弧を描く形と、弓反り。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。長い辺が波を打つ形と、うねり反り。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。板の幅の断面が樋のように曲がる形と、幅反り、別名とい反り。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。板の長手方向で対角の隅が同一平面からずれる形と、盆反り。",
+      "transform_codes": [
+        "label",
+        "figure"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "板材の変形とその名称の組合せとして、誤っているものはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "誤っているのはニ。板の対角の隅がずれる形は、盆反りというよりねじれです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ニは対角にある隅が互いにずれる変形を盆反りとしています。板を平面に置くと隅が浮くような、ねじれの形です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの弓反りは、板が長さに沿って弓のように曲がります。長い方の端どうしと中央の高さを比べると分かります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロのうねり反りは、板が途中で波を打つように高くなったり低くなったりする形です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの幅反りは、板を幅の方向に見たとき、両縁に対して中央が違う高さになる形です。雨どいのような曲がり方です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "板の変形は、長い方向に曲がるのか、幅の方向か、隅がねじれるのかを見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "図イ：弓反り",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "図ロ：うねり反り",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "図ハ：幅(樋)反り",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "盆反り",
+      "error_span": "盆反り",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "板が反る向き",
+      "rows": [
+        [
+          "弓反り",
+          "長さ方向に弓状"
+        ],
+        [
+          "うねり反り",
+          "波を打つ"
+        ],
+        [
+          "幅反り",
+          "幅方向に雨どい状"
+        ],
+        [
+          "ねじれ",
+          "対角の隅にずれ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kagu1/2025-early-b-010.png"
+  ]
+}

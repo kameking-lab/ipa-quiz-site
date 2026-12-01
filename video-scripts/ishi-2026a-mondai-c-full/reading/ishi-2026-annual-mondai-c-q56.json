@@ -1,0 +1,281 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q56",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "64 歳の男性。定期受診で来院した。10 年前から高血圧症で①降圧薬を内服している。5 年前から不眠症で②睡眠不足改善のためのカウンセリングを受けている。1 年前の退職後から、体力維持のために週に1 回の頻度で市町村による③体操教室に参加している。喫煙（20 本/日）は紙巻たばこから④加熱式たばこに変更した。飲酒は⑤機会飲酒（日本酒3 合（アルコール濃度15 %）/回）。意識は清明。身長172cm、体重63 kg。脈拍72/分、整。血圧124/74　mmHg。心音と呼吸音とに異常を認めない。下腿に浮腫は認めない。\n 　下線部のうち、この患者で一次予防に該当するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "①"
+      },
+      {
+        "label_official": "b",
+        "text": "②"
+      },
+      {
+        "label_official": "c",
+        "text": "③"
+      },
+      {
+        "label_official": "d",
+        "text": "④"
+      },
+      {
+        "label_official": "e",
+        "text": "⑤"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "この患者の行動や治療のうち、一次予防に該当するのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問56。生活習慣と一次予防。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "64歳の男性。定期受診で来院した。10年前から高血圧症で1番降圧薬を内服している。5年前から不眠症で2番睡眠不足改善のためのカウンセリングを受けている。1年前の退職後から、体力維持のために週に1回の頻度で市町村による3番体操教室に参加している。喫煙、1日20本は紙巻たばこから4番加熱式たばこに変更した。飲酒は5番機会飲酒、日本酒3合、アルコール濃度15パーセント、回。意識は清明。身長172センチメートル、体重63キログラム。脈拍72毎分、整。血圧上が124、下が74ミリメートル水銀柱。心音と呼吸音とに異常を認めない。下腿に浮腫は認めない。下線部のうち、この患者で一次予防に該当するのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、下線1、降圧薬を内服している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、下線2、睡眠不足改善のためのカウンセリングを受けている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、下線3、市町村による体操教室に参加している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、下線4、紙巻たばこから加熱式たばこに変更した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、下線5、機会飲酒で、1回にアルコール濃度15パーセントの日本酒3合を飲む。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者の行動や治療のうち、一次予防に該当するのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー。病気や生活機能の低下を防ぐ、3番の体操教室です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの体操教室は、体力を保つために参加しています。体を動かすことで、病気や生活機能の低下が起きる前から予防します。降圧薬や不眠の相談は、すでにある症状や病気への対応です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一次予防は、病気になった後の治療ではなく、起きる前から健康を保つ取組です。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "①",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "②",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "④",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "⑤",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸で囲んだ記号",
+      "reading": "1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸で囲んだ記号",
+      "reading": "2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸で囲んだ記号",
+      "reading": "3番"
+    },
+    {
+      "literal": "④",
+      "meaning": "丸で囲んだ記号",
+      "reading": "4番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "丸で囲んだ記号",
+      "reading": "5番"
+    },
+    {
+      "literal": "20 本/日",
+      "meaning": "1日当たりの本数",
+      "reading": "1日20本"
+    },
+    {
+      "literal": "124/74 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が124、下が74ミリメートル水銀柱"
+    },
+    {
+      "literal": "15 %",
+      "meaning": "数値と単位",
+      "reading": "15パーセント"
+    },
+    {
+      "literal": "172cm",
+      "meaning": "数値と単位",
+      "reading": "172センチメートル"
+    },
+    {
+      "literal": "63 kg",
+      "meaning": "数値と単位",
+      "reading": "63キログラム"
+    },
+    {
+      "literal": "72/分",
+      "meaning": "数値と単位",
+      "reading": "72毎分"
+    },
+    {
+      "literal": "/",
+      "meaning": "併記の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "予防と治療を区別する",
+      "rows": [
+        [
+          "一次予防",
+          "体力維持のための体操教室"
+        ],
+        [
+          "発症後の対応",
+          "降圧薬、不眠症のための相談"
+        ]
+      ]
+    }
+  ]
+}

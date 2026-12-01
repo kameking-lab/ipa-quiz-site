@@ -1,0 +1,350 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "46 歳の男性。健診で高血圧と脂質異常症を指摘され来院した。1 年前から腰と両膝の痛みがある。身長168 cm、体重100 kg。脈拍68/分、整。血圧148/92　mmHg。尿所見：蛋白（－）、糖（－）、ケトン体（－）。血液生化学所見：AST 32U/L、ALT 46 U/L、尿素窒素18 mg/dL、クレアチニン0.8 mg/dL、空腹時血糖98 mg/dL、HbA1c 5.4 %（基準4.9～6.0）、総コレステロール222 mg/dL、トリグリセリド235 mg/dL、LDL コレステロール118 mg/dL。\n 　まず行うべき治療はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "食事療法"
+      },
+      {
+        "label_official": "b",
+        "text": "スリーブ状胃切除術"
+      },
+      {
+        "label_official": "c",
+        "text": "SGLT 2 阻害薬の投与"
+      },
+      {
+        "label_official": "d",
+        "text": "長時間ジョギングの指導"
+      },
+      {
+        "label_official": "e",
+        "text": "GLP-1 受容体作動薬の投与"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "まず行うべき治療はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。高血圧を伴う肥満の治療。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "46歳の男性。健診で高血圧と脂質異常症を指摘され来院した。1年前から腰と両膝の痛みがある。身長168センチメートル、体重100キログラム。脈拍68毎分、整。血圧上が148、下が92ミリメートル水銀柱。尿所見、蛋白、陰性、糖、陰性、ケトン体、陰性。血液生化学所見、エーエスティー32単位毎リットル、エーエルティー46単位毎リットル、尿素窒素18ミリグラム毎デシリットル、クレアチニン0.8ミリグラム毎デシリットル、空腹時血糖98ミリグラム毎デシリットル、ヘモグロビン、エーワンシー5.4パーセント、基準4.9から6.0、総コレステロール222ミリグラム毎デシリットル、トリグリセリド235ミリグラム毎デシリットル、エルディーエルコレステロール118ミリグラム毎デシリットル。まず行うべき治療はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、食事療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、スリーブ状胃切除術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、エスジーエルティー2阻害薬の投与。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、長時間ジョギングの指導。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、ジーエルピー、1受容体作動薬の投与。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "まず行うべき治療はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。最初に行うのは、食事療法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの食事療法は、体重や血圧などを管理するために食事を見直すことです。この人は身長1.68メートルで体重100キロです。100を1.68の2乗で割ると、ビーエムアイは約35.4です。腰と両ひざの痛みもあるので、長時間のジョギングより食事の見直しを優先します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "肥満があってひざや腰も痛むときは、無理な運動を急がず、食事から生活習慣を見直します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "食事療法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "スリーブ状胃切除術",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "SGLT 2 阻害薬の投与",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "長時間ジョギングの指導",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "GLP-1 受容体作動薬の投与",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(-)",
+      "meaning": "検査の陰性表示",
+      "reading": "、陰性、"
+    },
+    {
+      "literal": "148/92 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が148、下が92ミリメートル水銀柱"
+    },
+    {
+      "literal": "168 cm",
+      "meaning": "数値と単位",
+      "reading": "168センチメートル"
+    },
+    {
+      "literal": "100 kg",
+      "meaning": "数値と単位",
+      "reading": "100キログラム"
+    },
+    {
+      "literal": "68/分",
+      "meaning": "数値と単位",
+      "reading": "68毎分"
+    },
+    {
+      "literal": "32U/L",
+      "meaning": "数値と単位",
+      "reading": "32単位毎リットル"
+    },
+    {
+      "literal": "46 U/L",
+      "meaning": "数値と単位",
+      "reading": "46単位毎リットル"
+    },
+    {
+      "literal": "18 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "18ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "0.8 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "0.8ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "98 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "98ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "5.4 %",
+      "meaning": "数値と単位",
+      "reading": "5.4パーセント"
+    },
+    {
+      "literal": "222 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "222ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "235 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "235ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "118 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "118ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "HbA1c",
+      "meaning": "用語または略号",
+      "reading": "ヘモグロビン・エーワンシー"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "AST",
+      "meaning": "文字、略号または型番",
+      "reading": "エーエスティー"
+    },
+    {
+      "literal": "ALT",
+      "meaning": "文字、略号または型番",
+      "reading": "エーエルティー"
+    },
+    {
+      "literal": "LDL",
+      "meaning": "文字、略号または型番",
+      "reading": "エルディーエル"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "SGLT",
+      "meaning": "文字、略号または型番",
+      "reading": "エスジーエルティー"
+    },
+    {
+      "literal": "-",
+      "meaning": "型番、名称または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "GLP",
+      "meaning": "文字、略号または型番",
+      "reading": "ジーエルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "体格を数字で確認する",
+      "rows": [
+        [
+          "体重",
+          "100 kg"
+        ],
+        [
+          "身長",
+          "1.68 m"
+        ],
+        [
+          "BMI",
+          "100 ÷ 1.68² ≈ 35.4"
+        ],
+        [
+          "まず行う",
+          "食事療法"
+        ]
+      ],
+      "pinned_numbers": [
+        "体重 100 kg",
+        "身長 168 cm"
+      ]
+    }
+  ]
+}

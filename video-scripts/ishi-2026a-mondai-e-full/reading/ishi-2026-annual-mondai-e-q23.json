@@ -1,0 +1,255 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=12",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "院内感染サーベイランスの目的で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "発生原因の特定"
+      },
+      {
+        "label_official": "b",
+        "text": "発生状況の監視"
+      },
+      {
+        "label_official": "c",
+        "text": "再発防止策の策定"
+      },
+      {
+        "label_official": "d",
+        "text": "発症患者の転院促進"
+      },
+      {
+        "label_official": "e",
+        "text": "感染拡大リスクの評価"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "院内感染サーベイランスの目的で誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。院内感染サーベイランス。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "院内感染サーベイランスの目的で誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、発生原因の特定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、発生状況の監視。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、再発防止策の策定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、発症患者の転院促進。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、感染拡大リスクの評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "院内感染サーベイランスの目的で誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "誤っているのはディー。発症した患者に転院を促すことは、院内感染サーベイランスの目的ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは発症患者の転院を促すという選択肢です。サーベイランスは、院内の感染状況を継続して調べることです。個々の患者の転院を調整する業務とは目的が違います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの発生原因の特定では、集めた情報から、感染がいつ、どこで起きたかを調べられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの発生状況の監視では、感染者の数が増えているかなど、変化を継続して見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの再発防止策の策定では、集めた結果をもとに、同じことが起こらない対策を検討します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの感染拡大リスクの評価は、どこで広がりそうかを考えるために行います。結果を予防策に生かします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "院内感染サーベイランスでは、感染がどのくらい起きているかを追い、原因を考え、予防に生かします。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "発生原因の特定",
+      "error_span": "発生原因の特定",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "発生状況の監視",
+      "error_span": "発生状況の監視",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "再発防止策の策定",
+      "error_span": "再発防止策の策定",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "転院促進",
+      "error_span": "転院促進",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "感染拡大リスクの評価",
+      "error_span": "感染拡大リスクの評価",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "院内感染サーベイランス",
+      "rows": [
+        [
+          "集める",
+          "発生状況を継続して把握"
+        ],
+        [
+          "考える",
+          "原因や拡大リスクを評価"
+        ],
+        [
+          "防ぐ",
+          "再発防止策を作る"
+        ]
+      ]
+    }
+  ]
+}

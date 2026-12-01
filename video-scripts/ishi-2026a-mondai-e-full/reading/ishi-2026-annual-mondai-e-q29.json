@@ -1,0 +1,244 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=17",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "37 歳の女性。8 か月前に感染性心内膜炎から脳梗塞をきたし、リハビリテーションを行っているが右不全片麻痺が残存している。言語障害はなく、食事は左手でスプーンを使ってできるが、着替えやトイレ動作には介助が必要であり、通院も家族の付き添いが必要である。38 歳の正社員の夫、10 歳の長女と3 人暮らし。本人は、これまで正社員として勤務していたが、現在は休職中で復職の見込みは立っていない。この患者が利用できるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "介護保険"
+      },
+      {
+        "label_official": "b",
+        "text": "障害年金"
+      },
+      {
+        "label_official": "c",
+        "text": "生活保護"
+      },
+      {
+        "label_official": "d",
+        "text": "労災保険"
+      },
+      {
+        "label_official": "e",
+        "text": "指定難病医療費助成制度"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "片麻痺が残る患者の支援制度について、当てはまるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。片麻痺が残る患者の支援制度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "37歳の女性。8か月前に感染性心内膜炎から脳梗塞をきたし、リハビリテーションを行っているが右不全片麻痺が残存している。言語障害はなく、食事は左手でスプーンを使ってできるが、着替えやトイレ動作には介助が必要であり、通院も家族の付き添いが必要である。38歳の正社員の夫、10歳の長女と3人暮らし。本人は、これまで正社員として勤務していたが、現在は休職中で復職の見込みは立っていない。この患者が利用できるのはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、介護保険。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、障害年金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、生活保護。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、労災保険。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、指定難病医療費助成制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "片麻痺が残る患者の支援制度について、当てはまるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。脳梗塞後の障害が残るため、障害年金を検討できます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの障害年金は、一定の障害で生活や仕事への制限が続く人を支える制度です。この人は着替えやトイレに介助が必要で、復職の見込みも立っていません。エーの介護保険の利用年齢には、37歳のこの人は達していません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの生活保護は、世帯の収入や資産などで判断します。症例の情報だけでは要件を満たすとは言えません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの労災保険は、仕事中や通勤中のけがや病気などに対応します。この脳梗塞は、仕事や通勤に伴うものとして示されていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは指定難病の治療費を助ける制度です。脳梗塞後の片麻痺を理由にこの制度を使うという症例ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "病気の後に残った障害で生活や仕事が制限されるときは、障害年金の条件を確認します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "介護保険",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "障害年金",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "生活保護",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "労災保険",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "指定難病医療費助成制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "症例で検討する制度",
+      "rows": [
+        [
+          "障害年金",
+          "障害による生活・仕事の制限"
+        ],
+        [
+          "労災保険",
+          "仕事や通勤との関係"
+        ],
+        [
+          "指定難病の助成",
+          "対象となる病名の指定"
+        ]
+      ]
+    }
+  ]
+}

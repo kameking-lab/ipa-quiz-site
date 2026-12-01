@@ -1,0 +1,223 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "女性の骨盤内解剖で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "尿管は腹腔内を走行する。"
+      },
+      {
+        "label_official": "b",
+        "text": "卵巣動脈は腎動脈から分枝する。"
+      },
+      {
+        "label_official": "c",
+        "text": "子宮円索は基靱帯の一部を構成する。"
+      },
+      {
+        "label_official": "d",
+        "text": "子宮動脈は内腸骨動脈から分枝する。"
+      },
+      {
+        "label_official": "e",
+        "text": "Douglas 窩とは子宮と膀胱の間を指す。"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "女性の骨盤内解剖で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。女性の骨盤内解剖。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "女性の骨盤内解剖で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、尿管は腹腔内を走行する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、卵巣動脈は腎動脈から分枝する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、子宮円索は基靱帯の一部を構成する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、子宮動脈は内腸骨動脈から分枝する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、ディーオーユージーエルエーエス窩とは子宮と膀胱の間を指す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "女性の骨盤内解剖で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。子宮動脈は内腸骨動脈から分かれます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは子宮動脈が内腸骨動脈から分かれるという記述です。内腸骨動脈は骨盤の中へ血を運ぶ太い血管です。ビーの卵巣動脈は通常、腎臓の動脈ではなく腹部大動脈から分かれます。イーのダグラス窩は、子宮と膀胱の間ではなく、子宮と直腸の間のくぼみです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "子宮へ血を送る動脈と、卵巣へ血を送る動脈では、分かれ始める血管が異なります。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "腹腔内",
+      "error_span": "腹腔内",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "腎動脈",
+      "error_span": "腎動脈",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "基靱帯の一部",
+      "error_span": "基靱帯の一部",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "子宮動脈は内腸骨動脈から分枝する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "子宮と膀胱の間",
+      "error_span": "子宮と膀胱の間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Douglas",
+      "meaning": "文字、略号または型番",
+      "reading": "ディーオーユージーエルエーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "骨盤内で位置を確認する",
+      "rows": [
+        [
+          "子宮動脈",
+          "内腸骨動脈から分かれる"
+        ],
+        [
+          "卵巣動脈",
+          "腹部大動脈から分かれる"
+        ],
+        [
+          "ダグラス窩",
+          "子宮と直腸の間のくぼみ"
+        ]
+      ]
+    }
+  ]
+}

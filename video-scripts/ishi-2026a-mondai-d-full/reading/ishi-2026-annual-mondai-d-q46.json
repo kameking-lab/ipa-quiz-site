@@ -1,0 +1,324 @@
+{
+  "question_id": "ishi-2026-annual-mondai-d-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "9 か月の女児。左足を動かさないことに母親が気付き来院した。1 週間前から発熱、不機嫌があり、自宅近くの診療所で急性上気道炎と診断されていた。月齢相当の定期予防接種は接種済みである。不機嫌であるが、嘔吐は認めていない。体温40.2 ℃。大泉門は平坦、軟。左下肢に発赤、腫脹は認めない。左下肢は動かそうとせず、左股関節を他動的に動かすと他動方向によらず啼泣する。右下肢は動かし、右股関節を他動的に動かしても痛がる様子はない。左鼠径部のリンパ節の腫大を認める。血液所見：赤血球380 万、Hb 13.9 g/dL、Ht 39 %、白血球22,000（好中球88 %、好酸球1 %、好塩基球1 %、単球5 %、リンパ球5 %）、血小板25 万。CRP 16.3 mg/dL。最も考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "蜂巣炎"
+      },
+      {
+        "label_official": "b",
+        "text": "急性白血病"
+      },
+      {
+        "label_official": "c",
+        "text": "股関節脱臼"
+      },
+      {
+        "label_official": "d",
+        "text": "細菌性髄膜炎"
+      },
+      {
+        "label_official": "e",
+        "text": "化膿性股関節炎"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "最も考えられるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。発熱と片側下肢の動き。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "9か月の女児。左足を動かさないことに母親が気付き来院した。1週間前から発熱、不機嫌があり、自宅近くの診療所で急性上気道炎と診断されていた。月齢相当の定期予防接種は接種済みである。不機嫌であるが、嘔吐は認めていない。体温40.2度。大泉門は平坦、軟。左下肢に発赤、腫脹は認めない。左下肢は動かそうとせず、左股関節を他動的に動かすと他動方向によらず啼泣する。右下肢は動かし、右股関節を他動的に動かしても痛がる様子はない。左鼠径部のリンパ節の腫大を認める。血液所見、赤血球380万、エイチビー13.9グラム毎デシリットル、エイチティー39パーセント、白血球22000、好中球88パーセント、好酸球1パーセント、好塩基球1パーセント、単球5パーセント、リンパ球5パーセント、血小板25万。シーアールピー16.3ミリグラム毎デシリットル。最も考えられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、蜂巣炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、急性白血病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、股関節脱臼。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、細菌性髄膜炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、化膿性股関節炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。股関節に菌が入る化膿性股関節炎を考えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの化膿性股関節炎は、脚の付け根の関節に菌が入り炎症が起きる病気です。この子は発熱し、炎症の検査値が高く、片側の股関節を動かすと痛みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの蜂巣炎は、皮膚やその下の組織に菌が入る病気です。本問は股関節を動かしたときの痛みが目立ちます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの急性白血病は血を作る細胞の病気です。ここでは急な発熱や炎症反応と、片側の関節に限った痛みを感染で説明できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの股関節脱臼では脚の付け根の関節が外れます。それだけで、高い熱と強い炎症を説明するのは難しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの細菌性髄膜炎は、脳や脊髄を包む膜の感染です。片方の股関節を動かしたときだけ痛む経過に合いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "乳児が片脚を動かさず発熱しているときは、どの関節を動かすと痛いかを確認します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "蜂巣炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "急性白血病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "股関節脱臼",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "細菌性髄膜炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "化膿性股関節炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "40.2  °C",
+      "meaning": "数値と単位",
+      "reading": "40.2度"
+    },
+    {
+      "literal": "13.9 g/dL",
+      "meaning": "数値と単位",
+      "reading": "13.9グラム毎デシリットル"
+    },
+    {
+      "literal": "39 %",
+      "meaning": "数値と単位",
+      "reading": "39パーセント"
+    },
+    {
+      "literal": "88 %",
+      "meaning": "数値と単位",
+      "reading": "88パーセント"
+    },
+    {
+      "literal": "1 %",
+      "meaning": "数値と単位",
+      "reading": "1パーセント"
+    },
+    {
+      "literal": "5 %",
+      "meaning": "数値と単位",
+      "reading": "5パーセント"
+    },
+    {
+      "literal": "16.3 mg/dL",
+      "meaning": "数値と単位",
+      "reading": "16.3ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "Hb",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチビー"
+    },
+    {
+      "literal": "Ht",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチティー"
+    },
+    {
+      "literal": "CRP",
+      "meaning": "文字、略号または型番",
+      "reading": "シーアールピー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "乳児が片脚を動かさない",
+      "rows": [
+        [
+          "全身",
+          "発熱と強い炎症反応"
+        ],
+        [
+          "局所",
+          "股関節を動かすと痛む"
+        ],
+        [
+          "判断",
+          "化膿性股関節炎を考える"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q68",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "PHP について正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "代表歯を評価する。"
+      },
+      {
+        "label_official": "b",
+        "text": "歯垢の厚みを評価する。"
+      },
+      {
+        "label_official": "c",
+        "text": "歯面は3 分割して評価する。"
+      },
+      {
+        "label_official": "d",
+        "text": "ブラッシング指導に活用する。"
+      },
+      {
+        "label_official": "e",
+        "text": "CPI（WHO）プローブで歯面を触知する。"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "d"
+    ]
+  },
+  "ask": {
+    "text": "ピーエイチピーについて正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問68。歯垢の評価指標。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーエイチピーについて正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。代表歯を評価する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。歯垢の厚みを評価する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。歯面は3分割して評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。ブラッシング指導に活用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。シーピーアイ、ダブリューエイチオー、プローブで歯面を触知する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーエイチピーについて正しいのはどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はエーとディー。代表の歯を評価し、磨き方の指導に使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ピーエイチピーでは、エーの代表の歯を選んで歯垢を染めます。どこに汚れが残っているか見えるので、ディーの磨き方の指導に使えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "a",
+        "d"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの歯垢の厚さより、分けた場所に歯垢が付いているかを評価します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは歯の表面を三つに分けるとしています。評価では五つに分けます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーのシーピーアイプローブは、歯周組織を調べる道具です。ここでは歯垢の染まり方を見ます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "歯垢を染めて磨き残しの場所を見つけ、その場所の磨き方を伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "代表歯を評価する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "厚み",
+      "error_span": "厚み",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "3 分割",
+      "error_span": "3 分割",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "correct",
+      "judgement_span": "ブラッシング指導に活用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "CPI（WHO）プローブで歯面を触知する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PHP",
+      "meaning": "英字の読み",
+      "reading": "ピーエイチピー"
+    },
+    {
+      "literal": "CPI",
+      "meaning": "英字の読み",
+      "reading": "シーピーアイ"
+    },
+    {
+      "literal": "WHO",
+      "meaning": "英字の読み",
+      "reading": "ダブリューエイチオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "PHPで磨き残しを評価",
+      "rows": [
+        [
+          "対象",
+          "代表歯"
+        ],
+        [
+          "区分",
+          "歯面を5分割"
+        ],
+        [
+          "利用",
+          "残った部位の磨き方を指導"
+        ]
+      ]
+    }
+  ]
+}

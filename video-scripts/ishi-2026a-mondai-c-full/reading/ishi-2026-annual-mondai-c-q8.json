@@ -1,0 +1,247 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "疾患と末梢血所見の組合せで誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "骨髄線維症 ― 涙滴赤血球"
+      },
+      {
+        "label_official": "b",
+        "text": "サラセミア ― 標的赤血球"
+      },
+      {
+        "label_official": "c",
+        "text": "ビタミンB12 欠乏症 ― 環状鉄芽球"
+      },
+      {
+        "label_official": "d",
+        "text": "高ガンマグロブリン血症 ― 赤血球連銭形成"
+      },
+      {
+        "label_official": "e",
+        "text": "血栓性血小板減少性紫斑病 ― 破砕赤血球"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "疾患と末梢血所見の組合せで誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。疾患と末梢血所見。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "疾患と末梢血所見の組合せで誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、骨髄線維症―涙滴赤血球。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、サラセミア―標的赤血球。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、ビタミンビー12欠乏症―環状鉄芽球。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、高ガンマグロブリン血症―赤血球連銭形成。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、血栓性血小板減少性紫斑病―破砕赤血球。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾患と末梢血所見の組合せで誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "誤っているのはシー。ビタミンビー12欠乏と環状鉄芽球の組み合わせです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーの環状鉄芽球は、赤血球になる前の細胞に鉄が輪のようにたまったものです。血液ではなく骨髄で見ます。ビタミンビー12が不足すると血を作る細胞の成熟が妨げられ、大きな赤血球などが見られます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの骨髄線維症では、骨髄の環境が変わり、しずくの形をした赤血球が見られます。ビーのサラセミアでは標的のような形の赤血球が手がかりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの血栓性血小板減少性紫斑病では、細い血管で赤血球がちぎれて見えます。ディーの高ガンマグロブリン血症では、赤血球が硬貨を重ねたように並ぶ所見があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血の細胞の形は、血管を流れている細胞か、骨髄で作られている細胞かも区別します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "骨髄線維症 ― 涙滴赤血球",
+      "error_span": "骨髄線維症 ― 涙滴赤血球",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "サラセミア ― 標的赤血球",
+      "error_span": "サラセミア ― 標的赤血球",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "環状鉄芽球",
+      "error_span": "環状鉄芽球",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "高ガンマグロブリン血症 ― 赤血球連銭形成",
+      "error_span": "高ガンマグロブリン血症 ― 赤血球連銭形成",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "血栓性血小板減少性紫斑病 ― 破砕赤血球",
+      "error_span": "血栓性血小板減少性紫斑病 ― 破砕赤血球",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B12",
+      "meaning": "文字、略号または型番",
+      "reading": "ビー12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "血液と骨髄の所見",
+      "rows": [
+        [
+          "ビタミンB12欠乏",
+          "血液に大きな赤血球など"
+        ],
+        [
+          "環状鉄芽球",
+          "骨髄で鉄が輪状にたまった赤芽球"
+        ],
+        [
+          "血栓性血小板減少性紫斑病",
+          "血液に破砕赤血球"
+        ]
+      ]
+    }
+  ]
+}

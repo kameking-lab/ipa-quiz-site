@@ -1,0 +1,432 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q173",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677929.pdf#page=19",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf#page=2"
+  },
+  "original": {
+    "prompt": "体重 60 kg の患者にアミノグリコシド系抗菌薬ゲンタマイシンを静脈内投与したところ、以下の薬物動態パラメータが得られた。\n（薬物動態パラメータ）\n全身クリアランス（CLtot）75.0 mL/min、糸球体ろ過速度（GFR）62.5 mL/min、尿中未変化体排泄率（fe）0.92、血漿タンパク非結合率（fp）0.90\nその後、急性腎障害を発症したため、CLtot が 40.0 mL/min に、GFR が 27.8 mL/min に、fe が 0.85 に低下した。本患者におけるゲンタマイシンのクリアランスに関する記述として、正しいのはどれか。２つ選べ。ただし、急性腎障害の前後で fp は変化しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腎障害前のゲンタマイシンの糸球体ろ過クリアランスは 62.5 mL/min である。"
+      },
+      {
+        "label_official": "2",
+        "text": "腎障害の有無によらず、ゲンタマイシンの腎排泄には尿細管分泌が関与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "腎障害の有無によらず、ゲンタマイシンは尿細管から再吸収されやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "ゲンタマイシンの腎クリアランスは腎障害によって変化しない。"
+      },
+      {
+        "label_official": "5",
+        "text": "ゲンタマイシンの腎外クリアランスは腎障害の前後でほぼ一定である。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "本患者におけるゲンタマイシンのクリアランスに関する記述として、正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問173。ゲンタマイシンのクリアランス。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体重60キログラムの患者にアミノグリコシド系抗菌薬ゲンタマイシンを静脈内投与したところ、以下の薬物動態パラメータが得られた。薬物動態パラメータ。全身クリアランス、シーエルティーオーティー、75.0ミリリットル毎分、糸球体ろ過速度、ジーエフアール、62.5ミリリットル毎分、尿中未変化体排泄率、エフイー、0.92、血漿タンパク非結合率、エフピー、0.90。その後、急性腎障害を発症したため、シーエルティーオーティーが40.0ミリリットル毎分に、ジーエフアールが27.8ミリリットル毎分に、エフイーが0.85に低下した。本患者におけるゲンタマイシンのクリアランスに関する記述として、正しいのはどれか。2つ選べ。ただし、急性腎障害の前後でエフピーは変化しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、腎障害前のゲンタマイシンの糸球体ろ過クリアランスは62.5ミリリットル毎分である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、腎障害の有無によらず、ゲンタマイシンの腎排泄には尿細管分泌が関与する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、腎障害の有無によらず、ゲンタマイシンは尿細管から再吸収されやすい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ゲンタマイシンの腎クリアランスは腎障害によって変化しない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ゲンタマイシンの腎外クリアランスは腎障害の前後でほぼ一定である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "本患者におけるゲンタマイシンのクリアランスに関する記述として、正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。障害の前後とも、尿細管からの分泌が関わります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "5番も正解です。腎臓以外で取り除く速さはほぼ同じです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "障害前の全身クリアランスは七十五で、尿に出る割合は零点九二です。障害後は四十と零点八五です。それぞれを掛けると、腎の値は六十九と三十四ミリリットル毎分です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のろ過は、たんぱく質に結合していない零点九を、ろ過速度の六十二点五と二十七点八に掛けます。答えは約五十六と二十五で、どちらも腎の値より小さく、分泌が関わります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の腎臓以外の分は、全体から腎の分を引きます。七十五から六十九、四十から三十四を引くと、どちらも毎分六ミリリットルです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の毎分六十二点五は、腎臓のろ過速度です。薬のろ過は結合していない割合を掛けた値です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の再吸収が優位なら、ろ過で出した量が戻るので、腎の値はろ過だけの値より小さくなるはずです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の腎クリアランスは、障害の前後で六十九から三十四に減っています。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腎臓で取り除く速さをろ過だけの値と比べ、腎臓以外の分は引き算で出します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腎障害前のゲンタマイシンの糸球体ろ過クリアランスは 62.5 mL/min である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "腎障害の有無によらず、ゲンタマイシンの腎排泄には尿細管分泌が関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "腎障害の有無によらず、ゲンタマイシンは尿細管から再吸収されやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "変化しない",
+      "error_span": "変化しない",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ゲンタマイシンの腎外クリアランスは腎障害の前後でほぼ一定である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "60 kg",
+      "meaning": "数値と単位",
+      "reading": "60キログラム"
+    },
+    {
+      "literal": "75.0 mL/min",
+      "meaning": "数値と単位",
+      "reading": "75.0ミリリットル毎分"
+    },
+    {
+      "literal": "62.5 mL/min",
+      "meaning": "数値と単位",
+      "reading": "62.5ミリリットル毎分"
+    },
+    {
+      "literal": "40.0 mL/min",
+      "meaning": "数値と単位",
+      "reading": "40.0ミリリットル毎分"
+    },
+    {
+      "literal": "27.8 mL/min",
+      "meaning": "数値と単位",
+      "reading": "27.8ミリリットル毎分"
+    },
+    {
+      "literal": "CLtot",
+      "meaning": "文字、略号または型番",
+      "reading": "シーエルティーオーティー"
+    },
+    {
+      "literal": "GFR",
+      "meaning": "文字、略号または型番",
+      "reading": "ジーエフアール"
+    },
+    {
+      "literal": "fe",
+      "meaning": "文字、略号または型番",
+      "reading": "エフイー"
+    },
+    {
+      "literal": "fp",
+      "meaning": "文字、略号または型番",
+      "reading": "エフピー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "69.0 mL/min",
+      "meaning": "数値と単位",
+      "reading": "69.0ミリリットル毎分"
+    },
+    {
+      "literal": "56.25 mL/min",
+      "meaning": "数値と単位",
+      "reading": "56.25ミリリットル毎分"
+    },
+    {
+      "literal": "6.0 mL/min",
+      "meaning": "数値と単位",
+      "reading": "6.0ミリリットル毎分"
+    },
+    {
+      "literal": "34.0 mL/min",
+      "meaning": "数値と単位",
+      "reading": "34.0ミリリットル毎分"
+    },
+    {
+      "literal": "25.02 mL/min",
+      "meaning": "数値と単位",
+      "reading": "25.02ミリリットル毎分"
+    },
+    {
+      "literal": " − ",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": " × ",
+      "meaning": "積または寸法",
+      "reading": "かける"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法で誤りの記述",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "CLr",
+      "meaning": "文字、略号または型番",
+      "reading": "シーエルアール"
+    },
+    {
+      "literal": "【",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "】",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ">",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "ゲンタマイシンのクリアランス",
+      "rows": [
+        [
+          "腎＝全身×尿中排泄率",
+          "75.0×0.92＝69／40.0×0.85＝34"
+        ],
+        [
+          "ろ過＝GFR×非結合率",
+          "62.5×0.90≈56／27.8×0.90≈25"
+        ],
+        [
+          "腎外＝全身−腎",
+          "75−69＝6／40−34＝6"
+        ]
+      ],
+      "pinned_numbers": [
+        "単位 mL/min",
+        "非結合率 0.90",
+        "腎外 前後とも6 mL/min"
+      ]
+    }
+  ]
+}

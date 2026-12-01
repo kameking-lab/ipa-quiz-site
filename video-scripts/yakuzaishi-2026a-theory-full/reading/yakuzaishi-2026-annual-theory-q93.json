@@ -1,0 +1,260 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q93",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677928.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "薬物Ａが初期濃度 A0、速度定数 k で、0次反応、1次反応、2次反応のいずれかに従って分解するとする。これらの過程に関する記述として正しいのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0次反応では、半減期は A0 によらず一定である。"
+      },
+      {
+        "label_official": "2",
+        "text": "1次反応では、Ａの濃度は時間に比例して減少する。"
+      },
+      {
+        "label_official": "3",
+        "text": "1次反応では、半減期が A0 に比例する。"
+      },
+      {
+        "label_official": "4",
+        "text": "2次反応では、半減期が A0 に反比例する。"
+      },
+      {
+        "label_official": "5",
+        "text": "反応次数によらず、半減期は k に反比例する。"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "これらの過程に関する記述として正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問93。薬物の分解反応。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬物エーが初期濃度エー0、速度定数ケーで、0次反応、1次反応、2次反応のいずれかに従って分解するとする。これらの過程に関する記述として正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0次反応では、半減期はエー0によらず一定である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1次反応では、エーの濃度は時間に比例して減少する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1次反応では、半減期がエー0に比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2次反応では、半減期がエー0に反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、反応次数によらず、半減期はケーに反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これらの過程に関する記述として正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。二次反応の半減期は、最初の濃度に反比例します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "5番も正解です。どの次数でも、速度定数に反比例します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "半減期は濃度が最初の半分になる時間です。ゼロ次は初期濃度を二倍の速度定数で割ります。一次は二の自然対数を速度定数で割ります。二次は一を初期濃度と速度定数の積で割ります。4番の二次では、初期濃度が高いほど半減期は短くなります。5番は、三つとも速度定数が大きいほど短くなるので正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の直線的な減少はゼロ次反応です。一次反応では一定時間に同じ割合が減ります。1番と3番も、半減期が初期濃度に比例するのはゼロ次で、一次は初期濃度で変わらない点から外れます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の濃度が半分になるまでの時間を比べると、速度定数はすべて分母にあります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A0 によらず一定",
+      "error_span": "A0 によらず一定",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "時間に比例",
+      "error_span": "時間に比例",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A0 に比例",
+      "error_span": "A0 に比例",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2次反応では、半減期が A0 に反比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "反応次数によらず、半減期は k に反比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "A0",
+      "meaning": "文字、略号または型番",
+      "reading": "エー0"
+    },
+    {
+      "literal": "k",
+      "meaning": "文字、略号または型番",
+      "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "反応次数と半減期",
+      "rows": [
+        [
+          "0次",
+          "A₀ ÷ (2k)"
+        ],
+        [
+          "1次",
+          "ln 2 ÷ k"
+        ],
+        [
+          "2次",
+          "1 ÷ (kA₀)"
+        ]
+      ]
+    }
+  ]
+}

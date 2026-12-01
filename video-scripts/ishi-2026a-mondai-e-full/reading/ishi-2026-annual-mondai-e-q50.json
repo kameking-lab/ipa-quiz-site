@@ -1,0 +1,328 @@
+{
+  "question_id": "ishi-2026-annual-mondai-e-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=35",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "肛門と直腸の診察の結果、直腸内に径2 cm の硬結を指腹で触知し、指診後に血液の付着を認めたため、医師は下部消化管内視鏡検査を提案した。しかし、患者は「大腸カメラなんて、怖くて絶対に受けたくありません」と話している。このときの医師の応答で、誤っているのはどれか。",
+    "conditions": [
+      "75 歳の女性。血便を主訴に来院した。\n現病歴 ： 3 日前から急に左下腹部痛が出現し、排便時に鮮紅色の血液が混じるようになった。便の性状は、初めは軟便であったが、次第に泥状便に変化した。下腹部痛は波があり、排便後に軽減するが、再び増悪することがある。発熱はないが、最近食欲が低下し、軽度の体重減少も認める。排便後に便意が残る感覚がある。また、以前から排便後、肛門を拭いたトイレットペーパーに血液が付着することがあった。\n既往歴 ： 高血圧症で降圧薬を内服中。糖尿病で経口血糖降下薬を服用中。\n生活歴 ： 喫煙10 本/日を50 年間。飲酒は機会飲酒。\n家族歴 ： 父が大腸癌で死亡。\n現 症 ： 身長155 cm、体重48 kg。脈数96/分、整。血圧110/68 mmHg。眼瞼結膜に軽度の貧血を認める。心音と呼吸音とに異常を認めない。腹部は左下腹部に圧痛があり、反跳痛はない。腸雑音は亢進している。四肢に浮腫を認めない。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「不安なお気持ちはわかります」"
+      },
+      {
+        "label_official": "b",
+        "text": "「とにかく私の指示に従ってください」"
+      },
+      {
+        "label_official": "c",
+        "text": "「検査の目的について詳しくご説明しますね」"
+      },
+      {
+        "label_official": "d",
+        "text": "「どうして怖いと思うのか理由を教えていただけますか」"
+      },
+      {
+        "label_official": "e",
+        "text": "「鎮静薬などを使用して眠っている間に検査を終えることもできます」"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "内視鏡検査を前にした対話について、誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。内視鏡検査を前にした対話。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "75歳の女性。血便を主訴に来院した。現病歴、3日前から急に左下腹部痛が出現し、排便時に鮮紅色の血液が混じるようになった。便の性状は、初めは軟便であったが、次第に泥状便に変化した。下腹部痛は波があり、排便後に軽減するが、再び増悪することがある。発熱はないが、最近食欲が低下し、軽度の体重減少も認める。排便後に便意が残る感覚がある。また、以前から排便後、肛門を拭いたトイレットペーパーに血液が付着することがあった。既往歴、高血圧症で降圧薬を内服中。糖尿病で経口血糖降下薬を服用中。生活歴、喫煙1日10本を50年間。飲酒は機会飲酒。家族歴、父が大腸癌で死亡。現症、身長155センチメートル、体重48キログラム。脈数96毎分、整。血圧上が110、下が68ミリメートル水銀柱。眼瞼結膜に軽度の貧血を認める。心音と呼吸音とに異常を認めない。腹部は左下腹部に圧痛があり、反跳痛はない。腸雑音は亢進している。四肢に浮腫を認めない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "肛門と直腸の診察の結果、直腸内に径2センチメートルの硬結を指腹で触知し、指診後に血液の付着を認めたため、医師は下部消化管内視鏡検査を提案した。しかし、患者は、大腸カメラなんて、怖くて絶対に受けたくありません、と話している。このときの医師の応答で、誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、不安なお気持ちはわかります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、とにかく私の指示に従ってください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、検査の目的について詳しくご説明しますね。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、どうして怖いと思うのか理由を教えていただけますか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、鎮静薬などを使用して眠っている間に検査を終えることもできます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "内視鏡検査を前にした対話について、誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "誤っているのはビー。怖いという本人に、医師の指示に従うよう一方的に求める返答です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは、とにかく指示に従うよう求めています。検査が怖いと話した本人に対しては、命令するより、心配な点を聞き、検査を選ぶために必要な説明をします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは、不安な気持ちは分かると伝えます。不安を聞く対話のきっかけになります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは検査の目的を説明します。直腸に触れた硬い部分や出血の原因を調べるためだと伝えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは怖い理由を教えてほしいと尋ねます。痛みなど心配なことが分かれば、それに合わせた説明ができます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは鎮静薬で眠気を促し、緊張を和らげ、検査の苦痛を減らす選択肢を伝えます。本人が検査方法を考えるための情報です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "検査が怖いときは、不安を受け止めて、理由と検査を勧める目的を確かめます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "「不安なお気持ちはわかります」",
+      "error_span": "「不安なお気持ちはわかります」",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "とにかく私の指示に従ってください",
+      "error_span": "とにかく私の指示に従ってください",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "「検査の目的について詳しくご説明しますね」",
+      "error_span": "「検査の目的について詳しくご説明しますね」",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "「どうして怖いと思うのか理由を教えていただけますか」",
+      "error_span": "「どうして怖いと思うのか理由を教えていただけますか」",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "「鎮静薬などを使用して眠っている間に検査を終えることもできます」",
+      "error_span": "「鎮静薬などを使用して眠っている間に検査を終えることもできます」",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2 cm",
+      "meaning": "数値と単位",
+      "reading": "2センチメートル"
+    },
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "10 本/日",
+      "meaning": "1日当たりの本数",
+      "reading": "1日10本"
+    },
+    {
+      "literal": "110/68 mmHg",
+      "meaning": "血圧の収縮期と拡張期",
+      "reading": "上が110、下が68ミリメートル水銀柱"
+    },
+    {
+      "literal": "155 cm",
+      "meaning": "数値と単位",
+      "reading": "155センチメートル"
+    },
+    {
+      "literal": "48 kg",
+      "meaning": "数値と単位",
+      "reading": "48キログラム"
+    },
+    {
+      "literal": "96/分",
+      "meaning": "数値と単位",
+      "reading": "96毎分"
+    },
+    {
+      "literal": ":",
+      "meaning": "列や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の解説で参照する原データの出典",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01e_01.pdf#page=34"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "内視鏡検査への不安を聞く",
+      "rows": [
+        [
+          "共感",
+          "不安を受け止める"
+        ],
+        [
+          "確認",
+          "どんなことが怖いか尋ねる"
+        ],
+        [
+          "説明",
+          "検査の目的と苦痛への対応を伝える"
+        ]
+      ]
+    }
+  ]
+}

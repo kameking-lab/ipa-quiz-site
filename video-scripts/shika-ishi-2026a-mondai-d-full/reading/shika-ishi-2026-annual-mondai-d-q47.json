@@ -1,0 +1,258 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "右心不全の症状はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "肝腫大"
+      },
+      {
+        "label_official": "b",
+        "text": "肺水腫"
+      },
+      {
+        "label_official": "c",
+        "text": "下腿浮腫"
+      },
+      {
+        "label_official": "d",
+        "text": "起座呼吸"
+      },
+      {
+        "label_official": "e",
+        "text": "呼気性喘鳴"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "c"
+    ]
+  },
+  "ask": {
+    "text": "右心不全の症状はどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。右心不全。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "右心不全の症状はどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。肝腫大。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。肺水腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。下腿浮腫。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。起座呼吸。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。呼気性喘鳴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右心不全の症状はどれか。2つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はエーとシー。肝臓が大きくなり、すねがむくみます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "エーでは肝臓を通る静脈に血液がたまり、肝臓が大きくなります。シーでは脚に血液がたまり、出た水分で足元がむくみます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": [
+        "a",
+        "c"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの肺水腫は、左心が全身へ血を送り出しにくくなり、肺に血液と水分がたまる所見です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーの起座呼吸は横になると息苦しく、起きると楽になる状態です。肺のうっ血と関係します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの呼気の喘鳴は、空気の通り道が狭く、吐く息が音を立てる所見です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "右心が肺へ血を送れないと、右心へ戻る全身の静脈に血がたまります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "肝腫大",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "肺水腫",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "下腿浮腫",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "起座呼吸",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "呼気性喘鳴",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "右心不全と左心不全",
+      "rows": [
+        [
+          "右心不全",
+          "全身の静脈にうっ血"
+        ],
+        [
+          "右心不全の所見",
+          "肝腫大・下腿浮腫"
+        ],
+        [
+          "左心不全の所見",
+          "肺水腫・起座呼吸"
+        ]
+      ]
+    }
+  ]
+}

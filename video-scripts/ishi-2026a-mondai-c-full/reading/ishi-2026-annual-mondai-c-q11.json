@@ -1,0 +1,242 @@
+{
+  "question_id": "ishi-2026-annual-mondai-c-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2026/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "医師法で規定されていないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "共用試験（CBT、OSCE）"
+      },
+      {
+        "label_official": "b",
+        "text": "医師国家試験"
+      },
+      {
+        "label_official": "c",
+        "text": "医籍登録"
+      },
+      {
+        "label_official": "d",
+        "text": "臨床研修"
+      },
+      {
+        "label_official": "e",
+        "text": "保険医の登録"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "医師法で規定されていないのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。医師法の規定範囲。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医師法で規定されていないのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー、共用試験、シービーティー、オーエスシーイー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー、医師国家試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー、医籍登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー、臨床研修。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー、保険医の登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医師法で規定されていないのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー。保険医の登録は健康保険法に基づきます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの保険医は、公的医療保険を使う診療を行うために登録された医師です。その登録は健康保険法に規定されています。共用試験、医師国家試験、医師として名簿に載せる医籍登録、臨床研修は医師法に規定があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医師としての資格や研修と、健康保険で診療する保険医としての登録は別です。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "共用試験（CBT、OSCE）",
+      "error_span": "共用試験（CBT、OSCE）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "医師国家試験",
+      "error_span": "医師国家試験",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "医籍登録",
+      "error_span": "医籍登録",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "臨床研修",
+      "error_span": "臨床研修",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "保険医の登録",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CBT",
+      "meaning": "文字、略号または型番",
+      "reading": "シービーティー"
+    },
+    {
+      "literal": "OSCE",
+      "meaning": "文字、略号または型番",
+      "reading": "オーエスシーイー"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医師資格と保険医登録の根拠法",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000201"
+    },
+    {
+      "claim": "保険医登録の根拠法",
+      "source": "https://laws.e-gov.go.jp/law/211AC0000000070"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "医師に関係する登録",
+      "rows": [
+        [
+          "医籍登録",
+          "医師法。医師の名簿に登録"
+        ],
+        [
+          "保険医の登録",
+          "健康保険法。保険で診療するための登録"
+        ]
+      ]
+    }
+  ]
+}

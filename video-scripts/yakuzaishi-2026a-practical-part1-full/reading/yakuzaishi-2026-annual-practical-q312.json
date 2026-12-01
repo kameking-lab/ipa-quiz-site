@@ -1,0 +1,278 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q312",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "49歳男性。職場の健康診断で尿糖が「要注意」と判定され、生活習慣を改善するよう指導されたため、健康診断結果を持って薬局に相談に来た。薬剤師が糖尿病の予後や合併症を説明したところ、男性は食事の改善と運動の実践を決意し、「自宅で尿糖を測定したいので尿糖検査薬を購入したい。」と申し出た。相談の結果、一般用検査薬である尿糖検査薬（第2類医薬品）を購入することになった。\n\nこの検査薬の説明として、正しいのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "この検査薬は果糖やガラクトースを測定するものです。"
+      },
+      {
+        "label_official": "2",
+        "text": "出始めや終わりの尿は使わず、途中の尿（中間尿）で検査してください。"
+      },
+      {
+        "label_official": "3",
+        "text": "採取してから1 時間静置した尿を検査に使用してください。"
+      },
+      {
+        "label_official": "4",
+        "text": "採取した尿に検査紙を 30 分間浸してから判定してください。"
+      },
+      {
+        "label_official": "5",
+        "text": "尿糖が検出され陽性だった場合は、医療機関を受診してください。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "この検査薬の説明として、正しいのはどれか。二つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問312。尿糖検査薬の使用。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "49歳男性。職場の健康診断で尿糖が、要注意、と判定され、生活習慣を改善するよう指導されたため、健康診断結果を持って薬局に相談に来た。薬剤師が糖尿病の予後や合併症を説明したところ、男性は食事の改善と運動の実践を決意し、自宅で尿糖を測定したいので尿糖検査薬を購入したい。と申し出た。相談の結果、一般用検査薬である尿糖検査薬、第2類医薬品を購入することになった。この検査薬の説明として、正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、この検査薬は果糖やガラクトースを測定するものです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、出始めや終わりの尿は使わず、途中の尿、中間尿、で検査してください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、採取してから1時間静置した尿を検査に使用してください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、採取した尿に検査紙を30分間浸してから判定してください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、尿糖が検出され陽性だった場合は、医療機関を受診してください。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この検査薬の説明として、正しいのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。出始めや終わりの尿は使わず、途中の尿、中間尿、で検査してくださいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。尿糖が検出され陽性だった場合は、医療機関を受診してくださいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "尿糖検査薬は尿中のブドウ糖を調べるもので、出始めと終わりの尿を避けた中間尿を使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "出始めや終わりの尿を避け、中間尿で検査します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "陽性の場合は、医療機関を受診するよう説明します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について、尿糖検査薬が測定するのはブドウ糖です。果糖やガラクトースを測定するものではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について、採取後に時間を置いた尿ではなく、採取してすぐの新しい尿を使います。1時間静置するよう指示するのは適切ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について、検査紙を尿に浸す時間はごく短く、30分も浸すことはありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "陽性の場合は医療機関の受診を勧めます。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "この検査薬は果糖やガラクトースを測定するものです。",
+      "error_span": "この検査薬は果糖やガラクトースを測定するものです。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "出始めや終わりの尿は使わず、途中の尿（中間尿）で検査してください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "採取してから1 時間静置した尿を検査に使用してください。",
+      "error_span": "採取してから1 時間静置した尿を検査に使用してください。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "採取した尿に検査紙を 30 分間浸してから判定してください。",
+      "error_span": "採取した尿に検査紙を 30 分間浸してから判定してください。",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "尿糖が検出され陽性だった場合は、医療機関を受診してください。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q52",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "CFI の計算式を示す。\n　\nCFI ＝ \n個人の点数の合計\n　　　 ア　　　 \n　アに該当するのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "健全歯数"
+      },
+      {
+        "label_official": "b",
+        "text": "被験歯数"
+      },
+      {
+        "label_official": "c",
+        "text": "被験者数"
+      },
+      {
+        "label_official": "d",
+        "text": "DMF 歯数"
+      },
+      {
+        "label_official": "e",
+        "text": "被験歯面数"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "シーエフアイの計算式の分母にあたる空欄アはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。フッ素症の集団指標。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーエフアイの計算式です。分母の空欄アに該当するのはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "シーエフアイは、分子の個人の点数の合計を、分母の空欄アで割った値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。健全歯数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。被験歯数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。被験者数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。ディーエムエフ歯数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。被験歯面数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シーエフアイの計算式の分母にあたる空欄アはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はシー。割る数は検査を受けた人の数です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "まず、一人ずつ歯のフッ素症に点数を付けて足します。元の点数が一人分ずつなので、合計を人数で割ります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーの健全な歯の本数を使うと、一人当たりの点数にはなりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーの調べた歯の数は本数です。ここで分ける相手は調べた人です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーのディーエムエフ歯数は、虫歯の経験がある歯を数える指標に使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーの調べた歯面の数は、歯の面単位の集計に使います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "地域の歯のフッ素症を評価する指数は、一人ずつの点数の平均です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "健全歯数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "被験歯数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "被験者数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "DMF 歯数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "被験歯面数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DMF",
+      "meaning": "英字の読み",
+      "reading": "ディーエムエフ"
+    },
+    {
+      "literal": "Community Fluorosis Index",
+      "meaning": "指標名",
+      "reading": "コミュニティー フルオローシス インデックス"
+    },
+    {
+      "literal": "CFI",
+      "meaning": "英字の読み",
+      "reading": "シーエフアイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "CFIの求め方",
+      "rows": [
+        [
+          "分子",
+          "各個人のフッ素症点数の合計"
+        ],
+        [
+          "分母",
+          "被験者数"
+        ],
+        [
+          "結果",
+          "1人当たりの平均点"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q052-original-p032.webp"
+  ]
+}
