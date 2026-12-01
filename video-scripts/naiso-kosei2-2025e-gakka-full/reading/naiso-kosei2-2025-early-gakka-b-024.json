@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ボードの座屈です。",
+      "say": "正解はイ。設問の耐風圧の確認で該当しないのは、ボードの座屈です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "本問では面に作用する風圧への確認として座屈を選ばない。板の面外曲げや留付け部の耐力が焦点です。",
+      "say": "イの座屈は、細長い物などを端から強く押したとき、横に曲がる現象です。軒天井の板に風が当たる場合は、板の広い面を押したり引いたりします。板が曲げに耐え、留付けから外れないかを確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。板厚は面外の曲げ抵抗に関係するため確認します。",
+      "say": "ロの板厚は、板が風を受けてどれだけ曲がりにくいかに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。風圧による板の曲げに抵抗できるか確認します。",
+      "say": "ハの曲げ強さは、板が曲げられたときに壊れずに耐える力の目安です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。留付け部に作用する荷重に関わるため確認します。",
+      "say": "ニの留付け間隔は、ねじなどで板を支える点どうしの距離で、各点が負担する力に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風が天井面を押す力に対しては、板の曲げと留付け部の抵抗を確認します。",
+      "say": "強い風を受ける天井では、板の曲げへの強さと固定方法を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "ボードの座屈",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ボードの座屈",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ボードの板厚",
-      "error_span": "ボードの板厚",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ボードの曲げ強さ",
-      "error_span": "ボードの曲げ強さ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ボードの留付け間隔",
-      "error_span": "ボードの留付け間隔",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "風を受ける天井板の確認",
+      "rows": [
+        [
+          "板厚・曲げ強さ",
+          "面が押されて曲がることへの抵抗"
+        ],
+        [
+          "留付け間隔",
+          "留付け部が受ける力に関わる"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「電線は、ドラムに巻いたまま使用する」という記述です。",
+      "say": "正解はハ。電線をドラムに巻いたまま使うという記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "巻いたまま通電すると熱がこもりやすい。電線を引き出し、製品の許容電流に従う。",
+      "say": "ハは、使う電線をドラムに巻いたまま電気を流すという内容です。電線に電流が流れると熱が出ます。巻いたままだと熱が逃げにくいので、電線を引き出し、製品の許容電流に従います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。雨にさらされる条件では防雨型を使います。",
+      "say": "イの防雨型は、雨にさらされる場面を想定した作りです。屋外で雨がかかるときは、その場所に適した製品を使います。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。着火や損傷のおそれがある場所を避ける。",
+      "say": "ロのガスや火気の近くを避けるのは、熱や火花による着火などを防ぐためです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。引き止め位置を超えて無理に引き出すと接続部を傷める。",
+      "say": "ニの引き止めマークは、電線をこれ以上引かない目印です。無理に引くと接続部を傷めるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発熱を避けるには、コードを巻いた状態と、引き出した状態の許容電流に注意します。",
+      "say": "コードリールでは、電線が熱を逃がせる使い方と、引き出せる範囲を守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,15 +167,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "降雨の中での作業には、防雨型のものを使用する。",
-      "error_span": "降雨の中での作業には、防雨型のものを使用する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ガスや火気の近くでは使用しない。",
-      "error_span": "ガスや火気の近くでは使用しない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -183,17 +183,38 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "電線は、ドラムに巻いたまま使用する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "電線は、ドラムに巻いたまま使用する。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "コードリールのリードは、引き止めマーク以上に引き出さない。",
-      "error_span": "コードリールのリードは、引き止めマーク以上に引き出さない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "コードリールを使う条件",
+      "rows": [
+        [
+          "熱",
+          "電線の巻き方と許容電流"
+        ],
+        [
+          "雨",
+          "防雨型を選ぶ"
+        ],
+        [
+          "引き出し",
+          "引き止めマークまで"
+        ]
+      ]
     }
   ]
 }

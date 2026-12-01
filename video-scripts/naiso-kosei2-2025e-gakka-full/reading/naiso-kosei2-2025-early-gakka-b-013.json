@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「冬期における熱の流れは、屋外側から屋内側に流れる」という記述です。",
+      "say": "正解はハ。冬は通常、熱が屋内から屋外へ流れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "冬期は通常、暖かい屋内から寒い屋外へ熱が流れる。記述の向きが逆です。",
+      "say": "ハは、冬の熱が外から室内に来るという内容です。熱は温度の高い所から低い所へ移ります。冬に暖房を使えば、暖かい室内から冷たい屋外へ熱が逃げます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。内部に保持した空気によって熱移動を抑えます。",
+      "say": "イは、断熱材が空気の熱の伝わりにくさを利用するという記述です。小さなすきまに空気を閉じ込め、熱が移りにくくします。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。どちらも繊維状の断熱材です。",
+      "say": "ロのグラスウールとロックウールは、細い繊維の間に空気を含む断熱材です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。外気との熱交換を抑えると冷暖房の負担を減らせる。",
+      "say": "ニは、外へ出入りする熱を抑えて省エネルギーにするという記述です。暖房や冷房が熱を補う量を減らせます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱は温度が高い側から低い側へ流れ、断熱材はその移動を抑えます。",
+      "say": "断熱材を使うと、暖かい場所から冷たい場所へ逃げる熱を抑えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "断熱材は、一般に、空気の熱の伝わりにくさを利用している。",
-      "error_span": "断熱材は、一般に、空気の熱の伝わりにくさを利用している。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "繊維質系断熱材には、グラスウールやロックウールなどがある。",
-      "error_span": "繊維質系断熱材には、グラスウールやロックウールなどがある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -180,17 +180,39 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "冬期における熱の流れは、屋外側から屋内側に流れる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "冬期における熱の流れは、屋外側から屋内側に流れる。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "建物と外気間の熱の遮断は、建物における省エネルギー化に役立つ。",
-      "error_span": "建物と外気間の熱の遮断は、建物における省エネルギー化に役立つ。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "冬に室内の熱を逃がさない工夫",
+      "rows": [
+        [
+          "熱の向き",
+          "暖かい屋内から寒い屋外へ"
+        ],
+        [
+          "断熱材",
+          "熱を伝えにくい空気を内部に保持"
+        ],
+        [
+          "効果",
+          "暖房の負担を抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

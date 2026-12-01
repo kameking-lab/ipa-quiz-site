@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。鉄筋コンクリート造です。",
+      "say": "正解はイ。鉄筋コンクリート造は、組積造から外れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "鉄筋とコンクリートを一体化する構造であり、小さな単位材を積み上げる組積造ではありません。",
+      "say": "イの鉄筋コンクリート造は、組んだ鉄筋の周りにコンクリートを固めて、一体の部材にします。組積造は、小さな石やれんがなどを積み重ねる造りです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。石を積み上げる組積造です。",
+      "say": "ロの石造では、石を積み上げて壁などを作ります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。れんがを積み上げる組積造です。",
+      "say": "ハのれんが造は、焼いて固めたれんがを順に積む造りです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ブロックを積み上げる組積造です。",
+      "say": "ニのコンクリートブロック造は、作っておいたブロックを積んで形にします。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "組積造は、石やれんが、ブロックのような単位材を積み上げる構造です。",
+      "say": "材料を積んで壁を作るか、鉄筋の周りで一体に固めるかで分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "鉄筋コンクリート造",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "鉄筋コンクリート造",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "石造",
-      "error_span": "石造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "れんが造",
-      "error_span": "れんが造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,26 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "コンクリートブロック造",
-      "error_span": "コンクリートブロック造",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "壁などを作る方法",
+      "rows": [
+        [
+          "組積造",
+          "石やれんがなどを積む"
+        ],
+        [
+          "鉄筋コンクリート造",
+          "鉄筋とコンクリートを固めて一体化"
+        ]
+      ]
     }
   ]
 }

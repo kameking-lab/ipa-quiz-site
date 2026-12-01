@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。4.5メートルです。",
+      "say": "正解はロ。九十形のスタッドの長さは四点五メートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "区分記号90形について問われているスタッド長さの上限は4.5メートルです。",
+      "say": "ロの四点五メートルは、鋼製壁下地の九十形で使うスタッドの長さの上限です。スタッドは、床から天井側へ立てる部材です。部材の区分によって上限が決まるため、九十形という条件を確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スタッドの許容長さは、壁下地の区分記号に対応します。",
+      "say": "スタッドの長さは、鋼製下地の区分記号と一緒に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "verdict": "correct",
       "judgement_span": "4.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -189,6 +189,23 @@
       "literal": "m",
       "meaning": "長さの単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "鋼製壁下地のスタッド",
+      "rows": [
+        [
+          "部材の区分",
+          "90形"
+        ],
+        [
+          "長さ",
+          "4.5 m以下"
+        ]
+      ]
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。10ミリメートルです。",
+      "say": "正解はニ。ねじは鋼製下地の裏に十ミリメートル以上出る長さを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鋼製下地の裏面に10ミリメートル以上の余長を確保できる長さのドリリングタッピンねじを選びます。",
+      "say": "ニの十ミリメートルは、ボードと鋼製下地を貫いた後に残るねじの長さです。この出た長さを余長と呼びます。ねじ全体の長さを決めるときは、ボードなどを通る分も考えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要なのは、ねじの全長ではなく、鋼製下地を抜けた先の余長です。",
+      "say": "十ミリメートル以上という下限は、鋼製下地の裏からねじの先までです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "10",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -189,6 +189,23 @@
       "literal": "mm",
       "meaning": "長さの単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "ねじの長さを選ぶ",
+      "rows": [
+        [
+          "通る部分",
+          "せっこうボードと鋼製下地"
+        ],
+        [
+          "裏面の余長",
+          "10 mm以上"
+        ]
+      ]
     }
   ]
 }

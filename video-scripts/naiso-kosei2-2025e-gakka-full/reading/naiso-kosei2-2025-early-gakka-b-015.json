@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。0.6ミリメートルです。",
+      "say": "正解はハ。十九形のクリップは板厚が零点六ミリメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "19形クリップの板厚は0.6ミリメートル以上が公式正答です。野縁ジョイントの数値とは区別します。",
+      "say": "ハの零点六ミリメートルは、鋼製天井下地のクリップの厚さの下限です。クリップは、天井板を受ける野縁を、その上の支えへ止める部品です。野縁どうしをつなぐジョイントとは別の規定です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "19形クリップの板厚の下限は、野縁ジョイントの値と区別します。",
+      "say": "同じ十九形でも、取り付ける部品がクリップかジョイントかで板厚が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "correct",
       "judgement_span": "0.6",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -189,6 +189,23 @@
       "literal": "mm",
       "meaning": "長さの単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "19形の天井下地部品",
+      "rows": [
+        [
+          "クリップ",
+          "0.6 mm以上"
+        ],
+        [
+          "野縁ジョイント",
+          "0.5 mm以上"
+        ]
+      ]
     }
   ]
 }

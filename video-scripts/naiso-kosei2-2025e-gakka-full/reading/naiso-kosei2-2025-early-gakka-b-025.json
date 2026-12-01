@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「溶接作業のアースは、下地材に直接接続する」という記述です。",
+      "say": "正解はニ。溶接のアースを下地材へ直接接続するという記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "溶接電流を下地全体へ流すような接続を避け、適切な位置に確実にアースを取る。",
+      "say": "ニは、溶接の電流を戻す接続を下地材へ直接つなぐという内容です。電流は通り道がつながっている部分に流れます。意図しない所へ溶接電流が流れないように、適切な位置へ確実に接続します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。天井下地に想定外の荷重を掛けないための措置です。",
+      "say": "イは、天井下地へ資材をつり下げないという内容です。天井下地に想定していない重さをかけると、変形するおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ガラスを溶接作業の影響から保護する養生を行う。原文の「防煙シート」の表記はそのまま収録している。",
+      "say": "ロは、近くで溶接するとき、ガラスをシートなどで覆うという内容です。火花や熱がガラスへ直接届くのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。下地の変形や転倒を防ぐため、資材を立て掛けない。",
+      "say": "ハは間仕切り壁へ資材を立て掛けないという内容です。横から重さがかかると、壁の下地の変形や転倒につながります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接のアースは、電流が意図しない下地材に流れないように取ります。",
+      "say": "溶接では、電流が戻る道のほか、周りの材料やガラスの保護も確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,15 +164,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "天井下地材への資材の吊し掛けは、禁止する。",
-      "error_span": "天井下地材への資材の吊し掛けは、禁止する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ガラス面の近くで溶接作業をする場合は、防煙シート等で養生する。",
-      "error_span": "ガラス面の近くで溶接作業をする場合は、防煙シート等で養生する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -180,16 +180,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "間仕切り壁への資材のたて掛けは、禁止する。",
-      "error_span": "間仕切り壁への資材のたて掛けは、禁止する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "溶接作業のアースは、下地材に直接接続する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "溶接作業のアースは、下地材に直接接続する。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ]

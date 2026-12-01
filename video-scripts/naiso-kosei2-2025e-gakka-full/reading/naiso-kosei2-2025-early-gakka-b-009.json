@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。敷地面積です。",
+      "say": "正解はイ。建蔽率の分母は敷地面積です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "建蔽率は建築面積を敷地面積で割った割合です。",
+      "say": "イの敷地面積は、建物を建てる土地全体の面積です。建蔽率は、その土地のうち、建物が上から見てどれだけの広さを占めるかを示します。同じ敷地の建築面積を合計して、敷地面積で割ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。延べ床面積を使う容積率と混同しません。",
+      "say": "ロの延べ床面積は、各階の床面積を合わせた値です。これを敷地面積で割ると容積率です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建蔽率は、敷地のうち建物が建つ面積の割合です。",
+      "say": "土地を建物が覆う割合は建蔽率、各階の床面積の合計を使う割合は容積率です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "verdict": "correct",
       "judgement_span": "敷地面積",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "延べ床面積",
       "error_span": "延べ床面積",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -187,6 +187,32 @@
     {
       "claim": "建蔽率の定義",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "建蔽率の求め方",
+      "rows": [
+        [
+          "敷地に複数の建物",
+          "建築面積を合計"
+        ],
+        [
+          "建蔽率",
+          "建築面積の合計 ÷ 敷地面積"
+        ],
+        [
+          "百分率表示",
+          "割合に100を掛ける"
+        ]
+      ],
+      "pinned_numbers": [
+        "建築面積（m²）",
+        "敷地面積（m²）"
+      ],
+      "progressive": true
     }
   ]
 }

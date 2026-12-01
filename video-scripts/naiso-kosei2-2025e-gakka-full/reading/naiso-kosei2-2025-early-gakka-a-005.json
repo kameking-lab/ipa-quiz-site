@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。柱が仕上がりに現れない壁は大壁です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "柱を仕上げ材で覆って見えなくするのが大壁です。柱を見せて仕上げる真壁と対にして覚える。仕上げ後の柱の見え方が判断の基準になります。",
+      "say": "大壁では、柱の前を仕上げの板などで覆います。部屋の側から見ると面が続き、柱は見えません。柱の間に壁を納めて柱を見せる作りは真壁です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仕上げた後に柱が見えるかどうかが、大壁と真壁の違いです。",
+      "say": "壁から柱が見える真壁と、面で柱を覆う大壁があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,14 +107,14 @@
       "verdict": "correct",
       "judgement_span": "大壁とは、壁仕上げ材で柱を隠す壁構法をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "大壁とは、壁仕上げ材で柱を隠す壁構法をいう。",
-      "error_span": "大壁とは、壁仕上げ材で柱を隠す壁構法をいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "壁と柱の納まり",
+      "rows": [
+        [
+          "大壁",
+          "仕上げ材が柱を覆う"
+        ],
+        [
+          "真壁",
+          "柱の間に壁が入り、柱が見える"
+        ]
+      ]
     }
   ]
 }

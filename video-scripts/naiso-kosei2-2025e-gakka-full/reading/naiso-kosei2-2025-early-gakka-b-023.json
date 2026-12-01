@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。逃げ墨です。",
+      "say": "正解はロ。障害物を避けて別の位置に打つ墨は逃げ墨です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "仕上げ面から一定の距離を離した位置に基準線を設け、そこから位置を移す。",
+      "say": "ロの逃げ墨は、本来の線から決めた距離だけずらした印です。障害物があって仕上げ面に線を引けないとき、その外に基準を作ります。そこから同じ距離を戻せば、元の位置が分かります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。部材などの中心を表す基準線です。",
+      "say": "イの心墨は、部材などの中心を合わせるための線です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。水平の高さ基準となる墨です。",
+      "say": "ハの陸墨は、壁などに水平な高さの基準を示す線です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。床などに出す位置基準の墨で、設問の名称ではありません。",
+      "say": "ニの地墨は、床などに部材の位置を示す基準線です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "逃げ墨は、元の位置へ寸法を移せるよう、一定距離を離して引きます。",
+      "say": "逃げ墨では、元の線からどれだけ離して打ったかを記録します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "逃げ墨",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -191,6 +191,31 @@
       "error_span": "地墨",
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "墨出しの基準線",
+      "rows": [
+        [
+          "逃げ墨",
+          "本来の位置から一定距離ずらす"
+        ],
+        [
+          "心墨",
+          "中心の位置"
+        ],
+        [
+          "陸墨",
+          "水平の高さ"
+        ],
+        [
+          "地墨",
+          "床などに出す位置の基準"
+        ]
+      ]
     }
   ]
 }

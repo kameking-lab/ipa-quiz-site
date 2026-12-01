@@ -107,7 +107,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「壁などに接する野縁には、必ずシングル野縁を使用する」という記述です。",
+      "say": "正解はハ。壁に接する野縁に必ずシングルを使うという指定が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "壁などに接する野縁を「必ずシングル野縁」とする指定が不適切であり、これが公式正答のハです。",
+      "say": "ハは、壁際の野縁をシングルに限るという内容です。野縁は天井の板を取り付ける細い下地です。必要な野縁は、板の留め方や継ぎ目の納まりに応じて選びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。クリップの向きを交互にして、安定した取付けとします。",
+      "say": "イのクリップを交互の向きに付ける方法では、野縁と野縁受けを安定して固定できます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。150ミリメートル以上はね出して取り付けることを禁止する記述です。はね出しを大きくし過ぎないようにします。",
+      "say": "ロの百五十ミリメートル以上出さないという条件は、支えより先に出た端がたわみ過ぎるのを防ぎます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。接合には対応する野縁ジョイントを使います。",
+      "say": "ニの野縁ジョイントは、隣り合う野縁の端をつなぐために使います。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "壁との取り合いでは、必ずシングル野縁を使うと一律には決めません。",
+      "say": "野縁の種類は、壁際であることだけで決めず、天井板の納まりを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "野縁と野縁受けは、クリップ止めとし、クリップは、野縁受けに対し交互の向きに止めるとよい。",
-      "error_span": "野縁と野縁受けは、クリップ止めとし、クリップは、野縁受けに対し交互の向きに止めるとよい。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -174,23 +174,23 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "野縁の端部は、野縁受けから150mm以上はね出して取り付けてはならない。",
-      "error_span": "野縁の端部は、野縁受けから150mm以上はね出して取り付けてはならない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "壁などに接する野縁には、必ずシングル野縁を使用する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "壁などに接する野縁には、必ずシングル野縁を使用する。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "野縁のジョイントは、野縁ジョイントを使用する。",
-      "error_span": "野縁のジョイントは、野縁ジョイントを使用する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
     }
@@ -200,6 +200,27 @@
       "literal": "mm",
       "meaning": "長さの単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "野縁を取り付ける際の確認",
+      "rows": [
+        [
+          "クリップ",
+          "向きを交互にする"
+        ],
+        [
+          "端のはね出し",
+          "150 mm以上にしない"
+        ],
+        [
+          "接合",
+          "野縁ジョイントを使う"
+        ]
+      ]
     }
   ]
 }

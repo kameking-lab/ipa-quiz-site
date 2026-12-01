@@ -128,7 +128,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。テーパエッジです。",
+      "say": "正解はロ。表面側が端に向けて緩やかに薄くなる形はテーパエッジです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "テーパエッジは、せっこうボードの表面側が端に向かって緩やかに薄くなる形です。この緩い傾斜が見分ける手がかりです。",
+      "say": "ロのテーパエッジは、せっこうボードの縁に向けて、幅のある緩い傾斜を作った形です。並べた板の継ぎ目では、そのへこみに処理材を入れて平らに仕上げやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。端部が直角の形状であり、図のように表面側を徐々に薄くした形状とは異なります。",
+      "say": "イのスクェアエッジは、表面と側面が直角に交わります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ベベルエッジは端部を面取りした形状であり、説明した形状の幅の広いテーパとは異なります。",
+      "say": "ハのベベルエッジは、縁の角を斜めに落とした形です。テーパの幅のある緩い傾斜とは形が違います。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。端部を丸めた形状であり、図の形状とは異なります。",
+      "say": "ニのラウンドエッジは、側面の縁を丸く仕上げた形です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "端の面取りだけをしたベベルと、幅広く薄くなるテーパを見分けます。",
+      "say": "縁の形は、傾きの幅、先が直角か丸いかといった違いで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "スクェアエッジ",
       "error_span": "スクェアエッジ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "テーパエッジ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -230,5 +230,33 @@
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "term_list",
+      "title": "せっこうボードの縁の形",
+      "rows": [
+        [
+          "テーパ",
+          "広い緩やかな傾斜"
+        ],
+        [
+          "スクェア",
+          "直角"
+        ],
+        [
+          "ベベル",
+          "縁の角を斜めに落とす"
+        ],
+        [
+          "ラウンド",
+          "縁が丸い"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-kosei2/2025-early/b19.png"
   ]
 }

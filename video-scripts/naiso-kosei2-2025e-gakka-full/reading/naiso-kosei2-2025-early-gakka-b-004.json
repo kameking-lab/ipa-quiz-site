@@ -126,7 +126,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。方形です。",
+      "say": "正解はロ。四つの屋根面が一つの頂点に集まる形は方形です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "正方形平面の四隅から頂点へ寄せ、4面が一つの頂点に集まる。",
+      "say": "ロの方形は、正方形の四隅から、中央の高い一点へ向けて屋根を立ち上げます。どの面もその頂点で出会うので、ピラミッドのように見えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。2方向に勾配を持ち、妻側が三角になる屋根です。",
+      "say": "イの切妻には傾いた屋根面が二つあり、両端が三角の壁です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。四方に勾配を持つが、図のように1点に集まる形との区別が必要です。",
+      "say": "ハの寄せ棟には四方に傾いた面があります。一般的な形では、高い所に横に長い棟があります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。上部の切妻と下部の寄せ棟を組み合わせた形です。",
+      "say": "ニの入母屋は、上は両端に三角の壁があり、下は四方に屋根面が広がります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四方に傾斜し、その屋根面が一点に集まるのが方形の特徴です。",
+      "say": "方形屋根では、四つの面が長い棟ではなく一つの頂点で出会います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "方形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -220,5 +220,33 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "compare",
+      "title": "屋根の形を決める特徴",
+      "rows": [
+        [
+          "方形",
+          "4面が1点に集まる"
+        ],
+        [
+          "切妻",
+          "2面に傾斜"
+        ],
+        [
+          "寄せ棟",
+          "4方向に傾斜し、棟がある"
+        ],
+        [
+          "入母屋",
+          "上が切妻、下が寄せ棟"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-kosei2/2025-early/b04.png"
   ]
 }

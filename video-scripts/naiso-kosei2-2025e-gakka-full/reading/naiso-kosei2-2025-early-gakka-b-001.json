@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ストレッチルーフィングです。",
+      "say": "正解はハ。ストレッチルーフィングは、一般的な内装仕上げ材から外れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ルーフィングは主に屋根の防水に用いる材料で、内装仕上げ材ではありません。",
+      "say": "ハのストレッチルーフィングは、伸びに対応できる屋根の防水材料です。建物の外から水が入らないように使います。室内で見える床や壁を仕上げる材料とは役割が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。床の仕上げに用いられます。",
+      "say": "イのタイルカーペットは、四角いカーペットを並べて室内の床を仕上げます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。壁や天井の仕上げに用いられます。",
+      "say": "ロの化粧せっこうボードは、見える面を仕上げた板で、壁や天井に使います。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。和室などの床の仕上げに用いられます。",
+      "say": "ニの畳は、和室などの床を仕上げる材料です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋根を防水する材料と、壁や天井、床を仕上げる材料を用途で見分けます。",
+      "say": "材料を選ぶときは、使う場所が屋根か、室内の床や壁かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "タイルカーペット",
-      "error_span": "タイルカーペット",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "化粧せっこうボード",
-      "error_span": "化粧せっこうボード",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -180,17 +180,38 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "ストレッチルーフィング",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ストレッチルーフィング",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "畳",
-      "error_span": "畳",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "材料を使う部位",
+      "rows": [
+        [
+          "タイルカーペット・畳",
+          "室内の床"
+        ],
+        [
+          "化粧せっこうボード",
+          "壁や天井"
+        ],
+        [
+          "ストレッチルーフィング",
+          "屋根の防水"
+        ]
+      ]
     }
   ]
 }

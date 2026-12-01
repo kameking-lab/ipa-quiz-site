@@ -130,7 +130,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。二本の柱が、一つの細長い台形断面の基礎の上に並びます。",
+      "say": "正解はハ。二本の柱を同じ基礎で支えるハが複合基礎です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "2本の柱を一つの基礎でまとめて支える複合基礎です。",
+      "say": "ハは、二本の柱の下に一枚の土台を置いています。複合基礎では、複数の柱の重さを共通の土台に集め、地面へ伝えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。1本の柱を単独で支える独立基礎を示します。",
+      "say": "イは柱一本の下に土台が一つある独立基礎です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。基礎と基礎を梁でつないだ構成です。",
+      "say": "ロは一つずつの土台を梁で結ぶ形です。柱の下の土台は分かれています。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。広い底面で建物を支えるべた基礎を示します。",
+      "say": "ニは建物の下に広がる板で支えるべた基礎です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一つの基礎に複数の柱が載る形が複合基礎です。",
+      "say": "複合基礎を見分けるには、一つの土台に柱が複数載るかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ロ",
       "error_span": "図ロ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "図ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -224,5 +224,29 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "compare",
+      "title": "柱を支える土台の形",
+      "rows": [
+        [
+          "独立基礎",
+          "柱ごとに土台"
+        ],
+        [
+          "複合基礎",
+          "複数の柱に共通の土台"
+        ],
+        [
+          "べた基礎",
+          "建物の下を広い板で支える"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-kosei2/2025-early/b05.png"
   ]
 }

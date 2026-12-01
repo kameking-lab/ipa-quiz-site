@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。40センチメートルです。",
+      "say": "正解はハ。つり足場の作業床の幅は、原則として四十センチメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則では、吊り足場の作業床の幅は、設問の原則では40センチメートル以上です。作業床にすき間がないことも条件です。",
+      "say": "ハの四十センチメートルは、つり足場で人が乗る作業床の幅の下限です。労働安全衛生規則では、この幅を取ることと、作業床にすきまを作らないことが条件です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業床は、幅とすき間の両方を確認します。",
+      "say": "つり足場の作業床では、足を置ける幅と、板の継ぎ目のすきまを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "verdict": "correct",
       "judgement_span": "40",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -183,6 +183,23 @@
     {
       "claim": "第574条の吊り足場の作業床",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "つり足場の作業床",
+      "rows": [
+        [
+          "幅の原則",
+          "40 cm以上"
+        ],
+        [
+          "作業面",
+          "すきまがないようにする"
+        ]
+      ]
     }
   ]
 }

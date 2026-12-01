@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。屋根です。",
+      "say": "正解はハ。挙げられた中で主要構造部に含まれるのは屋根です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "建築基準法第2条で、屋根は主要構造部に挙げられています。揚げ床、ひさし、間柱は、同じ定義の除外対象です。",
+      "say": "ハの屋根は、建築基準法が主要構造部として挙げる部位です。揚げ床やひさし、壁の下地を支える間柱は、条文が主要構造部から除く例です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋根と、定義から除かれる細部を区別します。",
+      "say": "主要構造部の範囲は、建築基準法に挙がる部位と除くものを合わせて読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "verdict": "correct",
       "judgement_span": "屋根",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -167,6 +167,23 @@
     {
       "claim": "主要構造部の列挙と除外部位",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "主要構造部の区分",
+      "rows": [
+        [
+          "含まれる",
+          "屋根"
+        ],
+        [
+          "設問の除外例",
+          "揚げ床・ひさし・間柱"
+        ]
+      ]
     }
   ]
 }

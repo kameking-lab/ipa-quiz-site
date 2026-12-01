@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。75度です。",
+      "say": "正解はハ。脚立の脚と水平面の角度は七十五度以下です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則では、脚立の脚と水平面の角度を75度以下とします。折りたたみ式には、その角度を確実に保つ金具などが必要です。",
+      "say": "ハの七十五度は、脚と水平な床の間にできる角度の上限です。脚を開いた状態を安定して保つため、折りたたみ式には角度を保つ金具なども必要です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脚立は角度の上限と、折りたたみ式の開き止めを確認します。",
+      "say": "脚立では、開いたときの角度と、開いた状態を保つ仕組みを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "verdict": "correct",
       "judgement_span": "75",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -177,6 +177,23 @@
     {
       "claim": "第528条の脚立の要件",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "折りたたみ式脚立の条件",
+      "rows": [
+        [
+          "脚と水平面",
+          "75度以下"
+        ],
+        [
+          "必要な仕組み",
+          "角度を確実に保つ金具など"
+        ]
+      ]
     }
   ]
 }

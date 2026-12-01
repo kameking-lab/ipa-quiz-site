@@ -107,7 +107,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。サンダー掛けです。",
+      "say": "正解はハ。せっこうボードの素地ごしらえで、設問のサンダー掛けは不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "動力による強い研磨は表面紙などを傷めるおそれがあり、本問では不適切です。",
+      "say": "ハのサンダー掛けは、動力で表面を研磨する作業です。せっこうボードには表面を覆う紙があり、強く削ると傷みます。塗装前は、乾きや下地の吸い込みを整え、必要な範囲を研磨紙で仕上げます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。含水状態を整えてから塗装します。",
+      "say": "イの乾燥は、塗装する前に下地の水分が抜けるのを待つ工程です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。必要な部分を研磨紙で整える処理です。",
+      "say": "ロの研磨紙ずりは、表面の必要な部分を紙やすりで整える作業です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。吸い込みを調整して塗膜を均一にするために行う。",
+      "say": "ニのシーラー処理は、塗料が場所によって深く吸われるのを抑え、仕上がりを均一にします。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下地を整えるときは、せっこうボードの表面紙を傷めない方法を使います。",
+      "say": "塗装前の下地は、表面の紙を傷めず、塗料が均一に乗るように整えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "乾燥",
-      "error_span": "乾燥",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "研磨紙ずり",
-      "error_span": "研磨紙ずり",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -181,17 +181,39 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "サンダー掛け",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "サンダー掛け",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "吸い込み止め(シーラー処理)",
-      "error_span": "吸い込み止め(シーラー処理)",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "せっこうボードの塗装前処理",
+      "rows": [
+        [
+          "乾燥",
+          "水分の状態を整える"
+        ],
+        [
+          "研磨紙",
+          "必要な場所だけ整える"
+        ],
+        [
+          "シーラー",
+          "塗料の吸い込みを抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
