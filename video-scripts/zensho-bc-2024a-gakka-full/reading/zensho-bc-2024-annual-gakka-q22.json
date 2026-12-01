@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "洋食のマナーとして，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ハンドバッグ以外の荷物は，クロークに預ける。"
+      },
+      {
+        "label_official": "イ",
+        "text": "いつ料理がきてもいいように，着席したらすぐにナプキンを広げる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ナイフやフォークは用途に応じて用意されているので，外側から順番に使う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "席に案内されたら，椅子の左側から入って着席する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "洋食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の22。洋食でのナプキンの扱い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "洋食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ハンドバッグ以外の荷物は、クロークに預ける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。いつ料理がきてもいいように、着席したらすぐにナプキンを広げる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ナイフやフォークは用途に応じて用意されているので、外側から順番に使う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。席に案内されたら、椅子の左側から入って着席する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "洋食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。いつ料理がきてもいいように、着席したらすぐにナプキンを広げる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "着席直後に広げると決めている点が不適切。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。複数のナイフやフォークが並ぶ場合は、料理に合わせて外側のものから使います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ナプキンは会食の進行や同席者に合わせて広げる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ハンドバッグ以外の荷物は，クロークに預ける。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "着席したらすぐに",
+      "error_span": "着席したらすぐに",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ナイフやフォークは用途に応じて用意されているので，外側から順番に使う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "席に案内されたら，椅子の左側から入って着席する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

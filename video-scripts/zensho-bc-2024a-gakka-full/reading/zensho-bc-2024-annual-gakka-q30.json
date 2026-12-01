@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "組織の一員として働く心構えについて，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "職場で働く年長者には敬意を払い，ささいなことでも相談をして助言を受けるとよい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "有給休暇は誰もが持つ権利なので，周りの状況は気にせず，好きなときに取得してよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "入社後の早期の離職を防ぐため，新入社員を先輩の社員が積極的にフォローする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "懇親会などの社内行事に参加して，上司や同僚の人柄を知り，円滑な人間関係を作るとよい。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "組織の一員として働く心構えについて、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の5。組織の一員としての行動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "組織の一員として働く心構えについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。職場で働く年長者には敬意を払い、ささいなことでも相談をして助言を受けるとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。有給休暇は誰もが持つ権利なので、周りの状況は気にせず、好きなときに取得してよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。入社後の早期の離職を防ぐため、新入社員を先輩の社員が積極的にフォローする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。懇親会などの社内行事に参加して、上司や同僚の人柄を知り、円滑な人間関係を作るとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組織の一員として働く心構えについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。有給休暇は誰もが持つ権利なので、周りの状況は気にせず、好きなときに取得してよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "この問題は、職場の連絡や調整への配慮を問います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。入社直後に先輩が質問に答えたり仕事を手伝ったりすると、新入社員が職場に慣れやすくなります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "休暇の日程を共有しておくと、必要な引き継ぎを進められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "職場で働く年長者には敬意を払い，ささいなことでも相談をして助言を受けるとよい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "周りの状況は気にせず",
+      "error_span": "周りの状況は気にせず",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "入社後の早期の離職を防ぐため，新入社員を先輩の社員が積極的にフォローする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "懇親会などの社内行事に参加して，上司や同僚の人柄を知り，円滑な人間関係を作るとよい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

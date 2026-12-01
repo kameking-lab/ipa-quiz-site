@@ -1,0 +1,194 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "業務の進め方について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "業務の継続的な改善に役立てるためには，計画→実行→評価→改善の４段階の活動を繰り返して行うPDCAサイクルという手法を用いるとよい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "依頼された仕事が期限までに終わりそうもないときは，一人で悩まず，上司や先輩に相談して対応するとよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "急な事態が起きたときの上司への最初の報告は，ミスがないように，時間をかけて綿密な事実確認をした後に行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "取引先から打ち合わせの日程変更を受けたときは，自分だけでとどめず，関係者に正確に伝える。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "業務の進め方について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の2。業務の進め方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "業務の進め方について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。業務の継続的な改善に役立てるためには、計画、次に、実行、次に、評価、次に、改善の4段階の活動を繰り返して行うピー・ディー・シー・エーサイクルという手法を用いるとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。依頼された仕事が期限までに終わりそうもないときは、一人で悩まず、上司や先輩に相談して対応するとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。急な事態が起きたときの上司への最初の報告は、ミスがないように、時間をかけて綿密な事実確認をした後に行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。取引先から打ち合わせの日程変更を受けたときは、自分だけでとどめず、関係者に正確に伝える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "業務の進め方について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。急な事態が起きたときの上司への最初の報告は、ミスがないように、時間をかけて綿密な事実確認をした後に行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "緊急時は、まず把握できた事実を速やかに報告する。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。計画、実行、評価、改善を繰り返して業務を改善するのがピー・ディー・シー・エーサイクルです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "詳しく調べてから最初の報告をする点が不適切。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "業務の継続的な改善に役立てるためには，計画→実行→評価→改善の４段階の活動を繰り返して行うPDCAサイクルという手法を用いるとよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "依頼された仕事が期限までに終わりそうもないときは，一人で悩まず，上司や先輩に相談して対応するとよい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "時間をかけて綿密な事実確認をした後",
+      "error_span": "時間をかけて綿密な事実確認をした後",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "取引先から打ち合わせの日程変更を受けたときは，自分だけでとどめず，関係者に正確に伝える。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "工程の順序",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "PDCA",
+      "meaning": "略号または識別ラベル",
+      "reading": "ピー・ディー・シー・エー"
+    }
+  ]
+}

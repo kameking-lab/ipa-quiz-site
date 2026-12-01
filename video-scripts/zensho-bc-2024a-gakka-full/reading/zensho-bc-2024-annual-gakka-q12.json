@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "アポイント（訪問予約）から訪問までのマナーとして，次のなかから最も適切なものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "相手の会社の営業時間内だと業務で多忙の可能性があるため，アポイントをとる時間はなるべく営業時間外のほうがよい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "雨天で傘を使用したときは，廊下や室内を汚さないように入口で傘立てや袋を使用する。見当たらない場合にはあるかどうか受付で確認するとよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "応接室や会議室に案内されたら，資料を取り出しやすいようにかばんは机の上に置くとよい。"
+      },
+      {
+        "label_official": "エ",
+        "text": "手順よく会話を進行させるために，約束の１時間前には到着し，応接室などに案内をしてもらい資料の確認をするとよい。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "アポイント、訪問予約、から訪問までのマナーとして、次のなかから最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の12。訪問の予約と訪問時のマナー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アポイント、訪問予約、から訪問までのマナーとして、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。相手の会社の営業時間内だと業務で多忙の可能性があるため、アポイントをとる時間はなるべく営業時間外のほうがよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。雨天で傘を使用したときは、廊下や室内を汚さないように入口で傘立てや袋を使用する。見当たらない場合にはあるかどうか受付で確認するとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。応接室や会議室に案内されたら、資料を取り出しやすいようにかばんは机の上に置くとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。手順よく会話を進行させるために、約束の1時間前には到着し、応接室などに案内をしてもらい資料の確認をするとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アポイント、訪問予約、から訪問までのマナーとして、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。雨天で傘を使用したときは、廊下や室内を汚さないように入口で傘立てや袋を使用する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "濡れた傘は訪問先の入口で傘立てや袋に入れる。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。早過ぎる到着は、先方に予定外の応対を求めることになります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "置き場が分からない場合は受付で確認する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "相手の会社の営業時間内だと業務で多忙の可能性があるため，アポイントをとる時間はなるべく営業時間外のほうがよい。",
+      "error_span": "相手の会社の営業時間内だと業務で多忙の可能性があるため，アポイントをとる時間はなるべく営業時間外のほうがよい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "雨天で傘を使用したときは，廊下や室内を汚さないように入口で傘立てや袋を使用する。見当たらない場合にはあるかどうか受付で確認するとよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "応接室や会議室に案内されたら，資料を取り出しやすいようにかばんは机の上に置くとよい。",
+      "error_span": "応接室や会議室に案内されたら，資料を取り出しやすいようにかばんは机の上に置くとよい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "手順よく会話を進行させるために，約束の１時間前には到着し，応接室などに案内をしてもらい資料の確認をするとよい。",
+      "error_span": "手順よく会話を進行させるために，約束の１時間前には到着し，応接室などに案内をしてもらい資料の確認をするとよい。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ]
+}

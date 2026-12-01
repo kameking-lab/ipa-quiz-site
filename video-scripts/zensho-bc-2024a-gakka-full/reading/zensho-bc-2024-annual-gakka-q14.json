@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "応接室の席次のルールについて，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "席次とは座席の順序のことであり，一般的に上座は客や目上の人が座る席，下座は客をもてなす立場の人や目下の人が座る席のことである。"
+      },
+      {
+        "label_official": "イ",
+        "text": "案内人に席を指定されたときは，上座・下座に関わらず，勧められた席に座る。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "来客には，背もたれ・肘かけのある一人用の椅子ではなく，より格の高い背もたれ・肘かけのある長椅子を勧める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "出入口が中央にある場合は，入って正面に向かって左側が上座，右側が下座である。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "応接室の席次のルールについて、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の14。応接室の席次。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "応接室の席次のルールについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。席次とは座席の順序のことであり、一般的に上座は客や目上の人が座る席、下座は客をもてなす立場の人や目下の人が座る席のことである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。案内人に席を指定されたときは、上座・下座に関わらず、勧められた席に座る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。来客には、背もたれ・肘かけのある一人用の椅子ではなく、より格の高い背もたれ・肘かけのある長椅子を勧める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。出入口が中央にある場合は、入って正面に向かって左側が上座、右側が下座である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "応接室の席次のルールについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエ。出入口が中央にある場合は、入って正面に向かって左側が上座、右側が下座である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "上座・下座は出入口との位置関係や椅子の配置で判断する。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。案内役から席を指定された場合は、指定された席に座ります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "入口が中央にあるだけで左右を固定する肢が不適切。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "席次とは座席の順序のことであり，一般的に上座は客や目上の人が座る席，下座は客をもてなす立場の人や目下の人が座る席のことである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "案内人に席を指定されたときは，上座・下座に関わらず，勧められた席に座る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "来客には，背もたれ・肘かけのある一人用の椅子ではなく，より格の高い背もたれ・肘かけのある長椅子を勧める。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "左側が上座，右側が下座",
+      "error_span": "左側が上座，右側が下座",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    }
+  ]
+}

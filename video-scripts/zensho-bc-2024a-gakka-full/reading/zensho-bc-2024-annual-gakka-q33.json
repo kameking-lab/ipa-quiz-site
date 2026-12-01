@@ -1,0 +1,190 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "ディベートについて，次のなかから最も適切なものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "進行役を中心として，テーマに対して制限時間内に意見を出し合い，関係者全員が納得できる状況に導く。"
+      },
+      {
+        "label_official": "イ",
+        "text": "互いに要求を持つ者同士が話し合いをし，すり合わせた上で双方が納得できる結論を導き，最終的に合意を目指す。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "特定のテーマについて，２つのグループが賛成と反対の立場で第三者を説得するように議論を交わし，最終的には勝敗を決める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "集団で自由にアイディアを出し合った上で，他人が出したアイディアに同調し，独創的な解決策やアイディアを数多く引き出すことを目的とする。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "ディベートについて、次のなかから最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の8。ディベート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディベートについて、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。進行役を中心として、テーマに対して制限時間内に意見を出し合い、関係者全員が納得できる状況に導く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。互いに要求を持つ者同士が話し合いをし、すり合わせた上で双方が納得できる結論を導き、最終的に合意を目指す。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。特定のテーマについて、2つのグループが賛成と反対の立場で第三者を説得するように議論を交わし、最終的には勝敗を決める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。集団で自由にアイディアを出し合った上で、他人が出したアイディアに同調し、独創的な解決策やアイディアを数多く引き出すことを目的とする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディベートについて、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。特定のテーマについて、2つのグループが賛成と反対の立場で第三者を説得するように議論を交わし、最終的には勝敗を決める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ディベートでは、賛成・反対に分かれて根拠を示し、第三者を説得する。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。双方が納得できる合意を求めるのは、交渉です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。自由に案を出して数を増やす方法は、ブレーンストーミングです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "判定する第三者に、自分たちの主張と根拠を伝えることが重要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "進行役を中心として，テーマに対して制限時間内に意見を出し合い，関係者全員が納得できる状況に導く。",
+      "error_span": "進行役を中心として，テーマに対して制限時間内に意見を出し合い，関係者全員が納得できる状況に導く。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "互いに要求を持つ者同士が話し合いをし，すり合わせた上で双方が納得できる結論を導き，最終的に合意を目指す。",
+      "error_span": "互いに要求を持つ者同士が話し合いをし，すり合わせた上で双方が納得できる結論を導き，最終的に合意を目指す。",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "特定のテーマについて，２つのグループが賛成と反対の立場で第三者を説得するように議論を交わし，最終的には勝敗を決める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "集団で自由にアイディアを出し合った上で，他人が出したアイディアに同調し，独創的な解決策やアイディアを数多く引き出すことを目的とする。",
+      "error_span": "集団で自由にアイディアを出し合った上で，他人が出したアイディアに同調し，独創的な解決策やアイディアを数多く引き出すことを目的とする。",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "場面に応じた挨拶について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "先週行われた社内研修会の講師役を務めていた先輩社員に，「先日はお世話になりました」と感謝の気持ちを伝えた。"
+      },
+      {
+        "label_official": "イ",
+        "text": "不備のあった書類を上司に再提出するときに，「申し訳ありません」と謝罪の意を伝えた。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "出張先から帰社した同僚と廊下ですれ違ったときに「お帰りなさい」と声をかけた。"
+      },
+      {
+        "label_official": "エ",
+        "text": "階段を上ってくる上司を見かけたので，上段から「おはようございます」と声をかけ，敬礼した。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "場面に応じた挨拶について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の5。場面ごとの挨拶。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "場面に応じた挨拶について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。先週行われた社内研修会の講師役を務めていた先輩社員に、先日はお世話になりましたと感謝の気持ちを伝えた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。不備のあった書類を上司に再提出するときに、申し訳ありませんと謝罪の意を伝えた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。出張先から帰社した同僚と廊下ですれ違ったときにお帰りなさいと声をかけた。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。階段を上ってくる上司を見かけたので、上段からおはようございますと声をかけ、敬礼した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "場面に応じた挨拶について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエ。階段を上ってくる上司を見かけたので、上段からおはようございますと声をかけ、敬礼した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "階段の上段から見下ろす姿勢で敬礼する点が不適切。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。以前の出来事について、後で会ったときにお礼を伝える例です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "落ち着いて挨拶できる位置を選ぶ。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "先週行われた社内研修会の講師役を務めていた先輩社員に，「先日はお世話になりました」と感謝の気持ちを伝えた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "不備のあった書類を上司に再提出するときに，「申し訳ありません」と謝罪の意を伝えた。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "出張先から帰社した同僚と廊下ですれ違ったときに「お帰りなさい」と声をかけた。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "上段から",
+      "error_span": "上段から",
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    }
+  ]
+}
