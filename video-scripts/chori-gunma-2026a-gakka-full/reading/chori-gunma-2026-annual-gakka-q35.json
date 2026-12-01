@@ -1,0 +1,208 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=11",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の消毒に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "オゾン水は、酸化すると酸素と水に戻るため、すすぎは不要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "エタノールは、100％よりも70％に薄めた溶液の方が消毒力は強い。"
+      },
+      {
+        "label_official": "3",
+        "text": "逆性せっけんは、殺菌力は弱いが、洗浄力が強く、汚れているものに使用される。"
+      },
+      {
+        "label_official": "4",
+        "text": "次亜塩素酸ナトリウムは、殺菌料として食品添加物に指定され、生野菜の消毒殺菌に使用される。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次の消毒に関する記述のうち、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。消毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の消毒に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オゾン水は、酸化すると酸素と水に戻るため、すすぎは不要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エタノールは、100パーセントよりも70パーセントに薄めた溶液の方が消毒力は強い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。逆性せっけんは、殺菌力は弱いが、洗浄力が強く、汚れているものに使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。次亜塩素酸ナトリウムは、殺菌料として食品添加物に指定され、生野菜の消毒殺菌に使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の消毒に関する記述のうち、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。逆性せっけんは、殺菌力は弱いが、洗浄力が強く、汚れているものに使用される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "逆性せっけんは陽イオン界面活性剤で、主に殺菌、消毒に用いる。汚れが残っていると効果が弱まり得る。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。オゾン水は酸化による殺菌に利用できる。処理後に分解して残りにくいため、条件によってはすすぎを省ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。エタノールは水を適量含むと消毒効果が高く、通常は無水エタノールより70パーセント前後のものを使います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。次亜塩素酸ナトリウムは所定の基準に従い、食品の殺菌に使うことがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "処理後に分解して残りにくいため、条件によってはすすぎを省ける。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "オゾン水は、酸化すると酸素と水に戻るため、すすぎは不要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エタノールは、100％よりも70％に薄めた溶液の方が消毒力は強い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "逆性せっけんは、殺菌力は弱いが、洗浄力が強く、汚れているものに使用される。",
+      "error_span": "逆性せっけんは、殺菌力は弱いが、洗浄力が強く、汚れているものに使用される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "次亜塩素酸ナトリウムは、殺菌料として食品添加物に指定され、生野菜の消毒殺菌に使用される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}
