@@ -1,0 +1,201 @@
+{
+  "question_id": "kangoshi-2025-annual-am-q2",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05seitou.pdf",
+    "attribution": "出典：厚生労働省「第115回看護師国家試験」午前 問2（問題・正答）。問題文・選択肢は原典どおりで、表示のため改行・字間・選択肢番号の書式のみ調整しています（加工）。解説は過去問AIが独自に作成したもので、厚生労働省とは関係ありません。"
+  },
+  "original": {
+    "prompt": "警察庁の「令和4年中における自殺の状況」の自殺者の原因・動機のうち最も多いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "家庭問題"
+      },
+      {
+        "label_official": "2",
+        "text": "勤務問題"
+      },
+      {
+        "label_official": "3",
+        "text": "健康問題"
+      },
+      {
+        "label_official": "4",
+        "text": "経済・生活問題"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "自殺者の原因・動機のうち最も多いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2。自殺の統計。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q2-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "警察庁の、令和4年中における自殺の状況、の自殺者の原因・動機のうち最も多いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "q2-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。家庭問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。勤務問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。健康問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。経済・生活問題。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自殺者の原因・動機のうち最も多いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q2-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。健康問題です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2-09",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "警察庁の令和4年の資料では、原因・動機の中で健康問題が最も多くなっています。調査年と、何の順位を問われているかをそろえて判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q2-10",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "統計では調査年と集計項目を確認しましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "家庭問題",
+      "error_span": "家庭問題",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "勤務問題",
+      "error_span": "勤務問題",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "健康問題",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "経済・生活問題",
+      "error_span": "経済・生活問題",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2-09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断根拠。既存解説の内容を音声向けに整えた。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kangoshi/2025-annual.json#kangoshi-2025-annual-am-q2/explanation,choiceExplanations",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-03_04_05.html",
+        "https://www.npa.go.jp/publications/statistics/safetylife/R04_jisatsunojoukyou_02.pdf"
+      ]
+    }
+  ]
+}

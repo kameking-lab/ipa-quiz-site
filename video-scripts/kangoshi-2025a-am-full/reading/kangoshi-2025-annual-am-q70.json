@@ -1,0 +1,234 @@
+{
+  "question_id": "kangoshi-2025-annual-am-q70",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05a_01.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05seitou.pdf#page=1",
+    "attribution": "出典：厚生労働省「第115回看護師国家試験」午前 問70（問題PDF 27ページ・正答PDF 1ページ）。問題文・選択肢は原典どおりで、表示のため改行・字間・選択肢番号の書式のみ調整しています（加工）。解説は過去問AIが独自に作成したもので、厚生労働省とは関係ありません。"
+  },
+  "original": {
+    "prompt": "4 人の小児の入院患者を受け持っている日勤の看護師が、患者に付き添っている\n母親から立て続けにナースコールを受けた。\n訪室の優先順位が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "gastroenteritis\n胃腸炎の3 歳児、母親が抱っこ中に嘔吐した。"
+      },
+      {
+        "label_official": "2",
+        "text": "化学療法中の7 歳児、点滴静脈内注射の刺入部が腫れた。"
+      },
+      {
+        "label_official": "3",
+        "text": "acute pneumonia\n急性肺炎の2 歳児、抗菌薬の点滴静脈内注射が終了した。"
+      },
+      {
+        "label_official": "4",
+        "text": "inguinal hernia\n鼠径ヘルニア手術後の1 歳児、ヘパリンロック中の静脈内留置針が抜けた\nが、出血はない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "訪室の優先順位が高いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q70-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問70。小児病棟の訪室。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q70-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4人の小児の入院患者を受け持っている日勤の看護師が、患者に付き添っている母親から立て続けにナースコールを受けた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "q70-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "訪室の優先順位が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "q70-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。胃腸炎の3歳児、母親が抱っこ中に嘔吐した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q70-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。化学療法中の7歳児、点滴静脈内注射の刺入部が腫れた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q70-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。急性肺炎の2歳児、抗菌薬の点滴静脈内注射が終了した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q70-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鼠径ヘルニア手術後の1歳児、ヘパリンロック中の静脈内留置針が抜けたが、出血はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q70-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "訪室の優先順位が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q70-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。化学療法中の7歳児、点滴静脈内注射の刺入部が腫れた、という内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q70-10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "複数の対応が同時に求められたときは、生命や身体への重大な影響が切迫している患者を優先する。化学療法中の刺入部の腫脹は抗がん薬の血管外漏出の可能性があり、組織の壊死を招くおそれがあるため直ちに対応が必要である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q70-11",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "複数の対応が同時に求められたときは、生命や身体への重大な影響が切迫している患者を優先する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "gastroenteritis\n胃腸炎の3 歳児、母親が抱っこ中に嘔吐した。",
+      "error_span": "gastroenteritis\n胃腸炎の3 歳児、母親が抱っこ中に嘔吐した。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q70-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "化学療法中の7 歳児、点滴静脈内注射の刺入部が腫れた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q70-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "acute pneumonia\n急性肺炎の2 歳児、抗菌薬の点滴静脈内注射が終了した。",
+      "error_span": "acute pneumonia\n急性肺炎の2 歳児、抗菌薬の点滴静脈内注射が終了した。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q70-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "inguinal hernia\n鼠径ヘルニア手術後の1 歳児、ヘパリンロック中の静脈内留置針が抜けた\nが、出血はない。",
+      "error_span": "inguinal hernia\n鼠径ヘルニア手術後の1 歳児、ヘパリンロック中の静脈内留置針が抜けた\nが、出血はない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q70-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "gastroenteritis",
+      "meaning": "原文の用語・略語・単位の音声表記",
+      "reading": "胃腸炎"
+    },
+    {
+      "literal": "acute pneumonia",
+      "meaning": "原文の用語・略語・単位の音声表記",
+      "reading": "急性肺炎"
+    },
+    {
+      "literal": "inguinal hernia",
+      "meaning": "原文の用語・略語・単位の音声表記",
+      "reading": "鼠径ヘルニア"
+    },
+    {
+      "literal": "pneumonia",
+      "meaning": "原文の用語・略語・単位の音声表記",
+      "reading": "肺炎"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断根拠。既存解説の内容を音声向けに整えた。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kangoshi/2025-annual.json#kangoshi-2025-annual-am-q70/explanation,choiceExplanations",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-03_04_05.html"
+      ]
+    }
+  ]
+}
