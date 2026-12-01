@@ -1,0 +1,282 @@
+{
+  "question_id": "au-2024a-am2-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "“納品”表と“顧客”表の自然結合と同じ結果を得る SQL文はどれか。\n納品\n顧客番号 商品番号 納品数量\n顧客\n顧客番号 顧客名",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "SELECT * FROM 納品 WHERE 納品.顧客番号 = (SELECT 顧客番号 FROM 顧客)"
+      },
+      {
+        "label_official": "イ",
+        "text": "SELECT * FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SELECT 納品.顧客番号,納品.商品番号,納品.納品数量 FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号"
+      },
+      {
+        "label_official": "エ",
+        "text": "SELECT 納品.顧客番号,納品.商品番号,納品.納品数量,顧客.顧客名 FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "“納品”表と“顧客”表の自然結合と同じ結果を得るエス・キュー・エル文はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。システム監査。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "“納品”表と“顧客”表の自然結合と同じ結果を得るエス・キュー・エル文はどれか。納品。顧客番号商品番号納品数量。顧客。顧客番号顧客名。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エス・イー・エル・イー・シー・ティー 掛けるエフ・アール・オー・エム納品ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール 、エス・イー・エル・イー・シー・ティー 顧客番号エフ・アール・オー・エム顧客。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エス・イー・エル・イー・シー・ティー 掛けるエフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・イー・エル・イー・シー・ティー 納品.顧客番号、納品.商品番号、納品.納品数量エフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エス・イー・エル・イー・シー・ティー 納品.顧客番号、納品.商品番号、納品.納品数量、顧客.顧客名エフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "“納品”表と“顧客”表の自然結合と同じ結果を得るエス・キュー・エル文はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。エス・イー・エル・イー・シー・ティー 納品.顧客番号、納品.商品番号、納品.納品数量、顧客.顧客名エフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、エス・イー・エル・イー・シー・ティー 納品.顧客番号、納品.商品番号、納品.納品数量、顧客.顧客名エフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号という内容でした。正しいです。共通の顧客番号が等しい行を結合し、顧客番号を一度だけ出力して顧客名も含めます。同名列が顧客番号である両表について、自然結合と同じ列構成と対応関係になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エス・イー・エル・イー・シー・ティー 掛けるエフ・アール・オー・エム納品ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール 、エス・イー・エル・イー・シー・ティー 顧客番号エフ・アール・オー・エム顧客という内容でした。誤りです。この文は顧客表の列を結合しておらず、副問合せが複数行を返すと単一値比較にも問題が生じます。同名列で照合し、重複列を除いて両表の列を得る自然結合とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エス・イー・エル・イー・シー・ティー 掛けるエフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号という内容でした。誤りです。顧客番号で等結合はしていますが、全列を指定すると両表の顧客番号が重複して出力されます。自然結合では同名の結合列を一つにするため、列の構成が一致しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エス・イー・エル・イー・シー・ティー 納品.顧客番号、納品.商品番号、納品.納品数量エフ・アール・オー・エム納品、顧客ダブリュー・エイチ・イー・アール・イー 納品.顧客番号イコール顧客.顧客番号という内容でした。誤りです。顧客番号で対応する行は選べますが、出力列に顧客名がありません。自然結合の結果には、共通列を一つにした上で双方の列が含まれるため、この選択では列が不足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "自然結合は、両表に共通する列、この場合は顧客番号、を結合キーとして使用し、結合後の結果には各表の非共通列と、結合に使われた共通列の重複を排除したものが含まれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT * FROM 納品 WHERE 納品.顧客番号 = (SELECT 顧客番号 FROM 顧客)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT * FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SELECT 納品.顧客番号,納品.商品番号,納品.納品数量 FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "SELECT 納品.顧客番号,納品.商品番号,納品.納品数量,顧客.顧客名 FROM 納品,顧客 WHERE 納品.顧客番号 = 顧客.顧客番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "エス・イー・エル・イー・シー・ティー",
+      "reading": "エス・イー・エル・イー・シー・ティー"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "エフ・アール・オー・エム",
+      "reading": "エフ・アール・オー・エム"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "ダブリュー・エイチ・イー・アール・イー",
+      "reading": "ダブリュー・エイチ・イー・アール・イー"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "*",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "システム監査",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

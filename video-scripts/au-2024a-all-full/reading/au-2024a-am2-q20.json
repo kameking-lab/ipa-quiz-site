@@ -1,0 +1,304 @@
+{
+  "question_id": "au-2024a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "DMZ 上のコンピュータがインターネットからの ping に応答しないようにしたいとき、ファイアウォールのルールで“通過禁止”に設定するものはどれか。ここで、このping はエコーメッセージ(RFC 792)を利用しているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ICMP"
+      },
+      {
+        "label_official": "イ",
+        "text": "TCPのポート番号 21"
+      },
+      {
+        "label_official": "ウ",
+        "text": "TCPのポート番号 110"
+      },
+      {
+        "label_official": "エ",
+        "text": "UDPのポート番号 123"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。リスク評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エム・ゼット上のコンピュータがインターネットからの ping に応答しないようにしたいとき、ファイアウォールのルールで“通過禁止”に設定するものはどれか。ここで、このping はエコーメッセージ、アール・エフ・シー 792、を利用しているものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイ・シー・エム・ピー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ティー・シー・ピーのポート番号 21。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ティー・シー・ピーのポート番号 110。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ユー・ディー・ピーのポート番号 123。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リスク評価について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アイ・シー・エム・ピーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アイ・シー・エム・ピーという内容でした。正しいです。本問のpingはアイ・シー・エム・ピーのエコー要求と応答を使います。ティー・シー・ピーやユー・ディー・ピーのポートではないため、ファイアウォールでアイ・シー・エム・ピーの該当メッセージを制限します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ティー・シー・ピーのポート番号 21という内容でした。誤りです。ティー・シー・ピーの二十一番は、エフ・ティー・ピーの制御接続で使うポートです。エコーメッセージを使うpingはアイ・シー・エム・ピーなので、このポートを制限しても目的の応答を止められません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ティー・シー・ピーのポート番号 110という内容でした。誤りです。ティー・シー・ピーの百十番は、ピー・オー・ピー3で使うポートです。本問のpingはアイ・シー・エム・ピーであり、メール受信に用いるティー・シー・ピーポートを通過禁止にしても応答の制御にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ユー・ディー・ピーのポート番号 123という内容でした。誤りです。ユー・ディー・ピーの百二十三番は、エヌ・ティー・ピーによる時刻同期に使うポートです。アイ・シー・エム・ピーのエコー要求・応答とは別の通信なので、これを遮断する設定は本問の目的に対応しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "pingは、アイ・シー・エム・ピー、Internet Control Message Protocol、のエコー要求、応答メッセージを利用して、ネットワーク接続性を確認するコマンドです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ICMP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "TCPのポート番号 21",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "TCPのポート番号 110",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "UDPのポート番号 123",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DMZ",
+      "meaning": "ディー・エム・ゼット",
+      "reading": "ディー・エム・ゼット"
+    },
+    {
+      "literal": "RFC",
+      "meaning": "アール・エフ・シー",
+      "reading": "アール・エフ・シー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "アイ・シー・エム・ピー",
+      "reading": "アイ・シー・エム・ピー"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "ティー・シー・ピー",
+      "reading": "ティー・シー・ピー"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "ユー・ディー・ピー",
+      "reading": "ユー・ディー・ピー"
+    },
+    {
+      "literal": "FTP",
+      "meaning": "エフ・ティー・ピー",
+      "reading": "エフ・ティー・ピー"
+    },
+    {
+      "literal": "POP",
+      "meaning": "ピー・オー・ピー",
+      "reading": "ピー・オー・ピー"
+    },
+    {
+      "literal": "NTP",
+      "meaning": "エヌ・ティー・ピー",
+      "reading": "エヌ・ティー・ピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リスク評価",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

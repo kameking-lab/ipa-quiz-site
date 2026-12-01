@@ -1,0 +1,267 @@
+{
+  "question_id": "au-2024a-am2-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_au_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "オープンリダイレクトを悪用した攻撃に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "HTML メールのリンクを悪用し、HTML メールに、正規の Web サイトとは異なる偽の Web サイトのURLをリンク先に指定することによって、リンクをクリックした利用者を偽の Web サイトに誘導する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サイトにアクセスすると URL 中のパラメータで指定された他の Web サイトに遷移する機能を悪用し、利用者を偽の Web サイトに誘導する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "インターネット上の不特定多数のホストから DNS リクエストを受け付けて応答する DNS キャッシュサーバを悪用し, Web サーバに大量のDNSのレスポンスを送り付け、リソースを枯渇させる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "設定の不備によって、正規の利用者以外からの電子メールやWebサイトへのアクセス要求を受け付けるプロキシを悪用し、送信元を偽った迷惑メールの送信を行う。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "オープンリダイレクトを悪用した攻撃に該当するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。リスク評価。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オープンリダイレクトを悪用した攻撃に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エイチ・ティー・エム・エルメールのリンクを悪用し、エイチ・ティー・エム・エルメールに、正規の Web サイトとは異なる偽の Web サイトのユー・アール・エルをリンク先に指定することによって、リンクをクリックした利用者を偽の Web サイトに誘導する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。Web サイトにアクセスするとユー・アール・エル中のパラメータで指定された他の Web サイトに遷移する機能を悪用し、利用者を偽の Web サイトに誘導する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。インターネット上の不特定多数のホストからディー・エヌ・エスリクエストを受け付けて応答するディー・エヌ・エスキャッシュサーバを悪用し、 Web サーバに大量のディー・エヌ・エスのレスポンスを送り付け、リソースを枯渇させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。設定の不備によって、正規の利用者以外からの電子メールやWebサイトへのアクセス要求を受け付けるプロキシを悪用し、送信元を偽った迷惑メールの送信を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オープンリダイレクトを悪用した攻撃に該当するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。利用者を偽の Web サイトに誘導するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、利用者を偽の Web サイトに誘導するという内容でした。正しいです。転送先を利用者入力などで自由に指定できる機能を悪用し、正規サイトを踏み台に偽サイトへ送ります。最初のユー・アール・エルが正規のものでも、安全な転送先とは限りません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、リンクをクリックした利用者を偽の Web サイトに誘導するという内容でした。誤りです。最初から偽サイトのユー・アール・エルへ直接リンクを張るのは、一般的な偽サイト誘導です。オープンリダイレクトでは、正規サイトの転送機能を経由して外部へ誘導する点が特徴です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、インターネット上の不特定多数のホストからディー・エヌ・エスリクエストを受け付けて応答するディー・エヌ・エスキャッシュサーバを悪用し、 Web サーバに大量のディー・エヌ・エスのレスポンスを送り付けという内容でした。誤りです。公開ディー・エヌ・エスサーバからの応答を大量に送らせるのは、ディー・エヌ・エスリフレクションなどの攻撃です。ウェブサイトの転送先指定機能を悪用する攻撃とは対象と仕組みが異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、正規の利用者以外からの電子メールやWebサイトへのアクセス要求を受け付けるプロキシを悪用しという内容でした。誤りです。不適切に公開されたプロキシを悪用して送信元を隠す行為です。正規ウェブサイトのリダイレクト先を外部から指定し、偽サイトへ転送させる攻撃ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オープンリダイレクトを悪用した攻撃は、Webサイトがユー・アール・エル中のパラメータで指定された任意のユー・アール・エルへ利用者をリダイレクトする機能を悪用し、正規のサイトを経由して悪意のあるフィッシングサイトなどに誘導するものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "HTML メールのリンクを悪用し、HTML メールに、正規の Web サイトとは異なる偽の Web サイトのURLをリンク先に指定することによって、リンクをクリックした利用者を偽の Web サイトに誘導する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "Web サイトにアクセスすると URL 中のパラメータで指定された他の Web サイトに遷移する機能を悪用し、利用者を偽の Web サイトに誘導する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "インターネット上の不特定多数のホストから DNS リクエストを受け付けて応答する DNS キャッシュサーバを悪用し, Web サーバに大量のDNSのレスポンスを送り付け、リソースを枯渇させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "設定の不備によって、正規の利用者以外からの電子メールやWebサイトへのアクセス要求を受け付けるプロキシを悪用し、送信元を偽った迷惑メールの送信を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HTML",
+      "meaning": "エイチ・ティー・エム・エル",
+      "reading": "エイチ・ティー・エム・エル"
+    },
+    {
+      "literal": "URL",
+      "meaning": "ユー・アール・エル",
+      "reading": "ユー・アール・エル"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "リスク評価",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}
