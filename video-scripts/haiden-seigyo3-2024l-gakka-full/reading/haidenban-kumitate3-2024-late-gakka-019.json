@@ -1,0 +1,197 @@
+{
+  "question_id": "haidenban-kumitate3-2024-late-gakka-019",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D05-3%E7%B4%9A%E3%80%80%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "公称断面積が38mm²の同心より線は、より線構成が7/2.6(素線数(本)/素線直径(mm))の場合、その計算断面積は37.15mm²である。ただし、円周率π=3.14で計算し、小数第3位を四捨五入して算出するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "指定の条件で、より線の計算断面積は37.15平方ミリメートルですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。より線の計算断面積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公称断面積が38平方ミリメートルの同心より線は、より線構成が素線数が7本、素線の直径が2.6ミリメートルの場合、その計算断面積は37.15平方ミリメートルである。ただし、円周率パイイコール3.14で計算し、小数第3位を四捨五入して算出するものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の条件で、より線の計算断面積は37.15平方ミリメートルですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる、正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "問題は、指定の条件で、より線の計算断面積は37.15平方ミリメートルですかと聞いていました。条件は、素線が7本、1本の直径が2.6ミリメートル、円周率が3.14です。素線とは、より合わせる1本ずつの細い線です。半径は直径の半分で、1.3ミリメートルです。半径を2乗し、円周率を掛けると、1本の面積は5.3066平方ミリメートルです。7本分は37.1462平方ミリメートルです。小数第3位を四捨五入すると、37.15平方ミリメートルです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "より線の計算断面積",
+      "rows": [
+        [
+          "半径",
+          "2.6 ÷ 2＝1.3 mm"
+        ],
+        [
+          "1本の面積",
+          "3.14 × 1.3²＝5.3066 mm²"
+        ],
+        [
+          "7本の面積",
+          "37.1462 → 37.15 mm²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "素線",
+          "value": "7本"
+        },
+        {
+          "label": "直径",
+          "value": "2.6 mm"
+        },
+        {
+          "label": "円周率",
+          "value": "3.14"
+        },
+        {
+          "label": "丸め",
+          "value": "小数第3位を四捨五入"
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "7/2.6",
+      "meaning": "素線数と素線の直径",
+      "reading": "7本、直径2.6ミリメートル"
+    },
+    {
+      "literal": "π",
+      "meaning": "円周率",
+      "reading": "パイ"
+    },
+    {
+      "literal": "mm²",
+      "meaning": "面積の単位",
+      "reading": "平方ミリメートル"
+    }
+  ]
+}

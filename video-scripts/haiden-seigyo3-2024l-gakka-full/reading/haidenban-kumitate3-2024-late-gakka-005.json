@@ -1,0 +1,189 @@
+{
+  "question_id": "haidenban-kumitate3-2024-late-gakka-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D05-3%E7%B4%9A%E3%80%80%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D05-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%85%8D%E9%9B%BB%E7%9B%A4%E3%83%BB%E5%88%B6%E5%BE%A1%E7%9B%A4%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "断面積2mm²、長さ10mで、電気抵抗が0.5Ωの金属材料がある。これと同一材料で、断面積3mm²、長さ18mの場合の電気抵抗は、0.4Ωである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "同じ金属で断面積3平方ミリ、長さ18メートルなら抵抗は0.4オームですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。金属材料の電気抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "断面積2平方ミリメートル、長さ10メートルで、電気抵抗が0.5オームの金属材料がある。これと同一材料で、断面積3平方ミリメートル、長さ18メートルの場合の電気抵抗は、0.4オームである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同じ金属で断面積3平方ミリメートル、長さ18メートルなら抵抗は0.4オームですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "問題は、同じ金属で断面積3平方ミリメートル、長さ18メートルなら抵抗は0.4オームですかと聞いていました。条件は、もとの長さが10メートル、断面積が2平方ミリメートル、抵抗が0.5オームです。新しい長さは18メートル、断面積は3平方ミリメートルです。長いほど電流が流れにくくなります。太いほど電流が流れやすくなります。まず長さの比で0.5オームを1.8倍します。次に断面積が広がるので、3分の2倍します。得られる抵抗は0.6オームです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "金属材料の電気抵抗",
+      "rows": [
+        [
+          "長さの比",
+          "18 ÷ 10＝1.8"
+        ],
+        [
+          "断面積による倍率",
+          "2 ÷ 3"
+        ],
+        [
+          "新しい抵抗",
+          "0.5 × 1.8 × 2 ÷ 3＝0.6 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "旧条件",
+          "value": "10 m、2 mm²、0.5 Ω"
+        },
+        {
+          "label": "新条件",
+          "value": "18 m、3 mm²"
+        }
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm²",
+      "meaning": "断面積の単位",
+      "reading": "平方ミリメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さの単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "電気抵抗の単位",
+      "reading": "オーム"
+    }
+  ]
+}
