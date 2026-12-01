@@ -1,0 +1,341 @@
+{
+  "question_id": "denki2-2022-early-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r04_2dgz_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r04_2dgz_mondai.pdf#page=29",
+    "official_question_label": "問16",
+    "attribution": "出典：一般財団法人建設業振興基金 令和4年度2級電気工事施工管理技術検定 第一次検定（前期） No.16（問題PDF 8ページ、正答 29ページ）。ふりがな・空白・改行を整理し、数式と表をテキスト化。数字の選択肢をア〜オに対応付け、図の選択肢に識別用テキストを付加。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "架空送電線における支持点間の電線のたるみの近似値D〔m〕を求める式として，正しいものはどれか。ただし，各記号は次のとおりとし，電線支持点の高低差はないものとする。\n\nS：径間〔m〕\nT：最低点の電線の水平張力〔N〕\nW：電線の単位長さ当たりの重量〔N/m〕",
+    "conditions": [
+      "S：径間〔m〕\nT：最低点の電線の水平張力〔N〕\nW：電線の単位長さ当たりの重量〔N/m〕"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "D＝WS²/(3T)〔m〕"
+      },
+      {
+        "label_official": "2",
+        "text": "D＝WS/(3T²)〔m〕"
+      },
+      {
+        "label_official": "3",
+        "text": "D＝WS²/(8T)〔m〕"
+      },
+      {
+        "label_official": "4",
+        "text": "D＝WS/(8T²)〔m〕"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。架空電線のたるみ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "架空送電線における支持点間の電線のたるみの近似値ディー〔エム〕を求める式として、正しいものはどれか。ただし、各記号は次のとおりとし、電線支持点の高低差はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス、径間〔エム〕。ティー、最低点の電線の水平張力〔エヌ〕。ダブリュー、電線の単位長さ当たりの重量〔エヌ割るエム〕。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーイコールダブリュー・エスの2乗割る括弧、3ティー、括弧閉じ〔エム〕。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーイコールダブリュー・エス割る括弧、3ティーの2乗、括弧閉じ〔エム〕。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーイコールダブリュー・エスの2乗割る括弧、8ティー、括弧閉じ〔エム〕。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.choice4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーイコールダブリュー・エス割る括弧、8ティーの2乗、括弧閉じ〔エム〕。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ディーイコールダブリュー・エスの2乗割る括弧、8ティー、括弧閉じ〔エム〕。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ディーイコールダブリュー・エスの2乗割る括弧、8ティー、括弧閉じ〔エム〕、という内容でした。支持点が同じ高さのとき、放物線近似による中央のたるみはディーイコールダブリュー・エスの2乗割る括弧、8ティー、括弧閉じです。電線の重量や径間が大きいほど増え、水平張力を増すと小さくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ディーイコールダブリュー・エスの2乗割る括弧、3ティー、括弧閉じ〔エム〕、という内容でした。径間と張力の次数は合っていますが、中央までの半径間エス割る2を使うため係数は1割る8です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ディーイコールダブリュー・エス割る括弧、3ティーの2乗、括弧閉じ〔エム〕、という内容でした。径間は二乗、水平張力は一乗で入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ディーイコールダブリュー・エス割る括弧、8ティーの2乗、括弧閉じ〔エム〕、という内容でした。この式では水平張力が二乗になっており、単位も長さになりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "支持点が同じ高さのとき、放物線近似による中央のたるみはディーイコールダブリュー・エスの2乗割る括弧、8ティー、括弧閉じです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "D＝WS²/(3T)〔m〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "D＝WS/(3T²)〔m〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.reason2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "D＝WS²/(8T)〔m〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.reason3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "D＝WS/(8T²)〔m〕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q16.reason4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q16.reason3",
+      "kind": "compare",
+      "title": "架空電線のたるみ",
+      "rows": [
+        [
+          "D=WS/(3T²)〔m〕",
+          "径間は二乗、水平張力は一乗で入ります"
+        ],
+        [
+          "D=WS/(8T²)〔m〕",
+          "この式では水平張力が二乗になっており、単位も長さになりません"
+        ]
+      ],
+      "progressive": false,
+      "caption": "支持点が同じ高さのとき、放物線近似による中央のたるみはD=WS²/(8T)です"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "欧字・略語",
+      "reading": "ディー"
+    },
+    {
+      "literal": "m",
+      "meaning": "欧字・略語",
+      "reading": "エム"
+    },
+    {
+      "literal": "S",
+      "meaning": "欧字・略語",
+      "reading": "エス"
+    },
+    {
+      "literal": "T",
+      "meaning": "欧字・略語",
+      "reading": "ティー"
+    },
+    {
+      "literal": "N",
+      "meaning": "欧字・略語",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "W",
+      "meaning": "欧字・略語",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算、単位または原文記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "(3T)",
+      "meaning": "演算を先に行う範囲",
+      "reading": "括弧、3T、括弧閉じ"
+    },
+    {
+      "literal": "WS",
+      "meaning": "欧字・略語",
+      "reading": "ダブリュー・エス"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算、単位または原文記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "(3Tの2乗)",
+      "meaning": "演算を先に行う範囲",
+      "reading": "括弧、3Tの2乗、括弧閉じ"
+    },
+    {
+      "literal": "(8T)",
+      "meaning": "演算を先に行う範囲",
+      "reading": "括弧、8T、括弧閉じ"
+    },
+    {
+      "literal": "(8Tの2乗)",
+      "meaning": "演算を先に行う範囲",
+      "reading": "括弧、8Tの2乗、括弧閉じ"
+    }
+  ]
+}
