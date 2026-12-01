@@ -48,7 +48,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：誤　b：誤　c：正　d：誤",
       "error_span": "a：誤　b：誤　c：正　d：誤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -219,7 +219,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、誤り。ビー、正しい。シー、誤り。ディー、誤りです。",
+      "say": "正解は三番。炎症に関わる物を作りにくくするイプシロンアミノカプロン酸です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。イプシロンマイナスアミノカプロン酸は、炎症の原因となる物質の生成を抑える作用を示し、目の炎症を改善する効果を期待して用いられる。",
+      "say": "三番はビーだけが正しい組合せでした。ビーの成分は炎症の原因物質ができるのを抑えます。エーの硫酸亜鉛は粘膜を覆う膜を作る目的です。ディーのアスパラギン酸カリウムは代謝を助け、目の疲れを改善する目的です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -237,7 +237,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは、正、シーは、誤、と判定する。",
+      "say": "一番はシーのパンテノールが細かな血流を増やす説明を選びました。その説明はビタミンイーです。パンテノールはピントの調節の回復に関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -245,7 +245,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イプシロンマイナスアミノカプロン酸は、炎症の原因となる物質の生成を抑える作用を示し、目の炎症を改善する効果を期待して用いられる。",
+      "say": "目薬の成分は、炎症、乾燥、ピント、血流のどれに働くか分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -281,6 +281,34 @@
     {
       "claim": "ビーは正しいです。イプシロンマイナスアミノカプロン酸は、炎症の原因となる物質の生成を抑える作用を示し、目の炎症を改善する効果を期待して用いられる。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "目薬の成分と目的",
+      "rows": [
+        [
+          "イプシロンアミノカプロン酸",
+          "炎症を抑える"
+        ],
+        [
+          "硫酸亜鉛",
+          "目の粘膜を保護"
+        ],
+        [
+          "パンテノール",
+          "調節機能の回復"
+        ],
+        [
+          "アスパラギン酸カリウム",
+          "代謝を助ける"
+        ]
+      ]
     }
   ]
 }

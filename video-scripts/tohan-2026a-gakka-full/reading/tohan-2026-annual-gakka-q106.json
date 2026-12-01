@@ -56,7 +56,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：誤　b：誤　c：正　d：正",
       "error_span": "a：誤　b：誤　c：正　d：正",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：正　b：誤　c：誤　d：誤",
       "error_span": "a：正　b：誤　c：誤　d：誤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -238,7 +238,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、誤り。ビー、正しい。シー、誤り。ディー、正しいです。",
+      "say": "正解は二番。心臓病と芍薬甘草湯、糖尿病とプソイドエフェドリンの組合せが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "心臓病と芍薬甘草湯、糖尿病とプソイドエフェドリン塩酸塩の組合せが正しいです。スクラルファートとアルジオキサはアルミニウムを含むため、透析療法を受けている人への注意を、設問の甲状腺機能障害や高血圧と混同しないようにします。",
+      "say": "二番はビーとディーが正しい組合せでした。芍薬甘草湯は心臓病と診断された人、プソイドエフェドリンは糖尿病と診断された人が使わないように記載される例です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -256,7 +256,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは、正、シーは、誤、と判定する。",
+      "say": "一番はビーを誤り、シーを正しいとしました。心臓病と芍薬甘草湯は正しい組合せです。アルジオキサを含む胃腸薬で問われる組合せは、透析を受けている人です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -264,7 +264,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーは、誤、ビーは、正、ディーは、正、と判定する。",
+      "say": "三番はエーのスクラルファートを甲状腺機能障害と結びつけました。アルジオキサと同じようにアルミニウムを含む成分で、透析を受けている人の制限を確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -272,7 +272,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スクラルファートとアルジオキサはアルミニウムを含むため、透析療法を受けている人への注意を、設問の甲状腺機能障害や高血圧と混同しないようにします。",
+      "say": "使わない人の条件は、どの成分と、どの診断や治療が対応するかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -303,6 +303,31 @@
     {
       "claim": "心臓病と芍薬甘草湯、糖尿病とプソイドエフェドリン塩酸塩の組合せが正しいです。スクラルファートとアルジオキサはアルミニウムを含むため、透析療法を受けている人への注意を、設問の甲状腺機能障害や高血圧と混同しないようにします。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "成分と使用制限の目印",
+      "rows": [
+        [
+          "芍薬甘草湯",
+          "心臓病"
+        ],
+        [
+          "プソイドエフェドリン",
+          "糖尿病"
+        ],
+        [
+          "スクラルファート、アルジオキサ",
+          "透析療法"
+        ]
+      ]
     }
   ]
 }

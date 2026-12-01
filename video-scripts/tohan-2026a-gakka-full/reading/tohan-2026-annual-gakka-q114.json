@@ -57,7 +57,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：誤　b：誤　c：正　d：誤",
       "error_span": "a：誤　b：誤　c：正　d：誤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -220,7 +220,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、正しい。ビー、正しい。シー、誤り。ディー、誤りです。",
+      "say": "正解は一番。国内で起きた重い副作用は、予測できる場合も、できない場合も報告します。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "国内の重篤な副作用は、使用上の注意から予測できるかどうかで報告の期限が異なりますが、いずれも報告の対象です。予測できない感染症や、外国で危害防止のために講じられた措置にも報告の定めがあります。",
+      "say": "一番はエーとビーが正しい組合せでした。製造販売業者は、国内で起きた重い副作用が医薬品によると疑われる場合、添付文書から予測できたかにかかわらず、決められた期限までに報告します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -238,7 +238,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは、正、ビーは、正、シーは、誤、と判定する。",
+      "say": "二番はシーの予測できない軽い感染症を報告不要としました。この場合も報告が必要です。ディーの、外国で取られた回収などの危害防止措置も報告します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -246,7 +246,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "副作用の報告では、重篤度と予測の可否で期限や報告の要否を判断します。",
+      "say": "副作用、感染症、外国の措置は、それぞれ報告が必要な条件を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -277,6 +277,30 @@
     {
       "claim": "国内の重篤な副作用は、使用上の注意から予測できるかどうかで報告の期限が異なりますが、いずれも報告の対象です。予測できない感染症や、外国で危害防止のために講じられた措置にも報告の定めがあります。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "製造販売業者の報告",
+      "rows": [
+        [
+          "国内の重い副作用",
+          "予測の可否を問わず報告"
+        ],
+        [
+          "予測できない感染症",
+          "非重篤でも報告"
+        ],
+        [
+          "外国の危害防止措置",
+          "回収などを報告"
+        ]
+      ]
     }
   ]
 }

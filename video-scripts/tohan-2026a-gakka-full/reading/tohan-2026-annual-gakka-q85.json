@@ -56,7 +56,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：正　b：正　c：誤　d：正",
       "error_span": "a：正　b：正　c：誤　d：正",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -64,7 +64,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：誤　b：正　c：誤　d：誤",
       "error_span": "a：誤　b：正　c：誤　d：誤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -219,7 +219,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、誤り。ビー、正しい。シー、正しい。ディー、誤りです。",
+      "say": "正解は一番。リドカインとクロモグリク酸ナトリウムの説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーは正しいです。鼻粘膜の過敏性や痛みや痒みを抑えることを目的として、リドカイン塩酸塩が配合されている場合があります。シーは正しいです。クロモグリク酸ナトリウムは、肥満細胞からヒスタミンの遊離を抑える作用を示し、花粉、ハウスダスト、室内塵、等による鼻アレルギー症状の緩和を目的として、通常、抗ヒスタミン成分と組み合わせて配合される。",
+      "say": "一番はビーとシーが正しい組合せでした。ビーのリドカインは、鼻粘膜の感覚を鈍くして痛みやかゆみを和らげます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -237,7 +237,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーは、誤、シーは、正、ディーは、誤、と判定する。",
+      "say": "二番はエーの鼻茸に一般用の点鼻薬が適する説明と、ディーの血管を広げる説明を選びました。鼻茸は受診が必要です。ナファゾリンは血管を狭くして腫れを抑えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -245,7 +245,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーは、正、と判定する。",
+      "say": "三番はシーを誤りとしました。クロモグリク酸は、細胞からヒスタミンが出るのを抑え、抗ヒスタミン成分と組み合わされることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -253,7 +253,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鼻粘膜の過敏性や痛みや痒みを抑えることを目的として、リドカイン塩酸塩が配合されている場合があります。",
+      "say": "鼻の薬は、感覚を鈍くする、炎症に関わる物質を抑える、血管を縮める作用を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -284,6 +284,31 @@
     {
       "claim": "ビーは正しいです。鼻粘膜の過敏性や痛みや痒みを抑えることを目的として、リドカイン塩酸塩が配合されている場合があります。シーは正しいです。クロモグリク酸ナトリウムは、肥満細胞からヒスタミンの遊離を抑える作用を示し、花粉、ハウスダスト、室内塵、等による鼻アレルギー症状の緩和を目的として、通常、抗ヒスタミン成分と組み合わせて配合される。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "点鼻薬の成分が働く先",
+      "rows": [
+        [
+          "リドカイン",
+          "痛みやかゆみの感覚"
+        ],
+        [
+          "クロモグリク酸",
+          "ヒスタミンを放出する細胞"
+        ],
+        [
+          "ナファゾリン",
+          "鼻粘膜の血管"
+        ]
+      ]
     }
   ]
 }

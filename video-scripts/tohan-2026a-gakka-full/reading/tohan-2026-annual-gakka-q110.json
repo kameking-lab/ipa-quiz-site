@@ -64,7 +64,7 @@
       "verdict": "incorrect",
       "judgement_span": "（ａ、ｃ）",
       "error_span": "（ａ、ｃ）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -239,7 +239,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーとビーです。",
+      "say": "正解は一番。甲状腺機能障害とてんかんが、使用前に相談する診断です。",
       "transform_codes": [
         "label"
       ],
@@ -249,7 +249,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "甲状腺機能障害とてんかんが、問題の配合成分について事前に相談が必要な基礎疾患です。添付文書では、配合成分ごとに該当する相談事項を確認します。",
+      "say": "一番はエーの甲状腺機能障害とビーのてんかんでした。乗物酔いの薬に含まれるジプロフィリンは神経の働きを高める作用もあるため、これらの診断を受けた人は使用前に相談します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -257,7 +257,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーが設問の条件に該当し、シーは条件から外れる。",
+      "say": "二番はビーを外し、シーの肝臓病を選びました。手引きでは、この二成分について肝臓病や胃、十二指腸潰瘍は挙げられていません。てんかんでは、ジプロフィリンの作用が発作につながるおそれがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -265,7 +265,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "添付文書では、配合成分ごとに該当する相談事項を確認します。",
+      "say": "同じ乗物酔いの薬でも、使用前に相談する項目は配合成分で変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -301,6 +301,26 @@
     {
       "claim": "甲状腺機能障害とてんかんが、問題の配合成分について事前に相談が必要な基礎疾患です。添付文書では、配合成分ごとに該当する相談事項を確認します。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "ジプロフィリン配合薬で事前に相談",
+      "rows": [
+        [
+          "エー",
+          "甲状腺機能障害"
+        ],
+        [
+          "ビー",
+          "てんかん"
+        ]
+      ]
     }
   ]
 }

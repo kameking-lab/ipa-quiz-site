@@ -48,7 +48,7 @@
       "verdict": "incorrect",
       "judgement_span": "（ａ、ｂ）",
       "error_span": "（ａ、ｂ）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -219,7 +219,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーとシーです。",
+      "say": "正解は三番。ビーのウフェナマートと、シーのインドメタシンです。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ウフェナマートとインドメタシンは非ステロイド性抗炎症成分です。デキサメタゾンとヒドロコルチゾン酪酸エステルはステロイド性です。",
+      "say": "三番はビーとシーでした。ウフェナマートとインドメタシンは、皮膚に使う薬に入る、ステロイド以外の抗炎症成分です。ディーのヒドロコルチゾン酪酸エステルはステロイドです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -237,7 +237,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、シーが設問の条件に該当し、エーは条件から外れる。",
+      "say": "一番はエーのデキサメタゾンも選びました。デキサメタゾンはステロイドに入るため、設問の条件を満たしません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -245,7 +245,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デキサメタゾンとヒドロコルチゾン酪酸エステルはステロイド性です。",
+      "say": "同じ炎症を抑える成分でも、薬の分類を確かめて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -276,6 +276,26 @@
     {
       "claim": "ウフェナマートとインドメタシンは非ステロイド性抗炎症成分です。デキサメタゾンとヒドロコルチゾン酪酸エステルはステロイド性です。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "外用の抗炎症成分",
+      "rows": [
+        [
+          "非ステロイド性",
+          "ウフェナマート、インドメタシン"
+        ],
+        [
+          "ステロイド性",
+          "デキサメタゾン、ヒドロコルチゾン酪酸エステル"
+        ]
+      ]
     }
   ]
 }

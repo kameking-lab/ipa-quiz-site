@@ -48,7 +48,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：正　b：誤　c：正　d：誤",
       "error_span": "a：正　b：誤　c：正　d：誤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -80,7 +80,7 @@
       "verdict": "incorrect",
       "judgement_span": "a：誤　b：誤　c：誤　d：正",
       "error_span": "a：誤　b：誤　c：誤　d：正",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -219,7 +219,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、正しい。ビー、正しい。シー、誤り。ディー、正しいです。",
+      "say": "正解は二番。エー、ビー、ディーが正しく、改善がなくても一か月続けるというシーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エーは正しいです。カンゾウは、小児の疳を適応症とする生薬製剤では主として健胃作用を期待して用いられる。ビーは正しいです。小児鎮静薬は、鎮静作用のほか、血液の循環を促す作用があるとされる生薬成分を中心に配合されている。ディーは正しいです。ジンコウは、ジンチョウゲ科のジンコウ、その他同属植物の材、特にその辺材の材質中に黒色の樹脂が沈着した部分を採取したものを基原とする生薬で、鎮静、健胃、強壮などの作用を期待して用いられる。",
+      "say": "二番はシーだけが誤りでした。エーのカンゾウは、この用途では胃の働きを助ける目的です。ビーの小児鎮静薬には、気持ちの高ぶりを抑える成分や血の巡りを助ける成分が配合されます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -237,7 +237,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビーは、正、シーは、誤、ディーは、正、と判定する。",
+      "say": "一番はシーの夜泣きで一か月以上続けることを正しいとしました。改善しないのに漫然と長く続ける判断は適切ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -245,7 +245,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エーは、正、ビーは、正、と判定する。",
+      "say": "五番はディーだけを正しいとしました。ジンコウが木にたまった樹脂を使うのは正しく、カンゾウの健胃と血行に関わる成分の説明も正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -253,7 +253,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小児鎮静薬は、鎮静作用のほか、血液の循環を促す作用があるとされる生薬成分を中心に配合されている。",
+      "say": "成分の目的と、子どもに使って改善が見られない場合の対応を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
