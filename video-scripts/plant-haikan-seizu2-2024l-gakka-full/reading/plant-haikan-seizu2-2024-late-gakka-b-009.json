@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。キャンドモータポンプは、ねじり棒状のローターを回転させ、液を移送する。",
+      "say": "正解は、記号ニ。キャンドモータポンプがねじり棒で液を送る、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ねじり棒状のローターによる移送は、キャンドモータポンプの特徴ではありません。",
+      "say": "ニは、キャンドモータポンプがねじり棒状の回転体を回すとしています。このポンプは、薄い隔壁で液体と電動機の固定部分を分けます。ねじの形を使って液体を送る方法は、別のポンプの仕組みです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。管路に組み込む形式のインラインポンプの説明です。",
+      "say": "イのインラインポンプは、配管の途中に組み込む形式です。入口と出口を管路の途中につなげます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。揚液用の羽根車による自吸作用についての記述です。",
+      "say": "ロの自吸ポンプは、揚液用の羽根車を使って、吸込側の空気を除きながら液を吸えるようにします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。電動機も含めて液中で使うという説明は適切です。",
+      "say": "ハの水中モータポンプは、電動機も一緒に液中へ入れて使います。電動機は水の中で使えるように作られています。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポンプの分類では、流体を動かす機構と、電動機の構造を区別します。",
+      "say": "キャンドモータは、液体を送る部品の形ではなく、電動機の構造を示す呼び名です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "インラインポンプは、管路の一部に簡単に取り付けることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "自吸ポンプは、揚液用のインペラが呼び水作用も行うことができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "キャンドモータポンプは、ねじり棒状のローターを回転させ、液を移送する。",
       "error_span": "キャンドモータポンプは、ねじり棒状のローターを回転させ、液を移送する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "ポンプの名称が示す特徴",
+      "rows": [
+        [
+          "インライン",
+          "配管の途中に組み込む"
+        ],
+        [
+          "自吸",
+          "吸込側の空気を抜きながら液を吸う"
+        ],
+        [
+          "水中モータ",
+          "電動機も液に入れる"
+        ],
+        [
+          "キャンドモータ",
+          "隔壁で電動機の固定部分を液から隔てる"
+        ]
+      ]
     }
   ]
 }

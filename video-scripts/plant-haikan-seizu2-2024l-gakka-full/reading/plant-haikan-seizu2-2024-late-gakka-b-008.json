@@ -108,7 +108,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。汚れの多い流体、スラリー流体に適している。",
+      "say": "正解は、記号ニ。固体の粒を含む汚れた液体に適する、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "狭い流路が詰まりやすいため、汚れの多い流体やスラリーに適するとはいえません。",
+      "say": "ニは、汚れた流体やスラリーに適するとしています。スラリーは、固体の小さな粒が混ざった液体です。プレート式では、液体が重ねた板の狭いすき間を通ります。粒や汚れがたまると、その通り道が詰まりやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。分解して伝熱面を清掃できる点は、設問の形式の特徴です。",
+      "say": "イは、板を外して熱を伝える面を掃除できるという記述です。この設問の分解可能な形式では、その方法で掃除できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。伝熱板を積層することでコンパクトに設置できます。",
+      "say": "ロは、軽く小さな場所に置けるという記述です。薄い板を重ねて、狭い場所に広い伝熱面を作れます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。伝熱板の枚数などを変更して処理能力を調整できます。",
+      "say": "ハは、板を足したり変えたりして能力を調整できるという記述です。熱を伝える面積が変わるためです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プレートを重ねる構造では、省スペースという利点と、狭い流路の詰まりやすさを分けて考えます。",
+      "say": "プレート式熱交換器では、狭いすき間に粒がたまらないかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "軽量かつ設置面積を小さくすることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "伝熱面の交換、追加、変更が可能で処理能力を変えることができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "汚れの多い流体・スラリー流体に適している。",
       "error_span": "汚れの多い流体・スラリー流体に適している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -214,6 +214,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "プレート式熱交換器と板の重ね方",
+      "rows": [
+        [
+          "薄い板",
+          "小さな場所で伝熱面を確保"
+        ],
+        [
+          "板の追加や変更",
+          "熱を伝える面積を調整"
+        ],
+        [
+          "板のすき間",
+          "粒が多い液体で詰まりやすい"
+        ]
+      ]
     }
   ]
 }

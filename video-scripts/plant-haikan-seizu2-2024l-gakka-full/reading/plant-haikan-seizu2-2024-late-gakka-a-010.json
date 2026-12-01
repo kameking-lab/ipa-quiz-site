@@ -101,7 +101,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。背の高い断面ビーの断面係数が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -111,7 +111,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "長方形の断面係数は、幅に高さの二乗をかけ、6で割った値です。断面ビーはエーに比べて幅が半分で、高さが2倍です。高さを二乗するので、ビーの断面係数はエーの2倍になります。",
+      "say": "条件は、エーが幅も高さも100ミリメートル、ビーが幅50、高さ200ミリメートルです。断面係数は、同じ曲げを受けたときに、断面の形がどれだけ有利かの目安です。長方形では幅に高さの二乗を掛けて、6で割ります。ビーの幅は半分、高さは2倍です。半分に2の二乗を掛けると2倍になります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ荷重方向では、断面係数は幅よりも高さの変化の影響を大きく受けます。",
+      "say": "長方形を縦に高くすると、高さが二乗で効くため、断面係数が大きくなりやすいです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,7 +131,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図の断面形状のはりが、図に示す方向に荷重を受けるとき、断面係数が大きいのは図Bである。",
+      "judgement_span": "断面係数が大きいのは図Bである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -139,8 +139,8 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図の断面形状のはりが、図に示す方向に荷重を受けるとき、断面係数が大きいのは図Bである。",
-      "error_span": "下図の断面形状のはりが、図に示す方向に荷重を受けるとき、断面係数が大きいのは図Bである。",
+      "judgement_span": "断面係数が大きいのは図Bである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -183,6 +183,42 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "長方形の断面係数を比較",
+      "rows": [
+        [
+          "長方形の式",
+          "幅 × 高さ² ÷ 6"
+        ],
+        [
+          "Bの幅",
+          "0.5倍"
+        ],
+        [
+          "Bの高さ",
+          "2倍"
+        ],
+        [
+          "結果",
+          "B ÷ A = 0.5 × 2² = 2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "断面A",
+          "幅100 mm、高さ100 mm"
+        ],
+        [
+          "断面B",
+          "幅50 mm、高さ200 mm"
+        ]
+      ]
     }
   ]
 }

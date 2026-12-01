@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。コンスタントスプリング、サポートです。",
+      "say": "正解は、記号ハ。配管が動いても一定の力で支えるコンスタントスプリング式です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "変位しても支持荷重を一定に保つコンスタント式です。",
+      "say": "ハはコンスタントスプリング・サポートです。配管は温度が変わると伸び縮みします。そのとき動けるようにしつつ、同じ力で支えたい場所があります。この支持具は、ばねの動きに合わせて仕組みを調整し、配管にかかる支持力を一定に近づけます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。リジッドな支持と、変位に追従して荷重を一定に保つ支持を区別します。",
+      "say": "イのリジッドハンガは、動きに合わせて伸び縮みするばねを使わず、配管を支える方式です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。バリアブル式では変位によって支持荷重が変化します。",
+      "say": "ロはバリアブルスプリング式です。ばねが伸び縮みする分だけ、配管を支える力も変わります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。変位を拘束する支持で、一定荷重を保つ方式とは異なります。",
+      "say": "ニのレストレイントは、配管が特定の向きに動くことを制限します。一定の支え方を指定する名称とは違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管サポートの種類では、コンスタントスプリング、サポートという選択肢が答えです。",
+      "say": "配管の移動を許しても支持荷重を一定に保つなら、コンスタント式を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "リジッドハンガ・サポート",
-      "error_span": "リジッドハンガ・サポート",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -170,8 +170,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "バリアブルスプリング・サポート",
-      "error_span": "バリアブルスプリング・サポート",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -179,15 +179,15 @@
       "verdict": "correct",
       "judgement_span": "コンスタントスプリング・サポート",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "レストレイント・サポート",
-      "error_span": "レストレイント・サポート",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -216,6 +216,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "配管が動くときの支持",
+      "rows": [
+        [
+          "コンスタント式",
+          "動きを許し、ほぼ一定の荷重で支える"
+        ],
+        [
+          "バリアブル式",
+          "配管の移動に応じて荷重が変わる"
+        ],
+        [
+          "レストレイント",
+          "特定方向の動きを制限"
+        ]
+      ]
     }
   ]
 }

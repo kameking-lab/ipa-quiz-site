@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。コンデンサです。",
+      "say": "正解は、記号イ。排気の蒸気を水に戻す復水器、コンデンサです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コンデンサは排気蒸気を冷却して凝縮させる復水器です。",
+      "say": "イはコンデンサです。タービンを回す仕事を終えても、排気は蒸気です。冷やして液体の水に戻すことを凝縮といいます。その役目を受け持つのが復水器です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ミストセパレータは流体中の液滴を分離する装置です。",
+      "say": "ロはミストセパレータです。すでに液体になった小さなしずくを気体から取り除く装置です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。デアレータは給水中の溶存ガスを除去する装置です。",
+      "say": "ニはデアレータです。ボイラへ送る水に溶けた空気などを抜きます。排気の蒸気を水に戻す役とは違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タービンの排気処理では、コンデンサという選択肢が答えです。",
+      "say": "蒸気そのものを冷やして水に戻す装置は、コンデンサです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,14 +151,14 @@
       "verdict": "correct",
       "judgement_span": "コンデンサ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ミストセパレータ",
-      "error_span": "ミストセパレータ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "エコノマイザ",
-      "error_span": "エコノマイザ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "デアレータ",
-      "error_span": "デアレータ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -199,6 +199,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "蒸気や水を扱う装置",
+      "rows": [
+        [
+          "コンデンサ",
+          "蒸気を冷やして水に戻す"
+        ],
+        [
+          "ミストセパレータ",
+          "気体に混じる液滴を除く"
+        ],
+        [
+          "デアレータ",
+          "水に溶けた気体を除く"
+        ]
+      ]
     }
   ]
 }

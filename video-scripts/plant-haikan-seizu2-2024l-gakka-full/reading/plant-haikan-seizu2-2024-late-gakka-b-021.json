@@ -109,7 +109,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。エイチ形です。",
+      "say": "正解は、記号ハ。裏表の両側から溶接するのは、エイチ形です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エイチ形は両側に開先を設けて溶接する形です。",
+      "say": "ハはエイチ形でした。開先とは、溶接する前に部材の端を削って作る溝です。エイチ形は、両方の面に溶接用の溝があります。表側、裏側の両方から溶接する形です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ブイ形は片側の開先形状です。",
+      "say": "ロのブイ形は、片側から見てブイの形に開く溝です。問題のエイチ形のように、裏表に溝を設ける形とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。ユー形は片側の開先形状で、エイチ形と区別します。",
+      "say": "ニのユー形は、片側から見て丸い底を持つ溝です。裏表から溶接するエイチ形と区別します。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開先溶接の種類では、エイチ形という選択肢が答えです。",
+      "say": "両側溶接かどうかは、溝が板の片面にあるか両面にあるかで確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "I形",
-      "error_span": "I形",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "V形",
-      "error_span": "V形",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -176,15 +176,15 @@
       "verdict": "correct",
       "judgement_span": "H形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "U形",
-      "error_span": "U形",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -238,6 +238,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "開先の形と溶接する側",
+      "rows": [
+        [
+          "V形・U形",
+          "片側に溝を設ける"
+        ],
+        [
+          "H形",
+          "裏表の両側に溝を設ける"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。粘度流量計です。",
+      "say": "正解は、記号ハ。粘度流量計という分類が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "粘度を測るものと流量計の種類を取り違えた名称です。",
+      "say": "ハは粘度流量計でした。粘度とは液体などがどれだけ流れにくいかです。はちみつが水より流れにくいのは、粘度が高いからです。流量は、一定の時間に流れた量です。粘度を調べる計器と、流量を調べる計器を分けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。差圧から流量を求める流量計です。",
+      "say": "イは差圧流量計です。狭い部分を通る前後で圧力が変わるので、その圧力差から流れる量を出します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。流れに応じて変わる通過面積を利用する流量計です。",
+      "say": "ロは面積流量計です。流れの強さに応じて通り道の広さが変わることを使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。流体の質量流量を測る流量計です。",
+      "say": "ニは質量流量計です。一定の時間に流れた重さに当たる量、つまり質量を測ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流量計は流体が通る量を測ります。粘度は流れにくさという別の性質です。",
+      "say": "流れにくさと、時間当たりに流れる量は、別の量です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "差圧流量計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "面積流量計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "粘度流量計",
       "error_span": "粘度流量計",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "質量流量計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "流量計が使う量",
+      "rows": [
+        [
+          "差圧式",
+          "管の途中で生じる圧力差"
+        ],
+        [
+          "面積式",
+          "流れが通る面積"
+        ],
+        [
+          "質量式",
+          "時間当たりに流れる質量"
+        ]
+      ]
     }
   ]
 }

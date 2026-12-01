@@ -121,7 +121,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。硬さ試験です。",
+      "say": "正解は、記号イ。溶接部などの熱処理の確認には、硬さ試験を使います。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "熱処理後の硬さを測定し、処理の適否を確認する試験です。",
+      "say": "イは硬さ試験でした。溶接や加熱による曲げを行うと、金属の性質が変わることがあります。熱処理をした後に、その部分の硬さを測ります。測った値から、熱処理後の状態を確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。耐圧試験は圧力に耐えることを確認し、熱処理の確認とは目的が異なります。",
+      "say": "ロの耐圧試験は、圧力をかけたときに機器や配管が耐えるかを見る試験です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。引張試験と、対象部分の硬さを確認する試験を区別します。",
+      "say": "ハの引張試験は、材料を両端から引いて強さや伸び方を調べます。加工部の硬さを確認する方法とは違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。内部欠陥の検出と、熱処理後の硬さの確認は異なります。",
+      "say": "ニの放射線透過試験は、放射線が物を通る性質を使って、溶接部の内部に欠陥がないかを見る試験です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱処理の確認試験では、硬さ試験という選択肢が答えです。",
+      "say": "熱処理の確認では、金属がどれくらい硬くなったかが手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,14 +174,14 @@
       "verdict": "correct",
       "judgement_span": "硬さ試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "耐圧試験",
-      "error_span": "耐圧試験",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -189,16 +189,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "引張試験",
-      "error_span": "引張試験",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "放射線透過試験",
-      "error_span": "放射線透過試験",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -227,6 +227,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "試験によって調べる性質",
+      "rows": [
+        [
+          "硬さ試験",
+          "加工部などの硬さ"
+        ],
+        [
+          "耐圧試験",
+          "圧力への耐性"
+        ],
+        [
+          "引張試験",
+          "引張りに対する強さや伸び"
+        ],
+        [
+          "放射線透過試験",
+          "内部の欠陥"
+        ]
+      ]
     }
   ]
 }

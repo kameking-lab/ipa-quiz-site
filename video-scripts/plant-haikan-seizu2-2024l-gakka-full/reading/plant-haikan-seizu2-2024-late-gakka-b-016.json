@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。フレア配管は、どこに配置してもよいです。",
+      "say": "正解は、記号ニ。フレア配管をどこに置いてもよいとした点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フレア配管にも勾配や液だまりなどへの配慮が必要で、任意の場所でよいとはいえません。",
+      "say": "ニでは、燃焼設備へガスを送るフレア配管を、どこに配置してもよいとしています。配管の途中に液体がたまると、気体の通り道を妨げるおそれがあります。そこで液体が流れ出るよう、通し方や勾配に配慮します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。重量の大きい配管を柱に近づける配置上の配慮です。",
+      "say": "イは太い管を柱の近くに置く方法です。重い管を近くで直接支えるほど、横の梁を曲げる作用を抑えられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。回収に必要な高さや勾配を考慮する必要があります。",
+      "say": "ロは、蒸気が水に戻った液体を回収する管の高さに配慮するという記述です。液が回収先に流れるよう高さや勾配を確認します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。プロセス配管を下段に配置するという記述は、本問では適切です。",
+      "say": "ハは、製造工程につながる配管をなるべく下段に置くという記述でした。機器への取り出しや分岐を考えるこの設問の配置方針に沿います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管の位置を決めるときは、支持方法だけでなく、流体を滞留させない勾配にも注意します。",
+      "say": "配管ラックの位置は、管が運ぶものと必要な傾きに合わせて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "大口径配管は、できるだけ柱の近くに配置する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンデンセート回収配管は、高さに対する考慮が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "フレア配管は、どこに配置してもよい。",
       "error_span": "フレア配管は、どこに配置してもよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ラックに配管を配置するときの条件",
+      "rows": [
+        [
+          "大口径管",
+          "重さを支える柱の近く"
+        ],
+        [
+          "回収配管",
+          "高さや勾配"
+        ],
+        [
+          "プロセス配管",
+          "なるべく下段"
+        ],
+        [
+          "フレア配管",
+          "液だまりを避ける勾配を確認"
+        ]
+      ]
     }
   ]
 }

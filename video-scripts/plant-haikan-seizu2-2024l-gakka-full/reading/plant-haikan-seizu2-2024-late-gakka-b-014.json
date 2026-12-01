@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。リングジョイントガスケットです。",
+      "say": "正解は、記号ロ。代表的な高圧用は、リングジョイントガスケットです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "高圧用のフランジ継手で用いる金属製のリングジョイントガスケットです。",
+      "say": "ロはリングジョイントガスケットでした。ガスケットは、管のつなぎ目を密封する部材です。この方式は、接続部の溝に金属の輪をはめ、締め付けてすき間をふさぎます。高い圧力がかかる継手で使われます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。耐薬品性などの特徴と、高圧用の代表的な選択を区別します。",
+      "say": "ハのテフロン包みガスケットは、薬品などの影響を受けにくい材料で包んだものです。設問が聞く高圧用の金属リングとは選ぶ理由が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。高圧の管フランジ用として問われている方式とは異なります。",
+      "say": "ニの液状ガスケットは、接合面に塗る材料です。溝に金属の輪を当てて締める方式とは区別します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高圧用ガスケットでは、リングジョイントガスケットという選択肢が答えです。",
+      "say": "高い圧力を受けるフランジでは、溝に金属リングを締め付けて密封する方式があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "波形メタルガスケット",
-      "error_span": "波形メタルガスケット",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -159,23 +159,23 @@
       "verdict": "correct",
       "judgement_span": "リングジョイントガスケット",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "テフロン包みガスケット",
-      "error_span": "テフロン包みガスケット",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "液状ガスケット",
-      "error_span": "液状ガスケット",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -199,6 +199,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "リングジョイントで密封するしくみ",
+      "rows": [
+        [
+          "フランジ",
+          "配管をつなぐ部分"
+        ],
+        [
+          "溝",
+          "金属のリングをはめる"
+        ],
+        [
+          "締付け",
+          "リングが接触し、すき間をふさぐ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

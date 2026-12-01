@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。エフシー200です。",
+      "say": "正解は、記号ハ。ねずみ鋳鉄品を表すエフシー200です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エフシー200はねずみ鋳鉄品の記号です。",
+      "say": "ハはエフシー200でした。鋳物は、溶けた金属を型に入れて固めたものです。そのうち鉄に炭素を多く含む鋳鉄を使ったものには種類があります。エフシーは、ねずみ鋳鉄を示す記号です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。銅合金鋳物の記号です。",
+      "say": "ロのシーエーシー406は銅合金の鋳物を表します。型に流し込んでいても、鋳鉄とは材料が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。鋳鋼品の記号で、鋳鉄品とは異なります。",
+      "say": "ニのエスシーピーエイチ2は、鋼を型に流して作る鋳鋼品の記号です。鋳鉄品のエフシーとは分類が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鋳鉄品の記号では、エフシー200という選択肢が答えです。",
+      "say": "鋳物かどうかに加えて、鋳造に使う金属の種類を記号で確かめます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "SFVC 2A",
-      "error_span": "SFVC 2A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -172,8 +172,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "CAC406",
-      "error_span": "CAC406",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -181,15 +181,15 @@
       "verdict": "correct",
       "judgement_span": "FC200",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "SCPH 2",
-      "error_span": "SCPH 2",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -253,6 +253,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "鋳物の材質記号",
+      "rows": [
+        [
+          "FC200",
+          "ねずみ鋳鉄品"
+        ],
+        [
+          "CAC406",
+          "銅合金鋳物"
+        ],
+        [
+          "SCPH 2",
+          "鋳鋼品"
+        ]
+      ]
     }
   ]
 }

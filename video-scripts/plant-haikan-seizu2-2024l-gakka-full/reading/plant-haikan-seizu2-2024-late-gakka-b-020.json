@@ -122,7 +122,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。すみ肉継手です。",
+      "say": "正解は、記号イ。角のすみに三角形の断面を作る、すみ肉継手です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "直交する面のすみに三角形状の溶接部を作るすみ肉継手です。",
+      "say": "イはすみ肉継手です。ほぼ直角に交わる二つの面のすみに、溶けた金属で接合部を作ります。断面で見ると角を埋める三角形になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。材料を重ねる継手の分類と、断面形状による記述を区別します。",
+      "say": "ロの重ね継手は、材料を重ねた配置を表します。問題は配置ではなく、二つの面のすみにできる溶接断面を聞いています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。突合せ継手は部材の端部同士を突き合わせるものです。",
+      "say": "ハの突合せ継手は、部材の端どうしを合わせてつなぎます。問題の三角形の溶接断面とは形が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接継手の断面では、すみ肉継手という選択肢が答えです。",
+      "say": "すみ肉は、直角に近い二面のすみを埋める三角形状の溶接です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,22 +167,22 @@
       "verdict": "correct",
       "judgement_span": "すみ肉継手",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "重ね継手",
-      "error_span": "重ね継手",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "突合せ継手",
-      "error_span": "突合せ継手",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "当て板継手",
-      "error_span": "当て板継手",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -230,6 +230,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "継手を見分ける特徴",
+      "rows": [
+        [
+          "すみ肉",
+          "角のすみを三角形状に埋める"
+        ],
+        [
+          "重ね",
+          "板を重ねてつなぐ"
+        ],
+        [
+          "突合せ",
+          "部材の端どうしを合わせる"
+        ]
+      ]
     }
   ]
 }

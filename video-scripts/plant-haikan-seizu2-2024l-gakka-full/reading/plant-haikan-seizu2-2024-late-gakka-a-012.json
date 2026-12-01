@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。熱応力が断面積に正比例するという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "自由な熱膨張を完全に拘束するとき、熱応力は縦弾性係数、線膨張係数、温度変化で決まります。",
+      "say": "問題は、両端を固定して加熱した棒の熱応力が、断面積に比例するとしています。棒を温めると伸びようとしますが、両端を動かせないと内部に押し合う力が生まれます。応力は力を断面積で割った値です。断面積が増えると合計の力も増えるため、応力の式から断面積は消えます。",
       "transform_codes": [
         "format"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面積に比例する軸力と、応力を区別します。",
+      "say": "両端を完全に固定した棒の熱応力は、材料の性質と温度変化で決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,17 +107,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "両端固定の棒を加熱した場合、棒の内部に発生する熱応力は、棒の断面積に正比例する。",
-      "error_span": "両端固定の棒を加熱した場合、棒の内部に発生する熱応力は、棒の断面積に正比例する。",
+      "judgement_span": "棒の断面積に正比例する",
+      "error_span": "棒の断面積に正比例する",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "両端固定の棒を加熱した場合、棒の内部に発生する熱応力は、棒の断面積に正比例する。",
-      "error_span": "両端固定の棒を加熱した場合、棒の内部に発生する熱応力は、棒の断面積に正比例する。",
-      "reason_mode": "brief",
+      "judgement_span": "棒の断面積に正比例する",
+      "error_span": "棒の断面積に正比例する",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -146,6 +146,23 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "加熱を拘束した棒に生じる力と応力",
+      "rows": [
+        [
+          "圧縮力",
+          "太い断面ほど大きくなる"
+        ],
+        [
+          "圧縮応力",
+          "力を断面積で割った値、断面積によらない"
+        ]
+      ]
     }
   ]
 }

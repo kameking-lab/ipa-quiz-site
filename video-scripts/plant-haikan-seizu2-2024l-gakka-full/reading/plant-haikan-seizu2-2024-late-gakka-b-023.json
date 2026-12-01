@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。ロックウェル硬さ試験です。",
+      "say": "正解は、記号ニ。ロックウェル硬さ試験は、試験面に押し跡を残します。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "圧子を押し込んで硬さを測り、圧痕を残す試験です。",
+      "say": "ニはロックウェル硬さ試験です。硬い先端を試料に押し付け、へこんだ深さから硬さを調べます。押した跡が試料に残ります。この選択肢の中では、材料を傷付けずに欠陥を探す試験と区別します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。超音波を利用して欠陥を調べる非破壊試験です。",
+      "say": "イの超音波探傷は、音が内部の欠陥で反射することを使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。表面に開いた欠陥を調べる非破壊試験です。",
+      "say": "ロの浸透探傷は、液を表面の小さな割れにしみ込ませて見つける方法です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。放射線の透過を利用して内部を調べる非破壊試験です。",
+      "say": "ハの放射線透過試験は、材料と内部の欠陥とで放射線の通り方が違うことを使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非破壊試験の分類から外れます。",
+      "say": "押し跡で硬さを測る試験と、材料を傷付けずに欠陥を見つける試験は、調べ方が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "超音波探傷試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸透探傷試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射線透過試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "ロックウェル硬さ試験",
       "error_span": "ロックウェル硬さ試験",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "材料を調べる4つの方法",
+      "rows": [
+        [
+          "超音波探傷",
+          "音の反射で内部を調べる"
+        ],
+        [
+          "浸透探傷",
+          "液が入る表面の割れを見つける"
+        ],
+        [
+          "放射線透過",
+          "透過の差から内部を調べる"
+        ],
+        [
+          "ロックウェル硬さ",
+          "押し跡の深さで硬さを測る"
+        ]
+      ]
     }
   ]
 }

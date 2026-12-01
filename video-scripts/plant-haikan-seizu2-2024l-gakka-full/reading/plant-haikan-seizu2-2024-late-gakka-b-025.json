@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。3です。",
+      "say": "正解は、記号ロ。アセチレン発生器室から3メートル以内です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "出題時の規定に対応する範囲は3メートル以内です。",
+      "say": "ロは3メートルです。アセチレンは燃えやすいガスです。発生器室の近くに火や火花があると、ガスに火が付くおそれがあります。本問の法令は、発生器室から3メートル以内で喫煙や火気などを禁じています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。本問で問われる禁止範囲より狭い値です。",
+      "say": "イは1メートルです。この数値では、発生器室から3メートル以内という規定より範囲が狭くなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -153,7 +153,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発生器室から3メートル以内には、ちょうど3メートルの位置も含まれます。",
+      "say": "3メートルちょうどの場所も、3メートル以内の禁止範囲に入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -165,8 +165,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -174,14 +174,14 @@
       "verdict": "correct",
       "judgement_span": "3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -219,6 +219,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "アセチレン発生器室の周辺",
+      "rows": [
+        [
+          "禁止範囲",
+          "発生器室から3 m以内"
+        ],
+        [
+          "禁止行為",
+          "喫煙、火気、火花のおそれがある行為"
+        ]
+      ]
     }
   ]
 }

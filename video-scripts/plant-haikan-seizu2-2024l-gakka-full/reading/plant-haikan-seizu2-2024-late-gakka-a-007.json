@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。中心まで同じように硬くするという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "高周波焼入れは表面の硬化に用いる方法です。",
+      "say": "問題は、高周波焼入れで中心と表面を同じように硬化させるとしています。高い周波数の電流を利用すると、鋼材の表面近くを集中的に加熱できます。そこを急に冷やして、主に表面を硬くします。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中心部まで表面と同じように硬化させるという説明は適切ではありません。",
+      "say": "表面を硬くし、内部の性質を保ちやすいのが高周波焼入れです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,17 +105,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "高周波焼入れは、鋼材の中心部から表面までを同じように硬化させる熱処理方法である。",
-      "error_span": "高周波焼入れは、鋼材の中心部から表面までを同じように硬化させる熱処理方法である。",
+      "judgement_span": "中心部から表面までを同じように硬化させる",
+      "error_span": "中心部から表面までを同じように硬化させる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "高周波焼入れは、鋼材の中心部から表面までを同じように硬化させる熱処理方法である。",
-      "error_span": "高周波焼入れは、鋼材の中心部から表面までを同じように硬化させる熱処理方法である。",
-      "reason_mode": "brief",
+      "judgement_span": "中心部から表面までを同じように硬化させる",
+      "error_span": "中心部から表面までを同じように硬化させる",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     }
   ],
@@ -139,6 +139,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "高周波焼入れの流れ",
+      "rows": [
+        [
+          "加熱",
+          "表面近くを集中的に熱する"
+        ],
+        [
+          "冷却",
+          "加熱した部分を急に冷やす"
+        ],
+        [
+          "結果",
+          "表面近くが硬くなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

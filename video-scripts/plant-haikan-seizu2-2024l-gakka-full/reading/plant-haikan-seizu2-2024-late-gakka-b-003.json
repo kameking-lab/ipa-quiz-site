@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。配管と機器又はプラットホーム等の交錯が図面上でチェックできる。",
+      "say": "正解は、記号イ。機器や構造物との交錯を確認できるとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アイソメ図だけで機器や構造物との交錯を確認できるとはいえません。",
+      "say": "イは、配管が機器や作業床とぶつかるかを、アイソメ図で確認できるとしています。アイソメ図は管の向きやつなぎ方を立体的に見せる図です。必ずしも周囲の機器を実際の縮尺で描くわけではありません。衝突を調べるには、周囲の配置を示す資料と照らします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。管径によらず単線で配管を表せるという説明は適切です。",
+      "say": "ロは、太さが違っても1本の線で管を表すという記述です。線の幅でなく、口径の記入で太さを伝えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。寸法値を記入するので、一般にノンスケールで描けます。",
+      "say": "ハは、一般にノンスケールでよいという記述です。線を測らず、書き込まれた寸法を読み取ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。配管を立体的に表し、平面図や立面図で示しにくい寸法を記入できます。",
+      "say": "ニは、平面図や立面図に入りにくい寸法も書けるという記述です。管の各方向の長さを1枚にまとめられます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配置図などとの照合が必要です。",
+      "say": "配管のつなぎ方を示す図と、周辺の部材との位置関係を確認する図は用途が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "配管と機器又はプラットホーム等の交錯が図面上でチェックできる。",
       "error_span": "配管と機器又はプラットホーム等の交錯が図面上でチェックできる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "尺度は、一般に、ノンスケールでよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "配管アイソメ図で確認できること",
+      "rows": [
+        [
+          "経路",
+          "配管の向きとつながり"
+        ],
+        [
+          "寸法",
+          "書かれた寸法値を読む"
+        ],
+        [
+          "周辺との交錯",
+          "配置図などと照合"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。約1.0倍です。",
+      "say": "正解は、記号ロ。ショートエルボの曲率半径は、呼び径のおよそ1倍です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "90度ショートエルボの曲率半径は呼び径のおよそ1倍です。",
+      "say": "ロは約1倍です。曲率半径は、曲線を円の一部と見たときの半径です。呼び径は、管や継手の大きさを呼ぶための値です。90度のショートエルボは、管の呼び径と同じ程度の半径で曲がります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。ショートエルボの基準となる倍数より小さい値です。",
+      "say": "イは約0.5倍です。管の呼び径の半分の半径とする値で、ショートの標準的な曲がりより小さいです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。約1.5倍はロングエルボとの区別で押さえる値です。",
+      "say": "ハは約1.5倍です。緩く曲がるロングエルボの目安です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。約2倍ではなく、ショートは約1倍です。",
+      "say": "ニは約2倍です。この問題のショートエルボの半径としては大きすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ショートエルボの寸法では、約1.0倍という選択肢が答えです。",
+      "say": "ショートとロングでは、同じ90度でも曲がる円の大きさが違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -172,8 +172,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "約0.5倍",
-      "error_span": "約0.5倍",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -181,14 +181,14 @@
       "verdict": "correct",
       "judgement_span": "約1.0倍",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "約1.5倍",
-      "error_span": "約1.5倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "約2.0倍",
-      "error_span": "約2.0倍",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -226,6 +226,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "90°エルボの曲率半径",
+      "rows": [
+        [
+          "ショートエルボ",
+          "呼び径の約1.0倍"
+        ],
+        [
+          "ロングエルボ",
+          "呼び径の約1.5倍"
+        ]
+      ]
     }
   ]
 }

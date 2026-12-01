@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。エスティーピーエー22です。",
+      "say": "正解は、記号ニ。配管用合金鋼鋼管は、エスティーピーエー22です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エスティーピーエー22が配管用合金鋼鋼管の記号です。",
+      "say": "ニはエスティーピーエー22です。鋼は鉄を主な材料とする金属です。合金鋼では、用途に合う性質を得るために別の元素を加えます。日本産業規格では、配管用合金鋼の鋼管をエスティーピーエーで示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。低温配管用の鋼管であり、問われている種類と異なります。",
+      "say": "イのエスティーピーエル380は低温配管用鋼管です。末尾のエルに注目すると、合金鋼の区分と見分けられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。配管用炭素鋼鋼管の記号です。",
+      "say": "ロのエスジーピーは配管用炭素鋼鋼管です。一般の配管で使う区分で、問われた合金鋼用の記号とは違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。圧力配管用炭素鋼鋼管の記号です。",
+      "say": "ハのエスティーピージー370は圧力配管用炭素鋼鋼管です。合金鋼のエスティーピーエーに似ていますが、末尾の文字が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管用鋼管の種類では、エスティーピーエー22という選択肢が答えです。",
+      "say": "配管用の鋼管記号は、使う温度や圧力だけでなく材質の区分も確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -169,24 +169,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "STPL380",
-      "error_span": "STPL380",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "SGP",
-      "error_span": "SGP",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "STPG370",
-      "error_span": "STPG370",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "STPA22",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -248,6 +248,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "4つの配管用鋼管の区分",
+      "rows": [
+        [
+          "STPL380",
+          "低温配管用"
+        ],
+        [
+          "SGP",
+          "配管用炭素鋼"
+        ],
+        [
+          "STPG370",
+          "圧力配管用炭素鋼"
+        ],
+        [
+          "STPA22",
+          "配管用合金鋼"
+        ]
+      ]
     }
   ]
 }

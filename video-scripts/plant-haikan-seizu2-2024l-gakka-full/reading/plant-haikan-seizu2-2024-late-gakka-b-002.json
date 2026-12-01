@@ -133,7 +133,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。線をまたぐ山形の印です。",
+      "say": "正解は、記号ハ。信号線に山形の印が付く、記号ハです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "図ハの山形の印を付けた線が空気圧信号を表します。",
+      "say": "ハは、直線をまたぐ山形の印が付いています。空気圧信号は、空気の圧力を変えて値などを伝える信号です。配管や計器の図面では、線の途中に山形を置いて信号の種類を示します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。図ロの記号は、図ハの空気圧信号とは区別します。",
+      "say": "ロの印は斜め線の片側に短い横線が付いています。空気圧を示す山形とは輪郭が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -159,7 +159,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "線そのものは四肢とも水平で、空気圧信号を判別する手がかりは、線に付く山形の印です。",
+      "say": "空気圧信号の線は、直線に重なる山形で見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -177,8 +177,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -186,14 +186,14 @@
       "verdict": "correct",
       "judgement_span": "図ハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -236,6 +236,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "信号線に付く印",
+      "rows": [
+        [
+          "ハ",
+          "線をまたぐ山形、空気圧信号"
+        ],
+        [
+          "ロ",
+          "斜線の片側に短い横線"
+        ]
+      ]
     }
   ]
 }

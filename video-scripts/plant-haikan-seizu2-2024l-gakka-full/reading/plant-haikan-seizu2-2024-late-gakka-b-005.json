@@ -130,7 +130,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。ロングエルボです。緩い九十度の曲がりに沿い、左から下へ流れます。",
+      "say": "正解は、記号イ。緩く90度曲がるロングエルボの損失が最も小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "曲がりが緩やかなロングエルボが、図示の継手の中で損失を小さくできます。",
+      "say": "イは、角の丸みが大きいロングエルボでした。エルボは、配管の方向を変える曲がった継手です。同じ太さで同じ角度を曲がるなら、緩い曲がりの方が流れが急には乱れず、圧力を失いにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ロングエルボより急な曲がりのため、損失は大きくなります。",
+      "say": "ロは短い半径で90度曲がるショートエルボです。短い区間で進む向きが変わり、ロングエルボより流れが乱れやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。ティで流れを曲げると、ロングエルボより大きな損失が生じます。",
+      "say": "ハは、横に走る主管から下の枝に曲がるティです。枝の入口で急に曲がるため、緩く曲がるエルボより圧力を失います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。図示のティの曲がり流れも、ロングエルボより損失が大きくなります。",
+      "say": "ニは、横の枝から縦の主管へ入って下に曲がるティです。流れが急に合流部で向きを変えるので、緩いエルボより損失が大きくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -172,7 +172,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ口径なら、流れの向きが緩やかに変わる継手ほど、曲がりによる損失を抑えやすくなります。",
+      "say": "曲がりの角度が等しくても、向きが変わる急さで圧力損失が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,30 +183,30 @@
       "verdict": "correct",
       "judgement_span": "図イ：ロングエルボ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ：ショートエルボ",
-      "error_span": "図ロ：ショートエルボ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ：ティ（同径）",
-      "error_span": "図ハ：ティ（同径）",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ：ティ（同径）",
-      "error_span": "図ニ：ティ（同径）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
@@ -239,6 +239,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "継手に沿って曲がる流れ",
+      "rows": [
+        [
+          "ロングエルボ",
+          "緩い曲がり、損失が小さい"
+        ],
+        [
+          "ショートエルボ",
+          "短い距離で曲がる"
+        ],
+        [
+          "ティの枝と主管",
+          "分岐や合流部で急に曲がる"
+        ]
+      ]
     }
   ]
 }

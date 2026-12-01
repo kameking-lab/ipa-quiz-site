@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。往復式です。",
+      "say": "正解は、記号ハ。棒状の部品が往復する往復式です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "プランジャの往復運動によって液体を吸い込み、押し出します。",
+      "say": "ハは往復式でした。プランジャは、筒の中で前後に動く棒状の部品です。引くと液体を吸い込み、押すと液体を送り出します。この動きを繰り返して液体を運びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。遠心式は羽根車による作用を利用し、プランジャの往復運動とは異なります。",
+      "say": "イの遠心式では、羽根車が回って液体を外側に押し出します。液体を運ぶ動きが、棒の往復とは違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。回転式ではなく、プランジャが往復する形式です。",
+      "say": "ロの回転式は、歯車などが回りながら液体を送ります。プランジャは前後に行き来します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。軸流式は回転する羽根によって軸方向へ流す形式です。",
+      "say": "ニの軸流式は、プロペラに似た羽根で軸と同じ向きに液体を流します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プランジャポンプでは、往復式という選択肢が答えです。",
+      "say": "プランジャポンプは、部品の行き来を使う往復式です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "遠心式",
-      "error_span": "遠心式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "回転式",
-      "error_span": "回転式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -175,14 +175,14 @@
       "verdict": "correct",
       "judgement_span": "往復式",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "軸流式",
-      "error_span": "軸流式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -207,6 +207,31 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "ポンプが液体を送る動き",
+      "rows": [
+        [
+          "往復式",
+          "棒を引く・押す"
+        ],
+        [
+          "遠心式",
+          "羽根車から外側へ送る"
+        ],
+        [
+          "回転式",
+          "歯車などの回転で運ぶ"
+        ],
+        [
+          "軸流式",
+          "羽根で軸方向へ流す"
+        ]
+      ]
     }
   ]
 }

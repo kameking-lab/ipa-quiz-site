@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。1.5です。",
+      "say": "正解は、記号ニ。液体で行う耐圧試験は、常用の圧力の1.5倍以上です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "出題時の条件では常用圧力の1.5倍以上が公式正答です。",
+      "say": "ニは1.5倍です。常用の圧力とは、普段使うときの圧力です。耐圧試験では、設備にその条件より高い圧力をかけて耐えられることを調べます。本問の規則と液体を使う条件では、常用の圧力を1.5倍した値が最低です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。本問の液体による耐圧試験で求める倍率に達しません。",
+      "say": "イは1.0倍で、普段使う圧力と同じです。この設問で液体を使う場合は、求められる試験圧力には達しません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。液体を使用する条件では、この倍率を選びません。",
+      "say": "ハは1.25倍です。液体で試験するという今回の条件では、1.5倍以上が必要です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験媒体が液体である点を確認します。",
+      "say": "耐圧試験の倍率を選ぶときは、適用する規則と、試験に使うものを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,15 +171,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1.0",
-      "error_span": "1.0",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "1.1",
-      "error_span": "1.1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -187,8 +187,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1.25",
-      "error_span": "1.25",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "1.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -225,6 +225,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "液体で行う配管の耐圧試験",
+      "rows": [
+        [
+          "基準の値",
+          "常用の圧力"
+        ],
+        [
+          "設問の試験圧力",
+          "常用の圧力の1.5倍以上"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。安全弁が作動する以前から出口側に存在する圧力である。",
+      "say": "正解は、記号ニ。既存背圧とは、弁が開く前から出口にかかっている圧力です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "作動前から出口側に存在している圧力が既存背圧です。",
+      "say": "ニは、安全弁が作動する前から出口側にある圧力です。安全弁は、圧力が高くなりすぎたときに開く弁です。背圧は、その出口側から弁にかかる圧力です。開く前にすでにある分を、既存背圧と呼びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。作動に伴って生じる背圧と、既存背圧を区別します。",
+      "say": "イは、弁が作動して出口側に発生する圧力です。開いて流れ始めてから生じる圧力は、最初からあった背圧と区別します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。既存背圧を考える側は入口ではなく出口です。",
+      "say": "ハは、作動前から入口側にある圧力です。作動前という点は合いますが、背圧を測る側は出口です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全弁の既存背圧では、安全弁が作動する以前から出口側に存在する圧力であるという選択肢が答えです。",
+      "say": "既存背圧を見分ける条件は、開く前であることと、出口側であることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,15 +150,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "安全弁が作動したときに出口側に発生する圧力である。",
-      "error_span": "安全弁が作動したときに出口側に発生する圧力である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "安全弁が作動したときに出入口に発生する差圧である。",
-      "error_span": "安全弁が作動したときに出入口に発生する差圧である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "安全弁が作動する以前から入口側に存在する圧力である。",
-      "error_span": "安全弁が作動する以前から入口側に存在する圧力である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "安全弁が作動する以前から出口側に存在する圧力である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -199,6 +199,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "安全弁が開く前後の背圧",
+      "rows": [
+        [
+          "既存背圧",
+          "開く前から出口側に存在"
+        ],
+        [
+          "流れで生じる背圧",
+          "開いて流れると出口側に発生"
+        ]
+      ]
     }
   ]
 }
