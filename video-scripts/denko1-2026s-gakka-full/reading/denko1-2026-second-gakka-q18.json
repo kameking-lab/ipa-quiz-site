@@ -132,7 +132,7 @@
       "id": "q18-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。鉄塔で上下の電線間にオフセットを設ける対策です。",
+      "say": "正解は、ろ。鉄塔で上下の送電線の位置を横方向にずらします。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "q18-09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "スリートジャンプは、着雪が落ちて荷重が急に減った電線が跳ね上がる現象です。上下の電線を水平方向にずらすオフセットを設けると、跳ね上がった電線が別の相に接触しにくくなります。",
+      "say": "ロは、上下の線をオフセットする、でした。オフセットは、位置をずらすことです。着雪が落ちると、重さが急に減って電線が跳ね上がることがあります。上と下の線を真上に重ねず、横にずらせば、跳ねた線が上の線に触れにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "q18-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。アーマロッドは支持点付近の電線の損傷を抑えるもので、上下の線の位置関係は変わらない。",
+      "say": "イのアーマロッドは、電線を支える近くの部分を補強して、傷などを抑えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -166,7 +166,7 @@
       "id": "q18-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は、のトーショナルダンパは、主に着氷雪した電線の風による大きな揺れ、ギャロッピングの対策です。雪が落ちて跳ね上がるスリートジャンプとは現象が異なります。",
+      "say": "ハはトーショナルダンパでした。雪の付いた電線が風で大きく揺れる、ギャロッピングの対策です。着雪が落ちる瞬間の跳ね上がりと、発生のしかたが違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q18-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。がいしの連結数は絶縁距離などに関わり、着雪脱落による跳ね上がりの経路を横にずらさない。",
+      "say": "ニは、がいしの連結数を増やす、でした。がいしは電線と鉄塔を絶縁します。線と線の位置を横にずらす対策とは別です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -190,7 +190,7 @@
       "id": "q18-13-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "着雪脱落による跳ね上がりには、電線の配置をずらして備えます。",
+      "say": "雪が落ちたときの跳ね上がりには、上下の送電線が接触しにくいように横へずらします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "がいしの連結数を増やす。",
       "error_span": "がいしの連結数を増やす。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q18-12-reason"
       ]
@@ -256,6 +256,29 @@
     {
       "claim": "電線のねじれとギャロッピングを抑制するダンパの設計。",
       "source": "https://patents.google.com/patent/JP6771734B2/ja"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18-09-reason",
+        "q18-10-reason",
+        "q18-11-reason",
+        "q18-12-reason"
+      ],
+      "kind": "compare",
+      "title": "雪で起こる送電線の動き",
+      "rows": [
+        [
+          "スリートジャンプ",
+          "着雪が落ち、線が跳ねる。上下の線を横にずらす"
+        ],
+        [
+          "ギャロッピング",
+          "着氷雪した線が風で大きく揺れる"
+        ]
+      ],
+      "caption": "雪が落ちる瞬間と、風で揺れる現象を分ける"
     }
   ]
 }

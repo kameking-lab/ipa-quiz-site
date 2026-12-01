@@ -132,7 +132,7 @@
       "id": "q16-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。吸気、爆発、圧縮、排気とする順序です。",
+      "say": "正解は、ろ。空気を吸った直後、圧縮する前に燃焼するという順序です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "q16-09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "誤りは工程の順序です。4サイクルのディーゼル機関は、吸気、圧縮、燃焼と膨張、排気の順に動作します。圧縮で高温になった空気に燃料を噴射して着火させるため、燃焼が圧縮より先に来る順序は誤りです。",
+      "say": "ロは、吸気の次に燃焼し、その後に圧縮する、でした。ディーゼル機関は、まず空気を吸い、狭く押し縮めて熱くします。それから燃料を入れて燃やし、ガスを膨張させ、最後に外へ出します。空気の熱で着火するので、イのように点火プラグは不要です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "q16-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。はずみ車は回転エネルギーを蓄え、行程によるトルクの変動をならす。",
+      "say": "ハは、はずみ車で回転のむらを減らす、でした。回転する重い車が勢いを保つので、工程の切り替わりで回転が落ちにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -166,7 +166,7 @@
       "id": "q16-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。電源喪失時に発電できる設備として、建物の非常用電源に用いられる。",
+      "say": "ニは、建物の非常用発電装置に使う、でした。普段の電源が止まっても、燃料を使って発電できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "q16-13-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ディーゼル機関は、圧縮の後に燃焼します。",
+      "say": "ディーゼル機関は空気を圧縮して熱くしてから燃料を燃やし、膨張の力を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ディーゼル機関は点火プラグが不要である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "q16-09-reason"
       ],
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビルなどの非常用予備発電装置として、一般に使用される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q16-12-reason"
       ],
@@ -254,5 +254,35 @@
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
     }
   ],
-  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ"
+  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ",
+  "visuals": [
+    {
+      "after_segment": [
+        "q16-09-reason",
+        "q16-11-reason",
+        "q16-12-reason"
+      ],
+      "kind": "steps",
+      "title": "4サイクルディーゼル機関の順番",
+      "rows": [
+        [
+          "吸気",
+          "空気を取り込む"
+        ],
+        [
+          "圧縮",
+          "押し縮めて空気の温度を上げる"
+        ],
+        [
+          "燃焼・膨張",
+          "燃料が着火し、ガスが膨張"
+        ],
+        [
+          "排気",
+          "燃焼後のガスを外へ出す"
+        ]
+      ],
+      "caption": "燃焼は圧縮で空気を熱くした後"
+    }
+  ]
 }

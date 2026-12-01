@@ -133,7 +133,7 @@
       "id": "q39-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。消費生活用製品安全法です。",
+      "say": "正解は、は。生活用品全般を扱う、消費生活用製品安全法です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q39-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "消費生活用製品安全法は、広く消費生活用製品による生命や身体への危害を防ぐことを目的とする法律です。電気工作物や電気工事の保安を主旨とする、残りの3つの法律とは目的の範囲が異なります。",
+      "say": "ハは、消費生活用製品安全法でした。この法律は、家庭などで使う幅広い製品で、人の命や体に危害が出るのを防ぎます。主な対象は電気の設備や工事に限りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "q39-10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。電気工作物の工事、維持、運用の保安を含む制度を定める法律である。",
+      "say": "イは電気事業法でした。電気設備を工事し、維持し、運用するときの安全に関わる制度があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "q39-11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。電気工事に従事する者の資格や義務を定め、工事の欠陥による災害を防ぐ。",
+      "say": "ロは電気工事士法でした。工事を行う人の資格や義務を定め、工事の欠陥による災害を防ぎます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -179,7 +179,7 @@
       "id": "q39-12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。工事業者の登録等と業務の規制を通じ、電気工作物の保安を図る。",
+      "say": "ニは電気工事業の業務の適正化に関する法律でした。工事を受ける業者の登録や業務の決まりを定めています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -191,7 +191,7 @@
       "id": "q39-13-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "法律は、名前に加えて目的も確認します。",
+      "say": "法令名を見たら、生活用品全般を扱うのか、電気設備や電気工事の保安を扱うのかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -278,5 +278,36 @@
       "source": "https://laws.e-gov.go.jp/law/348AC0000000031"
     }
   ],
-  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ"
+  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ",
+  "visuals": [
+    {
+      "after_segment": [
+        "q39-09-reason",
+        "q39-10-reason",
+        "q39-11-reason",
+        "q39-12-reason"
+      ],
+      "kind": "term_list",
+      "title": "法律が扱う主な対象",
+      "rows": [
+        [
+          "消費生活用製品安全法",
+          "生活用品による生命・身体への危害防止"
+        ],
+        [
+          "電気事業法",
+          "電気工作物の工事・維持・運用など"
+        ],
+        [
+          "電気工事士法",
+          "工事を行う人の資格と義務"
+        ],
+        [
+          "電気工事業の業務の適正化に関する法律",
+          "工事業者の登録や業務の規制"
+        ]
+      ],
+      "caption": "どんな対象の安全を守るかで見分ける"
+    }
+  ]
 }

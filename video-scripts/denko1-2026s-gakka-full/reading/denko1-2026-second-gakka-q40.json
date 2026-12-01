@@ -133,7 +133,7 @@
       "id": "q40-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。使用電圧が300ボルトを超え450ボルト以下なら、0.3メガオーム以上とする記述です。",
+      "say": "正解は、は。使用電圧が300ボルトを超え450ボルト以下なら、0点3メガオーム以上とする記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q40-09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "省令第58条では、使用電圧が300ボルトを超える低圧電路は、絶縁抵抗0.4メガオーム以上です。450ボルトで区切って0.3メガオーム以上とする中間区分はありません。は、の区分にも0.4メガオーム以上が必要です。",
+      "say": "ハは、300ボルトを超え450ボルト以下の電路に、0点3メガオームの基準を使う、でした。絶縁抵抗は、電路から大地へ電気が漏れにくい度合いです。使用電圧が300ボルトを超える低圧電路では、450ボルトで分けず、0点4メガオーム以上です。イとロは、使用電圧が300ボルト以下の場合を、対地電圧150ボルト以下かどうかで分けています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "q40-10-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "使用電圧が300ボルトを超える低圧電路は、0.4メガオーム以上です。",
+      "say": "使用電圧が300ボルトを超える低圧電路では、絶縁抵抗は0点4メガオーム以上です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "使用電圧が300 V以下で対地電圧が150 V以下の場合　0.1 MΩ以上",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "使用電圧が300 V以下で対地電圧が150 Vを超える場合　0.2 MΩ以上",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "使用電圧が450 Vを超える場合　0.4 MΩ以上",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ],
@@ -239,5 +239,27 @@
       "source": "https://www.maff.go.jp/j/nousin/seko/kyotu_siyosyo/kikaisisin/attach/pdf/denkisetsubi_koutei-29.pdf#page=177"
     }
   ],
-  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ"
+  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ",
+  "visuals": [
+    {
+      "after_segment": "q40-09-reason",
+      "kind": "table",
+      "title": "低圧電路の絶縁抵抗",
+      "rows": [
+        [
+          "使用300 V以下・対地150 V以下",
+          "0.1 MΩ以上"
+        ],
+        [
+          "使用300 V以下・対地150 V超",
+          "0.2 MΩ以上"
+        ],
+        [
+          "使用300 V超の低圧",
+          "0.4 MΩ以上"
+        ]
+      ],
+      "caption": "使用電圧450 Vの境界で分ける区分はない"
+    }
+  ]
 }

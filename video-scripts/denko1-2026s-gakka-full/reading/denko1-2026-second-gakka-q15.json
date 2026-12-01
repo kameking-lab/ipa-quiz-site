@@ -152,7 +152,7 @@
       "id": "q15-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。二次、低電圧側、端子です。",
+      "say": "正解は、に。モールド変圧器の二次側、つまり低電圧側の端子です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -164,7 +164,7 @@
       "id": "q15-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "写真の矢印が示す、上部の幅広い平たい接続端子は、二次側の低電圧側端子です。降圧用変圧器では低圧側の電流が大きくなるので、このような幅のある端子で導体を接続します。",
+      "say": "ニは、二次側の低電圧端子でした。降圧用の変圧器では、電圧を下げた二次側で、同じ電力なら電流が大きくなります。上にある幅の広い平たい接続端子は、その二次側の端子です。ハは一次側の高電圧端子です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "q15-12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。タップ切替端子は巻数比を変えるための端子で、矢印先は外部電路をつなぐ端子である。",
+      "say": "イはタップ切替端子でした。タップは、コイルで使う巻数を変え、変圧比を調整する接続点です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -186,7 +186,7 @@
       "id": "q15-13-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。耐震固定は変圧器の脚や架台で行い、上部の接続端子では行わない。",
+      "say": "ロは耐震固定端部でした。地震で動かないよう固定する部分は、機器の脚や架台にあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "q15-14-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "降圧用変圧器の低圧側は、大きな電流を扱います。",
+      "say": "降圧用の変圧器では、低い電圧で大きい電流を流す二次側に、幅の広い端子を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "一次（高電圧側）端子",
       "error_span": "一次（高電圧側）端子",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q15-11-reason"
       ]
@@ -271,5 +271,34 @@
       "claim": "公表正答。解説の公式性を意味しない。",
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15-11-reason",
+        "q15-12-reason",
+        "q15-13-reason"
+      ],
+      "kind": "compare",
+      "title": "降圧用変圧器の端子と固定部",
+      "rows": [
+        [
+          "二次側",
+          "低電圧側。設問の幅の広い端子"
+        ],
+        [
+          "タップ切替端子",
+          "使用する巻線の巻数を変える"
+        ],
+        [
+          "耐震固定部",
+          "機器の脚や架台にある固定部"
+        ]
+      ],
+      "caption": "端子と機器を支える部分を見分ける"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/q15.png"
   ]
 }

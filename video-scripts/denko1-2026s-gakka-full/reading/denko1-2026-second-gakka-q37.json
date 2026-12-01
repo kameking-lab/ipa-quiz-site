@@ -133,7 +133,7 @@
       "id": "q37-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。空欄、丸1は6、空欄、丸2は3です。",
+      "say": "正解は、ろ。自主検査は6か月以内ごとで、記録は3年間保存します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q37-09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "労働安全衛生規則第351条では、通常使用する絶縁用保護具等の自主検査は、6か月以内ごとに1回です。検査結果の記録は3年間保存します。空欄の丸1が6、丸2が3の組合せになります。",
+      "say": "ロは、検査を6か月以内ごとに1回行い、記録は3年保管する、でした。絶縁用保護具は、電気が体に流れないようにする用具です。労働安全衛生規則第351条は、通常使用する場合の検査の間隔と、検査結果を残す期間を別々に定めています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -155,7 +155,7 @@
       "id": "q37-10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は、は検査の間隔は正しいものの、記録保存が1年では足りません。間隔と保存期間は別々に覚えます。",
+      "say": "ハは、6か月以内ごとの検査は合っていますが、保存期間を1年としていました。検査結果は3年間残します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "q37-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に、は保存期間の3年は合っていますが、通常使用中の検査間隔を12か月にすることはできません。",
+      "say": "ニは、記録を3年保存する点は合っていますが、検査を12か月間隔にしていました。通常使用している場合、6か月以内ごとに行います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -179,7 +179,7 @@
       "id": "q37-12-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "検査は6か月以内ごとに1回、記録保存は3年間です。",
+      "say": "次の自主検査までの間隔は6か月以内、検査結果を残す期間は3年間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -275,5 +275,27 @@
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=8"
     }
   ],
-  "trap_type": "検査間隔と記録保存期間の取り違え"
+  "trap_type": "検査間隔と記録保存期間の取り違え",
+  "visuals": [
+    {
+      "after_segment": [
+        "q37-09-reason",
+        "q37-10-reason",
+        "q37-11-reason"
+      ],
+      "kind": "table",
+      "title": "保護具の検査間隔と記録期間",
+      "rows": [
+        [
+          "定期自主検査",
+          "6か月以内ごとに1回"
+        ],
+        [
+          "検査結果の保存",
+          "3年間"
+        ]
+      ],
+      "caption": "労働安全衛生規則第351条の2つの期間"
+    }
+  ]
 }

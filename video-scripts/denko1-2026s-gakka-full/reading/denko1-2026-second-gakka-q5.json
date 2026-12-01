@@ -152,7 +152,7 @@
       "id": "q5-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。17.3アンペアです。",
+      "say": "正解は、は。デルタ結線の線電流は約17点3アンペアです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -164,7 +164,7 @@
       "id": "q5-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "デルタ結線の各枝では、抵抗12オームとリアクタンス16オームから、インピーダンスは20オームです。各枝には線間電圧200ボルトがそのままかかるので、相電流は10アンペア。線電流は相電流のルート3倍となり、約17.3アンペアです。",
+      "say": "条件は、線間電圧200ボルト、各枝の抵抗12オーム、リアクタンス16オームです。インピーダンスは、交流の流れにくさです。抵抗とリアクタンスは向きが直角なので、12の2乗と16の2乗を足し、平方根を取って20オーム。三角形につないだ枝の両端には200ボルトがかかります。枝に流れる電流は200割る20で10アンペアです。線に流れる電流は、枝の電流のルート3倍。ハの約17点3アンペアです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q5-13-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "デルタ結線の線電流は、相電流のルート3倍です。",
+      "say": "デルタ結線では、先に枝の電流を計算し、ルート3倍して電源側の線の電流に直します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -295,5 +295,36 @@
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf#page=3"
     }
   ],
-  "trap_type": "線間量と相量の取り違え"
+  "trap_type": "線間量と相量の取り違え",
+  "visuals": [
+    {
+      "after_segment": "q5-11-reason",
+      "kind": "calc",
+      "title": "デルタ結線の電流",
+      "rows": [
+        [
+          "各枝のインピーダンス",
+          "√(12² ＋ 16²) ＝ 20 Ω"
+        ],
+        [
+          "相電流",
+          "200 ÷ 20 ＝ 10 A"
+        ],
+        [
+          "線電流",
+          "√3 × 10 ≒ 17.3 A"
+        ]
+      ],
+      "caption": "最後に相電流を線電流へ換算",
+      "pinned_numbers": [
+        "線間電圧 200 V",
+        "抵抗 12 Ω・リアクタンス 16 Ω",
+        "デルタ結線"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/q05.png"
+  ]
 }

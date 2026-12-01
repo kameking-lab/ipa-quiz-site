@@ -152,7 +152,7 @@
       "id": "q49-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。高圧側ブッシングが2つの機器、3台です。",
+      "say": "正解は、に。高圧側のブッシングが2つある単相変圧器を、3台使います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -164,7 +164,7 @@
       "id": "q49-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "丸4の右にある、デルタ、3、デルタの表示を読み取ります。単相変圧器3台で、一次側と二次側をともにデルタ結線する構成です。高圧側ブッシングが2つある単相変圧器を3台選びます。",
+      "say": "ニは、ブッシングが二つの機器を3台、でした。ブッシングは、外箱から線を通す部分で、箱と線の間を絶縁します。デルタ、3、デルタは、単相の変圧器3台を使い、一次側も二次側も三角形につなぐ組合せです。写真では高圧側に二つのブッシングがある単相のものを選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "q49-12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い、の高圧側ブッシングが3つある写真の機器は三相変圧器です。求める構成は単相変圧器3台なので、機器1台の相数と台数の両方を確認します。",
+      "say": "イとハは、写真の高圧側ブッシングが三つでした。その機器は三相変圧器です。ロは単相ですが1台なので、設問の3台にはなりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -186,7 +186,7 @@
       "id": "q49-13-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "変圧器の図は、結線方式と台数を合わせて読みます。",
+      "say": "結線の表示から、単体で単相か三相か、何台組み合わせるかを読み取ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -209,9 +209,9 @@
       "verdict": "incorrect",
       "judgement_span": "高圧側ブッシングが2つの機器、1台",
       "error_span": "高圧側ブッシングが2つの機器、1台",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q49-11-reason"
+        "q49-12-reason"
       ]
     },
     {
@@ -219,9 +219,9 @@
       "verdict": "incorrect",
       "judgement_span": "高圧側ブッシングが3つの機器、3台",
       "error_span": "高圧側ブッシングが3つの機器、3台",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "q49-11-reason"
+        "q49-12-reason"
       ]
     },
     {
@@ -336,5 +336,37 @@
       "claim": "公表正答。解説の公式性を意味しない。",
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49-11-reason",
+        "q49-12-reason"
+      ],
+      "kind": "table",
+      "title": "Δ・3・Δの表示を読む",
+      "rows": [
+        [
+          "最初のΔ",
+          "一次側はデルタ結線"
+        ],
+        [
+          "3",
+          "単相変圧器を3台使用"
+        ],
+        [
+          "最後のΔ",
+          "二次側もデルタ結線"
+        ]
+      ],
+      "caption": "写真では高圧側ブッシングが2つの単相機器を選ぶ"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/single-line.png",
+    "/images/denko1/2026-second/q49-1.png",
+    "/images/denko1/2026-second/q49-2.png",
+    "/images/denko1/2026-second/q49-3.png",
+    "/images/denko1/2026-second/q49-4.png"
   ]
 }

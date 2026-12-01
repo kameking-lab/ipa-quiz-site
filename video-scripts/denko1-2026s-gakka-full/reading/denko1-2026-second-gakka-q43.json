@@ -152,7 +152,7 @@
       "id": "q43-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。丸エーは、エムシー2ブレーク接点、丸ビーは、エムシー1ブレーク接点です。",
+      "say": "正解は、は。丸エーに逆転側エムシー2、丸ビーに正転側エムシー1のブレーク接点を入れます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -164,7 +164,7 @@
       "id": "q43-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "正転と逆転の接触器が同時に入るのを防ぐため、各コイルの手前に、相手側のブレーク接点を直列に入れます。丸エーには逆転側のエムシー2、丸ビーには正転側のエムシー1のブレーク接点です。一方が動作すると、もう一方のコイル回路が開きます。",
+      "say": "ハは、正転側の回路に逆転側の接点を、逆転側の回路に正転側の接点を入れる組合せでした。インタロックは、両方が同時に動くのを防ぐ仕組みです。ブレーク接点は、相手が動くと開きます。片方の接触器が入ると、もう片方を動かすコイルに電気が流れなくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "q43-12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い、は相手側の接点を選んでいますが、メーク接点では相手側が動作したときに閉じます。同時投入を防ぐには、相手側の動作で開くブレーク接点が必要です。",
+      "say": "イは相手側の接点ですが、メーク接点でした。これは相手が動くと閉じるので、相手が動くときに通電を止める用途には合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -186,7 +186,7 @@
       "id": "q43-13-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に、はブレーク接点ですが、自分側の接点を自分のコイルに組み合わせています。相手側が入ったときに自分を止める組合せにします。",
+      "say": "ニはブレーク接点ですが、自分側の接点を入れる組合せでした。相手が運転している間に自分を止めるには、相手側の接点を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "q43-14-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "インタロックには、相手側のブレーク接点を使います。",
+      "say": "同時運転を防ぐ回路では、相手が動くと開く接点で、こちらのコイルを切ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -343,5 +343,34 @@
       "claim": "公表正答。解説の公式性を意味しない。",
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43-11-reason",
+        "q43-12-reason",
+        "q43-13-reason"
+      ],
+      "kind": "table",
+      "title": "正転と逆転の同時投入を防ぐ接点",
+      "rows": [
+        [
+          "正転側のコイル",
+          "相手のMC-2ブレーク接点を経由"
+        ],
+        [
+          "逆転側のコイル",
+          "相手のMC-1ブレーク接点を経由"
+        ]
+      ],
+      "caption": "相手の接触器が入るとコイルの回路を開く"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/motor-control.png",
+    "/images/denko1/2026-second/q43-1.png",
+    "/images/denko1/2026-second/q43-2.png",
+    "/images/denko1/2026-second/q43-3.png",
+    "/images/denko1/2026-second/q43-4.png"
   ]
 }

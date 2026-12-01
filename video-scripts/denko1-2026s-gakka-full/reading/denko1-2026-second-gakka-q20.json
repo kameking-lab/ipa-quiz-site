@@ -132,7 +132,7 @@
       "id": "q20-08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、い。電流を大地へ分流して過大電圧を制限し、その後、電路を健全な状態に戻す機能です。",
+      "say": "正解は、い。避雷器は、過大な電圧のときに電流を大地へ逃がし、機器を守ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "q20-09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "避雷器は、雷サージなどの電流を大地へ逃がして、機器にかかる過大電圧を制限します。過大電圧が過ぎると電路を健全な状態に戻します。負荷を切り離す開閉動作や、ヒューズの溶断を利用する機器ではありません。",
+      "say": "イは、過大電圧に伴う電流を大地へ流し、電圧を抑える、でした。たとえば雷で急に高い電圧が伝わってきても、避雷器が電流を逃がし、機器にかかる電圧を制限します。過大電圧が過ぎると、正常な状態へ戻ります。ロとニは回路を切り離す説明で、ハはヒューズで電路を切る説明でした。避雷器では、電流を逃がす道を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "q20-10-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "避雷器はサージ電流を大地へ逃がして過電圧を抑えます。",
+      "say": "避雷器は、大きな電圧が一時的に入り込んだとき、電流を大地に逃がして電圧を制限します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "過大電圧が侵入した相を強制的に切り離し回路を正常に保つ。",
       "error_span": "過大電圧が侵入した相を強制的に切り離し回路を正常に保つ。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q20-09-reason"
       ]
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "内部の限流ヒューズが溶断して、保護すべき電気機器を電源から切り離す。",
       "error_span": "内部の限流ヒューズが溶断して、保護すべき電気機器を電源から切り離す。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q20-09-reason"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "電源から保護すべき電気機器を一時的に切り離し、過大電圧が過ぎ去った後に再び接続する。",
       "error_span": "電源から保護すべき電気機器を一時的に切り離し、過大電圧が過ぎ去った後に再び接続する。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q20-09-reason"
       ]
@@ -212,6 +212,28 @@
     {
       "claim": "公表正答。解説の公式性を意味しない。",
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q20-09-reason",
+      "kind": "steps",
+      "title": "避雷器が働く流れ",
+      "rows": [
+        [
+          "過大電圧が入る",
+          "雷などで電圧が急に高くなる"
+        ],
+        [
+          "大地へ分流",
+          "電流を逃がし、機器にかかる電圧を抑える"
+        ],
+        [
+          "過大電圧が去る",
+          "電路が通常の状態に戻る"
+        ]
+      ],
+      "caption": "電源から切り離す動作とは役割が違う"
     }
   ]
 }

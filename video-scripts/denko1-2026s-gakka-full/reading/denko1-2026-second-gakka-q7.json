@@ -152,7 +152,7 @@
       "id": "q7-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、は。80ワットです。",
+      "say": "正解は、は。この配電線路全体の損失は80ワットです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -164,7 +164,7 @@
       "id": "q7-11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "各負荷の電流は、800ワットを、100ボルトかける0.8で割った10アンペアです。負荷の大きさと力率が等しいため、中性線には電流が流れません。外側の電線1本の損失は、10アンペアの2乗かける0.4オームで40ワット。2本分で80ワットです。",
+      "say": "条件は、両方の負荷が800ワット、100ボルト、遅れ力率0点8です。電線1本は0点4オームです。負荷の電流は、800を100と0点8の積で割って10アンペアです。同じ電流が両側に流れるので、中性線では打ち消し合います。外側の線は、1本当たり10の2乗に0点4を掛けて40ワット。2本で80ワットとなり、ハです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q7-12-summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "平衡した単相3線式では、中性線の損失はゼロです。",
+      "say": "損失を出す前に、中性線も含めて、電流が流れる線がどれかを確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -289,5 +289,35 @@
       "claim": "計算の入力値は公式問題による。式の導出は解説中に記載。",
       "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf#page=4"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7-11-reason",
+      "kind": "calc",
+      "title": "負荷が等しい単相3線式の損失",
+      "rows": [
+        [
+          "各負荷の電流",
+          "800 ÷ (100 × 0.8) ＝ 10 A"
+        ],
+        [
+          "中性線",
+          "両側が等しく、電流は打ち消し合う"
+        ],
+        [
+          "外側の電線の損失",
+          "10² × 0.4 × 2 ＝ 80 W"
+        ]
+      ],
+      "caption": "外側2本だけの電力損失を足す",
+      "pinned_numbers": [
+        "両負荷 800 W・100 V・力率0.8",
+        "各電線 0.4 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/q07.png"
   ]
 }

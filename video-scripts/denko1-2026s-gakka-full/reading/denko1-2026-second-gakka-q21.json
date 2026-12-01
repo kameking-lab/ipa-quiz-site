@@ -132,7 +132,7 @@
       "id": "q21-08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は、ろ。400キロボルトアンペアにピーエフエス形を使う組合せです。",
+      "say": "正解は、ろ。400キロボルトアンペアの設備に、ピーエフ、エス形を使う組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "q21-09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "判断するのは、主遮断装置の形式と受電設備容量の組合せです。ピーエフエス形の適用は300キロボルトアンペア以下なので、400キロボルトアンペアに採用する、ろ、は上限を超えます。シービー形は、選択肢の300や500キロボルトアンペアにも使用できます。",
+      "say": "ロは、400キロボルトアンペアの設備にピーエフ、エス形を使う、でした。この形は、負荷開閉器と限流ヒューズを組み合わせます。キュービクル式では、この形を使える受電設備容量は300キロボルトアンペア以下です。ニの200は範囲内で、ロの400は超えます。イの500とハの300はシービー形なので、選択肢の条件で使えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "q21-11-summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "主遮断装置は形式と容量を組み合わせて選定します。",
+      "say": "限流ヒューズ付きのピーエフ、エス形は、受電設備容量が300キロボルトアンペア以下かを見ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "受電設備容量500 kV･Aの高圧受電設備に高圧交流遮断器（CB形）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q21-09-reason"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "受電設備容量300 kV･Aの高圧受電設備に高圧交流遮断器（CB形）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q21-09-reason"
       ],
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "受電設備容量200 kV･Aの高圧受電設備に限流ヒューズ付高圧交流負荷開閉器（PF･S形）",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q21-09-reason"
       ],
@@ -253,5 +253,27 @@
       "source": "https://www.global.toshiba/content/dam/toshiba/migration/infrasolution/www/infrastructure/industrial/assets/pdf/swgr_mish_01.pdf#page=3"
     }
   ],
-  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ"
+  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ",
+  "visuals": [
+    {
+      "after_segment": "q21-09-reason",
+      "kind": "table",
+      "title": "主遮断装置と設問の受電設備容量",
+      "rows": [
+        [
+          "PF・S形｜200 kV·A",
+          "300 kV·A以下なので使用可"
+        ],
+        [
+          "PF・S形｜400 kV·A",
+          "300 kV·Aを超える"
+        ],
+        [
+          "CB形｜300・500 kV·A",
+          "選択肢の条件では使用可"
+        ]
+      ],
+      "caption": "容量の限度は装置の形式ごとに確認"
+    }
+  ]
 }

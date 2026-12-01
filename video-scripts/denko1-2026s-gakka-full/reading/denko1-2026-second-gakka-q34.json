@@ -153,7 +153,7 @@
       "id": "q34-10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、に。三相3線式210ボルトに、3極2素子を使用した記述です。",
+      "say": "正解は、に。三相3線式の210ボルトの電路に、3極2素子の遮断器を使う説明です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "q34-11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "三相3線式210ボルトの幹線では、3本すべての相線の過電流を検出する必要があります。3極2素子では、3本を開閉できても、検出素子がない相が残ります。3極3素子を使うため、に、が不適切です。",
+      "say": "ニは、三相3線式で3極2素子を使う、でした。3極なら3本の線を切れますが、2素子では電流を検知できる線は2本です。この電路では3本すべての過電流を検知する必要があり、3極3素子を使います。イの点検しやすい取付けや、ハの損傷を避ける場所の選択も、施工で確かめる事項です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "q34-12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。電灯用幹線の電線を過電流から守るため、遮断器の定格を幹線の許容電流以下にする。",
+      "say": "ロは、幹線の許容電流以下の定格を持つ遮断器を付ける、でした。電線に流せる上限を超えて使い続けないようにします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -187,7 +187,7 @@
       "id": "q34-13-summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "三相の保護では、開閉する極数と検出する素子数を区別します。",
+      "say": "遮断器を選ぶときは、切れる線の本数と、過電流を検知できる線の本数を確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "低圧配電盤に取り付ける器具及び電線（管内に収めた電線及びケーブルを除く）は、容易に点検できるように施設した。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q34-11-reason"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "低圧幹線は、損傷の受けるおそれがない場所に施設した。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q34-11-reason"
       ],
@@ -301,5 +301,33 @@
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/law/files/dengikaishaku.pdf"
     }
   ],
-  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ"
+  "trap_type": "問いの向き：誤り・不適切・対象外を選ぶ",
+  "visuals": [
+    {
+      "after_segment": [
+        "q34-11-reason",
+        "q34-12-reason"
+      ],
+      "kind": "compare",
+      "title": "「極」と「素子」の違い",
+      "rows": [
+        [
+          "極数",
+          "遮断器で切る電線の数"
+        ],
+        [
+          "素子数",
+          "過電流を検知する電線の数"
+        ],
+        [
+          "三相3線式210 V",
+          "この設問では3極3素子"
+        ]
+      ],
+      "caption": "3極でも2素子だと検知する線は2本"
+    }
+  ],
+  "imageUrls": [
+    "/images/denko1/2026-second/facility-plan.png"
+  ]
 }
