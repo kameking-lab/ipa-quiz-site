@@ -1,0 +1,157 @@
+{
+  "question_id": "haikan-kenchiku3-2023-late-gakka-001",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D17-%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-D17-%E9%85%8D%E7%AE%A1%EF%BC%88%E5%BB%BA%E7%AF%89%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%93%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "銅管の管端をばり取りする場合は、サイジングツールを使用する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "銅管の管端処理について、記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。銅管の管端処理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "銅管の管端をばり取りする場合は、サイジングツールを使用する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "銅管の管端処理について、記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述は、ばり取りにサイジングツールを使うという内容でした。ばりとは、管を切った後に残るとがった縁です。サイジングツールは、管の口の形や大きさを整える工具です。ばりを取り除く作業とは役割が違います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "管端の形を整える作業と、切り口のばり取りを区別します。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1.c07",
+      "kind": "compare",
+      "title": "銅管の管端処理",
+      "rows": [
+        [
+          "サイジングツール",
+          "管端の形・寸法を整える"
+        ],
+        [
+          "ばり取り",
+          "切断で残った突起を除く"
+        ]
+      ]
+    }
+  ]
+}
