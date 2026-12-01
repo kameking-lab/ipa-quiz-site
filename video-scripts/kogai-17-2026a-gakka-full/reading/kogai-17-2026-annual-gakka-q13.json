@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ピーピーエスは常用耐熱温度が最も高いという記述です。",
+      "say": "正解は5番。ろ布の常用耐熱温度で、ピーピーエスが最も高いとした記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,17 +142,47 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "挙げられたろ布材の中では、ガラス繊維の常用耐熱温度がピーピーエスより高いため、ピーピーエスを最高とする記述は誤りです。",
+      "say": "5番は、ピーピーエスが最も高い温度で使えるとしました。バグフィルターのろ布は、排ガスを通しながら粉を止める布です。常用耐熱温度は、日常的に使い続けられる温度の目安です。挙がった材料の中では、ガラス繊維のほうがピーピーエスより高い温度に耐えます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "5"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の木綿は、ここに挙がった材料の中では常用耐熱温度が最も低いものです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はナイロンの耐アルカリ性で、アルカリ性の成分に対する強さです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はアクリルの耐酸性で、酸性の成分に対する強さです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ガラス繊維の耐薬品性は組成や薬液の条件で変わるため、耐酸性と耐アルカリ性の両方が常に高いとは限りません。",
+      "say": "4番はガラス繊維が酸やアルカリに耐える性質の話で、使える温度とは別に評価します。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +192,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ろ布材の耐熱性と耐薬品性は、別々に評価します。",
+      "say": "ろ布は温度への強さと、酸やアルカリへの強さを別々に比べます。",
       "transform_codes": [
         "format"
       ],
@@ -175,9 +205,9 @@
       "verdict": "correct",
       "judgement_span": "木綿は常用耐熱温度が最も低い。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -185,9 +215,9 @@
       "verdict": "correct",
       "judgement_span": "ナイロンは耐アルカリ性に優れている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -195,9 +225,9 @@
       "verdict": "correct",
       "judgement_span": "アクリルは耐酸性に優れている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
@@ -213,8 +243,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "PPSは常用耐熱温度が最も高い。",
-      "error_span": "PPSは常用耐熱温度が最も高い。",
+      "judgement_span": "PPSは常用耐熱温度が最も高い",
+      "error_span": "PPSは常用耐熱温度が最も高い",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -226,6 +256,24 @@
       "literal": "PPS",
       "meaning": "ピーピーエス",
       "reading": "ピーピーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "ろ布の材質を選ぶ指標",
+      "rows": [
+        [
+          "常用耐熱温度",
+          "使い続けられる温度"
+        ],
+        [
+          "耐酸性・耐アルカリ性",
+          "排ガスに含まれる成分への強さ"
+        ]
+      ],
+      "caption": "薬品への強さと耐熱温度は別の指標"
     }
   ]
 }

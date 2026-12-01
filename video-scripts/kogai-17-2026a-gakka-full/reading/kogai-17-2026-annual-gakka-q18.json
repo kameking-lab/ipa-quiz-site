@@ -132,7 +132,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イーピーエーの推奨大気質モデルには、拡散モデル、地球温暖化モデル、リセプターモデルが含まれるです。",
+      "say": "正解は4番。米国環境保護庁の推奨大気質モデルに、地球温暖化モデルを含めた記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -144,17 +144,57 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の「地球温暖化モデル」が誤りです。大気質の予測モデルの分類では、拡散、光化学、リセプター等の目的と方法を区別します。拡散式を記すだけで、実装や入力条件を含むソフト全体の精度が保証されるわけではありません。",
+      "say": "4番は、地球温暖化モデルを米国環境保護庁の大気質モデルに含めました。この設問の大気質モデルは、空気中の汚染物質の濃さや発生源を調べるものです。拡散モデルは、煙などが風でどう運ばれるかを予測します。リセプターモデルは、測った成分から汚染の発生源を推定します。地球温暖化モデルは、気候の長期的な変化を扱うためのものです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は拡散式を示すだけでは精度を保証できないという内容で、実際の測定結果との照合が必要です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は予測が合うかとソフトが正確に動くかの両方を確認するという話です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は米国環境保護庁が、空気の汚れを計算するモデルや使い方の手引を公開しているという内容です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は国内の計算モデルの例で、においシミュレーターとメティリスを挙げています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大気質モデルは、予測する現象と解析目的に応じて使い分けます。",
+      "say": "大気質モデルは汚染物質の濃度や発生源、気候モデルは長期的な気候の変化を扱います。",
       "transform_codes": [
         "format"
       ],
@@ -167,9 +207,9 @@
       "verdict": "correct",
       "judgement_span": "拡散式を示したのみでは，予測精度を保証することはできない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -177,9 +217,9 @@
       "verdict": "correct",
       "judgement_span": "最近では，ソフトウェア製品としての予測性能と品質の両方が確保されていることが求められている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -187,16 +227,16 @@
       "verdict": "correct",
       "judgement_span": "米国環境保護庁（EPA）のWebサイトでは，大気質モデルやツール，ガイダンス等が公開されている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "EPAの推奨大気質モデルには，拡散モデル，地球温暖化モデル，リセプターモデルが含まれる。",
-      "error_span": "EPAの推奨大気質モデルには，拡散モデル，地球温暖化モデル，リセプターモデルが含まれる。",
+      "judgement_span": "地球温暖化モデル",
+      "error_span": "地球温暖化モデル",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -207,9 +247,9 @@
       "verdict": "correct",
       "judgement_span": "国内のモデルとしては，においシミュレーターやMETI-LISがある。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],

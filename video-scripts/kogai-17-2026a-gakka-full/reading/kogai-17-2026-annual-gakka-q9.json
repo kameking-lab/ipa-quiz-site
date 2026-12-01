@@ -135,7 +135,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。紫外線吸収方式では、測定値は共存する二酸化炭素の影響を受けるという記述です。",
+      "say": "正解は4番。紫外線吸収方式が二酸化炭素の影響を受ける、という記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -147,17 +147,27 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二酸化炭素による干渉は化学発光方式で問題になります。4番は、それを紫外線吸収方式の説明に置いている点が誤りです。",
+      "say": "4番は、紫外線吸収方式の測定が二酸化炭素に影響されるとしました。測りたい物質以外に、計器の信号を変える物質があることを干渉と呼びます。この設問で二酸化炭素の干渉を考えるのは、化学反応で出る光を測る化学発光方式です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は化学発光方式の二酸化炭素の影響で、発光が弱くなり測定値に影響する場合があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。化学発光方式で窒素酸化物の合計を測るには、二酸化窒素を一酸化窒素に変換します。",
+      "say": "2番は化学発光方式で窒素酸化物の合計を測る話で、二酸化窒素を一酸化窒素に変える装置を使います。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +177,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。この赤外線吸収方式で窒素酸化物として測る場合も変換器が必要です。",
+      "say": "3番は赤外線吸収方式で窒素酸化物の合計を測る話で、この方式でも変換器を用います。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +187,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。差分光吸収方式では吸収ピークとその端の信号の差を使います。",
+      "say": "5番は差分光吸収方式で、光の吸収が最も強い位置とその近くの信号の差を使います。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +197,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "測定方式によって、受けやすい共存ガスの干渉が異なります。",
+      "say": "何が計器の信号を変えるかは、計測方式ごとに確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -200,9 +210,9 @@
       "verdict": "correct",
       "judgement_span": "化学発光方式では，測定値は共存するCO2の影響を受ける。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -228,8 +238,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "紫外線吸収方式では，測定値は共存するCO2の影響を受ける。",
-      "error_span": "紫外線吸収方式では，測定値は共存するCO2の影響を受ける。",
+      "judgement_span": "紫外線吸収方式では，測定値は共存するCO2の影響を受ける",
+      "error_span": "紫外線吸収方式では，測定値は共存するCO2の影響を受ける",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"

@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。一般に、エアカーテン式はプッシュプル式よりも捕捉効率が高いという記述です。",
+      "say": "正解は4番。エアカーテン式のほうがプッシュプル式より捕まえる効率が高い、という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -140,17 +140,57 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プッシュプル式は押出し流と吸込み流を組み合わせて、発生物を捕捉します。一般にエアカーテン式の方が捕捉効率が高いとする4番が誤りです。囲い形で外気の巻込みを減らすこと、外付け形を発生源へ近づけること、熱上昇流を利用する方式と対比します。",
+      "say": "4番は、空気の幕を張るエアカーテン式のほうが捕捉効率が高いとしました。フードは、発生した煙を工場内に広げずに集める設備です。プッシュプル式では、片側から空気を送り、反対側から吸い込みます。押す流れで煙を吸い込み口に導くため、効率よく捕まえられます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の囲い形は、煙が出る場所を囲んで外の空気が混ざりにくくし、濃いまま集めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のブース形は開口部があるため、全体を囲う場合より周りの空気が入って処理する量が増えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の外付け形は、煙が拡がって吸い込めなくなる前に捕まえるよう、発生する場所に近づけます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のレシーバー形は、溶解炉から熱くなって上昇する空気を受け止めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フードの形によって、発生物を取り込む仕組みが異なります。",
+      "say": "フードの効率は、煙を吸い込み口までどう誘導するかで変わります。",
       "transform_codes": [
         "format"
       ],
@@ -163,9 +203,9 @@
       "verdict": "correct",
       "judgement_span": "発生源を全面的に覆う囲い形フードは，ばい煙を高濃度の状態で集煙できる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -173,9 +213,9 @@
       "verdict": "correct",
       "judgement_span": "ブース形フードの処理ガス量は，囲い形のそれよりも多い。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -183,16 +223,16 @@
       "verdict": "correct",
       "judgement_span": "外付け形フードは，できるだけ発生源に近づけて設置する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "一般に，エアカーテン式はプッシュプル式よりも捕捉効率が高い。",
-      "error_span": "一般に，エアカーテン式はプッシュプル式よりも捕捉効率が高い。",
+      "judgement_span": "エアカーテン式はプッシュプル式よりも捕捉効率が高い",
+      "error_span": "エアカーテン式はプッシュプル式よりも捕捉効率が高い",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -203,9 +243,9 @@
       "verdict": "correct",
       "judgement_span": "溶解炉に設置するレシーバー形フードは，熱上昇気流を利用する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ]

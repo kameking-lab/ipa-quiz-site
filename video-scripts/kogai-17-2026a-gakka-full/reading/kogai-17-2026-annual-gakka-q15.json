@@ -140,7 +140,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二酸化硫黄吸収瓶、次に、ミスト除去瓶、次に、吸引ポンプ、次に、ガスメーターです。",
+      "say": "正解は2番。二酸化硫黄吸収瓶、ミスト除去瓶、吸引ポンプ、ガスメーターの順番です。",
       "transform_codes": [
         "format",
         "formula",
@@ -153,7 +153,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "捕集器の下流では、まず二酸化硫黄吸収瓶、次にミスト除去瓶を通し、その後に吸引ポンプとガスメーターを配置します。ミストを除いてからポンプへ送り、ポンプの下流でガス量を測る順序を押さえます。",
+      "say": "2番は、二酸化硫黄を吸収し、水滴を除いた後に、ポンプとガスメーターへ送る順でした。ミストは空気中の小さな液の粒です。捕集器を出たガスは、二酸化硫黄吸収瓶を通ってから、液の粒を取り除く瓶へ行きます。そこからポンプでガスを引き、最後にメーターで通った量を測ります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -161,10 +161,30 @@
       "choice_label": "2"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番はメーターをポンプより先に置きました。正しい順序では、吸引ポンプの後ろでガス量を測ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は水滴を除く瓶を先に置きました。二酸化硫黄の吸収が先で、ミスト除去はその次です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ミストを取り除いた後に吸引し、ポンプの下流でガス量を測ります。",
+      "say": "ダスト捕集器の下流では、ガスを吸収や除去で整え、ポンプを経て量を測ります。",
       "transform_codes": [
         "format"
       ],
@@ -177,9 +197,9 @@
       "verdict": "incorrect",
       "judgement_span": "SO2吸収瓶→ミスト除去瓶→ガスメーター→吸引ポンプ",
       "error_span": "SO2吸収瓶→ミスト除去瓶→ガスメーター→吸引ポンプ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -207,9 +227,9 @@
       "verdict": "incorrect",
       "judgement_span": "ミスト除去瓶→SO2吸収瓶→吸引ポンプ→ガスメーター",
       "error_span": "ミスト除去瓶→SO2吸収瓶→吸引ポンプ→ガスメーター",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
@@ -243,6 +263,32 @@
       "literal": "SO₂",
       "meaning": "二酸化硫黄",
       "reading": "二酸化硫黄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "ダスト捕集器の後に通る装置",
+      "rows": [
+        [
+          "二酸化硫黄吸収瓶",
+          "二酸化硫黄を取る"
+        ],
+        [
+          "ミスト除去瓶",
+          "液の粒を取り除く"
+        ],
+        [
+          "吸引ポンプ",
+          "試料ガスを引く"
+        ],
+        [
+          "ガスメーター",
+          "通ったガス量を測る"
+        ]
+      ],
+      "caption": "JIS Z 8808の普通形試料採取装置"
     }
   ]
 }

@@ -136,7 +136,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ア、80から90パーセント、イ、両者、ウ、大きいです。",
+      "say": "正解は4番。初めの空気量は理論量の80から90パーセント程度で、2種類の窒素酸化物を抑える効果が大きい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -148,7 +148,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第一段階の空気を理論空気量の80から90パーセント程度に抑え、第二段階で残りを補います。酸素の乏しい領域を作ることで、空気中の窒素に由来するサーマル窒素酸化物と、燃料中の窒素に由来するフューエル窒素酸化物の両方を抑えます。単なる低空気比燃焼より大きな抑制効果を狙う方法です。",
+      "say": "4番は、初めに空気を80から90パーセントほどに抑え、2種類の窒素酸化物の両方を減らすという内容でした。理論空気量は、燃料を完全に燃やすのに計算上必要な量です。二段燃焼では、最初は酸素を少なめにし、後で残りの空気を補います。前半で空気中の窒素や燃料の窒素からできる汚染物質を抑え、後半で燃え残りを減らします。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -156,10 +156,30 @@
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は燃料中の窒素に由来するものだけを抑えるとしましたが、空気中の窒素に由来するものにも効果があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は初めの空気量が合っていますが、空気を少なめにするだけの燃焼より、一般に抑制効果は大きくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二段燃焼では燃焼空気を分けて供給し、窒素酸化物の生成を抑えます。",
+      "say": "二段燃焼は、先に窒素酸化物ができにくくし、後で空気を足して燃え残りを減らします。",
       "transform_codes": [
         "format"
       ],
@@ -192,9 +212,9 @@
       "verdict": "incorrect",
       "judgement_span": "ア：50～70％、イ：後者、ウ：大きい",
       "error_span": "ア：50～70％、イ：後者、ウ：大きい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-3"
       ]
     },
     {
@@ -212,9 +232,9 @@
       "verdict": "incorrect",
       "judgement_span": "ア：80～90％、イ：前者、ウ：小さい",
       "error_span": "ア：80～90％、イ：前者、ウ：小さい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -258,6 +278,24 @@
       "literal": "〜",
       "meaning": "数値範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "二段燃焼で空気を入れる順番",
+      "rows": [
+        [
+          "第1段",
+          "理論空気量の80〜90％程度"
+        ],
+        [
+          "第2段",
+          "不足分を供給して燃え残りを減らす"
+        ]
+      ],
+      "caption": "最初に酸素を抑え、後で不足分を補う"
     }
   ]
 }

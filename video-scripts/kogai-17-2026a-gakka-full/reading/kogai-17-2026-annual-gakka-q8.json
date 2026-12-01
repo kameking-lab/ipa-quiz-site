@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。紫外線吸収方式です。",
+      "say": "正解は3番。二酸化窒素の影響を受ける方式は、紫外線吸収方式です。",
       "transform_codes": [
         "label"
       ],
@@ -135,27 +135,57 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "光の吸収量を測る方式のうち、二酸化窒素の共存による影響が問題になるのは紫外線吸収方式です。",
+      "say": "3番は、紫外線の吸収量で二酸化硫黄を測る方式でした。計器は、ガスを通った後に、光がどれだけ弱くなったかを測ります。二酸化窒素も紫外線を吸収します。濃度が高いと、その分の光の弱まりが二酸化硫黄の測定に重なります。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の溶液導電率方式は、ガスを液に取り込み、電気の流れやすさの変化を測ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の赤外線吸収方式も光の弱まりを測りますが、この問題で述べる二酸化窒素の干渉は紫外線方式の特徴です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。紫外線蛍光方式で測るのは、二酸化硫黄が光を吸収した後に発する蛍光です。",
+      "say": "4番の紫外線蛍光方式は、紫外線で刺激された二酸化硫黄が出す光を測ります。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の干渉分光方式は、光が重なるときに得られる信号を利用して、波長ごとの情報を取り出します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "紫外線の吸収量を測る方式と、吸収後の蛍光を測る方式があります。",
+      "say": "紫外線吸収方式は失われた光、紫外線蛍光方式は物質が出した光を測ります。",
       "transform_codes": [
         "format"
       ],
@@ -168,9 +198,9 @@
       "verdict": "incorrect",
       "judgement_span": "溶液導電率方式",
       "error_span": "溶液導電率方式",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -178,9 +208,9 @@
       "verdict": "incorrect",
       "judgement_span": "赤外線吸収方式",
       "error_span": "赤外線吸収方式",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -208,9 +238,9 @@
       "verdict": "incorrect",
       "judgement_span": "干渉分光方式",
       "error_span": "干渉分光方式",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -229,6 +259,24 @@
       "literal": "JIS",
       "meaning": "ジス",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "紫外線を使う2種類の計測方式",
+      "rows": [
+        [
+          "紫外線吸収",
+          "試料を通って弱くなった光"
+        ],
+        [
+          "紫外線蛍光",
+          "刺激された物質から出る光"
+        ]
+      ],
+      "caption": "吸収と蛍光では測る光が異なる"
     }
   ]
 }
