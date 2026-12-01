@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。遅滞なく都道府県労働局長です。",
+      "say": "正解は2番。遅滞なく、取り消した都道府県労働局長に返還します。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "免許取消し時の免許証は遅滞なく、その免許を取り消した都道府県労働局長へ返還する。エーは返還時期、ビーは返還先です。",
+      "say": "2番は、返す時期が遅滞なく、相手が都道府県労働局長です。遅滞なくとは、事情もなく遅らせずにという意味です。局長とは、この場合は免許を取り消した都道府県の労働局の長です。1番は期限の表現は合っていますが、返す相手を労働基準監督署長としています。3番は返す相手は合っていますが、期限を30日以内とします。4番と5番は日数で期限を決め、相手を監督署長としている点が違います。",
       "transform_codes": [
         "label",
         "format"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "所轄労働基準監督署長ではなく、免許を取り消した都道府県労働局長へ返すという対応を、文中へ戻して確認します。",
+      "say": "取り消された免許証は、決まった日数を待つのではなく、取り消した都道府県労働局長へ遅滞なく返します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "遅滞なく労働基準監督署長",
-      "error_span": "遅滞なく労働基準監督署長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "処分を受けた日から起算して30日以内に都道府県労働局長",
-      "error_span": "処分を受けた日から起算して30日以内に都道府県労働局長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "処分を受けた日から起算して30日以内に労働基準監督署長",
-      "error_span": "処分を受けた日から起算して30日以内に労働基準監督署長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "処分を受けた日から起算して14日以内に労働基準監督署長",
-      "error_span": "処分を受けた日から起算して14日以内に労働基準監督署長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -255,8 +255,26 @@
   ],
   "evidence": [
     {
-      "claim": "免許取消し時の免許証は遅滞なく、その免許を取り消した都道府県労働局長へ返還する。 Ａは返還時期、Ｂは返還先です。",
+      "claim": "労働安全衛生規則第68条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "免許取消し後の免許証",
+      "rows": [
+        [
+          "返す時期",
+          "遅滞なく"
+        ],
+        [
+          "返す相手",
+          "免許を取り消した都道府県労働局長"
+        ]
+      ],
+      "caption": "時期と相手の両方を確認"
     }
   ]
 }

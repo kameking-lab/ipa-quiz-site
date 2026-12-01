@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、ディーです。",
+      "say": "正解は3番。法令に定められていないのは、開始後に点検するビーと、帯鉄などにフックを掛けるディーです。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ハッチ等の固定状態は作業開始前に点検する。ベール包装の帯鉄等にスリングのフックを掛けさせてはならない。ビーは点検を作業開始後としている点、ディーはベール包装の帯鉄等へのフック掛けを認める点が誤りです。",
+      "say": "3番はビーとディーです。ビーのハッチは船倉の開口で、ビームは、はりです。外れれば危険なので、固定されているかは荷役を始める前に調べます。ディーの帯鉄は、綿などの梱包をしばるための部品で、スリングのフックをそこに掛けることは禁止です。エーは有害物や危険物があるかを開始前に調べる規定です。シーは落ちるおそれのある仕切り板を外してから作業させる規定です。",
       "transform_codes": [
         "label",
         "format"
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "点検時期と玉掛け箇所を分けて判断します。",
+      "say": "ハッチの固定は作業前に確かめ、梱包に使う帯鉄やロープをつり上げ点にしてはいけません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -284,8 +284,30 @@
   ],
   "evidence": [
     {
-      "claim": "ハッチ等の固定状態は作業開始前に点検する。 ベール包装の帯鉄等にスリングのフックを掛けさせてはならない。 Ｂは点検を作業開始後としている点、Ｄはベール包装の帯鉄等へのフック掛けを認める点が誤りです。",
+      "claim": "労働安全衛生規則第455条から第457条及び第463条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "船内荷役の危険防止",
+      "rows": [
+        [
+          "開始前",
+          "危険物の有無とハッチ部材の固定を確認"
+        ],
+        [
+          "隔壁",
+          "倒壊や落下のおそれがある場合は作業前に外す"
+        ],
+        [
+          "ベール包装",
+          "帯鉄・ロープ・針金にフックを掛けない"
+        ]
+      ],
+      "caption": "作業前に危険を取り除く"
     }
   ]
 }

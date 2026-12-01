@@ -190,7 +190,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーです。",
+      "say": "正解は1番。通行や立入りが禁止されるのは、エー、ビー、シーです。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "通行者への荷の激突、ブーム倒壊、ハッチボード落下の危険があるエー・ビー・シーは立入等が禁止される。エーは荷の激突、ビーは倒れるブーム、シーは落ちるハッチボードという危険に対応します。",
+      "say": "1番は、荷が通行者にぶつかるエー、ブームが倒れるおそれのあるビー、船倉のふたが落ちてくるおそれのあるシーです。いずれも作業者が近づけば直接危険を受けます。ディーは上下で作業する場合ですが、荷が落ちるのを防ぐ網を備えた場合は例外です。イーの索はロープのことです。規則で立入りを禁じるのは、ロープが曲がる内側で、外れたロープや滑車が当たるおそれのある範囲です。外側とした点が違います。",
       "transform_codes": [
         "label",
         "format"
@@ -211,7 +211,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "場所と危険の組を読み、三つすべてを含む選択肢を選びます。",
+      "say": "荷、ブーム、ふた、ロープが動いたときに、どの場所が危険かを考えると規定を理解できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -229,7 +229,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｅ",
-      "error_span": "Ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -253,7 +253,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -307,8 +307,34 @@
   ],
   "evidence": [
     {
-      "claim": "通行者への荷の激突、ブーム倒壊、ハッチボード落下の危険があるＡ・Ｂ・Ｃは立入等が禁止される。 Ａは荷の激突、Ｂは倒れるブーム、Ｃは落ちるハッチボードという危険に対応します。",
+      "claim": "労働安全衛生規則第452条、第453条、第458条、第461条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "船倉付近の通行と立入り",
+      "rows": [
+        [
+          "通行設備",
+          "荷が落下・激突するおそれがあるときは禁止"
+        ],
+        [
+          "ブームやふた",
+          "倒壊・落下で危険な範囲に立ち入らない"
+        ],
+        [
+          "上下作業",
+          "落下防止設備がある場合は例外"
+        ],
+        [
+          "ロープ",
+          "危険がある曲がりの内角側が立入禁止"
+        ]
+      ],
+      "caption": "立入禁止となる危険の位置を確認"
     }
   ]
 }

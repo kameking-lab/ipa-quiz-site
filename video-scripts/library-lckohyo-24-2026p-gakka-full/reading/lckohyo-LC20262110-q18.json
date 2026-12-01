@@ -190,7 +190,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、ディー、イーです。",
+      "say": "正解は3番。合図を定めるエー、合図を行うディー、従うイーが規定に合います。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "事業者が合図を定め、ハッチごとに合図者を指名し、作業者はその合図に従う。エーは事業者が合図を定める義務、ディーは指名された合図者の義務、イーは作業する労働者の義務です。",
+      "say": "3番はエー、ディー、イーです。エーでは事業者が、どの合図で装置をどう動かすかを決めます。ディーでは、指名された合図者がその合図を出します。イーでは、作業者が合図に従います。ビーは船一隻ごとに合図者を指名するとしていますが、条文は揚貨装置ごとです。シーのように合図者を特定の運転士免許を持つ人だけに限る規定はありません。",
       "transform_codes": [
         "label",
         "format"
@@ -211,7 +211,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ビーの船舶ごとという単位とシーの免許条件は含みません。",
+      "say": "事業者は揚貨装置ごとに合図者を指名し、決めた合図を合図者が出し、作業者が従います。",
       "transform_codes": [
         "label",
         "format"
@@ -224,7 +224,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -232,7 +232,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -248,7 +248,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -256,7 +256,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -305,8 +305,30 @@
   ],
   "evidence": [
     {
-      "claim": "事業者が合図を定め、ハッチごとに合図者を指名し、作業者はその合図に従う。 Ａは事業者が合図を定める義務、Ｄは指名された合図者の義務、Ｅは作業する労働者の義務です。",
+      "claim": "労働安全衛生規則第467条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "揚貨装置の合図の役割",
+      "rows": [
+        [
+          "事業者",
+          "合図を定め、装置ごとに合図者を指名"
+        ],
+        [
+          "合図者",
+          "定められた合図を行う"
+        ],
+        [
+          "作業者",
+          "合図に従う"
+        ]
+      ],
+      "caption": "船ごとではなく装置ごとに指名"
     }
   ]
 }

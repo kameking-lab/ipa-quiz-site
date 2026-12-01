@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ディー点を流れる電流の値は4アンペアである、という記述です。",
+      "say": "正解は2番。ディー点を流れる電流を4アンペアとする記述が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "3オームと6オームを並列につなぐと、合成抵抗は2オームです。そこに8オームが直列につながるので、全体は10オームです。60ボルトを10オームで割ると全電流は6アンペアです。並列部分は12ボルトで、ディー点側は12を6で割って2アンペアです。",
+      "say": "2番のディー点の電流を求めます。条件は全体が60ボルト、分かれる前の抵抗が8オーム、枝の抵抗が3オームと6オームです。電流が通れる道を二つ並べると、並列部分の合成抵抗は2オームです。8を足して全体が10オームとなるので、回路全体の電流は60を10で割り、6アンペアです。8オームに6アンペアが流れる部分は48ボルト、残りの並列部分は12ボルトです。ディー点は6オームの枝なので、12を6で割って2アンペアです。4アンペアは3オームの枝に流れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "抵抗の大きいディー点側には、シー点側より小さな電流が流れます。",
+      "say": "並列の枝は電圧が同じなので、枝ごとの電流は同じ電圧をそれぞれの抵抗で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,15 +179,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ点を流れる電流の値は６Ａである",
-      "error_span": "Ｂ点を流れる電流の値は６Ａである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ｄ点を流れる電流の値は４Ａである",
-      "error_span": null,
+      "judgement_span": "４Ａである",
+      "error_span": "４Ａである",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＡＢ間の電圧の値は48Ⅴである",
-      "error_span": "ＡＢ間の電圧の値は48Ⅴである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＢＣ間の電圧の値は12Ⅴである",
-      "error_span": "ＢＣ間の電圧の値は12Ⅴである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -211,7 +211,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ＡＥ間の抵抗の値は10Ωである",
-      "error_span": "ＡＥ間の抵抗の値は10Ωである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -306,6 +306,39 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262110/text-q23-p17-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "ディー点の電流を求める",
+      "rows": [
+        [
+          "並列部分",
+          "3 × 6 ÷ (3 ＋ 6) ＝ 2 Ω"
+        ],
+        [
+          "全体",
+          "8 ＋ 2 ＝ 10 Ω、60 ÷ 10 ＝ 6 A"
+        ],
+        [
+          "並列の電圧",
+          "60 − 6 × 8 ＝ 12 V"
+        ],
+        [
+          "D点の電流",
+          "12 ÷ 6 ＝ 2 A"
+        ]
+      ],
+      "caption": "4 AはC点側に流れる",
+      "progressive": true,
+      "pinned_numbers": [
+        "AE間 60 V",
+        "AB間 8 Ω",
+        "C点側 3 Ω",
+        "D点側 6 Ω"
       ]
     }
   ]

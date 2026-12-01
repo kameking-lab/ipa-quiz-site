@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。30枚です。",
+      "say": "正解は5番。歯車シーの歯数は30枚です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "歯車エーは毎分1200回転で16枚、歯車ビーは64枚なので、ビーは毎分300回転です。同軸のシーも毎分300回転します。ディーは150枚で毎分60回転です。150掛ける60をシーの300で割ると、シーの歯は30枚です。",
+      "say": "5番の30枚を求めます。条件は、エーが16枚で毎分1200回転、ビーが64枚、ディーが150枚で毎分60回転です。ビーとシーは同じ軸に固定されています。かみ合う歯車は、同じ時間に通過する歯の数が同じです。ビーの歯数はエーの4倍なので、速さは4分の1の毎分300回転です。同じ軸にあるシーも毎分300回転です。ディーでは150枚かける60回転で、1分に9000枚の歯が通過します。9000をシーの300回転で割ると、1回転当たり30枚になります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "かみ合う歯車の回転数と歯数の積は等しく、同軸の歯車の回転数は等しくなります。",
+      "say": "かみ合う歯車の組は歯数と回転数の積が等しく、同じ軸の歯車同士は回転数が等しくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20枚",
-      "error_span": "20枚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "23枚",
-      "error_span": "23枚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -204,7 +204,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "24枚",
-      "error_span": "24枚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "26枚",
-      "error_span": "26枚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -270,6 +270,39 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262110/text-q7-p5-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "歯車Cの歯数を求める",
+      "rows": [
+        [
+          "Bの回転数",
+          "1,200 × 16 ÷ 64 ＝ 300 回転/分"
+        ],
+        [
+          "Cの回転数",
+          "Bと同じ軸なので300 回転/分"
+        ],
+        [
+          "Dを通過する歯",
+          "150 × 60 ＝ 9,000 枚/分"
+        ],
+        [
+          "Cの歯数",
+          "9,000 ÷ 300 ＝ 30 枚"
+        ]
+      ],
+      "caption": "かみ合うのか、同じ軸なのかを確認",
+      "progressive": true,
+      "pinned_numbers": [
+        "A 16枚・1,200回転/分",
+        "B 64枚",
+        "D 150枚・60回転/分",
+        "BとCは同じ軸"
       ]
     }
   ]

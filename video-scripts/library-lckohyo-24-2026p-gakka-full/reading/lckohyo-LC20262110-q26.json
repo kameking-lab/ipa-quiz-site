@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。船倉内で使用する移動式コンベアは、導電性のカバーなどを導線で船体につなぐ接地を行っている場合にはという記述です。",
+      "say": "正解は5番。カバーを接地していれば充電部に直接触れても安全、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "接地は漏電時の保護であり、充電部へ直接触れた場合の感電まで防ぐものではない。",
+      "say": "5番は、コンベアのカバーを船体につないでいれば、電気が来ている部分に触っても感電しないとしています。接地は、漏れた電気がカバーなどにたまらないようにする対策です。電気が来ている部分に直接触れれば、接地があっても感電します。1番は電流の大きさや流れる時間で影響が変わることです。2番は心臓の働きが乱れる危険、3番は電流による熱で体の中も傷む話です。4番は漏電したカバーに触れる場合の接地の効果です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "接地は漏電時の保護であり、充電部へ直接触れた場合の感電まで防ぐものではない。",
+      "say": "接地は漏電時の保護であり、通電している部分に直接触れれば感電の危険があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "感電による人体への影響の程度は、電流の大きさ、通電時間、電流の種類、体質などの条件により異なる",
-      "error_span": "感電による人体への影響の程度は、電流の大きさ、通電時間、電流の種類、体質などの条件により異なる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -158,7 +158,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "感電による危険を電流と時間の積によって評価する場合、50ⅿＡの電流が１秒間人体を流れると、心室細動を起こすおそれがあるとされている",
-      "error_span": "感電による危険を電流と時間の積によって評価する場合、50ⅿＡの電流が１秒間人体を流れると、心室細動を起こすおそれがあるとされている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電気によるやけどには、アークなどの高熱による熱傷のほか、電流通過に伴い発生するジュール熱によって引き起こされる、皮膚や内部組織の傷害がある",
-      "error_span": "電気によるやけどには、アークなどの高熱による熱傷のほか、電流通過に伴い発生するジュール熱によって引き起こされる、皮膚や内部組織の傷害がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -174,15 +174,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "接地は、漏電している電気機器のフレームなどに人が接触したとき、感電の危険を少なくする効果がある",
-      "error_span": "接地は、漏電している電気機器のフレームなどに人が接触したとき、感電の危険を少なくする効果がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "船倉内で使用する移動式コンベアは、導電性のカバーなどを導線で船体につなぐ接地を行っている場合には、コンベアの充電部分に身体が直接触れても感電の危険はない",
-      "error_span": null,
+      "judgement_span": "充電部分に身体が直接触れても感電の危険はない",
+      "error_span": "充電部分に身体が直接触れても感電の危険はない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -197,6 +197,24 @@
       "literal": "ⅿＡ",
       "meaning": "電流の単位",
       "reading": "ミリアンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "接地による保護の範囲",
+      "rows": [
+        [
+          "漏電してカバーに電気が流れた場合",
+          "接地が感電の危険を減らす"
+        ],
+        [
+          "電気が来ている部分に直接触れた場合",
+          "接地していても危険"
+        ]
+      ],
+      "caption": "カバーへの漏電と充電部への接触を区別"
     }
   ]
 }

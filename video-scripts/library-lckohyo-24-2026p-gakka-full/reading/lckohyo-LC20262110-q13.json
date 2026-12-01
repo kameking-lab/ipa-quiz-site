@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。6切断荷重最大です。",
+      "say": "正解は5番。安全係数は6以上で、切断荷重をかかる荷重の最大値で割ります。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "玉掛け用ワイヤロープの安全係数は6以上とする。安全係数は切断荷重をかかる荷重の最大値で割った値である。エーは必要な安全係数、ビーは分子となる切断荷重、シーは分母となる最大荷重です。",
+      "say": "5番は、6、切断荷重、最大の組み合わせです。切断荷重はロープが切れるときの荷重です。それを、実際にロープにかかる荷重のうち最も大きい値で割ると、切れるまでにどれだけ余裕があるかが分かります。1番から3番は必要な安全係数を5としています。2番と4番の衝撃荷重は、急に力がかかるときの荷重で、ロープの切断荷重の代わりにはなりません。3番と4番では、負荷の最小値で割る点も違います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "三つの語句を順に式へ当てはめて確認します。",
+      "say": "揚貨装置の玉掛けワイヤロープでは、切断荷重を最大荷重で割った安全係数を6以上にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "５切断荷重最大",
-      "error_span": "５切断荷重最大",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -217,7 +217,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "５衝撃荷重最大",
-      "error_span": "５衝撃荷重最大",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -225,7 +225,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "５切断荷重最小",
-      "error_span": "５切断荷重最小",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -233,7 +233,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "６衝撃荷重最小",
-      "error_span": "６衝撃荷重最小",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -285,8 +285,30 @@
   ],
   "evidence": [
     {
-      "claim": "玉掛け用ワイヤロープの安全係数は６以上とする。 安全係数は切断荷重をかかる荷重の最大値で割った値である。 Ａは必要な安全係数、Ｂは分子となる切断荷重、Ｃは分母となる最大荷重です。",
+      "claim": "労働安全衛生規則第469条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "ワイヤロープの安全係数",
+      "rows": [
+        [
+          "分子",
+          "ロープの切断荷重"
+        ],
+        [
+          "分母",
+          "ロープにかかる最大荷重"
+        ],
+        [
+          "規則の最低条件",
+          "安全係数6以上"
+        ]
+      ],
+      "caption": "最も大きい荷重に対する余裕を見る"
     }
   ]
 }

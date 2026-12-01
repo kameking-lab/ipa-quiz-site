@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。26キログラムです。",
+      "say": "正解は2番。ビー点につるす重りの質量は、26キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "重力加速度は共通なので、支点の左右で質量と距離の積を比べます。左側は30掛ける35で1050です。右側のシーだけで10掛ける40の400を受け持ちます。残りの650をビーまでの25センチメートルで割ると、26キログラムです。",
+      "say": "2番の26キログラムを求めます。条件は、支点の左35センチに30キログラム、右40センチに10キログラムです。質量が不明な重りは右25センチです。棒を回そうとする働きは、支点から遠いほど大きくなります。重力加速度はすべて共通なので、質量かける距離で比べます。左側は30かける35で1050です。右の10キログラム分は、10かける40で400です。右の残りは1050から400を引いて650です。それを25で割ると26キログラムになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "左右のモーメントの差を、未知の重りから支点までの距離で割ります。",
+      "say": "棒がつり合うときは、左右の質量と距離の積をそれぞれ足すと同じになります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20kg",
-      "error_span": "20kg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "36kg",
-      "error_span": "36kg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "42kg",
-      "error_span": "42kg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "58kg",
-      "error_span": "58kg",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -271,6 +271,35 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262110/text-q32-p22-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "天びんのつり合いからB点の質量を求める",
+      "rows": [
+        [
+          "左側",
+          "30 × 35 ＝ 1,050 kg·cm"
+        ],
+        [
+          "右側の既知分",
+          "10 × 40 ＝ 400 kg·cm"
+        ],
+        [
+          "B点の質量",
+          "(1,050 − 400) ÷ 25 ＝ 26 kg"
+        ]
+      ],
+      "caption": "支点までの距離を使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "左 30 kg・35 cm",
+        "右 B点 25 cm",
+        "右 C点 10 kg・40 cm",
+        "棒・ロープの質量は無視"
       ]
     }
   ]

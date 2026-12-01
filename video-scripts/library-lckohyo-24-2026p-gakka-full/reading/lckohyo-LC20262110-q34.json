@@ -188,7 +188,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、イーです。",
+      "say": "正解は4番。重心が中に移動するビー、重心が複数あるシー、重力線が底面を通ると倒れるイーが適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "重心は質量分布で決まり、支持範囲と重力作用線の位置で安定性を判断する。設問ではビー・シー・イーが不適切である。",
+      "say": "4番はビー、シー、イーです。重心は、物体全体の重さが集まると考える一点です。ビーでは置き直すと物体の外にあった重心が中に移るとしていますが、物体に対する重心の位置は同じです。シーは重心がいくつもあるとしますが、形が複雑でも同じ物体の重心は一点です。イーは重心の真下が底面の範囲にあるのに倒れるとしています。真下が支えの内側なら元に戻る向きに力が働きます。エーの重心が高い状態や、ディーの底面が小さい状態では倒れやすくなります。",
       "transform_codes": [
         "label",
         "format"
@@ -209,7 +209,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビーは置き方だけで物体に対する重心位置が変わる点、シーは重心が複数あるとする点、イーは作用線が底面内を通るのに倒れるとする点が誤りです。",
+      "say": "重心の真下が支えの範囲に入るかを考えると、倒れるか元に戻るかを判断できます。",
       "transform_codes": [
         "label",
         "format"
@@ -222,7 +222,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -230,7 +230,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -238,7 +238,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -254,7 +254,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -299,6 +299,28 @@
       "literal": "D",
       "meaning": "変数・略語・ラベル",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "重心と安定性",
+      "rows": [
+        [
+          "物体に対する重心",
+          "向きを変えても位置は同じ、1点"
+        ],
+        [
+          "重心が高い・底面が狭い",
+          "傾けたときに倒れやすい"
+        ],
+        [
+          "重心の真下が底面の内側",
+          "元に戻る向きに働く"
+        ]
+      ],
+      "caption": "重力の線と支えの位置を比べる"
     }
   ]
 }

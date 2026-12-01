@@ -186,7 +186,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビー、シー、ディーです。",
+      "say": "正解は4番。みぞ車のビー、開始後に点検するシー、離席の例外を設けるディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "みぞ車は適切な取付具で船のフレームに取り付けることができる。点検は開始前に行い、荷をつったまま位置を離れない。ビーの一律の取付禁止、シーの開始後の点検、ディーの停止・制動による離席の例外がそれぞれ誤りです。",
+      "say": "4番はビー、シー、ディーです。ビーのみぞ車は、溝にロープを通す滑車です。船の骨組みに取付具で確実に固定するよう求められ、一律に禁止されるのではありません。シーでは装置が正しく動くかを作業の開始後に点検しますが、使う前に確認します。ディーでは、荷をつったままでもブレーキをかければ離れてよいとしていますが、その例外はありません。エーのとおりハッチから荷を上げる前には、荷を真下まで移します。",
       "transform_codes": [
         "label",
         "format"
@@ -207,7 +207,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "三つを含む組合せを選び、エーの荷を移す手順と区別します。",
+      "say": "みぞ車は確実に固定し、装置は開始前に点検し、荷をつったまま操作位置を離れません。",
       "transform_codes": [
         "label",
         "format"
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ，Ｃ",
-      "error_span": "Ｂ，Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ，Ｄ",
-      "error_span": "Ｃ，Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -296,8 +296,30 @@
   ],
   "evidence": [
     {
-      "claim": "みぞ車は適切な取付具で船のフレームに取り付けることができる。 点検は開始前に行い、荷をつったまま位置を離れない。 Ｂの一律の取付禁止、Ｃの開始後の点検、Ｄの停止・制動による離席の例外がそれぞれ誤りです。",
+      "claim": "労働安全衛生規則第459条、第460条、第465条、第468条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "揚貨装置を使う前と作業中",
+      "rows": [
+        [
+          "みぞ車",
+          "取付具で船の骨組みに確実に固定"
+        ],
+        [
+          "作動点検",
+          "作業開始前に実施"
+        ],
+        [
+          "作業中",
+          "荷をつったまま作業位置を離れない"
+        ]
+      ],
+      "caption": "準備と荷を扱う間の規定を分けて覚える"
     }
   ]
 }

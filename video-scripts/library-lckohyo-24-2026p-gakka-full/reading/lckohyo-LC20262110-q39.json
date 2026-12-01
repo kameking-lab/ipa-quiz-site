@@ -151,7 +151,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6ニュートン毎平方ミリメートルです。",
+      "say": "正解は3番。丸棒に生じる引張応力は、1平方ミリメートル当たり約6ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直径20ミリメートルの断面積は約314平方ミリメートル。荷重200掛ける9.8イコール1960ニュートンを割ると約6.24ニュートン毎平方ミリメートルとなる。荷重は質量200キログラムに9.8を掛けてエヌに直します。",
+      "say": "3番の値を求めます。条件は棒の直径が2センチメートル、荷が200キログラム、重力加速度が毎秒毎秒9点8メートルです。引張応力は、断面の広さ当たりにかかる引張りの力です。面積の単位を平方ミリメートルにするため、まず直径を20ミリメートルに直し、半径を10ミリメートルとします。円の面積は円周率に10の二乗をかけて約314です。次に荷の質量に9点8をかけて1960ニュートンです。それを314で割ると約6点24ニュートン毎平方ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -173,7 +173,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "断面積は半径10ミリメートルの円の面積を使い、得られた応力に最も近い6ニュートン毎平方ミリメートルを選びます。",
+      "say": "引張応力を求めるときは、荷の質量を力に直し、棒を直角に切った断面の面積で割ります。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２Ｎ/mm²",
-      "error_span": "２Ｎ/mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３Ｎ/mm²",
-      "error_span": "３Ｎ/mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "８Ｎ/mm²",
-      "error_span": "８Ｎ/mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -219,7 +219,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "９Ｎ/mm²",
-      "error_span": "９Ｎ/mm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -289,6 +289,36 @@
       "literal": "=",
       "meaning": "単位・演算・記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "丸棒の引張応力を求める",
+      "rows": [
+        [
+          "断面積",
+          "π × 10² ≒ 314 mm²"
+        ],
+        [
+          "荷が引く力",
+          "200 × 9.8 ＝ 1,960 N"
+        ],
+        [
+          "引張応力",
+          "1,960 ÷ 314 ≒ 6.24 N/mm²"
+        ]
+      ],
+      "caption": "選択肢では6 N/mm²が最も近い",
+      "progressive": true,
+      "pinned_numbers": [
+        "直径 2 cm＝20 mm",
+        "半径 10 mm",
+        "荷 200 kg",
+        "重力加速度 9.8 m/s²",
+        "丸棒の質量は無視"
+      ]
     }
   ]
 }

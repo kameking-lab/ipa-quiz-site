@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。リンクの断面の直径の減少が、製造されたときの当該直径の10パーセントの鎖です。",
+      "say": "正解は2番。鎖のリンクの直径が、製造時よりちょうど10パーセント減少したものです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "鎖のリンク径の減少による禁止は10パーセントを超える場合である。10パーセントちょうどはこの基準では禁止されない。",
+      "say": "2番のリンクは鎖を作る一つ一つの輪です。輪の断面の直径が製造時より10パーセントを超えて減ると使用禁止です。10パーセントちょうどは、この項目の禁止条件に入りません。3番の鎖全体の伸びは5パーセントを超えると禁止なので、6パーセントは使えません。1番のロープの安全係数は6以上必要です。4番の素線切れは10パーセント以上で禁止、5番のロープ径の減少は7パーセントを超えると禁止です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設問は使用禁止に該当しないものを選びます。",
+      "say": "鎖の輪の直径は10パーセント超、ロープの素線切れは10パーセント以上と、境目の扱いが異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "使用する際の安全係数が５となるワイヤロープ",
-      "error_span": "使用する際の安全係数が５となるワイヤロープ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "伸びが、当該鎖が製造されたときの長さの６％の鎖",
-      "error_span": "伸びが、当該鎖が製造されたときの長さの６％の鎖",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ワイヤロープ１よりの間において素線(フィラ線を除く。以下同じ。)の数の10％の素線が切断したワイヤロープ",
-      "error_span": "ワイヤロープ１よりの間において素線(フィラ線を除く。以下同じ。)の数の10％の素線が切断したワイヤロープ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "直径の減少が公称径の８％のワイヤロープ",
-      "error_span": "直径の減少が公称径の８％のワイヤロープ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -224,8 +224,34 @@
   ],
   "evidence": [
     {
-      "claim": "鎖のリンク径の減少による禁止は10％を超える場合である。 10％ちょうどはこの基準では禁止されない。",
+      "claim": "労働安全衛生規則第469条、第471条、第472条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "玉掛用具の使用禁止基準",
+      "rows": [
+        [
+          "鎖のリンク径の減少",
+          "10%を超える"
+        ],
+        [
+          "鎖の伸び",
+          "5%を超える"
+        ],
+        [
+          "ロープの素線切れ",
+          "1よりで10%以上"
+        ],
+        [
+          "ロープ径の減少",
+          "公称径の7%を超える"
+        ]
+      ],
+      "caption": "「以上」は境目を含み、「超える」は含まない"
     }
   ]
 }

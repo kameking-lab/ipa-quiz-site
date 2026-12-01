@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ディーゼル機関は、燃焼室に送った高圧の燃料を電気火花によって着火、燃焼させて、ピストンを往復運動させるです。",
+      "say": "正解は1番。ディーゼル機関は電気火花で着火する、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーゼル機関は圧縮によって高温になった空気に燃料を噴射し自己着火させる。電気火花で点火しない。",
+      "say": "1番は、ディーゼル機関に火花で火を付けるとしています。ディーゼルでは空気を強く押し縮めて熱くし、そこへ燃料を入れます。熱で自然に火が付くので、火花で点火する方式とは異なります。2番は、動力の伝わり方を切り替えて動かす向きを変える話です。3番は負荷をかけたまま始動しにくいことです。4番の四工程式では吸入、圧縮、燃焼、排気の順に進み、5番の二工程式はピストンが一往復するごとに一回動力を出します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "電気火花で点火しない。",
+      "say": "ディーゼルは、圧縮で熱くなった空気に燃料を入れて着火させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,8 +150,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ディーゼル機関は、燃焼室に送った高圧の燃料を電気火花によって着火、燃焼させて、ピストンを往復運動させる",
-      "error_span": null,
+      "judgement_span": "電気火花によって着火",
+      "error_span": "電気火花によって着火",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -159,7 +159,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ガソリン機関及びディーゼル機関は、逆転運転が簡単にできないため、摩擦クラッチ及び歯車の切替えにより、起動、停止、正転及び逆転の作動を行う",
-      "error_span": "ガソリン機関及びディーゼル機関は、逆転運転が簡単にできないため、摩擦クラッチ及び歯車の切替えにより、起動、停止、正転及び逆転の作動を行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -167,7 +167,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ガソリン機関及びディーゼル機関は、始動回転力(トルク)が小さいため、負荷したままでは始動できない",
-      "error_span": "ガソリン機関及びディーゼル機関は、始動回転力(トルク)が小さいため、負荷したままでは始動できない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "４工程式機関は、吸入工程、圧縮工程、爆発工程及び排気工程の順序で作動する",
-      "error_span": "４工程式機関は、吸入工程、圧縮工程、爆発工程及び排気工程の順序で作動する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -183,9 +183,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "２工程式機関は、ピストンが１往復するごとに１回の動力を発生する",
-      "error_span": "２工程式機関は、ピストンが１往復するごとに１回の動力を発生する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "圧縮で高温になった空気に燃料が入り、自己着火する",
+      "error_span": "電気火花によって着火"
     }
   ]
 }

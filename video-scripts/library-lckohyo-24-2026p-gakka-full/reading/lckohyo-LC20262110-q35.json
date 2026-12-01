@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。10メートルです。",
+      "say": "正解は3番。荷が10秒間に移動する距離は、10メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "走行方向と横行方向は直角です。10秒間の移動距離は、走行方向に8メートル、横行方向に6メートルです。8の二乗と6の二乗を足すと100です。その平方根をとると10メートルです。",
+      "say": "3番の10メートルを求めます。条件は10秒間に走行方向へ8メートル、横行方向へ6メートルです。この二方向は直角です。荷は二つの移動を同時に行うので、直角三角形の斜めの辺が移動距離になります。8の二乗は64、6の二乗は36です。二つを足すと100になります。二乗して100になる正の数は10なので、移動距離は10メートルです。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -154,7 +154,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "直角三角形の斜辺を求める計算となり、同じ10秒間の移動距離を使って比較します。",
+      "say": "直角の二方向に同時に動くときは、二方向の距離の二乗を足し、平方根を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "６ｍ",
-      "error_span": "６ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "８ｍ",
-      "error_span": "８ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "12ｍ",
-      "error_span": "12ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "14ｍ",
-      "error_span": "14ｍ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -241,6 +241,34 @@
       "literal": "√",
       "meaning": "平方根",
       "reading": "平方根"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "走行と横行を合わせた移動距離",
+      "rows": [
+        [
+          "2方向",
+          "走行8 mと横行6 mは直角"
+        ],
+        [
+          "距離の二乗",
+          "8² ＋ 6² ＝ 100 m²"
+        ],
+        [
+          "移動距離",
+          "√100 ＝ 10 m"
+        ]
+      ],
+      "caption": "直角三角形の斜めの辺を求める",
+      "progressive": true,
+      "pinned_numbers": [
+        "時間 10 s",
+        "走行 8 m",
+        "横行 6 m"
+      ]
     }
   ]
 }

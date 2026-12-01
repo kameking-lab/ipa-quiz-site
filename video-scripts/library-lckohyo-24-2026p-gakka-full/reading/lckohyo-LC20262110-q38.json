@@ -163,7 +163,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。最も大きい順の1番目は、ディー。2番目は、エー。3番目は、ビー。4番目は、シーです。",
+      "say": "正解は5番。ロープ1本の張力の大きい順は、ディー、エー、ビー、シーです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二本の張力の鉛直成分を足すと荷重に等しくなります。一本分は荷重を、つり角度の半分のコサインと2の積で割ります。重力加速度は共通ですから、同じ方法で質量を割った値を比べます。エーは約466、ビーは約433、シーは約424、ディーは500です。",
+      "say": "5番の順を確かめます。条件は二本のロープの張力が同じで、エーは900キログラムで30度、ビーは750キログラムで60度です。シーは600キログラムで90度、ディーは500キログラムで120度です。どの場合も、上向きの力の合計が荷の重さとつり合います。一本分の上向きの成分は、張力に角度の半分のコサインをかけたものです。重力加速度が共通なので、質量を、コサインと2をかけた値で割って比べます。エーは約466、ビーは約433、シーは約424、ディーは500です。ディーは荷が一番軽くてもロープの角度が大きく、最も強い張力が必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "つり角度が大きいほど、同じ荷重でもロープ一本当たりの張力は大きくなります。",
+      "say": "つり角度が大きいほど、張力のうち上向きに荷を支える割合が小さくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ Ｂ Ｃ Ｄ",
-      "error_span": "Ａ Ｂ Ｃ Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ Ｄ Ｂ Ｃ",
-      "error_span": "Ａ Ｄ Ｂ Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ Ａ Ｄ Ｃ",
-      "error_span": "Ｂ Ａ Ｄ Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ Ｂ Ａ Ｄ",
-      "error_span": "Ｃ Ｂ Ａ Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -278,6 +278,40 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262110/text-q38-p25-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "ロープ1本の張力を比べる",
+      "rows": [
+        [
+          "A",
+          "900 ÷ (2 × cos 15°) ≒ 466 kg"
+        ],
+        [
+          "B",
+          "750 ÷ (2 × cos 30°) ≒ 433 kg"
+        ],
+        [
+          "C",
+          "600 ÷ (2 × cos 45°) ≒ 424 kg"
+        ],
+        [
+          "D",
+          "500 ÷ (2 × cos 60°) ＝ 500 kg"
+        ]
+      ],
+      "caption": "比較値は張力を重力加速度で割った値",
+      "progressive": true,
+      "pinned_numbers": [
+        "A 900 kg・30°",
+        "B 750 kg・60°",
+        "C 600 kg・90°",
+        "D 500 kg・120°",
+        "ロープ2本・左右同じ張力"
       ]
     }
   ]

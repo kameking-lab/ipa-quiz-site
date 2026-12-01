@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。玉掛け技能講習の修了で、制限荷重4.9トンの揚貨装置で行う1トンの荷の玉掛けの業務に就くことができる、という記述です。",
+      "say": "正解は4番。玉掛け技能講習を修了すると、制限荷重4点9トンの揚貨装置で玉掛けができます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "玉掛け技能講習の修了者は制限荷重1トン以上の揚貨装置の玉掛けを行える。運転資格とは別である。",
+      "say": "4番は、制限荷重4点9トンの装置で荷につり具を取り付ける玉掛けです。この場合、玉掛け技能講習の修了者は業務に就けます。基準にするのは荷そのものの重さではなく、機械の制限荷重です。1番と2番は、船の揚貨装置と岸壁のクレーンの運転免許を混同しています。3番は5トン以上の装置なので特別教育のみでは足りません。5番は、船の走行式橋形クレーン型式も揚貨装置として運転士免許の対象です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "運転資格とは別である。",
+      "say": "船の揚貨装置を運転する資格と、荷に器具を取り付ける玉掛けの資格は別々に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "限定なしのクレーン・デリック運転士免許で、制限荷重８ｔの揚貨装置の運転の業務に就くことができる",
-      "error_span": "限定なしのクレーン・デリック運転士免許で、制限荷重８ｔの揚貨装置の運転の業務に就くことができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "揚貨装置運転士免許で、岸壁に設けられたつり上げ荷重７ｔの荷役用クレーンの運転の業務に就くことができる",
-      "error_span": "揚貨装置運転士免許で、岸壁に設けられたつり上げ荷重７ｔの荷役用クレーンの運転の業務に就くことができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -178,14 +178,14 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "揚貨装置の運転の業務に係る特別教育の受講で、制限荷重5.9ｔの揚貨装置の運転の業務に就くことができる",
-      "error_span": "揚貨装置の運転の業務に係る特別教育の受講で、制限荷重5.9ｔの揚貨装置の運転の業務に就くことができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "玉掛け技能講習の修了で、制限荷重4.9ｔの揚貨装置で行う１ｔの荷の玉掛けの業務に就くことができる",
+      "judgement_span": "玉掛け技能講習の修了で、制限荷重4.9ｔの揚貨装置で行う１ｔの荷の玉掛けの業務に就くことができる。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -194,7 +194,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "揚貨装置運転士免許では、制限荷重20ｔの走行式橋形クレーン型式の揚貨装置の運転の業務に就くことができない",
-      "error_span": "揚貨装置運転士免許では、制限荷重20ｔの走行式橋形クレーン型式の揚貨装置の運転の業務に就くことができない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -208,8 +208,30 @@
   ],
   "evidence": [
     {
-      "claim": "玉掛け技能講習の修了者は制限荷重１ｔ以上の揚貨装置の玉掛けを行える。運転資格とは別である。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+      "claim": "労働安全衛生法施行令第20条及び労働安全衛生規則の特別教育。",
+      "source": "https://laws.e-gov.go.jp/law/347CO0000000318"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "揚貨装置の運転と玉掛け",
+      "rows": [
+        [
+          "揚貨装置の運転",
+          "制限荷重5 t以上は運転士免許"
+        ],
+        [
+          "揚貨装置の玉掛け",
+          "制限荷重1 t以上では玉掛け技能講習など"
+        ],
+        [
+          "法律上の基準",
+          "作業する機械の制限荷重"
+        ]
+      ],
+      "caption": "運転免許と玉掛けの資格を混同しない"
     }
   ]
 }

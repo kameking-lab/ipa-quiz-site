@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。制限荷重の定義のエーと、デリックブーム1本のシーが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "制限荷重は安全に負荷できる最大荷重であり、つり具質量を含む。制限角度未満で使うという説明は不適切である。エーは制限荷重につり具の質量を含めない点、シーは制限角度より小さい角度で使う点が誤りです。",
+      "say": "2番はエーとシーです。エーの制限荷重は、構造や材料に応じ、安全にかけられる最大の荷重です。シーでは、デリックブームを一本使った場合の最大の荷重を示します。ビーはフックなどつり具の重さを差し引くとしていますが、制限荷重は設備にかかる重さを考えるので、つり具の分も含みます。ディーは制限角度未満で使うとしていますが、腕を下げすぎないための制限角度は下限として扱います。",
       "transform_codes": [
         "label",
         "format"
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "荷重と角度という二つの条件をそれぞれ確認します。",
+      "say": "制限荷重は、荷とつり具を合わせて装置にかかる荷重の上限です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -224,7 +224,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -280,6 +280,28 @@
       "literal": "C",
       "meaning": "変数・略語・ラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "制限荷重と制限角度",
+      "rows": [
+        [
+          "制限荷重",
+          "安全に装置にかけられる最大荷重"
+        ],
+        [
+          "荷重に含むもの",
+          "貨物とつり具"
+        ],
+        [
+          "制限角度",
+          "デリックのブームを下げすぎないための下限"
+        ]
+      ],
+      "caption": "荷重の上限と角度の下限を区別"
     }
   ]
 }

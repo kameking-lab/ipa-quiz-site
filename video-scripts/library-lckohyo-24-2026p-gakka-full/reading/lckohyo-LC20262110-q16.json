@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。その日の作業を開始する前に行うです。",
+      "say": "正解は3番。スリングの状態を点検するのは、その日の作業を開始する前です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "スリングの状態はその日の作業を開始する前に点検する。作業開始後の確認では遅い。その日に使用する前に異常を確認することが要点です。",
+      "say": "3番のスリングとは、荷とフックをつなぐつり具です。前の日までに傷ができていることもあるので、仕事を始める前に調べます。異常があれば、そのまま使わず修理するか交換します。1番の1か月ごと、2番の7日ごとでは、その日に使う前の確認を満たしません。4番は終了後も義務としていますが、この条文の定めは開始前です。5番では荷役が始まってからになり、遅すぎます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "時期を、開始後、や、終了後、に置き換えた肢とは区別します。",
+      "say": "つり具は、その日につり上げる前に調べ、傷んでいるものは修理か交換をします。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "１か月をこえない期間ごとに１回、定期に行う",
-      "error_span": "１か月をこえない期間ごとに１回、定期に行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -161,14 +161,14 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "７日をこえない期間ごとに１回、定期に行う",
-      "error_span": "７日をこえない期間ごとに１回、定期に行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "その日の作業を開始する前に行う",
+      "judgement_span": "その日の作業を開始する前に行う。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -177,7 +177,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "その日の作業を開始する前及び終了した後に行う",
-      "error_span": "その日の作業を開始する前及び終了した後に行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -185,15 +185,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "当該船舶における荷役作業を開始した後、遅滞なく行う",
-      "error_span": "当該船舶における荷役作業を開始した後、遅滞なく行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "スリングの状態はその日の作業を開始する前に点検する。 作業開始後の確認では遅い。 その日に使用する前に異常を確認することが要点です。",
+      "claim": "労働安全衛生規則第476条。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "スリングの点検の順序",
+      "rows": [
+        [
+          "作業開始前",
+          "使うスリングを点検"
+        ],
+        [
+          "異常がある",
+          "速やかに補修または交換"
+        ],
+        [
+          "作業",
+          "状態を確かめたつり具を使う"
+        ]
+      ],
+      "caption": "点検時期はその日の作業の前"
     }
   ]
 }
