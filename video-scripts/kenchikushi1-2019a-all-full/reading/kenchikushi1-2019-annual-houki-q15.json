@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2019-annual-houki-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2019-1st-gakka3.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2019-1st-gokakukijun.pdf",
+    "law_reference_date": "2019-01-01"
+  },
+  "original": {
+    "prompt": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "第一種低層住居専用地域内において、「延べ面積 180 m2、地上 2 階建ての喫茶店兼用住宅(喫茶店の用途に供する部分の床面積 60 m2)」は、新築することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "田園住居地域内において、「延べ面積 300 m2、地上 2 階建ての、地域で生産された農産物を材料とする料理を提供する飲食店」は、新築することができる。「延べ面積 5,000 m2、平家建ての圧縮ガスの製造工場"
+      },
+      {
+        "label_official": "3",
+        "text": "準工業地域内において、 (内燃機関の燃料として自動車に充塡するための圧縮天然ガスに係るもの)」は、新築することができる。「延べ面積 10,000 m2、地上 3 階建ての展示場」"
+      },
+      {
+        "label_official": "4",
+        "text": "工業地域内において、 は、新築することができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。建築物の用途の制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の用途の制限に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、用途地域以外の地域、地区等の指定はなく、また、特定行政庁の許可等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第一種低層住居専用地域内において、延べ面積 180 平方メートル、地上 2 階建ての喫茶店兼用住宅、喫茶店の用途に供する部分の床面積 60 平方メートル、は、新築することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。田園住居地域内において、延べ面積 300 平方メートル、地上 2 階建ての、地域で生産された農産物を材料とする料理を提供する飲食店、は、新築することができる。延べ面積 5000 平方メートル、平家建ての圧縮ガスの製造工場。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。準工業地域内において、内燃機関の燃料として自動車に充塡するための圧縮天然ガスに係るもの、は、新築することができる。延べ面積 10000 平方メートル、地上 3 階建ての展示場。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工業地域内において、は、新築することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。第一種低層住居専用地域内において、延べ面積 180 平方メートル、地上 2 階建ての喫茶店兼用住宅、喫茶店の用途に供する部分の床面積 60 平方メートル、は、新築することができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、第一種低層住居専用地域内において、延べ面積 180 平方メートル、地上 2 階建ての喫茶店兼用住宅、喫茶店の用途に供する部分の床面積 60 平方メートル、は、新築することができる、という内容でした。用途地域ごとに建てられる用途を照合し、床面積などに条件が付く場合を確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "用途地域ごとに建てられる用途を照合し、床面積などに条件が付く場合を確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "第一種低層住居専用地域内において、「延べ面積 180 m2、地上 2 階建ての喫茶店兼用住宅(喫茶店の用途に供する部分の床面積 60 m2)」は、新築することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "田園住居地域内において、「延べ面積 300 m2、地上 2 階建ての、地域で生産された農産物を材料とする料理を提供する飲食店」は、新築することができる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "準工業地域内において、 (内燃機関の燃料として自動車に充塡するための圧縮天然ガスに係るもの)」は、新築することができる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工業地域内において、 は、新築することができる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.09"
+      ],
+      "kind": "compare",
+      "title": "建築物の用途の制限",
+      "rows": [
+        [
+          "1番",
+          "用途地域ごとに建てられる用途を照合し、床面積などに条件が付く場"
+        ]
+      ],
+      "caption": "建築物の用途の制限の要点",
+      "progressive": false
+    }
+  ]
+}
