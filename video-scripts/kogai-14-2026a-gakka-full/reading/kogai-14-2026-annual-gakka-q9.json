@@ -1,0 +1,270 @@
+{
+  "question_id": "kogai-14-2026-annual-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_14.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ダイオキシン類の物理的・化学的性質に関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2,3,7,8-TeCDD は，常温で無色の結晶である。"
+      },
+      {
+        "label_official": "2",
+        "text": "OCDF の融点は，OCDD の融点よりも低い。"
+      },
+      {
+        "label_official": "3",
+        "text": "TeCDDs の蒸気圧は，TeCDFs の蒸気圧よりも低い。"
+      },
+      {
+        "label_official": "4",
+        "text": "TeCDDs のヘンリー定数は，OCDD よりも大きい。"
+      },
+      {
+        "label_official": "5",
+        "text": "PCDDs，PCDFs では，置換塩素数とlog Kow の値には負の相関がある。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ダイオキシン類の物理的、化学的性質について、誤っている記述はどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問九。ダイオキシン類の物性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類の物理的、化学的性質に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、二、三、七、八、テトラシーディーディー、は、常温で無色の結晶である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、オクタシーディーエフ、の融点は、オクタシーディーディー、の融点よりも低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、テトラシーディーディーズ、の蒸気圧は、テトラシーディーエフズ、の蒸気圧よりも低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、テトラシーディーディーズ、のヘンリー定数は、オクタシーディーディー、よりも大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、ピーシーディーディーズ、ピーシーディーエフズ、では、置換塩素数とオクタノール水分配係数、ケー、オー、ダブリューの対数、の値には負の相関がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類の物理的、化学的性質について、誤っている記述はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。塩素の置換数とオクタノール水分配係数の対数には負の相関がある、という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "塩素置換数が多いほど疎水性が強くなり、一般にオクタノール水分配係数、ケー、オー、ダブリューの対数は大きくなる。負の相関ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オクタノール水分配係数は、水相と有機相への分かれやすさを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2,3,7,8-TeCDD は，常温で無色の結晶である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "OCDF の融点は，OCDD の融点よりも低い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "TeCDDs の蒸気圧は，TeCDFs の蒸気圧よりも低い。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "TeCDDs のヘンリー定数は，OCDD よりも大きい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "PCDDs，PCDFs では，置換塩素数とlog Kow の値には負の相関がある。",
+      "error_span": "PCDDs，PCDFs では，置換塩素数とlog Kow の値には負の相関がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "中点",
+      "reading": "、"
+    },
+    {
+      "literal": "TeCDD",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "テトラシーディーディー"
+    },
+    {
+      "literal": "2,3,7,8-",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "二、三、七、八、"
+    },
+    {
+      "literal": "OCDF",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "オクタシーディーエフ"
+    },
+    {
+      "literal": "OCDD",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "オクタシーディーディー"
+    },
+    {
+      "literal": "TeCDDs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "テトラシーディーディーズ"
+    },
+    {
+      "literal": "TeCDFs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "テトラシーディーエフズ"
+    },
+    {
+      "literal": "log Kow",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "オクタノール水分配係数、ケー、オー、ダブリューの対数"
+    },
+    {
+      "literal": "PCDDs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ピーシーディーディーズ"
+    },
+    {
+      "literal": "PCDFs",
+      "meaning": "原文の記号・式・書面参照",
+      "reading": "ピーシーディーエフズ"
+    }
+  ]
+}

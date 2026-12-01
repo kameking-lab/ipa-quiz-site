@@ -1,0 +1,228 @@
+{
+  "question_id": "kogai-14-2026-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_14.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ダイオキシン類対策特別措置法第17条に規定する実施の制限に関する記述中，下線を付した箇所のうち，誤っているものはどれか。\n\n特定施設の設置の届出をした者又は特定施設の構造等の変更の届出をした者は，その届出が受理された日から30日を経過した後でなければ，それぞれ，その届出に係る特定施設を設置し，又はその届出に係る特定施設の構造若しくは使用の方法若しくは発生ガス若しくは汚水若しくは廃液の処理の方法の変更をしてはならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30日"
+      },
+      {
+        "label_official": "2",
+        "text": "使用の方法"
+      },
+      {
+        "label_official": "3",
+        "text": "発生ガス"
+      },
+      {
+        "label_official": "4",
+        "text": "汚水"
+      },
+      {
+        "label_official": "5",
+        "text": "廃液の処理の方法"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ダイオキシン類対策特別措置法第十七条の実施の制限で、番号を付けた語句のうち誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問三。特定施設の実施制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類対策特別措置法第十七条に規定する実施の制限について、次の記述で番号を付けた箇所のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "特定施設の設置の届出をした者又は特定施設の構造等の変更の届出をした者は、その届出が受理された日から、一番の三十日を経過した後でなければ、それぞれ、その届出に係る特定施設を設置し、又はその届出に係る特定施設の構造若しくは、二番の使用の方法若しくは、三番の発生ガス若しくは、四番の汚水若しくは、五番の廃液の処理の方法の変更をしてはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、三十日。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、使用の方法。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、発生ガス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、汚水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番、廃液の処理の方法。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイオキシン類対策特別措置法第十七条の実施の制限で、番号を付けた語句のうち誤っているものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。三十日です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ダイオキシン類対策特別措置法第十七条では、届出が受理された日から原則として六十日を経過するまで、設置や構造などの変更をしてはなりません。三十日としたところが誤りです。使用の方法や、発生ガス、汚水、廃液の処理方法の変更も制限の対象です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実施制限の期間は届出を提出した日ではなく、受理された日を基準に数えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "30日",
+      "error_span": "30日",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "使用の方法",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "発生ガス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "汚水",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "廃液の処理の方法",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ダイオキシン類対策特別措置法第十七条では、届出が受理された日から原則として六十日を経過するまで、設置や構造などの変更をしてはなりません。三十日としたところが誤りです。使用の方法や、発生ガス、汚水、廃液の処理方法の変更も制限の対象です。",
+      "source": "https://laws.e-gov.go.jp/law/411AC0100000105"
+    }
+  ]
+}
