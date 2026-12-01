@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。九です。",
+      "say": "正解は三番。この反応の平衡定数は九です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "臭化水素一点二モルが生成するには、水素と臭素がそれぞれ〇点六モル反応します。十リットルなので、平衡時の濃度は臭化水素が〇点一二、水素と臭素がそれぞれ〇点〇四モル毎リットルです。平衡定数は〇点一二の二乗を、〇点〇四と〇点〇四の積で割った九です。",
+      "say": "三番の九を確かめます。条件は、水素と臭素が最初に一点ゼロモルずつ。十リットルの容器で、平衡時には臭化水素が一点二モルあります。式では反応物が一ずつ減ると生成物が二増えます。よって反応した水素と臭素は〇点六モルずつで、残りは〇点四モルずつです。十リットルで割ると、臭化水素は〇点一二、水素と臭素は〇点〇四ずつ。平衡定数は、生成物の濃度を二乗し、反応物の二つの濃度の積で割るので九です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平衡定数の式には、反応が止まって見える時点での各物質の濃度を入れます。",
+      "say": "平衡定数を求めるときは、反応前の量ではなく、平衡になった時点の濃度を式に入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -267,6 +267,34 @@
     {
       "claim": "公式の問題と判定に用いる条件",
       "source": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261804.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "平衡に達したときの濃度",
+      "caption": "反応式の係数が濃度を掛ける回数になる",
+      "pinned_numbers": [
+        "初めのH₂とBr₂ 各1.0 mol",
+        "平衡時のHBr 1.2 mol",
+        "容器 10 L"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "残るH₂とBr₂",
+          "1.0 − 1.2 ÷ 2 ＝ 各0.4 mol"
+        ],
+        [
+          "平衡時の濃度",
+          "HBr 0.12 mol/L、H₂とBr₂は各0.04 mol/L"
+        ],
+        [
+          "平衡定数",
+          "0.12² ÷ (0.04 × 0.04) ＝ 9"
+        ]
+      ]
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。エーはアセトン、ビーは片側に結合の線があるシーエイチオーです。",
+      "say": "正解は四番。アセトンにアルデヒド基を対応させた組合せが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アセトンはケトンです。カルボニル基の炭素には、両側で炭素が結合しています。四番のシーエイチオーはアルデヒド基で、カルボニル炭素に水素が直接結合します。",
+      "say": "四番は、アセトンにシーエイチオーを対応させた肢です。酸素と二重につながる炭素のまとまりをカルボニル基といいます。アセトンでは、その炭素の両側に別の炭素がつながります。これはケトンです。シーエイチオーのように水素が直接つながるのがアルデヒド基です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。アニリンの窒素には水素が二つ結合しており、アミノ基をもちます。",
+      "say": "一番は、アニリンとエヌエイチ二の組合せでした。アニリンでは、窒素に水素二個がついた部分がベンゼンの輪につながります。この部分をアミノ基といいます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。アセトニトリルのシーエヌは、炭素と窒素の三重結合をもつシアノ基です。",
+      "say": "二番は、アセトニトリルとシーエヌの組合せでした。炭素と窒素が三重結合したシアノ基があります。三番のトルエンでは、炭素に水素三個が付くメチル基が目印です。五番のジエチルエーテルでは、酸素一個が炭素を含む二つの部分をつなぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "カルボニル基の炭素に直接つながる原子で、ケトンとアルデヒドを区別します。",
+      "say": "酸素と二重につながる炭素の横に、水素が付くか、両側に炭素が付くかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,26 +199,26 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "トルエン -CH₃",
+      "judgement_span": "-CH₃",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "アセトン -CHO",
-      "error_span": "アセトン -CHO",
+      "judgement_span": "-CHO",
+      "error_span": "-CHO",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ジエチルエーテル -O-",
+      "judgement_span": "-O-",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     }
   ],
   "symbols": [
@@ -281,6 +281,24 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://internal.fdma.go.jp/kiken-info/material/m_01408.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ケトンとアルデヒドを見分ける",
+      "caption": "カルボニル炭素に直接つながる原子を見る",
+      "rows": [
+        [
+          "アセトン",
+          "カルボニル炭素の両側に炭素"
+        ],
+        [
+          "アルデヒド基",
+          "カルボニル炭素に水素が直接結合"
+        ]
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「測定試料は、一般に粒径がゼロ点一ミリメートルから一ミリメートルの粉末が適当である」です。",
+      "say": "正解は四番。粒径が〇点一ミリメートルから一ミリメートルの粉末を一般的に適当とした説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "粉末法では、十分に細かい粒を用いて結晶がいろいろな向きを取れるようにします。〇点一ミリメートルから一ミリメートルという粒は、一般的な粉末回折用の試料としては粗すぎます。",
+      "say": "四番は、〇点一から一ミリメートルの粒が適当という文でした。結晶は、原子などが規則正しく並んだ固体です。粗い粒が少しあるだけでは、結晶の向きが偏りやすくなります。もっと細かな粉にすると、多くの結晶がさまざまな向きを取り、特徴的な回折線を得やすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。同じ物質の条件で回折線の強度を比べると、含まれる量を評価できます。",
+      "say": "二番は、回折線の強度から量を調べるという文でした。同じ条件で比べれば、その物質が多いほど、特徴となる回折線が強く出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。回折角の組合せから、どの結晶構造の物質かを同定できます。",
+      "say": "三番は、回折角から物質を特定するという文でした。原子が並ぶ間隔が物質ごとに異なるため、エックス線が強く出る角度の組合せも異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "回折角は物質の同定、回折線の強度は定量の手掛かりになります。",
+      "say": "粉末のエックス線回折では結晶がさまざまな向きを取りやすくし、角度と強度から別々の情報を読み取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,8 +208,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "測定試料は、一般に粒径が0.1 mm ～1 mm の粉末が適当である。",
-      "error_span": "測定試料は、一般に粒径が0.1 mm ～1 mm の粉末が適当である。",
+      "judgement_span": "0.1 mm ～1 mm",
+      "error_span": "0.1 mm ～1 mm",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -280,6 +280,32 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://www.ishiwata.mhlw.go.jp/pdf/content/001099405.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "粉末X線回折で読む情報",
+      "caption": "角度と強度の役割を区別",
+      "rows": [
+        [
+          "粒の大きさ",
+          "細かくして結晶の向きの偏りを抑える"
+        ],
+        [
+          "回折線の強度",
+          "物質がどれだけあるか"
+        ],
+        [
+          "回折角",
+          "どの物質か"
+        ]
+      ]
     }
   ]
 }

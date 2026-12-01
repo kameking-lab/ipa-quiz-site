@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。「放射性核種の壊変速度は、温度が高いほど大きくなる」です。",
+      "say": "正解は三番。温度が高いほど放射性核種の壊変が速くなる、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "通常の温度変化では放射性核種の壊変速度は大きくなりません。壊変の速さは核種ごとの性質で決まります。半減期が十回経過したときの割合は、二分の一の十乗なので約〇点一パーセントです。",
+      "say": "三番は、温度が上がれば核種の壊変も速くなるという文でした。壊変とは、原子核が別の状態に変わることです。通常の温度変化では、原子核が変わる速さはほとんど変わりません。五番は、半減期が十回分過ぎると約〇点一パーセントという文です。半減期とは、放射能が半分になるまでの時間です。半分を十回繰り返すと千二十四分の一。百分率では約〇点一パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "放射能の減り方は核種の半減期と経過時間から求めます。",
+      "say": "室温付近の温度変化で放射能の減り方を判断せず、その核種の半減期と経過時間を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "放射性核種の壊変速度は、温度が高いほど大きくなる。",
-      "error_span": "放射性核種の壊変速度は、温度が高いほど大きくなる。",
+      "judgement_span": "温度が高いほど大きくなる",
+      "error_span": "温度が高いほど",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -194,9 +194,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "半減期の10倍の時間が経過すると、放射能は約0.1％まで減衰する。",
+      "judgement_span": "約0.1％まで減衰",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -240,6 +240,29 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://www.env.go.jp/chemi/rhm/current/01-02-07.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "半減期が10回分過ぎた放射能",
+      "caption": "毎回、残っている量の半分になる",
+      "pinned_numbers": [
+        "経過時間は半減期の10倍",
+        "半減期1回で1/2"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "残る割合",
+          "(1/2)¹⁰ ＝ 1/1,024"
+        ],
+        [
+          "百分率",
+          "約0.098% ≒ 0.1%"
+        ]
+      ]
     }
   ]
 }

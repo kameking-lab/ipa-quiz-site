@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「飽和蒸気圧が同じなら、異なる物質でも濃度が等しくなる」です。",
+      "say": "正解は四番。飽和蒸気圧さえ同じなら、物質が違っても同じ濃度になる、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "飽和蒸気圧が同じでも、物質によって気体中の拡散係数が違うことがあります。拡散の速さと、希釈した後の濃度はその係数にも左右されるので、四番は誤りです。",
+      "say": "四番は、飽和蒸気圧が同じなら濃度も同じという文でした。飽和蒸気圧は、液体と蒸気がつり合うときの蒸気の圧力です。拡散係数は、粒子の広がりやすさを表します。同じ蒸気圧でも拡散係数が違えば、広がる量が異なるため、出口での濃度も同じとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "拡散セルで得られる濃度には、飽和蒸気圧と拡散係数の両方が関わります。",
+      "say": "拡散セルの濃度は、液体から出る蒸気の量の目安と、蒸気の広がりやすさの両方で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "飽和蒸気圧が同じなら、異なる物質でも濃度が等しくなる。",
-      "error_span": "飽和蒸気圧が同じなら、異なる物質でも濃度が等しくなる。",
+      "judgement_span": "飽和蒸気圧が同じなら、異なる物質でも濃度が等しくなる",
+      "error_span": "濃度が等しくなる",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,6 +242,24 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://jopss.jaea.go.jp/pdfdata/JAEA-Data-Code-2013-011.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "濃度に影響する2つの性質",
+      "caption": "飽和蒸気圧が同じでも濃度は等しいとは限らない",
+      "rows": [
+        [
+          "飽和蒸気圧",
+          "液体と蒸気がつり合うときの圧力"
+        ],
+        [
+          "拡散係数",
+          "蒸気の粒子が広がりやすいか"
+        ]
+      ]
     }
   ]
 }

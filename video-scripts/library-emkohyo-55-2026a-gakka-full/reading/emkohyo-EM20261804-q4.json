@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。五十七です。",
+      "say": "正解は四番。分子量は、選択肢では五十七が最も近い値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "九十七度を熱力学温度にすると約三百七十ケルビンです。圧力一点ゼロに容積一点二三を掛け、気体定数〇点〇八二と温度三百七十の積で割ると、約〇点〇四〇五モルです。質量二点三グラムをこれで割ると、モル質量の数値は約五十六点七です。",
+      "say": "四番の五十七を求めます。条件は、質量二点三グラム、容器は一点二三リットル。温度九十七度で、圧力一点ゼロ気圧です。まず絶対温度は約三百七十ケルビンです。気体の状態方程式では、圧力と体積の積を、気体定数と温度の積で割ると物質量が出ます。一点二三を、〇点〇八二掛ける三百七十で割り、約〇点〇四〇五モルです。二点三グラムをこの量で割ると、一モル当たり約五十六点七グラムです。その数値に近い分子量は五十七です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "気体の状態方程式で物質量を出し、質量を物質量で割ります。",
+      "say": "気体の圧力、体積、温度から何モルあるかを求め、試料の重さをその値で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "46",
-      "error_span": "46",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -265,6 +265,36 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://cger.nies.go.jp/cgernews/202209/382001.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "気化した試料の分子量",
+      "caption": "温度の計算にはケルビンを使う",
+      "pinned_numbers": [
+        "質量 2.3 g",
+        "体積 1.23 L",
+        "圧力 1.0 atm",
+        "温度 97 °C",
+        "気体定数 0.082 atm·L/(K·mol)"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "温度",
+          "97 ＋ 273.15 ≒ 370 K"
+        ],
+        [
+          "物質量",
+          "1.0 × 1.23 ÷ (0.082 × 370) ≒ 0.0405 mol"
+        ],
+        [
+          "モル質量",
+          "2.3 ÷ 0.0405 ≒ 56.7 g/mol"
+        ]
+      ]
     }
   ]
 }

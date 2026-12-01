@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。空欄イは偏差の二乗の合計をエヌで割り、空欄ロは同じ合計をエヌ引く一で割る式です。",
+      "say": "正解は五番。分散はエヌで割り、不偏分散はエヌから一を引いた数で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "どちらも、各分析値と平均値との差を二乗し、最初からエヌ番目まで足します。分散はこの合計を分析回数エヌで割り、不偏分散は平均値の推定で自由度を一つ使うためエヌ引く一で割ります。",
+      "say": "五番の式は、エヌ個すべての値について、平均との差を二乗してから足します。差をそのまま足すと、平均より上と下が打ち消し合います。測った値そのものの分散なら、個数のエヌで割ります。不偏分散は、測った値から集団全体のばらつきを見積もる値です。平均が決まると、最後の一つの差は、ほかの差の合計から決まります。ばらつきを過小に見積もらないよう、個数から一を引いて割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "二乗する対象、足し合わせる範囲、分母の三つを確認します。",
+      "say": "測った値の散らばりと、測っていない集団全体の散らばりを推定する場合では、割る数が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,8 +162,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "㋑：Σ(i＝1〜n)（xᵢ−x̄）²／（n−1）\n㋺：Σ(i＝1〜n−1)（xᵢ−x̄）²／n",
-      "error_span": "㋑：Σ(i＝1〜n)（xᵢ−x̄）²／（n−1）\n㋺：Σ(i＝1〜n−1)（xᵢ−x̄）²／n",
+      "judgement_span": "（n−1）",
+      "error_span": "（n−1）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -186,8 +186,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "㋑：Σ(i＝1〜n)（xᵢ−x̄）²／n\n㋺：Σ(i＝1〜n)（xᵢ−x̄）／（n−1）",
-      "error_span": "㋑：Σ(i＝1〜n)（xᵢ−x̄）²／n\n㋺：Σ(i＝1〜n)（xᵢ−x̄）／（n−1）",
+      "judgement_span": "Σ(i＝1〜n)（xᵢ−x̄）／（n−1）",
+      "error_span": "Σ(i＝1〜n)（xᵢ−x̄）／（n−1）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -292,6 +292,33 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://unit.aist.go.jp/riem/ds-rg/uncertainty/club/club13-1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "分散と不偏分散の式",
+      "caption": "二乗する対象と分母を確認",
+      "pinned_numbers": [
+        "分析回数 n回",
+        "平均との差 xᵢ − x̄"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "共通の分子",
+          "Σ(xᵢ − x̄)²、全n個を合計"
+        ],
+        [
+          "分散",
+          "合計 ÷ n"
+        ],
+        [
+          "不偏分散",
+          "合計 ÷ (n − 1)"
+        ]
+      ]
     }
   ]
 }

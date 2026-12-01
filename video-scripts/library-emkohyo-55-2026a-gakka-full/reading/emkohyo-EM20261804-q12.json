@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「エタンの完全燃焼に必要な酸素の物質量は、エタンの物質量の五倍である」です。",
+      "say": "正解は二番。エタンの完全燃焼に五倍の物質量の酸素が必要、という記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エタン一モルの完全燃焼で、二酸化炭素が二モル、水が三モル生じます。酸素原子は二酸化炭素に四モル、水に三モル、合計七モルです。酸素分子一つに原子が二つあるので、必要な酸素は三点五モルです。",
+      "say": "二番は、エタン一モルに酸素が五モル必要という文でした。エタン一つに炭素は二個、水素は六個です。完全燃焼では四番のように二酸化炭素が二つ、五番のように水が三つできます。入っている酸素原子は、それぞれ四つと三つで、合わせて七つです。酸素分子一つには酸素原子が二つあるので、必要量は五倍ではなく三点五倍です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。エチレン一モルの完全燃焼では、二酸化炭素と水が二モルずつでき、酸素が三モル必要です。",
+      "say": "一番は、エチレンの完全燃焼に酸素が三倍必要という文でした。エチレンは炭素二個、水素四個です。三番のように、二酸化炭素と水が二つずつでき、その酸素原子は計六つです。酸素分子は三つ必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "完全燃焼の酸素量は、できる二酸化炭素と水に含まれる酸素原子の数で求めます。",
+      "say": "完全燃焼の計算では、生成した二酸化炭素と水に含まれる酸素原子を合計し、酸素分子の数に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,33 +185,33 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "エタンの完全燃焼に必要な酸素の物質量は、エタンの物質量の５倍である。",
-      "error_span": "エタンの完全燃焼に必要な酸素の物質量は、エタンの物質量の５倍である。",
+      "judgement_span": "５倍",
+      "error_span": "５倍",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "エチレンの完全燃焼で生成する二酸化炭素と水の物質量は等しい。",
+      "judgement_span": "物質量は等しい",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "エタンの完全燃焼で生成する二酸化炭素の物質量は、エタンの物質量の２倍である。",
+      "judgement_span": "２倍",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "エタンの完全燃焼で生成する水の物質量は、エタンの物質量の３倍である。",
+      "judgement_span": "３倍",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -256,6 +256,40 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://koushien.jst.go.jp/koushien-Jr/pastexam/2017/files/2017_hikki_03.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "燃焼で必要な酸素分子を数える",
+      "caption": "酸素1分子には酸素原子が2個",
+      "pinned_numbers": [
+        "エタン C₂H₆ 1 mol",
+        "エチレン C₂H₄ 1 mol"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "エタンの生成物",
+          "CO₂ 2 mol、H₂O 3 mol"
+        ],
+        [
+          "エタンの酸素量",
+          "(4 ＋ 3) ÷ 2 ＝ 3.5 mol"
+        ],
+        [
+          "エチレンの生成物",
+          "CO₂ 2 mol、H₂O 2 mol"
+        ],
+        [
+          "エチレンの酸素量",
+          "(4 ＋ 2) ÷ 2 ＝ 3 mol"
+        ]
+      ]
     }
   ]
 }

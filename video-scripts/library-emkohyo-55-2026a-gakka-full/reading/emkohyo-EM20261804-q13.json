@@ -131,7 +131,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。「モル吸光係数の単位は、モルとセンチメートルの積をリットルで割った単位で表される」です。",
+      "say": "正解は五番。モル吸光係数の単位を、モル毎リットルにセンチメートルを掛けたものとした説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "吸光度は、モル吸光係数、濃度、光路長の積で、単位がありません。濃度がモル毎リットル、光路長がセンチメートルなら、係数はリットルをモルとセンチメートルの積で割った単位です。",
+      "say": "五番は、濃度の単位にセンチメートルを掛けた値を、モル吸光係数の単位としました。吸光度は、光がどれだけ弱まったかを表す単位のない値です。吸光度は、物質ごとの光の吸収しやすさに、濃度と光の通る長さを掛けます。濃度と長さを掛けるので、係数の単位はその逆です。リットルを、モルとセンチメートルの積で割った単位になります。四番では、私たちに見える溶液の色と、溶液が吸収する光の色が異なることを述べています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "吸光度の単位が消えるよう、係数の単位は濃度と長さの逆数で決まります。",
+      "say": "吸光度には単位がないので、モル吸光係数の単位は、濃度と光の通る長さの単位を打ち消します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,16 +187,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "吸光度の測定波長の光の色は、その試料溶液の色とは異なる。",
+      "judgement_span": "試料溶液の色とは異なる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "モル吸光係数の単位は、mol･L⁻¹･cm で表される。",
-      "error_span": "モル吸光係数の単位は、mol･L⁻¹･cm で表される。",
+      "judgement_span": "mol･L⁻¹･cm",
+      "error_span": "mol･L⁻¹･cm",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -249,6 +249,30 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://koushien.jst.go.jp/koushien/pastexam/2021/files/1-1.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "モル吸光係数の単位を決める",
+      "caption": "右辺の単位が打ち消し合うようにする",
+      "pinned_numbers": [
+        "濃度 mol/L",
+        "光路長 cm",
+        "吸光度は単位なし"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "関係",
+          "吸光度 ＝ 係数 × 濃度 × 光路長"
+        ],
+        [
+          "吸光係数の単位",
+          "1 ÷ [(mol/L) × cm] ＝ L/(mol·cm)"
+        ]
+      ]
     }
   ]
 }

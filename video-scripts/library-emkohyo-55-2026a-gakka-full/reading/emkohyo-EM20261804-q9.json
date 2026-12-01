@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。エーはメチルイソブチルケトン、ビーはキレート滴定です。",
+      "say": "正解は二番。メチルイソブチルケトンをキレート滴定の試薬に組み合わせたところが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "キレート滴定では、金属イオンと安定な錯体を作るキレート化剤を使い、金属指示薬などで終点を見ます。メチルイソブチルケトンは溶剤や抽出剤として使われる物質です。",
+      "say": "二番は、メチルイソブチルケトンとキレート滴定を組み合わせた肢でした。この物質は、成分を別の液へ移し分ける溶剤などに使います。キレート滴定では、金属イオンをつかむ試薬を少しずつ入れ、反応に必要だった量を測ります。五番の内標準は、測定の前に既知の量を加えて、試料の信号と比べる目印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "試料を抽出する溶剤と、金属イオンと反応する滴定試薬では役割が異なります。",
+      "say": "試料を別の液に移す溶剤と、金属イオンと反応する滴定用の試薬は、分析の中で役割が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,8 +169,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "メチルイソブチルケトン キレート滴定",
-      "error_span": "メチルイソブチルケトン キレート滴定",
+      "judgement_span": "キレート滴定",
+      "error_span": "キレート滴定",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -193,9 +193,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "重水素化トルエン-d₈ GC/MS 分析の内標準",
+      "judgement_span": "内標準",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     }
   ],
@@ -259,6 +259,28 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://www.mhlw.go.jp/content/000616847.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "分析で使う物質の役割",
+      "caption": "試薬の名前と働きを対応させる",
+      "rows": [
+        [
+          "溶剤",
+          "成分を別の液へ移し分ける"
+        ],
+        [
+          "キレート滴定の試薬",
+          "金属イオンをつかむ"
+        ],
+        [
+          "内標準",
+          "既知の量を加えて信号を比べる"
+        ]
+      ]
     }
   ]
 }

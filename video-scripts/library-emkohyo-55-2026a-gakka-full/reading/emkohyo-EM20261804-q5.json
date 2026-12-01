@@ -136,7 +136,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。二パーセントです。",
+      "say": "正解は二番。水酸化ナトリウムの質量パーセント濃度は二パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "溶液一リットルの質量は、密度一点ゼログラム毎立方センチメートルから千グラムです。水酸化ナトリウムの質量は〇点五モルに四十点ゼログラム毎モルを掛けて二十グラムです。二十を千で割って百を掛けると、二パーセントです。",
+      "say": "二番の二パーセントを確かめます。条件は、一リットル当たり〇点五モル。一モルは四十グラムで、溶液の密度は一立方センチメートル当たり一グラムです。一リットルを取ると、千立方センチメートルで、全体は千グラムです。入っている水酸化ナトリウムは〇点五モルなので、〇点五に四十を掛けて二十グラムです。二十を千で割り、百を掛ければ、二パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "質量パーセント濃度の分母は、溶質だけでなく溶液全体の質量です。",
+      "say": "モル濃度を質量パーセントに直すときは、同じ量の溶液について、溶けている物と全体の重さを比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.5％",
-      "error_span": "0.5％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5 ％",
-      "error_span": "5 ％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -261,6 +261,34 @@
     {
       "claim": "解説の判定に用いた資料",
       "source": "https://laws.e-gov.go.jp/data/MinisterialOrdinance/351M50010000035/629471_1/pict/351M50010000035_202512010000_002.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "質量パーセント濃度を求める",
+      "caption": "分母は水酸化ナトリウムを含む溶液全体",
+      "pinned_numbers": [
+        "モル濃度 0.5 mol/L",
+        "モル質量 40.0 g/mol",
+        "密度 1.0 g/cm³"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "溶液1 Lの質量",
+          "1,000 × 1.0 ＝ 1,000 g"
+        ],
+        [
+          "水酸化ナトリウムの質量",
+          "0.5 × 40.0 ＝ 20 g"
+        ],
+        [
+          "質量パーセント",
+          "20 ÷ 1,000 × 100 ＝ 2%"
+        ]
+      ]
     }
   ]
 }
