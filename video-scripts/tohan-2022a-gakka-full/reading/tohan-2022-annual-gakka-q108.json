@@ -1,0 +1,286 @@
+{
+  "question_id": "tohan-2022-annual-gakka-q108",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r04mondaipm#page=27",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r4kaitou"
+  },
+  "original": {
+    "prompt": "次の医薬品成分等のうち、一般用医薬品の添付文書等において、「してはいけないこと」の項目中に、「大量に使用(服用)しないこと」と記載することとされている成分等はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イブプロフェン"
+      },
+      {
+        "label_official": "2",
+        "text": "ジプロフィリン"
+      },
+      {
+        "label_official": "3",
+        "text": "トラネキサム酸"
+      },
+      {
+        "label_official": "4",
+        "text": "センナ"
+      },
+      {
+        "label_official": "5",
+        "text": "カフェイン"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "医薬品成分等について、当てはまるものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q108.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問108。医薬品成分等。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q108.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の医薬品成分等のうち、一般用医薬品の添付文書等において、「してはいけないこと」の項目中に、「大量に使用、服用、しないこと」と記載することとされている成分等はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q108.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イブプロフェン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q108.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ジプロフィリン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q108.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。トラネキサム酸。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q108.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。センナ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q108.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。カフェイン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q108.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医薬品成分等について、当てはまるものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q108.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「センナ」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q108.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「センナ」という内容でした。センナはしゃげ成分で、大量使用を避ける旨が添付文書の注意に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q108.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「イブプロフェン」という内容でした。イブプロフェンでは年齢や服用前後の飲酒など、設問と異なる注意事項を確認する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q108.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ジプロフィリン」という内容でした。気管支拡張成分であり、設問の記載対象として選ぶのはしゃげ成分のセンナである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q108.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「トラネキサム酸」という内容でした。トラネキサム酸では血栓症に関する注意などを確認する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q108.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「カフェイン」という内容でした。カフェインは他の含有製品との重複に注意を要するが、この設問の注意はセンナに対応する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q108.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "センナはしゃげ成分で、大量使用を避ける旨が添付文書の注意に含まれる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イブプロフェン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q108.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ジプロフィリン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q108.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "トラネキサム酸",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q108.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "センナ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q108.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "カフェイン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q108.14"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "医薬品成分等の判断根拠",
+      "source": "https://www.mhlw.go.jp/content/001087176.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q108.10"
+      ],
+      "kind": "compare",
+      "title": "医薬品成分等",
+      "rows": [
+        [
+          "判断の手掛かり",
+          "センナは瀉下成分で、大量使用を避ける旨が添付文書の注意に含まれる"
+        ],
+        [
+          "当てはまる項目",
+          "センナ"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
