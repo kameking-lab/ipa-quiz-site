@@ -171,7 +171,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。6570円です。",
+      "say": "正解は4番。条件に合う6か月の給与から計算すると、基本手当の日額は6,570円です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -180,10 +180,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は6,086円です。57歳で、賃金支払の基礎日数が11日以上の直近6か月を用います。7月は0日、8月は10日なので飛ばします。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は6,286円です。基本給だけでなく、歩合、時間外、通勤の手当も足します。対象の6か月の合計は235万1,000円です。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は6,513円です。合計を180日で割り、端数を切り捨てた賃金日額は1万3,061円です。この金額は5,340円以上、1万3,140円以下の式に入れます。"
+    },
+    {
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "賃金支払基礎日数が11日以上の直近6ヵ月は、9月、6月、5月、4月、3月、2月です。7月と8月は日数が足りません。該当月の手当込み賃金を合計した2351000円を180で割り、円未満を切り捨てると賃金日額は13061円です。この数値は5340円以上13140円以下の区分に入ります。指定の式へ代入して円未満を切り捨てると6570円です。",
+      "say": "4番は6,570円です。賃金日額は1万3,061円です。これに0.8を掛けた額から、給付の割合を調整する分を引きます。表の式に当てはめ、円未満を切り捨てます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -194,7 +224,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最初に計算対象の月を選び、賃金日額を出してから日額の式を選びます。",
+      "say": "対象の月を選び、賃金日額を求め、その金額と年齢に合う給付の式を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +237,24 @@
       "verdict": "incorrect",
       "judgement_span": "6,086円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6,286円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6,513円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -280,5 +310,53 @@
       "claim": "賃金支払基礎日数が11日以上の直近6ヵ月は、9月、6月、5月、4月、3月、2月です",
       "source": "https://www.hellowork.mhlw.go.jp/insurance/insurance_basicbenefit.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "雇用保険の基本手当の日額",
+      "rows": [
+        [
+          "対象の月",
+          "2・3・4・5・6・9月"
+        ],
+        [
+          "賃金日額",
+          "2,351,000円÷180日、13,061円"
+        ],
+        [
+          "年齢と金額の区分",
+          "45〜59歳、5,340円〜13,140円"
+        ],
+        [
+          "基本手当",
+          "0.8w−0.3×(w−5,340)÷7,800×w、6,570円"
+        ]
+      ],
+      "caption": "それぞれ円未満は切り捨て",
+      "pinned_numbers": [
+        [
+          "年齢",
+          "57歳"
+        ],
+        [
+          "月の基準",
+          "賃金支払の基礎日数11日以上"
+        ],
+        [
+          "6か月の賃金",
+          "2,351,000円"
+        ],
+        [
+          "分母",
+          "180日"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q18-material.webp"
   ]
 }

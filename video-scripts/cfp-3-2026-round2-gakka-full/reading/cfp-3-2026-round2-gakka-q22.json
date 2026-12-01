@@ -171,7 +171,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。58950円です。",
+      "say": "正解は4番。四つの本人負担を足すと5万8,950円です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -180,10 +180,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は5万5,872円です。44歳なので、40歳から64歳の介護保険第2号に当たります。健康保険料の表で、これに該当しない場合の1万8,715円を選ぶと少なく出ます。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は5万8,513円です。正しい合計との差437円は、子ども・子育て支援金です。この設問では、健康保険料などに含めて足します。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は5万8,900円です。雇用保険料は、標準報酬の38万円でなく、実際の賃金39万円に千分の5を掛けます。その違いが50円です。"
+    },
+    {
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "44歳は介護保険の第2号被保険者に当たるので、健康保険料は21793円です。子ども、子育て支援金437円と厚生年金保険料34770円を足します。雇用保険料は賃金総支給額390000円に1000分の5を掛けて1950円です。四つを合計すると58950円です。",
+      "say": "4番は5万8,950円です。健康保険料2万1,793円、子育て支援金437円、厚生年金3万4,770円です。賃金39万円の千分の5である1,950円を足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -194,7 +224,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "雇用保険料は賃金総支給額、健康保険料などは標準報酬月額を基にします。",
+      "say": "年齢で介護保険を含む欄を選び、雇用保険は実際の賃金に率を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,24 +237,24 @@
       "verdict": "incorrect",
       "judgement_span": "55,872円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "58,513円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "58,900円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-13"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -290,5 +320,53 @@
       "claim": "44歳は介護保険の第2号被保険者に当たるので、健康保険料は21793円です",
       "source": "https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/002/"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "社会保険料などの本人負担",
+      "rows": [
+        [
+          "健康保険",
+          "介護保険第2号に該当、21,793円"
+        ],
+        [
+          "子ども・子育て支援金",
+          "437円"
+        ],
+        [
+          "厚生年金",
+          "34,770円"
+        ],
+        [
+          "雇用保険",
+          "390,000円×5/1,000、1,950円"
+        ]
+      ],
+      "caption": "4項目を足して58,950円",
+      "pinned_numbers": [
+        [
+          "年齢",
+          "44歳"
+        ],
+        [
+          "標準報酬月額",
+          "380,000円"
+        ],
+        [
+          "賃金総支給額",
+          "390,000円"
+        ],
+        [
+          "雇用保険の本人負担率",
+          "5/1,000"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q22-material.webp"
   ]
 }

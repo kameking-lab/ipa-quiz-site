@@ -140,20 +140,9 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。共同著作物の著作権は、原則として最初に死亡した著作者の死後70年を経過するまでの間存続するという選択肢です。",
+      "say": "正解は4番。一緒に作った作品では、原則として最後に亡くなった著作者の死後70年まで保護します。",
       "transform_codes": [
         "label",
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "reason-11",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "共同著作物では、原則として最後に死亡した著作者の死後70年まで著作権が存続します。最初に死亡した、とする肢4が不適切です。",
-      "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
@@ -163,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "私的使用のための複製について、一定の条件の下で許諾を要しないという記述は適切です。",
+      "say": "1番は、自分や家庭内で使うため、条件を満たして自分で作品を複製する場合です。私的使用のための複製という例外があり、いつも許可が必要なわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +162,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公表著作物を授業に必要な範囲で利用する場合の記述であり、この設問では適切です。",
+      "say": "2番は、大学の講師が授業に必要な分だけ複製し、出典を示して学生に配ります。授業に必要な限度で、著作者の利益を不当に害さないなどの条件を守れば認められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,17 +172,28 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "創作により自動的に権利が発生する無方式主義の説明です。",
+      "say": "3番は、作品を作ったとき、登録をしなくても権利が生まれるという説明です。日本ではこの方式を使い、無方式主義と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "3"
     },
     {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、最初に亡くなった人から70年数えるとしています。一緒に作った作品は、最後に亡くなった著作者の死後を起点にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "私的使用や授業利用には条件があり、著作権の発生自体には登録を要しません。",
+      "say": "共同著作物の保護期間は、何を起点に70年を数えるかが大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "個人的または家庭内の限られた範囲内での私的使用が目的であれば、一定の条件の下、著作権者の許諾なく使用者が著作物を複製することができる。",
+      "judgement_span": "個人的または家庭内の限られた範囲内",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -212,7 +212,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "大学の講師は、マネー雑誌など公表された著作物の一部を当該講師が行う授業に必要な範囲で複製し、出典を明示したうえで、学生に配付して授業の資料とすることができる。",
+      "judgement_span": "授業に必要な範囲で複製",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -220,16 +220,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "著作権の発生には「方式主義」と「無方式主義」があり、わが国の著作権法では著作物を創作した時点で自動的に著作権が発生する「無方式主義」を採用している。",
+      "judgement_span": "創作した時点で自動的に著作権",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "共同著作物の著作権は、原則として最初に死亡した著作者の死後70年を経過するまでの間存続する。",
-      "error_span": "共同著作物の著作権は、原則として最初に死亡した著作者の死後70年を経過するまでの間存続する。",
+      "judgement_span": "最初に死亡した著作者の死後70年",
+      "error_span": "最初に死亡した著作者の死後70年",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -289,6 +289,28 @@
     {
       "claim": "共同著作物の著作権の保護期間",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048#Mp-At_51"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "timeline",
+      "title": "共同著作物の著作権の期間",
+      "rows": [
+        [
+          "作品を創作",
+          "登録なしで著作権が生じる"
+        ],
+        [
+          "最後の著作者が死亡",
+          "保護期間の基準となる"
+        ],
+        [
+          "原則の終了",
+          "その著作者の死後70年"
+        ]
+      ],
+      "caption": "最後に死亡した著作者を基準にする"
     }
   ]
 }

@@ -116,19 +116,9 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。業務委託事業者がエスエヌエスでフリーランスを募集する際、当該業務委託事業者のウェブサイト上に必須情報を記載した募集要項がある場合は、そのユー アールエルリンクのみをエスエヌエスに載せて募集することができという選択肢です。",
+      "say": "正解は2番。SNSで募集するなら、リンク先だけでなく、募集広告そのものに必要な情報を書きます。",
       "transform_codes": [
         "label",
-        "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "募集広告に関するルールの下では、募集主の氏名や名称、住所、連絡先、業務内容、業務を行う場所、報酬を広告に表示します。",
-      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "2"
@@ -137,17 +127,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハラスメント相談に対応する体制など、必要な措置を講じる義務の説明です。",
+      "say": "1番は、仕事を頼む会社が嫌がらせの相談に応じる仕組みを作る説明です。フリーランスが安心して仕事をできるよう、会社には対策を取る義務があります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "1"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、サイトへのリンクさえ載せればよいとしています。募集する会社の名や連絡先、仕事の内容や報酬などを、募集広告を見た人が確認できるよう、広告にも表示します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設問の6ヵ月以上の継続的業務委託では、原則30日前の予告が必要です。",
+      "say": "3番は、契約をやめたり更新しなかったりする前の予告です。この設問では6か月以上頼む契約です。その場合は原則として、終了の少なくとも30日前までに予告します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "業種、職種を問わないフリーランスの労災特別加入に関する記述です。",
+      "say": "4番は、業種などにかかわらず、仕事中のけがなどに備える労災保険に特別加入できるという説明です。対象が業種や職種で狭く限定されているわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "募集要項へのリンクだけを掲載しても、広告自体に必要な情報を表示したことにはなりません。",
+      "say": "募集広告、仕事の環境、契約終了には、それぞれフリーランスを守る決まりがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "業務委託事業者は、フリーランスに対して業務を委託するに当たり、性的な言動、妊娠・出産に関する言動、取引上の優越的な関係を背景とした言動により就業環境を害することのないよう、フリーランスからの相談に応じて適切に対応する体制の整備等必要な措置を講じなければならない。",
+      "judgement_span": "相談に応じて適切に対応する体制",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -187,25 +187,25 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "業務委託事業者がSNSでフリーランスを募集する際、当該業務委託事業者のウェブサイト上に必須情報を記載した募集要項がある場合は、そのURLリンクのみをSNSに載せて募集することができ、SNSの募集広告自体に当該必須情報を記載する必要はない。",
-      "error_span": "業務委託事業者がSNSでフリーランスを募集する際、当該業務委託事業者のウェブサイト上に必須情報を記載した募集要項がある場合は、そのURLリンクのみをSNSに載せて募集することができ、SNSの募集広告自体に当該必須情報を記載する必要はない。",
+      "judgement_span": "そのURLリンクのみをSNSに載せ",
+      "error_span": "そのURLリンクのみをSNSに載せ",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "業務委託事業者は、フリーランスとの業務委託に係る契約を解除する場合または契約を更新しない場合、当該フリーランスに対し、原則として解除日または契約満了日の少なくとも30日前までにその旨を予告しなければならない。",
+      "judgement_span": "契約満了日の少なくとも30日前",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "フリーランスは、業種・職種を問わず、労働者災害補償保険に特別加入することができる。",
+      "judgement_span": "業種・職種を問わず",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -259,6 +259,28 @@
     {
       "claim": "募集広告に関するルールの下では、募集主の氏名や名称、住所、連絡先、業務内容、業務を行う場所、報酬を広告に表示します",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyoukintou/zaitaku/index_00002.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "table",
+      "title": "フリーランスを守る3つの場面",
+      "rows": [
+        [
+          "募集",
+          "募集主・業務・場所・報酬などを表示"
+        ],
+        [
+          "働いている間",
+          "ハラスメントの相談などに対応"
+        ],
+        [
+          "6か月以上の委託の終了",
+          "原則30日前までに予告"
+        ]
+      ],
+      "caption": "SNS募集の広告自体に必要な情報を記載"
     }
   ]
 }

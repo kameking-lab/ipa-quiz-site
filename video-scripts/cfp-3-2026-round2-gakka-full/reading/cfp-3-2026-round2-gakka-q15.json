@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。裁判外紛争解決手続、エー ディー アール、の結果の概要は、紛争解決委員会が必要と認める場合、あらかじめ当事者の意見を聴くことなく公表することができるという選択肢です。",
+      "say": "正解は1番。手続の結果を公表する場合は、前もって当事者の意見を聞きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "紛争解決委員会が手続結果の概要を公表するときは、あらかじめ当事者の意見を聴く必要があります。必要と認めれば意見を聴かずに公表できるとする肢1が不適切です。",
+      "say": "1番は、委員会が必要と考えれば、当事者に聞かずに結果の概要を公開できるとしています。公表を決める前に、当事者の意見を聞く必要があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "和解仲介、仲裁の手続は非公開で進めるため、適切です。",
+      "say": "2番は、話合いを助ける和解仲介も、判断を出す仲裁も公開しない説明です。手続自体は、当事者の事情などを扱うため非公開です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "仲裁判断に従うことを事前に合意する仲裁では、原則として判断への不服申立てはできません。",
+      "say": "3番は、仲裁委員の結論に納得できない場面です。合意して任せた仲裁の判断には、原則として不服を申し立てられません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "権利者の申出があり相当と認める場合、定められた義務の履行を勧告できます。",
+      "say": "4番は、和解などで決まったことが守られていない場合です。権利のある人から申し出があり、妥当なら、委員会が義務を果たすよう勧められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "非公開で行う手続と、終了後の結果概要の公表は区別します。",
+      "say": "手続は非公開で、結果の概要を公表するときは当事者の意見を聞きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,23 +177,23 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "裁判外紛争解決手続(ADR)の結果の概要は、紛争解決委員会が必要と認める場合、あらかじめ当事者の意見を聴くことなく公表することができる。",
-      "error_span": "裁判外紛争解決手続(ADR)の結果の概要は、紛争解決委員会が必要と認める場合、あらかじめ当事者の意見を聴くことなく公表することができる。",
+      "judgement_span": "当事者の意見を聴くことなく公表",
+      "error_span": "当事者の意見を聴くことなく公表",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "紛争解決委員会の和解仲介手続および仲裁手続は、非公開で行われる。",
+      "judgement_span": "仲裁手続は、非公開",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "紛争解決委員会の仲裁委員による仲裁判断に不服がある場合でも、原則として不服申立てを行うことはできない。",
+      "judgement_span": "原則として不服申立てを行うことはできない",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -201,7 +201,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "紛争解決委員会は、和解または仲裁判断で定められた義務について権利者の申出があり、相当と認めるときは、その義務を履行するよう義務者に勧告することができる。",
+      "judgement_span": "義務を履行するよう義務者に勧告",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -242,6 +242,24 @@
     {
       "claim": "紛争解決委員会が手続結果の概要を公表するときは、あらかじめ当事者の意見を聴く必要があります",
       "source": "https://www.kokusen.go.jp/hello/data/adr.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "compare",
+      "title": "裁判外での紛争解決",
+      "rows": [
+        [
+          "和解仲介・仲裁の手続",
+          "非公開"
+        ],
+        [
+          "結果の概要を公表",
+          "あらかじめ当事者の意見を聞く"
+        ]
+      ],
+      "caption": "手続自体と結果の公表を区別"
     }
   ]
 }

@@ -158,7 +158,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄ア260000円空欄イ11月空欄ウ300000円です。",
+      "say": "正解は4番。9月から26万円、続いて11月から30万円に改定されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,10 +167,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は9月から24万円、10月に改定としています。4月26万9,000円、5月26万6,000円、6月26万2,000円の平均は約26万6,000円です。表では26万円の等級です。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は11月の時期は合いますが、金額が違います。最初は26万円の等級です。次の随時改定は、固定給が変わった後の平均で30万円になります。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は両方の金額は合っています。基本給が変わった8月から、8月、9月、10月の三か月を使います。適用は四か月目なので11月からです。"
+    },
+    {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "定時決定の4月から6月は269000円、266000円、262000円です。平均265666円余りなので、9月から標準報酬月額は260000円です。4月の通勤手当増額のときは従前との差が1等級なので随時改定しません。8月から10月の平均は298666円余りで、標準報酬月額300000円に対応します。2等級の差があるので11月から改定します。",
+      "say": "4番は9月から26万円、11月から30万円です。4月に通勤手当が上がった時点の差は一等級なので随時改定しません。8月からは30万2,000円、29万8,000円、29万6,000円です。平均は約29万9,000円で、30万円の等級となり、差は二等級です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,7 +211,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "固定的な賃金が変わった月から3ヵ月を取り、従前の等級との差を確認します。",
+      "say": "毎年の定時決定と、固定給が変わったあとの随時改定を分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -193,26 +223,26 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "(ア)240,000円(イ)10月(ウ)280,000円",
-      "error_span": "(ア)240,000円(イ)10月(ウ)280,000円",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "judgement_span": "(ア)240,000円(イ)10月",
+      "error_span": "(ア)240,000円(イ)10月",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "(ア)240,000円(イ)11月(ウ)280,000円",
-      "error_span": "(ア)240,000円(イ)11月(ウ)280,000円",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "judgement_span": "(ア)240,000円(イ)11月",
+      "error_span": "(ア)240,000円(イ)11月",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "(ア)260,000円(イ)10月(ウ)300,000円",
-      "error_span": "(ア)260,000円(イ)10月(ウ)300,000円",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "judgement_span": "(ア)260,000円(イ)10月",
+      "error_span": "(ア)260,000円(イ)10月",
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -287,5 +317,49 @@
       "claim": "定時決定の4月から6月は269000円、266000円、262000円です",
       "source": "https://www.nenkin.go.jp/section/faq/kounen/hyoujunhoushu/20140602-02.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "標準報酬月額を決める2つの平均",
+      "rows": [
+        [
+          "4〜6月平均",
+          "約265,667円、26万円の等級"
+        ],
+        [
+          "4月の手当増",
+          "従前と1等級の差、随時改定なし"
+        ],
+        [
+          "8〜10月平均",
+          "約298,667円、30万円の等級"
+        ],
+        [
+          "8月の基本給増",
+          "2等級差、11月から改定"
+        ]
+      ],
+      "caption": "固定給が変わった後の改定は4か月目",
+      "pinned_numbers": [
+        [
+          "4〜6月の給与",
+          "269,000円・266,000円・262,000円"
+        ],
+        [
+          "8〜10月の給与",
+          "302,000円・298,000円・296,000円"
+        ],
+        [
+          "固定給の変更",
+          "8月"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q25-material.webp"
   ]
 }

@@ -129,19 +129,9 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。老齢給付金を受給する権利は、障害給付金の支給を受けた場合には消滅するという選択肢です。",
+      "say": "正解は2番。障害給付金を受け取ったという理由だけで、老齢給付金を受ける権利はなくなりません。",
       "transform_codes": [
         "label",
-        "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "reason-10",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "確定給付企業年金の老齢給付金の受給権は、障害給付金を受けたこと自体では消滅しません。",
-      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "2"
@@ -150,17 +140,27 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切。支給要件を満たしていて請求していない人は、規約に従って老齢給付金の繰下げを申し出ることができます。",
+      "say": "1番は、老齢給付金の条件を満たした人が、まだ請求していない場合です。規約に従って、受け始める時期を後ろにずらす申し出ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "1"
     },
     {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、障害給付を受けたら、老後の給付を受ける権利が消えるとしています。障害給付を受けたこと自体は、老齢給付の権利を失う理由にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。死亡時に事実上婚姻関係と同様の事情にあった人も、遺族給付金の配偶者の範囲に含まれます。",
+      "say": "3番は、結婚の届出はなくても、亡くなった時点で事実上夫婦だった人です。遺族給付を受けられる配偶者に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切。規約で定める退職等を支給事由とする場合でも、50歳未満の人に老齢給付金を支給することはできません。",
+      "say": "4番は、50歳未満の人にも老齢給付金を出せるよう規約で決める場合です。規約でも50歳未満へ支給できるとは定められません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "規約による給付の支給停止と受給権の消滅は別です。",
+      "say": "確定給付企業年金では、老齢、障害、遺族の給付について別々の条件を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "老齢給付金の支給要件を満たす人であって支給の請求をしていない人は、規約で定めるところにより、事業主等に老齢給付金の支給の繰下げの申出をすることができる。",
+      "judgement_span": "支給の繰下げの申出",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -200,15 +200,15 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "老齢給付金を受給する権利は、障害給付金の支給を受けた場合には消滅する。",
-      "error_span": "老齢給付金を受給する権利は、障害給付金の支給を受けた場合には消滅する。",
+      "judgement_span": "障害給付金の支給を受けた場合には消滅",
+      "error_span": "障害給付金の支給を受けた場合には消滅",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "遺族給付金を受けることができる遺族とされる配偶者には、給付対象者の死亡当時事実上婚姻関係と同様の事情にあった者を含む。",
+      "judgement_span": "事実上婚姻関係と同様の事情",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -216,7 +216,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "50歳未満の人に対して老齢給付金を支給することを規約に定めることはできない。",
+      "judgement_span": "50歳未満の人に対して",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -258,5 +258,6 @@
       "claim": "確定給付企業年金の老齢給付金の受給権は、障害給付金を受けたこと自体では消滅しません",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=85aa2504&dataType=0&pageNo=1"
     }
-  ]
+  ],
+  "visuals": []
 }

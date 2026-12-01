@@ -186,7 +186,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3150千円です。",
+      "say": "正解は4番。利益に、実際のお金の増減とのずれを反映すると3,150千円です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -195,10 +195,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は1,750千円です。税引前の利益は1,000千円です。費用に計上してもお金を払っていない減価償却300と、貸倒引当金の増加200を足します。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は1,950千円です。代金を後で受け取る権利が800千円減った分は、お金の流れにプラスです。在庫が400千円減った分も足します。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は2,150千円です。まだ仕入代金を払っていない額が500千円増えました。まだお金が出ていない分なので、これも足します。"
+    },
+    {
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "金額の単位は千円です。税引前利益1000に、減価償却300、貸倒引当金増加200を加えます。売上債権の減少800、棚卸資産の減少400、仕入債務の増加500を足し、受け取った利息と配当金50を加え、支払利息100を差し引くと3150千円です。",
+      "say": "4番は3,150千円です。利益1,000に、300、200、800、400、500を順に足すと3,200です。受け取った利息や配当50を足し、払った利息100を引きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -209,7 +239,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "現金を伴わない費用と、資産や負債の増減を利益に加減します。",
+      "say": "利益から出発し、お金が出入りしていない費用や、売掛金や在庫などの増減を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,24 +252,24 @@
       "verdict": "incorrect",
       "judgement_span": "1,750",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1,950",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2,150",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -295,5 +325,53 @@
       "claim": "金額の単位は千円です",
       "source": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_q.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "calc",
+      "title": "営業活動による資金の流れ",
+      "rows": [
+        [
+          "利益と現金が出ない費用",
+          "1,000＋300＋200、1,500千円"
+        ],
+        [
+          "運転資金の変化",
+          "800＋400＋500、1,700千円"
+        ],
+        [
+          "利息・配当",
+          "50−100、−50千円"
+        ],
+        [
+          "合計",
+          "3,150千円"
+        ]
+      ],
+      "caption": "単位はすべて千円",
+      "pinned_numbers": [
+        [
+          "税引前利益",
+          "1,000千円"
+        ],
+        [
+          "減価償却と引当金増加",
+          "300千円・200千円"
+        ],
+        [
+          "売上債権・在庫の減少と仕入債務の増加",
+          "800千円・400千円・500千円"
+        ],
+        [
+          "利息等の受取・支払",
+          "50千円・100千円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q47-material.webp"
   ]
 }

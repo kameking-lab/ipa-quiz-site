@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。明子さんは、エムビー社において雇用保険の被保険者となるという選択肢です。",
+      "say": "正解は4番。妻は週15時間の勤務なので、雇用保険の一般の被保険者になる週20時間以上の条件を満たしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,22 +163,10 @@
       "choice_label": "4"
     },
     {
-      "id": "reason-12",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "明子さんは週5時間掛ける3日イコール15時間で働くため、雇用保険の一般被保険者の週20時間以上という要件を満たしません。",
-      "transform_codes": [
-        "oral_syntax",
-        "formula",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切。週25時間勤務で、1年契約を更新する予定です。原問の特定適用事業所での勤務条件では、継続雇用後も厚生年金保険、協会けんぽの被保険者となります。",
+      "say": "1番は、夫が引き続き職場の年金と健康保険に入る説明です。一日5時間を週5日なので週25時間です。この会社で短時間勤務の加入要件を満たします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。雇用保険の被保険者期間は5年以上あり、60歳以後の賃金20万円は60歳時35万円の75パーセント未満です。高年齢雇用継続基本給付金の対象です。",
+      "say": "2番は、60歳を過ぎて給料が下がったときの給付です。長く雇用保険に入り、月35万円から20万円へと、60歳時の75パーセント未満に下がるので、設問では支給対象です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +188,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。翔太さんが第2号被保険者である間、明子さんは自ら厚生年金に加入する勤務時間に達せず、年収見込額108万円で生計維持要件も満たすため、第3号被保険者となります。",
+      "say": "3番は、妻が夫に生活を支えられる配偶者として、年金の第3号になる説明です。月9万円の年換算は108万円です。妻の週15時間勤務と収入は、この例の要件に合います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -208,10 +196,22 @@
       "choice_label": "3"
     },
     {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、妻も勤務先で雇用保険に入るとしています。5時間を週3日で、週15時間です。週20時間以上の条件に届きません。",
+      "transform_codes": [
+        "oral_syntax",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "夫の翔太さんは週25時間で、特定適用事業所の短時間労働者として社会保険に加入します。",
+      "say": "同じ短時間の働き方でも、労働時間と賃金を保険ごとの条件に当てはめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -223,7 +223,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "翔太さんは、継続雇用後はMA社において厚生年金保険および協会けんぽの被保険者となる。",
+      "judgement_span": "厚生年金保険および協会けんぽの被保険者",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -231,7 +231,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "翔太さんは、継続雇用後において高年齢雇用継続基本給付金の支給を受けることができる。",
+      "judgement_span": "高年齢雇用継続基本給付金",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -239,7 +239,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "明子さんは、翔太さんの継続雇用後において国民年金の第3号被保険者となる。",
+      "judgement_span": "国民年金の第3号被保険者",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
@@ -247,8 +247,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "明子さんは、MB社において雇用保険の被保険者となる。",
-      "error_span": "明子さんは、MB社において雇用保険の被保険者となる。",
+      "judgement_span": "明子さんは、MB社において雇用保険",
+      "error_span": "明子さんは、MB社において雇用保険",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -321,5 +321,53 @@
       "claim": "明子さんは週5時間×3日＝15時間で働くため、雇用保険の一般被保険者の週20時間以上という要件を満たしません",
       "source": "https://www.hellowork.mhlw.go.jp/insurance/insurance_guide.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "夫婦の勤務時間と賃金",
+      "rows": [
+        [
+          "夫の勤務時間",
+          "5時間×5日、25時間/週"
+        ],
+        [
+          "夫の賃金割合",
+          "20万円÷35万円、約57%"
+        ],
+        [
+          "妻の勤務時間",
+          "5時間×3日、15時間/週"
+        ],
+        [
+          "妻の年換算収入",
+          "9万円×12、108万円"
+        ]
+      ],
+      "caption": "妻は雇用保険の週20時間の要件を満たさない",
+      "pinned_numbers": [
+        [
+          "夫の給与",
+          "定年前35万円/月、継続後20万円/月"
+        ],
+        [
+          "夫の勤務",
+          "5時間/日、週5日"
+        ],
+        [
+          "妻の勤務",
+          "5時間/日、週3日"
+        ],
+        [
+          "妻の給与",
+          "9万円/月"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q26-material.webp"
   ]
 }

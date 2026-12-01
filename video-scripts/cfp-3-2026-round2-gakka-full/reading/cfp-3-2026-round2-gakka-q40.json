@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。合意分割における標準報酬総額の按分割合は、当事者双方の協議によって限度なく自由に定めることができるという選択肢です。",
+      "say": "正解は1番。離婚の年金分割で合意しても、割合は法律が定める範囲の中から選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "合意分割の按分割合には上限2分の1などの範囲があり、当事者が無制限に自由に決められるものではありません。",
+      "say": "1番は、分ける割合を二人でいくらでも自由に決められるとしています。標準報酬記録を分ける割合には上限があり、分けた後に受け取る側の割合は2分の1を超えません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。3号分割は2008年4月1日以後の対象期間に限られ、それ以前の婚姻期間の分割には合意分割を用います。",
+      "say": "2番は、3号分割が始まる前の婚姻期間です。その期間の分割は3号分割の対象外ですが、合意分割の対象になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。分割される側の障害厚生年金額の基礎となる期間は、3号分割の対象から除かれます。",
+      "say": "3番は、分ける側が障害厚生年金を受け、その額を計算した期間を分ける話です。その期間については3号分割できません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切。分割によるみなし被保険者期間は年金額の計算に反映しますが、加給年金の加入期間要件には算入しません。",
+      "say": "4番は、分割で加入していたものと扱う期間です。配偶者などに関わる加給年金の条件となる被保険者期間には、その期間は入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "合意分割の按分割合には上限2分の1などの範囲があり、当事者が無制限に自由に決められるものではありません。",
+      "say": "合意分割の割合、3号分割の対象時期、分割後の年金の条件を分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -182,15 +182,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "合意分割における標準報酬総額の按分割合は、当事者双方の協議によって限度なく自由に定めることができる。",
-      "error_span": "合意分割における標準報酬総額の按分割合は、当事者双方の協議によって限度なく自由に定めることができる。",
+      "judgement_span": "限度なく自由に定める",
+      "error_span": "限度なく自由に定める",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "2008年4月1日前の婚姻期間については、3号分割の対象とはならず、合意分割の対象となる。",
+      "judgement_span": "2008年4月1日前の婚姻期間",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -198,7 +198,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "分割される者が障害厚生年金の受給権者である場合は、当該障害厚生年金の額の計算の基礎となる期間を対象とした3号分割をすることはできない。",
+      "judgement_span": "障害厚生年金の額の計算の基礎",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -206,7 +206,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "老齢厚生年金に加給年金額を加算する要件である被保険者期間には、年金分割によって被保険者期間であったものとみなされた期間は算入しない。",
+      "judgement_span": "被保険者期間であったものとみなされた期間",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -246,5 +246,30 @@
       "claim": "合意分割の按分割合には上限2分の1などの範囲があり、当事者が無制限に自由に決められるものではありません",
       "source": "https://www.nenkin.go.jp/service/jukyu/seido/kyotsu/rikon/20140421-02.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "compare",
+      "title": "年金分割で確認する範囲",
+      "rows": [
+        [
+          "合意分割",
+          "按分割合の上限は1/2"
+        ],
+        [
+          "3号分割",
+          "2008年4月1日以後の所定期間"
+        ],
+        [
+          "加給年金の加入期間",
+          "分割で加入したとみなす期間は除く"
+        ]
+      ],
+      "caption": "合意しても按分割合に上限がある"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q8-shared-pension.webp"
   ]
 }

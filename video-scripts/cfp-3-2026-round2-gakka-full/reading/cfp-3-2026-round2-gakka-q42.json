@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イデコの障害給付金は、加入者等が所定の要件を満たし、所定の期間内において障害等級1級または2級の状態になった場合に受給することができるという選択肢です。",
+      "say": "正解は4番。イデコの加入者などが、定められた期間に一定の障害の状態になれば、障害給付金を受け取れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -125,20 +125,10 @@
       "choice_label": "4"
     },
     {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "イデコには、所定の障害状態に該当する加入者等が障害給付金を受け取れる仕組みがあります。",
-      "transform_codes": [
-        "oral_syntax"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "不適切。海外居住者でも、日本国籍があり国民年金に任意加入しているなどの条件を満たせば加入できます。",
+      "say": "1番は、海外で暮らしている人は一律に加入できないとしています。国民年金に任意加入している人など、要件に合えば海外居住でも加入できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "不適切。老齢給付金は原則60歳以後、75歳までに請求します。加入期間等で受給可能年齢が変わるため、全員が60歳から受け取れるわけでもありません。",
+      "say": "2番は、老齢給付金を受け始める年齢の上限を70歳としています。加入期間に応じて開始できる年齢が決まり、受給開始を選べる上限は75歳です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -159,17 +149,27 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "不適切。規約により、老齢給付金、障害給付金を年金と一時金の組合せで受け取る方法も認められています。",
+      "say": "3番は、分けて受ける年金と、一度に受ける一時金を組み合わせられないとしています。規約などの取扱いによって、両方を組み合わせられる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "3"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、決められた時期と条件のもとで、1級か2級などの障害の状態になった場合です。老後を待たず、障害給付の対象となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "老齢給付金の受給開始時期の上限は70歳ではなく75歳です。",
+      "say": "イデコは老齢給付だけでなく、所定の障害の状態で受け取れる給付もあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -181,31 +181,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "海外居住者は、iDeCoに加入することはできない。",
-      "error_span": "海外居住者は、iDeCoに加入することはできない。",
+      "judgement_span": "海外居住者は、iDeCoに加入することはできない",
+      "error_span": "海外居住者は、iDeCoに加入することはできない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "iDeCoの老齢給付金の受給開始時期は、60歳以上70歳以下で選択することができる。",
-      "error_span": "iDeCoの老齢給付金の受給開始時期は、60歳以上70歳以下で選択することができる。",
+      "judgement_span": "60歳以上70歳以下",
+      "error_span": "60歳以上70歳以下",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "iDeCoの老齢給付金および障害給付金は、規約に定めることにより、年金または一時金として受け取ることができるが、年金と一時金を組み合わせて受け取ることはできない。",
-      "error_span": "iDeCoの老齢給付金および障害給付金は、規約に定めることにより、年金または一時金として受け取ることができるが、年金と一時金を組み合わせて受け取ることはできない。",
+      "judgement_span": "年金と一時金を組み合わせて",
+      "error_span": "年金と一時金を組み合わせて",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "iDeCoの障害給付金は、加入者等が所定の要件を満たし、所定の期間内において障害等級1級または2級の状態になった場合に受給することができる。",
+      "judgement_span": "障害等級1級または2級",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -260,6 +260,32 @@
     {
       "claim": "iDeCoには、所定の障害状態に該当する加入者等が障害給付金を受け取れる仕組みがあります",
       "source": "https://www.ideco-koushiki.jp/faq/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "table",
+      "title": "イデコの給付と加入",
+      "rows": [
+        [
+          "海外居住",
+          "国民年金に任意加入する人などは加入可"
+        ],
+        [
+          "老齢給付の開始",
+          "条件を満たして75歳までに選ぶ"
+        ],
+        [
+          "受取り方",
+          "規約などにより年金や一時金"
+        ],
+        [
+          "障害給付",
+          "所定の条件で1級・2級など"
+        ]
+      ],
+      "caption": "障害給付には障害の状態や時期などの条件がある"
     }
   ]
 }

@@ -238,7 +238,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄ア120.9パーセント空欄イマイナス12.3パーセントという選択肢です。",
+      "say": "正解は1番。65歳から69歳の平均消費性向は120.9パーセント。75歳以上の黒字率はマイナス12.3パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -250,7 +250,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "65歳から69歳の世帯は、実収入290110円から非消費支出44400円を引くと可処分所得245710円です。消費支出296997円をこれで割って百分率にすると120.9パーセントです。75歳以上は、可処分所得221235円から消費支出248460円を引き、黒字はマイナス27225円です。可処分所得に対する黒字率はマイナス12.3パーセントです。",
+      "say": "1番は消費性向120.9、黒字率マイナス12.3です。65歳から69歳は収入29万110円から4万4,400円を引き、使える所得は24万5,710円です。支出29万6,997円をその所得で割ると120.9パーセントです。75歳以上では、所得22万1,235円から支出24万8,460円を引きます。赤字2万7,225円なので、所得で割った率はマイナス12.3です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -258,10 +258,40 @@
       "choice_label": "1"
     },
     {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は消費性向102.4、黒字率プラス1.7です。最初の率の分母は、税や保険料などを引いて実際に使える所得です。さらに、75歳以上は使う額のほうが多いので黒字率は負です。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は消費性向120.9は合っています。75歳以上は約22万円に対して約25万円を使うので赤字です。率を正の値にはできません。"
+    },
+    {
+      "id": "rev13-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "4番は黒字率マイナス12.3は合っています。最初の支出は約30万円で、使える所得は約25万円です。ほぼ同じとみなす102.4より大きくなります。"
+    },
+    {
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "平均消費性向と黒字率は、どちらも可処分所得を分母に取ります。",
+      "say": "税などを引いた所得を分母にし、支出が所得を超えれば黒字率はマイナスです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -282,24 +312,24 @@
       "verdict": "incorrect",
       "judgement_span": "(ア)102.4(イ)1.7",
       "error_span": "(ア)102.4(イ)1.7",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-18"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(ア)120.9(イ)1.7",
       "error_span": "(ア)120.9(イ)1.7",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-18"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(ア)102.4(イ)▲12.3",
       "error_span": "(ア)102.4(イ)▲12.3",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-18"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-4"
     }
   ],
   "symbols": [
@@ -381,5 +411,53 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-18",
+      "kind": "calc",
+      "title": "消費性向と黒字率",
+      "rows": [
+        [
+          "65〜69歳の可処分所得",
+          "290,110円−44,400円、245,710円"
+        ],
+        [
+          "平均消費性向",
+          "296,997円÷245,710円、120.9%"
+        ],
+        [
+          "75歳以上の黒字額",
+          "221,235円−248,460円、−27,225円"
+        ],
+        [
+          "黒字率",
+          "−27,225円÷221,235円、−12.3%"
+        ]
+      ],
+      "caption": "分母は税などを引いた可処分所得",
+      "pinned_numbers": [
+        [
+          "65〜69歳の実収入と非消費支出",
+          "290,110円、44,400円"
+        ],
+        [
+          "65〜69歳の消費支出",
+          "296,997円"
+        ],
+        [
+          "75歳以上の可処分所得",
+          "221,235円"
+        ],
+        [
+          "75歳以上の消費支出",
+          "248,460円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q5.webp"
   ]
 }

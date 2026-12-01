@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。対象家族は、労働者の配偶者、事実上婚姻関係と同様の事情にある者を含む、父母、子、祖父母、兄弟姉妹、孫および配偶者の父母であり、当該労働者と同居しという選択肢です。",
+      "say": "正解は2番。対象になる親族は、同居して扶養していなくても、条件を満たせば対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "2"
     },
     {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "介護休業等の対象家族について、労働者との同居、扶養は一律の要件ではありません。その両方を必要とする肢2が不適切です。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "2"
-    },
-    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "2週間以上にわたり常時介護が必要という要介護状態の説明です。",
+      "say": "1番は、けがや病気などで、常に介護が必要な状態が2週間以上続く場合です。制度が対象とする介護の必要な状態です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,10 +135,21 @@
       "choice_label": "1"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、家族が同じ家に住み、生活費なども支えていることを一律に求めます。法律の対象となる関係なら、同居や扶養は必須ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "対象家族1人につき通算93日まで、3回を上限として分割取得できます。",
+      "say": "3番は、介護休業を家族一人につき合計93日まで、三回に分けて取る説明です。まとまった期間の休業は、この日数と回数の範囲で取れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "介護休暇は日単位だけでなく時間単位でも取得できます。",
+      "say": "4番は、介護休暇を必要な時間だけ取る説明です。通院の付き添いなど短い用事にも使えるよう、時間単位で取れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "対象家族の範囲と、2週間以上常時介護を要する状態という要件を区別します。",
+      "say": "介護休業はまとまった日数、介護休暇は時間単位でも使えると分けて覚えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -182,33 +182,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "要介護状態とは、負傷、疾病または身体上もしくは精神上の障害により、2週間以上の期間にわたり常時介護を必要とする状態をいう。",
+      "judgement_span": "2週間以上の期間にわたり常時介護",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "対象家族は、労働者の配偶者(事実上婚姻関係と同様の事情にある者を含む)、父母、子、祖父母、兄弟姉妹、孫および配偶者の父母であり、当該労働者と同居し、かつ当該労働者によって扶養されていることが要件とされている。",
-      "error_span": "対象家族は、労働者の配偶者(事実上婚姻関係と同様の事情にある者を含む)、父母、子、祖父母、兄弟姉妹、孫および配偶者の父母であり、当該労働者と同居し、かつ当該労働者によって扶養されていることが要件とされている。",
+      "judgement_span": "同居し、かつ当該労働者によって扶養",
+      "error_span": "同居し、かつ当該労働者によって扶養",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "介護休業は、労働者が事業主に申し出ることにより、要介護状態にある対象家族1人につき、通算して93日に達するまで、3回を上限として分割して取得することができる。",
+      "judgement_span": "93日に達するまで、3回を上限",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "介護休暇は、時間単位で取得することができる。",
+      "judgement_span": "時間単位で取得",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -242,6 +242,24 @@
     {
       "claim": "介護休業等の対象家族について、労働者との同居・扶養は一律の要件ではありません",
       "source": "https://www.mhlw.go.jp/content/11909000/001238364.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "compare",
+      "title": "介護のために仕事を休む制度",
+      "rows": [
+        [
+          "介護休業",
+          "対象家族1人につき通算93日、3回まで"
+        ],
+        [
+          "介護休暇",
+          "時間単位でも取得できる"
+        ]
+      ],
+      "caption": "対象家族は同居や扶養が必須ではない"
     }
   ]
 }

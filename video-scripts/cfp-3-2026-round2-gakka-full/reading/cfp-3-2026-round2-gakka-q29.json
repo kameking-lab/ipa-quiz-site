@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。国民健康保険に加入するという理由で、任意継続被保険者の資格を喪失することはできないという選択肢です。",
+      "say": "正解は4番。退職後の任意継続は、本人からやめたいと申し出ることができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "4"
     },
     {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "任意継続は本人が資格喪失を希望して申し出ることができ、協会けんぽが申出を受理した月の翌月1日に資格を喪失します。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切。任意継続の加入期間の上限は2年間で、2年を経過した日の翌日に資格を喪失します。",
+      "say": "1番は、任意継続を始めてから2年の期間が終わる場合です。原則として最長2年で、2年を経過した日の翌日に資格がなくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -148,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。初回の保険料を除き、正当な理由なく納期限までに納付しない場合は原則として納期限の翌日に資格を喪失します。",
+      "say": "2番は、最初の保険料を除き、期限までに支払わなかったときです。例外を除き、納付期日の翌日に任意継続の資格を失います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,17 +147,28 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。後期高齢者医療制度の被保険者になった場合は、その当日に任意継続の資格を喪失します。",
+      "say": "3番は、新しく後期高齢者医療制度に加入した場合です。同じ日にそちらの制度へ移り、任意継続の資格を失います。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "3"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、別の保険に移りたいなら任意継続をやめられないとしています。本人が資格喪失を申し出れば、受理した月の翌月1日に資格がなくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "国民健康保険へ切り替えるためにやめることも可能です。",
+      "say": "期間の満了だけでなく、本人の申出でも任意継続を終えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "任意継続被保険者となった日から起算して2年を経過した場合、2年を経過した日の翌日に資格を喪失する。",
+      "judgement_span": "2年を経過した日の翌日",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -187,7 +187,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "初めて納付すべき保険料を除き、任意継続被保険者が保険料を納付期日までに納付しなかった場合、原則として納付期日の翌日に資格を喪失する。",
+      "judgement_span": "納付期日の翌日",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -195,7 +195,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "任意継続被保険者が後期高齢者医療制度の被保険者の資格を取得した場合、その日に資格を喪失する。",
+      "judgement_span": "後期高齢者医療制度",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -203,8 +203,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "国民健康保険に加入するという理由で、任意継続被保険者の資格を喪失することはできない。",
-      "error_span": "国民健康保険に加入するという理由で、任意継続被保険者の資格を喪失することはできない。",
+      "judgement_span": "国民健康保険に加入するという理由",
+      "error_span": "国民健康保険に加入するという理由",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -230,6 +230,32 @@
     {
       "claim": "任意継続は本人が資格喪失を希望して申し出ることができ、協会けんぽが申出を受理した月の翌月1日に資格を喪失します",
       "source": "https://www.kyoukaikenpo.or.jp/faq/voluntary_continuation/009/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "timeline",
+      "title": "任意継続の資格を失う時点",
+      "rows": [
+        [
+          "2年の満了",
+          "経過した日の翌日"
+        ],
+        [
+          "保険料を期限までに納付しない",
+          "原則は期限の翌日"
+        ],
+        [
+          "後期高齢者医療制度に加入",
+          "加入日"
+        ],
+        [
+          "本人が申し出る",
+          "受理した月の翌月1日"
+        ]
+      ],
+      "caption": "いつ資格が終わるかは理由で異なる"
     }
   ]
 }

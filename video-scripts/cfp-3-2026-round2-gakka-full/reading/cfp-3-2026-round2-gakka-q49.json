@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。入居者本人の要件は、要介護認定または要支援認定を受けている60歳以上の人とされており、60歳未満の人は入居できないという選択肢です。",
+      "say": "正解は1番。60歳以上であるか、要介護や要支援の認定を受けているかが、本人の主な入居条件です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "サービス付き高齢者向け住宅の本人の入居要件は、原則として60歳以上、または要介護、要支援認定を受けた人です。",
+      "say": "1番は年齢と認定の両方が必要としています。60歳以上なら、認定がなくても対象になれます。認定を受けた人なら、60歳未満でも対象になれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。受領できる金銭は敷金、家賃、サービス対価で、権利金等は受け取れません。",
+      "say": "2番は、貸す契約で、家賃未払いなどに備える敷金を受け取ることです。敷金は受け取れますが、入居の権利を得るための権利金は受け取れません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。前払金の算定基礎や返還額の算定方法を契約で明示するなど、要件を満たして前払いを受領できます。",
+      "say": "3番は、家賃などをあらかじめ受け取る場合です。支払う額や、あとで返す金額をどう求めるか、事業者が契約で示す必要があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切。長期入院のみを理由とした、入居者の合意のない事業者からの一方的な解約は認められません。",
+      "say": "4番は、入居者が長い間入院した場合です。入院しただけで、本人との合意なしに事業者が賃貸契約を解約できるわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "60歳未満でも認定を受けていれば対象になり、60歳以上に必ず認定が必要という制度でもありません。",
+      "say": "入居の条件と、お金や解約で入居者を守る契約の条件を整理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "入居者本人の要件は、要介護認定または要支援認定を受けている60歳以上の人とされており、60歳未満の人は入居できない。",
-      "error_span": "入居者本人の要件は、要介護認定または要支援認定を受けている60歳以上の人とされており、60歳未満の人は入居できない。",
+      "judgement_span": "要介護認定または要支援認定を受けている60歳以上",
+      "error_span": "要介護認定または要支援認定を受けている60歳以上",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "賃貸借方式の契約の場合、事業者は、入居者から入居時に敷金を受領することができるが、権利金を受領することはできない。",
+      "judgement_span": "敷金を受領することができる",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -196,7 +196,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "事業者は、契約において前払金の算定の基礎、返還債務の金額の算定方法を明示している場合、入居者から家賃やサービスの対価を前払金で受領することができる。",
+      "judgement_span": "前払金の算定の基礎",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -204,7 +204,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "事業者は、入居者が長期入院した場合でも、入居者との合意がなければ入院を理由に賃貸契約の解約をすることはできない。",
+      "judgement_span": "入居者が長期入院した場合",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -244,6 +244,24 @@
     {
       "claim": "サービス付き高齢者向け住宅の本人の入居要件は、原則として60歳以上、または要介護・要支援認定を受けた人です",
       "source": "https://www.kaigokensaku.mhlw.go.jp/publish_sumai/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "サービス付き高齢者向け住宅の本人要件",
+      "rows": [
+        [
+          "60歳以上",
+          "認定がなくても対象になり得る"
+        ],
+        [
+          "60歳未満",
+          "要介護・要支援認定があれば対象になり得る"
+        ]
+      ],
+      "caption": "年齢または認定のどちらかを満たす"
     }
   ]
 }

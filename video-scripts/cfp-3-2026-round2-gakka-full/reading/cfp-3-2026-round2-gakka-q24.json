@@ -118,20 +118,9 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。会社員が65歳前と同じ会社に65歳以降も継続して勤務する場合、保険料は引き続きその者が加入する医療保険の保険者が徴収を行うという選択肢です。",
+      "say": "正解は3番。65歳からは同じ会社で働いていても、市町村が介護保険料を徴収します。",
       "transform_codes": [
         "label",
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "65歳になると介護保険第1号被保険者となり、市町村が保険料を徴収します。会社に継続勤務していても、協会けんぽによる第2号の保険料徴収がそのまま続くわけではありません。",
-      "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
@@ -141,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "40から64歳の第2号被保険者の保険料は、加入する医療保険の保険者が徴収します。",
+      "say": "1番は、40歳から64歳の第2号の介護保険料です。加入中の医療保険の保険者が、医療保険料と合わせて徴収します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "年額18万円以上の対象年金を受給する第1号被保険者では、原則年金からの天引きです。",
+      "say": "2番は、65歳以上などの第1号で、年金から引く徴収の条件です。対象の年金が年18万円以上なら、原則として天引きの対象です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,10 +149,21 @@
       "choice_label": "2"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、同じ会社で働けば医療保険で介護保険料を集め続けるとしています。65歳からは介護保険の第1号になるので、市町村が徴収します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "納期限から1年以上の滞納では、原則として費用をいったん全額支払う償還払いの取扱いとなります。",
+      "say": "4番は、介護保険料を一年払っていない第1号の人が、サービスを使う場合です。原則として先に費用全額を払い、後で給付分を請求する扱いです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって肢3が不適切です。",
+      "say": "会社を変わったかではなく、65歳に達したことが介護保険料の徴収先を変えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "第2号被保険者の保険料は、被保険者が加入する医療保険の保険者が徴収を行い、市町村は徴収を行わない。",
+      "judgement_span": "医療保険の保険者が徴収",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -194,7 +194,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "第1号被保険者の保険料は、老齢(退職)・障害・遺族年金からの特別徴収(天引き)が原則であり、年額18万円以上の年金受給者がその対象となる。",
+      "judgement_span": "年額18万円以上の年金受給者",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -202,15 +202,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "会社員が65歳前と同じ会社に65歳以降も継続して勤務する場合、保険料は引き続きその者が加入する医療保険の保険者が徴収を行う。",
-      "error_span": "会社員が65歳前と同じ会社に65歳以降も継続して勤務する場合、保険料は引き続きその者が加入する医療保険の保険者が徴収を行う。",
+      "judgement_span": "65歳以降も継続して勤務",
+      "error_span": "65歳以降も継続して勤務",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "要介護(要支援)認定を受けた第1号被保険者が、介護保険料を納期限から1年間滞納した場合は、原則として、介護保険サービスを利用する際の費用が一時的に全額自己負担となる。",
+      "judgement_span": "納期限から1年間滞納",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -255,6 +255,24 @@
     {
       "claim": "65歳になると介護保険第1号被保険者となり、市町村が保険料を徴収します",
       "source": "https://www.city.yokohama.lg.jp/faq/kukyoku/kenko/kaigo-hoken/20211018164807314.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "compare",
+      "title": "介護保険料を集める機関",
+      "rows": [
+        [
+          "40〜64歳の第2号",
+          "医療保険の保険者"
+        ],
+        [
+          "65歳以上の第1号",
+          "市町村、条件により年金から徴収"
+        ]
+      ],
+      "caption": "65歳から徴収する機関が変わる"
     }
   ]
 }

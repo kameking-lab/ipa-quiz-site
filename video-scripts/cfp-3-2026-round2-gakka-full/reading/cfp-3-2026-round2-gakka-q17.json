@@ -116,20 +116,9 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1ヵ月以内の期間で計算し支給される業績連動の賃金は、最低賃金の対象とならないという選択肢です。",
+      "say": "正解は2番。業績で額が変わる賃金でも、月以内で計算して払うなら、一律に最低賃金の対象外にはなりません。",
       "transform_codes": [
         "label",
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "最低賃金の対象から除くのは、賞与など1ヵ月を超える期間ごとに支払う賃金です。1ヵ月以内の期間で計算し支給される業績連動賃金を、一律に対象外とする肢2が不適切です。",
-      "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
@@ -139,17 +128,28 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "特定最低賃金は、関係する地域別最低賃金を上回る水準で定める制度です。",
+      "say": "1番は、特定産業の最低賃金を、地域で決めた最低額より高くする説明です。両方が適用されるなら、その高い額が最低ラインです。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "1"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、月内の業績で決まる賃金は最低賃金に算入しないとしています。賞与のように一か月を超える間隔で払うものと違い、業績で決まるだけでは対象から外れません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "障害により著しく労働能力が低い者については、労働局長の許可による減額特例があります。",
+      "say": "3番は、障害などで労働能力が著しく低い人の最低賃金を、許可を受けて減額する場合です。会社が一方的に下げられる制度ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "時間給以外の賃金も、時間当たりの額に換算して最低賃金と比較します。",
+      "say": "4番は、月給や仕事の出来高に応じる賃金を、時給に直して比べます。最低賃金は時間当たりなので、同じ単位にそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "歩合給等も時間額へ換算して比較します。",
+      "say": "何を賃金に含めるかを確認し、時間当たりの数字で最低賃金と比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,23 +180,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "特定最低賃金は、特定の産業に対して適用される最低賃金であり、適用を受ける事業場の地域について決定された地域別最低賃金の額を上回るものでなければならない。",
+      "judgement_span": "地域別最低賃金の額を上回る",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "1ヵ月以内の期間で計算し支給される業績連動の賃金は、最低賃金の対象とならない。",
-      "error_span": "1ヵ月以内の期間で計算し支給される業績連動の賃金は、最低賃金の対象とならない。",
+      "judgement_span": "1ヵ月以内の期間で計算",
+      "error_span": "1ヵ月以内の期間で計算",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "使用者は、精神または身体の障害により著しく労働能力の低い者の最低賃金を、都道府県労働局長の許可を受けて減額することができる。",
+      "judgement_span": "都道府県労働局長の許可",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -204,9 +204,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "賃金が、時間以外の期間または出来高払制その他の請負制によって定められている場合には、その賃金を1時間当たりの金額に換算して最低賃金の規定を適用する。",
+      "judgement_span": "1時間当たりの金額に換算",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -239,6 +239,31 @@
     {
       "claim": "最低賃金の対象から除くのは、賞与など1ヵ月を超える期間ごとに支払う賃金です",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/roudoukijun/chingin/newpage_43899.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "最低賃金との比較に使う賃金",
+      "rows": [
+        [
+          "1か月以内で支給する業績給",
+          "業績給というだけでは対象外にならない"
+        ],
+        [
+          "1か月を超える期間ごとの賞与など",
+          "対象から除く"
+        ],
+        [
+          "月給・出来高払い",
+          "1時間当たりに換算"
+        ]
+      ],
+      "caption": "賃金の条件を調べ、時給に換算"
     }
   ]
 }

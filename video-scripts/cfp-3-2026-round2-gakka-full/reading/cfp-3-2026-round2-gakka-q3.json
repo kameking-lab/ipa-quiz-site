@@ -349,19 +349,9 @@
       "id": "reveal-29",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーさんです。",
+      "say": "正解は2番。日常生活の判断には支援が必要で、この事業の契約の意味は理解できる人が対象です。",
       "transform_codes": [
         "label",
-        "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "reason-30",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "日常生活自立支援事業は、日常生活の判断能力が不十分であっても、この事業の契約内容を判断できることが要件です。ビーさんはこの両方を満たします。単身か同居かだけで対象を決める制度ではありません。",
-      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "2"
@@ -370,17 +360,27 @@
       "id": "reason-31",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "判断能力が十分なので、判断能力が不十分という対象要件を満たしません。",
+      "say": "1番のエーさんは一人暮らしですが、判断する力は十分です。一人で生活すること自体が、この事業を使う条件ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "1"
     },
     {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のビーさんは、暮らしの判断に手助けが必要で、支援を利用する契約は理解できます。両親と一緒に暮らしていても、二つの要件を満たします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-32",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本事業の契約内容を判断する能力がないため、対象要件を満たしません。",
+      "say": "3番のシーさんには認知症があり、後見人がいます。施設にいるかだけでなく、この事業の契約を判断する力があるかを確かめます。この人にはその力がないと示されています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -390,7 +390,7 @@
       "id": "reason-33",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "本事業の契約内容を判断する能力がないため、対象要件を満たしません。",
+      "say": "4番のディーさんは入院中で、判断が難しい人です。ただし、この事業の契約の意味も判断できないと示されているので、要件に合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -400,7 +400,7 @@
       "id": "summary-34",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "日常生活での判断能力と、支援を受ける契約を判断する能力の両方を見ます。",
+      "say": "普段の判断に支援が必要かと、支援の契約そのものを理解できるかを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -413,7 +413,7 @@
       "verdict": "incorrect",
       "judgement_span": "Aさん",
       "error_span": "Aさん",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-31"
     },
     {
@@ -429,7 +429,7 @@
       "verdict": "incorrect",
       "judgement_span": "Cさん",
       "error_span": "Cさん",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-32"
     },
     {
@@ -437,7 +437,7 @@
       "verdict": "incorrect",
       "judgement_span": "Dさん",
       "error_span": "Dさん",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-33"
     }
   ],
@@ -516,5 +516,30 @@
       "claim": "日常生活自立支援事業は、日常生活の判断能力が不十分であっても、この事業の契約内容を判断できることが要件です",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/hukushi_kaigo/seikatsuhogo/chiiki-fukusi-yougo/"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-34",
+      "kind": "table",
+      "title": "日常生活自立支援事業の対象",
+      "rows": [
+        [
+          "日常生活",
+          "判断に支援が必要"
+        ],
+        [
+          "利用の契約",
+          "内容を判断できる"
+        ],
+        [
+          "住まい",
+          "一人暮らしか同居かだけでは決まらない"
+        ]
+      ],
+      "caption": "Bさんは2つの条件を満たす"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q3.webp"
   ]
 }

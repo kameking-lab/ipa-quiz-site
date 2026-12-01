@@ -132,20 +132,9 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。時間外労働と休日労働の時間数の合計は、1年を通して常に、月80時間を超えることはできないという選択肢です。",
+      "say": "正解は3番。残業と休日労働の合計には、一か月の上限と複数月平均の上限があります。",
       "transform_codes": [
         "label",
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "reason-10",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "時間外労働と休日労働の合計は、単月では100時間未満、2から6ヵ月の各平均では月80時間以内です。常に月80時間以下、とする肢3は、単月の上限と複数月平均を混同しています。",
-      "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
@@ -155,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "原則として休憩を除き1日8時間、週40時間が法定労働時間です。",
+      "say": "1番は、休憩を除いて一日8時間と週40時間を上限とする原則です。法律上の基本となる労働時間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -166,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原則の時間外労働上限である月45時間、年360時間の説明です。",
+      "say": "2番は、会社と労働者側が残業の取決めをする場合です。三六協定があっても、原則として月45時間と年360時間を超えられません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,10 +163,21 @@
       "choice_label": "2"
     },
     {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、残業と休日労働の合計が毎月80時間以内としています。一か月だけの上限は100時間未満です。2か月から6か月までの各平均では、月80時間以内になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "特別条項でも時間外労働は年720時間以内、月45時間を超えられるのは年6ヵ月までです。",
+      "say": "4番は、臨時の事情に備える特別条項がある場合です。残業は年720時間以内で、月45時間を超えられるのは年6か月までです。他の上限も同時に守ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "特別条項でも、年720時間など他の上限をすべて守る必要があります。",
+      "say": "月80時間は複数月の平均です。単月の上限と、年の上限も別に確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,31 +200,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "労働基準法では法定労働時間が定められており、労働時間は原則として、休憩時間を除き1日につき8時間、1週間につき40時間を超えてはならない。",
+      "judgement_span": "1日につき8時間、1週間につき40時間",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "三六協定で定めることができる時間外労働の上限は、原則として月45時間および年360時間とされ、臨時的な特別の事情がなければこれを超えることはできない。",
+      "judgement_span": "月45時間および年360時間",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "時間外労働と休日労働の時間数の合計は、1年を通して常に、月80時間を超えることはできない。",
-      "error_span": "時間外労働と休日労働の時間数の合計は、1年を通して常に、月80時間を超えることはできない。",
+      "judgement_span": "常に、月80時間を超えることはできない",
+      "error_span": "常に、月80時間を超えることはできない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "特別条項のある三六協定を締結し、労働基準監督署へ届け出た事業場については、年720時間を上限に、年6ヵ月まで月45時間を超えて時間外労働をさせることができる。",
+      "judgement_span": "年720時間を上限に、年6ヵ月まで",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -281,6 +281,32 @@
     {
       "claim": "時間外労働と休日労働の合計は、単月では100時間未満、2〜6ヵ月の各平均では月80時間以内です",
       "source": "https://hatarakikatakaikaku.mhlw.go.jp/overtime.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-14",
+      "kind": "table",
+      "title": "労働時間の上限",
+      "rows": [
+        [
+          "法定労働時間",
+          "1日8時間・週40時間が原則"
+        ],
+        [
+          "残業の原則",
+          "月45時間・年360時間"
+        ],
+        [
+          "残業＋休日労働の単月",
+          "100時間未満"
+        ],
+        [
+          "残業＋休日労働の2〜6か月平均",
+          "月80時間以内"
+        ]
+      ],
+      "caption": "残業と休日労働を合算する基準に注意"
     }
   ]
 }

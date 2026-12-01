@@ -169,7 +169,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。智花さんが死亡一時金の請求を行わず、寡婦年金の受給を選択した場合、その死亡一時金の受給権は次順位の遺族に当たる陽介さんに移るという選択肢です。",
+      "say": "正解は1番。妻が寡婦年金を選んでも、死亡一時金が次の順位の子に移るわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "死亡一時金と寡婦年金は妻がいずれかを選択し、妻が寡婦年金を選んでも死亡一時金の権利が次順位の子に移るわけではありません。",
+      "say": "1番は、妻が寡婦年金を選ぶと、死亡一時金を次の順位の子が受け取れるとしています。二つの給付は、妻がどちらかを選ぶ取扱いです。選ばなかった一時金を子に渡す制度ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。妻は2028年12月に60歳に達するため、翌月の2029年1月分から寡婦年金の支給対象となります。",
+      "say": "2番は、妻が60歳に達した月の翌月から寡婦年金を受け取るという説明です。この事例では、その翌月が2029年1月です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -201,7 +201,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。寡婦年金の生計維持要件は夫の死亡時に判断します。その後の収入増だけで支給停止とはなりません。",
+      "say": "3番は、受給し始めた後、収入が増えて年収850万円以上になった場合です。この収入増だけで、受けている寡婦年金が止まるわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切。付加保険料納付が36月以上ある場合、死亡一時金に8500円が加算されます。",
+      "say": "4番は、年金に上乗せする付加保険料を3年以上納めた人です。妻が死亡一時金を受け取る場合、8,500円が上乗せされます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -222,7 +222,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "死亡一時金と寡婦年金は妻がいずれかを選択し、妻が寡婦年金を選んでも死亡一時金の権利が次順位の子に移るわけではありません。",
+      "say": "妻が選べる給付と、別の家族に権利が移るかは、別々に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,15 +233,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "智花さんが死亡一時金の請求を行わず、寡婦年金の受給を選択した場合、その死亡一時金の受給権は次順位の遺族に当たる陽介さんに移る。",
-      "error_span": "智花さんが死亡一時金の請求を行わず、寡婦年金の受給を選択した場合、その死亡一時金の受給権は次順位の遺族に当たる陽介さんに移る。",
+      "judgement_span": "受給権は次順位の遺族",
+      "error_span": "受給権は次順位の遺族",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "智花さんが寡婦年金を受給する場合、智花さんが60歳に達する日の属する月の翌月である2029年1月分から受給することができる。",
+      "judgement_span": "2029年1月分から受給",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -249,7 +249,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "智花さんが寡婦年金を受給中、収入が大幅に増え、年収850万円以上になった場合でも、そのことにより、寡婦年金が支給停止となることはない。",
+      "judgement_span": "年収850万円以上",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-15"
@@ -257,7 +257,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "智花さんが死亡一時金を受給する場合、竜一さんは付加保険料を3年以上納付しているため、死亡一時金に8,500円が加算される。",
+      "judgement_span": "死亡一時金に8,500円が加算",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-16"
@@ -301,5 +301,31 @@
       "claim": "死亡一時金と寡婦年金は妻がいずれかを選択し、妻が寡婦年金を選んでも死亡一時金の権利が次順位の子に移るわけではありません",
       "source": "https://www.nenkin.go.jp/service/jukyu/seido/sonota-kyufu/1go-dokuji/20140422-01.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-17",
+      "kind": "compare",
+      "title": "国民年金の2つの遺族給付",
+      "rows": [
+        [
+          "寡婦年金",
+          "60歳に達した月の翌月から"
+        ],
+        [
+          "死亡一時金",
+          "付加保険料の納付が3年以上なら8,500円を加算"
+        ],
+        [
+          "妻が寡婦年金を選ぶ",
+          "死亡一時金は次順位に移らない"
+        ]
+      ],
+      "caption": "妻が両方の要件を満たす場合はどちらかを選ぶ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q8-shared-pension.webp",
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q38-material.webp"
   ]
 }

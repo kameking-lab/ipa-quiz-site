@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。在学期間中は、元金の返済および利息の支払いを据え置くことができるという選択肢です。",
+      "say": "正解は4番。在学中に支払いを待ってもらえるのは元金です。利息は支払います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "4"
     },
     {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "在学期間中に据え置けるのは元金の返済であり、利息の支払いは必要です。元金と利息の両方を据え置けるという肢4が不適切です。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "融資限度額の範囲内であれば、複数回に分けた利用も可能です。",
+      "say": "1番は、必要になったときに分けて借りる方法です。合計が融資の限度内に収まれば、複数の回に分けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "学生の国民年金保険料も教育ローンの対象となる使途に含まれます。",
+      "say": "2番は、学生本人の国民年金保険料を払う資金です。授業料に限らず、教育に伴う所定の費用として認められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,17 +145,28 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "日本学生支援機構の奨学金と教育ローンは併用できます。",
+      "say": "3番は、奨学金を同時に使うケースです。日本政策金融公庫の教育一般貸付と、日本学生支援機構の奨学金は併用できます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "3"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、元金も利息も在学中は払わなくてよいとしています。支払いを待ってもらえるのは借りた元のお金です。借りる費用である利息は別に支払います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "教育一般貸付は学校に納める費用に限らず、学生の国民年金保険料などにも利用できます。",
+      "say": "在学中に元金の返済を待ってもらっても、利息は発生し支払います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,32 +177,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "融資限度額内であれば、複数回に分けて借入れすることができる。",
+      "judgement_span": "複数回に分けて借入れ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "融資の対象となる資金使途として、学生の国民年金保険料も認められている。",
+      "judgement_span": "学生の国民年金保険料",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "日本学生支援機構の奨学金と併用することができる。",
+      "judgement_span": "日本学生支援機構の奨学金と併用",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "在学期間中は、元金の返済および利息の支払いを据え置くことができる。",
-      "error_span": "在学期間中は、元金の返済および利息の支払いを据え置くことができる。",
+      "judgement_span": "元金の返済および利息の支払いを据え置く",
+      "error_span": "元金の返済および利息の支払いを据え置く",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -233,5 +233,6 @@
       "claim": "在学期間中に据え置けるのは元金の返済であり、利息の支払いは必要です",
       "source": "https://www.jfc.go.jp/n/faq/kyoqa_m.html"
     }
-  ]
+  ],
+  "visuals": []
 }

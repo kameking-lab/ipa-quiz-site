@@ -117,20 +117,9 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。個人経営の事業所であって常時使用する従業員が8人の弁護士事務所は、強制適用事業所となるという選択肢です。",
+      "say": "正解は2番。この試験の基準時点では、常時8人を雇う個人経営の弁護士事務所は強制適用です。",
       "transform_codes": [
         "label",
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "原問時点では、常時5人以上を使用する個人経営の弁護士事務所は強制適用事業所です。",
-      "transform_codes": [
         "oral_syntax",
         "number_unit"
       ],
@@ -140,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "不適切。原問時点では、個人経営の飲食店は5人以上を使用していても、それだけで強制適用事業所にはなりません。",
+      "say": "1番は、個人経営の飲食店で従業員が5人の場合です。この試験時点では、人数が5人というだけで、飲食店が必ず適用されるわけではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -148,10 +137,21 @@
       "choice_label": "1"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、個人経営で8人を常に雇う弁護士事務所です。法律の業種が対象で、個人経営の人数の条件である5人以上も満たします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "不適切。任意適用を取り消すには、過半数ではなく被保険者の4分の3以上の同意を得て申請し、厚生労働大臣の認可を受ける必要があります。",
+      "say": "3番は、任意で適用されている事業所が、適用をやめる場面です。過半数では足りず、被保険者の4分の3以上の同意を得て、認可を受けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "不適切。法人の適用事業所は常時使用する従業員が1人になっても強制適用です。個人事業所の人数要件と混同しないようにします。",
+      "say": "4番は、法人の従業員が一人になった場合です。法人ではその人数だけで任意適用に変わるわけではなく、強制適用のままです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "法人、個人経営の法定業種、任意適用の取消しを区別します。",
+      "say": "法人か個人経営かを先に確認し、個人なら業種と常時の人数を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,15 +184,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "個人経営の事業所であって常時使用する従業員が5人の飲食店は、強制適用事業所となる。",
-      "error_span": "個人経営の事業所であって常時使用する従業員が5人の飲食店は、強制適用事業所となる。",
+      "judgement_span": "従業員が5人の飲食店",
+      "error_span": "従業員が5人の飲食店",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "個人経営の事業所であって常時使用する従業員が8人の弁護士事務所は、強制適用事業所となる。",
+      "judgement_span": "従業員が8人の弁護士事務所",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -200,16 +200,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "任意適用事業所は、当該事業所に使用される者の過半数の同意を得た事業主が厚生労働大臣に申請し認可を受けることで、適用事業所でなくなることができる。",
-      "error_span": "任意適用事業所は、当該事業所に使用される者の過半数の同意を得た事業主が厚生労働大臣に申請し認可を受けることで、適用事業所でなくなることができる。",
+      "judgement_span": "過半数の同意",
+      "error_span": "過半数の同意",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "法人の事業所が、従業員の退職により常時使用する従業員が1人となった場合、任意適用事業所の認可があったものとみなされる。",
-      "error_span": "法人の事業所が、従業員の退職により常時使用する従業員が1人となった場合、任意適用事業所の認可があったものとみなされる。",
+      "judgement_span": "従業員が1人となった場合",
+      "error_span": "従業員が1人となった場合",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -239,6 +239,28 @@
     {
       "claim": "原問時点では、常時5人以上を使用する個人経営の弁護士事務所は強制適用事業所です",
       "source": "https://www.nenkin.go.jp/service/yougo/nagyo/ninitekiyo.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "compare",
+      "title": "健康保険・厚生年金の適用事業所",
+      "rows": [
+        [
+          "法人",
+          "従業員が1人でも原則強制適用"
+        ],
+        [
+          "個人の弁護士事務所",
+          "常時5人以上なら強制適用"
+        ],
+        [
+          "個人の飲食店",
+          "5人だけでは強制適用とならない"
+        ]
+      ],
+      "caption": "問題の基準時点の制度で判断"
     }
   ]
 }

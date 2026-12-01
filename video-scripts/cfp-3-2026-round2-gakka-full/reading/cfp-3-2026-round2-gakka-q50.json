@@ -115,19 +115,9 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。担保となる居住用不動産に借入申込者の子が同居している場合、貸付けの対象となるという選択肢です。",
+      "say": "正解は4番。この制度では、子が同居する場合は原則として対象になりません。",
       "transform_codes": [
         "label",
-        "oral_syntax"
-      ],
-      "choice_label": "4"
-    },
-    {
-      "id": "reason-09",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "要保護世帯向けを除く不動産担保型生活資金では、同居人は原則として配偶者や本人、配偶者の親に限られ、子が同居している場合は対象となりません。",
-      "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "4"
@@ -136,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切。原問の一般の不動産担保型生活資金では、マンション等の集合住宅は担保の対象となりません。",
+      "say": "1番は、借りるときの担保に自分が住むマンションなどを使う例です。この設問の一般向け制度では、集合住宅は貸付けの対象に含まれません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。対象世帯の構成員は原則として65歳以上であることが求められます。",
+      "say": "2番は、同じ世帯にいる人の年齢です。この貸付けの対象世帯では、構成員は原則として65歳以上です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,17 +147,27 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。担保不動産に賃借権などの利用権が設定されている場合、貸付けの要件を満たしません。",
+      "say": "3番は、担保にする家や土地を、別の人が借りる権利などを持っている場合です。このような利用権が付いている不動産は対象になりません。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "3"
     },
     {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、申し込んだ人と子が同じ家に住む場合です。同居できる人は原則として配偶者や、本人または配偶者の親などに限られます。子が同居する場合はこの設問の対象外です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "要保護世帯向けを除く不動産担保型生活資金では、同居人は原則として配偶者や本人、配偶者の親に限られ、子が同居している場合は対象となりません。",
+      "say": "不動産の種類や他の人の利用権と、世帯の年齢や同居の条件を分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "担保となる居住用不動産がマンション等の集合住宅である場合、貸付けの対象とならない。",
+      "judgement_span": "マンション等の集合住宅",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -186,7 +186,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "貸付けの対象となる世帯の構成員は、原則として65歳以上でなければならない。",
+      "judgement_span": "構成員は、原則として65歳以上",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -194,7 +194,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "担保となる居住用不動産に賃借権等の利用権が設定されている場合、貸付けの対象とならない。",
+      "judgement_span": "賃借権等の利用権が設定",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -202,8 +202,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "担保となる居住用不動産に借入申込者の子が同居している場合、貸付けの対象となる。",
-      "error_span": "担保となる居住用不動産に借入申込者の子が同居している場合、貸付けの対象となる。",
+      "judgement_span": "借入申込者の子が同居",
+      "error_span": "借入申込者の子が同居",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -252,6 +252,28 @@
     {
       "claim": "要保護世帯向けを除く不動産担保型生活資金では、同居人は原則として配偶者や本人・配偶者の親に限られ、子が同居している場合は対象となりません",
       "source": "https://www.ccsw.or.jp/wp/wp-content/uploads/%E4%B8%8D%E5%8B%95%E7%94%A3%E6%8B%85%E4%BF%9D.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "summary-13",
+      "kind": "table",
+      "title": "不動産担保型生活資金の対象",
+      "rows": [
+        [
+          "構成員の年齢",
+          "原則65歳以上"
+        ],
+        [
+          "担保にする不動産",
+          "集合住宅や賃借権付きは対象外"
+        ],
+        [
+          "子が同居",
+          "原則として対象外"
+        ]
+      ],
+      "caption": "ここでは要保護世帯向けを除く"
     }
   ]
 }

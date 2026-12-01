@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。615800円です。",
+      "say": "正解は3番。基本の年額に加入月に応じた加算を足すと、年61万5,800円です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,10 +168,30 @@
       "choice_label": "3"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は61万1,300円です。最初の1口は月2万円で、その後の3口は一口ずつ月1万円です。月5万円なので基本の年額は60万円です。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は61万2,600円です。32歳5か月で加入し、次の年齢に達する月までの加算は7か月です。最初の一口と、後の三口で一口当たりの加算額が異なります。"
+    },
+    {
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "基本の月額はエー型1口目20000円、エー型2口目10000円、アイ型2口で20000円です。年額は60万円です。加算月数は7ヵ月で、1口目900円と、2口目以降の1口450円を3口分足して7倍し、15750円です。合計615750円を百円未満で四捨五入して615800円です。",
+      "say": "3番は61万5,800円です。加算は、最初の900円と、次からの450円の三口分を足し、7を掛けて1万5,750円です。基本の60万円を足し、百円未満を四捨五入します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,10 +199,20 @@
       "choice_label": "3"
     },
     {
+      "id": "rev13-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "4番は61万6,200円です。加算の表で使うのは加入時の32歳の額です。次に迎える年齢である33歳の単価で計算しません。"
+    },
+    {
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "加算は基本年金の年額に足してから、指定どおり丸めます。",
+      "say": "月の基本額を年額にし、加入時の単価と加算月数で追加額を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,16 +225,16 @@
       "verdict": "incorrect",
       "judgement_span": "611,300円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "612,600円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
@@ -219,8 +249,8 @@
       "verdict": "incorrect",
       "judgement_span": "616,200円",
       "error_span": "",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-4"
     }
   ],
   "symbols": [
@@ -253,5 +283,53 @@
       "claim": "基本の月額はエー型1口目20000円、エー型2口目10000円、アイ型2口で20000円です",
       "source": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_q.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "国民年金基金の年額",
+      "rows": [
+        [
+          "基本年額",
+          "(20,000円＋10,000円×3)×12、600,000円"
+        ],
+        [
+          "加算の単価",
+          "900円＋450円×3、2,250円"
+        ],
+        [
+          "加算年額",
+          "2,250円×7、15,750円"
+        ],
+        [
+          "丸める前の年額",
+          "615,750円"
+        ]
+      ],
+      "caption": "百円未満を四捨五入して615,800円",
+      "pinned_numbers": [
+        [
+          "加入時の年齢",
+          "32歳5か月"
+        ],
+        [
+          "口数",
+          "最初の1口＋追加3口"
+        ],
+        [
+          "加算月数",
+          "7か月"
+        ],
+        [
+          "32歳の単位加算額",
+          "1口目900円、追加は1口450円"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-3/2026-round2/q43-material.webp"
   ]
 }
