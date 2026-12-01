@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。合計特殊出生率、15歳から49歳の女性の年齢別出生率の合計です。",
+      "say": "正解は4番。合計特殊出生率は、15歳から49歳までの女性の年齢別出生率を足した値です。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "合計特殊出生率は15から49歳の女性の年齢別出生率を合計した値です。",
+      "say": "4番は、15歳から49歳までの出生率の合計です。その年の率で一生を過ごすと仮定したときの、子どもの数の目安になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。人口動態統計は出生、死亡、婚姻、離婚、死産に関する届出などを用いて作られる。",
+      "say": "1番は、人口動態統計を健康保険法に基づくとしています。出生や死亡などの届出が集計のもとです。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乳児死亡率は1年間の出生千人当たりの生後1年未満の死亡数です。",
+      "say": "3番は、乳児死亡率の分母を10年間の出生数としています。その年の出生千人あたりの、1歳未満の死亡数で表します。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "年間出生数を人口1000人当たりで表したものが粗出生率です。",
+      "say": "出生率の分母は人口千人です。年齢別の率を足す指標とは、分母や意味が異なります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "judgement_span": "出生率 － 人口10，000に対する年間出生数",
       "error_span": "出生率 － 人口10，000に対する年間出生数",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "合計特殊出生率 － 15歳から49歳の女性の年齢別出生率の合計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -244,6 +244,28 @@
     {
       "claim": "合計特殊出生率は15〜49歳の女性の年齢別出生率を合計した値です。",
       "source": "https://laws.e-gov.go.jp/law/211AC0000000070"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "人口動態の率の見方",
+      "rows": [
+        [
+          "出生率",
+          "人口1,000人あたり年間出生数"
+        ],
+        [
+          "乳児死亡率",
+          "年間出生1,000人あたりの1歳未満死亡数"
+        ],
+        [
+          "合計特殊出生率",
+          "15〜49歳の年齢別出生率を合計"
+        ]
+      ],
+      "caption": "分母と対象期間を確かめる"
     }
   ]
 }

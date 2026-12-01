@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食品は冷凍食品。貯蔵方法は放射線照射法です。",
+      "say": "正解は3番。冷凍食品を放射線照射で保存するとした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "冷凍食品は低温で保存する。",
+      "say": "3番は、冷凍食品と放射線照射法です。食品を凍らせて保存する方法は低温貯蔵です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。しいたけや麺を乾燥させると水分活性が下がり、保存性が上がる。",
+      "say": "1番は、干ししいたけや乾麺の乾燥です。微生物が使える水を減らします。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。清涼飲料水の原水などの殺菌に、紫外線処理が用いられる場合があります。",
+      "say": "2番は、清涼飲料水と紫外線です。製造用の水などの殺菌に用いられる方法です。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。青果物の貯蔵では、酸素や二酸化炭素の濃度を調整して呼吸を抑える方法があります。",
+      "say": "4番は、青果物のガス貯蔵です。周囲の酸素などの濃度を調整し、収穫後の呼吸や品質の変化を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日本で食品への放射線照射が認められている用途は、じゃがいもの発芽防止です。",
+      "say": "日本で食品への放射線照射が認められている例は、ジャガイモの発芽防止です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "冷凍食品 － 放射線照射法",
       "error_span": "冷凍食品 － 放射線照射法",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -235,6 +235,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "貯蔵法で管理する条件",
+      "rows": [
+        [
+          "冷凍食品",
+          "低温"
+        ],
+        [
+          "干ししいたけ、乾麺",
+          "乾燥"
+        ],
+        [
+          "青果物のガス貯蔵",
+          "気体の組成"
+        ]
+      ],
+      "caption": "食品と処理方法を対応させる"
     }
   ]
 }

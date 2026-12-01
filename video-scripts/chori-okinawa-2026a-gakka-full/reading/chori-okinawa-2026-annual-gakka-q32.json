@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。腸炎ビブリオ、近海産の魚介類です。",
+      "say": "正解は2番。近海産の魚介類と腸炎ビブリオが正しい組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "塩分のある海水域にいる腸炎ビブリオは、主に海産魚介類が原因になります。",
+      "say": "2番は、近海産の魚介類です。腸炎ビブリオは海にいる細菌なので、魚介類を通じた食中毒の原因になります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加熱後の米飯や麺類では、セレウス菌による食中毒に注意する。",
+      "say": "1番は、ボツリヌス菌と米飯や焼きそばです。米飯や麺で代表的なのはセレウス菌です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鶏肉の生食や加熱不足はカンピロバクターによる食中毒の原因としてよく知られる。",
+      "say": "3番は、セレウス菌と鶏の刺身や焼き鳥です。生や加熱不足の鶏肉で代表的なのはカンピロバクターです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大量調理後に放置されたカレーなどでは、ウエルシュ菌が増殖する場合があります。",
+      "say": "4番は、カンピロバクターとカレーです。大鍋のカレーなどで注意する代表例はウェルシュ菌です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食中毒と原因食品は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "食品の由来と調理のしかたから、関係の深い菌を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "腸炎ビブリオ － 近海産の魚介類",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食中毒菌と代表的な原因食品",
+      "rows": [
+        [
+          "腸炎ビブリオ",
+          "魚介類"
+        ],
+        [
+          "セレウス菌",
+          "米飯や麺"
+        ],
+        [
+          "カンピロバクター",
+          "生や加熱不足の鶏肉"
+        ],
+        [
+          "ウェルシュ菌",
+          "大鍋の煮込み料理"
+        ]
+      ],
+      "caption": "加熱や保存の注意点も食品に応じて変わる"
     }
   ]
 }

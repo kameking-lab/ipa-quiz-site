@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。行事は正月。行事食の例は千歳飴です。",
+      "say": "正解は1番。正月と千歳飴の組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "千歳飴は七五三の行事食です。",
+      "say": "1番は、正月の行事食を千歳飴としています。千歳飴は子どもの成長を祝う七五三に結びつきます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。節分に恵方巻きを食べる風習があります。",
+      "say": "2番は、節分と恵方巻きです。その年の恵方を向いて食べる風習があります。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。桃の節句には、ちらし寿司などが行事食として供される。",
+      "say": "3番は、桃の節句とちらしずしです。ひな祭りの料理として出される例です。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。端午の節句には柏餅やちまきなどを食べる地域があります。",
+      "say": "4番は、端午の節句と柏餅です。5月5日ごろの行事食です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正月にはおせち料理や雑煮などを食べる。",
+      "say": "千歳飴は七五三です。正月の行事食には、雑煮やおせち料理があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "正月 － 千歳飴",
       "error_span": "正月 － 千歳飴",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "節分 － 恵方巻き",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "桃の節句 － ちらし寿司",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "端午 の節句 － 柏餅",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -235,6 +235,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "行事と食べ物",
+      "rows": [
+        [
+          "正月",
+          "雑煮、おせち料理"
+        ],
+        [
+          "七五三",
+          "千歳飴"
+        ],
+        [
+          "桃の節句",
+          "ちらしずし"
+        ],
+        [
+          "端午の節句",
+          "柏餅"
+        ]
+      ],
+      "caption": "千歳飴は正月より七五三と結びつく"
     }
   ]
 }

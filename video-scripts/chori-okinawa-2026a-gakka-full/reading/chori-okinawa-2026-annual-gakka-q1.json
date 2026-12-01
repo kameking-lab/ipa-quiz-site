@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。憲法35条、国民の健康で文化的な最低限度の生活を営む権利です。",
+      "say": "正解は1番。健康で文化的な最低限度の生活を営む権利は憲法第25条にあります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "健康で文化的な最低限度の生活を営む権利は憲法第25条に規定されています。",
+      "say": "1番は、権利の根拠を憲法第35条としています。第35条は住居への立入りや捜索などから守る規定です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。国の公衆衛生行政の中心的な所管省庁は厚生労働省です。",
+      "say": "2番は、公衆衛生行政と厚生労働省です。国の制度を所管し、地方の機関も地域の事業を担います。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。オタワ憲章は、人々が自らの健康をよりよく管理できるようにするヘルスプロモーションの考え方を示した。",
+      "say": "3番は、オタワ憲章とヘルスプロモーションです。人が自ら健康を改善できる環境づくりを重視します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。保健所の設置主体や業務は地域保健法に定められている。",
+      "say": "4番は、保健所と地域保健法です。同法に、保健所の設置と事業が定められています。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "憲法では、健康で文化的な最低限度の生活を営む権利と、住居などの保障は別の条文です。",
+      "say": "生存権と公衆衛生を向上させる国の責務は、第25条を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "憲法35条 － 国民の健康で文化的な最低限度の生活を営む権利",
       "error_span": "憲法35条 － 国民の健康で文化的な最低限度の生活を営む権利",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "公衆衛生行政 － 厚生労働省",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "保健所 － 地域保健法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -241,6 +241,24 @@
     {
       "claim": "健康で文化的な最低限度の生活を営む権利は憲法第25条に規定されています。",
       "source": "https://laws.e-gov.go.jp/law/321CONSTITUTION"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "公衆衛生に関係する規定",
+      "rows": [
+        [
+          "憲法25条",
+          "生存権、公衆衛生の向上"
+        ],
+        [
+          "地域保健法",
+          "保健所の設置、事業"
+        ]
+      ],
+      "caption": "憲法の条数と内容を対応させる"
     }
   ]
 }

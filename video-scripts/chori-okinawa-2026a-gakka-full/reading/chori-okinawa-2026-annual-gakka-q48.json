@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄アは、3。空欄ウは、6。空欄イは、3です。",
+      "say": "正解は4番。小さじ1杯の砂糖は約3グラム、みそとしょうゆは約6グラム、大さじの容量は小さじの3倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "小さじは5ミリリットル、大さじは15ミリリットルです。",
+      "say": "4番は、3グラム、6グラム、3倍です。小さじは5ミリリットル、大さじは15ミリリットルで、15を5で割ると3です。砂糖としょうゆは同じ小さじ1杯でも、同じ重さにはなりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小さじ1の上白糖は約3グラム、みそやしょうゆは約6グラムです。",
+      "say": "大さじと小さじを比べるときは容量、調味料を比べるときは重さを見ます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "3 － 6 － 3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -242,6 +242,38 @@
       "literal": "g",
       "meaning": "単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "計量スプーンの容量と調味料の重さ",
+      "rows": [
+        [
+          "小さじ1杯",
+          "5 mL"
+        ],
+        [
+          "大さじ1杯",
+          "15 mL、15 ÷ 5 ＝ 3倍"
+        ],
+        [
+          "小さじ1杯の砂糖",
+          "約3 g"
+        ],
+        [
+          "小さじ1杯のみそ・しょうゆ",
+          "約6 g"
+        ]
+      ],
+      "caption": "同じ小さじ1杯でも重さは材料によって異なる",
+      "pinned_numbers": [
+        "小さじ 5 mL",
+        "大さじ 15 mL",
+        "砂糖 約3 g",
+        "みそ・しょうゆ 約6 g"
+      ]
     }
   ]
 }

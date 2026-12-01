@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。鶏の液卵は、殺菌液卵にのみ成分規格が定められている。",
+      "say": "正解は3番。成分規格は殺菌液卵だけにある、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "殺菌液卵と未殺菌液卵にはそれぞれ成分規格があり、殺菌液卵ではサルモネラ属菌陰性、未殺菌液卵では細菌数で判定する。",
+      "say": "3番は、殺菌した液卵だけに規格があるとしています。未殺菌の液卵にも成分規格があり、殺菌したものとは基準が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。殻付き卵は低温保管が望ましく、10度以下に保つことが目安となります。",
+      "say": "1番は、殻つき卵を10度以下で保存するという目安です。低温で菌の増殖を抑えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。液卵の保存基準は一般に8度以下で、冷凍品には別の条件があります。",
+      "say": "2番は、液卵を8度以下で保存するとしています。殻を割った後の液卵は、温度を管理して扱います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。未殺菌液卵は十分に加熱して使う。",
+      "say": "4番は、未殺菌液卵を食べる前に加熱する説明です。加熱して菌による危害を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鶏卵の衛生管理は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "殻つき卵と液卵では保存の目安が異なります。液卵は殺菌の有無による規格も確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "鶏の液卵は、殺菌液卵にのみ成分規格が定められている。",
       "error_span": "鶏の液卵は、殺菌液卵にのみ成分規格が定められている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "未殺菌液卵は、食べる前に加熱殺菌が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "鶏卵の保存と規格",
+      "rows": [
+        [
+          "殻付き卵",
+          "10℃以下での保存が望ましい"
+        ],
+        [
+          "液卵",
+          "8℃以下で保存する"
+        ]
+      ],
+      "caption": "液卵の成分規格は殺菌の有無で異なる"
     }
   ]
 }

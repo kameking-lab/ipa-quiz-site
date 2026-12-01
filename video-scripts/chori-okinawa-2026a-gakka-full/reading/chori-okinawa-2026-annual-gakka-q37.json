@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。医薬品です。",
+      "say": "正解は4番。医薬品は、食品衛生法が規格を定めるこの選択肢の範囲から外れます。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "医薬品の品質、有効性や安全性は主に医薬品医療機器等法が扱います。",
+      "say": "4番は、医薬品です。医薬品の品質や安全に関わる制度は、主に医薬品医療機器等法にあります。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食品に触れる器具には材質に応じた規格基準があります。",
+      "say": "2番は、器具です。食品に直接触れる器具から、衛生上の問題が生じないよう規格などを定めます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食品用の容器包装には、食品衛生法に基づく規格基準が適用される。",
+      "say": "3番は、容器包装です。食品を入れたり包んだりする材料にも、衛生上の基準が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "食品衛生法は、添加物の成分規格や使用基準などを定める根拠になります。",
+      "say": "添加物も食品衛生法が扱います。食品そのものと、それを扱う材料までが関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,14 +165,14 @@
       "judgement_span": "添加物",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "器具",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "correct",
       "judgement_span": "医薬品",
       "error_span": "医薬品",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],

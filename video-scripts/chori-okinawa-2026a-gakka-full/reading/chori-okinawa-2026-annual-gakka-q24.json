@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。生活習慣病の発症予防を目的とした栄養素の指標として、耐容上限量が設定されている。",
+      "say": "正解は3番。生活習慣病の発症予防のために設けるのは目標量です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "耐容上限量は過剰摂取による健康障害を防ぐための指標で、生活習慣病の予防を目的とした指標は目標量です。",
+      "say": "3番は、発症予防に耐容上限量を使うとしています。耐容上限量は、栄養素の取り過ぎによる健康障害を避ける指標です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。2025年版の食事摂取基準は2025年度から2029年度まで使用される。",
+      "say": "1番は、2025年度から5年間用いるという説明です。2025年版の対象期間に合っています。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2025年版は生活機能の維持、向上の観点から、骨粗鬆症とエネルギー、栄養素の関係も扱います。",
+      "say": "4番は、骨粗しょう症とエネルギーや栄養素の関係が整理されたという説明です。生活機能の維持や向上も考慮します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "成人のエネルギー収支の状態を評価する際、ビーエムアイや体重の変化が指標になります。",
+      "say": "生活習慣病の予防、過剰摂取の回避、体格の評価で、指標を使い分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,14 +177,14 @@
       "judgement_span": "エネルギーの摂取量および消費量のバランスの維持を示す指標として、BＭＩ（体格指数）を使用する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "生活習慣病の発症予防を目的とした栄養素の指標として、耐容上限量が設定されている。",
       "error_span": "生活習慣病の発症予防を目的とした栄養素の指標として、耐容上限量が設定されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -246,6 +246,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食事摂取基準の指標と目的",
+      "rows": [
+        [
+          "目標量",
+          "生活習慣病の発症予防"
+        ],
+        [
+          "耐容上限量",
+          "過剰摂取による障害を避ける"
+        ],
+        [
+          "BMI",
+          "エネルギー摂取と消費のバランス"
+        ]
+      ],
+      "caption": "測りたい目的から指標を選ぶ"
     }
   ]
 }

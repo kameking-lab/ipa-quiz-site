@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。光化学オキシダント濃度です。",
+      "say": "正解は1番。光化学オキシダントは大気汚染の指標です。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "光化学オキシダントは大気汚染に関する指標です。",
+      "say": "1番は、光化学オキシダントです。日光の影響で大気中にできるオゾンなどを指すため、水質の指標には入りません。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーオーディーは水中の有機物などを微生物が分解する際に消費する酸素量を表します。",
+      "say": "2番は、ビーオーディーです。水中の有機物などを微生物が分解するときに使う酸素の量を指標にします。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーオーディーは水中の有機物などを酸化するのに必要な酸素量を表します。",
+      "say": "3番は、シーオーディーです。化学反応で汚れを酸化するのに必要な酸素の量に換算します。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ペーハーは水の酸性やアルカリ性の程度を示す水質指標です。",
+      "say": "水の酸性やアルカリ性を表すピーエイチも、水質の指標です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "光化学オキシダント濃度",
       "error_span": "光化学オキシダント濃度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -191,7 +191,7 @@
       "judgement_span": "ｐＨ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     }
   ],
   "symbols": [
@@ -239,6 +239,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "汚染の指標と測る対象",
+      "rows": [
+        [
+          "光化学オキシダント",
+          "大気"
+        ],
+        [
+          "BOD",
+          "微生物による分解で使う酸素"
+        ],
+        [
+          "COD",
+          "化学的な酸化に必要な酸素"
+        ]
+      ],
+      "caption": "大気と水質の指標を区別する"
     }
   ]
 }

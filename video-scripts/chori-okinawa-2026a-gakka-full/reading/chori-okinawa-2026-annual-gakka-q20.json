@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大腸では、消化酵素による分解は起こらず、水分を吸収する。",
+      "say": "正解は4番。大腸では、残った水分などを吸収します。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大腸は水分や電解質を吸収し便を形成する。",
+      "say": "4番は、大腸での水分吸収です。消化酵素で食べ物を分解するよりも、水分を吸収して便を作る働きが中心です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。だ液のアミラーゼはでんぷんを分解する。たんぱく質の消化は胃などで進む。",
+      "say": "1番は、だ液でたんぱく質の消化が始まるとしています。だ液のアミラーゼが分けるのはでん粉です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。嚥下では反射が働き、食塊を気管ではなく食道に送る。",
+      "say": "2番は、飲み込んだ食べ物が気管に行くとしています。食べ物は食道へ進み、気管の入口は閉じます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。消化された栄養素の多くは小腸で吸収される。",
+      "say": "3番は、胃でほとんどの栄養素を吸収するとしています。多くの栄養素は小腸から吸収します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小腸のように消化酵素によって広く栄養素を分解する場所ではありません。",
+      "say": "食べ物の通り道、消化、吸収を、器官ごとに分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "咽頭では、反射的に嚥下 運動が起こり、 食塊を気管に送る。",
       "error_span": "咽頭では、反射的に嚥下 運動が起こり、 食塊を気管に送る。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃では、栄養素の吸収のほとんどを行う。",
       "error_span": "胃では、栄養素の吸収のほとんどを行う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "大腸では、消化酵素による分解は起こらず、水分を吸収する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食べ物が通る場所と主な働き",
+      "rows": [
+        [
+          "口",
+          "だ液アミラーゼででん粉を消化"
+        ],
+        [
+          "食道",
+          "食べ物を胃へ送る"
+        ],
+        [
+          "小腸",
+          "多くの栄養素を吸収"
+        ],
+        [
+          "大腸",
+          "水分などを吸収"
+        ]
+      ],
+      "caption": "吸収の場所を区別する"
     }
   ]
 }

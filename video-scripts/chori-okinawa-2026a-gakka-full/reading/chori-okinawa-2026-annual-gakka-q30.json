@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。各重要管理点、シーシーピー、に対する管理基準の設定です。",
+      "say": "正解は2番。重要管理点ごとの管理基準は、ハサップの原則の中で決めます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "個別の重要管理点に管理基準を設定するのは、ハサップの原則に含まれます。",
+      "say": "2番は、重要管理点の管理基準です。たとえば加熱が重要なら、そこで守る温度や時間を定めます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。調理用水の水質確認などは一般衛生管理に含まれます。",
+      "say": "1番は、使用水の衛生管理です。どの食品を作る場合にも必要です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不適合品などを回収できる手順の整備は、一般衛生管理で扱います。",
+      "say": "4番は、製品回収の仕組みです。食品に問題が起きたときの対応を日ごろから整えておきます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "設備や機械器具を日頃から保守点検することは、一般衛生管理の一部です。",
+      "say": "施設や器具の点検も共通の衛生管理です。個別の製造工程に設定する基準と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "使用水の衛生管理",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "各重要管理点（CCＰ）に対する管理基準の設定",
       "error_span": "各重要管理点（CCＰ）に対する管理基準の設定",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "施設・設備・機械器具の保守点検",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -251,6 +251,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "一般衛生管理とHACCP",
+      "rows": [
+        [
+          "一般衛生管理",
+          "使用水、施設点検、回収体制など"
+        ],
+        [
+          "HACCPの原則",
+          "重要管理点の管理基準を設定"
+        ]
+      ],
+      "caption": "共通の対策か個別工程の基準かを見る"
     }
   ]
 }

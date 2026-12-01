@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。遺伝子組換え農作物の混入がない原材料を使用している場合、非遺伝子組換えである旨は、義務表示である。",
+      "say": "正解は4番。遺伝子組換えでない旨を必ず表示する、という説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "組換え原料が混入していないことが確認できる場合の遺伝子組換えでないの表示は任意です。",
+      "say": "4番は、組換え原料の混入がない場合の義務表示としています。混入がないことを確認するなど、要件を満たせば任意で表示できます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。表示義務の対象となる食品では、分別管理された遺伝子組換え原料を使用した場合、その旨を表示する。",
+      "say": "1番は、対象となる組換え食品に組換えである旨を表示する決まりです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。対象農産物で組換え原料と非組換え原料を分別していない場合は、不分別であることを表示する。",
+      "say": "2番は、対象品目で組換えと非組換えを分けていない場合に、不分別と表示する決まりです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。適切な分別生産流通管理を行ったことは、所定の条件の下で任意に表示できます。",
+      "say": "3番は、分別して管理した旨を任意で表示できるという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遺伝子組換え食品の表示は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "組換え、不分別、分別管理済みのそれぞれについて、表示の要件を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "遺伝子組換え農作物の混入がない原材料を使用している場合、「非遺伝子組換えである旨」は、義務表示である。",
       "error_span": "遺伝子組換え農作物の混入がない原材料を使用している場合、「非遺伝子組換えである旨」は、義務表示である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "遺伝子組換え食品の表示",
+      "rows": [
+        [
+          "組換え、不分別",
+          "該当する場合は義務表示"
+        ],
+        [
+          "分別管理済み",
+          "要件により任意表示"
+        ],
+        [
+          "組換えでない",
+          "混入がないことを確認し任意表示"
+        ]
+      ],
+      "caption": "対象品目と条件を確認する"
     }
   ]
 }

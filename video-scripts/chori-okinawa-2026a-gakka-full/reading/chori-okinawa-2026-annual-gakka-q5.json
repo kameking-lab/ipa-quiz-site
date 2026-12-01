@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは、ペスト。空欄エは、ワイル病。空欄イは、デング熱。空欄ウは、マラリアです。",
+      "say": "正解は2番。ネズミに関わるのはペストとワイル病、蚊が媒介するのはデング熱とマラリアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ペストやワイル病にはネズミが関与し、デング熱とマラリアは蚊が媒介する。",
+      "say": "2番は、2つずつを正しく振り分けています。ペストにはネズミなどに付くノミ、ワイル病には感染した動物の尿などが関わります。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ペストにはネズミなどが関与する。マラリアの媒介動物は蚊です。",
+      "say": "1番は、マラリアをネズミ、ワイル病を蚊に入れています。マラリアはハマダラカが媒介します。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。デング熱は蚊が媒介する。ワイル病やペストにはげっ歯類などが関わる。",
+      "say": "3番は、デング熱をネズミ、ペストを蚊に入れています。デング熱はウイルスを持つ蚊に刺されて感染します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。デング熱とマラリアは、いずれも蚊によって媒介される。",
+      "say": "4番は、デング熱とマラリアをネズミの側に置いています。この2つはどちらも蚊が媒介します。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感染症の媒介動物は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "感染したネズミなどに関わる病気と、蚊が人を刺してうつす病気を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "ペスト － ワイル病 － デング熱 － マラリア",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "デング熱 － マラリア － ワイル病 － ペスト",
       "error_span": "デング熱 － マラリア － ワイル病 － ペスト",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -271,6 +271,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "感染症と媒介する動物",
+      "rows": [
+        [
+          "ネズミに関係",
+          "ペスト、ワイル病"
+        ],
+        [
+          "蚊が媒介",
+          "デング熱、マラリア"
+        ]
+      ],
+      "caption": "ペストではネズミなどに付くノミも関わる"
     }
   ]
 }

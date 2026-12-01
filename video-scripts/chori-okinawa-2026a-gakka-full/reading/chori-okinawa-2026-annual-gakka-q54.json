@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。筋線維に対して平行に切るです。",
+      "say": "正解は4番。肉の筋繊維と平行に切る方法は、軟らかく食べるためには適していません。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "筋繊維を断つ方向に切ると、繊維が短くなってかみ切りやすくなる。",
+      "say": "4番は、筋繊維と同じ向きに切る方法です。繊維が長いまま残ります。繊維を横切って短くすると、かみ切りやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。酸を含む調味液に漬けることで、肉のたんぱく質や組織の性状を変えられる。",
+      "say": "1番は、マリネです。酸のある調味液などにつけると、肉の食感が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。結合組織の多い部位は長く煮るとコラーゲンがゼラチン化し、軟らかくなる。",
+      "say": "2番は、長時間煮込む方法です。すじのコラーゲンがゼラチンになると、軟らかくなります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。しょうがのたんぱく質分解酵素によって肉を軟らかくする方法があります。",
+      "say": "3番は、しょうが汁につける方法です。しょうがの酵素がたんぱく質に働きます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肉の軟化は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "切る向きで変わるのは、口に入った肉の繊維の長さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "筋線維に対して平行に切る。",
       "error_span": "筋線維に対して平行に切る。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -226,6 +226,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "肉の切り方と繊維の長さ",
+      "rows": [
+        [
+          "繊維と平行",
+          "長い繊維が残る"
+        ],
+        [
+          "繊維を横切る",
+          "繊維が短くなる"
+        ]
+      ],
+      "caption": "かみ切りやすさを比べる"
     }
   ]
 }

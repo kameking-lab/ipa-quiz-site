@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。離乳食の調味において、月齢に関わらず蜂蜜を使ってもよいです。",
+      "say": "正解は1番。1歳未満の離乳食には、はちみつを使いません。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "はちみつは乳児ボツリヌス症を防ぐため、1歳未満の乳児に与えない。",
+      "say": "1番は、月齢によらず使えるとしています。乳児の腸ではボツリヌス菌が増えて毒素を作ることがあるため、満1歳までは与えません。",
       "transform_codes": [
         "format"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。初乳には分泌型アイジーエーなど、感染から乳児を守るのに役立つ成分が多いです。",
+      "say": "2番は、初乳の免疫グロブリンエーです。粘膜で病原体から体を守る働きに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。離乳初期は1日1回、少量から試し、食べる様子を見ながら増やしていく。",
+      "say": "3番は、1日1回1さじから始める説明です。少量で飲み込み方などを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。発達段階に合わせ、なめらかにつぶした形から舌や歯ぐきでつぶせる形などに段階的に進める。",
+      "say": "4番は、なめらかにすりつぶしたものから固形へと進める説明です。成長に合わせて形や硬さを変えます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乳児期の栄養は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "離乳食は成長に合わせて進め、はちみつを与え始める年齢も守ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "離乳食の調味において、月齢に関わらず蜂蜜 を使ってもよい。",
       "error_span": "離乳食の調味において、月齢に関わらず蜂蜜 を使ってもよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -240,6 +240,28 @@
       "literal": "IgA",
       "meaning": "英字の略語またはラベル",
       "reading": "アイジーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "離乳食の進め方と安全",
+      "rows": [
+        [
+          "始め方",
+          "1日1回1さじから"
+        ],
+        [
+          "食品の形",
+          "なめらかなものから段階的に"
+        ],
+        [
+          "はちみつ",
+          "1歳未満には与えない"
+        ]
+      ],
+      "caption": "成長を見て量と形を変える"
     }
   ]
 }

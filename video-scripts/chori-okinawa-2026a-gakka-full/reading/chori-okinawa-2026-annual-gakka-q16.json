@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。果物、りんご、みかん等の果実の主材料の重量がおおよそ50グラムです。",
+      "say": "正解は3番。果物の1つの目安は、主材料100グラムです。",
       "transform_codes": [
         "format",
         "label",
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "果物は主材料の重量約100グラムを1つとする。",
+      "say": "3番は、りんごなどを50グラムとしています。食事バランスガイドで果物1つに数えるのはおよそ100グラムです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。主食は主材料に由来する炭水化物の量を基準にし、約40グラムを1つと数える。",
+      "say": "1番は、主食を炭水化物約40グラムとしています。料理全体の重さより、主材料から来る炭水化物を見ます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。副菜は野菜などの主材料の重量約70グラムを1つとする。",
+      "say": "2番は、副菜の野菜などを主材料約70グラムとしています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。主菜では肉、魚、卵や大豆などの主材料に由来するたんぱく質約6グラムを1つとする。",
+      "say": "4番は、主菜をたんぱく質約6グラムとしています。肉や魚の重さそのものとは違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食事バランスガイドは、選択肢が示す条件を一つずつ確かめます。",
+      "say": "同じ1つでも、食品を量る区分と、含まれる成分で決める区分があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "副菜 － ビタミンやミネラル、食物繊維の供給源となる野菜等に関して主材料の重量がおおよそ70ｇ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "果物 － りんご、みかん等の果実の主材料の重量がおおよそ50ｇ",
       "error_span": "果物 － りんご、みかん等の果実の主材料の重量がおおよそ50ｇ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -269,6 +269,32 @@
     {
       "claim": "果物は主材料の重量約100gを1つとする。",
       "source": "https://www.maff.go.jp/j/balance_guide/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食事バランスガイドの1つの目安",
+      "rows": [
+        [
+          "主食",
+          "炭水化物 約40 g"
+        ],
+        [
+          "副菜",
+          "主材料 約70 g"
+        ],
+        [
+          "主菜",
+          "たんぱく質 約6 g"
+        ],
+        [
+          "果物",
+          "主材料 約100 g"
+        ]
+      ],
+      "caption": "重さと成分量を区別する"
     }
   ]
 }

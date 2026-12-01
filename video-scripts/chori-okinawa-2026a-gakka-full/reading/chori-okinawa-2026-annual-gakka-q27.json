@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。麻痺性貝毒の成分であるサキシトキシンによる食中毒は、食後30分から3時間で末梢神経麻痺を起こすです。",
+      "say": "正解は4番。麻痺性貝毒のサキシトキシンは、短時間で神経の症状を起こすことがあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "麻痺性貝毒にはサキシトキシン類があり、摂取後短時間でしびれや麻痺などが現れる。",
+      "say": "4番は、食後30分から3時間で末梢神経の麻痺が出るという説明です。唇などのしびれが出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。じゃがいもの芽や緑化した部分の毒性成分は、通常の加熱だけでは十分に減らせない。",
+      "say": "1番は、じゃがいものソラニンを十分な加熱で防げるとしています。芽や緑色になった部分の毒は、加熱だけでは十分に防げません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。チョウセンアサガオの毒性にはアトロピンなどが関わる。コルヒチンはイヌサフランの成分です。",
+      "say": "2番は、チョウセンアサガオにコルヒチンがあるとしています。コルヒチンはイヌサフランと結びつきます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。フグの主要な毒性成分はテトロドトキシンであり、通常の煮沸では十分に無毒化できません。",
+      "say": "3番は、フグの毒をパリトキシンとしています。フグで代表的なのはテトロドトキシンです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貝毒による食中毒では、原因食品の種類と症状を対応させて覚えます。",
+      "say": "自然毒は、食品ごとに成分が違います。ふつうの加熱で安全にならないものもあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "麻痺性貝毒の成分であるサキシトキシンによる食中毒は、食後30分～3時間で末梢神経麻痺を起こす。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品と自然毒の対応",
+      "rows": [
+        [
+          "麻痺性貝毒",
+          "サキシトキシンなど"
+        ],
+        [
+          "フグ",
+          "テトロドトキシン"
+        ],
+        [
+          "イヌサフラン",
+          "コルヒチン"
+        ]
+      ],
+      "caption": "加熱だけに頼らず原因食品を避ける"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。食中毒調査の実施です。",
+      "say": "正解は1番。食中毒調査を定めるのは食品衛生法です。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "食中毒発生時の調査、届出などは主に食品衛生法に基づいて行う。",
+      "say": "1番は、食中毒の調査です。発生した事故について調べる具体的な手続は、食品衛生法に基づきます。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食品安全基本法に基づき、内閣府に食品安全委員会が設置される。",
+      "say": "2番は、食品安全委員会の設置です。食品安全基本法に基づき、食品による健康への影響を調べます。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食品安全基本法は、食品の健康への影響を科学的に評価することを規定する。",
+      "say": "3番は、食品健康影響評価です。危害の原因となるものが、どの程度健康に影響しうるかを評価します。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食品安全基本法は食品関連事業者の安全確保に関する責務を規定する。",
+      "say": "4番は、食品関連事業者の責務です。食品の安全確保について、事業者が担う役割を食品安全基本法が定めています。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品安全基本法は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "食中毒が起きた後の調査と、食品による健康影響の評価を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "verdict": "correct",
       "judgement_span": "食中毒調査の実施",
       "error_span": "食中毒調査の実施",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -232,6 +232,24 @@
     {
       "claim": "食中毒発生時の調査、届出などは主に食品衛生法に基づいて行う。",
       "source": "https://laws.e-gov.go.jp/law/415AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "食中毒の調査と健康影響評価",
+      "rows": [
+        [
+          "食中毒の調査",
+          "食品衛生法"
+        ],
+        [
+          "食品健康影響評価・食品安全委員会",
+          "食品安全基本法"
+        ]
+      ],
+      "caption": "調べる対象と根拠法を区別する"
     }
   ]
 }

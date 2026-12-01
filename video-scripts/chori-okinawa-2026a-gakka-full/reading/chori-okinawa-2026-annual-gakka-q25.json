@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。潜伏期間は2から5日である。",
+      "say": "正解は2番。ウェルシュ菌食中毒の潜伏期間を2日から5日とした点が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "発症までの時間は多くの場合、数時間から半日程度です。",
+      "say": "2番は、症状が出るまで数日としています。典型的には食後6時間から18時間程度です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ウェルシュ菌が作る芽胞には耐熱性があり、通常の調理加熱で生き残ることがあります。",
+      "say": "1番は、加熱に強い芽胞を作ることです。ふつうの加熱で芽胞が残る場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加熱後すぐ食べない食品は速やかに冷却し、残った芽胞から菌が増殖するのを防ぎます。",
+      "say": "4番は、加熱した食品を急速に冷やす対策です。大鍋の料理などは冷めるまでに時間がかかるため、長時間の放置を避けます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ウェルシュ菌は酸素濃度の低い環境で発育する嫌気性菌です。",
+      "say": "ウェルシュ菌は酸素の少ない場所で増えやすい菌です。調理後の冷却や保存も管理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "潜伏期間は2～5日である。",
       "error_span": "潜伏期間は2～5日である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -185,7 +185,7 @@
       "judgement_span": "菌は偏性嫌気性で酸素がない状態でのみ発育する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
@@ -221,6 +221,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "ウェルシュ菌食中毒の特徴",
+      "rows": [
+        [
+          "潜伏期間",
+          "通常6〜18時間程度"
+        ],
+        [
+          "芽胞",
+          "通常の加熱で残る場合がある"
+        ],
+        [
+          "予防",
+          "調理後は速やかに冷却"
+        ]
+      ],
+      "caption": "加熱後の温度管理も必要"
     }
   ]
 }

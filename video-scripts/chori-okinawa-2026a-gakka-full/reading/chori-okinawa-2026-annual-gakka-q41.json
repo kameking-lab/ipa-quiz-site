@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。加熱調理操作には、うま味成分抽出がある。",
+      "say": "正解は2番。うま味成分の抽出を、加熱調理操作の分類に置いた点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "うま味成分の抽出は調味操作に分類する。",
+      "say": "2番は、抽出を加熱調理操作としています。設問の分類では、うま味を取り出す抽出は別の操作です。水に浸すだけで成分を取り出せる場合もあります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。調理操作とは切断、加熱など、計画から盛り付けまでの過程を構成する個々の処理です。",
+      "say": "1番は、調理操作を過程の中の個々の処理としています。切る、加熱する、盛り付けるなどの操作が組み合わさります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。刺身やサラダでは、切断や混合などの非加熱操作で仕上げる。",
+      "say": "3番は、非加熱の操作が刺身やサラダを仕上げるという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。切砕や成形は、主に力を加えて形を変える非加熱操作です。",
+      "say": "4番は、細かく切る、形を整える操作です。これらは火を使わなくても行えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "だしを取る工程では加熱を併用することもある。",
+      "say": "温めて食品を変化させる操作と、味の成分を取り出す操作は、目的から区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "加熱調理操作には、うま味成分抽出がある。",
       "error_span": "加熱調理操作には、うま味成分抽出がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "非加熱調理操作は、下ごしらえだけでなく、刺し身、サラダのように仕上げを受けもつことも多い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "非加熱調理操作には、切砕 ・成形がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],

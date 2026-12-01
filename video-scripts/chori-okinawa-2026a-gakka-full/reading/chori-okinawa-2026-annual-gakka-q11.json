@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは、18。空欄ウは、100。空欄イは、栄養成分量です。",
+      "say": "正解は3番。空欄は18群、可食部100グラム、栄養成分量です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "増補2023年の成分表は食品を18群に分類し、原則として可食部100グラム当たりの栄養成分量を掲載する。",
+      "say": "3番は、18群と可食部100グラムを選んでいます。同じ重さを基準にするので、食品同士を比較できます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食品群の数は5ではなく18です。成分値には水分に加え各種栄養成分が含まれます。",
+      "say": "1番は、100グラムは合っていますが、食品群を5つとし、用途を水分量だけに限っています。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食品群は18群で、可食部100グラム当たりの各成分を示します。",
+      "say": "4番は、25群と千グラムです。表の基準は千グラムではなく100グラムです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "成分値の基準は可食部100グラムで、分類される食品群の数は18です。",
+      "say": "皮や骨を取った食べられる部分の重さから、実際の栄養成分量を求めます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -185,14 +185,14 @@
       "judgement_span": "10 － 1，000 － 栄養成分量",
       "error_span": "10 － 1，000 － 栄養成分量",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "18 － 100 － 栄養成分量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "25 － 1，000 － 水分量",
       "error_span": "25 － 1，000 － 水分量",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -315,6 +315,28 @@
     {
       "claim": "増補2023年の成分表は食品を18群に分類し、原則として可食部100g当たりの栄養成分量を掲載する。",
       "source": "https://www.mext.go.jp/a_menu/syokuhinseibun/mext_00001.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "食品成分表の見方",
+      "rows": [
+        [
+          "分類",
+          "18群"
+        ],
+        [
+          "基準重量",
+          "可食部100 g"
+        ],
+        [
+          "用途",
+          "栄養成分量の算出"
+        ]
+      ],
+      "caption": "皮や骨などを除いた可食部が基準"
     }
   ]
 }

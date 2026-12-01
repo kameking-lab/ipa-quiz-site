@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。発色剤、亜塩素酸ナトリウムです。",
+      "say": "正解は3番。亜塩素酸ナトリウムを発色剤とした組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "亜塩素酸ナトリウムは漂白剤などとして使われる。",
+      "say": "3番は、亜塩素酸ナトリウムです。これは漂白剤などに使います。名前が似た亜硝酸ナトリウムは発色剤です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アスパルテームは、少量で強い甘味を付ける食品添加物です。",
+      "say": "1番は、アスパルテームと甘味料です。食品に甘みをつけます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。銅クロロフィリンナトリウムは緑色を付ける着色料です。",
+      "say": "2番は、銅クロロフィリンナトリウムと着色料です。緑色をつける用途があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。安息香酸は食品の微生物の増殖を抑える保存料として使う。",
+      "say": "4番は、安息香酸と保存料です。食品の劣化につながる微生物の増殖を抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食肉の発色剤には亜硝酸ナトリウムなどがあります。",
+      "say": "亜塩素酸と亜硝酸で言葉も用途も変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "着色料 － 銅クロロフィリンナトリウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "発色剤 － 亜塩素酸ナトリウム",
       "error_span": "発色剤 － 亜塩素酸ナトリウム",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "保存料 － 安息香酸",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -231,6 +231,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "似た名前の添加物",
+      "rows": [
+        [
+          "亜塩素酸ナトリウム",
+          "漂白剤など"
+        ],
+        [
+          "亜硝酸ナトリウム",
+          "発色剤"
+        ]
+      ],
+      "caption": "物質名と用途を照合する"
     }
   ]
 }

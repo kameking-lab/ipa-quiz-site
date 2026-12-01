@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。472万トンです。",
+      "say": "正解は1番。2022年度の日本の食品ロスは、推計472万トンです。",
       "transform_codes": [
         "format",
         "label",
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "令和4年度の日本の食品ロス量は、全体で約472万トンと推計された。",
+      "say": "1番は、472万トンです。まだ食べられるのに捨てられた食品を、事業と家庭の両方について合計した値です。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食品ロスの総量が600万トンを上回っていたのは過去の年度で、令和4年度の推計量は約472万トンです。",
+      "say": "2番は、600万トンです。2022年度の合計より大きく、対象年度が合いません。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。約236万トンは令和4年度の家庭系または事業系の規模であり、総量は両者の合計です。",
+      "say": "3番は、236万トンです。この年の事業系は236万トン、家庭系も236万トンなので、片方の数値です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。公表された令和4年度の推計は約472万トンで、380万トンを上回った。",
+      "say": "4番は、380万トンです。2022年度の合計としては少なく、事業系と家庭系を足した値にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品ロスは、まだ食べられるのに捨てられた食品です。",
+      "say": "事業系236万トンと家庭系236万トンを足すと、472万トンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "verdict": "correct",
       "judgement_span": "472万トン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,8 +236,35 @@
   ],
   "evidence": [
     {
-      "claim": "令和4年度の日本の食品ロス量は、全体で約472万トンと推計された。",
-      "source": "https://www.maff.go.jp/j/shokusan/recycle/syoku_loss/161227_4.html"
+      "claim": "令和4年度食品ロス量推計",
+      "source": "https://www.maff.go.jp/j/press/shokuhin/recycle/attach/pdf/240621-5.pdf#page=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "2022年度の食品ロス推計",
+      "rows": [
+        [
+          "事業系",
+          "236万 t"
+        ],
+        [
+          "家庭系",
+          "236万 t"
+        ],
+        [
+          "合計",
+          "236 ＋ 236 ＝ 472万 t"
+        ]
+      ],
+      "caption": "食べられるのに捨てられた食品の量",
+      "pinned_numbers": [
+        "2022年度",
+        "事業系236万 t",
+        "家庭系236万 t"
+      ]
     }
   ]
 }

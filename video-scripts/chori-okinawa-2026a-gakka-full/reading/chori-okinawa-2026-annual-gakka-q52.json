@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。炊き上がりの米飯の量は、もとの米の重量の2点イチから2点サン倍になる。",
+      "say": "正解は3番。炊飯後の米飯の重量は、もとの米の約2.1倍から2.3倍です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "通常のうるち米の炊飯では、吸水した米飯が生米の重量の約2点イチから2点サン倍になります。",
+      "say": "3番は、炊き上がりの重さをもとの米の重さと比べています。米が水を吸うため、炊く前より重くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高温の水では一般に吸水が速くなり、夏は長い浸漬を必要としない場合が多いです。",
+      "say": "1番は、夏の水温でも2時間から3時間浸すとしています。水温が高ければ吸水が進みやすく、そこまで長くつける必要はありません。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。炊き込み飯の塩分は具材や調味料によるが、1点ゴパーセントより低い濃度を用いる場合が多いです。",
+      "say": "4番は、炊き込み飯の塩分を出来上がりの約1.5パーセントとしています。目安としては濃い値です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "米の容量に対する加水は約1点イチから1点ニ倍が一つの目安です。",
+      "say": "仮に生米100グラムなら、2.1倍から2.3倍で約210グラムから230グラムの飯です。加える水の容量比とは区別します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -178,14 +178,14 @@
       "judgement_span": "水加減は、容量で米の1．4～1．5倍が適当である。",
       "error_span": "水加減は、容量で米の1．4～1．5倍が適当である。",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "炊き上がりの米飯の量は、もとの米の重量の2．1～2．3倍になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -277,6 +277,32 @@
       "literal": "1.2",
       "meaning": "小数",
       "reading": "1点ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "炊飯後の米飯の重量",
+      "rows": [
+        [
+          "生米",
+          "100 g"
+        ],
+        [
+          "炊き上がりの倍率",
+          "2.1〜2.3倍"
+        ],
+        [
+          "米飯",
+          "100 × 2.1〜2.3 ＝ 約210〜230 g"
+        ]
+      ],
+      "caption": "生米の重量を基準にする",
+      "pinned_numbers": [
+        "生米 100 g",
+        "重量倍率 2.1〜2.3倍"
+      ]
     }
   ]
 }

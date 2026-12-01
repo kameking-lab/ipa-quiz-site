@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。廃棄物処理法では、一般廃棄物は、国の責任で処理することが規定さている。",
+      "say": "正解は2番。一般廃棄物を国の責任で処理するとした説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "日常生活などから出る一般廃棄物は、原則として市町村が処理する。",
+      "say": "2番は、一般廃棄物の処理主体を国としています。家庭ごみなどは、市町村が計画に沿って処理します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水道法に基づく水質基準では、大腸菌は水道水から検出されないこととされる。",
+      "say": "1番は、水道水から大腸菌を検出しないという基準です。検出は衛生上よくない汚染の手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。産業廃棄物は法令で燃え殻や汚泥などに分類され、排出した事業者が適切な処理の責任を負う。",
+      "say": "3番は、産業廃棄物は20種類で、排出事業者に処理責任があるとしています。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。メチル水銀で汚染された魚介類などを通して水俣病が発生した。",
+      "say": "4番は、水俣病とメチル水銀です。汚染された魚介類を食べることなどを通して被害が起こりました。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "環境衛生の制度は、選択肢が示す条件を一つずつ確かめます。",
+      "say": "処理を担う人は、一般廃棄物か産業廃棄物かによって変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "廃棄物処理法では、一般廃棄物は、国の責任で処理することが規定さている。",
       "error_span": "廃棄物処理法では、一般廃棄物は、国の責任で処理することが規定さている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -232,6 +232,24 @@
     {
       "claim": "日常生活などから出る一般廃棄物は、原則として市町村が処理する。",
       "source": "https://laws.e-gov.go.jp/law/332AC0000000177"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "廃棄物の処理責任",
+      "rows": [
+        [
+          "一般廃棄物",
+          "市町村"
+        ],
+        [
+          "産業廃棄物",
+          "排出事業者"
+        ]
+      ],
+      "caption": "廃棄物の区分から担当を確認"
     }
   ]
 }

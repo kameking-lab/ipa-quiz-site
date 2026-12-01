@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは体脂肪。空欄イはメートル。空欄ウは運動療法です。",
+      "say": "正解は3番。体脂肪、メートル、運動療法の組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肥満は体脂肪が過剰に蓄積した状態です。ビーエムアイは体重を、メートルで表した身長の二乗で割ります。食事療法とともに運動療法を取り入れます。",
+      "say": "3番は、体脂肪の蓄積、メートルで測った身長、食事療法と運動の組合せです。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肥満は体脂肪が過剰な状態であり、ビーエムアイの計算では身長をメートルで表す。",
+      "say": "1番は、蓄積するものを筋肉としています。肥満では過剰な体脂肪の蓄積を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脂肪の蓄積は当てはまるが、ビーエムアイは体重をメートルで表した身長の二乗で割る。",
+      "say": "2番は、体脂肪は合っていますが、身長をセンチメートルの数値のまま使っています。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーエムアイの身長の単位はメートルだが、肥満の定義は筋肉の蓄積ではありません。",
+      "say": "4番は、メートルは合っていますが、蓄積するものを筋肉としています。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "身長はセンチメートルのまま計算しないようにします。",
+      "say": "身長160センチメートルを1.60メートルに直します。体重64キログラムなら64を1.60の2乗で割って、ビーエムアイは25です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "体脂肪 － ｍ － 運動療法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -258,6 +258,33 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "BMIの計算例",
+      "rows": [
+        [
+          "体重",
+          "64 kg"
+        ],
+        [
+          "身長",
+          "160 cm ＝ 1.60 m"
+        ],
+        [
+          "計算",
+          "64 ÷ 1.60² ＝ 25"
+        ]
+      ],
+      "caption": "身長はcmからmに直す",
+      "pinned_numbers": [
+        "体重 64 kg",
+        "身長 160 cm ＝ 1.60 m",
+        "肥満の目安 BMI 25以上"
+      ]
     }
   ]
 }

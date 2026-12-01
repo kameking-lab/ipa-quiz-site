@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。加熱中の蒸発率が高いため、加える水、だし汁、の量が多くなり、煮物では加熱ムラや調味の不均一が起こりにくいです。",
+      "say": "正解は1番。大量調理で蒸発率が上がり、加熱むらが起こりにくいとした説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大量に煮ると食材量に対する蒸発の割合は小さくなりやすい。",
+      "say": "1番は、水の蒸発する割合が高く、味が均一になりやすいとしています。中身に対する表面の割合は小さくなりやすく、具材が多いと熱や調味が均一に届きにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大量調理では余熱が残りやすいため、消火後も加熱が進むことを考慮する。",
+      "say": "2番は、余熱で加熱時間を短縮できるという説明です。大きな鍋は火を止めた後も熱が残りやすいです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。加熱条件の違いは、食品の色、硬さ、風味や栄養成分に影響する。",
+      "say": "3番は、加熱条件が色、味、食感などに強く影響するという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大量の液体を加熱する場合は、少量調理より温度上昇が緩やかなことがあります。",
+      "say": "4番は、水を使う加熱で温度が上がるまで時間がかかるという説明です。多くの水や食材を温めるためです。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加熱や調味が不均一にならないよう工夫が必要です。",
+      "say": "蒸発する割合、温まり方のむら、余熱の長さを大量調理の条件として見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "加熱中の蒸発率が高いため、加える水（だし汁）の量が多くなり、煮物では加熱ムラや調味の不均一が起こりにくい。",
       "error_span": "加熱中の蒸発率が高いため、加える水（だし汁）の量が多くなり、煮物では加熱ムラや調味の不均一が起こりにくい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,32 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "大量調理と少量調理の違い",
+      "rows": [
+        [
+          "蒸発率",
+          "低くなりやすい"
+        ],
+        [
+          "温度上昇",
+          "緩やかになりやすい"
+        ],
+        [
+          "余熱",
+          "大きい"
+        ],
+        [
+          "加熱、調味",
+          "むらが起こりやすい"
+        ]
+      ],
+      "caption": "鍋に入る量が増えたときの変化"
     }
   ]
 }

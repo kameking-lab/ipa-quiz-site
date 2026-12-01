@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ヘモグロビン、エイチビーエーワンシー値です。",
+      "say": "正解は4番。糖尿病の診断基準に使うのはヘモグロビンエーワンシーです。",
       "transform_codes": [
         "format",
         "label",
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エイチビーエー1シー値は過去の一定期間の血糖の状態を反映し、血糖値などとともに糖尿病の診断に使う。",
+      "say": "4番は、ヘモグロビンエーワンシーです。ヘモグロビンにどれだけ糖が付いたかを測り、過去しばらくの血糖の傾向を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腹囲は内臓脂肪の蓄積を把握する目安として使われる。",
+      "say": "1番は、腹囲です。腹まわりの脂肪蓄積の目安で、血糖を示す値ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。トリグリセライド値は脂質異常症などの評価に用いる。",
+      "say": "3番は、トリグリセライドです。血液中の中性脂肪の量を示します。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エルディーエルコレステロール値は脂質異常症を評価する項目です。",
+      "say": "血糖値やヘモグロビンエーワンシーと、コレステロールなど血液中の脂質を区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウエスト周囲径（腹囲）",
       "error_span": "ウエスト周囲径（腹囲）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -175,14 +175,14 @@
       "judgement_span": "ＬDＬコレステロール値",
       "error_span": "ＬDＬコレステロール値",
       "reason_mode": "brief",
-      "covered_by": "summary"
+      "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "トリグリセライド値",
       "error_span": "トリグリセライド値",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "ヘモグロビン（Ｈｂ）A1ｃ値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -239,6 +239,24 @@
       "literal": "c",
       "meaning": "英字の略語またはラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "血糖と脂質の検査",
+      "rows": [
+        [
+          "HbA1c",
+          "過去しばらくの血糖状態"
+        ],
+        [
+          "LDLコレステロール・中性脂肪",
+          "血中の脂質"
+        ]
+      ],
+      "caption": "何を測る数値かを確かめる"
     }
   ]
 }

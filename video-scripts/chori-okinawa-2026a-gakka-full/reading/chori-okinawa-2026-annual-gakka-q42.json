@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。目的は褐変防止。浸漬の例はいわしの油漬けです。",
+      "say": "正解は2番。いわしの油漬けを褐変防止の例とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "いわしの油漬けは風味付けや保存のために行う。",
+      "say": "2番は、褐変防止といわしの油漬けです。野菜や果物の切り口が茶色くなるのを防ぐ浸漬とは、目的が違います。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。炊飯前に米を水に浸すと、水を吸って膨らみ、加熱で軟らかくなりやすくなる。",
+      "say": "1番は、米を水に浸す方法です。米粒が水を吸って膨らみ、炊きやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。酢漬けは酸味を付け、ペーハーを下げて保存性を高める場合があります。",
+      "say": "3番は、野菜を酢に漬ける方法です。味をつけ、酸性にして保存性を高めます。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大豆を重曹水に浸すと、アルカリの作用で細胞組織を軟らかくしやすい。",
+      "say": "4番は、大豆を重曹水に浸す方法です。アルカリ性によって組織をやわらかくする効果を利用します。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "褐変防止の例には果物の水さらしなどがあります。",
+      "say": "同じように液へ浸しても、吸水、味つけ、変色の防止、軟化のどれが目的かを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "褐変防止 － いわしの油漬け",
       "error_span": "褐変防止 － いわしの油漬け",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -245,6 +245,28 @@
       "literal": "pH",
       "meaning": "略語または記号",
       "reading": "ペーハー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "浸漬の例と目的",
+      "rows": [
+        [
+          "米を水に浸す",
+          "吸水、膨潤"
+        ],
+        [
+          "野菜を酢に漬ける",
+          "味つけ、保存性"
+        ],
+        [
+          "大豆を重曹水に浸す",
+          "軟化"
+        ]
+      ],
+      "caption": "食品と浸す液の組合せを見る"
     }
   ]
 }
