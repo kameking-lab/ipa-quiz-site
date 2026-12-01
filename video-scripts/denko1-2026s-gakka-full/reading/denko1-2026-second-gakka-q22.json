@@ -1,0 +1,287 @@
+{
+  "question_id": "denko1-2026-second-gakka-q22",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf",
+    "data_path": "data/questions/denko1/reviewed/20261004-q01-50.json",
+    "data_index_path": "data/questions/denko1/index.ts",
+    "attribution": "出典：令和8年度第一種電気工事士下期学科試験 問22（電気技術者試験センター）。読み上げ用に記号・単位・参照表現を書き換え。図形選択肢は正本データの識別用説明を使用。解説は過去問AIが作成。",
+    "reviewed_explanation_basis": "data/questions/denko1/reviewed/20261004-q01-50.json"
+  },
+  "original": {
+    "prompt": "写真に示す機器の用途は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "零相電流を検出する。"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "高電圧を低電圧に変成し、計器での測定を可能にする。"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "進相コンデンサに接続して投入時の突入電流を抑制する。"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "大電流を小電流に変成し、計器での測定を可能にする。"
+      }
+    ],
+    "answer_official_label": "ニ",
+    "answer_data_label": "エ"
+  },
+  "ask": {
+    "text": "写真に示す機器の用途は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22-01-title",
+      "role": "title",
+      "source_ref": "unit",
+      "say": "問22。計測機器の用途。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q22-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure_1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q22-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "写真に示す機器の用途は。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q22-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure_1",
+      "say": "機器の外観写真です。左右に板状の端子があり、中央の前面には2つの端子があります。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "q22-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。零相電流を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。高電圧を低電圧に変成し、計器での測定を可能にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q22-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。進相コンデンサに接続して投入時の突入電流を抑制する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q22-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。大電流を小電流に変成し、計器での測定を可能にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q22-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "左右に板状の端子がある、写真の機器の用途は。",
+      "transform_codes": [
+        "oral_reference",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q22-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解は、に。大電流を小電流に変成して、計器での測定を可能にする用途です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q22-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "写真は変流器です。一次側の大電流を、電流計や保護継電器で扱える二次側の小電流へ変成して、測定を可能にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q22-12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "い。零相電流の検出には相導体をまとめて通す零相変流器を使う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q22-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。高電圧を計器用の電圧へ変換するのは計器用変圧器である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q22-14-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "は。コンデンサに直列に入れて突入電流を抑えるのは直列リアクトルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q22-15-summary",
+      "role": "summary",
+      "source_ref": "choices[ニ]",
+      "say": "変流器は大電流を測定用の小電流に変成します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "零相電流を検出する。",
+      "error_span": "零相電流を検出する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22-12-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "高電圧を低電圧に変成し、計器での測定を可能にする。",
+      "error_span": "高電圧を低電圧に変成し、計器での測定を可能にする。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22-13-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "進相コンデンサに接続して投入時の突入電流を抑制する。",
+      "error_span": "進相コンデンサに接続して投入時の突入電流を抑制する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22-14-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "大電流を小電流に変成し、計器での測定を可能にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22-11-reason"
+      ]
+    }
+  ],
+  "verdict_basis": "verdictは設問への解答としての適否。statement_verdictは記述そのものの正誤（誤りを選ぶ設問では両者を逆にする）。",
+  "figures": [
+    {
+      "id": "figure_1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "主な接続関係・形状と設問に必要なラベルを説明。細部の位置・外観は原画像を参照。",
+      "image_urls": [
+        "/images/denko1/2026-second/q22.png"
+      ],
+      "source_description": [
+        "機器の外形写真。左右に板状の端子、中央前面に2つの端子がある。"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・選択肢・図の条件。正答ラベルは公表正答と一致。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf"
+    },
+    {
+      "claim": "公表正答。解説の公式性を意味しない。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
+    }
+  ]
+}

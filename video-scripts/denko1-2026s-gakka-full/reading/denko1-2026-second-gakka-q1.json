@@ -1,0 +1,280 @@
+{
+  "question_id": "denko1-2026-second-gakka-q1",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf",
+    "data_path": "data/questions/denko1/reviewed/20261004-q01-50.json",
+    "data_index_path": "data/questions/denko1/index.ts",
+    "attribution": "出典：令和8年度第一種電気工事士下期学科試験 問1（電気技術者試験センター）。読み上げ用に記号・単位・参照表現を書き換え。図形選択肢は正本データの識別用説明を使用。解説は過去問AIが作成。",
+    "reviewed_explanation_basis": "data/questions/denko1/reviewed/20261004-q01-50.json"
+  },
+  "original": {
+    "prompt": "静電容量5 μFのコンデンサに10 Vの直流電圧が加えられている。このコンデンサに蓄えられる静電エネルギー[J]は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "7.5×10⁻⁴"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "5×10⁻⁸"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "2.5×10⁻⁴"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "1.25×10⁻⁴"
+      }
+    ],
+    "answer_official_label": "ハ",
+    "answer_data_label": "ウ"
+  },
+  "ask": {
+    "text": "このコンデンサに蓄えられる静電エネルギー[J]は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1-01-opening_note",
+      "role": "opening_note",
+      "source_ref": "unit",
+      "say": "過去問エーアイです。第一種電気工事士、令和8年度下期の学科、全50問を解説します。法令の基準日は、問題データと受験案内では確認できていません。この試験の出題条件に沿って解説します。選択肢は公式の、い、ろ、は、に、の順に読み、答えを1つ選びます。数値の選択肢は最も近い値を選びます。長く考えたいときは一時停止してください。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q1-02-title",
+      "role": "title",
+      "source_ref": "unit",
+      "say": "問1。静電エネルギー。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q1-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "静電容量5マイクロファラドのコンデンサに10ボルトの直流電圧が加えられている。このコンデンサに蓄えられる静電エネルギーは。単位はジュールです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q1-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。7.5かける10のマイナス4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。5かける10のマイナス8乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q1-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。2.5かける10のマイナス4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q1-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。1.25かける10のマイナス4乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q1-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このコンデンサに蓄えられる静電エネルギーは。単位はジュールです。",
+      "transform_codes": [
+        "oral_reference",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q1-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、は。2.5かける10のマイナス4乗ジュールです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q1-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "静電エネルギーは、静電容量かける電圧の2乗を、2で割って求めます。5マイクロファラドは、5かける10のマイナス6乗ファラドです。これに10ボルトの2乗をかけて2で割ると、2.5かける10のマイナス4乗ジュールになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q1-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "静電エネルギーは、静電容量かける電圧の2乗の半分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "7.5×10⁻⁴",
+      "error_span": "7.5×10⁻⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1-10-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "5×10⁻⁸",
+      "error_span": "5×10⁻⁸",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1-10-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "2.5×10⁻⁴",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1-10-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "1.25×10⁻⁴",
+      "error_span": "1.25×10⁻⁴",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q1-10-reason"
+      ]
+    }
+  ],
+  "verdict_basis": "verdictは設問への解答としての適否。statement_verdictは記述そのものの正誤（誤りを選ぶ設問では両者を逆にする）。",
+  "symbols": [
+    {
+      "literal": "μF",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "マイクロファラド"
+    },
+    {
+      "literal": "[J]",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "、単位はジュール"
+    },
+    {
+      "literal": "＝",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "イコール"
+    },
+    {
+      "literal": "²",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "J",
+      "meaning": "エネルギーの単位",
+      "reading": "ジュール"
+    },
+    {
+      "literal": "7.5×10⁻⁴",
+      "meaning": "選択肢の式全体。分数の分子・分母・指数の範囲を保持",
+      "reading": "7.5かける10のマイナス4乗"
+    },
+    {
+      "literal": "5×10⁻⁸",
+      "meaning": "選択肢の式全体。分数の分子・分母・指数の範囲を保持",
+      "reading": "5かける10のマイナス8乗"
+    },
+    {
+      "literal": "2.5×10⁻⁴",
+      "meaning": "選択肢の式全体。分数の分子・分母・指数の範囲を保持",
+      "reading": "2.5かける10のマイナス4乗"
+    },
+    {
+      "literal": "1.25×10⁻⁴",
+      "meaning": "選択肢の式全体。分数の分子・分母・指数の範囲を保持",
+      "reading": "1.25かける10のマイナス4乗"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・選択肢・図の条件。正答ラベルは公表正答と一致。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf"
+    },
+    {
+      "claim": "公表正答。解説の公式性を意味しない。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
+    },
+    {
+      "claim": "計算の入力値は公式問題による。式の導出は解説中に記載。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf#page=3"
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "question_id": "denko1-2026-second-gakka-q5",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf",
+    "data_path": "data/questions/denko1/reviewed/20261004-q01-50.json",
+    "data_index_path": "data/questions/denko1/index.ts",
+    "attribution": "出典：令和8年度第一種電気工事士下期学科試験 問5（電気技術者試験センター）。読み上げ用に記号・単位・参照表現を書き換え。図形選択肢は正本データの識別用説明を使用。解説は過去問AIが作成。",
+    "reviewed_explanation_basis": "data/questions/denko1/reviewed/20261004-q01-50.json"
+  },
+  "original": {
+    "prompt": "図のような三相交流回路において、線電流Iの値[A]は。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "label_data": "ア",
+        "text": "5.8"
+      },
+      {
+        "label_official": "ロ",
+        "label_data": "イ",
+        "text": "10.0"
+      },
+      {
+        "label_official": "ハ",
+        "label_data": "ウ",
+        "text": "17.3"
+      },
+      {
+        "label_official": "ニ",
+        "label_data": "エ",
+        "text": "20.0"
+      }
+    ],
+    "answer_official_label": "ハ",
+    "answer_data_label": "ウ"
+  },
+  "ask": {
+    "text": "線電流Iの値[A]は。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5-01-title",
+      "role": "title",
+      "source_ref": "unit",
+      "say": "問5。三相負荷の線電流。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q5-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure_1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "q5-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に説明する図のような三相交流回路において、線電流アイの値は。単位はアンペアです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q5-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure_1",
+      "say": "線間電圧200ボルトの三相電源に、デルタ結線の負荷がつながっています。各相は12オームの抵抗と16オームのリアクタンスの直列です。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "q5-05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。5.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。10.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q5-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。17.3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q5-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。20.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q5-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "線電流アイの値は。単位はアンペアです。",
+      "transform_codes": [
+        "oral_reference",
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q5-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、は。17.3アンペアです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q5-11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "デルタ結線の各枝では、抵抗12オームとリアクタンス16オームから、インピーダンスは20オームです。各枝には線間電圧200ボルトがそのままかかるので、相電流は10アンペア。線電流は相電流のルート3倍となり、約17.3アンペアです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ]
+    },
+    {
+      "id": "q5-13-summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "デルタ結線の線電流は、相電流のルート3倍です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "5.8",
+      "error_span": "5.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q5-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "10.0",
+      "error_span": "10.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q5-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "17.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5-11-reason"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "20.0",
+      "error_span": "20.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q5-11-reason"
+      ]
+    }
+  ],
+  "verdict_basis": "verdictは設問への解答としての適否。statement_verdictは記述そのものの正誤（誤りを選ぶ設問では両者を逆にする）。",
+  "figures": [
+    {
+      "id": "figure_1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "主な接続関係・形状と設問に必要なラベルを説明。細部の位置・外観は原画像を参照。",
+      "image_urls": [
+        "/images/denko1/2026-second/q05.png"
+      ],
+      "source_description": [
+        "線間電圧200 Vの三相電源。Δ結線の各相は12 Ωの抵抗と16 Ωのリアクタンスを直列接続。"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[A]",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "、単位はアンペア"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "オーム"
+    },
+    {
+      "literal": "＝",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "イコール"
+    },
+    {
+      "literal": "²",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "Δ",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "デルタ"
+    },
+    {
+      "literal": "√3",
+      "meaning": "単位・機器名・図中ラベルまたは書式（原文の文脈に対応）",
+      "reading": "ルート3"
+    },
+    {
+      "literal": "A",
+      "meaning": "負荷名、または数値に付いた電流の単位",
+      "reading": "負荷名はエー、数値に付く単位はアンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "電圧の変数、または数値に付いた電圧の単位",
+      "reading": "変数はブイ、数値に付く単位はボルト"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題文・選択肢・図の条件。正答ラベルは公表正答と一致。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf"
+    },
+    {
+      "claim": "公表正答。解説の公式性を意味しない。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_a01.pdf"
+    },
+    {
+      "claim": "計算の入力値は公式問題による。式の導出は解説中に記載。",
+      "source": "https://www.shiken.or.jp/construction/upload/20261004_co_first_q01.pdf#page=3"
+    }
+  ],
+  "trap_type": "線間量と相量の取り違え"
+}
