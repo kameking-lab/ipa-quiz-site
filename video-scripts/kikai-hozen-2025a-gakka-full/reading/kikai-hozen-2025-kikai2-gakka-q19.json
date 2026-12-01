@@ -1,0 +1,149 @@
+{
+  "question_id": "kikai-hozen-2025-kikai2-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_2kyu_kikai_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "アルミニウムは、鉄に比べ融点が低い。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "〇",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "〇"
+  },
+  "ask": {
+    "text": "記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。金属の融点。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アルミニウムは、鉄に比べ融点が低い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[〇]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "6",
+      "role": "reveal",
+      "source_ref": "choices[〇]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "7",
+      "role": "reason",
+      "source_ref": "choices[〇]",
+      "say": "アルミニウムは約六百六十度で溶け、純鉄は約千五百三十八度で溶けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "8",
+      "role": "summary",
+      "source_ref": "choices[〇]",
+      "say": "融点はアルミニウムの方が鉄より低くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "〇",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "7"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "アルミニウムは、鉄に比べ融点が低い。",
+      "error_span": "アルミニウムは、鉄に比べ融点が低い。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〇",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ]
+}

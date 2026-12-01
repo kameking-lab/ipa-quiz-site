@@ -1,0 +1,149 @@
+{
+  "question_id": "kikai-hozen-2025-kikai2-gakka-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_2kyu_kikai_mondai.pdf",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_2kyu_kikai_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "バスタブ曲線における摩耗故障期間とは、設備を使用開始後の比較的早い時期に、設計・製造上の不具合や、使用環境の不適合などによって故障が発生する期間のことである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "〇",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。バスタブ曲線。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バスタブ曲線における摩耗故障期間とは、設備を使用開始後の比較的早い時期に、設計、製造上の不具合や、使用環境の不適合などによって故障が発生する期間のことである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[〇]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "5",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "6",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "7",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "使用開始後の早い時期に設計、製造上の欠陥や使用環境の不適合などで故障が起きるのは初期故障期間の説明です。摩耗故障期間は摩耗、劣化により故障率が増加する末期の期間です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "8",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "使用開始直後の故障と、長期使用による摩耗故障を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "〇",
+      "verdict": "incorrect",
+      "judgement_span": "バスタブ曲線における摩耗故障期間とは、設備を使用開始後の比較的早い時期に、設計・製造上の不具合や、使用環境の不適合などによって故障が発生する期間のことである。",
+      "error_span": "バスタブ曲線における摩耗故障期間とは、設備を使用開始後の比較的早い時期に、設計・製造上の不具合や、使用環境の不適合などによって故障が発生する期間のことである。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "7"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〇",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ]
+}
