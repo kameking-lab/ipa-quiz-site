@@ -124,7 +124,7 @@
       "id": "am19-08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。進行度です。",
+      "say": "正解は1番。がんが見つかった時の進行度です。",
       "transform_codes": [
         "label",
         "format",
@@ -137,7 +137,7 @@
       "id": "am19-09",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "診断時の進行度は、がんが早期に見つかっているかを把握する手掛かりになります。検診の実施状況を考えるときは、限局、領域、遠隔などの進行度の分布に着目します。進行度だけで検診の有効性全体が確定するわけではありません。",
+      "say": "検診は、症状が出る前にがんを見つけることを目指します。1番の進行度は、診断された時がどの段階だったかです。早い段階で見つかった人の割合などを調べると、早期発見の状況を把握できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "am19-10",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番は、生存率は治療の成績や診断時期の影響を受け、検診が効果的に行われているかを直接示さない。",
+      "say": "2番の生存率は、診断した時期やどんな治療を受けたかにも影響されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "am19-11",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番は、罹患数は、がんの発生の大きさを示す指標で、検診の効果は表さない。",
+      "say": "3番の罹患数は、新たにがんと診断された人の数で、進んだ段階か早い段階かまでは分かりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "am19-12",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、治療効果そのものと、診断時の進行度とは異なります。この設問では、早期発見の状況を捉える情報を選びます。",
+      "say": "4番の治療効果は、治療ががんにどれだけ効いたかであり、発見時の段階とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "am19-13",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "早期発見の状況を見るときは、診断時の進行度に着目します。",
+      "say": "検診の早期発見の傾向を見るには、診断された時の進行度の分布を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "生存率",
       "error_span": "生存率",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am19-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "罹患数",
       "error_span": "罹患数",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am19-11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "治療効果",
       "error_span": "治療効果",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am19-12"
     }
   ],
@@ -231,6 +231,27 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-am-q19/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am19-09",
+      "kind": "table",
+      "title": "がん登録で分かること",
+      "rows": [
+        [
+          "進行度",
+          "見つかった時にどの程度進んでいたか"
+        ],
+        [
+          "罹患数",
+          "新たに診断された人の数"
+        ],
+        [
+          "生存率",
+          "診断時期や治療の影響も受ける"
+        ]
+      ]
     }
   ]
 }

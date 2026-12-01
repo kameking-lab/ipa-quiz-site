@@ -164,7 +164,7 @@
       "id": "am51-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。新規要介護認定者数です。",
+      "say": "正解は3番。新たに要介護認定を受けた人の数を見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -177,7 +177,7 @@
       "id": "am51-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "加入者の平均年齢が上昇しているため、高齢化に伴う介護の状況を把握する必要がある。新規に要介護認定を受ける人の数は、高齢化の影響を表す指標で、計画の見直しで優先して見る。",
+      "say": "データヘルス計画では、健診や医療などのデータから健康課題を見つけ、事業を考えます。加入者の年齢が上がっているので、3番の新規要介護認定者数で、介護が必要になった人がどれだけいるかを見ることを優先します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "am51-13",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番は、介護給付費は費用の規模を示すが、新たに要介護状態になる人の発生状況は示さない。",
+      "say": "1番の介護給付費は支払った費用の規模で、新たに介護が必要になった人数とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "am51-14",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、特定保健指導実施率は事業の実施状況の指標で、健康課題を把握する優先指標ではない。",
+      "say": "4番の特定保健指導実施率は、すでにある指導の実施状況を表します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -212,7 +212,7 @@
       "id": "am51-15",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番は、特定健診結果の有所見率は重要だが、加入者の高齢化という課題に対しては、新規の介護の発生より優先度が低い。",
+      "say": "5番の特定健診の有所見率は検査で異常が見つかった割合です。この場面では、高齢化に伴い介護が必要になる状況を先に見ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "am51-16",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "加入者の変化に対応した健康課題の指標を選びます。",
+      "say": "加入者が高齢になっているなら、新しく介護が必要になった人に着目して、計画を見直します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "介護給付費",
       "error_span": "介護給付費",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am51-13"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "特定保健指導実施率",
       "error_span": "特定保健指導実施率",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am51-14"
     },
     {
@@ -296,6 +296,27 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-am-q51/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am51-12",
+      "kind": "table",
+      "title": "高齢化に伴う健康課題の指標",
+      "rows": [
+        [
+          "新規要介護認定者数",
+          "新たに介護が必要になった人"
+        ],
+        [
+          "介護給付費",
+          "サービスに支払った費用"
+        ],
+        [
+          "保健指導実施率",
+          "事業の実施状況"
+        ]
+      ]
     }
   ]
 }

@@ -153,7 +153,7 @@
       "id": "am29-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。年齢で調整する多変量解析を行う。です。",
+      "say": "正解は3番。年齢の違いを調整できる多変量解析です。",
       "transform_codes": [
         "label",
         "format",
@@ -166,7 +166,7 @@
       "id": "am29-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "年齢を調整変数として解析に組み込み、糖尿病の有無と野菜摂取量の関連を調べます。結果が二値なので、年齢と野菜摂取量を説明変数としたロジスティック回帰が一例です。",
+      "say": "調整は、結果に影響する別の条件の違いを考慮することです。3番は、野菜を食べる量に関係する年齢も分析に入れ、糖尿病の有無との関係を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "am29-12",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番は、野菜摂取量で分けるだけでは、年齢の違いを調整できません。層化で年齢を考慮するなら、年齢によって分けます。",
+      "say": "1番は野菜の量でグループを分ける方法でした。年齢の影響を層化で考慮するには年齢で分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -189,7 +189,7 @@
       "id": "am29-13",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番は、糖尿病の有無は結果側の変数です。それによる標準化では、年齢を調整した比較になりません。",
+      "say": "2番は糖尿病の有無で標準化する方法でした。ここで調整したいのは年齢です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -201,7 +201,7 @@
       "id": "am29-14",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、調べたい要因である野菜摂取量まで合わせると、比較したい摂取量の違いを消すおそれがあります。",
+      "say": "4番は年齢と野菜の量をそろえる方法でした。調べたい野菜の量までそろえると、比較したい違いが分かりにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -213,7 +213,7 @@
       "id": "am29-15",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番は、糖尿病のある人だけに限定すると、糖尿病のない人との比較ができません。",
+      "say": "5番は糖尿病がある人だけに絞る方法でした。ない人との比較ができなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -225,7 +225,7 @@
       "id": "am29-16",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "調べたい要因と結果を保ち、第三の変数を調整しましょう。",
+      "say": "野菜摂取量との関係を見たいときは、糖尿病の有無を比較できるようにし、年齢の違いを考慮します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖尿病の有無で標準化を行う。",
       "error_span": "糖尿病の有無で標準化を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am29-13"
     },
     {
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "解析対象として糖尿病を有する人に限定する。",
       "error_span": "解析対象として糖尿病を有する人に限定する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am29-15"
     }
   ],
@@ -282,6 +282,27 @@
       "reference_urls": [
         "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html",
         "https://www.cdc.gov/field-epi-manual/php/chapters/design-conduct-analyze-field-studies.html"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am29-11",
+      "kind": "table",
+      "title": "野菜摂取量と糖尿病を調べる",
+      "rows": [
+        [
+          "調べたい要因",
+          "野菜を食べる量"
+        ],
+        [
+          "結果",
+          "糖尿病の有無"
+        ],
+        [
+          "調整する要因",
+          "年齢"
+        ]
       ]
     }
   ]

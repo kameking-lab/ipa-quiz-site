@@ -172,7 +172,7 @@
       "id": "pm26-12",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。160ミリグラム毎デシリットル以上180ミリグラム毎デシリットル未満です。",
+      "say": "正解は4番。小さい方から250人目が入る、160以上180未満の階級です。",
       "transform_codes": [
         "label",
         "format",
@@ -185,7 +185,7 @@
       "id": "pm26-13",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "第1四分位数は小さい方から25パーセントの位置です。1000人の250番目付近を探します。140未満までで50人、160未満までで150人、180未満までで300人なので、250番目は160以上180未満の階級に入ります。",
+      "say": "第1四分位数は、値が小さい方から並べたときの25パーセント付近です。条件は1000人で、1000に0点25を掛けると250人目です。160未満の累計は150人、180未満は300人なので、250人目は4番の160以上180未満に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "pm26-14",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "下から四分の一の位置を、低い階級からの累積人数で探します。",
+      "say": "全体の4分の1の位置を計算し、小さい値から足した人数がその位置を越える階級を探します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -280,6 +280,36 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-pm-q26/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm26-13",
+      "kind": "calc",
+      "title": "第1四分位数が入る階級",
+      "rows": [
+        [
+          "全体の25%",
+          "1,000 × 0.25 ＝ 250人目"
+        ],
+        [
+          "160 mg/dL未満の累計",
+          "150人"
+        ],
+        [
+          "180 mg/dL未満の累計",
+          "300人"
+        ],
+        [
+          "該当する階級",
+          "160以上180未満"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "受診者1,000人",
+        "第1四分位数の位置25%"
+      ]
     }
   ]
 }

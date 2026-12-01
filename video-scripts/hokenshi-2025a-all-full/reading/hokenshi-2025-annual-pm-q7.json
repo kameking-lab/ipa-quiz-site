@@ -191,7 +191,7 @@
       "id": "pm7-14",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。「入院医療費の自己負担はありません」です。",
+      "say": "正解は1番。この人には、入院医療費の自己負担はありません。",
       "transform_codes": [
         "label",
         "format",
@@ -204,7 +204,7 @@
       "id": "pm7-15",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "感染症法第37条は、結核の入院勧告による入院医療に公費負担を定める。医療保険の給付がある場合は保険が優先され、残りが公費の対象となる。負担能力に応じて自己負担が生じる仕組みで、収入が奨学金のみのエーさんは、自己負担がないと説明する。",
+      "say": "この人は感染性の肺結核で、感染症法による入院勧告を受けています。この入院医療では、まず保険が使われ、その後に公費が使われます。奨学金以外に収入のないこの人に対しては、1番の自己負担はないという説明が合います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "pm7-16",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番は、通院などの適正医療は感染症法第37条の2の制度です。入院勧告に基づく第37条の公費負担とは区別します。",
+      "say": "2番の5パーセントの負担は、通院などで使う別の公費制度と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -227,7 +227,7 @@
       "id": "pm7-17",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、30パーセントは、医療保険の一般的な自己負担割合である。この公費負担制度の説明ではない。",
+      "say": "4番の30パーセントは普通の保険診療で使われる割合です。この入院には公費負担の制度が関わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -239,7 +239,7 @@
       "id": "pm7-18",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "入院勧告による医療と通院医療では、公費負担の扱いが異なります。",
+      "say": "結核で入院勧告を受けた場合は、普通の窓口負担に加え、公費の対象と本人の負担能力を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "「入院医療費総額の30 % をA さんが負担します」",
       "error_span": "「入院医療費総額の30 % をA さんが負担します」",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "pm7-17"
     }
   ],
@@ -303,6 +303,27 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-pm-q7/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm7-15",
+      "kind": "table",
+      "title": "結核の入院勧告と医療費",
+      "rows": [
+        [
+          "医療保険",
+          "給付がある場合は先に適用"
+        ],
+        [
+          "公費",
+          "感染症法第37条に基づく入院医療"
+        ],
+        [
+          "本問の本人負担",
+          "奨学金以外の収入がなく、なし"
+        ]
+      ]
     }
   ]
 }

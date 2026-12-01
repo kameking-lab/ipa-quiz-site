@@ -124,7 +124,7 @@
       "id": "am3-08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。市で行う肺がん検診を年に1回受診する。です。",
+      "say": "正解は1番。症状がなくても、市の肺がん検診を年に1回受ける行動です。",
       "transform_codes": [
         "label",
         "format",
@@ -137,7 +137,7 @@
       "id": "am3-09",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "予防的保健行動は、症状がない段階で疾病の予防や早期発見のために行う行動である。がん検診の受診が該当する。",
+      "say": "予防的保健行動は、まだ症状がない段階で、病気を予防したり早く見つけたりする行動です。1番の肺がん検診は、早く見つけるために受けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "am3-10",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番は、すでに診断を受けて治療を受ける行動で、病者としての療養行動に近い。",
+      "say": "2番の降圧薬を毎朝飲む行動は、診断された病気を治療する療養行動です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "am3-11",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番は、この肢は病気の早期発見を目的とした受診ではなく、日常生活で健康を維持・増進する行動を表しています。本問では健康増進的な行動として、検診を受ける予防的保健行動と区別します。",
+      "say": "3番の栄養のバランスを取った食事は、普段から健康を保ち高めるための行動です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "am3-12",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、ストレスを発散して心身の健康を保つ生活上の工夫です。症状がない段階で疾病の早期発見を図る検診の受診とは、行動の目的が異なります。",
+      "say": "4番の運動は、ストレスを軽くし、心身の健康を保つための行動でした。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "am3-13",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "行動の目的が、検診、療養、健康増進のどれかを考えましょう。",
+      "say": "行動の目的を見て、早期発見のための検診を、日々の健康づくりや治療と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "処方された降圧薬を毎朝忘れずに服用する。",
       "error_span": "処方された降圧薬を毎朝忘れずに服用する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am3-10"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "健康に生活するために毎日バランスの良い食事をとる。",
       "error_span": "健康に生活するために毎日バランスの良い食事をとる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am3-11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストレスを発散するために仕事帰りにジムで運動する。",
       "error_span": "ストレスを発散するために仕事帰りにジムで運動する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "am3-12"
     }
   ],
@@ -231,6 +231,27 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-am-q3/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am3-09",
+      "kind": "table",
+      "title": "保健行動を目的で見分ける",
+      "rows": [
+        [
+          "早期発見",
+          "肺がん検診"
+        ],
+        [
+          "療養",
+          "処方された薬を飲む"
+        ],
+        [
+          "健康の維持・増進",
+          "食事や運動"
+        ]
+      ]
     }
   ]
 }

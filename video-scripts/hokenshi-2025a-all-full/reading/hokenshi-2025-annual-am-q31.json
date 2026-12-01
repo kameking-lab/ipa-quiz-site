@@ -152,7 +152,7 @@
       "id": "am31-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。二項分布です。",
+      "say": "正解は4番。条件に当てはまる人数は、二項分布で考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +165,7 @@
       "id": "am31-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "各人が条件に該当する確率を0.6とし、100人を独立な二値試行とみなすと、該当者数は二項分布に従います。人数は0から100の整数で、期待値は100かける0.6イコール60人です。",
+      "say": "条件は20歳以上から無作為に100人を選び、1日の果物が100グラム未満の人の割合が60パーセントです。各人は条件に当てはまるかどうかの2通りです。1人ずつ独立と考え、100人中何人かを数えるので、4番の二項分布になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "am31-12",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番は、二項分布を正規分布で近似できる場合もありますが、該当する人数そのものの基本モデルは二項分布です。",
+      "say": "3番の正規分布は、場合によって人数の分布を近似できますが、もとの人数は、当てはまるかの繰り返しで数えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "am31-13",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "一定回数の二値の試行で、該当人数を数える構造に着目します。",
+      "say": "同じ確率で当てはまるかどうかを繰り返し、その人数を数えるときは二項分布です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -281,6 +281,27 @@
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/112-am-completion.json#hokenshi-2025-annual-am-q31/explanation",
       "reference_urls": [
         "https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am31-11",
+      "kind": "table",
+      "title": "二項分布で数える条件",
+      "rows": [
+        [
+          "対象",
+          "無作為に選んだ20歳以上100人"
+        ],
+        [
+          "1人の結果",
+          "果物100 g未満かどうか"
+        ],
+        [
+          "該当する確率",
+          "0.6"
+        ]
       ]
     }
   ]

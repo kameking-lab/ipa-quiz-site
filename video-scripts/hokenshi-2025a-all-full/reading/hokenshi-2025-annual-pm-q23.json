@@ -164,7 +164,7 @@
       "id": "pm23-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。情報の偏り、バイアス、です。",
+      "say": "正解は3番。地域ごとに判定基準が異なるため、情報の偏りです。",
       "transform_codes": [
         "label",
         "format",
@@ -177,7 +177,7 @@
       "id": "pm23-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "地区ごとに耐糖能異常の判定基準が異なります。これは、同じ状態を測定・分類する方法が一定でないことを意味します。このように測定や分類の誤りによって結果が系統的にずれるものを、情報の偏り、情報バイアス、といいます。したがって、頻度を地域間で比較すると、基準の違いによる見かけの差が生じる可能性があります。",
+      "say": "3番の情報の偏りは、測り方や分類のしかたが違い、結果が一方向にずれることです。エー地区とビー地区では、血糖を測る条件も、組み合わせる検査も違います。同じ健康状態でも違う判定になり、地域の差に見える可能性があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "pm23-13",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番は、交絡は、曝露と結果の両方に関係する第三の因子が関連をゆがめる現象です。この問題の内容は、判定基準の不統一です。",
+      "say": "1番の交絡は、調べる要因と結果の両方に関係する別の要素で、見かけの関係が出ることです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "pm23-14",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番は、偶然誤差は、標本抽出のばらつきなどによる、方向性のない誤差です。判定基準の違いは系統的な差を生むため、偶然誤差とはいえません。",
+      "say": "2番の偶然誤差は、サンプルによって値がばらつくなど、偶然のずれです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -212,7 +212,7 @@
       "id": "pm23-15",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番は、選択バイアスは、対象者の選び方や参加の仕方に偏りがあることで生じます。この問題では、対象者の選び方ではなく評価基準が異なっています。",
+      "say": "4番の選択の偏りは、調査に入る人の選び方が偏ることです。ここでは人の選び方より、判定の方法に問題があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "pm23-16",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番は、リードタイムバイアスは、スクリーニングで早期発見されたことで、見かけの生存期間が延びる偏りです。この問題の状況とは異なります。",
+      "say": "5番のリードタイムバイアスは、検診で早く見つけただけで、診断からの生存期間が長く見える偏りです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -236,7 +236,7 @@
       "id": "pm23-17",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "比較する集団では、測定や判定の基準をそろえます。",
+      "say": "地域を比べる前に、同じ方法と同じ基準で判定できているかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "偶然誤差",
       "error_span": "偶然誤差",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "pm23-14"
     },
     {
@@ -323,6 +323,27 @@
       "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-pm-q23/explanation",
       "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm23-12",
+      "kind": "table",
+      "title": "調査で偏りが起きる場所",
+      "rows": [
+        [
+          "情報の偏り",
+          "測定や判定方法の違い"
+        ],
+        [
+          "選択の偏り",
+          "対象者の選び方の違い"
+        ],
+        [
+          "この調査",
+          "地区で耐糖能異常の判定基準が異なる"
+        ]
+      ]
     }
   ]
 }
