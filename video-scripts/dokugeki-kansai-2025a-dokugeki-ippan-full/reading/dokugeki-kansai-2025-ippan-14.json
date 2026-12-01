@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、一般消費者の生活、ビー、成分の含量、シー、容器若しくは被包です。",
+      "say": "正解は4番。空欄は、一般消費者の生活、成分の含量、容器または被包の順です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは想定する用途は一般消費者の生活。ビーは成分に関する基準の対象は成分の含量。シーは包装に関する基準の対象は容器若しくは被包。",
+      "say": "4番は「一般消費者の生活、成分の含量、容器もしくは被包」でした。含量は決められた成分がどの程度含まれるかです。被包は容器の外を包む部分です。一般消費者向けの指定品については、成分と包装の安全の条件を確認します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般消費者向けに指定された製品は、成分と包装の基準が販売や授与に関わります。",
+      "say": "一般消費者向けの指定品の販売では、成分の含量や容器・被包の規定が関わります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：特定毒物研究者の研究 ／ ｂ：名称 ／ ｃ：保管方法",
-      "error_span": "ａ：特定毒物研究者の研究 ／ ｂ：名称 ／ ｃ：保管方法",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：特定毒物研究者の研究 ／ ｂ：名称 ／ ｃ：容器若しくは被包",
-      "error_span": "ａ：特定毒物研究者の研究 ／ ｂ：名称 ／ ｃ：容器若しくは被包",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -181,7 +181,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：特定毒物研究者の研究 ／ ｂ：成分の含量 ／ ｃ：保管方法",
-      "error_span": "ａ：特定毒物研究者の研究 ／ ｂ：成分の含量 ／ ｃ：保管方法",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -197,7 +197,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：一般消費者の生活 ／ ｂ：名称 ／ ｃ：容器若しくは被包",
-      "error_span": "ａ：一般消費者の生活 ／ ｂ：名称 ／ ｃ：容器若しくは被包",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -252,6 +252,28 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "一般消費者向けの指定品",
+      "rows": [
+        [
+          "対象の用途",
+          "一般消費者の生活"
+        ],
+        [
+          "中身の基準",
+          "成分の含量"
+        ],
+        [
+          "包装の基準",
+          "容器または被包"
+        ]
+      ],
+      "caption": "販売前に基準へ適合しているかを確認"
     }
   ]
 }

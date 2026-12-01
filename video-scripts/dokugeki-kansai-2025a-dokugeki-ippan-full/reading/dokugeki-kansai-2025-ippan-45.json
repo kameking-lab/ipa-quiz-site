@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、ピクリン酸、ビー、クロロホルム、シー、ブロムメチルです。",
+      "say": "正解は4番。貯蔵の注意に対応するのは、ピクリン酸、クロロホルム、ブロムメチルの順です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは金属との接触を避ける注意はピクリン酸に対応する。ビーは光や空気による変質を防ぐ貯蔵はクロロホルムに対応する。シーは常温で気体のため圧縮容器で貯蔵する記述はブロムメチルに対応する。",
+      "say": "4番は「金属との接触を避けるエーがピクリン酸、光や空気を避けるビーがクロロホルム、気体のシーがブロムメチル」でした。保管は、どの材料に触れると危険か、光などで変質しやすいか、常温で気体かを見て判断します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の貯蔵方法は、ピクリン酸、クロロホルム、ブロムメチルの順に対応する。",
+      "say": "保管するときの材質、光、気体の扱いは、物質の性状に合わせます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：ブロムメチル ／ ｂ：クロロホルム ／ ｃ：ピクリン酸",
-      "error_span": "ａ：ブロムメチル ／ ｂ：クロロホルム ／ ｃ：ピクリン酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：クロロホルム ／ ｂ：ピクリン酸 ／ ｃ：ブロムメチル",
-      "error_span": "ａ：クロロホルム ／ ｂ：ピクリン酸 ／ ｃ：ブロムメチル",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：クロロホルム ／ ｂ：ブロムメチル ／ ｃ：ピクリン酸",
-      "error_span": "ａ：クロロホルム ／ ｂ：ブロムメチル ／ ｃ：ピクリン酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：ピクリン酸 ／ ｂ：ブロムメチル ／ ｃ：クロロホルム",
-      "error_span": "ａ：ピクリン酸 ／ ｂ：ブロムメチル ／ ｃ：クロロホルム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -251,6 +251,28 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "化学物質の貯蔵で確認する性状",
+      "rows": [
+        [
+          "ピクリン酸",
+          "金属との接触を避ける"
+        ],
+        [
+          "クロロホルム",
+          "光や空気による変質に注意"
+        ],
+        [
+          "ブロムメチル",
+          "常温で気体"
+        ]
+      ],
+      "caption": "危険な接触や変質を防ぐ"
     }
   ]
 }

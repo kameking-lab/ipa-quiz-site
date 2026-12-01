@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エー、授与、ビー、貯蔵、シー、陳列です。",
+      "say": "正解は5番。空欄エーは授与、ビーは貯蔵、シーは陳列です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーは無償で相手に渡す行為も含む授与が入る。ビーは在庫として置く貯蔵が入る。シーは販売のために並べる陳列が入る。",
+      "say": "5番は「授与、貯蔵、陳列」でした。授与は、売る場合もある譲渡という広い言い方と区別して、ここでは無償で渡す行為を指します。貯蔵は保管し、陳列は店頭などに並べることです。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無登録で行えない行為には、販売や授与だけでなく、それらを目的とする貯蔵、運搬、陳列も含まれます。",
+      "say": "登録の要否は、実際に売る行為だけでなく、販売や授与のための貯蔵、運搬、陳列にも関わります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：譲渡 ／ ｂ：所持 ／ ｃ：広告",
-      "error_span": "ａ：譲渡 ／ ｂ：所持 ／ ｃ：広告",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：譲渡 ／ ｂ：所持 ／ ｃ：陳列",
-      "error_span": "ａ：譲渡 ／ ｂ：所持 ／ ｃ：陳列",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -181,7 +181,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：授与 ／ ｂ：所持 ／ ｃ：広告",
-      "error_span": "ａ：授与 ／ ｂ：所持 ／ ｃ：広告",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：授与 ／ ｂ：貯蔵 ／ ｃ：広告",
-      "error_span": "ａ：授与 ／ ｂ：貯蔵 ／ ｃ：広告",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -252,6 +252,28 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "販売業の登録に関わる行為",
+      "rows": [
+        [
+          "授与",
+          "無償で相手に渡す"
+        ],
+        [
+          "貯蔵",
+          "保管する"
+        ],
+        [
+          "陳列",
+          "販売などのために並べる"
+        ]
+      ],
+      "caption": "販売や授与のための準備も対象"
     }
   ]
 }

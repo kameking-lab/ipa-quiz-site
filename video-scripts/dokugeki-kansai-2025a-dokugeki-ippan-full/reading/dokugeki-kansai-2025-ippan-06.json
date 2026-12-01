@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、正、ビー、誤、シー、正です。",
+      "say": "正解は3番。貯蔵設備の区分と運搬用具の基準は正しく、陳列場所の記述は製造所の基準として誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは正、貯蔵設備はほかの物と区分できる構造が必要である。ビーは誤、設問の陳列場所の施錠は販売店舗の設備に関する基準である。シーは正、運搬用具は飛散や漏れ、しみ出しのおそれがないものとする。",
+      "say": "3番は「エーは正しく、ビーは誤り、シーは正しい」でした。エーの貯蔵設備は、ほかの品と分けて置けるものが必要です。ビーの陳列場所を施錠する基準は、設問の製造所向けではなく販売店舗向けです。シーの運搬用具は、飛び散ったり、漏れたりしないものを使います。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "施行規則第4条の4の製造所設備の基準には、区分貯蔵と安全な運搬用具が含まれる。",
+      "say": "製造所と販売店舗では、設備基準がどの場所に適用されるかを区別します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -197,7 +197,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -242,6 +242,24 @@
       "literal": "a",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "製造所と販売店舗の設備基準",
+      "rows": [
+        [
+          "製造所",
+          "区分できる貯蔵設備と漏れない運搬用具"
+        ],
+        [
+          "販売店舗",
+          "陳列場所の施錠に関する規定"
+        ]
+      ],
+      "caption": "規定がどの場所にかかるかを確認"
     }
   ]
 }
