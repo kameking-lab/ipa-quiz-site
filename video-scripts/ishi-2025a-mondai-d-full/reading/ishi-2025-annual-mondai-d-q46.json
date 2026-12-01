@@ -1,0 +1,303 @@
+{
+  "question_id": "ishi-2025-annual-mondai-d-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01d_01.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "55 歳の男性。息切れを主訴に来院した。2 年前から階段を昇る際に息切れを自覚していたが、そのままにしていた。ここ1 か月は平地歩行でも息切れを自覚するようになった。喫煙は40 本/日を35 年。この患者への説明で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "「加熱式たばこに切り替えてください」"
+      },
+      {
+        "label_official": "b",
+        "text": "「禁煙するまで受診しないでください」"
+      },
+      {
+        "label_official": "c",
+        "text": "「すぐに入院して禁煙治療を開始します」"
+      },
+      {
+        "label_official": "d",
+        "text": "「たばこを1 日20 本までにしてください」"
+      },
+      {
+        "label_official": "e",
+        "text": "「たばこは息切れを起こす病気の原因になります」"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "息切れについて、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。息切れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "55 歳の男性。息切れを主訴に来院した。2 年前から階段を昇る際に息切れを自覚していたが、そのままにしていた。ここ1 か月は平地歩行でも息切れを自覚するようになった。喫煙は40 本割る日を35 年。この患者への説明で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。「加熱式たばこに切り替えてください」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。「禁煙するまで受診しないでください」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。「すぐに入院して禁煙治療を開始します」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。「たばこを1 日20 本までにしてください」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。「たばこは息切れを起こす病気の原因になります」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "息切れについて、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[e]",
+      "say": "正解はイー、「たばこは息切れを起こす病気の原因になります」。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは「「たばこは息切れを起こす病気の原因になります」」という内容でした。長期間の喫煙が慢性の気道障害を介して息切れにつながる可能性を説明する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「「加熱式たばこに切り替えてください」」という内容でした。加熱式に切り替えることを禁煙の代わりにしない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「「禁煙するまで受診しないでください」」という内容でした。禁煙前でも息切れの原因を検査し、禁煙を支援する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「「すぐに入院して禁煙治療を開始します」」という内容でした。症例にはすぐに入院して禁煙治療する必要性は示されていない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「「たばこを1 日20 本までにしてください」」という内容でした。本数の制限だけで有害性を説明したことにはならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "「たばこは息切れを起こす病気の原因になります」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "「加熱式たばこに切り替えてください」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "「禁煙するまで受診しないでください」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "「すぐに入院して禁煙治療を開始します」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "「たばこを1 日20 本までにしてください」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-5",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "息切れ",
+      "rows": [
+        [
+          "「加熱式たばこに切り替えてください」",
+          "加熱式に切り替えることを禁煙の代わりにしない"
+        ],
+        [
+          "「禁煙するまで受診しないでください」",
+          "禁煙前でも息切れの原因を検査し、禁煙を支援する"
+        ],
+        [
+          "「すぐに入院して禁煙治療を開始します」",
+          "症例にはすぐに入院して禁煙治療する必要性は示されていない"
+        ],
+        [
+          "「たばこを1 日20 本までにしてください」",
+          "本数の制限だけで有害性を説明したことにはならない"
+        ]
+      ]
+    }
+  ]
+}
