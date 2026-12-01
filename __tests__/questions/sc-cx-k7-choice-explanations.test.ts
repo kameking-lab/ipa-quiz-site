@@ -48,11 +48,6 @@ const skipped = [
   "sc-2015h-am1-q7",
   "sc-2015h-am1-q14",
   "sc-2015h-am1-q18",
-  "sc-2016a-am1-q19",
-  "sc-2016a-am1-q20",
-  "sc-2016a-am1-q28",
-  "sc-2016a-am1-q29",
-  "sc-2016h-am1-q3",
 ];
 const target = SC_QUESTIONS.filter(q => q.year >= 2009 && q.year <= 2025 && q.session === "am1");
 
