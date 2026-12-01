@@ -16,6 +16,8 @@ from datetime import datetime, timezone
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent.parent
+REVISION_BASELINE = "b8dec90a0f5a4827b7d5310843a4f2707a8fa932"
+OFFICIAL_ANSWERS = tuple((int(n),) for n in "313241243243442142141412321132144331422321433123") + ((2, 4), (1, 4), (2, 3), (1, 3))
 ROLES = {'title','figure_notice','prompt','condition','figure_overview','choice','ask','reveal','reason','summary','recap','opening_note','cta'}
 TRANSFORMS = {'format','label','number_unit','formula','figure','oral_reference','oral_syntax'}
 RAW = re.compile(r'[A-Za-zＡ-Ｚａ-ｚ\u2190-\u22ff\u2460-\u24ff\u2070-\u209fΩρ×÷＝≒℃°%％/\\―−－～\[\]［］]|(?<=\d)\.(?=\d)')
@@ -138,11 +140,40 @@ def check():
             require(e['judgement_span'] in q['choices'][i-1],'judgement_span',f'{qid}: {i}',local)
             require(e['error_span'] is None or e['error_span'] in q['choices'][i-1],'error_span',f'{qid}: {i}',local)
             require(e['reason_mode'] in {'detailed','brief','omitted_trivial'} and all(x in ids for x in e['covered_by']),'reason_links',f'{qid}: {i}',local)
+        prior = json.loads(subprocess.check_output(
+            ['git','show',f'{REVISION_BASELINE}:{p.relative_to(ROOT).as_posix()}'],cwd=ROOT,text=True))
+        editable_roles = {'reveal','reason','summary'}
+        def protected(doc):
+            return {key: ([dict(s,say=None) if s['role'] in editable_roles else s for s in value]
+                          if key == 'segments' else value)
+                    for key,value in doc.items() if key not in {'explanations','visuals','imageUrls'}}
+
+        require(protected(d) == protected(prior),'protected_reading',qid,local)
+        unchanged = [a['id'] for a,b in zip(segs,prior['segments']) if a['role'] in editable_roles and a['say'] == b['say']]
+        require(not unchanged,'post_answer_revised',f'{qid}: {unchanged}',local)
+        require(tuple(q['officialAnswerNumbers']) == OFFICIAL_ANSWERS[q['number']-1],'official_pdf_answer',qid,local)
+        images = [q['imageUrl']] if q.get('imageUrl') else []
+        require(d.get('imageUrls',[]) == images and all((ROOT/'public'/img.lstrip('/')).is_file() for img in images),
+                'official_image_available',qid,local)
+        visual_roles = {s['id'] for s in segs if s['role'] in {'reason','summary','recap'}}
+        used = set()
+        for slide in d.get('visuals',[]):
+            targets = slide['after_segment']
+            targets = set(targets if isinstance(targets,list) else [targets])
+            require(targets and targets <= visual_roles and used.isdisjoint(targets)
+                    and 1 <= len(slide['rows']) <= 4 and all(len(row) >= 2 and all(row) for row in slide['rows']),
+                    'visual_structure',qid,local)
+            used.update(targets)
+        if q['number'] in {2,13,25,30}:
+            require(any(s.get('pinned_numbers') for s in d.get('visuals',[])),'calculation_pins',qid,local)
         results.append({'question_id':qid,'passed':not local,'segments':len(segs),'source_refs_covered':['prompt']+[f'choices[{i}]' for i in labels], 'official_answer_label':answer,'errors':local})
     warnings.append({'code':'law_reference_date_unconfirmed','detail':'法令の基準日は未確認。公表年からの推定はしていない。冒頭で一度案内。'})
     warnings.append({'code':'scope','detail':'台本JSONの検査のみ。意味の完全一致、解説の全事実の正確性、別モデル査読、音声・ASR・動画の合格はこの検査では保証しない。'})
     files=[BASE/'manifest.json']+sorted((BASE/'reading').glob('*.json'))
     report={'unitId':manifest['unitId'],'checked_at':datetime.now(timezone.utc).isoformat(),'source_revision':sha,'brief_revision':manifest['brief_revision'],'status':'pass' if not errors else 'fail','question_count':len(results),'passed_questions':sum(x['passed'] for x in results),'failure_count':len(errors),'warning_count':len(warnings),'checks':['required_fields','source_revision_and_original','manifest_question_order','source_ref_coverage','prompt_source_spans','protected_words_and_numbers','raw_symbols_in_say','official_answer_labels_and_verdicts','role_order','figure_notice_and_overview','screen_reference','pause_not_spoken'],'errors':errors,'warnings':warnings,'files':[{'path':str(p.relative_to(BASE)),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in files],'questions':results}
+    report.update(revision_baseline=REVISION_BASELINE, official_answer_pdf_sha256=manifest['official_answer_pdf_sha256'])
+    report['checks'].extend(['protected_reading','post_answer_revised','official_pdf_answer','official_image_available',
+                             'visual_structure','calculation_pins'])
     (BASE/'check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:report[k] for k in ['status','question_count','passed_questions','failure_count','warning_count']},ensure_ascii=False))
     for e in errors:print(json.dumps(e,ensure_ascii=False))

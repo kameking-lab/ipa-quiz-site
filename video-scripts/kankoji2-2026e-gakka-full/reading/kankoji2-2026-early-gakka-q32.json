@@ -133,7 +133,7 @@
       "id": "q32-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。脚立の脚と水平面との角度は、80度以下とするです。",
+      "say": "正解は4番。脚立の脚と水平面の角度は、75度以下です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q32-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "労働安全衛生規則では、脚立の脚と水平面との角度を75度以下とします。80度以下とする4番は、認められる角度の範囲を広げているため適当でありません。",
+      "say": "4番は、脚立の角度を80度以下にする、でした。設問で問う上限は75度です。立てた脚が急すぎたり開き過ぎたりしないよう、脚立の構造を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q32-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。折りたたみ式の脚立には、脚と水平面との角度を確実に保つための金具等を備えることが求められています。使用中に脚が開いて転落することを防ぐためです。",
+      "say": "1番は、折りたたみ式の脚立の角度を金具で保つ、でした。使用中に脚の開き方が変わらないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q32-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。強風のため移動式クレーンに係る作業の実施に危険が予想されるときは、転倒や荷の振れを防ぐため作業を中止します。",
+      "say": "2番は、強風で危険が予想されるとき、移動式クレーンの作業を止める、でした。風による荷の揺れや転倒の危険を避けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q32-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。建設業の労働災害は長期的には減少傾向にあります。それでも、死亡者数は全産業の約3割を占めるとされています。",
+      "say": "3番は、建設業の死者数が全産業の約3割、でした。設問で示す統計上、長期では減っていても、全体に占める割合は大きいです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q32-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "脚立の脚と水平面との角度は、75度以下です。",
+      "say": "脚立では角度と固定金具を確認し、クレーンでは強風で危険なときに作業を中止します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "移動式クレーンに係る作業の実施について、強風のため危険が予想されるときは、当該作業を中止する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q32-11-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "建設業における労働災害は、長期的には減少傾向にあるものの、死亡者数の割合は全産業の約3 割を占める。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q32-12-reason"
       ],
@@ -268,6 +268,33 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74003000&dataType=0&pageNo=9",
       "locator": "労働安全衛生規則第528条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q32-09-reason",
+        "q32-10-reason",
+        "q32-11-reason",
+        "q32-12-reason"
+      ],
+      "kind": "compare",
+      "title": "工事現場で確かめる安全条件",
+      "rows": [
+        [
+          "脚立の角度",
+          "脚と水平面の角度は75度以下"
+        ],
+        [
+          "折りたたみ式の脚立",
+          "金具などで開き方を固定"
+        ],
+        [
+          "移動式クレーン",
+          "強風で危険が予想されるときは中止"
+        ]
+      ],
+      "caption": "脚立の角度は80度ではなく75度が上限"
     }
   ]
 }

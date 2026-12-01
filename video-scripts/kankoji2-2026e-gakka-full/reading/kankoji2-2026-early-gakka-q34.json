@@ -133,7 +133,7 @@
       "id": "q34-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。給水横走り管より下方に供給する分岐管は、配管上部から取り出すです。",
+      "say": "正解は3番。給水を下へ分ける管は、横走り管の下部から取り出します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q34-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "給水横走り管から下方に供給する分岐管は、下部から取り出します。上部から取り出すとする3番は適当でありません。上方へ供給する管と下方へ供給する管の取り出し位置を区別しましょう。",
+      "say": "3番は、下へ給水する分岐を、横走り管の上部から取り出す、でした。設問の施工では、下へ供給する分岐は横走り管の下部から取り出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q34-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。受水タンクの吐水側に設けた緊急遮断弁は、地震を感知すると閉じて、配管の破損などによるタンク内の水の流出を防ぎます。災害時の水の確保に役立ちます。",
+      "say": "1番は、受水タンクの出口に緊急遮断弁を設け、地震時の水を確保する、でした。配管が壊れてもタンクの水が流れ出るのを防ぎます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q34-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。敷地排水管の合流箇所や方向が変わる箇所などは、詰まりやすく清掃が必要になるため、排水ますを設けます。",
+      "say": "2番は、敷地の排水管が合流したり曲がったりする場所に排水ますを置く、でした。詰まりやすい場所を点検しやすくします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q34-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。管径75ミリメートルの排水横枝管に接続できる大便器は2個までとされています。これを超える場合は、管径を100ミリメートル以上にします。",
+      "say": "4番は、75ミリメートルの排水横枝管に大便器を2個までつなぐ、でした。一度に流れる量に対し、管に無理が掛からないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q34-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "給水の分岐は、供給方向と取り出し位置を対応させましょう。",
+      "say": "分岐の向き、排水ますの場所、管に接続できる器具の数を別々に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "敷地排水管の合流箇所、曲がる箇所等には、排水ますを設ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q34-11-reason"
       ],
@@ -275,6 +275,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "給排水配管の施工"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q34-09-reason",
+        "q34-10-reason",
+        "q34-11-reason",
+        "q34-12-reason"
+      ],
+      "kind": "compare",
+      "title": "配管の取り出し方と点検",
+      "rows": [
+        [
+          "下へ給水する分岐",
+          "横走り管の下部から取り出す"
+        ],
+        [
+          "敷地排水管の合流・曲がり",
+          "排水ますを設ける"
+        ],
+        [
+          "75 mmの排水横枝管",
+          "大便器は2個まで"
+        ]
+      ],
+      "caption": "給水の分岐と排水の点検では、施工する目的が異なる"
     }
   ]
 }

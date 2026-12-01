@@ -133,7 +133,7 @@
       "id": "q36-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。配管用炭素鋼鋼管、白、に塗装する場合、下塗り塗装は不要であるです。",
+      "say": "正解は1番。白管に塗装するときも、表面に合う下塗りを行います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q36-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "白管は亜鉛めっきされた鋼管です。塗装する場合は、めっき面への付着に適した下塗りが必要です。白管だから下塗りが不要になるわけではありません。",
+      "say": "1番は、白い炭素鋼鋼管に塗るときは下塗りがいらない、でした。白管は亜鉛でめっきされています。塗料を付けるには、その表面に適した下塗りを行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q36-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。黒管は鋼の素地のままでさびやすいため、下塗りには一般にさび止めペイントを使います。",
+      "say": "2番は、黒管ではさび止めペイントを下塗りにする、でした。鋼の表面を水分などから守ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q36-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。相対湿度85パーセント以上では塗面に結露しやすく、付着不良や乾燥不良の原因になります。そのため、原則として塗装を行いません。",
+      "say": "3番は、相対湿度85パーセント以上では原則塗らない、でした。湿気で塗料がうまく付かず、仕上がりにも影響します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q36-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。気温摂氏5度以下では塗料の乾燥や硬化が著しく遅れ、塗膜の性能が確保できません。そのため、原則として塗装を行いません。",
+      "say": "4番は、気温5度以下では原則塗らない、でした。低温では塗料の乾燥に時間が掛かります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q36-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "白管にも、めっき面に適した下塗りを行います。",
+      "say": "塗料をよく付けるには、管の表面に合わせた下地と、乾きやすい環境が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "配管用炭素鋼鋼管（黒）は、下塗り塗料として、一般的に、さび止めペイントが使用される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q36-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "塗装場所の相対湿度が 85 ％以上の場合、原則として、塗装を行わない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q36-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "塗装場所の気温が5 ℃以下の場合、原則として、塗装を行わない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q36-12-reason"
       ],
@@ -280,6 +280,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "塗装工事"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q36-09-reason",
+        "q36-10-reason",
+        "q36-11-reason",
+        "q36-12-reason"
+      ],
+      "kind": "compare",
+      "title": "塗装の前に確認する条件",
+      "rows": [
+        [
+          "白管",
+          "亜鉛めっきに適した下塗り"
+        ],
+        [
+          "黒管",
+          "さび止めペイントなどで下塗り"
+        ],
+        [
+          "湿度・気温",
+          "相対湿度85%以上・気温5℃以下では原則塗装しない"
+        ]
+      ],
+      "caption": "管の表面と、作業場所の温度や湿度の両方を確認"
     }
   ]
 }

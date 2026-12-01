@@ -133,7 +133,7 @@
       "id": "q14-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。温度差を利用する自然換気方式では、換気対象室の高い位置に給気口を設けるです。",
+      "say": "正解は4番。温度差を使う自然換気では、空気を入れる口を低い位置に設けます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q14-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "温度差による自然換気は、暖かい空気が上昇する性質を利用します。給気口を低い位置に、排気口を高い位置に設けるため、高い位置に給気口を設けるとした4番が逆です。",
+      "say": "4番は、温度差を利用するとき、高い位置に給気口を置く、でした。室内の温かい空気は上へ動きます。高い方からその空気を排出し、低い方から外気を取り入れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q14-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。第三種機械換気は排気だけを機械で行うため、室内は負圧になる。便所などから臭気が他室へ漏れるのを防げる。",
+      "say": "1番は、第三種機械換気で室内が負圧になる、でした。機械で空気を外に出すので、室内の圧力が周囲より低くなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q14-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。発生源が限られる場合は、フードなどで汚染物を発生場所で捕集して排出する局所換気が効率的である。",
+      "say": "2番は、汚れが出る場所が限られるとき、局所換気が役立つ、でした。発生源の近くで空気を吸い、部屋に広がる前に外へ出します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q14-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。第二種機械換気は給気だけを機械で行うため、室内は正圧になり、外部からの汚染空気の侵入を防げる。",
+      "say": "3番は、第二種機械換気で室内が正圧になる、でした。機械で取り入れるので、室内の圧力が周囲より高くなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q14-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "温度差換気では、低い位置から給気し、高い位置から排気します。",
+      "say": "温かい空気が上がる性質を利用し、低い位置から入れ、高い位置から出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "第三種機械換気方式では、換気対象室内は負圧となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q14-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "火気使用室等で、室内の空気汚染の発生源が局所的に限定される場合には、局所換気が有効である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q14-11-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "第二種機械換気方式では、換気対象室内は正圧となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q14-12-reason"
       ],
@@ -263,6 +263,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=14].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14-09-reason",
+        "q14-10-reason",
+        "q14-11-reason",
+        "q14-12-reason"
+      ],
+      "kind": "compare",
+      "title": "空気を入れる場所と出す場所",
+      "rows": [
+        [
+          "自然換気",
+          "温かい空気を上から出し、外気を下から入れる"
+        ],
+        [
+          "第2種機械換気",
+          "給気を機械で行い、室内を正圧にする"
+        ],
+        [
+          "第3種機械換気",
+          "排気を機械で行い、室内を負圧にする"
+        ],
+        [
+          "局所換気",
+          "汚れが出る場所の近くで排気する"
+        ]
+      ],
+      "caption": "温度差を使う自然換気では低い位置が給気口"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "q39-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。掘削面の高さが1メートルの地山の掘削作業です。",
+      "say": "正解は2番。高さ1メートルの地山の掘削は、この選任の条件に該当しません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q39-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "地山の掘削作業主任者が必要になる高さの条件は、掘削面の高さが2メートル以上です。2番の1メートルは、この条件に達しません。作業名だけでなく、高さと、除外される坑の条件も確認します。",
+      "say": "2番は、掘る面の高さが1メートルの地山の掘削でした。設問の地山を掘る作業では、高さ2メートル以上で作業主任者の選任が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q39-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。該当する。小型ボイラーを除くボイラーの取扱い作業では、ボイラー取扱作業主任者を選任しなければなりません。",
+      "say": "1番は、小型を除くボイラーを扱う作業、でした。該当する機器の運転を監督する作業主任者が必要です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q39-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。該当する。土止め支保工の切りばりや腹起こしを取り付けたり取り外したりする作業は、土止め支保工作業主任者の選任が必要な作業です。",
+      "say": "3番は、土が崩れないように支える部材を付けたり外したりする作業、でした。土止め支保工の作業主任者が必要です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q39-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。該当する。石綿の含有率が重量で0点1パーセントを超える保温材などの除去作業では、石綿作業主任者を選任しなければなりません。0点5パーセントはこの基準を超えるため対象です。",
+      "say": "4番は、石綿を0点5パーセント含む保温材を取り除く作業、でした。石綿に関する作業主任者を選任する対象です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q39-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "地山の掘削では、作業主任者が必要となる高さの境界を押さえましょう。",
+      "say": "地山の掘削では、掘る面の高さが2メートル以上かを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "ボイラー（小型ボイラーを除く。）の取扱いの作業",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q39-10-reason"
       ],
@@ -280,6 +280,33 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/347CO0000000318",
       "locator": "労働安全衛生法施行令第6条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q39-09-reason",
+        "q39-10-reason",
+        "q39-11-reason",
+        "q39-12-reason"
+      ],
+      "kind": "compare",
+      "title": "作業主任者を選ぶ条件",
+      "rows": [
+        [
+          "地山の掘削",
+          "設問の区分では、掘削面の高さ2 m以上"
+        ],
+        [
+          "選任の対象",
+          "小型を除くボイラーの取扱い、土止め支保工の取付け・取外し"
+        ],
+        [
+          "石綿作業",
+          "石綿0.5%を含む保温材の除去も対象"
+        ]
+      ],
+      "caption": "掘削面の高さ1 mは、2 m以上に該当しない"
     }
   ]
 }

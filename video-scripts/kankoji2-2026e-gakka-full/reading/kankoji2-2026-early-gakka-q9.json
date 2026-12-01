@@ -133,7 +133,7 @@
       "id": "q9-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。構造体の空気層は、熱通過率に影響を与えないです。",
+      "say": "正解は3番。壁などの中の空気層は、熱の通りやすさに影響します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q9-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "構造体の空気層にも、熱を伝えにくくする熱抵抗があります。壁全体の熱抵抗が変われば、熱通過率も変わるため、影響を与えないとする3番は適当でありません。",
+      "say": "3番は、構造体に空気の層があっても熱通過率は変わらない、でした。熱通過率は、壁などを通って熱が伝わる程度です。空気の層は熱の伝わり方を変えるため、計算に含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q9-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。日射を受ける外壁は表面温度が上がるため、日射の影響を相当外気温度などで考慮して通過熱負荷を求める。",
+      "say": "1番は、壁の外側から伝わる熱に日差しの影響も入れる、でした。日が当たると壁の表面が暖められます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q9-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。オーエー機器の発熱は水分の発生を伴わないため、一般に顕熱負荷として扱う。",
+      "say": "2番は、オフィス機器が出す熱は顕熱、でした。顕熱は、水蒸気の量を変えずに温度を上げる熱です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q9-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ブラインドなどの遮へいの有無によって窓からの日射熱取得が大きく変わるため、窓ガラス面の負荷計算では考慮する。",
+      "say": "4番は、窓の熱の計算でブラインドの有無を見る、でした。日差しを遮ると室内へ入る熱の量が変わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q9-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "空気層も、壁体の熱抵抗の一部です。",
+      "say": "冷房の負荷を見積もるときは、外から入る熱と室内で出る熱を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "外壁からの熱負荷は、太陽日射の影響も考慮する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q9-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "OA 機器による熱負荷は、顕熱である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q9-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "窓ガラス面からの熱負荷は、ブラインドの有無を考慮する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q9-12-reason"
       ],
@@ -270,6 +270,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=9].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9-09-reason",
+        "q9-10-reason",
+        "q9-11-reason",
+        "q9-12-reason"
+      ],
+      "kind": "compare",
+      "title": "冷房中に部屋へ入る熱",
+      "rows": [
+        [
+          "外壁",
+          "日射で表面が暖まり、壁を通って熱が入る"
+        ],
+        [
+          "壁の空気層",
+          "熱の通りやすさを変える"
+        ],
+        [
+          "窓",
+          "ブラインドなどで入る日射が変わる"
+        ],
+        [
+          "室内の機器",
+          "機器が出す顕熱で室温が上がる"
+        ]
+      ],
+      "caption": "壁や窓の構成と、室内で発生する熱を調べる"
     }
   ]
 }

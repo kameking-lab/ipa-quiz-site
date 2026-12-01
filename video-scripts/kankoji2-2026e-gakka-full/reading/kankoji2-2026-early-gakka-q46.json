@@ -133,7 +133,7 @@
       "id": "q46-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。特定建設作業とは、建設業法の規定による特定建設業の許可を受けた業者が行う作業をいうです。",
+      "say": "正解は1番。特定建設作業かどうかは、業者の許可の種類で決まりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q46-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "特定建設作業とは、建設工事として行う作業のうち、著しい騒音を発生するものとして政令で定める作業です。特定建設業の許可を受けた業者かどうかで決まるものではありません。",
+      "say": "1番は、特定建設業の許可を持つ業者の作業を特定建設作業と呼ぶ、でした。法律でいう特定建設作業は、著しい騒音を出すものとして指定された作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q46-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。指定地域内で特定建設作業を行う者が届け出る事項には、作業の場所、実施期間などのほか、騒音の防止の方法が含まれます。",
+      "say": "2番は、指定地域の特定建設作業を届け出る際、騒音防止の方法も知らせる、でした。近くで暮らす人への影響に備えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q46-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。正しい。指定地域内では、特定工場等で発生する騒音と、特定建設作業に伴って発生する騒音の両方が規制されます。",
+      "say": "3番は、指定地域で工場や特定建設作業の騒音が規制される、でした。対象の場所と活動に規制が掛かります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q46-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい。指定地域内に特定工場等を設置している者には、その特定工場等に係る規制基準を守る義務があります。",
+      "say": "4番は、指定地域の特定工場を設置する者が規制基準を守る、でした。発生する騒音が所定の範囲に収まるようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q46-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "特定建設作業は、業者の許可区分ではなく作業内容で決まります。",
+      "say": "騒音の規制では、どんな作業をするかと、指定された地域で行うかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "指定地域内における特定建設作業の実施の届出の事項には、騒音の防止の方法が含まれる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q46-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "指定地域内では、特定工場等において発生する騒音及び特定建設作業に伴って発生する騒音について規制される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q46-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "指定地域内に特定工場等を設置している者は、当該特定工場等に係る規制基準を遵守しなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q46-12-reason"
       ],
@@ -268,6 +268,33 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://www.env.go.jp/air/noise/low-gaiyo.html",
       "locator": "特定建設作業の定義"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46-09-reason",
+        "q46-10-reason",
+        "q46-11-reason",
+        "q46-12-reason"
+      ],
+      "kind": "compare",
+      "title": "騒音規制法で見る対象",
+      "rows": [
+        [
+          "特定建設作業",
+          "著しい騒音が出るものとして指定された作業"
+        ],
+        [
+          "指定地域",
+          "対象作業の届出で騒音防止の方法も示す"
+        ],
+        [
+          "特定工場等",
+          "指定地域では規制基準の遵守が必要"
+        ]
+      ],
+      "caption": "特定建設業の許可と、騒音で指定された作業は別"
     }
   ]
 }

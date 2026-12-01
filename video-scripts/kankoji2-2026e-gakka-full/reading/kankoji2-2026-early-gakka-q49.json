@@ -148,7 +148,7 @@
       "id": "q49-09-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番と4番。バーチャートの順序関係と、ガントチャートの全体進行度についての記述です。",
+      "say": "正解は2番と4番。作業の順序関係と、工事全体の進み具合についての説明が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -160,7 +160,7 @@
       "id": "q49-10-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "2番について、バーチャートは作業の開始と終了を見やすく示しますが、作業間の順序関係はネットワーク工程表のほうが明確です。4番について、ガントチャートは各作業の進捗率を見るのに役立ちますが、全体進行度の把握には適しません。",
+      "say": "2番は、バーチャートの方が作業の順序関係を明確に表す、でした。棒で作業の開始や終了を示すことはできます。どの作業が先に必要かは、作業同士をつないだネットワーク工程表の方が明確です。4番は、ガントチャートが工事全体の進行度の把握に向く、でした。主に各作業の進み具合を表すのに適しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "q49-11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。工程表を作成するときは、土日祝祭日の作業制限、試運転調整の期間、搬入の制約などを考慮する必要があります。",
+      "say": "1番は、休日の制限や試運転の期間を工程表に入れる、でした。実際に作業できる日や、調整の時間まで確保します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "q49-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ネットワーク工程表は作業の関連やクリティカルパスが分かるため、途中で計画を変更したときの影響を把握でき、変更に対処しやすいです。",
+      "say": "3番は、ネットワーク工程表が途中の計画変更に対処しやすい、でした。作業のつながりから、遅れがどこに影響するかを調べられます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "q49-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "工程表は、各作業の進捗と、作業間のつながりを分けて比べましょう。",
+      "say": "見たいものが日程、作業のつながり、各作業の進み具合のどれかで工程表を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "工程表作成時に考慮すべき事項としては、土日祝祭日の作業制限、試運転調整の期間等がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q49-11-reason"
       ],
@@ -265,6 +265,32 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=49].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49-10-reason",
+        "q49-11-reason",
+        "q49-12-reason"
+      ],
+      "kind": "compare",
+      "title": "工程表を何のために見るか",
+      "rows": [
+        [
+          "バーチャート",
+          "作業の開始・終了日時を見やすくする"
+        ],
+        [
+          "ネットワーク工程表",
+          "作業の前後関係と遅れの影響を見やすくする"
+        ],
+        [
+          "ガントチャート",
+          "作業ごとの進み具合を見やすくする"
+        ]
+      ],
+      "caption": "設問は作業の順序と全体の進行度の説明を区別する"
     }
   ]
 }

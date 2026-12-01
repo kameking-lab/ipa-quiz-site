@@ -133,7 +133,7 @@
       "id": "q26-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。ボール弁は、流体を一方向のみに流し、逆流を防止する弁であるです。",
+      "say": "正解は2番。逆流を防ぐのは逆止弁で、ボール弁は流れを開閉する弁です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q26-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ボール弁は、穴のあいた球体を回して流路を開閉する弁です。流体を一方向に流し、逆流を防止するのは逆止め弁です。2番は、弁の名称と役割が対応していません。",
+      "say": "2番は、ボール弁が一方向にだけ流す、でした。ボール弁は穴の開いた球を回して管を開閉します。一方向にだけ流す弁は逆止弁です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q26-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ボールタップは、浮き玉の上下によって弁を開閉し、タンクなどへの給水と止水を自動で行う器具です。",
+      "say": "1番は、ボールタップがタンクの給水を自動で始めたり止めたりする、でした。浮きが水位に合わせて動き、弁を開閉します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q26-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。建築設備に用いる銅管は、肉厚の厚い順にケー、エル、エムの各タイプに分類されます。",
+      "say": "3番は、銅管を厚さでケー、エル、エムに分ける、でした。用途に応じて肉厚の異なるものを選べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q26-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ストレーナーは配管内の異物を網で捕らえ、下流にある弁類やポンプなどの機器が損傷するのを防ぎます。",
+      "say": "4番は、ストレーナーで配管のごみを取り除く、でした。網などで異物を受け、下流の機器を守ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q26-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ボール弁は開閉、逆止め弁は逆流防止です。",
+      "say": "水位で給水を管理する道具、流れを止める道具、ごみを取る道具を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "ボールタップは、タンク等の自動給水・止水に使用する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q26-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "銅管は、肉厚によりＫ、Ｌ及びＭタイプに分類される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q26-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "ストレーナーは、配管内のゴミ等を取り除き、弁類や機器類の損傷を防ぐ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q26-12-reason"
       ],
@@ -285,6 +285,37 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "配管材料・付属品"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26-09-reason",
+        "q26-10-reason",
+        "q26-11-reason",
+        "q26-12-reason"
+      ],
+      "kind": "compare",
+      "title": "配管の部品と働き",
+      "rows": [
+        [
+          "ボール弁",
+          "球を回して流れを開閉"
+        ],
+        [
+          "逆止弁",
+          "逆向きの流れを止める"
+        ],
+        [
+          "ボールタップ",
+          "水位に合わせて給水・止水"
+        ],
+        [
+          "ストレーナー",
+          "ごみを取って機器を守る"
+        ]
+      ],
+      "caption": "名前が似たボール弁とボールタップは、動く仕組みが別"
     }
   ]
 }

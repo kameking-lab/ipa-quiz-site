@@ -133,7 +133,7 @@
       "id": "q6-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。水セメント比が大きくなると、コンクリートの圧縮強度は高くなるです。",
+      "say": "正解は1番。水セメント比が上がると圧縮強度が上がる、という部分が逆です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q6-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "水セメント比は、水の質量をセメントの質量で割った割合です。この比が大きいほど、硬化後のコンクリートに空隙ができやすく、圧縮強度は低くなります。1番は、高くなるとした点が逆です。",
+      "say": "1番は、セメントに対する水の割合が高いほど、圧縮強度が高くなる、でした。圧縮強度は押しつぶす力への強さです。水が多いと固まるときに空隙が増えやすく、一般に強度は下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q6-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。異形棒鋼は表面の節やリブがコンクリートに食い込むため、表面が平滑な丸鋼より付着性に優れる。",
+      "say": "2番は、異形棒鋼の方がコンクリートに付きやすい、でした。表面の節にコンクリートが引っ掛かり、力を伝えやすくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q6-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。硬化中のコンクリートに振動や外力が加わると、ひび割れや鉄筋との付着低下の原因となるため避ける。",
+      "say": "3番は、固まる間に振動や外からの力を加えない、でした。形や内部のつながりが崩れるのを防ぎます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q6-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。セメントの水和反応を十分に進めるため、打設後は所定の強度が出るまで湿潤養生を行い、乾燥を防ぐ。",
+      "say": "4番は、必要な強度が出るまで湿った状態を保つ、でした。セメントが水と反応して硬化するため、打設した後に早く乾かないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q6-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "水セメント比が大きいほど、圧縮強度は低くなります。",
+      "say": "材料を混ぜるときの水の割合と、打設後に乾かさずに保つ管理を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "鉄筋は、異形棒鋼のほうが丸鋼よりもコンクリートに対する付着性がよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q6-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "コンクリートの打設後、硬化中のコンクリートには、振動及び外力を加えないようにする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q6-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "コンクリートは、打設後、所定の強度を発揮するまで、十分に湿潤状態を保つ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q6-12-reason"
       ],
@@ -263,6 +263,29 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=6].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6-09-reason",
+        "q6-10-reason",
+        "q6-11-reason",
+        "q6-12-reason"
+      ],
+      "kind": "compare",
+      "title": "コンクリートの強度に関わる水",
+      "rows": [
+        [
+          "練り混ぜるとき",
+          "水セメント比が高過ぎると強度が下がりやすい"
+        ],
+        [
+          "打設後",
+          "乾燥を防ぎ、セメントが水と反応できるようにする"
+        ]
+      ],
+      "caption": "材料の配合と、打設後に湿潤に保つ作業は別"
     }
   ]
 }

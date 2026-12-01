@@ -133,7 +133,7 @@
       "id": "q15-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。大腸菌は、1ミリリットルの検水で形成される集落数が100以下であることとされているです。",
+      "say": "正解は2番。水道水の検査では、大腸菌が検出されないことが基準です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q15-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "大腸菌の水質基準は、検出されないことです。1ミリリットルの検水で形成される集落数が100以下という基準は、一般細菌のものです。大腸菌と一般細菌の基準を入れ替えた2番が適当でありません。",
+      "say": "2番は、大腸菌の集落が、水1ミリリットル当たり100以下ならよい、でした。大腸菌は検出されないことが条件です。100以下という数は一般細菌の基準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q15-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ピーエイチ値の基準は5点8以上8点6以下である。",
+      "say": "1番は、ピーエイチが5点8以上、8点6以下、でした。酸性やアルカリ性の度合いを、この範囲に保ちます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q15-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。臭気と味は、異常でないこと、と定められている。",
+      "say": "3番は、臭いに異常がないこと、でした。においも水道水で確認する項目です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q15-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。色度は5度以下と定められている。",
+      "say": "4番は、色度が5度以下、でした。色度は、水に付いている色の程度を表します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q15-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "大腸菌は検出されないこと、一般細菌は集落数で判定します。",
+      "say": "大腸菌と一般細菌では、水質基準で確かめる条件が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "pH 値は、5.8 以上 8.6 以下とされている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q15-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "臭気は、異常でないこととされている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q15-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "色度は、5 度以下であることとされている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q15-12-reason"
       ],
@@ -280,6 +280,37 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://www.env.go.jp/water/water_supply/kijun/kijunchi.html",
       "locator": "一般細菌及び大腸菌の基準"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15-09-reason",
+        "q15-10-reason",
+        "q15-11-reason",
+        "q15-12-reason"
+      ],
+      "kind": "compare",
+      "title": "水道水の主な水質基準",
+      "rows": [
+        [
+          "大腸菌",
+          "検出されないこと"
+        ],
+        [
+          "一般細菌",
+          "1 mLでできる集落が100以下"
+        ],
+        [
+          "pH",
+          "5.8以上、8.6以下"
+        ],
+        [
+          "臭気と色度",
+          "臭気は異常なし、色度は5度以下"
+        ]
+      ],
+      "caption": "100以下という基準は、大腸菌ではなく一般細菌"
     }
   ]
 }

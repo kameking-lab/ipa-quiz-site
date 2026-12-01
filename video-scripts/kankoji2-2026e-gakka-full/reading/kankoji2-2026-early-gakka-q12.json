@@ -133,7 +133,7 @@
       "id": "q12-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。ガスエンジンヒートポンプ式は、ガスエンジンで発電した電力を利用して圧縮機用電動機を駆動するです。",
+      "say": "正解は3番。ガスエンジンの力は、発電を経由せず圧縮機を回します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q12-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ガスエンジンヒートポンプは、ガスエンジンの動力で圧縮機を直接駆動します。発電した電力で圧縮機用電動機を動かす、とする3番が適当でありません。",
+      "say": "3番は、ガスで発電し、電動機で圧縮機を回す、でした。このガスエンジン式では、エンジンが作る回転の力で圧縮機を直接動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q12-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ジーエイチピーは暖房時にエンジンの排気ガスや冷却水の排熱を回収して利用し、暖房能力の向上や霜取り負荷の軽減に役立てている。",
+      "say": "1番は、暖房時に排気ガスや冷却水の熱も利用する、でした。捨ててしまう熱を暖めるために使えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q12-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。マルチパッケージ形は、1台の屋外機に冷媒配管で複数台の屋内機をつなぎ、室ごとに運転できる。",
+      "say": "2番は、屋外機1台に複数の室内機をつなげる、でした。マルチパッケージ形では、複数の部屋の室内機が1台の屋外機につながります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q12-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。電動機の回転数はインバーターで周波数を変えて制御するのが一般的で、部分負荷時の効率向上に効果がある。",
+      "say": "4番は、圧縮機の電動機の回転数をインバーターで制御する、でした。インバーターは電気を調整し、電動機の回転数を変えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q12-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ガスエンジンで圧縮機を直接駆動する方式です。",
+      "say": "ガス式ではエンジンが圧縮機を動かし、暖房時はエンジンから出る熱も利用できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "ガスエンジンヒートポンプ式は、一般的に、暖房時にガスエンジンの排気ガスや冷却水の排熱を有効利用している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q12-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "マルチパッケージ形は、1 台の屋外機で複数台の屋内機を接続することができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q12-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "圧縮機用電動機の回転数制御は、一般的に、インバーター方式が用いられている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q12-12-reason"
       ],
@@ -263,6 +263,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=12].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12-09-reason",
+        "q12-10-reason",
+        "q12-11-reason",
+        "q12-12-reason"
+      ],
+      "kind": "compare",
+      "title": "空調機の構成と運転",
+      "rows": [
+        [
+          "ガスエンジン式",
+          "エンジンの動力で圧縮機を駆動"
+        ],
+        [
+          "暖房時",
+          "排気ガスや冷却水の熱も活用"
+        ],
+        [
+          "マルチパッケージ",
+          "1台の屋外機に室内機を複数接続"
+        ],
+        [
+          "電動機の制御",
+          "インバーターで回転数を調整"
+        ]
+      ],
+      "caption": "ガスエンジン式は、発電した電気で圧縮機を回す方式との区別が必要"
     }
   ]
 }

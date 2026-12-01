@@ -133,7 +133,7 @@
       "id": "q24-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。エフアールピー製タンクは、日光を遮断し、紫外線にも強いです。",
+      "say": "正解は2番。エフアールピー製の水槽には、光や紫外線への対策が必要です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q24-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エフアールピーは、遮光性や紫外線への対策が必要な材料です。光を通すとタンク内に藻が発生するおそれがあり、紫外線による劣化にも注意が要ります。材料そのものが日光を遮断し、紫外線にも強いとする2番は適当でありません。",
+      "say": "2番は、エフアールピーは日光を遮り、紫外線にも強い、でした。エフアールピーは繊維で補強した樹脂です。水槽に光が入ると藻が増えることがあり、樹脂の紫外線による劣化にも備えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q24-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。鋼板製一体形タンクは内面が錆びやすいため、エポキシ樹脂ライニングなどの防錆処理を施して水質を保ちます。",
+      "say": "1番は、鋼板の内側をエポキシ樹脂などで覆ってさびを防ぐ、でした。水と鋼板が直接触れにくくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q24-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エフアールピー製パネルタンクには、エフアールピーの表面材で発泡樹脂などの心材をはさんだサンドイッチ構造のものがあります。断熱性を高め、結露を防ぐ効果があります。",
+      "say": "3番は、エフアールピーで発泡材を挟む構造がある、でした。表面材の間に心材が入ると、熱が伝わりにくくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q24-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。木材は金属に比べて熱伝導率がはるかに小さいです。そのため、木製タンクは断熱性に優れ、結露しにくい特徴があります。",
+      "say": "4番は、木が金属より熱を伝えにくい、でした。木製タンクは、中の水が外の温度の影響を受けにくくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q24-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "エフアールピー製タンクは、遮光と耐候性の対策を確認しましょう。",
+      "say": "タンクに使う材料の特徴を知り、さびや光、熱への対策を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "鋼板製一体形タンク内面の防錆処理は、エポキシ樹脂ライニング等を施す。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q24-10-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "木製タンクは、金属製タンクに比べ熱伝導率が小さい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q24-12-reason"
       ],
@@ -275,6 +275,37 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "飲料用給水タンク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24-09-reason",
+        "q24-10-reason",
+        "q24-11-reason",
+        "q24-12-reason"
+      ],
+      "kind": "compare",
+      "title": "飲料用水槽の材料を比べる",
+      "rows": [
+        [
+          "鋼板",
+          "内側を樹脂などで覆い、さびを防ぐ"
+        ],
+        [
+          "FRP",
+          "光の侵入や紫外線への対策が必要"
+        ],
+        [
+          "サンドイッチ構造",
+          "FRPの表面材で発泡材などを挟む"
+        ],
+        [
+          "木",
+          "金属より熱を伝えにくい"
+        ]
+      ],
+      "caption": "材料名だけで遮光性や耐候性を判断しない"
     }
   ]
 }

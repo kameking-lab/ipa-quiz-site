@@ -133,7 +133,7 @@
       "id": "q11-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。逃がし管の途中に保守用の仕切弁を設ける、という記述です。",
+      "say": "正解は4番。開放式の膨張タンクへつながる逃がし管には、途中に閉められる弁を付けません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q11-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "逃がし管は、ボイラー内の水や蒸気を逃がして異常な圧力上昇を防ぐための管です。途中に仕切弁を設けると、閉じたときに逃げ道をふさいでしまうため、弁は設けません。",
+      "say": "4番は、ボイラーからタンクへつなぐ逃がし管に、保守用の仕切弁を付ける、でした。仕切弁を閉めると逃げ道がふさがり、異常な圧力を逃がせなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q11-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。密閉式は大気に開放されていないため、水の膨張で系内の圧力が上がりすぎないよう安全弁、逃がし弁、で保護する。",
+      "say": "1番は、密閉式で安全弁を設ける、でした。水を温めると体積が増えます。圧力が異常に上がったときは、安全弁から逃がせます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q11-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。開放式膨張タンクは大気に開放されており、配管内の空気を抜く場所としても利用できる。",
+      "say": "2番は、開放式を空気抜きとしても使える、でした。大気につながっているので、配管にたまった空気が外へ出られます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q11-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。開放式は配管系の最も高い位置より上に設置する必要があるが、密閉式は機械室などにも置けるため、設置場所の制約が少ない。",
+      "say": "3番は、密閉式の方が置く場所の制限が少ない、でした。開放式のように大気に開いたタンクを配管の高い位置に置く必要がありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q11-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "逃がし管には、安全機能を失わせる弁を設けません。",
+      "say": "逃がし管は水や圧力を逃がすための通り道なので、途中で止めないことが大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "密閉式膨張タンクを用いる場合は、配管系が異常に圧力上昇することを防止するために安全弁を設ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q11-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "開放式膨張タンクは、配管系のエア抜きとしても利用できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q11-11-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "密閉式膨張タンクは、開放式膨張タンクに比べ、設置場所の制限が少ない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q11-12-reason"
       ],
@@ -263,6 +263,33 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=11].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11-09-reason",
+        "q11-10-reason",
+        "q11-11-reason",
+        "q11-12-reason"
+      ],
+      "kind": "compare",
+      "title": "膨張タンクと圧力を逃がす設備",
+      "rows": [
+        [
+          "開放式",
+          "大気につながり、空気抜きにも使える"
+        ],
+        [
+          "逃がし管",
+          "開放式タンクへ通じる。途中に仕切弁を付けない"
+        ],
+        [
+          "密閉式",
+          "安全弁で異常な圧力上昇に備える"
+        ]
+      ],
+      "caption": "水が膨張しても、圧力が上がり過ぎないようにする"
     }
   ]
 }

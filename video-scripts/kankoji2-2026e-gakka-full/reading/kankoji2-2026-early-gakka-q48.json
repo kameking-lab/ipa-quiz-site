@@ -133,7 +133,7 @@
       "id": "q48-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。産業廃棄物の種類ごとにせず、一括して管理票を交付することができる、という記述です。",
+      "say": "正解は3番。産業廃棄物の管理票は、原則として廃棄物の種類ごとに交付します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q48-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "産業廃棄物管理票は、原則として産業廃棄物の種類ごとに交付します。種類ごとにせず一括して交付できるとする3番が誤りです。種類と数量を対応させて処理の流れを確認することが大切です。",
+      "say": "3番は、異なる種類の廃棄物でも一括して管理票を出せる、でした。処理の流れを確かめるため、原則として種類ごとに交付します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q48-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正しい。現場事務所から出る生ごみ、新聞、雑誌等は産業廃棄物の種類に当たらないため、一般廃棄物として扱います。",
+      "say": "1番は、現場事務所の生ごみや新聞などは一般廃棄物、でした。設問で挙げた事務所のごみは、建設工事から出る産業廃棄物とは分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q48-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正しい。事業活動に伴って生じた金属くずは、法令で定める産業廃棄物の種類に含まれます。",
+      "say": "2番は、事業で出た金属くずは産業廃棄物、でした。金属くずは、政令で定める産業廃棄物の種類に含まれます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q48-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正しい。管理票の交付者は、最終処分が終了した旨を記載した管理票の写しの送付を受けたとき、送付を受けた日から5年間保存しなければなりません。",
+      "say": "4番は、最終処分を記録した写しは、受け取った日から5年間保管する、でした。処分の結果を後から確認できるようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q48-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "産業廃棄物管理票は、廃棄物の種類ごとに扱います。",
+      "say": "種類ごとに管理票を作ることで、どの廃棄物を誰に引き渡し、どう処分したかを追えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "建設工事の現場事務所から排出される生ごみ、新聞、雑誌等は、一般廃棄物である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q48-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "事業活動に伴って生じた廃棄物で、金属くずは、産業廃棄物である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q48-11-reason"
       ],
@@ -268,6 +268,37 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/346M50000100035",
       "locator": "廃棄物処理法施行規則第8条の20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48-09-reason",
+        "q48-10-reason",
+        "q48-11-reason",
+        "q48-12-reason"
+      ],
+      "kind": "compare",
+      "title": "廃棄物の種類と管理票",
+      "rows": [
+        [
+          "現場事務所のごみ",
+          "生ごみや新聞などは一般廃棄物"
+        ],
+        [
+          "事業で出た金属くず",
+          "産業廃棄物"
+        ],
+        [
+          "産業廃棄物管理票",
+          "原則、種類ごとに交付"
+        ],
+        [
+          "最終処分の写し",
+          "受け取ってから5年間保存"
+        ]
+      ],
+      "caption": "何を出したかと、処分が終わったかを記録する"
     }
   ]
 }

@@ -163,7 +163,7 @@
       "id": "q13-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。40かけるケーかけるキュー、立方メートル毎時です。",
+      "say": "正解は4番。フードなしで排気する条件では、40倍のケーキューです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "q13-11-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "排気フードを設けず、換気扇などで排気するという条件が判断の軸です。この条件の必要有効換気量は、40かけるケーかけるキュー、単位は1時間当たりの立方メートルです。フードがある場合の式と取り違えないようにしましょう。",
+      "say": "条件は、床面積の合計が100平方メートルを超える住宅で、フードを付けずに開放式のガスコンロの排気をすることです。ケーは燃料を一定量燃やしたときの理論上の廃ガス量です。キューは器具が実際に消費する燃料の量を表します。この条件の係数は40です。2、20、30ではなく、4番の40をケーとキューに掛けます。単位は立方メートル毎時です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "q13-12-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "必要換気量は、排気フードの有無などの条件と結び付けて覚えましょう。",
+      "say": "火を使う調理室の換気量は、燃料と消費量に加え、排気フードの条件に合う係数で決まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "2 KQ［m³/h］",
       "error_span": "2 KQ［m³/h］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q13-11-reason"
       ],
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "20 KQ［m³/h］",
       "error_span": "20 KQ［m³/h］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q13-11-reason"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "30 KQ［m³/h］",
       "error_span": "30 KQ［m³/h］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q13-11-reason"
       ],
@@ -321,6 +321,34 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338",
       "locator": "建築基準法施行令第20条の3、昭和45年建設省告示第1826号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13-11-reason",
+      "kind": "calc",
+      "title": "フードなしのガスコンロの有効換気量",
+      "rows": [
+        [
+          "条件",
+          "床面積の合計が100 m²超の住宅。開放式、排気フードなし"
+        ],
+        [
+          "KとQ",
+          "理論廃ガス量 × 器具の燃料消費量"
+        ],
+        [
+          "必要有効換気量",
+          "40 × K × Q m³/h"
+        ]
+      ],
+      "caption": "器具と排気方法の条件に対応する係数40を使う",
+      "pinned_numbers": [
+        "床面積の合計 100 m²超",
+        "排気フードなし",
+        "係数40・単位 m³/h"
+      ],
+      "progressive": true
     }
   ]
 }

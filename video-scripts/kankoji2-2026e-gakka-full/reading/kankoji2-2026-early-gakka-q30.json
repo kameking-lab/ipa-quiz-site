@@ -170,7 +170,7 @@
       "id": "q30-11-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。作業エイチを1日短縮すると全体も1日短縮できる、という記述です。",
+      "say": "正解は2番。作業エイチを1日短くしても、工事全体は15日のままです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q30-12-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "主な経路は、ビー、シー、エイチが4日たす6日たす5日で15日。ビー、イー、ジー、エイチが4日たす4日たす2日たす5日で15日。ビー、イー、エフも4日たす4日たす7日で15日です。エイチを1日短縮しても、エイチを通らないビー、イー、エフが15日のまま残るため、全体の所要日数は短縮できません。",
+      "say": "2番は、エイチを1日短縮すると全体も1日短縮する、でした。条件は、ビー、シー、エイチが4日、6日、5日で15日。ビー、イー、ジー、エイチが4日、4日、2日、5日で15日。ビー、イー、エフも4日、4日、7日で15日です。エイチを短くしても、エフを通る作業は15日のままです。1番の通り、この三つが最長経路です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "q30-13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。作業ディーはイベント3から始まります。イベント3には作業エーのほか、イベント2から3へのダミーを通じて作業ビーも流れ込むため、エーとビーの両方が終わっていなければディーは開始できません。",
+      "say": "3番は、ディーの前にエーとビーの両方が終わる、でした。ディーは節点3から始まり、エーに加え、ビーも節点2からの点線を通じて条件に入ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "q30-14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ダミーは所要時間ゼロで、作業の前後関係だけを表す点線矢印です。イベント2から3と、イベント4から5の点線がこれに当たります。",
+      "say": "4番は、節点2から3や4から5の点線はダミー、でした。ダミーは日数が0で、作業が終わってから次に進むという条件だけを示します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -219,7 +219,7 @@
       "id": "q30-15-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "全体を短縮するには、最長の経路がすべて短くなる必要があります。",
+      "say": "同じ長さの最長経路が複数あるときは、1本だけを短くしても全体の工期は縮まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "verdict": "correct",
       "judgement_span": "クリティカルパスは3 本で、全体の所要日数は 15 日である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q30-12-reason"
       ],
@@ -266,7 +266,7 @@
       "verdict": "correct",
       "judgement_span": "②－③間や④－⑤間のような作業の相互関係だけを示す点線矢印をダミーという。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q30-14-reason"
       ],
@@ -367,5 +367,40 @@
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=30].explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30-12-reason",
+        "q30-13-reason",
+        "q30-14-reason"
+      ],
+      "kind": "calc",
+      "title": "15日かかる3本の経路を比べる",
+      "rows": [
+        [
+          "B → C → H",
+          "4 ＋ 6 ＋ 5 ＝ 15日。Hを1日短縮すると14日"
+        ],
+        [
+          "B → E → G → H",
+          "4 ＋ 4 ＋ 2 ＋ 5 ＝ 15日。同じく14日"
+        ],
+        [
+          "B → E → F",
+          "4 ＋ 4 ＋ 7 ＝ 15日。Hを通らない"
+        ]
+      ],
+      "caption": "Hを短縮しても、最後の経路に15日かかる",
+      "pinned_numbers": [
+        "最長の経路 3本、各15日",
+        "Hの短縮 1日",
+        "ダミー 0日"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/kankoji2/2026-early/q30-official-figure.png"
   ]
 }

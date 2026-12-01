@@ -238,7 +238,7 @@
       "id": "q37-15-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。エー、シー、ディー、ジー、イーの順です。",
+      "say": "正解は4番。満水、吐出し側を閉じる、回転方向、水量、異常の有無の順です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "q37-16-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "まずエア抜きをして満水にするエー、次に吐出し側弁を全閉にするシーです。瞬時運転で回転方向を確認するディーのあと、連続運転し、弁を徐々に開いて規定水量にするジーへ進みます。最後に、異常現象がないことを確認するイーです。したがって、エー、シー、ディー、ジー、イーの順です。",
+      "say": "4番は、エー、シー、ディー、ジー、イーの並びでした。まず空気を抜き、水を満たします。次に吐出し側の弁を閉じた状態で短く動かし、回転の向きを確認します。連続運転に移って弁を徐々に開き、決められた水量に調整します。その状態で、気泡による異常や流れの揺れがないか見ます。1番と2番は弁を開けて始め、3番は水量を調整する前に異常を確認する並びです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -261,7 +261,7 @@
       "id": "q37-17-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "満水、弁の全閉、回転確認、水量調整、異常確認の順です。",
+      "say": "止まっているときに準備を済ませ、回転の向き、必要な水量、その水量での動きを順に確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ → Ｂ → Ｄ → Ｅ → Ｆ",
       "error_span": "Ａ → Ｂ → Ｄ → Ｅ → Ｆ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q37-16-reason"
       ],
@@ -286,7 +286,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ → Ｂ → Ｄ → Ｆ → Ｅ",
       "error_span": "Ａ → Ｂ → Ｄ → Ｆ → Ｅ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q37-16-reason"
       ],
@@ -297,7 +297,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ → Ｃ → Ｄ → Ｅ → Ｇ",
       "error_span": "Ａ → Ｃ → Ｄ → Ｅ → Ｇ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q37-16-reason"
       ],
@@ -376,6 +376,32 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "ポンプ試運転手順"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q37-16-reason",
+      "kind": "steps",
+      "title": "試運転で確認する順序",
+      "rows": [
+        [
+          "A・C",
+          "エア抜きで満水にし、吐出し側の弁を全閉"
+        ],
+        [
+          "D",
+          "瞬時運転で回転方向を確認"
+        ],
+        [
+          "G",
+          "連続運転し、弁を徐々に開いて規定水量へ"
+        ],
+        [
+          "E",
+          "異常な気泡や流れの変動がないか確認"
+        ]
+      ],
+      "caption": "水量を整えた運転状態で、異常の有無を確かめる"
     }
   ]
 }

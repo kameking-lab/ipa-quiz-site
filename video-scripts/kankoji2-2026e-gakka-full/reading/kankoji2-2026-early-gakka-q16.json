@@ -133,7 +133,7 @@
       "id": "q16-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。水面接合は、管の中心を一致させて接合する方法であるです。",
+      "say": "正解は1番。水面接合で合わせる高さは、水の流れる面です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q16-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "水面接合は、上流側と下流側の計画水位を合わせる接合方法です。管の中心を合わせるのは、管中心接合です。1番は別の接合方法の説明に置き換わっています。",
+      "say": "1番は、水面接合で管の中心を合わせる、でした。水面接合は、流れる水の水面の高さを合わせます。管の中心を合わせる方法は、管中心接合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q16-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。管頂接合は管の内面頂部の高さをそろえる方法で、流れは円滑になるが、下流ほど管の埋設が深くなる。",
+      "say": "2番は、管頂接合で管の内側の上端を合わせる、でした。管頂とは、管の内側で一番高い部分です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q16-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。段差接合は地表の勾配が急な場所で用い、適切な間隔でマンホールを設けて段差をつけ、管を接合する。",
+      "say": "3番は、地面の傾きに合わせてマンホールで段差を付ける、でした。急な傾きを一度に付けず、接続する場所に段差を設けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q16-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。管底接合は管の内面底部の高さをそろえる方法で、掘削深さを抑えられるが、上流側で水位が上がりやすい。",
+      "say": "4番は、管底接合で管の内側の底を合わせる、でした。管の中で水が流れる一番下の高さをそろえます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q16-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "接合方法の名称と、どの高さを合わせるかを対応させましょう。",
+      "say": "管をつなぐ方法の名前を見て、水面、管の上端、管の底のどこを合わせるか考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "管頂接合は、管の内面頂部の高さを合わせて接合する方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q16-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "段差接合は、地表勾配に応じて適切な間隔でマンホールを設けて接合する方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q16-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "管底接合は、管の内面底部の高さを合わせて接合する方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q16-12-reason"
       ],
@@ -263,6 +263,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=16].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16-09-reason",
+        "q16-10-reason",
+        "q16-11-reason",
+        "q16-12-reason"
+      ],
+      "kind": "compare",
+      "title": "下水道管でそろえる位置",
+      "rows": [
+        [
+          "水面接合",
+          "流れる水の表面"
+        ],
+        [
+          "管中心接合",
+          "管の中心"
+        ],
+        [
+          "管頂接合",
+          "管の内側の上端"
+        ],
+        [
+          "管底接合",
+          "管の内側の底"
+        ]
+      ],
+      "caption": "段差を設ける方法は、同じ高さをそろえる接合とは考え方が違う"
     }
   ]
 }

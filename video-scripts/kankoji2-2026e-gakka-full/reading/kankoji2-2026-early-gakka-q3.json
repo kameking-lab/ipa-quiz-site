@@ -148,7 +148,7 @@
       "id": "q3-09-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。相対湿度が同じ場合、絶対湿度の低い湿り空気のほうが露点温度が高いです。",
+      "say": "正解は3番。絶対湿度が低いほど露点が高い、という部分が逆です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -160,7 +160,7 @@
       "id": "q3-10-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "全圧力が一定なら、絶対湿度が低いほど、水蒸気が凝縮し始める露点温度も低くなります。3番は、高いとする向きが逆です。相対湿度が同じという条件でも、この関係は変わりません。",
+      "say": "3番は、相対湿度が同じなら、絶対湿度が低い方の露点が高い、でした。露点は、空気を冷やして水滴が出始める温度です。水蒸気が少ないほど、水滴が出るまで、より低い温度まで冷やします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "q3-11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。飽和水蒸気量は温度が高いほど大きくなるため、乾球温度が高い空気ほど多くの水蒸気を含むことができる。",
+      "say": "1番は、空気の温度が上がると、含むことのできる水蒸気が増える、でした。温かい空気ほど、飽和するまでに多くの水蒸気が必要です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "q3-12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。飽和湿り空気は相対湿度100パーセントの状態であり、その乾球温度ではそれ以上水蒸気を含めず、余分な水蒸気は凝縮する。",
+      "say": "2番は、飽和した空気には、その温度で水蒸気をこれ以上含められない、でした。飽和とは、湿り具合がその温度で上限に達した状態です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "q3-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。飽和状態では湿球からそれ以上水分が蒸発せず、蒸発冷却が起こらない。そのため乾球温度と湿球温度、さらに露点温度、は一致する。",
+      "say": "4番は、飽和すると乾球と湿球の温度が同じ、でした。湿球はぬれた布で覆う温度計です。飽和すると布から水が蒸発せず、蒸発による冷却が起きません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -210,7 +210,7 @@
       "id": "q3-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "絶対湿度が低ければ、露点温度も低いと押さえましょう。",
+      "say": "全圧が同じなら、水蒸気が少ない空気ほど、結露を始めるまでにもっと冷やす必要があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "空気中に含むことのできる水蒸気量は、乾球温度が高くなると多くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q3-11-reason"
       ],
@@ -235,7 +235,7 @@
       "verdict": "correct",
       "judgement_span": "飽和湿り空気は、その乾球温度では、それ以上水蒸気を含むことができない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q3-12-reason"
       ],
@@ -257,7 +257,7 @@
       "verdict": "correct",
       "judgement_span": "飽和湿り空気の乾球温度と湿球温度は等しい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q3-13-reason"
       ],
@@ -278,6 +278,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=3].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3-10-reason",
+        "q3-11-reason",
+        "q3-12-reason",
+        "q3-13-reason"
+      ],
+      "kind": "compare",
+      "title": "空気の湿り具合を示す量",
+      "rows": [
+        [
+          "絶対湿度",
+          "空気に入っている水蒸気の量を表す"
+        ],
+        [
+          "相対湿度",
+          "その温度で含める上限に対する割合"
+        ],
+        [
+          "露点",
+          "冷やして水滴が出始める温度"
+        ],
+        [
+          "飽和",
+          "その温度で水蒸気が上限。乾球温度と湿球温度は等しい"
+        ]
+      ],
+      "caption": "全圧が一定なら、絶対湿度が低いほど露点は低い"
     }
   ]
 }

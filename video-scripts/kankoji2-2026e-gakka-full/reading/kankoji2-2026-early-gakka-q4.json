@@ -133,7 +133,7 @@
       "id": "q4-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。化学的酸素要求量、シーオーディーです。",
+      "say": "正解は2番。化学的酸素要求量は水質の指標です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q4-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "化学的酸素要求量、シーオーディーは、水の汚れの程度を表す指標です。水中の物質を酸化するために必要な酸素量で表し、室内の温熱環境や空気汚染の指標には当たりません。",
+      "say": "2番は、化学的酸素要求量、でした。シーオーディーと呼ばれ、水の中の汚れを薬品で酸化するのに必要な酸素の量を表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q4-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ピーエムブイは、温度、湿度、気流、放射に加え、代謝量、着衣量から在室者の温冷感を予測する室内温熱環境の評価指標である。",
+      "say": "1番は、予想平均申告、でした。室内にいる人が平均で暑いと感じるか、寒いと感じるかを予測します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q4-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。不快指数は、気温と湿度から蒸し暑さの程度を表す指標で、室内の温熱環境の評価に用いられる。",
+      "say": "3番は、不快指数でした。温度と湿度から、蒸し暑さの目安を求めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q4-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ホルムアルデヒドは建材や家具などから放散され、シックハウス症候群の原因となる室内空気汚染物質である。",
+      "say": "4番は、ホルムアルデヒドの量、でした。室内の材料などから出ることがある物質で、空気の安全に関わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q4-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "室内環境の指標と、水質の指標を区別しましょう。",
+      "say": "室内環境では空気や快適さを調べます。シーオーディーは水の汚れを見る量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "予想平均申告（PMV）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q4-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "不快指数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q4-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "ホルムアルデヒドの量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q4-12-reason"
       ],
@@ -275,6 +275,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=4].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4-09-reason",
+        "q4-10-reason",
+        "q4-11-reason",
+        "q4-12-reason"
+      ],
+      "kind": "compare",
+      "title": "室内環境と水質で使う指標",
+      "rows": [
+        [
+          "予想平均申告（PMV）",
+          "室内で感じる暑さ・寒さの予測"
+        ],
+        [
+          "不快指数",
+          "蒸し暑さの目安"
+        ],
+        [
+          "ホルムアルデヒド",
+          "室内の空気中にある化学物質"
+        ],
+        [
+          "化学的酸素要求量（COD）",
+          "水の汚れの目安"
+        ]
+      ],
+      "caption": "CODは室内の快適さや空気の質の指標ではない"
     }
   ]
 }

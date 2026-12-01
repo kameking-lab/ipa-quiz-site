@@ -133,7 +133,7 @@
       "id": "q7-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。定風量単一ダクト方式は、ファンコイルユニット、ダクト併用方式に比べて、空気調和機の送風量が小さくなるです。",
+      "say": "正解は2番。定風量単一ダクト方式の方が必要な送風量が小さい、という点が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q7-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "定風量単一ダクト方式は、室内の熱負荷を空気で処理します。ファンコイルユニットとの併用方式では、負荷の一部を水で処理できるので、空気調和機の送風量を小さくできます。2番は、この大小関係が逆です。",
+      "say": "2番は、定風量単一ダクト方式の方が送風量が小さい、でした。この方式は空調機から送る空気で部屋の熱を処理します。室内機と役割を分ける方式に比べて、一般に送風量は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q7-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ファンコイルユニットは室ごと、ユニットごとに発停や風量、温度の調整ができるため、個別制御に対応しやすい。",
+      "say": "1番は、ファンコイルを併用する方式では部屋ごとに温度を変えられる、でした。部屋の機器で、それぞれ風を冷やしたり暖めたりできます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q7-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。室内に冷温水が通るユニットと水配管があるため、ドレンパンのあふれや配管からの漏水による水損リスクがある。",
+      "say": "3番は、ファンコイルや配管から水が漏れるおそれがある、でした。部屋の機器へ冷水や温水を運ぶので、水の管理が必要です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q7-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。定風量単一ダクト方式は、空気調和機で温湿度を調整した空気を一定風量で各室へ送り、送風温度を変えて負荷に対応する方式である。",
+      "say": "4番は、単一ダクトで調整した空気を一定の風量で送る、でした。ダクトは空気の通り道です。風の量を一定にする方式です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q7-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "全空気方式と、水を併用する方式の送風量を比べましょう。",
+      "say": "部屋の冷暖房を空気だけで行う方式と、室内の機器も使って行う方式で、必要な風量が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "ファンコイルユニット・ダクト併用方式は、空調対象室毎の温度調整が可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q7-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "ファンコイルユニット・ダクト併用方式は、一般的に、空調対象室内にファンコイルユニットが設置されるため、ファンコイルユニット及び水配管からの水損リスクがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q7-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "定風量単一ダクト方式は、空気調和機で処理した空気をダクトにより、一定の風量で空調対象室内に送風する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q7-12-reason"
       ],
@@ -263,6 +263,33 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=7].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7-09-reason",
+        "q7-10-reason",
+        "q7-11-reason",
+        "q7-12-reason"
+      ],
+      "kind": "compare",
+      "title": "2つの空調方式の仕事分担",
+      "rows": [
+        [
+          "定風量単一ダクト",
+          "中央で空気を調整し、必要な風量を送る"
+        ],
+        [
+          "ファンコイル併用",
+          "部屋の機器も冷暖房を受け持つ"
+        ],
+        [
+          "併用方式の注意",
+          "部屋の機器と水配管には漏水のリスクがある"
+        ]
+      ],
+      "caption": "空気だけで熱を処理する方式では、一般に送る風量が増える"
     }
   ]
 }

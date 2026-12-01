@@ -133,7 +133,7 @@
       "id": "q31-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。防火区画貫通箇所の穴埋めの確認は、抜取検査とするです。",
+      "say": "正解は1番。防火区画の貫通部にすき間がないかは、全ての箇所を確かめます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q31-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "防火区画の貫通部の穴埋めは、1か所でも不備があると、火や煙の通り道になり得ます。すべての箇所を確認する全数検査とするため、抜取検査とした1番が適当でありません。",
+      "say": "1番は、防火区画を貫く穴の埋め方を一部だけ検査する、でした。防火区画は火や煙の広がりを防ぐ区切りです。配管が貫いた箇所は、全ての穴埋めを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q31-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。レベルスイッチによる発停の不良は、排水槽のあふれやポンプの空運転に直結します。そのため、全数の作動を確認します。",
+      "say": "2番は、排水ポンプが水位に合わせて動いたり止まったりするかを全て確認する、でした。排水に必要な働きなので、各設備を確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q31-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。給水配管の漏れは、完成後に天井内や壁内で被害を出すおそれがあります。水圧試験は系統ごとに全数行います。",
+      "say": "3番は、給水配管の水圧試験を全て行う、でした。水の圧力を掛け、漏れや異常がないかを確かめます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q31-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。温度ヒューズは溶けて作動する構造で、作動を確かめると元に戻りません、破壊を伴う試験。そのため、全数ではなく抜取検査で確認します。",
+      "say": "4番は、防火ダンパーの温度ヒューズの作動を抜取りで確認する、でした。ここで問われたヒューズの作動には抜取検査を用います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q31-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "防火区画の穴埋めは、全数を確認します。",
+      "say": "貫通箇所にふさぎ忘れが一つあっても、火や煙の通り道になり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "排水用水中モーターポンプのレベルスイッチの信号による発停の確認は、全数検査とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q31-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "給水配管の水圧試験による確認は、全数検査とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q31-11-reason"
       ],
@@ -268,6 +268,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "品質管理・検査"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31-09-reason",
+        "q31-10-reason",
+        "q31-11-reason",
+        "q31-12-reason"
+      ],
+      "kind": "compare",
+      "title": "全数検査と抜取検査の区別",
+      "rows": [
+        [
+          "穴埋め",
+          "防火区画を貫通する全箇所を確認"
+        ],
+        [
+          "排水ポンプ・給水配管",
+          "発停や水圧を全数で確認"
+        ],
+        [
+          "防火ダンパーの温度ヒューズ",
+          "作動の確認は抜取検査"
+        ]
+      ],
+      "caption": "場所の穴埋めを見る検査と、ヒューズを作動させる検査を区別"
     }
   ]
 }

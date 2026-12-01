@@ -144,7 +144,7 @@
       "id": "q1-09-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。窒素酸化物です。",
+      "say": "正解は3番。日光の下で反応する材料になる窒素酸化物です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -156,7 +156,7 @@
       "id": "q1-10-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "光化学スモッグは、窒素酸化物と揮発性有機化合物が、太陽の紫外線を受けて反応し、オゾンなどを生じることで発生します。窒素酸化物が発生要因に当たります。",
+      "say": "3番は、窒素酸化物でした。車や工場などから出た窒素酸化物と、空気中に蒸発しやすい有機化合物が、日光の紫外線を受けて反応します。オゾンなどが増え、目や喉を刺激する大気の汚れが生じます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "q1-11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一酸化炭素は不完全燃焼で生じる有毒ガスで、血液中のヘモグロビンと結び付いて酸素の運搬を妨げる。光化学オキシダントを生成する主要な原因物質ではない。",
+      "say": "1番は、一酸化炭素でした。燃料が燃え切らないときなどに出る有毒ガスです。ここで問われた反応の主な材料とは異なります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "q1-12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。二酸化炭素は地球温暖化の原因となる温室効果ガスであり、光化学反応によってオキシダントを生成する物質ではない。",
+      "say": "2番は、二酸化炭素でした。温室効果を強めるガスとして扱います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -193,7 +193,7 @@
       "id": "q1-13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。水蒸気は大気中にふつうに存在する成分で、光化学オキシダントの原因物質ではない。",
+      "say": "4番は、水蒸気でした。空気に含まれる気体の水で、この反応の主な材料には当たりません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "q1-14-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "光化学スモッグは、原因物質と紫外線の組合せで考えましょう。",
+      "say": "光化学スモッグは、排出された物質が日光を受け、大気の中で別の物質を作って起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "二酸化炭素",
       "error_span": "二酸化炭素",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q1-12-reason"
       ],
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "水蒸気",
       "error_span": "水蒸気",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q1-13-reason"
       ],
@@ -279,6 +279,33 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://www.env.go.jp/hourei/04/000015.html",
       "locator": "光化学スモッグの原因物質"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1-10-reason",
+        "q1-11-reason",
+        "q1-12-reason",
+        "q1-13-reason"
+      ],
+      "kind": "steps",
+      "title": "光化学スモッグが生じる流れ",
+      "rows": [
+        [
+          "大気に出る",
+          "窒素酸化物・揮発性有機化合物"
+        ],
+        [
+          "日光を受ける",
+          "紫外線によって反応する"
+        ],
+        [
+          "生成する",
+          "オゾンなどの光化学オキシダントが増える"
+        ]
+      ],
+      "caption": "発生要因の1つは窒素酸化物"
     }
   ]
 }

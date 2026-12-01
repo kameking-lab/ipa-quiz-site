@@ -133,7 +133,7 @@
       "id": "q10-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。フロートスイッチです。",
+      "say": "正解は2番。空気の温度や湿度を制御する機器に、フロートスイッチは当たりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q10-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "フロートスイッチは、浮きの動きでタンクなどの水位を検出する機器です。この問題の空気調和機の温度や湿度を調節するための機器には当たりません。",
+      "say": "2番は、フロートスイッチでした。水に浮く部品が水位とともに動き、タンクなどの水の高さを検知する装置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q10-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。関係がある。冷温水コイルへ流す水量を変えて、給気温度を調節するための操作機器である。",
+      "say": "1番は、電動三方弁でした。電気の信号で弁を動かし、コイルなどを通る冷水や温水の流れを調整できます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q10-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。関係がある。室内や還気の温度を検出し、電動三方弁などに信号を出して冷暖房能力を調節する。",
+      "say": "3番は、温度調節器でした。測った温度と設定値を比べて、空調へ調整の指示を出します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q10-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。関係がある。湿度を検出し、加湿器の発停や加湿量を制御するために使う。",
+      "say": "4番は、湿度調節器でした。湿度を測り、加湿などの機器に調整の指示を出します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q10-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "空調機の温湿度制御と、タンクの水位制御を区別しましょう。",
+      "say": "空調の調整では、温度や湿度を測り、水の流れなどを変えて条件を保ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "電動三方弁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q10-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "温度調節器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q10-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "湿度調節器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q10-12-reason"
       ],
@@ -263,6 +263,33 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=10].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10-09-reason",
+        "q10-10-reason",
+        "q10-11-reason",
+        "q10-12-reason"
+      ],
+      "kind": "compare",
+      "title": "どの状態を調べ、何を動かすか",
+      "rows": [
+        [
+          "温度調節器・湿度調節器",
+          "空気の温度と湿度を設定値に近付ける"
+        ],
+        [
+          "電動三方弁",
+          "制御の信号で水の流れを調整"
+        ],
+        [
+          "フロートスイッチ",
+          "水に浮く部品で水位を検知"
+        ]
+      ],
+      "caption": "水位の検知は、ここで問われる空気の温湿度制御とは異なる"
     }
   ]
 }

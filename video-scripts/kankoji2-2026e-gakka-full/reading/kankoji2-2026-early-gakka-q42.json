@@ -133,7 +133,7 @@
       "id": "q42-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。絶対湿度です。",
+      "say": "正解は1番。規定されている湿度の基準は相対湿度です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q42-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "中央管理方式の空気調和設備では、湿度に関する基準は相対湿度で定められています。絶対湿度の基準は定められていません。一酸化炭素、浮遊粉じん、気流には基準があります。",
+      "say": "1番は、絶対湿度でした。絶対湿度は、空気に含まれる水蒸気の量です。建築基準法の設問で対象の空調設備に求めるのは、湿り具合を割合で表す相対湿度です。2番の一酸化炭素、3番の空気中の細かいちり、4番の気流にも基準があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q42-10-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "湿度の基準は、絶対湿度ではなく相対湿度です。",
+      "say": "居室の空気を評価するときは、水蒸気を含める上限に対する割合で湿度を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "一酸化炭素の含有率",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ],
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "浮遊粉じんの量",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ],
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "気流",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ],
@@ -229,6 +229,28 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338",
       "locator": "建築基準法施行令第129条の2の5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q42-09-reason",
+      "kind": "compare",
+      "title": "居室で用いる湿度の基準",
+      "rows": [
+        [
+          "相対湿度",
+          "その温度で含める水蒸気の上限に対する割合"
+        ],
+        [
+          "絶対湿度",
+          "空気に実際に入っている水蒸気の量"
+        ],
+        [
+          "その他の基準",
+          "一酸化炭素、浮遊粉じん、気流など"
+        ]
+      ],
+      "caption": "湿度の基準は水蒸気の量の絶対値ではなく割合"
     }
   ]
 }

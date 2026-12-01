@@ -133,7 +133,7 @@
       "id": "q38-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。ダクト系の風量調整は、吹出口、吸込口のシャッター、分岐部等の風量調整ダンパーを全閉にしてから行うです。",
+      "say": "正解は2番。すべてを閉じるのではなく、開いた状態から風量を調整します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q38-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "風量調整は、シャッターやダンパーをいったん全開にした状態から始めます。各部の風量を測り、過大な系統を絞って設計風量に合わせるため、全閉から始めるとする2番が適当でありません。",
+      "say": "2番は、吹出口や分岐部の調整部品を全部閉めて始める、でした。一般に全開の状態から始め、風の量を測りながら少しずつ調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q38-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ダクト内の風速は断面の位置によって違うため、断面を区分して複数の点で風速を測り、その平均値に断面積を掛けて風量を求める多点風速測定法が一般的に使われます。",
+      "say": "1番は、ダクト内の複数の場所で風速を測る、でした。風速は場所によって違うので、何点か測って風量を見積もります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q38-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーリングディフューザーは吹出気流が放射状に大きく広がるので、風速計で直接測ると誤差が大きくなります。そのため、吹出口全体を覆うフード付風量計で測定するのが一般的です。",
+      "say": "3番は、天井にある拡散形の吹出口にフード付きの風量計を使う、でした。広がる風をフードで集めて測れます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q38-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ダクト内や吹出口の風速測定には、熱線風速計やピトー管、微差圧計と組み合わせて使う、などが一般的に用いられます。",
+      "say": "4番は、熱線風速計やピトー管を風速測定に使う、でした。いずれも流れる空気の速さを調べる道具です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q38-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "風量調整は全開から始め、測定しながら絞ります。",
+      "say": "風の通り道を開けて基準の状態から測り、必要な量になるよう各部を調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "風量測定に使用する風速計は、熱線風速計、ピトー管等を用いる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q38-12-reason"
       ],
@@ -268,6 +268,37 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "風量調整・測定"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38-09-reason",
+        "q38-10-reason",
+        "q38-11-reason",
+        "q38-12-reason"
+      ],
+      "kind": "steps",
+      "title": "風量の測定と調整",
+      "rows": [
+        [
+          "最初",
+          "シャッターやダンパーを開く"
+        ],
+        [
+          "ダクト内",
+          "複数地点で風速を測る"
+        ],
+        [
+          "天井の拡散形吹出口",
+          "フードで流れを集めて測る"
+        ],
+        [
+          "調整",
+          "各部を絞りながら必要な風量へ"
+        ]
+      ],
+      "caption": "開いた状態で風の量を把握してから調整を始める"
     }
   ]
 }

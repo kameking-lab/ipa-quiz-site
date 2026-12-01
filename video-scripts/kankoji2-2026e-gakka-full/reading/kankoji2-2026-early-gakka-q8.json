@@ -155,7 +155,7 @@
       "id": "q8-10-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。空気調和機出口空気の状態点は点3である、という記述です。",
+      "say": "正解は4番。点3は空気調和機の出口ではなく、外気と室内空気が混ざった場所です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "q8-11-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "点2の外気と点1の室内空気を混合した状態が点3です。そこから加熱して点4、加湿して点5となり、点5の空気を室内に送ります。したがって、空気調和機出口は点5であり、点3ではありません。",
+      "say": "4番は、空調機の出口が点3、でした。点1が室内、点2が外気で、混ざった場所が点3です。点3から空気を暖めると点4になり、水蒸気を加えると点5になります。点5の空気を部屋へ送ります。暖めて湿り気を加えるので、1番の暖房時という説明も当てはまります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "q8-12-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "空気調和機の出口は、混合後ではなく、加熱と加湿を終えた状態です。",
+      "say": "混ざった空気が加熱と加湿を受けた後の点5が、部屋へ送る空気です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "図は、暖房時の状態変化を示したものである。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q8-11-reason"
       ],
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "室内空気の状態点は、①である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q8-11-reason"
       ],
@@ -214,7 +214,7 @@
       "verdict": "correct",
       "judgement_span": "導入外気の状態点は、②である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q8-11-reason"
       ],
@@ -286,5 +286,34 @@
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=8].explanation,choiceExplanations"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q8-11-reason",
+      "kind": "steps",
+      "title": "湿り空気線図の状態点をたどる",
+      "rows": [
+        [
+          "点1・2",
+          "室内の空気と導入する外気"
+        ],
+        [
+          "点3",
+          "外気と室内空気を混合した直後"
+        ],
+        [
+          "点4",
+          "混合した空気を加熱した後"
+        ],
+        [
+          "点5",
+          "加湿後に空調機を出る空気"
+        ]
+      ],
+      "caption": "出口を判断するときは、混合・加熱・加湿の順にたどる"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kankoji2/2026-early/q8-official-figure.png"
   ]
 }

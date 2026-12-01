@@ -133,7 +133,7 @@
       "id": "q25-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。ポンプ特性が同一のポンプを並列運転した場合、揚程は2倍になるです。",
+      "say": "正解は3番。同じポンプを並列につないでも、揚程が2倍にはなりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q25-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "同じ特性のポンプの並列運転は、同じ揚程で吐出し量を合成する方法です。揚程が2倍になるという3番は適当でありません。揚程を増やすために用いるのは、直列運転です。",
+      "say": "3番は、同じポンプを並列で動かすと揚程が2倍になる、でした。並列では別々のポンプの流れを合流させます。同じ揚程を基準に、流す量が増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q25-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。吐出し側の調整弁を絞ると管路の抵抗曲線が急になり、運転点が小流量側へ移ります。その結果、吐出し量は減少します。",
+      "say": "1番は、出口の調整弁を絞ると抵抗が増え、出る量は減る、でした。通り道が狭くなり、水が流れにくくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q25-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。相似則により、揚程は回転速度の2乗に比例して変化します。なお、吐出し量は回転速度に比例します。",
+      "say": "2番は、揚程が回転速度の2乗に比例する、でした。同じポンプで比較すると、回転速度を2倍にすれば揚程は約4倍になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q25-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。相似則により、軸動力は回転速度の3乗に比例します。回転速度を少し下げるだけで、動力を大きく減らせます。",
+      "say": "4番は、軸動力が回転速度の3乗に比例する、でした。同じ比較で、回転速度を2倍にすると必要な軸動力は約8倍になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q25-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "並列は吐出し量、直列は揚程を増やす考え方です。",
+      "say": "揚程は水を押し上げる能力の目安です。並列にすると同じ揚程で流せる量が増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "ポンプの吐出し側の調整弁を絞ると抵抗が増加し、吐出し量は減少する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q25-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "揚程は、ポンプの回転速度の2乗に比例して変化する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q25-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "軸動力は、ポンプの回転速度の3乗に比例して変化する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q25-12-reason"
       ],
@@ -263,6 +263,39 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=25].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25-09-reason",
+        "q25-10-reason",
+        "q25-11-reason",
+        "q25-12-reason"
+      ],
+      "kind": "table",
+      "title": "ポンプの運転を変えるとき",
+      "rows": [
+        [
+          "並列運転",
+          "同じ揚程で流量が増える"
+        ],
+        [
+          "吐出し側の弁を絞る",
+          "抵抗が増え、流量が減る"
+        ],
+        [
+          "回転速度を変える",
+          "揚程は速度の2乗、軸動力は速度の3乗に比例"
+        ]
+      ],
+      "caption": "回転速度の変更と、ポンプの並列運転は別",
+      "pinned_numbers": [
+        "同じ特性のポンプを並列",
+        "揚程：回転速度の2乗",
+        "軸動力：回転速度の3乗"
+      ],
+      "progressive": true
     }
   ]
 }

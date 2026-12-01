@@ -133,7 +133,7 @@
       "id": "q27-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。たわみ継手は、ダクトと当該ダクトを接続する機器との位置合わせのために使用するです。",
+      "say": "正解は1番。たわみ継手の主な役割は、機器の振動をダクトに伝えにくくすることです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q27-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "たわみ継手は、送風機などの機器の振動が、ダクトへ伝わるのを防ぐために使います。機器との位置合わせが目的とする1番が適当でありません。",
+      "say": "1番は、たわみ継手を機器とダクトの位置合わせに使う、でした。たわみ継手は柔らかい部分で振動を受け、ダクトに伝えにくくするために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q27-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。コーナーボルト工法には、ダクト本体の端部を折り曲げてフランジとする共板フランジ工法と、成形したフランジをダクトに差し込むスライドオンフランジ工法があります。",
+      "say": "2番は、コーナーボルト工法に共板とスライドオンの二つのフランジ方式がある、でした。フランジはダクトの端のつばで、四隅をボルトで締めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q27-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。防火ダンパーは、火災時に遮炎性能を確保するため、ケーシングと羽根に厚さ1点5ミリメートル以上の鋼板を用います。",
+      "say": "3番は、防火ダンパーの枠と羽根に1点5ミリメートル以上の鋼板を使う、でした。火災時にダクトを閉じる部品に必要な強さを確保します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q27-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。防火ダンパーには、温度ヒューズが溶けて閉じる温度ヒューズ型と、煙感知器の信号で閉じる煙感知器連動型などがあります。",
+      "say": "4番は、防火ダンパーには熱で作動する型や煙の検知に連動する型がある、でした。火や煙がダクトを通って広がるのを抑えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q27-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "たわみ継手の主な目的は、振動の伝播を防ぐことです。",
+      "say": "送風機などの振動をダクトへ伝えにくくするには、間に柔らかい継手を入れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "防火ダンパーのケーシング及び羽根は、厚さ 1.5 mm 以上の鋼板製のものとする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q27-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "防火ダンパーには、温度ヒューズ型ダンパーや煙感知器連動型ダンパー等がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q27-12-reason"
       ],
@@ -275,6 +275,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "ダクト・ダクト附属品"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27-09-reason",
+        "q27-10-reason",
+        "q27-11-reason",
+        "q27-12-reason"
+      ],
+      "kind": "compare",
+      "title": "ダクトの接続と火災時の対策",
+      "rows": [
+        [
+          "たわみ継手",
+          "機器の振動をダクトに伝えにくくする"
+        ],
+        [
+          "コーナーボルト工法",
+          "ダクトの端を四隅のボルトで接続"
+        ],
+        [
+          "防火ダンパー",
+          "熱や煙をきっかけに閉じて延焼を抑える"
+        ]
+      ],
+      "caption": "機器の振動と、火災時の煙や火の広がりは別の部品で対策"
     }
   ]
 }

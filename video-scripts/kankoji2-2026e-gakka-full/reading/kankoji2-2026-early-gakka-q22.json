@@ -133,7 +133,7 @@
       "id": "q22-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。液化天然ガス、エルエヌジー、は、液化石油ガス、エルピージー、より単位容積あたりの発熱量が大きいです。",
+      "say": "正解は4番。ガスの体積が同じなら、発熱量が大きいのは液化石油ガスに由来するガスです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q22-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "気体の単位容積当たりの発熱量で比べると、メタンを主成分とする天然ガスは、プロパンやブタンを主成分とする石油ガスより小さくなります。4番は大小関係が逆です。",
+      "say": "4番は、エルエヌジーの方が単位容積当たりの発熱量が大きい、でした。気体の燃料の体積を同じにして比べると、プロパンなどを含むエルピーガスの方が、メタンが主な天然ガスより多くの熱を出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q22-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。都市ガスの導管のうち、内管、は、需要家の敷地境界線からガス栓までの部分を指します。道路側の本支管や供給管と区別されます。",
+      "say": "1番は、敷地の境界線からガス栓までの導管を内管とする、でした。都市ガスの利用者側に引き込まれる区間です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q22-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エルピージーの容器は温度が上がると内圧が高くなるため、常に摂氏40度以下に保つ措置をとります。",
+      "say": "2番は、液化石油ガスの容器を40度以下に保つ、でした。高い温度を避けて、容器内の圧力の上昇に備えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q22-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エルエヌジーは、メタンを主成分とする天然ガスを冷却して液化したものです。原料となる天然ガスの主成分を確認しましょう。",
+      "say": "3番は、メタンが主な天然ガスを冷やして液体にする、でした。それがエルエヌジーです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q22-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ガスの発熱量は、比較する単位をそろえて考えましょう。",
+      "say": "体積当たりの発熱量で比べると、設問ではエルピーガスが天然ガスより大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "都市ガスの導管の敷設位置による区分としての「内管」とは、需要家に引き込まれる導管のうち、敷地境界線からガス栓までの導管をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q22-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "液化石油ガス（LPG）のガス容器は、常に温度を 40 ℃以下に保つ措置をとる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q22-11-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "液化天然ガス（LNG）は、メタンを主成分とした天然ガスを冷却して液化したものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q22-12-reason"
       ],
@@ -280,6 +280,33 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=22].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22-09-reason",
+        "q22-10-reason",
+        "q22-11-reason",
+        "q22-12-reason"
+      ],
+      "kind": "compare",
+      "title": "LNGとLPGの違い",
+      "rows": [
+        [
+          "LNG",
+          "主にメタンを含む天然ガスを冷却して液化"
+        ],
+        [
+          "LPG",
+          "プロパンなどを液化。容器は40℃以下に保つ"
+        ],
+        [
+          "発熱量",
+          "気体の単位体積当たりではLPGの方が大きい"
+        ]
+      ],
+      "caption": "比較の条件は同じ体積のガス"
     }
   ]
 }

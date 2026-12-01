@@ -133,7 +133,7 @@
       "id": "q2-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。密度1点1キログラム毎立方メートル、流速1点4メートル毎秒です。",
+      "say": "正解は1番。動圧が最大なのは、密度1点1、流速1点4の組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q2-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "動圧は、密度かける流速の二乗を、2で割った値です。1番は約1点08パスカル、2番は約1点01パスカル、3番は約0点94パスカル、4番は約0点85パスカルです。密度だけでなく、二乗で効く流速を比べると、1番が最大です。",
+      "say": "条件は、密度と流速の組が順に、1点1と1点4、1点2と1点3、1点3と1点2、1点4と1点1です。密度はキログラム毎立方メートル、流速はメートル毎秒です。動圧は流れによる圧力で、密度に流速を2回掛け、2で割ります。1番から順に約1点08、1点01、0点94、0点85パスカルです。最も大きいのは1番です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q2-10-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "動圧は密度に比例し、流速の二乗に比例します。",
+      "say": "流速は同じ数を2回掛けるので、密度の違いだけでは大小は決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "流体の密度 1.2 kg/m³ ― 流速 1.3 m/s",
       "error_span": "流体の密度 1.2 kg/m³ ― 流速 1.3 m/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "流体の密度 1.3 kg/m³ ― 流速 1.2 m/s",
       "error_span": "流体の密度 1.3 kg/m³ ― 流速 1.2 m/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ],
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "流体の密度 1.4 kg/m³ ― 流速 1.1 m/s",
       "error_span": "流体の密度 1.4 kg/m³ ― 流速 1.1 m/s",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-09-reason"
       ],
@@ -261,6 +261,38 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=2].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2-09-reason",
+      "kind": "calc",
+      "title": "流速を2回掛けて動圧を比べる",
+      "rows": [
+        [
+          "1番",
+          "1.1 × 1.4² ÷ 2 ≒ 1.08 Pa"
+        ],
+        [
+          "2番",
+          "1.2 × 1.3² ÷ 2 ≒ 1.01 Pa"
+        ],
+        [
+          "3番",
+          "1.3 × 1.2² ÷ 2 ≒ 0.94 Pa"
+        ],
+        [
+          "4番",
+          "1.4 × 1.1² ÷ 2 ≒ 0.85 Pa"
+        ]
+      ],
+      "caption": "動圧 ＝ 密度 × 流速² ÷ 2",
+      "pinned_numbers": [
+        "密度の単位 kg/m³",
+        "流速の単位 m/s",
+        "比較する組 1.1・1.4／1.2・1.3／1.3・1.2／1.4・1.1"
+      ],
+      "progressive": true
     }
   ]
 }

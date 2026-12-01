@@ -148,7 +148,7 @@
       "id": "q52-09-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番と3番。共板フランジの接続と、長方形ダクトの板厚についての記述です。",
+      "say": "正解は1番と3番。フランジを固定する部品と、長方形ダクトの板厚の決め方が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -160,7 +160,7 @@
       "id": "q52-10-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "1番について、共板フランジ工法では、フランジ押さえ金具だけでなく、四隅のボルトとナットも使います。3番について、長方形ダクトの板厚を決める基準は、周長ではなく長辺の寸法です。",
+      "say": "1番は、共板フランジを押さえ金具だけでつなぐ、でした。ダクトの端のつばを合わせ、四隅もボルトとナットで固定します。3番は、長方形の周りの長さで板厚を決める、でした。使う基準は断面の長辺です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "q52-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。長方形ダクトのアスペクト比、長辺と短辺の比、は、原則として4以下とします。",
+      "say": "2番は、長辺を短辺で割った値を原則4以下にする、でした。極端に平たいダクトとならないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -184,7 +184,7 @@
       "id": "q52-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。天井内などの隠ぺい部に防火ダンパーを設ける場合は、保守点検ができるよう450ミリメートルかける450ミリメートル以上の点検口を設けます。",
+      "say": "4番は、見えない場所に防火ダンパーを付けるとき、450ミリメートル掛ける450ミリメートル以上の点検口を設ける、でした。後から動きや内部の状態を確認できる開口が必要です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "q52-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "共板フランジの四隅の締結と、長辺による板厚の選定を押さえましょう。",
+      "say": "フランジの四隅をボルトで締め、板の厚さは断面の長辺の長さで選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "verdict": "correct",
       "judgement_span": "長方形ダクトの断面のアスペクト比（長辺と短辺の比）は、原則として、4 以下とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q52-11-reason"
       ],
@@ -293,6 +293,36 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "ダクトの施工"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q52-10-reason",
+        "q52-11-reason",
+        "q52-12-reason"
+      ],
+      "kind": "compare",
+      "title": "長方形ダクトの接続と点検",
+      "rows": [
+        [
+          "共板フランジ",
+          "押さえ金具に加え、四隅をボルト・ナットで締結"
+        ],
+        [
+          "板厚",
+          "断面の長辺の寸法で決める"
+        ],
+        [
+          "縦横比",
+          "長辺÷短辺は原則4以下"
+        ],
+        [
+          "防火ダンパーの点検口",
+          "隠ぺい部では450 mm × 450 mm以上"
+        ]
+      ],
+      "caption": "周長で板厚を決める記述と、ボルトを使わない記述が誤り"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "q43-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。下請契約を行う場合の下請負人の名称です。",
+      "say": "正解は4番。下請負人の名称は、この請負契約書の法定記載事項に含まれません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q43-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "請負契約書には、工事内容、請負代金、天災などによる工期変更や損害負担の定めなどを記載します。下請負人の名称は、ここで問われる契約書の法定記載事項には含まれません。",
+      "say": "4番は、下請契約を行うときの下請負人の名称、でした。建設業法がここで契約書に記載を求める事項には含まれません。1番の工事内容、2番の請負代金、3番の天災などで工期や負担が変わるときの取決めは、工事の条件をはっきりさせるために書きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q43-10-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "請負契約の内容と、下請負人についての情報を区別しましょう。",
+      "say": "工事の内容や代金のほか、予想できない出来事が生じたときの負担なども文書で決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "工事内容",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q43-09-reason"
       ],
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "請負代金の額",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q43-09-reason"
       ],
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "天災その他不可抗力による工期の変更又は損害の負担及びその額の算定方法に関する定め",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q43-09-reason"
       ],
@@ -229,6 +229,28 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/324AC0000000100",
       "locator": "建設業法第19条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q43-09-reason",
+      "kind": "compare",
+      "title": "請負契約書に記載する工事条件",
+      "rows": [
+        [
+          "工事内容",
+          "何を施工するか"
+        ],
+        [
+          "請負代金",
+          "いくら支払うか"
+        ],
+        [
+          "天災など",
+          "工期の変更、損害の負担と金額の決め方"
+        ]
+      ],
+      "caption": "下請負人の名称は設問の法定記載事項に含まれない"
     }
   ]
 }

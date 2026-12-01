@@ -133,7 +133,7 @@
       "id": "q17-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。ホースを接続して使用する水栓には、逆サイホン防止のために逆止弁を設けるです。",
+      "say": "正解は4番。ホースで起こる逆サイホンには、空気を入れて流れを切る装置を使います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q17-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ホースの先が汚れた水に浸かっていると、水道側が負圧になったときに、逆サイホン作用で水を吸い込むおそれがあります。その対策には空気を導入してサイホンを断つバキュームブレーカーを用います。逆止弁とする4番が適当でありません。",
+      "say": "4番は、ホースの水栓に逆止弁を設けて逆サイホンを防ぐ、でした。給水側の圧力が低くなると、ホースの先の水が吸い戻されることがあります。バキュームブレーカーは管に空気を入れ、吸い戻す力を断ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q17-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。定水位調整弁はボールタップなどの副弁で主弁をゆっくり開閉するため、急閉によるウォーターハンマーが起こりにくい。",
+      "say": "1番は、定水位調整弁で水撃を起こりにくくする、でした。弁が急に閉じると、水の流れが止まって圧力の衝撃が出ます。ゆっくり開閉すると、その衝撃を抑えられます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q17-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。水道直結増圧方式は配水管の水圧を増圧ポンプで高めて直接給水する方式で、受水タンクは不要である。",
+      "say": "2番は、水道直結増圧では受水タンクが要らない、でした。水道管の水の圧力をポンプで高めて直接届けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q17-12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。受水タンクを2槽に分けるなどしておけば、清掃や点検の間も片方の槽で給水を続けられる。",
+      "say": "3番は、受水タンクを2槽などに分ける、でした。片方を掃除している間も、残る槽から水を供給できます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q17-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ホース接続水栓の逆サイホン防止は、バキュームブレーカーです。",
+      "say": "ホースの先が水に浸かった場合に備え、負圧で汚れた水を吸い込むのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "受水タンクへの給水には、ウォーターハンマーを起こりにくくするため、一般的に、定水位調整弁が用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q17-10-reason"
       ],
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "水道直結増圧方式は、受水タンクを設ける必要がない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q17-11-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "受水タンクは、保守点検及び清掃を考慮し、2 槽分割等にする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q17-12-reason"
       ],
@@ -268,6 +268,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "給水設備"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17-09-reason",
+        "q17-10-reason",
+        "q17-11-reason",
+        "q17-12-reason"
+      ],
+      "kind": "compare",
+      "title": "給水設備で防ぎたいこと",
+      "rows": [
+        [
+          "吸い戻し",
+          "バキュームブレーカーで空気を入れ、逆サイホンを断つ"
+        ],
+        [
+          "水撃",
+          "定水位調整弁などで急な閉止を避ける"
+        ],
+        [
+          "タンクの清掃",
+          "2槽などに分け、片方を使いながら点検"
+        ]
+      ],
+      "caption": "対策を、逆流・圧力の衝撃・保守の目的に合わせる"
     }
   ]
 }

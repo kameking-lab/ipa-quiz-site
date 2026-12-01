@@ -133,7 +133,7 @@
       "id": "q29-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。標準仕様書と特記仕様書の内容に相違がある場合、標準仕様書を優先させるです。",
+      "say": "正解は3番。標準仕様書と内容が違うときは、その工事の特記仕様書を優先します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q29-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "特記仕様書は、その工事に固有の条件を定めます。標準仕様書と内容が異なる場合は、特記仕様書を優先するため、標準仕様書を優先するとした3番が適当でありません。",
+      "say": "3番は、内容に相違があれば標準仕様書を優先する、でした。標準仕様書は工事に共通する基準で、特記仕様書は対象の工事に固有の条件を示します。相違があれば、ここでは特記仕様書が優先です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q29-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。設計図書や工事関係図書は発注者の情報を含むため、監督員の承諾を受けた場合を除き、工事の施工以外の目的で第三者に使用させてはなりません。",
+      "say": "1番は、承諾がなければ工事の目的以外で図書を第三者に使わせない、でした。工事で受け取った資料の利用範囲を守ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q29-11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。完成後に目視で確認しにくい隠ぺい部などに加え、設計図書で撮影を指定された箇所も、記録として撮影する必要があります。",
+      "say": "2番は、後から見えないところと図書で定めたところを撮影する、でした。施工の状態を後で確かめるためです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q29-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。仮設や施工方法などの手段は、設計図書に定めがなければ受注者の責任で定めるのが原則です。",
+      "say": "4番は、仮設について図書に定めがなければ受注者が計画する、でした。工事中だけ使う設備などを、現場に合わせて決めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q29-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "相違があれば、特記仕様書を標準仕様書より優先します。",
+      "say": "特記仕様書には、共通の標準だけでは決まらない、その工事に固有の条件が示されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "工事写真は、後日の目視検査が容易でない箇所のほか、設計図書で定められている箇所についても撮影しなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q29-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "仮設計画は、設計図書に定めがない場合、受注者の責任において定める。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q29-12-reason"
       ],
@@ -268,6 +268,33 @@
       "claim": "材料、施工又は試験に関する参照仕様",
       "source": "https://www.mlit.go.jp/gobuild/content/001888797.pdf",
       "locator": "施工計画・設計図書"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q29-09-reason",
+        "q29-10-reason",
+        "q29-11-reason",
+        "q29-12-reason"
+      ],
+      "kind": "compare",
+      "title": "施工計画の根拠になる文書",
+      "rows": [
+        [
+          "標準仕様書",
+          "複数の工事に共通する事項"
+        ],
+        [
+          "特記仕様書",
+          "その工事に固有の指定。相違時はこの指定を優先"
+        ],
+        [
+          "工事写真",
+          "後で見えにくい箇所や、指定の箇所を記録"
+        ]
+      ],
+      "caption": "共通の標準と、個別の工事条件を読み分ける"
     }
   ]
 }

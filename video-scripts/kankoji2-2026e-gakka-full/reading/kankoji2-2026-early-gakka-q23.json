@@ -133,7 +133,7 @@
       "id": "q23-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。浄化槽は、水洗便所のし尿や工場廃水等の汚水を処理する設備又は施設であるです。",
+      "say": "正解は1番。浄化槽の対象に、工場の生産工程から出る排水を含めた点が誤りです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q23-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "浄化槽は、し尿と生活に伴う雑排水を処理する設備です。工場廃水を処理対象に含める1番が適当でありません。生活排水と工場の排水を区別することが判断の軸です。",
+      "say": "1番は、し尿に加え工場廃水を処理する設備、でした。浄化槽が対象とするのは水洗便所の汚水や、生活で出る台所や風呂の排水などです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q23-10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。浄化槽の躯体には、工場で製造されるエフアールピー製のものや、現場で施工する鉄筋コンクリート製のものなどがあります。",
+      "say": "2番は、繊維で強くした樹脂や鉄筋コンクリートの躯体がある、でした。躯体とは、槽の形を作り、中の水を支える部分です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q23-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。一次処理は、沈殿分離や嫌気ろ床などにより、沈みやすい浮遊物質を主に除去する工程です。後に続く生物処理の負荷を小さくします。",
+      "say": "3番は、一次処理で沈みやすい浮遊物を取り除く、でした。水を流す途中で固形物を分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q23-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。脱窒ろ床接触ばっ気方式は、脱窒ろ床と接触ばっ気槽の間で処理水を循環させます。有機物による汚れの指標であるビーオーディーを低減し、硝化と脱窒によって窒素も除去できます。",
+      "say": "4番は、脱窒ろ床接触ばっ気方式で、ビーオーディーと窒素を除去できる、でした。ビーオーディーは水の汚れの指標です。微生物の働きを利用して汚れや窒素を減らします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q23-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "浄化槽の処理対象は、し尿と生活雑排水です。",
+      "say": "浄化槽の処理対象は、し尿と、家庭の生活などで出る汚水です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "correct",
       "judgement_span": "浄化槽の躯体は、FRP 製、鉄筋コンクリート製等がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q23-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "処理工程の一次処理とは、主として沈降性の浮遊物質を除去することである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q23-11-reason"
       ],
@@ -280,6 +280,33 @@
       "claim": "解説に用いる法令・定義・基準",
       "source": "https://laws.e-gov.go.jp/law/358AC1000000043",
       "locator": "浄化槽法第2条"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23-09-reason",
+        "q23-10-reason",
+        "q23-11-reason",
+        "q23-12-reason"
+      ],
+      "kind": "compare",
+      "title": "浄化槽が処理するもの",
+      "rows": [
+        [
+          "対象",
+          "し尿・生活の汚水"
+        ],
+        [
+          "一次処理",
+          "沈む固形物などを分ける"
+        ],
+        [
+          "微生物による処理",
+          "有機物や窒素を減らす方式がある"
+        ]
+      ],
+      "caption": "工場の生産に伴う排水は、設問の浄化槽の対象に含めない"
     }
   ]
 }

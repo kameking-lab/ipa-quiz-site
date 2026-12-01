@@ -133,7 +133,7 @@
       "id": "q18-08-reveal",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。ヒートポンプ給湯機は、給湯機の排気ガスの潜熱を給湯の予熱として利用するものであるです。",
+      "say": "正解は2番。排気ガスの熱を給水の予熱に使う説明は、ヒートポンプの仕組みとは違います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q18-09-reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ヒートポンプ給湯機は、大気などの熱を冷媒でくみ上げてお湯をつくります。排気ガスの潜熱を利用するという2番は、潜熱回収型ガス給湯機の説明です。",
+      "say": "2番は、排気ガスに含まれる水蒸気の熱で、給水を先に温める、でした。これは燃焼の排熱を回収する仕組みです。ヒートポンプは、周囲の空気などから熱を集めてお湯を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "q18-10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。中央給湯方式の配管には、湯を上方へ送る上向き供給方式と、最上部から下方へ送る下向き供給方式がある。",
+      "say": "1番は、中央給湯には上向き供給と下向き供給がある、でした。建物の中で、湯を上へ送るか下へ送るかによる分け方です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q18-11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。給湯管は湯温の変化で大きく伸び縮みするため、直管部に伸縮継手などを設けて伸縮を吸収する。",
+      "say": "3番は、湯の温度で直管が伸び縮みするので伸縮継手を設ける、でした。継手で動きを受けて、管への力を抑えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q18-12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。循環ポンプは返湯管に設けるのが一般的で、配管内の湯を循環させて湯温の低下を防ぐ。",
+      "say": "4番は、循環ポンプを貯湯タンクに戻る管に置く、でした。戻るお湯を再びタンクへ送り、配管にお湯を循環させます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q18-13-summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ヒートポンプと、排気ガスの潜熱回収を区別しましょう。",
+      "say": "ヒートポンプ給湯機は周囲の熱をくみ上げて水を温めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "verdict": "correct",
       "judgement_span": "中央給湯方式の配管方式は、上向き供給方式と下向き供給方式がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q18-10-reason"
       ],
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "中央給湯方式の給湯配管の直管部には、湯温の変化による伸縮を吸収するため、伸縮継手等を設ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q18-11-reason"
       ],
@@ -242,7 +242,7 @@
       "verdict": "correct",
       "judgement_span": "中央給湯方式の給湯用循環ポンプは、一般的に、貯湯タンクへの返湯管に設ける。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "q18-12-reason"
       ],
@@ -263,6 +263,37 @@
     {
       "claim": "解説及び各肢の判断の元データ",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-early.json#questions[number=18].explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18-09-reason",
+        "q18-10-reason",
+        "q18-11-reason",
+        "q18-12-reason"
+      ],
+      "kind": "compare",
+      "title": "給湯設備の仕組みと部品",
+      "rows": [
+        [
+          "ヒートポンプ",
+          "周囲の空気などから熱をくみ上げる"
+        ],
+        [
+          "燃焼の排熱回収",
+          "排気ガスなどから熱を回収して予熱"
+        ],
+        [
+          "伸縮継手",
+          "温度による直管の伸び縮みを吸収"
+        ],
+        [
+          "循環ポンプ",
+          "返湯管から貯湯タンクへ湯を戻す"
+        ]
+      ],
+      "caption": "給湯機がどこから熱を得るかを見分ける"
     }
   ]
 }
