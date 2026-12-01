@@ -1,0 +1,283 @@
+{
+  "question_id": "glass-sekou1-2024-late-gakka-b-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験問題.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B58-ガラス施工（ガラス工事作業）-1級-学科試験正解表.pdf"
+  },
+  "original": {
+    "prompt": "次の式は、セッティングブロックの長さを算定するものであるが、Wが表すものはどれか。",
+    "conditions": [
+      "ℓ = W / (n × t × f)",
+      "ℓ：セッティングブロック1個の長さ\nn：セッティングブロックの使用個数\nt：ガラスの厚さ\nf：セッティングブロックの単位面積当たり許容荷重"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ガラスの高さ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ガラスの面積"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ガラスの幅"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ガラスの総重量"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "セッティングブロックの長さの式で、ダブリューが表すものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q40.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ガラスを受けるブロックの式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の式は、セッティングブロックの長さを算定するものであるが、ダブリューが表すものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エルは、ダブリューを、エヌかけるティーかけるエフの積で割った値です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エルは、セッティングブロック1個の長さ。エヌは、セッティングブロックの使用個数。ティーは、ガラスの厚さ。エフは、セッティングブロックの単位面積当たり許容荷重。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ガラスの高さ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q40.c06",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、ガラスの面積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q40.c07",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、ガラスの幅。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q40.c08",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、ガラスの総重量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q40.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セッティングブロックの長さの式で、ダブリューが表すものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q40.c10",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。ガラスの総重量という選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q40.c11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの選択肢は、ガラスの総重量という内容でした。エルはブロック1個の長さです。ダブリューを、個数を表すエヌと、ガラスの厚さを表すティーと、単位面積当たりの許容荷重を表すエフの積で割ります。ブロックが支える負担の合計が分子なので、入るのはガラスの総重量です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q40.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この式の分子は、支えるガラス全体の重さです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ガラスの高さ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q40.c11"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ガラスの面積",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q40.c11"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "ガラスの幅",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q40.c11"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "ガラスの総重量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q40.c11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "名称または識別記号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "ℓ = W / (n × t × f)",
+      "meaning": "セッティングブロックの長さの式",
+      "reading": "エルは、ダブリューを、エヌかけるティーかけるエフの積で割った値です"
+    },
+    {
+      "literal": "：",
+      "meaning": "記号と定義の対応",
+      "reading": "は、"
+    },
+    {
+      "literal": "ℓ",
+      "meaning": "名称または識別記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "n",
+      "meaning": "名称または識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "t",
+      "meaning": "名称または識別記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "f",
+      "meaning": "名称または識別記号",
+      "reading": "エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q40.c11",
+      "kind": "compare",
+      "title": "ガラスを受けるブロックの式",
+      "rows": [
+        [
+          "W",
+          "ガラスの総重量"
+        ],
+        [
+          "n",
+          "ブロックの個数"
+        ],
+        [
+          "t",
+          "ガラスの厚さ"
+        ],
+        [
+          "f",
+          "単位面積当たり許容荷重"
+        ]
+      ]
+    }
+  ]
+}
