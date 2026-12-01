@@ -1,0 +1,261 @@
+{
+  "question_id": "radio21-sea2-2023-02-hoki-q05",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-hoki.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-hoki-kaito.pdf",
+    "data_path": "data/questions/kai-toku2/two-sittings.json",
+    "attribution": "出典：公益財団法人日本無線協会 第二級海上特殊無線技士試験 2023年2月 法規 問5（問題・正答）。原図は公表問題から切り出し、解説は過去問AIが独自作成。",
+    "question_number": 5,
+    "law_reference_date": "2023-02-28"
+  },
+  "original": {
+    "prompt": "総務大臣から無線従事者がその免許を取り消され ることがあるのはどの場合か。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_data": "ア",
+        "text": "刑法に規定する罪を犯し、罰金以上の刑に処せ られたとき。"
+      },
+      {
+        "label_official": "2",
+        "label_data": "イ",
+        "text": "引き続き５年以上無線設備の操作を行わなかっ たとき。"
+      },
+      {
+        "label_official": "3",
+        "label_data": "ウ",
+        "text": "電波法又は電波法に基づく命令に違反したとき。"
+      },
+      {
+        "label_official": "4",
+        "label_data": "エ",
+        "text": "日本の国籍を有しない者となったとき。"
+      }
+    ],
+    "answer_official_label": "3",
+    "answer_data_label": "ウ"
+  },
+  "ask": {
+    "text": "無線従事者が免許を取り消されることがある場合を一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問5。無線従事者の免許取消し。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総務大臣から無線従事者がその免許を取り消されることがあるのはどの場合か。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。刑法に規定する罪を犯し、罰金以上の刑に処せられたとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。引き続き5年以上無線設備の操作を行わなかったとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電波法又は電波法に基づく命令に違反したとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。日本の国籍を有しない者となったとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線従事者が免許を取り消されることがある場合を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。電波法又は電波法に基づく命令に違反したときです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5-09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "免許取消しの事由として挙げられているのは、電波法又は電波法に基づく命令への違反です。無線従事者の免許に関する規定に照らして判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の刑法の罪で罰金以上の刑を受けたというだけの条件、2番の5年以上操作しないという条件、4番の日本国籍を失うという条件は、ここで問う無線従事者免許取消しの事由ではありません。電波法などへの違反という3番の条件と区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5-11-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "電波法又はそれに基づく命令への違反は、免許取消しの事由になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "刑法に規定する罪を犯し、罰金以上の刑に処せ られたとき。",
+      "error_span": "刑法に規定する罪",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5-10-reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "引き続き５年以上無線設備の操作を行わなかっ たとき。",
+      "error_span": "引き続き５年以上",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5-10-reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "電波法又は電波法に基づく命令に違反したとき。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5-09-reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "日本の国籍を有しない者となったとき。",
+      "error_span": "日本の国籍を有しない",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5-10-reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢の番号1",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢の番号2",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢の番号3",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢の番号4",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答及び各肢の判定。解説の基礎は同版のexplanationとchoiceExplanations。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kai-toku2/two-sittings.json#radio21-sea2-2023-02-hoki-q05"
+    },
+    {
+      "claim": "公式問題の条件・選択肢・図",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-hoki.pdf"
+    },
+    {
+      "claim": "主催団体の公式正答",
+      "source": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/kai-toku-2-hoki-kaito.pdf"
+    },
+    {
+      "claim": "当該手続・要件の法令上の根拠、第79条。試験時点の判断は問題データ及び当該公式問題・正答に従う。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000131#Mp-At_79"
+    }
+  ]
+}
