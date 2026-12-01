@@ -1,0 +1,315 @@
+{
+  "question_id": "emkohyo-EM20261807-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261807.pdf#page=2",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/08/EM20261807.pdf#page=2"
+  },
+  "original": {
+    "prompt": "ある化合物の水溶液を吸光光度分析法で測定したところ、測定波長における透過率は80％であった。その波長におけるモル吸光係数を8.26×10³cm⁻¹･mol⁻¹･L、セルの光路長を2.0cmとすると、この化合物のモル濃度に最も近いものは次のうちどれか。",
+    "conditions": [
+      "ただし、log₁₀2= 0.301 とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.3 × 10⁻⁶mol･L⁻¹"
+      },
+      {
+        "label_official": "2",
+        "text": "2.0 × 10⁻⁶mol･L⁻¹"
+      },
+      {
+        "label_official": "3",
+        "text": "2.9 × 10⁻⁶mol･L⁻¹"
+      },
+      {
+        "label_official": "4",
+        "text": "5.9 × 10⁻⁶mol･L⁻¹"
+      },
+      {
+        "label_official": "5",
+        "text": "11.7 × 10⁻⁶mol･L⁻¹"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "化合物のモル濃度に最も近いものはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。モル濃度と吸光度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある化合物の水溶液を吸光光度分析法で測定したところ、測定波長における透過率は80パーセントであった。その波長におけるモル吸光係数を8点26かける10の3乗リットル毎モル毎センチメートル、セルの光路長を2点0センチメートルとすると、この化合物のモル濃度に最も近いものは選択肢のうちどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、底が10の対数で2イコール、0点301、とする。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1点3、かける、10のマイナス6乗モル毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、2点0、かける、10のマイナス6乗モル毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2点9、かける、10のマイナス6乗モル毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、5点9、かける、10のマイナス6乗モル毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、11点7、かける、10のマイナス6乗モル毎リットル。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "化合物のモル濃度に最も近いものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。5点9、かける、10のマイナス6乗モル毎リットルです。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "透過率80パーセントの逆数の常用対数が吸光度です。100を80で割った値の対数は、1から0点301の3倍を引いた0点097です。これを、モル吸光係数8260と光路長2点0の積で割ると、約5点9かける10のマイナス6乗モル毎リットルとなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "透過率は、まず吸光度に直してからモル濃度の計算に使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.3 × 10⁻⁶mol･L⁻¹",
+      "error_span": "1.3 × 10⁻⁶mol･L⁻¹",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 × 10⁻⁶mol･L⁻¹",
+      "error_span": "2.0 × 10⁻⁶mol･L⁻¹",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.9 × 10⁻⁶mol･L⁻¹",
+      "error_span": "2.9 × 10⁻⁶mol･L⁻¹",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "5.9 × 10⁻⁶mol･L⁻¹",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "11.7 × 10⁻⁶mol･L⁻¹",
+      "error_span": "11.7 × 10⁻⁶mol･L⁻¹",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    },
+    {
+      "literal": "cm⁻¹･mol⁻¹･L",
+      "meaning": "モル吸光係数の単位",
+      "reading": "リットル毎モル毎センチメートル"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値に付く単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値に付く単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "10³",
+      "meaning": "10の累乗",
+      "reading": "10の3乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "8.2",
+      "meaning": "小数点",
+      "reading": "8点2"
+    },
+    {
+      "literal": "2.0",
+      "meaning": "小数点",
+      "reading": "2点0"
+    },
+    {
+      "literal": "log₁₀",
+      "meaning": "常用対数",
+      "reading": "底が10の対数で"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "0.3",
+      "meaning": "小数点",
+      "reading": "0点3"
+    },
+    {
+      "literal": "mol･L⁻¹",
+      "meaning": "濃度・比の単位",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "10⁻⁶",
+      "meaning": "10の累乗",
+      "reading": "10のマイナス6乗"
+    },
+    {
+      "literal": "1.3",
+      "meaning": "小数点",
+      "reading": "1点3"
+    },
+    {
+      "literal": "2.9",
+      "meaning": "小数点",
+      "reading": "2点9"
+    },
+    {
+      "literal": "5.9",
+      "meaning": "小数点",
+      "reading": "5点9"
+    },
+    {
+      "literal": "1.7",
+      "meaning": "小数点",
+      "reading": "1点7"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "透過率80%より吸光度A＝log(1/0.80)＝1－3×0.301＝0.097。A＝εclからc＝0.097÷(8.26×10³×2.0)≒5.9×10⁻⁶mol/Lで肢4。",
+      "source": "https://www.pmda.go.jp/files/000240227.pdf"
+    }
+  ]
+}
