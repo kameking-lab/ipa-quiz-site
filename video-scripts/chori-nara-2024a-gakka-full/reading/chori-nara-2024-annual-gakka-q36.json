@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。蒸気消毒は、食器類、容器類、布巾、タオルなどの消毒に適しているという記述です。",
+      "say": "正解は4番。蒸気消毒は、食器や布巾などに適しています。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "耐熱性の食器や布類などは、蒸気で熱を伝えて消毒できる。",
+      "say": "4番は、熱に耐えられる食器やタオルなどを、蒸気を利用して消毒する方法です。蒸気が触れた所に熱が伝わり、微生物の数を減らします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、煮沸消毒は通常、対象物を沸騰水に数分間以上浸して行う。",
+      "say": "1番は、沸騰した湯で30秒程度を目安としています。煮沸消毒では、対象に合った時間と条件を確保します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、滅菌とは対象に存在するすべての微生物を死滅または除去する操作です。",
+      "say": "2番は、滅菌を目当ての菌だけに働く処理としています。滅菌では、対象にある全ての微生物を除くか死滅させます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、紫外線の殺菌効果は光が届く表面に限られる。",
+      "say": "3番は、一部に紫外線が当たれば、全体に効くとしています。光が当たらない影には、同じ効果が及びません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消毒方法は対象物の材質に合わせ、滅菌とは処理の目的を区別します。",
+      "say": "使う消毒方法は、熱に耐えられるか、表面全体に処理が届くかを考えて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "滅菌とは、目的とする微生物のみを死滅させることである。",
       "error_span": "滅菌とは、目的とする微生物のみを死滅させることである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -185,6 +185,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "消毒方法を選ぶときの条件",
+      "rows": [
+        [
+          "蒸気",
+          "器具や布が熱に耐えられるか"
+        ],
+        [
+          "紫外線",
+          "処理する面に光が届くか"
+        ],
+        [
+          "滅菌",
+          "すべての微生物の死滅・除去を目指す"
+        ]
+      ]
     }
   ]
 }

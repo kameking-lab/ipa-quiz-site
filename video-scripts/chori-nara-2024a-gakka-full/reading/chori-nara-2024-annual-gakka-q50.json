@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。魚は一般的に捕獲後、軟化を起こし、その後、死後硬直を起こすという記述です。",
+      "say": "正解は1番。魚は身が柔らかくなった後に、死後硬直が起きる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "魚は一般に死後硬直が先に起こり、その後に筋肉の軟化が進む。",
+      "say": "1番は、魚を捕った後の変化の順を入れ替えています。魚は死んだ後、先に筋肉が硬くなる死後硬直を起こします。その後、硬さがとれ、身が柔らかくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、魚介類は種類によって脂の乗りや風味がよい季節が異なります。",
+      "say": "2番は、魚介類の味や脂の状態が、その種類の旬で変わるという説明です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、肉の部位ごとに筋や脂の量が異なるので、煮込みや焼き物などに使い分ける。",
+      "say": "3番は、筋や脂の多さが違う肉の部位を、焼く料理や煮る料理で使い分けるという説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ひき肉は細かくして表面積が広がるため、うま味成分が煮汁などに溶け出しやすい。",
+      "say": "4番は、肉をひくと、うま味が煮汁などに出やすいという説明です。細かくすることで、液に触れる面が増えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "魚の死後の変化は、硬直から軟化へ進む順序を確認します。",
+      "say": "魚の身は、死後に硬くなる変化を経て、時間がたつと柔らかくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,8 +182,26 @@
       "verdict": "incorrect",
       "judgement_span": "肉は、ひき肉にすると、旨味が溶出しやすい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "timeline",
+      "title": "捕獲後の魚の身の変化",
+      "rows": [
+        [
+          "先に起きる変化",
+          "死後硬直で身が硬くなる"
+        ],
+        [
+          "その後の変化",
+          "硬さがとれて身が軟らかくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

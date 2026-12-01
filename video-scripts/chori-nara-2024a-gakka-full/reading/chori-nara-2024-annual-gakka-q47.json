@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。加熱後の蒸らしの段階では、途中でふたを取り急速に温度を下降させるという記述です。",
+      "say": "正解は4番。蒸らす途中でふたを開け、温度を急に下げる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "蒸らしではふたを閉め、余熱と蒸気を保って水分を米全体になじませる。",
+      "say": "4番は、炊いた後の蒸らしで熱を逃がすとしています。蒸らしは、ふたを閉め、残った熱と蒸気で米の水分をなじませる時間です。途中で開けると、熱と蒸気が逃げます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、炊飯の加水は重量で米の約1点4から1点5倍が目安になる。",
+      "say": "1番は、重さで米の1点4から1点5倍ほどの水を入れる目安です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、新米は水分を多く含む傾向があり、一般に加える水を少なめにする。",
+      "say": "2番は、新米の水を、米と同じくらいの体積にする目安です。新米はもともと水分が多く、加える水を少なめにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、塩などは米の吸水を妨げることがあるため、先に水を吸わせてから加熱直前に調味する。",
+      "say": "3番は、炊き込み飯で水を吸わせた後、火を入れる前に味を付けるという手順です。先に調味すると、米が水を吸いにくくなる場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蒸らしは余熱と蒸気を保ち、米の水分をならす段階です。",
+      "say": "米に水を含ませてから炊き、加熱後はふたを閉めたまま蒸らします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "炊き込み飯の調味は吸水前ではなく加熱前に行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -201,6 +201,28 @@
       "literal": ".",
       "meaning": "小数点",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "米を炊く工程",
+      "rows": [
+        [
+          "吸水",
+          "加熱する前に水を吸わせる"
+        ],
+        [
+          "加熱",
+          "米を炊く"
+        ],
+        [
+          "蒸らし",
+          "ふたを閉めて熱と蒸気を保つ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述イと記述ウです。",
+      "say": "正解は3番。出生率のイと、有訴者率のウです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "粗出生率は人口1000人当たりの年間出生数で、有訴者率は国民生活基礎調査で把握する。",
+      "say": "3番のイは、1年間の出生数を人口1000人当たりで表しています。ウの有訴者率は、体の不調などを訴える人の割合で、国民生活基礎調査で把握します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは合うが、平均寿命は0歳の平均余命です。",
+      "say": "1番のアは、平均寿命を18歳からの平均余命としています。平均寿命は、0歳から平均してあと何年生きるかです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、平均寿命は0歳の平均余命であり、人口動態統計は出生や死亡などの変化を記録する。",
+      "say": "2番は、平均寿命の起点に加え、エの人口動態統計の意味も違います。人口動態では出生や死亡などの変化を調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは合うが、特定の時点の人口特性を捉えるのは人口静態統計です。",
+      "say": "4番のエは、ある時点だけの人口の特徴を扱う説明です。それを調べるのは人口静態統計です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出生率は出生数と人口の関係、有訴者率は症状を訴える人の割合です。",
+      "say": "人口統計には、一定期間に起きた変化と、ある時点の人口の状態を示すものがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、エ",
       "error_span": "ア、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -194,6 +194,31 @@
       "error_span": "ウ、エ",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "衛生統計に出る指標",
+      "rows": [
+        [
+          "平均寿命",
+          "0歳の平均余命"
+        ],
+        [
+          "粗出生率",
+          "年間の出生数を人口1,000人当たりで表示"
+        ],
+        [
+          "有訴者率",
+          "国民生活基礎調査で把握"
+        ],
+        [
+          "人口動態",
+          "出生、死亡など期間内の変化"
+        ]
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述イと記述エです。",
+      "say": "正解は3番。細菌性食中毒の件数と、アニサキスの発生時期を述べたイとエです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "2022年は細菌性食中毒の中でカンピロバクターの事件が最も多く、アニサキスによる事件は年間を通して発生した。",
+      "say": "3番のイは、2022年の細菌性食中毒で、カンピロバクターによる事件が最も多かったという内容です。エは、アニサキスによる事件が年間を通して起きたという内容です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、カンピロバクターが細菌性の事件数で最多だった点は合うが、患者数は2万人未満だった。",
+      "say": "1番は、イに加えて患者数が2万人を超えるとしています。この年の発表では、2万人未満でした。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、患者数は2万人を下回り、毒きのこによる事件はノロウイルスより少なかった。",
+      "say": "2番は、患者数が2万人を超え、毒きのこの件数がノロウイルスより多いとしています。どちらもこの年の統計と合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アニサキスの発生時期は合うが、毒きのこの事件数はノロウイルスを上回っていない。",
+      "say": "4番は、一年中発生したアニサキスの記述と、毒きのこがノロウイルスを上回るという誤りを組み合わせています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食中毒統計では、事件件数と患者数を分けて読みます。",
+      "say": "食中毒のニュースや統計では、起きた事件の件数と、症状が出た患者の人数を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
       "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,8 +192,29 @@
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
       "error_span": "ウ、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "2022年の食中毒統計の読み方",
+      "rows": [
+        [
+          "患者数",
+          "2万人未満"
+        ],
+        [
+          "細菌性の事件数で最多",
+          "カンピロバクター"
+        ],
+        [
+          "発生時期",
+          "アニサキスは年間を通して発生"
+        ]
+      ]
     }
   ]
 }

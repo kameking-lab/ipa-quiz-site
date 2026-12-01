@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本料理はせん切り。西洋料理はジュリエンヌ。中国料理は絲、スウです。",
+      "say": "正解は4番。せん切り、ジュリエンヌ、スウです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "和式のせん切り、フランス料理のジュリエンヌ、中国料理の絲はいずれも細長い切り方です。",
+      "say": "4番は、日本、西洋、中国の料理で、野菜を細長く切る方法を並べています。料理の系統で呼び方は変わりますが、細い糸のような形にすることは共通です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ロザンジュは一般にひし形で、方塊は角形の切り方です。",
+      "say": "2番には、ひし形を指すロザンジュと、角形にするファンクヮイがあり、形がそろいません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、拍子木切りは角柱状で、面取りを伴うシャトーとは形が異なります。",
+      "say": "3番には、棒のような拍子木切りと、角を削って形を整えるシャトーがあり、同じ形にはなりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "料理の系統によって呼称が異なっても、野菜の形で切り方を対応づけられます。",
+      "say": "呼び方が違う切り方を対応させるときは、切った後の野菜の形を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "拍子木切り ― シャトー ― 塊(クヮイ)",
       "error_span": "拍子木切り ― シャトー ― 塊(クヮイ)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "野菜を細く長く切る呼び方",
+      "rows": [
+        [
+          "日本料理",
+          "せん切り"
+        ],
+        [
+          "西洋料理",
+          "ジュリエンヌ"
+        ],
+        [
+          "中国料理",
+          "絲（スウ）"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。記述エ、次いで記述ア、次いで記述ウ、次いで記述イです。",
+      "say": "正解は4番。エ、ア、ウ、イの順です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "危害分析、重要管理点の決定、モニタリング、改善措置の設定の順です。",
+      "say": "4番の最初のエは、安全を損なうおそれを洗い出す作業です。次のアで、特に注意して管理すべき工程を選びます。ウは、温度などをどう点検するかを決めることです。イは、基準を外れたときの対応を決めることです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、重要管理点を決める前に、工程で予想される危害を洗い出す。",
+      "say": "1番は、危険を調べる前に、特に管理する工程を先に決めています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、危害の分析が最初で、モニタリング方法は改善措置を定める前に設定する。",
+      "say": "2番は、危険を後から調べるうえ、点検する方法より先に、基準を外れたときの対応を決めています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、危害分析の後には、まず重要管理点を決める。",
+      "say": "3番は、危険の洗い出しから始めていますが、点検や改善より先に、管理する工程を決めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "危害要因を分析した後で、管理点と点検・改善の方法を決めます。",
+      "say": "危険を調べ、管理する工程を決めてから、点検と改善の方法を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,6 +198,32 @@
       "literal": "HACCP",
       "meaning": "用語",
       "reading": "ハサップ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "HACCPで管理方法を決める順序",
+      "rows": [
+        [
+          "1 エ",
+          "危害となり得る要因を分析"
+        ],
+        [
+          "2 ア",
+          "重要管理点を決定"
+        ],
+        [
+          "3 ウ",
+          "モニタリング方法を設定"
+        ],
+        [
+          "4 イ",
+          "基準を外れた場合の改善措置を設定"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

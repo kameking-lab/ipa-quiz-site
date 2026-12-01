@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは照明。空欄ビーは150です。",
+      "say": "正解は3番。照明と150ルクス以上の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "人工光源による明るさの確保を照明といい、設問では調理室の全体照明の目安を150ルクス以上とする。",
+      "say": "3番は、電灯などで部屋を明るくすることを照明としています。ルクスは、台や床などの面が受ける明るさの単位です。この設問では、給食室や調理室の照度を150ルクス以上に保つのが目安です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、150ルクスは設問の目安に合うが、採光は主に自然光を取り入れることをいいます。",
+      "say": "1番の150ルクスは合いますが、採光は窓などから自然の光を取り入れることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、人工光源を使うのは照明だが、50ルクスはこの問題の調理室の目安を下回る。",
+      "say": "2番の照明という用語は合いますが、50ルクスは設問の目安より小さくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、人工光源は採光ではなく照明であり、照度の目安も50ルクスではありません。",
+      "say": "4番は、自然光を指す採光を選び、明るさも50ルクスにしています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "人工光源の照明と、自然光を取り入れる採光を区別します。",
+      "say": "部屋の明るさでは、光を取り入れる方法の名前と、面の明るさの値を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "採光 ― 50",
       "error_span": "採光 ― 50",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -206,6 +206,27 @@
       "literal": "B",
       "meaning": "空欄の識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "部屋を明るくする方法",
+      "rows": [
+        [
+          "採光",
+          "主に窓などから自然光を取り入れる"
+        ],
+        [
+          "照明",
+          "電灯など人工の光で明るくする"
+        ],
+        [
+          "この設問の照度",
+          "150 lx以上"
+        ]
+      ]
     }
   ]
 }

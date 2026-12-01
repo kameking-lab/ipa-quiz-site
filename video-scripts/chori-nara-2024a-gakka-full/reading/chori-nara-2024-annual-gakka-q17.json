@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述アと記述イです。",
+      "say": "正解は1番。脂質のエネルギーを示すアと、脂肪酸の働きを述べるイです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "脂質1グラムは約9キロカロリーを供給する。多価不飽和脂肪酸には血中脂質などに影響するものがあります。",
+      "say": "1番のアは、脂質1グラムから9キロカロリーを得るという説明です。イは、植物油や魚油の脂肪酸が、血液中の脂質などに影響するという説明です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは合うが、2020年版で脂質の目標量は総エネルギーの20から30パーセントです。",
+      "say": "2番のエは、食事摂取基準の2020年版の目標を30から40パーセントとしています。原則として20から30パーセントです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは合うが、脂質の消化の中心は膵リパーゼであり、ペプシンはたんぱく質を分解する。",
+      "say": "3番のウは、胃のペプシンで脂質を分解するとしています。ペプシンはたんぱく質に働き、脂質には主にリパーゼが働きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、脂質の目標量は原則20から30パーセントで、30から40パーセントとする記述は誤りです。",
+      "say": "4番は、脂肪酸の働きのイと、脂質の目標量を高くしたエを組み合わせています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脂質のエネルギー量と脂肪酸の働きは別の観点です。",
+      "say": "脂質1グラムのエネルギーと、食事全体で脂質が占める割合を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
       "error_span": "イ、ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -227,6 +227,27 @@
       "literal": "LDL",
       "meaning": "略語または識別子",
       "reading": "エルディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "脂質の栄養で区別すること",
+      "rows": [
+        [
+          "1 gのエネルギー",
+          "9 kcal"
+        ],
+        [
+          "脂質の目標量",
+          "2020年版で総エネルギーの20〜30%"
+        ],
+        [
+          "消化",
+          "主にリパーゼが関わる"
+        ]
+      ]
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。室内の快適な湿度の目安は、20から30パーセントであるという記述です。",
+      "say": "正解は4番。快適な湿度の目安を20から30パーセントとする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "20から30パーセントは乾燥し過ぎる。建築物環境衛生管理基準の相対湿度の範囲は40から70パーセントです。",
+      "say": "4番は、部屋の湿度を20から30パーセントとしています。相対湿度は、その温度の空気が持てる最大の水分に対する割合です。建築物の環境衛生基準で示す範囲は、40から70パーセントです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、市町村は区域内の一般廃棄物を適正に処理する責任を負う。",
+      "say": "1番は、一般廃棄物の処理に市町村が責任を負うという説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、建材などから放散されるホルムアルデヒドはシックハウス症候群の原因の一つです。",
+      "say": "2番のホルムアルデヒドは、建材などから出て、シックハウス症候群の一因になる物質です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一酸化炭素は無色無臭の気体で、中毒による頭痛や吐き気などを起こす。",
+      "say": "3番の一酸化炭素は、においなどで気付きにくく、中毒で頭痛や吐き気が出ることがある気体です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建築物の環境基準は、相対湿度の下限と上限を一組で押さえます。",
+      "say": "室内の相対湿度は、基準の下限と上限を合わせて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホルムアルデヒドは、シックハウス症候群の原因となる化学物質の一つである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,6 +201,23 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "建築物の相対湿度の範囲",
+      "rows": [
+        [
+          "4番の記述",
+          "20〜30%"
+        ],
+        [
+          "環境衛生管理基準",
+          "40〜70%"
+        ]
+      ]
     }
   ]
 }

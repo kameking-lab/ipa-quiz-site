@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。麻しん。ウイルスです。",
+      "say": "正解は2番。麻しんとウイルスの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "麻しんは麻しんウイルスによって起こる。",
+      "say": "2番は、麻しんの原因をウイルスとしています。麻しんは、はしかとも呼ばれます。ウイルスによる病気なので、組合せが一致します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、パラチフスの病原体は細菌のパラチフスエー菌です。",
+      "say": "1番のパラチフスは、原虫によるとしていますが、細菌が原因です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、トキソプラズマ症を起こすのは寄生性の原虫です。",
+      "say": "3番のトキソプラズマ症は、かびの仲間ではなく、寄生性の原虫が原因です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、白癬は白癬菌という真菌による感染症です。",
+      "say": "4番の白癬は、水虫などのことです。原因の白癬菌は、細菌とは別の真菌です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "病名と、病原体が属する分類を対で整理します。",
+      "say": "感染症は、病名と原因となる病原体の種類を対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "白癬(水虫) － 細菌",
       "error_span": "白癬(水虫) － 細菌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -199,6 +199,31 @@
       "literal": "A",
       "meaning": "文字または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "感染症と病原体の分類",
+      "rows": [
+        [
+          "麻しん",
+          "ウイルス"
+        ],
+        [
+          "パラチフス",
+          "細菌"
+        ],
+        [
+          "トキソプラズマ症",
+          "原虫"
+        ],
+        [
+          "白癬",
+          "真菌"
+        ]
+      ]
     }
   ]
 }

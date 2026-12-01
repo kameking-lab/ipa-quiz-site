@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。昆布のうま味の主成分はイノシン酸であるという記述です。",
+      "say": "正解は1番。昆布のうま味の主成分をイノシン酸とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "昆布の代表的なうま味成分はグルタミン酸であり、イノシン酸はかつお節などに多い。",
+      "say": "1番は、昆布に特有のうま味をイノシン酸としています。昆布のだしの代表的なうま味成分はグルタミン酸です。イノシン酸は、かつお節などのうま味に多く見られます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、乾燥した昆布の表面には多糖ではなく、マンニトールという糖アルコールが白い粉として見られる。",
+      "say": "2番は、昆布の表面が白っぽくなる原因に、マンニトールを挙げています。これは昆布に含まれる糖アルコールという成分です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、酢などを加えて加熱すると、昆布がやわらかくなりやすい。",
+      "say": "3番は、昆布を酢と一緒に煮ると柔らかくなるという性質です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、昆布を水からゆっくり加熱し、沸騰前に取り出すのは代表的なだしの取り方です。",
+      "say": "4番は、昆布を水に入れてから温め、沸騰前に出す、だしの取り方です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "だしのうま味成分は、昆布とかつお節で異なります。",
+      "say": "昆布のだしはグルタミン酸、かつお節のだしはイノシン酸と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "昆布の表面に付いている白い粉は、昆布に含まれる成分である糖類のマンニトールである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -184,6 +184,23 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "だし素材の代表的なうま味成分",
+      "rows": [
+        [
+          "昆布",
+          "グルタミン酸"
+        ],
+        [
+          "かつお節",
+          "イノシン酸"
+        ]
+      ]
     }
   ]
 }

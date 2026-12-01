@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄エーは窒素。空欄ビーはペプチド結合です。",
+      "say": "正解は4番。窒素とペプチド結合です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "たんぱく質は窒素を含み、アミノ酸がペプチド結合してできる。",
+      "say": "4番は、たんぱく質に多く含まれる元素を窒素としています。たんぱく質はアミノ酸が長くつながったもので、隣どうしをつなぐ結合をペプチド結合と呼びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、含硫アミノ酸はあるが、約16パーセントを占める元素は窒素です。",
+      "say": "1番の硫黄は一部のアミノ酸に含まれますが、約16パーセントを占める元素は窒素です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アミノ酸同士はペプチド結合でつながる。水素結合は折り畳まれた構造の維持などに関わる。",
+      "say": "2番は、水素結合をアミノ酸どうしをつなぐ結合としています。水素結合は、主に折りたたまれた構造を保つことに関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ペプチド結合は共有結合の一種だが、含まれる元素として問われているのは窒素です。",
+      "say": "3番の共有結合は広い分類で、ペプチド結合もその一種です。ただし、カルシウムを多く含むという組合せは違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "たんぱく質の構造は、窒素を含むアミノ酸とそのつながりで押さえます。",
+      "say": "たんぱく質では、アミノ酸が窒素を含むことと、ペプチド結合でつながることを押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "リン ― 水素結合",
       "error_span": "リン ― 水素結合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "カルシウム ― 共有結合",
       "error_span": "カルシウム ― 共有結合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -215,6 +215,27 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "たんぱく質の作り",
+      "rows": [
+        [
+          "特徴的な元素",
+          "窒素を約16%含む"
+        ],
+        [
+          "構成する部品",
+          "約20種類のアミノ酸"
+        ],
+        [
+          "部品をつなぐ結合",
+          "ペプチド結合"
+        ]
+      ]
     }
   ]
 }

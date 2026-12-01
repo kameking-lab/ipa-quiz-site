@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述アと記述イです。",
+      "say": "正解は1番。高血圧の要因を述べたアと、飲酒による肝炎を述べたイです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "食塩や飲酒の過剰摂取などは高血圧の危険因子で、飲酒による肝障害が進行して肝硬変になることがあります。",
+      "say": "1番のアは、塩分や飲酒のとり過ぎなどで高血圧の危険が増すという説明です。イは、飲酒が原因の肝炎が進むと、肝臓が硬くなって働きが落ちる肝硬変に至る場合があるという説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは合うが、糖尿病型の空腹時血糖値の基準は126ミリグラム毎デシリットル以上です。",
+      "say": "2番のエは、空腹時血糖115を糖尿病型としています。糖尿病型の基準は1デシリットル当たり126ミリグラム以上です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは合うが、日本の内臓脂肪型肥満の判定に用いる腹囲は男性85センチメートル、女性90センチメートルが基準です。",
+      "say": "3番のウは、腹囲の男女の基準を入れ替えています。この設問の基準は男性85センチメートル以上、女性90センチメートル以上です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イは合うが、空腹時血糖値115ミリグラム毎デシリットルは糖尿病型の基準に達していない。",
+      "say": "4番は、正しいイに、空腹時血糖115のエを組み合わせています。115はこの基準に達していません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生活習慣による危険因子と、診断に用いる測定値を分けて整理します。",
+      "say": "病気の危険を高める習慣と、検査で使う数値の基準を分けて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
       "error_span": "イ、ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -210,6 +210,23 @@
       "literal": "mg/dL",
       "meaning": "単位",
       "reading": "ミリグラム毎デシリットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "生活習慣病の判定に出る数値",
+      "rows": [
+        [
+          "腹囲の基準",
+          "男性85 cm以上、女性90 cm以上"
+        ],
+        [
+          "糖尿病型の空腹時血糖",
+          "126 mg/dL以上"
+        ]
+      ]
     }
   ]
 }

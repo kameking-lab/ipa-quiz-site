@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。定められた保存方法により保存していれば、表示された期限内は開封後も品質が保持されるという記述です。",
+      "say": "正解は2番。表示された期限内なら、開封した後も品質が保たれる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "期限表示は未開封で記載の保存条件を守った場合に適用される。",
+      "say": "2番は、決められた場所で保管すれば、開けた後にも表示の期限まで持つとしています。期限は、未開封で表示の保存方法を守ることが前提です。開けると空気などが入り、食品の状態が変わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、酸化防止剤として使う場合は物質名と用途名を併記する。",
+      "say": "1番は、酸化防止剤について、物質名と何に使うかを一緒に表示するという規則です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、常温保存以外に注意事項がない食品は、保存方法の表示を省略できる場合があります。",
+      "say": "3番は、常温保存以外に注意がない食品では、保存方法を表示しなくてよい場合があるという説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、賞味期限が製造から3か月を超える場合、日を省いて年月で表示できる。",
+      "say": "4番は、製造から賞味期限まで3か月を超える場合、年月で表示できるという説明です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "期限表示は、開封の有無と保存条件を合わせて判断します。",
+      "say": "賞味期限や消費期限は、開けていないことと、示された保存方法を守ることが前提です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,6 +184,23 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "表示された期限が前提とすること",
+      "rows": [
+        [
+          "未開封",
+          "表示の保存方法を守った場合の期限"
+        ],
+        [
+          "開封後",
+          "表示の期限まで品質を保証するものではない"
+        ]
+      ]
     }
   ]
 }

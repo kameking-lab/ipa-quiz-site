@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。大豆です。",
+      "say": "正解は2番。出題時点では、大豆は表示が推奨される品目です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "大豆は出題時の特定原材料に準ずるもので、表示が推奨される。",
+      "say": "2番は、大豆を表示しなければならない食品に入れています。アレルギー表示では、必ず書く特定原材料と、書くことが推奨される品目があります。出題時の大豆は、推奨される方です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、卵は出題時点のアレルゲン義務表示品目です。",
+      "say": "1番の卵は、出題時に表示の義務がある食品です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、小麦は特定原材料として表示の対象となります。",
+      "say": "3番の小麦も、表示が必要な特定原材料です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、そばは義務表示の特定原材料です。",
+      "say": "4番のそばも、表示の義務がある品目です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品のアレルギー表示では、義務のある品目と推奨品目を区別します。",
+      "say": "表示の義務があるかを問われたら、出題時点の品目の区分を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,6 +184,23 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "出題時点のアレルギー表示",
+      "rows": [
+        [
+          "義務がある品目の例",
+          "卵、小麦、そば"
+        ],
+        [
+          "表示を推奨する品目の例",
+          "大豆"
+        ]
+      ]
     }
   ]
 }
