@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。出生直後に肺呼吸が開始する。",
+      "say": "正解は2番。出生直後に肺呼吸が始まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "出生直後の初回呼吸で肺が拡張し、肺でガス交換が始まる。",
+      "say": "2番は、生まれてすぐに肺呼吸が始まる、でした。初めて息を吸うと肺が広がり、肺で酸素を取り込み、二酸化炭素を出すようになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胎児の肺は肺液で満たされ、ガス交換は胎盤を通じて行われる。",
+      "say": "1番は、胎児の肺が酸素で満たされる、でした。胎児の肺は液体で満たされ、酸素は胎盤を通じて受け取ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乳児は主に横隔膜を使う腹式呼吸で、成長とともに胸郭の動きが増える。",
+      "say": "3番は、胸式から腹式呼吸になる、でした。乳児では横隔膜でおなかが動く腹式呼吸が中心です。成長につれて胸の動きも増えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。安静時の呼吸数は乳児で多く、成長に伴って低下します。",
+      "say": "4番は、呼吸数が増える、でした。安静時の呼吸は乳児ほど速く、成長とともにゆっくりになります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "出生直後の初回呼吸で肺が拡張し、肺でガス交換が始まる。",
+      "say": "胎盤で酸素を受け取る胎児は、出生して初めの呼吸から肺で酸素を取り込むようになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胎児の肺は酸素で満たされている。",
-      "error_span": "胎児の肺は酸素で満たされている。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "出生直後に肺呼吸が開始する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "呼吸様式は胸式から腹式となる。",
-      "error_span": "呼吸様式は胸式から腹式となる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "呼吸数は増加する。",
-      "error_span": "呼吸数は増加する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "出生前後と成長による呼吸の変化",
+      "rows": [
+        [
+          "胎児",
+          "胎盤を通じて酸素を得る"
+        ],
+        [
+          "出生直後",
+          "最初の呼吸で肺が広がる"
+        ],
+        [
+          "乳児から成長",
+          "腹式が中心。呼吸数は次第に減る"
+        ]
+      ],
+      "caption": "酸素を取り込む場所と呼吸の速さを見る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

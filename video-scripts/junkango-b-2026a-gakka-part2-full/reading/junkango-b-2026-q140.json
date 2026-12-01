@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。障害等級は1級から3級まである。",
+      "say": "正解は3番。障害等級は一級から三級です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "精神障害者保健福祉手帳の障害等級は1級、2級、3級です。",
+      "say": "3番は、等級が一級から三級まである、でした。精神障害者保健福祉手帳は、生活や社会参加の支援を受けるときに使います。等級は、精神疾患の状態と生活への影響の両方から決まります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。制度の根拠は現在の精神保健及び精神障害者福祉に関する法律です。",
+      "say": "1番は、精神衛生法が根拠、でした。現在の根拠は、精神保健及び精神障害者福祉に関する法律です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。申請窓口は市区町村で、交付は都道府県知事または指定都市の市長が行います。",
+      "say": "2番は、市区町村長が交付する、でした。市区町村は申請の窓口で、交付するのは都道府県知事または指定都市の市長です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。手帳の有効期間は原則2年で、その後も必要な場合は更新を申請します。",
+      "say": "4番は、三年ごとに更新する、でした。有効期間は原則二年です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "精神障害者保健福祉手帳の障害等級は1級、2級、3級です。",
+      "say": "手帳の制度は、等級、申請の窓口と交付者、有効期間を分けて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "精神衛生法で定められている。",
-      "error_span": "精神衛生法で定められている。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "居住地の市区町村長が交付する。",
-      "error_span": "居住地の市区町村長が交付する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,52 @@
       "judgement_span": "障害等級は1 級から3 級まである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3 年ごとに審査を受けて更新される。",
-      "error_span": "3 年ごとに審査を受けて更新される。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "精神障害者保健福祉手帳",
+      "rows": [
+        [
+          "等級",
+          "1級～3級"
+        ],
+        [
+          "申請窓口",
+          "市区町村"
+        ],
+        [
+          "交付",
+          "都道府県知事または指定都市の市長"
+        ],
+        [
+          "有効期間",
+          "原則2年"
+        ]
+      ],
+      "caption": "窓口と交付者を区別する",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "精神障害者保健福祉手帳の等級、交付者、更新。",
+      "source": "https://www.mhlw.go.jp/content/001525943.pdf#page=12"
     }
   ]
 }

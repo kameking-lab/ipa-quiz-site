@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "幻聴は、外から音の刺激がないのに声や物音を知覚する幻覚です。",
+      "say": "4番の幻聴は、外で音が鳴っていないのに、声や物音が聞こえる体験です。実際の刺激がないことが、聞き間違いとの違いです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。妄想は、根拠や周囲からの説明があっても訂正されにくい確信です。",
+      "say": "1番の妄想は、根拠のない考えを強く信じ、説明があっても訂正しにくい状態です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。錯覚は、実際にある刺激を別のものと誤って知覚することです。",
+      "say": "2番の錯覚は、実際の音や物を別のものとして受け取ることです。例えば風の音を声と間違える場合です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。健忘は記憶の形成や想起に支障が生じ、出来事などを思い出せないことです。",
+      "say": "3番の健忘は、出来事を思い出せないなど、記憶に関わる症状です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "幻聴は、外から音の刺激がないのに声や物音を知覚する幻覚です。",
+      "say": "元の音があるなら聞き間違い、音がないのに聞こえる体験は幻聴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "妄 想",
-      "error_span": "妄 想",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "錯 覚",
-      "error_span": "錯 覚",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "健 忘",
-      "error_span": "健 忘",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,38 @@
       "judgement_span": "幻 聴",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "知覚・考え・記憶の症状",
+      "rows": [
+        [
+          "幻聴",
+          "音がないのに聞こえる"
+        ],
+        [
+          "錯覚",
+          "実際にある刺激を誤って受け取る"
+        ],
+        [
+          "妄想",
+          "訂正しにくい確信"
+        ],
+        [
+          "健忘",
+          "記憶を思い出せないなど"
+        ]
+      ],
+      "caption": "音の刺激が実際にあるかを確認する",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

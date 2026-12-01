@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。前頭側頭型、ピック病です。",
+      "say": "正解は4番。前頭側頭型認知症です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同じ時刻に同じ行動を繰り返す時刻表的生活は、行動型前頭側頭型認知症でみられる常同行動の一つです。",
+      "say": "4番は前頭側頭型でした。前頭側頭型では、同じ行動を同じやり方で繰り返す常同行動が見られます。毎朝決まった時刻に玄関に立つのは、時刻表どおりのように行動を繰り返す例です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。レビー小体型認知症では認知機能の変動、具体的な幻視、パーキンソニズムなどが特徴的です。",
+      "say": "1番のレビー小体型では、ないものが見える幻視や、頭のはたらきの調子が変動することなどが特徴です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アルツハイマー型認知症では、初期から最近の出来事を覚えにくくなることが多い。",
+      "say": "2番のアルツハイマー型では、初期に最近の出来事を覚えにくくなることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。血管性認知症は脳血管障害に伴い、病変部位によって症状が異なります。",
+      "say": "3番の血管性では、脳の血管の病気により、傷ついた場所に応じて症状が変わります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ時刻に同じ行動を繰り返す時刻表的生活は、行動型前頭側頭型認知症でみられる常同行動の一つです。",
+      "say": "決まった時刻に同じ行動を続ける例は、前頭側頭型の常同行動として覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "レビー小体型",
-      "error_span": "レビー小体型",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アルツハイマー型",
-      "error_span": "アルツハイマー型",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "血管性",
-      "error_span": "血管性",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,38 @@
       "judgement_span": "前頭側頭型（ピック病）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "認知症の型と症状の手がかり",
+      "rows": [
+        [
+          "前頭側頭型",
+          "決まった行動を繰り返す"
+        ],
+        [
+          "レビー小体型",
+          "幻視・調子の変動"
+        ],
+        [
+          "アルツハイマー型",
+          "最近の出来事の記憶が難しい"
+        ],
+        [
+          "血管性",
+          "脳の病変によって症状が異なる"
+        ]
+      ],
+      "caption": "行動・知覚・記憶のどこに特徴があるか",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

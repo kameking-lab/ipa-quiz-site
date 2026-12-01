@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2歳です。",
+      "say": "正解は2番。二歳からです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2歳からは、姿勢を保てることを確認して立位で一般身長計を用います。",
+      "say": "2番の二歳から、立った姿勢を保てることを確かめて一般の身長計で測ります。身長を比べるには、姿勢が安定し、頭や足の位置がそろうことが必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1歳児は臥位で乳児用身長計を使うのが一般的です。",
+      "say": "1番の一歳では、一般に寝かせて乳児用の身長計で測ります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。3歳では通常立位で測定できるが、その測定方法は一般に2歳から用います。",
+      "say": "3番の三歳でも立って測りますが、開始の年齢は二歳です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。4歳児でも立位で測るが、立位測定の開始年齢としては遅い。",
+      "say": "4番の四歳でも立って測ります。問いは立位で測れる年齢の始まりです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "2歳からは、姿勢を保てることを確認して立位で一般身長計を用います。",
+      "say": "一般的には、一歳までは寝かせて測り、二歳から立って測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1 歳",
-      "error_span": "1 歳",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "2 歳",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3 歳",
-      "error_span": "3 歳",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4 歳",
-      "error_span": "4 歳",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "身長を測るときの姿勢",
+      "rows": [
+        [
+          "2歳未満",
+          "寝かせて乳児用身長計を使う"
+        ],
+        [
+          "2歳から",
+          "立った姿勢を保ち一般身長計で測る"
+        ]
+      ],
+      "caption": "年齢と姿勢の安定を確認",
+      "after_segment": "09"
     }
   ]
 }

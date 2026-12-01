@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。少量の白湯に溶かすです。",
+      "say": "正解は2番。少量の白湯に溶かします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "薬の性質と指示を確認し、少量の白湯に溶くと飲み切った量を確認しやすいです。",
+      "say": "2番は、粉の薬を少量の白湯に溶かす、でした。白湯は、沸かした湯を冷ましたものです。薬の指示を確かめ、飲み切れる量の白湯を使えば、全量を飲めたか判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1歳未満の乳児には、乳児ボツリヌス症を防ぐためハチミツを与えない。",
+      "say": "1番は、はちみつに混ぜる、でした。一歳未満では、神経や呼吸に影響する乳児ボツリヌス症の危険があるので、はちみつは使いません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ミルクに混ぜると残したときに全量を服用できず、味の変化でミルクを嫌がることもある。",
+      "say": "3番は、ミルクに混ぜる、でした。飲み残すと薬を全部摂れず、味の変化でミルクを嫌がることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。離乳食に混ぜると食べ残しで服用量が不明になり、食品を嫌がる原因にもなりうる。",
+      "say": "4番は、離乳食に混ぜる、でした。食べ残すと、どれだけ薬を飲めたか分かりにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "薬の性質と指示を確認し、少量の白湯に溶くと飲み切った量を確認しやすいです。",
+      "say": "乳児に粉の薬を飲ませる問題では、安全なものを選び、全量を飲み切れるよう少量で使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ハチミツに混ぜる。",
-      "error_span": "ハチミツに混ぜる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,51 @@
       "judgement_span": "少量の白湯に溶かす。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ミルクに混ぜる。",
-      "error_span": "ミルクに混ぜる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "離乳食に混ぜる。",
-      "error_span": "離乳食に混ぜる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "8か月児の散剤投与",
+      "rows": [
+        [
+          "少量の白湯",
+          "薬の指示に従って溶かす"
+        ],
+        [
+          "はちみつ",
+          "1歳未満に与えない"
+        ],
+        [
+          "ミルク・離乳食",
+          "残すと薬の量が分からない"
+        ]
+      ],
+      "caption": "全量を飲み切れたか把握する",
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "1歳未満の乳児に対するはちみつと乳児ボツリヌス症。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000161461.html"
     }
   ]
 }

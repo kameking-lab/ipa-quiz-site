@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。毎日体重測定を行う。",
+      "say": "正解は2番。毎日体重を測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "毎日同じ条件で体重を測ると、体液貯留による急な増加を早期に発見できます。",
+      "say": "2番は、毎日体重測定を行う、でした。心不全では、心臓が血液をうまく送り出せず、体に水分がたまることがあります。毎日同じ条件で測ると、水分がたまって体重が急に増えたときに気づきやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。活動には症状や重症度に応じた運動処方や休息が必要で、増悪時は負担を減らす。",
+      "say": "1番は、積極的な運動を勧める、でした。運動量は症状と重症度に合わせます。症状が悪化しているときには負担を減らします。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食塩を摂り過ぎると体液貯留を助長するため、医師の指示に従って食塩量を管理します。",
+      "say": "3番は、塩分は一日十グラム以下でよい、という考えでした。塩分が多いと体に水分がたまりやすくなるため、状態に合わせた食塩量を守ります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水分制限の必要性はうっ血や血清ナトリウム値などを踏まえて判断します。",
+      "say": "4番は、水分制限はない、でした。体に水分がたまっていないかなどを見て、制限が要るかを判断します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "毎日同じ条件で体重を測ると、体液貯留による急な増加を早期に発見できます。",
+      "say": "心不全の観察では、日々の体重の変化を、水分がたまる兆候として見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "積極的に運動をすすめる。",
-      "error_span": "積極的に運動をすすめる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "毎日体重測定を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1 日の塩分摂取量は10 g 以下とする。",
-      "error_span": "1 日の塩分摂取量は10 g 以下とする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水分摂取量の制限はない。",
-      "error_span": "水分摂取量の制限はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,35 @@
       "literal": "g",
       "meaning": "単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "心不全で体重を毎日測る理由",
+      "rows": [
+        [
+          "1. 比較",
+          "毎日同じ条件で測る"
+        ],
+        [
+          "2. 観察",
+          "短期間の体重増加を確かめる"
+        ],
+        [
+          "3. 評価",
+          "むくみや息切れなども合わせて確認"
+        ]
+      ],
+      "caption": "体に水分がたまる変化に気づく",
+      "progressive": true,
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "心不全におけるセルフケアと食塩摂取。",
+      "source": "https://www.j-circ.or.jp/cms/wp-content/uploads/2025/03/JCS2025_Kato.pdf"
     }
   ]
 }

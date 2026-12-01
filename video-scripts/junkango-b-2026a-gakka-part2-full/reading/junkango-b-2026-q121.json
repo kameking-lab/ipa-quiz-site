@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。0項目です。",
+      "say": "正解は1番。該当する項目がゼロなら健常です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "体重減少、筋力低下、疲労感、歩行速度低下、身体活動低下のいずれにも該当しなければ健常に区分します。",
+      "say": "1番は、五つの評価項目に一つも当てはまらない場合です。フレイルとは、年齢を重ねて体の余力が弱り、生活に支障が出やすい状態です。この基準では、体重、筋力、疲れ、歩く速さ、体を動かす量を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1項目に該当する場合はプレフレイルに区分します。",
+      "say": "2番は一項目です。体の衰えが始まった段階の、プレフレイルに当たります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。2項目に該当する場合もプレフレイルに区分します。",
+      "say": "3番は二項目です。二項目までは、プレフレイルに含めます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。3項目以上に該当する場合はフレイルに区分します。",
+      "say": "4番は三項目です。三項目以上なら、フレイルに区分します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "体重減少、筋力低下、疲労感、歩行速度低下、身体活動低下のいずれにも該当しなければ健常に区分します。",
+      "say": "五項目のうち、ゼロなら健常、一つか二つならプレフレイル、三つ以上ならフレイルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "0 項目",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1 項目",
-      "error_span": "1 項目",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2 項目",
-      "error_span": "2 項目",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3 項目",
-      "error_span": "3 項目",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,33 @@
       "literal": "J-CHS",
       "meaning": "略語、元素又は記号",
       "reading": "ジェーシーエイチエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "J-CHS基準の区分",
+      "rows": [
+        [
+          "0項目",
+          "健常"
+        ],
+        [
+          "1～2項目",
+          "プレフレイル"
+        ],
+        [
+          "3項目以上",
+          "フレイル"
+        ]
+      ],
+      "caption": "当てはまる項目を数える",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

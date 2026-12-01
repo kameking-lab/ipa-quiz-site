@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。巨大児の出生です。",
+      "say": "正解は1番。巨大児が生まれやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "母体の高血糖は胎児のインスリン分泌を増やし、過剰な発育や巨大児の出生につながることがあります。",
+      "say": "1番は、巨大児の出生でした。母親の血糖が高いと、胎児にも糖が多く届きます。胎児の体は、血糖を下げるインスリンを多く出します。そのはたらきで胎児が大きく育ちすぎることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。子癇は妊娠高血圧症候群に関連して起こるけいれん発作です。",
+      "say": "2番の子癇は、妊娠高血圧症候群などに関連して起こるけいれん発作です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。母体の高血糖で胎児の尿量が増えると、羊水過多を伴うことがあります。",
+      "say": "3番は、羊水が少なくなる羊水過少症でした。胎児の尿が増えて、逆に羊水が多くなる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。出生後は母体からの糖供給が途絶える一方、胎児期の高インスリン状態が続き、新生児低血糖を起こしうる。",
+      "say": "4番は、新生児の血糖が高くなる、でした。出生で母親からの糖の供給が止まっても、しばらくはインスリンの作用が続きます。低血糖に注意します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "母体の高血糖は胎児のインスリン分泌を増やし、過剰な発育や巨大児の出生につながることがあります。",
+      "say": "母体の高血糖では、胎児が大きくなりすぎることと、出生後の低血糖を結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "巨大児の出生",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "子癇（発作）",
-      "error_span": "子癇（発作）",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "羊水過少症",
-      "error_span": "羊水過少症",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "新生児高血糖",
-      "error_span": "新生児高血糖",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "母体の高血糖が胎児に及ぼす影響",
+      "rows": [
+        [
+          "胎内",
+          "胎児に糖が多く届く"
+        ],
+        [
+          "胎内",
+          "インスリンが増え、胎児が大きくなりやすい"
+        ],
+        [
+          "出生後",
+          "糖の供給が止まり、低血糖に注意"
+        ]
+      ],
+      "caption": "出生前と出生後で起こることを分ける",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

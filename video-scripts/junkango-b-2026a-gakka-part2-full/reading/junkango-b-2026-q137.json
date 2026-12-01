@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。激しい咳が長引くことが特徴的な病気です。",
+      "say": "正解は3番。激しい咳が長引くことが特徴です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乾いた強い咳が続くことが特徴で、解熱後も咳が残る場合があります。",
+      "say": "3番は、激しい咳が長引く、でした。マイコプラズマ肺炎では、乾いたせきが続くことがあります。熱が下がった後も、せきだけが残ることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マイコプラズマ肺炎の潜伏期間は一般に2から3週間程度です。",
+      "say": "1番は、潜伏期間が二日から三日、でした。感染して症状が出るまでの潜伏期間は、一般に二週間から三週間です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。病原体はマイコプラズマという細菌の一種であり、治療には適切な抗菌薬を選びます。",
+      "say": "2番は、抗ウイルス薬で治る、でした。原因は細菌の一種なので、治療が必要なときは適切な抗菌薬を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼吸器症状に加え発疹などの肺外症状を伴うことがあるが、尿路感染症は典型的な合併症ではない。",
+      "say": "4番は、尿路感染症を合併する、という説明でした。尿路感染症は特徴的な合併症として説明するものではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "乾いた強い咳が続くことが特徴で、解熱後も咳が残る場合があります。",
+      "say": "マイコプラズマ肺炎では、潜伏期間は週単位で、症状では長引くせきが手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「潜伏期間は2 ～3 日です。」",
-      "error_span": "「潜伏期間は2 ～3 日です。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「抗ウイルス薬を服用すると治ります。」",
-      "error_span": "「抗ウイルス薬を服用すると治ります。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "「激しい咳が長引くことが特徴的な病気です。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "「尿路感染症を合併することがあります。」",
-      "error_span": "「尿路感染症を合併することがあります。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,12 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マイコプラズマ肺炎の症状、潜伏期間、治療。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou/kekkaku-kansenshou19/mycoplasma.html"
     }
   ]
 }

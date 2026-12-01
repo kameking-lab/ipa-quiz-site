@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。微小妄想です。",
+      "say": "正解は3番。自分の価値を著しく低くとらえる微小妄想です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "微小妄想では自分の価値や能力を著しく低く確信し、うつ病でみられることがあります。",
+      "say": "3番は微小妄想でした。この設問の「価値がない」という言葉は、自分の価値を極端に低く、確かなものとして信じる例です。うつ病で見られることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。被害妄想は危害を加えられるなど、他者から被害を受けていると思い込む症状です。",
+      "say": "1番の被害妄想は、他の人から危害などを受けていると思い込むことです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誇大妄想は、自分に特別な能力や地位があるなどと確信することです。",
+      "say": "2番の誇大妄想は、自分に特別な能力や地位があるなどと信じることです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。関係妄想は、周囲の出来事や言動が自分に直接関係していると思い込む症状です。",
+      "say": "4番の関係妄想は、周囲の何気ない言動などが、ことさら自分に関係すると信じることです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "微小妄想では自分の価値や能力を著しく低く確信し、うつ病でみられることがあります。",
+      "say": "妄想の分類は、その人が何を強く信じているかで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "被害妄想",
-      "error_span": "被害妄想",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誇大妄想",
-      "error_span": "誇大妄想",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,46 @@
       "judgement_span": "微小妄想",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "関係妄想",
-      "error_span": "関係妄想",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "妄想の内容と分類",
+      "rows": [
+        [
+          "微小",
+          "自分の価値が極端に低い"
+        ],
+        [
+          "被害",
+          "他の人から危害などを受ける"
+        ],
+        [
+          "誇大",
+          "自分に特別な能力や地位がある"
+        ],
+        [
+          "関係",
+          "周囲の言動が自分と関係する"
+        ]
+      ],
+      "caption": "確信の中身を照合する",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

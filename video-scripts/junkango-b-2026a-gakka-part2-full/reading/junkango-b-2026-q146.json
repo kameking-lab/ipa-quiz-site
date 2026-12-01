@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。カタレプシー、強硬症です。",
+      "say": "正解は2番。カタレプシーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "カタレプシーでは、他者によってとらされた姿勢などを不自然なまま保ちます。",
+      "say": "2番のカタレプシーは、取らされた姿勢をそのまま保ち続ける症状です。例えば、他の人が腕を動かしたとき、動かされた位置に腕を置いたままにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。反響動作は、他者の動作をそのまままねる症状です。",
+      "say": "1番の反響動作は、他の人の動きをそのまま繰り返す症状です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。衒奇症では通常の動作がわざとらしく誇張された形で行われる。",
+      "say": "3番の衒奇症は、日常の動作が不自然に大げさになる症状です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。拒絶症では指示や働きかけに反応しなかったり、逆らうように動いたりします。",
+      "say": "4番の拒絶症は、働きかけに反応しないか、逆らうように動く症状です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "カタレプシーでは、他者によってとらされた姿勢などを不自然なまま保ちます。",
+      "say": "不自然な姿勢を保つ症状と、他者の動きをまねる、誇張する、拒む症状を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "反響動作",
-      "error_span": "反響動作",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,54 @@
       "judgement_span": "カタレプシー（強硬症）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "衒奇症",
-      "error_span": "衒奇症",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "拒絶症",
-      "error_span": "拒絶症",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "緊張病でみられる動作の変化",
+      "rows": [
+        [
+          "カタレプシー",
+          "姿勢を保ち続ける"
+        ],
+        [
+          "反響動作",
+          "他の人の動きを繰り返す"
+        ],
+        [
+          "衒奇症",
+          "いつもの動作が大げさになる"
+        ],
+        [
+          "拒絶症",
+          "働きかけに反応しない、または逆らう"
+        ]
+      ],
+      "caption": "姿勢や働きかけへの反応を見る",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

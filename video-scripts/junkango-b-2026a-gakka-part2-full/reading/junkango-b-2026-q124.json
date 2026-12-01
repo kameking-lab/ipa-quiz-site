@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ステージ4です。",
+      "say": "正解は4番。ステージ四です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ステージ4では完全骨折した骨片が完全に転位し、接触が失われる。",
+      "say": "4番は、ステージ四でした。ガーデン分類は、太ももの骨の付け根が折れたときの分類です。四では骨が完全に折れ、折れた骨の端どうしが完全にずれています。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ステージ1は不完全骨折または外反嵌入を伴う骨折です。",
+      "say": "1番のステージ一は、不完全な骨折や、骨の端がかみ込んだ状態です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ステージ2は完全骨折で骨片の転位がない状態です。",
+      "say": "2番のステージ二は、完全に折れていても、骨の端にずれがない状態です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ステージ3は完全骨折で骨片が部分的に転位し、骨片間の接触が残る。",
+      "say": "3番のステージ三は、完全に折れ、端どうしが部分的にずれます。接触はまだ残っています。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ステージ4では完全骨折した骨片が完全に転位し、接触が失われる。",
+      "say": "完全に折れているかと、折れた骨の端がどれほどずれているかで、段階を判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ステージⅠ",
-      "error_span": "ステージⅠ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ステージⅡ",
-      "error_span": "ステージⅡ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ステージⅢ",
-      "error_span": "ステージⅢ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "ステージⅣ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -246,6 +246,37 @@
       "literal": "Ⅳ",
       "meaning": "ローマ数字",
       "reading": "4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ガーデン分類と骨折部の状態",
+      "rows": [
+        [
+          "ステージ1",
+          "不完全骨折・かみ込み"
+        ],
+        [
+          "ステージ2",
+          "完全骨折、ずれなし"
+        ],
+        [
+          "ステージ3",
+          "完全骨折、一部がずれる"
+        ],
+        [
+          "ステージ4",
+          "完全骨折、完全にずれる"
+        ]
+      ],
+      "caption": "完全骨折と骨片のずれを確認",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

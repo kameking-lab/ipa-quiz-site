@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。先進部にできる。",
+      "say": "正解は1番。先進部にできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "産瘤は分娩時の圧迫によって児の先進部にできる頭皮の浮腫です。",
+      "say": "1番は、先進部にできる、でした。先進部は、出産のとき産道を最初に通る部分です。頭が先なら、その頭皮が押されて水分がたまり、産瘤というむくみになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。黄疸に注意するのは出血が吸収される頭血腫などで、産瘤は主に浮腫です。",
+      "say": "2番は、黄疸の原因になる、でした。産瘤は主にむくみです。出血した血液が分解されて黄疸につながるのは、頭血腫で注意します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。骨膜下の出血は頭血腫で、産瘤は皮下の浮腫です。",
+      "say": "3番は、骨膜の下に出血する、でした。骨を覆う膜の下の出血は頭血腫です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。産瘤は通常出生時からみられ、その後数日以内に自然に小さくなります。",
+      "say": "4番は、出生の翌日から大きくなる、でした。産瘤はふつう生まれたときからあり、次第に小さくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "産瘤は分娩時の圧迫によって児の先進部にできる頭皮の浮腫です。",
+      "say": "産瘤は頭皮に水分がたまるむくみ、頭血腫は骨を覆う膜の下の出血です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "先進部にできる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "黄疸の原因となる。",
-      "error_span": "黄疸の原因となる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "骨膜下の出血である。",
-      "error_span": "骨膜下の出血である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "出生翌日以降に大きくなる。",
-      "error_span": "出生翌日以降に大きくなる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "産瘤と頭血腫",
+      "rows": [
+        [
+          "産瘤",
+          "先進部の頭皮のむくみ"
+        ],
+        [
+          "頭血腫",
+          "骨膜下の出血。黄疸に注意"
+        ]
+      ],
+      "caption": "水分によるむくみか、出血か",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }
