@@ -1,0 +1,279 @@
+{
+  "question_id": "mekki1-2023-early-gakka-b-005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "含水率90mass%のスラッジ1tを乾燥して含水率を60mass%にしたとき、乾燥したスラッジの全質量として正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "125kg"
+      },
+      {
+        "label_official": "ロ",
+        "text": "250kg"
+      },
+      {
+        "label_official": "ハ",
+        "text": "500kg"
+      },
+      {
+        "label_official": "ニ",
+        "text": "750kg"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "汚泥の含水率について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。汚泥の含水率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "含水率90質量パーセントのスラッジ1トンを乾燥して含水率を60質量パーセントにしたとき、乾燥したスラッジの全質量として正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。125キログラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。250キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。500キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。750キログラム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "汚泥の含水率について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。250キログラムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q30.09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、「250キログラム」という内容でした。条件は、乾燥前の汚泥が1トンで、その90パーセントが水です。乾燥後は60パーセントが水です。乾燥で減るのは水なので、固形分は1000キログラムの10パーセント、100キログラムのままです。乾燥後の固形分の割合は40パーセントです。100を0.40で割ると、全体は250キログラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、「125キログラム」という内容でした。固形分は1000かける0.10イコール100キログラム。乾燥後に固形分40パーセントとなる全質量は125キログラムではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、「500キログラム」という内容でした。乾燥後の固形分率40パーセントで100キログラムを割ると250キログラム。全質量は単純に半分にはならありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、「750キログラム」という内容でした。乾燥前後で一定なのは水の質量ではなく固形分の質量です。100キログラム割る40パーセントイコール250キログラムとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q30.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "乾燥の前後で共通なのは、水を除いた固形分の重さです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "125kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "250kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "500kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "750kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.09",
+        "q30.13"
+      ],
+      "kind": "calc",
+      "title": "汚泥の含水率",
+      "rows": [
+        [
+          "固形分",
+          "1,000 kg × 10% = 100 kg"
+        ],
+        [
+          "乾燥後の固形分の割合",
+          "100% − 60% = 40%"
+        ],
+        [
+          "乾燥後の全質量",
+          "100 kg ÷ 0.40 = 250 kg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "乾燥前1 t",
+        "乾燥前90 mass%",
+        "乾燥後60 mass%"
+      ],
+      "caption": "汚泥の含水率の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mass%",
+      "meaning": "数値の単位",
+      "reading": "質量パーセント"
+    },
+    {
+      "literal": "t",
+      "meaning": "数値の単位",
+      "reading": "トン"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数値の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ]
+}
