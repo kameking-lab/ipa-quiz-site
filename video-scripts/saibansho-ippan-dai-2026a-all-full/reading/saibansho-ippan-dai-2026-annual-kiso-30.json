@@ -129,7 +129,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは正しい、ディー正です。",
+      "say": "正解は2番。エー、シー、ディーが正しく、ハルシネーションを述べたビーが誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは正、ビーは誤、シーは正、ディーは正。法的証拠として使える状態を保ち、電子データを保全と調査と分析する技術を指します。",
+      "say": "2番は、デジタルフォレンジック、ダークパターン、フィルターバブルを正しいとし、ハルシネーションを誤りとしています。エーは電子データを証拠として保ち、調べる技術です。ビーのハルシネーションは、生成エーアイが事実と違う内容をもっともらしく出力することです。知的財産権の侵害そのものを指す言葉ではありません。シーは人の選択を不当に誘導する設計です。ディーは、好みに合う情報を多く表示され、違う考えに触れにくくなる現象です。",
       "transform_codes": [
         "format",
         "label",
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ビーは誤。ハルシネーションは生成エー、アイが事実に反する内容をもっともらしく出力する現象です。",
+      "say": "1番は、知的財産権を意図せず侵害することがハルシネーションだとしています。例えば生成エーアイが存在しない本をもっともらしく紹介するような、根拠のない出力がハルシネーションです。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーは正。消費者の判断をゆがめる設計がダークパターンで、日本には2025年時点でそれを直接対象とする包括法はありません。",
+      "say": "3番は、消費者の判断をゆがめる設計を扱うシーを誤りとしています。これがダークパターンで、2025年の日本には直接扱う包括的な法律はまだありません。",
       "transform_codes": [
         "format",
         "label",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーは正。法的証拠として使える状態を保ち、電子データを保全と調査と分析する技術を指します。",
+      "say": "4番は、電子データを法的証拠として保全し解析するエーを誤りとしています。データを証拠として使える状態で守りながら調べるのがデジタルフォレンジックです。",
       "transform_codes": [
         "format",
         "label",
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーは正。法的証拠として使える状態を保ち、電子データを保全と調査と分析する技術を指します。",
+      "say": "5番は、ダークパターンとフィルターバブルは正しいとする一方、デジタルフォレンジックを誤りとしています。証拠になる電子データの保全や解析というエーも正しいです。",
       "transform_codes": [
         "format",
         "label",
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "証拠となる電子データの保全と解析がデジタルフォレンジックです。",
+      "say": "データを証拠にする技術と、エーアイの誤った出力、画面の設計による影響は、それぞれ別の用語で表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "Ａ 正 ／ Ｂ 誤 ／ Ｃ 正 ／ Ｄ 正",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 正 ／ Ｂ 誤 ／ Ｃ 誤 ／ Ｄ 正",
       "error_span": "Ａ 正 ／ Ｂ 誤 ／ Ｃ 誤 ／ Ｄ 正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 誤 ／ Ｂ 正 ／ Ｃ 誤 ／ Ｄ 誤",
       "error_span": "Ａ 誤 ／ Ｂ 正 ／ Ｃ 誤 ／ Ｄ 誤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ 誤 ／ Ｂ 誤 ／ Ｃ 正 ／ Ｄ 正",
       "error_span": "Ａ 誤 ／ Ｂ 誤 ／ Ｃ 正 ／ Ｄ 正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -295,6 +295,32 @@
       "literal": "～",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "デジタル技術の4つの用語",
+      "rows": [
+        [
+          "デジタルフォレンジック",
+          "電子データを証拠として保全・解析"
+        ],
+        [
+          "ハルシネーション",
+          "生成AIが誤った内容をもっともらしく出力"
+        ],
+        [
+          "ダークパターン",
+          "意に沿わない選択をさせる設計"
+        ],
+        [
+          "フィルターバブル",
+          "好みに合う情報が優先され、異なる意見に触れにくい"
+        ]
+      ],
+      "caption": "Bはハルシネーションを知的財産権の侵害とした点が誤り"
     }
   ]
 }

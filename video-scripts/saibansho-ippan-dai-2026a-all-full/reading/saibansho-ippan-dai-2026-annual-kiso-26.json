@@ -130,7 +130,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビーです。",
+      "say": "正解は1番。自転車の青切符制度を述べたエーと、コメの政策を述べたビーです。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは正、ビーは正、シーは誤、ディーは誤。16歳以上の一定の違反を反則金の対象とする交通反則通告制度が2026年4月1日に始まった。",
+      "say": "1番のエーは、2026年4月から、16歳以上の自転車運転者の一定の違反に反則金の仕組みが入ったという説明です。期限までに反則金を納めると、刑事手続に進みません。ビーは、従来のコメの作況指数が廃止され、増産を図る政策から、需要に合わせた生産を求める方針へ移ったという説明です。シーは最低賃金が1000円未満の県があるという点、ディーは日本のエンゲル係数が米国より低いという点が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ビーは正。2025年から従来のコメの作況指数の公表が廃止され、高市政権は需要に応じた生産に方針を戻した。",
+      "say": "2番は、自転車のエーと最低賃金のシーです。最低賃金の全国加重平均1121円は合いますが、2025年度の改定額はすべての都道府県で1000円を超えています。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ビーは正。2025年から従来のコメの作況指数の公表が廃止され、高市政権は需要に応じた生産に方針を戻した。",
+      "say": "3番は、自転車のエーとエンゲル係数のディーです。食費の割合であるエンゲル係数の28.6パーセントは、日本の2人以上の世帯についての値です。米国との大小関係を述べた部分が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーは正。16歳以上の一定の違反を反則金の対象とする交通反則通告制度が2026年4月1日に始まった。",
+      "say": "4番は、コメのビーと最低賃金のシーです。コメの記述は妥当ですが、最低賃金が1000円に達していない県があるというシーは妥当ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーは正。16歳以上の一定の違反を反則金の対象とする交通反則通告制度が2026年4月1日に始まった。",
+      "say": "5番は、最低賃金のシーと家計調査のディーを挙げています。最低賃金は全都道府県で1000円を超えています。ディーの食費の割合は、米国より低いとはいえません。",
       "transform_codes": [
         "format",
         "label",
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーの自転車の青切符制度とビーの農政の記述が妥当です。",
+      "say": "時事問題では、制度が始まった日、対象になる人、統計の範囲を一つずつ確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "Ａ、Ｂ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ａ、Ｃ",
       "error_span": "Ａ、Ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂ、Ｃ",
       "error_span": "Ｂ、Ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｃ、Ｄ",
       "error_span": "Ｃ、Ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -287,6 +287,32 @@
       "literal": "～",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "国内の制度と統計の判定",
+      "rows": [
+        [
+          "A・自転車の反則金",
+          "正：2026年4月から。16歳以上の一定の違反"
+        ],
+        [
+          "B・コメの政策",
+          "正：従来の作況指数の廃止・需要に応じた生産"
+        ],
+        [
+          "C・地域別最低賃金",
+          "誤：全都道府県で1,000円超"
+        ],
+        [
+          "D・食費の割合",
+          "誤：日本が米国より低いとする比較"
+        ]
+      ],
+      "caption": "エンゲル係数は消費支出に占める食費の割合"
     }
   ]
 }

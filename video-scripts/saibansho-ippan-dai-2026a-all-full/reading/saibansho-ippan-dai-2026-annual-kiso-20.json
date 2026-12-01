@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。13年後です。",
+      "say": "正解は2番。今の平均年齢が17歳なので、30歳になるのは13年後です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "現在の子どもの年齢の和をエス、人数をエヌとすると、3エスプラス7イコール2かっこエスプラス4エヌ、かっこ閉じ、3エスプラス11イコールエスプラス15エヌとなります。エヌイコール3、エスイコール17で平均は17歳だから、30歳までは13年です。",
+      "say": "2番の13年後を求めます。今の子どもの人数をエヌ、年齢を全員足した値をエスとします。エーは今、エスの3倍です。7年後は3エス足す7。子どもの4年後の合計はエス足す4エヌで、その2倍がエーの年齢です。整理して、エスは8エヌ引く7です。もう一つの条件では、11年後のエーの3エス足す11と、15年後の子どものエス足す15エヌが等しくなります。整理して2エスは15エヌ引く11です。エスに8エヌ引く7を入れると、16エヌ引く14は15エヌ引く11です。したがって子どもは3人で、年齢の合計は17歳です。エーは51歳。4人の合計68歳を4で割ると、平均17歳です。全員が毎年1歳ずつ年を取るので、平均30歳まで13年です。",
       "transform_codes": [
         "format",
         "formula",
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エヌイコール3、エスイコール17で平均は17歳だから、30歳までは13年です。この肢の、12年後、とは一致しない。",
+      "say": "1番は12年後です。今の平均は17歳なので、12年たつと平均29歳です。",
       "transform_codes": [
         "format",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エヌイコール3、エスイコール17で平均は17歳だから、30歳までは13年です。この肢の、14年後、とは一致しない。",
+      "say": "3番は14年後です。17歳から毎年1歳ずつ平均が上がり、14年後は31歳になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エヌイコール3、エスイコール17で平均は17歳だから、30歳までは13年です。この肢の、15年後、とは一致しない。",
+      "say": "4番は15年後です。15年は子どもの年齢の合計を式にする条件で、平均30歳に達する時期ではありません。",
       "transform_codes": [
         "format",
         "formula",
@@ -186,7 +186,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エヌイコール3、エスイコール17で平均は17歳だから、30歳までは13年です。この肢の、16年後、とは一致しない。",
+      "say": "5番は16年後です。エーを含めた4人の現在の平均は17歳です。16年後には平均33歳になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -199,7 +199,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現在の子どもの年齢の和をエス、人数をエヌとすると、3エスプラス7イコール2かっこエスプラス4エヌ、かっこ閉じ、3エスプラス11イコールエスプラス15エヌとなります。",
+      "say": "子どもが何人かいると、年齢の合計は人数の分だけ毎年増えます。子どもの人数と今の年齢の合計を式にします。",
       "transform_codes": [
         "format",
         "formula",
@@ -215,14 +215,14 @@
       "verdict": "incorrect",
       "judgement_span": "12 年後",
       "error_span": "12 年後",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "13 年後",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "14 年後",
       "error_span": "14 年後",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 年後",
       "error_span": "15 年後",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "16 年後",
       "error_span": "16 年後",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -281,6 +281,39 @@
       "literal": "+",
       "meaning": "演算・関係の記号",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "年齢の合計から現在の平均を出す",
+      "rows": [
+        [
+          "7年後のAと4年後の子ども",
+          "3S＋7＝2(S＋4N) → S＝8N−7"
+        ],
+        [
+          "11年後のAと15年後の子ども",
+          "3S＋11＝S＋15N → 2S＝15N−11"
+        ],
+        [
+          "人数と年齢の合計",
+          "N＝3、S＝17、Aは51歳"
+        ],
+        [
+          "平均30歳まで",
+          "30−(51＋17)÷4＝13年"
+        ]
+      ],
+      "caption": "Nは子どもの人数、Sは子どもの現在の年齢の合計",
+      "pinned_numbers": [
+        "Aの現在の年齢は子どもの合計の3倍",
+        "Aの7年後＝子どもの4年後の合計の2倍",
+        "Aの11年後＝子どもの15年後の合計",
+        "目標の平均30歳"
+      ],
+      "progressive": true
     }
   ]
 }

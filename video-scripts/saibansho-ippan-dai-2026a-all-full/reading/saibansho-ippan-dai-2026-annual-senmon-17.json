@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。留置物を預かる人のイと、無報酬で委任を受けた人のエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは誤、イは正、ウは誤、エは正、オは誤。共有者は善良な管理者の注意をもって共有物を使用する、民法249条3項。",
+      "say": "3番は、支払いを受けるまで物を留め置く人のイと、仕事を任された人のエです。留置権者は、他人の物を持ち続けるので、善良な管理者の注意をもって扱います。委任を受けた人も、報酬を受け取る特約がなくても、任された仕事を同じ水準の注意で行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは誤。共有者は善良な管理者の注意をもって共有物を使用する、民法249条3項。",
+      "say": "1番は共有物を使うアと、留置するイです。共有物は自分だけの財産ではありません。共有者にも善良な管理者の注意が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは誤。共有者は善良な管理者の注意をもって共有物を使用する、民法249条3項。",
+      "say": "2番は、共有物のアと、有償で物を預かる寄託のオです。どちらも自分の財産に対する注意だけでよいとする点が違います。報酬がある寄託も通常の管理者としての注意が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イは正。留置権者は善良な管理者の注意をもって留置物を占有する、民法298条1項。",
+      "say": "4番は、相手が受取りを断ったウと、無報酬の委任のエです。特定の物を渡そうとして受取りを拒まれた場合、それ以降は自分の財産と同じ注意で保存する義務に変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イは正。留置権者は善良な管理者の注意をもって留置物を占有する、民法298条1項。",
+      "say": "5番は、受取りを拒まれたウと、報酬をもらって保管するオです。ウでは自分の財産と同じ注意で足ります。オでは善良な管理者の注意が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ア。共有者は善良な管理者の注意をもって共有物を使用する、民法249条3項。",
+      "say": "善良な管理者の注意は、その立場の人に一般に期待される注意です。自分の持ち物と同じ程度の注意で足りる場合もあります。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
       "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,14 +212,14 @@
       "verdict": "incorrect",
       "judgement_span": "ア、オ",
       "error_span": "ア、オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "イ、エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
       "error_span": "ウ、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ、オ",
       "error_span": "ウ、オ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -285,6 +285,32 @@
       "literal": "（民法298条1項）",
       "meaning": "補足の区切り",
       "reading": "、民法298条1項、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "他人の物や仕事を扱う注意義務",
+      "rows": [
+        [
+          "共有物・留置物",
+          "善良な管理者の注意"
+        ],
+        [
+          "引渡しを申し出て受取りを拒まれた物",
+          "自分の財産と同じ注意で保存"
+        ],
+        [
+          "報酬のない委任",
+          "善良な管理者の注意"
+        ],
+        [
+          "報酬のある寄託",
+          "善良な管理者の注意"
+        ]
+      ],
+      "caption": "預かった理由や報酬の有無を確認"
     }
   ]
 }

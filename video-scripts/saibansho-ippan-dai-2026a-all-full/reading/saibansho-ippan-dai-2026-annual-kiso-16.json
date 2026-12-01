@@ -153,7 +153,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4400メートル4300メートルです。",
+      "say": "正解は2番。ピーからは4400メートル、キューからは4300メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "道路は38本あり、1回ずつで3800メートルとなります。始点と終点以外の奇数次数を重複走行で解消すると、必要な追加はピー発7本、キュー発6本です。",
+      "say": "2番の4400メートルと4300メートルを求めます。横5区画が4段、縦3区画が6列あります。横20本と縦18本で38本、各100メートルなので、全道路を1回ずつ通る距離は3800メートルです。道が3本の交差点は、角を除く外周の12か所です。出発が内側のピーなら、到着を外周にしても道を足す必要がある点は、外周に11、ピーに1。1本の追加で直せるのは両端の2点までなので、最低6本です。上辺の左から1つ目の点を到着にし、その隣の2つ目の点とピーを結びます。外周の残りは隣り合う点を組にすると、追加6本で足ります。キューは外周の奇数の点です。右辺のもう1つの奇数の点を到着にすると、そこ以外の10点を外周の隣同士で組にできます。追加は最低5本で足ります。したがってピーからは4400メートル、キューからは4300メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -178,7 +178,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。始点と終点以外の奇数次数を重複走行で解消すると、必要な追加はピー発7本、キュー発6本です。この肢の、4300メートル4300メートル、とは一致しない。",
+      "say": "1番は両方4300メートルです。キューからは追加5本で足ります。ピーからは出発点自身にも道を追加する必要があり、5本では足りません。",
       "transform_codes": [
         "format",
         "label",
@@ -191,7 +191,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。始点と終点以外の奇数次数を重複走行で解消すると、必要な追加はピー発7本、キュー発6本です。この肢の、4400メートル4400メートル、とは一致しない。",
+      "say": "3番は両方4400メートルです。キューと右辺にあるもう1つの奇数の点を両端にすれば、キューからは追加5本で済みます。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。始点と終点以外の奇数次数を重複走行で解消すると、必要な追加はピー発7本、キュー発6本です。この肢の、4500メートル4400メートル、とは一致しない。",
+      "say": "4番は4500メートルと4400メートルです。ピーで6本、キューで5本を重ねれば回れるので、どちらも100メートル多い値です。",
       "transform_codes": [
         "format",
         "label",
@@ -217,7 +217,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。始点と終点以外の奇数次数を重複走行で解消すると、必要な追加はピー発7本、キュー発6本です。この肢の、4600メートル4500メートル、とは一致しない。",
+      "say": "5番は4600メートルと4500メートルです。終点を出発点に戻す必要はありません。外周の奇数の点を終点に選ぶと、重ねて通る道を減らせます。",
       "transform_codes": [
         "format",
         "label",
@@ -230,7 +230,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "道路は38本あり、1回ずつで3800メートルとなります。",
+      "say": "交差点に入ったら別の道から出るので、道を2本ずつ使います。出発と到着以外で道が奇数本つながる点は、重ねて通って偶数にします。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -244,14 +244,14 @@
       "verdict": "incorrect",
       "judgement_span": "4,300 ｍ 4,300 ｍ",
       "error_span": "4,300 ｍ 4,300 ｍ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "4,400 ｍ 4,300 ｍ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "4,400 ｍ 4,400 ｍ",
       "error_span": "4,400 ｍ 4,400 ｍ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "4,500 ｍ 4,400 ｍ",
       "error_span": "4,500 ｍ 4,400 ｍ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "4,600 ｍ 4,500 ｍ",
       "error_span": "4,600 ｍ 4,500 ｍ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -307,6 +307,38 @@
       "literal": "・",
       "meaning": "音声での表記",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "全道路に必要な重複区間を足す",
+      "rows": [
+        [
+          "全道路",
+          "5×4＋3×6＝38本 → 3,800m"
+        ],
+        [
+          "外周の奇数の交差点",
+          "角を除いて12か所"
+        ],
+        [
+          "Pから出発",
+          "追加6本 → 3,800＋600＝4,400m"
+        ],
+        [
+          "Qから出発",
+          "追加5本 → 3,800＋500＝4,300m"
+        ]
+      ],
+      "caption": "出発と到着以外では、入る道と出る道を2本ずつ使う",
+      "pinned_numbers": [
+        "各区間100m",
+        "横5区画・縦3区画",
+        "Pは内側・Qは外周"
+      ],
+      "progressive": true
     }
   ]
 }

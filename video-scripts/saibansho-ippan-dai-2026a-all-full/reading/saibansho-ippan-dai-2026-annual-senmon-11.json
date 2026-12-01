@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イ、エです。",
+      "say": "正解は4番。未成年者が許された営業を扱うイと、成人後の催告を扱うエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは誤、イは正、ウは誤、エは正。単に権利を得る行為は法定代理人の同意を要しない、民法5条1項ただし書。",
+      "say": "4番は、営業を許された未成年者を扱うイと、成人後に契約を確定するか聞かれたエです。イでは、その営業の範囲で大人と同じように契約できます。営業を続けられない事情があれば、法定代理人は許可を取り消したり制限したりできます。エの追認は、取り消せる契約を確定させることです。成人後に1か月以上の期間を示されて回答を求められ、返事をしなければ、追認したものと扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは誤。単に権利を得る行為は法定代理人の同意を要しない、民法5条1項ただし書。",
+      "say": "1番は、負担なく時計をもらったアと、営業を許されたイです。時計をもらうだけで義務を負わないなら、法定代理人の同意は不要です。同意がないという理由で取り消せません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは誤。単に権利を得る行為は法定代理人の同意を要しない、民法5条1項ただし書。",
+      "say": "2番は、贈与のアと追認のエです。成人後に追認を求められて期限まで返事がない場合のエは正しいです。アのような単に権利を得る贈与は、同意を要しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ウは誤。制限行為能力者本人が取消権者であり、取消しに同意は要らない、民法120条1項。",
+      "say": "3番は、営業のイと未成年者の取消しのウです。本人も取消権者なので、同意なしに結んだ契約を取り消すのに、改めて法定代理人の同意は不要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イは正。営業を許された範囲では成年者と同様で、営業に堪えない事情があれば法定代理人は許可を取り消し、または制限できる、民法6条。",
+      "say": "5番は、取消しのウと成人後の追認のエです。追認の扱いは正しいですが、未成年者本人が取り消す際に同意が必要というウは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ア。単に権利を得る行為は法定代理人の同意を要しない、民法5条1項ただし書。",
+      "say": "未成年者の契約では、契約を結ぶ同意と、後で取り消したり確定したりすることを分けて考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
       "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、エ",
       "error_span": "ア、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,14 +220,14 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
       "error_span": "イ、ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "イ、エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
       "error_span": "ウ、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -305,6 +305,32 @@
       "literal": "（民法6条）",
       "meaning": "補足の区切り",
       "reading": "、民法6条、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "未成年者が契約するとき",
+      "rows": [
+        [
+          "ア・負担のない贈与",
+          "誤：法定代理人の同意なしに受けられる"
+        ],
+        [
+          "イ・許された営業",
+          "正：その範囲で成人と同じ行為能力"
+        ],
+        [
+          "ウ・本人による取消し",
+          "誤：取消しに法定代理人の同意は不要"
+        ],
+        [
+          "エ・成人後の催告",
+          "正：1か月以上の期間内に返事なしなら追認"
+        ]
+      ],
+      "caption": "追認は、取り消せる契約を確定させること"
     }
   ]
 }

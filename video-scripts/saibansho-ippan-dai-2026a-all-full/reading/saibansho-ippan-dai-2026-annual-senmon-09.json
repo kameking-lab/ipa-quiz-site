@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ウ、エです。",
+      "say": "正解は5番。首相の権限を述べたウと、在任中の大臣の訴追を述べたエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アは誤、イは誤、ウは正、エは正。国務大臣の過半数は国会議員から選ぶのであり、衆議院議員には限られない、憲法68条1項。",
+      "say": "5番は、首相の職務を述べたウと、国務大臣の訴追を述べたエです。首相は内閣を代表して法案などを国会に出し、国の行政や外交のことを報告し、各行政機関を指揮します。在任中の大臣を刑事事件で訴追するには首相の同意が要ります。ただし、この決まりで訴追する権利自体がなくなるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アは誤。国務大臣の過半数は国会議員から選ぶのであり、衆議院議員には限られない、憲法68条1項。",
+      "say": "1番は、大臣の過半数を衆議院議員とするアと、不信任で直ちに総辞職するイです。大臣の過半数は参議院議員も含む国会議員から選びます。また、10日以内に衆議院を解散する選択もあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。アは誤。国務大臣の過半数は国会議員から選ぶのであり、衆議院議員には限られない、憲法68条1項。",
+      "say": "2番は、大臣の過半数のアと、首相の職務のウです。ウは正しいですが、大臣の過半数を衆議院議員だけから選ぶ決まりではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イは誤。不信任可決等から10日以内に衆議院を解散すれば総辞職を要しない、憲法69条。",
+      "say": "3番は、衆議院で不信任案が可決されたら直ちに総辞職するというイを挙げています。10日以内に衆議院が解散されない場合に、内閣は総辞職します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イは誤。不信任可決等から10日以内に衆議院を解散すれば総辞職を要しない、憲法69条。",
+      "say": "4番は、不信任のイと大臣の訴追のエです。エの首相の同意は必要ですが、イは不信任の場合に衆議院を解散できることを含めていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ア。国務大臣の過半数は国会議員から選ぶのであり、衆議院議員には限られない、憲法68条1項。",
+      "say": "内閣の仕組みでは、誰を大臣にできるか、衆議院が信任しない場合にどうするか、首相がどんな権限を持つかを分けます。",
       "transform_codes": [
         "format",
         "label",
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
       "error_span": "ア、ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
       "error_span": "イ、ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -228,14 +228,14 @@
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
       "error_span": "イ、エ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "ウ、エ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -275,6 +275,32 @@
       "literal": "（憲法69条）",
       "meaning": "補足の区切り",
       "reading": "、憲法69条、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "内閣についての判定",
+      "rows": [
+        [
+          "ア・大臣の過半数",
+          "誤：衆議院議員に限らず国会議員から選ぶ"
+        ],
+        [
+          "イ・衆議院の不信任",
+          "誤：10日以内に衆議院が解散されなければ総辞職"
+        ],
+        [
+          "ウ・首相の職務",
+          "正：内閣を代表して議案提出・報告・指揮監督"
+        ],
+        [
+          "エ・在任中の国務大臣",
+          "正：訴追には首相の同意が必要"
+        ]
+      ],
+      "caption": "不信任決議と総辞職の間に解散の選択がある"
     }
   ]
 }

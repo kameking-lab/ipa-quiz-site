@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。年率5パーセント増加した。",
+      "say": "正解は3番。名目貨幣供給量は年率約5パーセント増加しました。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "マーシャルのケー一定では名目貨幣供給は名目所得に比例する。実質成長4パーセントと物価上昇1パーセントを掛け合わせると1点04かける1点01マイナス1イコール5点04パーセントとなり、年率約5パーセント増加です。",
+      "say": "3番は、名目貨幣供給量が年に約5パーセント増えたという説明です。実質の所得は4パーセント増え、物価は1パーセント上がりました。名目所得は、実質所得に物価をかけた金額なので、成長倍率は1.04かける1.01で1.0504です。元の1を引くと約5パーセント増です。貨幣供給量が名目所得に占める割合であるマーシャルのケーが一定なので、貨幣供給量も同じ率で増えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。実質成長4パーセントと物価上昇1パーセントを掛け合わせると1点04かける1点01マイナス1イコール5点04パーセントとなり、年率約5パーセント増加です。この肢の、年率3パーセント増加した、とは一致しない。",
+      "say": "1番は3パーセント増です。物価が上がることは、名目の金額を小さくする要因ではありません。実質所得の倍率と物価の倍率をかけます。",
       "transform_codes": [
         "format",
         "formula",
@@ -172,7 +172,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。実質成長4パーセントと物価上昇1パーセントを掛け合わせると1点04かける1点01マイナス1イコール5点04パーセントとなり、年率約5パーセント増加です。この肢の、年率3パーセント減少した、とは一致しない。",
+      "say": "2番は3パーセント減です。実質の所得も物価も上がっているため、名目所得に比例する貨幣供給量も増えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。実質成長4パーセントと物価上昇1パーセントを掛け合わせると1点04かける1点01マイナス1イコール5点04パーセントとなり、年率約5パーセント増加です。この肢の、年率5パーセント減少した、とは一致しない。",
+      "say": "4番は5パーセント減です。5パーセントに近いのは合っていますが、比較する名目所得の変化は増加です。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。実質成長4パーセントと物価上昇1パーセントを掛け合わせると1点04かける1点01マイナス1イコール5点04パーセントとなり、年率約5パーセント増加です。この肢の、変化は生じなかった、とは一致しない。",
+      "say": "5番は変化しないとしています。マーシャルのケーが一定なのは、貨幣供給量と名目所得の比が一定という意味です。所得が増えれば供給量も増えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マーシャルのケー一定では名目貨幣供給は名目所得に比例する。",
+      "say": "名目所得は、物を生産した量だけでなく、物価も反映した金額です。お金と所得の割合が一定なら、両者は同じ率で増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "年率３％増加した。",
       "error_span": "年率３％増加した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -233,14 +233,14 @@
       "verdict": "incorrect",
       "judgement_span": "年率３％減少した。",
       "error_span": "年率３％減少した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "年率５％増加した。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "年率５％減少した。",
       "error_span": "年率５％減少した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "変化は生じなかった。",
       "error_span": "変化は生じなかった。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -286,6 +286,34 @@
       "literal": "−",
       "meaning": "演算・関係の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "実質所得と物価を掛けて名目に直す",
+      "rows": [
+        [
+          "実質所得の倍率",
+          "1＋4%＝1.04"
+        ],
+        [
+          "物価の倍率",
+          "1＋1%＝1.01"
+        ],
+        [
+          "名目所得と貨幣供給の伸び",
+          "1.04×1.01−1＝5.04%増"
+        ]
+      ],
+      "caption": "名目貨幣供給量は名目所得と同じ率で増える",
+      "pinned_numbers": [
+        "実質所得成長率4%",
+        "物価上昇率1%",
+        "マーシャルのkは一定"
+      ],
+      "progressive": true
     }
   ]
 }
