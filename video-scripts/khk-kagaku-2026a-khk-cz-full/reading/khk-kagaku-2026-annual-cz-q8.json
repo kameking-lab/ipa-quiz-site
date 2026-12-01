@@ -1,0 +1,241 @@
+{
+  "question_id": "khk-kagaku-2026-annual-cz-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8CZ.pdf",
+    "answer_url": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "エタン 20 wt%、プロパン 30 wt%、 n - ブタン 50 wt% からなる混合ガス中のn - ブタンの mol%はおよそいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "29 mol%"
+      },
+      {
+        "label_official": "2",
+        "text": "31 mol%"
+      },
+      {
+        "label_official": "3",
+        "text": "39 mol%"
+      },
+      {
+        "label_official": "4",
+        "text": "44 mol%"
+      },
+      {
+        "label_official": "5",
+        "text": "50 mol%"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "混合ガス中のノルマルブタンは、およそ何モルパーセントですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。混合ガスのモル組成。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エタン20質量パーセント、プロパン30質量パーセント、ノルマルブタン50質量パーセントからなる混合ガス中のノルマルブタンのモルパーセントはおよそいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。29モルパーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。31モルパーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。39モルパーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。44モルパーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。50モルパーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "混合ガス中のノルマルブタンは、およそ何モルパーセントですか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。39モルパーセントです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "混合ガス100グラムを考えます。エタンは20を30で、プロパンは30を44で、ノルマルブタンは50を58で割って、それぞれの物質量をモルで表します。ノルマルブタンの物質量を三成分の物質量の合計で割ると約0点さんきゅうゼロなので、約39モルパーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "質量パーセントをモルパーセントに直すには、各成分の分子量を使います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "29 mol%",
+      "error_span": "29 mol%",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "31 mol%",
+      "error_span": "31 mol%",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "39 mol%",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "44 mol%",
+      "error_span": "44 mol%",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "50 mol%",
+      "error_span": "50 mol%",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "n - ブタン",
+      "meaning": "ノルマルブタン",
+      "reading": "ノルマルブタン"
+    },
+    {
+      "literal": "mol%",
+      "meaning": "モルパーセント",
+      "reading": "モルパーセント"
+    },
+    {
+      "literal": "wt%",
+      "meaning": "質量パーセント",
+      "reading": "質量パーセント"
+    },
+    {
+      "literal": ".390",
+      "meaning": "小数部を一桁ずつ読む",
+      "reading": "点さんきゅうゼロ"
+    }
+  ]
+}
