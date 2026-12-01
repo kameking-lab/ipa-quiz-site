@@ -1,0 +1,328 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "MRI で数値を大きくするとSN 比が低下するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "加算回数"
+      },
+      {
+        "label_official": "2",
+        "text": "静磁場強度"
+      },
+      {
+        "label_official": "3",
+        "text": "受信バンド幅"
+      },
+      {
+        "label_official": "4",
+        "text": "ボクセルサイズ"
+      },
+      {
+        "label_official": "5",
+        "text": "RF コイルの感度"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "MRIで数値を大きくするとSN比が低下するのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。エムアールアイの信号雑音比。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムアールアイ で数値を大きくするとエスエヌ 比が低下するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。加算回数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。静磁場強度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。受信バンド幅。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ボクセルサイズ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アールエフ コイルの感度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムアールアイで数値を大きくするとエスエヌ比が低下するのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。受信バンド幅です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「受信バンド幅」という内容でした。広い周波数範囲のノイズを受け入れるため、バンド幅を広げるとエスエヌ比は低下します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「加算回数」という内容でした。加算回数を増やすとランダムノイズの影響が減り、エスエヌ比は改善します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「静磁場強度」という内容でした。静磁場を強くすると信号が増える方向に働き、エスエヌ比低下の選択肢ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ボクセルサイズ」という内容でした。ボクセルが大きいほど信号に寄与する体積が増え、エスエヌ比は上がる方向になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「アールエフ コイルの感度」という内容でした。感度の高いコイルは信号の受信に有利で、エスエヌ比を下げる条件ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q15.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信バンド幅を広げると、受信に含まれるノイズが増え、ほかの条件が同じならエスエヌ比は低下します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "加算回数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q15.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "静磁場強度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "受信バンド幅",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ボクセルサイズ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "RF コイルの感度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.10",
+        "q15.11",
+        "q15.12",
+        "q15.13"
+      ],
+      "kind": "term_list",
+      "title": "MRIの信号雑音比",
+      "rows": [
+        [
+          "受信バンド幅",
+          "広い周波数範囲のノイズを受け入れるため、バンド幅を広げるとSN比は低下します"
+        ],
+        [
+          "加算回数",
+          "加算回数を増やすとランダムノイズの影響が減り、SN比は改善します"
+        ],
+        [
+          "静磁場強度",
+          "静磁場を強くすると信号が増える方向に働き、SN比低下の選択肢ではありません"
+        ],
+        [
+          "ボクセルサイズ",
+          "ボクセルが大きいほど信号に寄与する体積が増え、SN比は上がる方向になります"
+        ]
+      ],
+      "active": {
+        "q15.10": 0,
+        "q15.11": 1,
+        "q15.12": 2,
+        "q15.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRI",
+      "meaning": "エムアールアイ",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "SN",
+      "meaning": "エスエヌ",
+      "reading": "エスエヌ"
+    },
+    {
+      "literal": "RF",
+      "meaning": "アールエフ",
+      "reading": "アールエフ"
+    }
+  ]
+}

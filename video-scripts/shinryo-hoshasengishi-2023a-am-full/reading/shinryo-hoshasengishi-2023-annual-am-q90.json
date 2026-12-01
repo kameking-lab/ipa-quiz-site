@@ -1,0 +1,343 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf#page=40",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "焦点－被写体間距離をa、被写体－検出器間距離をb としたとき、拡大率はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a/b"
+      },
+      {
+        "label_official": "2",
+        "text": "b/a"
+      },
+      {
+        "label_official": "3",
+        "text": "1 ＋a/b"
+      },
+      {
+        "label_official": "4",
+        "text": "1 ＋b/a"
+      },
+      {
+        "label_official": "5",
+        "text": "1/a ＋1/b"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "焦点－被写体間距離をa、被写体－検出器間距離をbとしたとき、拡大率はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q90.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。エックス線撮影の拡大率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "焦点と被写体間距離をエー、被写体と検出器間距離をビー としたとき、拡大率はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー割るビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー割るエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1 プラスエー割るビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1 プラスビー割るエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1割るエー プラス1割るビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "焦点と被写体間距離をエー、被写体と検出器間距離をビーとしたとき、拡大率はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。1 プラスビー割るエーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1 プラスビー割るエー」という内容でした。相似な三角形の比、エープラスビー、割るエーを分けると1プラスビー割るエーとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー割るビー」という内容でした。エー割るビーは焦点から検出器までの距離を分子に取っていません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q90.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビー割るエー」という内容でした。ビー割るエーは拡大率から1を引いた量です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q90.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1 プラスエー割るビー」という内容でした。加える比は被写体から検出器までの距離ビーをエーで割ったものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1割るエー プラス1割るビー」という内容でした。距離の逆数の和には長さの逆数の次元があり、無次元の拡大率ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "投影の幾何学で像と被写体は相似になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a/b",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q90.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "b/a",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q90.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 ＋a/b",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q90.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1 ＋b/a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/a ＋1/b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q90.10",
+        "q90.11",
+        "q90.12",
+        "q90.13"
+      ],
+      "kind": "term_list",
+      "title": "X線撮影の拡大率",
+      "rows": [
+        [
+          "1 ＋b/a",
+          "相似な三角形の比(a＋b)/aを分けると1＋b/aとなる"
+        ],
+        [
+          "a/b",
+          "a/bは焦点から検出器までの距離を分子に取っていません"
+        ],
+        [
+          "b/a",
+          "b/aは拡大率から1を引いた量です"
+        ],
+        [
+          "1 ＋a/b",
+          "加える比は被写体から検出器までの距離bをaで割ったものです"
+        ]
+      ],
+      "active": {
+        "q90.10": 0,
+        "q90.11": 1,
+        "q90.12": 2,
+        "q90.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a/b",
+      "meaning": "a割るb",
+      "reading": "a割るb"
+    },
+    {
+      "literal": "b/a",
+      "meaning": "b割るa",
+      "reading": "b割るa"
+    },
+    {
+      "literal": "+",
+      "meaning": "プラス",
+      "reading": "プラス"
+    }
+  ]
+}

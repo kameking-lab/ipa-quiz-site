@@ -1,0 +1,328 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "X 線CT で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "造影効果を高めるには管電圧を低くする。"
+      },
+      {
+        "label_official": "2",
+        "text": "管電圧が高くなるほど画像ノイズは低下する。"
+      },
+      {
+        "label_official": "3",
+        "text": "管電圧が高くなるほど金属アーチファクトは抑制される。"
+      },
+      {
+        "label_official": "4",
+        "text": "dual energy 撮影により仮想的な非造影画像を作成できる。"
+      },
+      {
+        "label_official": "5",
+        "text": "管電流が大きくなるほど低コントラスト分解能は低下する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "X線CTで誤っているのはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。エックス線シーティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス 線シーティー で誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。造影効果を高めるには管電圧を低くする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。管電圧が高くなるほど画像ノイズは低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管電圧が高くなるほど金属アーチファクトは抑制される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デュアルエナジー 撮影により仮想的な非造影画像を作成できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。管電流が大きくなるほど低コントラスト分解能は低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス線シーティーで誤っているのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。管電流が大きくなるほど低コントラスト分解能は低下するという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「管電流が大きくなるほど低コントラスト分解能は低下する」という内容でした。管電流を増やすとノイズが減り、低コントラスト分解能は改善する方向になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「造影効果を高めるには管電圧を低くする」という内容でした。低管電圧ではヨード造影剤の造影効果が高まる方向となり、正しい記述です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「管電圧が高くなるほど画像ノイズは低下する」という内容でした。ほかの条件が同じなら、高管電圧で透過するエックス線が増え、ノイズは低下する方向になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「管電圧が高くなるほど金属アーチファクトは抑制される」という内容でした。高管電圧は金属を透過するエックス線を増やし、金属アーチファクトの抑制に働く。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「デュアルエナジー 撮影により仮想的な非造影画像を作成できる」という内容でした。異なるエネルギーで得た情報を用いてヨード成分などを分離し、仮想非造影画像を作成できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この問題は「誤っている」記述を選ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "造影効果を高めるには管電圧を低くする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "管電圧が高くなるほど画像ノイズは低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "管電圧が高くなるほど金属アーチファクトは抑制される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "dual energy 撮影により仮想的な非造影画像を作成できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "管電流が大きくなるほど低コントラスト分解能は低下する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.10",
+        "q14.11",
+        "q14.12",
+        "q14.13"
+      ],
+      "kind": "term_list",
+      "title": "X線CT",
+      "rows": [
+        [
+          "5の判断",
+          "管電流を増やすとノイズが減り、低コントラスト分解能は改善する方向になります"
+        ],
+        [
+          "造影効果を高めるには管電圧を低くする",
+          "低管電圧ではヨード造影剤の造影効果が高まる方向となり、正しい記述です"
+        ],
+        [
+          "管電圧が高くなるほど画像ノイズは低下する",
+          "ほかの条件が同じなら、高管電圧で透過するX線が増え、ノイズは低下する方向になります"
+        ],
+        [
+          "3の判断",
+          "高管電圧は金属を透過するX線を増やし、金属アーチファクトの抑制に働く"
+        ]
+      ],
+      "active": {
+        "q14.10": 0,
+        "q14.11": 1,
+        "q14.12": 2,
+        "q14.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "dual energy",
+      "meaning": "デュアルエナジー",
+      "reading": "デュアルエナジー"
+    }
+  ]
+}

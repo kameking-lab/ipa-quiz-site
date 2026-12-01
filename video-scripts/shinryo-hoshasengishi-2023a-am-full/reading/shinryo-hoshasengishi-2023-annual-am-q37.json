@@ -1,0 +1,323 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf#page=19",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "臨床標的体積〈CTV〉はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腫瘍の進展や存在が肉眼的に確認できる体積"
+      },
+      {
+        "label_official": "2",
+        "text": "すべての変動や不確実性をマージンとして付加した体積"
+      },
+      {
+        "label_official": "3",
+        "text": "予期せぬ高線量域が発生することを避けるために設定する体積"
+      },
+      {
+        "label_official": "4",
+        "text": "治療計画や処方線量に強く影響する可能性がある正常組織の体積"
+      },
+      {
+        "label_official": "5",
+        "text": "画像等で検知できないが臨床的に腫瘍の進展が疑われる部分を含む体積"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "臨床標的体積〈CTV〉はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q37.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。臨床標的体積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "臨床標的体積、シーティーブイ、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腫瘍の進展や存在が肉眼的に確認できる体積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。すべての変動や不確実性をマージンとして付加した体積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。予期せぬ高線量域が発生することを避けるために設定する体積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。治療計画や処方線量に強く影響する可能性がある正常組織の体積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。画像等で検知できないが臨床的に腫瘍の進展が疑われる部分を含む体積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q37.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臨床標的体積、シーティーブイ、はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q37.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。画像等で検知できないが臨床的に腫瘍の進展が疑われる部分を含む体積です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q37.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「画像等で検知できないが臨床的に腫瘍の進展が疑われる部分を含む体積」という内容でした。潜在的な腫瘍進展範囲を含めることがシーティーブイの要点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q37.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「腫瘍の進展や存在が肉眼的に確認できる体積」という内容でした。肉眼的に確認できる腫瘍体積はジーティーブイです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q37.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「すべての変動や不確実性をマージンとして付加した体積」という内容でした。位置や動きの不確かさを含めるのは計画標的体積などの考え方です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q37.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「予期せぬ高線量域が発生することを避けるために設定する体積」という内容でした。線量の不要な上昇を避けるための領域設定は、シーティーブイの定義ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q37.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「治療計画や処方線量に強く影響する可能性がある正常組織の体積」という内容でした。治療計画に影響する正常組織はリスク臓器として扱う。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q37.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シーティーブイ、臨床標的体積、は見えている腫瘍と、画像で確認できなくても病変が及ぶと判断した周囲の領域を含む。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腫瘍の進展や存在が肉眼的に確認できる体積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "すべての変動や不確実性をマージンとして付加した体積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "予期せぬ高線量域が発生することを避けるために設定する体積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "治療計画や処方線量に強く影響する可能性がある正常組織の体積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q37.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "画像等で検知できないが臨床的に腫瘍の進展が疑われる部分を含む体積",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q37.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q37.10",
+        "q37.11",
+        "q37.12",
+        "q37.13"
+      ],
+      "kind": "term_list",
+      "title": "臨床標的体積",
+      "rows": [
+        [
+          "5の判断",
+          "潜在的な腫瘍進展範囲を含めることがCTVの要点です"
+        ],
+        [
+          "腫瘍の進展や存在が肉眼的に確認できる体積",
+          "肉眼的に確認できる腫瘍体積はGTVです"
+        ],
+        [
+          "2の判断",
+          "位置や動きの不確かさを含めるのは計画標的体積などの考え方です"
+        ],
+        [
+          "3の判断",
+          "線量の不要な上昇を避けるための領域設定は、CTVの定義ではありません"
+        ]
+      ],
+      "active": {
+        "q37.10": 0,
+        "q37.11": 1,
+        "q37.12": 2,
+        "q37.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CTV",
+      "meaning": "シーティーブイ",
+      "reading": "シーティーブイ"
+    },
+    {
+      "literal": "GTV",
+      "meaning": "ジーティーブイ",
+      "reading": "ジーティーブイ"
+    }
+  ]
+}

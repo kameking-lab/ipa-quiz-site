@@ -1,0 +1,311 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q80",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "ある放射性試料を計数装置で2 分間測定して400 カウントが得られた。また、バックグラウンドのみは1 分間測定して100 カウントであった。この試料の正味の計数率［cpm］とその標準偏差［cpm］に最も近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "100 ± 5"
+      },
+      {
+        "label_official": "2",
+        "text": "100 ± 10"
+      },
+      {
+        "label_official": "3",
+        "text": "100 ± 14"
+      },
+      {
+        "label_official": "4",
+        "text": "200 ± 20"
+      },
+      {
+        "label_official": "5",
+        "text": "300 ± 30"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "試料の正味の計数率について、最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q80.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。試料の正味の計数率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q80.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある放射性試料を計数装置で2 分間測定して400 カウントが得られた。また、バックグラウンドのみは1 分間測定して100 カウントであった。この試料の正味の計数率、毎分の計数、とその標準偏差、毎分の計数、に最も近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q80.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。100 プラスマイナス 5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q80.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。100 プラスマイナス 10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q80.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100 プラスマイナス 14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q80.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。200 プラスマイナス 20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q80.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。300 プラスマイナス 30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q80.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "試料の正味の計数率について、最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q80.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。100 プラスマイナス 14です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q80.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「100 プラスマイナス 14」という内容でした。計数率は、測れた放射線の数を1秒や1分あたりに直した値です。条件は試料と背景を合わせて2分で400回、背景だけは1分で100回です。両方とも1分あたりにそろえます。200回から100回を引いて正味は毎分100です。計数のばらつきは、数を時間の2乗で割り、2つを足します。400割る4と100割る1の和は200です。平方根は約14で、これが毎分の標準偏差です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q80.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「100 プラスマイナス 5」という内容でした。正味は100 毎分の計数だが、5 毎分の計数は両方の測定の分散を合わせた値ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q80.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「100 プラスマイナス 10」という内容でした。10 毎分の計数は片方の標準偏差に相当し、両者の分散を加える必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q80.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「200 プラスマイナス 20」という内容でした。200 毎分の計数はバックグラウンドを引く前の試料測定時の計数率です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q80.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「300 プラスマイナス 30」という内容でした。バックグラウンドの計数率を足すのではなく、200 毎分の計数から引く。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q80.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計数率の差を取り、ばらつきは独立な2つの分散を足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "100 ± 5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "100 ± 10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "100 ± 14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "200 ± 20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "300 ± 30",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q80.10",
+        "q80.15"
+      ],
+      "kind": "calc",
+      "title": "試料の正味の計数率",
+      "rows": [
+        [
+          "正味",
+          "400/2 − 100/1 = 100 cpm"
+        ],
+        [
+          "分散",
+          "400/2² + 100/1² = 200"
+        ],
+        [
+          "標準偏差",
+          "√200 ≈ 14 cpm"
+        ]
+      ],
+      "pinned_numbers": [
+        "試料と背景 400回/2分",
+        "背景だけ 100回/1分"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cpm",
+      "meaning": "毎分の計数",
+      "reading": "毎分の計数"
+    }
+  ]
+}

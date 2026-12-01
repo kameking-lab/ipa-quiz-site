@@ -1,0 +1,290 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf#page=8",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1",
+    "law_reference_date": "2023-02-16",
+    "reference_urls": [
+      "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+4702%3A1999"
+    ]
+  },
+  "original": {
+    "prompt": "管電圧100 kV、管電流800 mA、撮影時間0.1 s、管電圧リプル百分率12％のインバータ式X 線装置の公称最大電力［kW］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "59.2"
+      },
+      {
+        "label_official": "2",
+        "text": "76.0"
+      },
+      {
+        "label_official": "3",
+        "text": "80.0"
+      },
+      {
+        "label_official": "4",
+        "text": "96.0"
+      },
+      {
+        "label_official": "5",
+        "text": "125.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "X線装置の公称最大電力について、当てはまるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。エックス線装置の公称最大電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "管電圧100 キロボルト、管電流800 ミリアンペア、撮影時間0.1 秒、管電圧リプル百分率12パーセントのインバータ式エックス 線装置の公称最大電力、キロワット、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。59.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。76.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。80.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。96.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。125.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス線装置の公称最大電力について、当てはまるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。76.0です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「76.0」という内容でした。リプルは、一定であるはずの電圧に波のような上下が残ることです。条件は管電圧100キロボルト、管電流800ミリアンペア、撮影時間0.1秒です。管電圧の波打ちを表すリプルは12パーセントです。まず800ミリアンペアを0.8アンペアに直します。電圧と電流をかけると80キロワットです。この波形に対応する補正係数0.95をかけると、76キロワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電圧と電流をかけ、管電圧の波形に応じて補正します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "59.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "76.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "80.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "96.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "125.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q8.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.10",
+        "q8.11"
+      ],
+      "kind": "calc",
+      "title": "X線装置の公称最大電力",
+      "rows": [
+        [
+          "電流",
+          "800 mA = 0.8 A"
+        ],
+        [
+          "補正前",
+          "100 kV × 0.8 A = 80 kW"
+        ],
+        [
+          "補正後",
+          "80 kW × 0.95 = 76 kW"
+        ]
+      ],
+      "pinned_numbers": [
+        "管電圧 100 kV",
+        "管電流 800 mA",
+        "撮影時間 0.1 s",
+        "リプル 12%"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "kV",
+      "meaning": "キロボルト",
+      "reading": "キロボルト"
+    },
+    {
+      "literal": "mA",
+      "meaning": "ミリアンペア",
+      "reading": "ミリアンペア"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒",
+      "reading": "秒"
+    },
+    {
+      "literal": "kW",
+      "meaning": "キロワット",
+      "reading": "キロワット"
+    }
+  ]
+}

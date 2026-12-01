@@ -1,0 +1,310 @@
+{
+  "question_id": "shinryo-hoshasengishi-2023-annual-am-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06a_01.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp230524-06seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "1 ピクセルが100 μm のFPD で撮影した胸部X 線画像のデータ量［MB］に最も近いのはどれか。",
+    "conditions": [
+      "ただし、FPD の有効視野は43 cm × 43 cm、階調数は16 bit とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "16"
+      },
+      {
+        "label_official": "3",
+        "text": "37"
+      },
+      {
+        "label_official": "4",
+        "text": "148"
+      },
+      {
+        "label_official": "5",
+        "text": "296"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "胸部X線画像のデータ量について、最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。胸部エックス線画像のデータ量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1 ピクセルが100 マイクロメートル のエフピーディー で撮影した胸部エックス 線画像のデータ量、メガバイト、に最も近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、エフピーディー の有効視野は43 センチメートル かける 43 センチメートル、階調数は16 ビット とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。37。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。148。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。296。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q46.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胸部エックス線画像のデータ量について、最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。37です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「37」という内容でした。条件は幅100マイクロメートルの画素、縦横43センチメートルの画像、1画素16ビットです。まず43センチメートルを43万マイクロメートルに直します。100で割ると1辺に4300画素です。16ビットは2バイトです。4300かける4300かける2で3698万バイト、約37メガバイトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "縦と横の画素数に、1画素あたりのバイト数をかけます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "37",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "148",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "296",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q46.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.11",
+        "q46.12"
+      ],
+      "kind": "calc",
+      "title": "胸部X線画像のデータ量",
+      "rows": [
+        [
+          "1辺",
+          "430,000 µm ÷ 100 µm = 4,300画素"
+        ],
+        [
+          "1画素",
+          "16 bit = 2 byte"
+        ],
+        [
+          "データ量",
+          "4,300² × 2 = 36,980,000 byte"
+        ]
+      ],
+      "pinned_numbers": [
+        "画素の幅 100 µm",
+        "有効視野 43 cm × 43 cm",
+        "16 bit/画素"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "μm",
+      "meaning": "µm",
+      "reading": "µm"
+    },
+    {
+      "literal": "µm",
+      "meaning": "マイクロメートル",
+      "reading": "マイクロメートル"
+    },
+    {
+      "literal": "MB",
+      "meaning": "メガバイト",
+      "reading": "メガバイト"
+    },
+    {
+      "literal": "FPD",
+      "meaning": "エフピーディー",
+      "reading": "エフピーディー"
+    },
+    {
+      "literal": "cm",
+      "meaning": "センチメートル",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "bit",
+      "meaning": "ビット",
+      "reading": "ビット"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ]
+}
