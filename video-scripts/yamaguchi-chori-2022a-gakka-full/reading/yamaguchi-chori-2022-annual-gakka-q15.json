@@ -1,0 +1,266 @@
+{
+  "question_id": "yamaguchi-chori-2022-annual-gakka-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/208493.pdf#page=7",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/208493.pdf#page=23",
+    "law_reference_date": "2022-08-21"
+  },
+  "original": {
+    "prompt": "アレルギー表示が義務付けられている特定原材料(7品目)として正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "卵、乳、小麦、そば、大豆、落花生(ピーナッツ)、えび"
+      },
+      {
+        "label_official": "2",
+        "text": "卵、乳、小麦、そば、大豆、えび、かに"
+      },
+      {
+        "label_official": "3",
+        "text": "卵、乳、小麦、そば、落花生(ピーナッツ)、えび、かに"
+      },
+      {
+        "label_official": "4",
+        "text": "卵、乳、小麦、大豆、落花生(ピーナッツ)、えび、かに"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "特定原材料7品目について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。特定原材料7品目。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アレルギー表示が義務付けられている特定原材料、7品目、として正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。卵、乳、小麦、そば、大豆、落花生、ピーナッツ、えび。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。卵、乳、小麦、そば、大豆、えび、かに。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。卵、乳、小麦、そば、落花生、ピーナッツ、えび、かに。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。卵、乳、小麦、大豆、落花生、ピーナッツ、えび、かに。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定原材料7品目について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、卵、乳、小麦、そば、落花生、ピーナッツ、えび、かにです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、卵、乳、小麦、そば、落花生、ピーナッツ、えび、かに。出題時点の7品目は卵、乳、小麦、そば、落花生、えび、かにです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、卵、乳、小麦、そば、大豆、落花生、ピーナッツ、えび。出題時点では大豆は特定原材料に準ずるものだった。義務のある7品目には、かにが含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、卵、乳、小麦、そば、大豆、えび、かに。大豆ではなく落花生が、表示義務のある特定原材料に含まれます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、卵、乳、小麦、大豆、落花生、ピーナッツ、えび、かに。落花生とえび・かには合うが、大豆に代えてそばを含めた7品目が当時の対象です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題時点の7品目は卵、乳、小麦、そば、落花生、えび、かにです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、小麦、そば、大豆、落花生(ピーナッツ)、えび",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、小麦、そば、大豆、えび、かに",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "卵、乳、小麦、そば、落花生(ピーナッツ)、えび、かに",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "卵、乳、小麦、大豆、落花生(ピーナッツ)、えび、かに",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.c09",
+        "q15.c10",
+        "q15.c11"
+      ],
+      "kind": "compare",
+      "title": "特定原材料7品目",
+      "rows": [
+        [
+          "3番 落花生(ピーナッツ)",
+          "出題時点の7品目は卵、乳、小麦、そば、落花生、えび、かにである"
+        ],
+        [
+          "1番 落花生(ピーナッツ)",
+          "出題時点では大豆は特定原材料に準ずるものだった"
+        ],
+        [
+          "2番 卵、乳、小麦、そば、大豆、えび、かに",
+          "大豆ではなく落花生が、表示義務のある特定原材料に含まれる"
+        ]
+      ],
+      "active": {
+        "q15.c09": 0,
+        "q15.c10": 1,
+        "q15.c11": 2
+      }
+    }
+  ]
+}
