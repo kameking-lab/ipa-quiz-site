@@ -1,0 +1,349 @@
+{
+  "question_id": "sg-2025cbt-kamoku-a-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービス満足度の目標値を“サービス満足度に関する調査アンケートの満足度の平均点が5点満点中4.0点”と設定したサービスがある。調査アンケートの集計結果が表のとおりであるとき,目標達成率は幾らか。ここで,目標達成率は次式で計算するものとする。\n目標達成率 = 満足度の平均点 ÷ 満足度の目標値\n〔集計結果〕\n\n| 満足度（点） | 回答数 |\n| --- | --- |\n| 5 | 50 |\n| 4 | 250 |\n| 3 | 150 |\n| 2 | 50 |\n| 1 | 0 |",
+    "conditions": [
+      "目標達成率 = 満足度の平均点 ÷ 満足度の目標値",
+      "〔集計結果〕",
+      "| 満足度（点） | 回答数 |",
+      "| 5 | 50 |",
+      "| 4 | 250 |",
+      "| 3 | 150 |",
+      "| 2 | 50 |",
+      "| 1 | 0 |"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "0.6"
+      },
+      {
+        "label_official": "イ",
+        "text": "0.72"
+      },
+      {
+        "label_official": "ウ",
+        "text": "0.8"
+      },
+      {
+        "label_official": "エ",
+        "text": "0.9"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "調査アンケートの集計結果が表のとおりであるとき、目標達成率は幾らか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。サービス満足度の目標値を“サービス満足度。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス満足度の目標値を、サービス満足度に関する調査アンケートの満足度の平均点が5点満点中4.0点、と設定したサービスがある。調査アンケートの集計結果が表のとおりであるとき、目標達成率は幾らか。ここで、目標達成率は次式で計算するものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "目標達成率 イコール 満足度の平均点 割る 満足度の目標値。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "集計結果。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "満足度、点、回答数。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "5、50。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "4、250。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "3、150。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "2、50。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q9.10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "1、0。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。0.6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.12",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。0.72。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.13",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。0.8。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.14",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。0.9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調査アンケートの集計結果が表のとおりであるとき、目標達成率は幾らか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.16",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、0.9です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.17",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。満点5点、目標平均4.0点。5点50件、4点250件、3点150件、2点50件、1点0件。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.18",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、0.9という内容でした。点数と回答数の積を合計すると1800点で、500件当たりの平均は3.6点です。これを目標の4.0点で割った0.9が達成率です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q9.19",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、0.6という内容でした。5段階の点数を回答数で重み付けせずに単純平均すると3点になり、満点で割ると0.6になります。回答数で重み付けし、目標の4.0点で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q9.20",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、0.72という内容でした。0.72は平均3.6点を満点の5点で割った値です。ここで求めるのは満点に対する割合ではなく、目標値4.0点に対する達成率です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q9.21",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、0.8という内容でした。0.8は目標の4.0点を満点の5点で割った値です。この計算には実際の回答の平均が入っていないため、達成率は求められません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q9.22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "目標達成率。3.6 割る 4.0 イコール 0.9。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "0.6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.19"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "0.72",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.20"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.21"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "0.9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式の演算・関係",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.17",
+        "q9.18"
+      ],
+      "kind": "calc",
+      "title": "サービス満足度の目標値を“サービス満足度",
+      "pinned_numbers": [
+        "満点5点、目標平均4.0点",
+        "5点50件、4点250件、3点150件、2点50件、1点0件"
+      ],
+      "rows": [
+        [
+          "回答数と点数",
+          "500件、合計1,800点"
+        ],
+        [
+          "満足度の平均",
+          "1,800 ÷ 500 = 3.6点"
+        ],
+        [
+          "目標達成率",
+          "3.6 ÷ 4.0 = 0.9"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
