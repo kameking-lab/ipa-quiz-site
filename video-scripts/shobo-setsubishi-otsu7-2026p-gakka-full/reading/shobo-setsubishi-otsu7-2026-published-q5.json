@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。防火対象物の関係者で権原を有する者です。",
+      "say": "正解は1番。命令を受けるのは、防火対象物の関係者で権原を有する者です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "必要な措置の命令を受けるのは、防火対象物の関係者で権原を有する者です。",
+      "say": "1番は、建物について権原を持つ関係者です。権原とは、その措置を行える法律上の権限や根拠です。設備の維持を命じられるのは、建物に対して必要な措置を取れる立場の人です。以前に工事や点検を担当しただけでは、命令を受ける立場とは限りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "維持命令では、工事や点検を担当したかより、必要な措置を行う権原があるかが判断の軸です。",
+      "say": "設備の維持を命じる相手は、工事や点検の担当歴より、必要な措置を取る権原で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -136,14 +136,14 @@
       "verdict": "correct",
       "judgement_span": "防火対象物の関係者で権原を有する者",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "防火対象物の工事責任者",
-      "error_span": "防火対象物の工事責任者",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -151,7 +151,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "当該消防用設備等を工事した消防設備士",
-      "error_span": "当該消防用設備等を工事した消防設備士",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -159,7 +159,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "当該消防用設備等を点検した消防設備士",
-      "error_span": "当該消防用設備等を点検した消防設備士",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     }
@@ -169,6 +169,30 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "維持命令を受ける立場",
+      "rows": [
+        [
+          "権原を有する関係者",
+          "必要な措置を取れる"
+        ],
+        [
+          "工事・点検の担当者",
+          "担当したことだけでは対象にならない"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1
+      }
     }
   ]
 }

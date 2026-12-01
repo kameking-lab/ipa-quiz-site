@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。連結散水設備です。",
+      "say": "正解は4番。消火設備の区分に入らないのは、連結散水設備です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "連結散水設備は、消防隊の活動を支援する消火活動上必要な施設であり、消火設備の区分ではありません。",
+      "say": "4番の連結散水設備は、消防隊が外から水を送り、建物内で散水するための設備です。消防法施行令では、消防隊の活動を助ける施設に分類します。屋内消火栓、スプリンクラー、動力消防ポンプは消火設備に入ります。名前に散水とあっても、法令の区分を見ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消火設備と、消防隊の消火活動に必要な施設は、消防法令上の区分が異なります。",
+      "say": "連結散水設備は、消火設備とは別の、消火活動上必要な施設に分類されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "連結散水設備",
-      "error_span": "連結散水設備",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s9"
     }
   ],
@@ -169,6 +169,30 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "消防用設備等の2つの区分",
+      "rows": [
+        [
+          "消火活動上必要な施設",
+          "連結散水設備"
+        ],
+        [
+          "消火設備",
+          "屋内消火栓・スプリンクラー・動力消防ポンプ"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1
+      }
     }
   ]
 }

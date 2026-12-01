@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4オームです。",
+      "say": "正解は2番。端子エーとビーの間の合成抵抗は4オームです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "並列の部分は、3と6をかけた値を、3と6を足した値で割って2オームです。端子エー側の2オームを直列分として足すと、4オームになります。",
+      "say": "2番の4オームは、分かれた枝をひとまとめにして求めます。条件は、3オームと6オームが並列で、そこに2オームが直列です。並列の2本は、3かける6を、3足す6で割ります。18割る9で2オームです。合成抵抗とは、回路全体をひとつの抵抗に置き換えた値です。直列にある2オームを加えるので、全体で4オームになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。2オームは並列部だけの合成抵抗であり、直列の2オームを含まない。",
+      "say": "1番の2オームは、枝分かれした並列部分だけの値です。回路全体には、枝の手前にも2オームがあります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "枝分かれした部分を並列抵抗として先にまとめ、直列の抵抗を足します。",
+      "say": "枝分かれした部分を先に合成し、直列につながる抵抗を足すと、端子間全体の抵抗になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,8 +170,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2Ω",
-      "error_span": "2Ω",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6Ω",
-      "error_span": "6Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8Ω",
-      "error_span": "8Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -228,6 +228,31 @@
       "audio_mode": "overview",
       "gist_note": "電気抵抗をつないだ回路図です。端子エーから2オームの抵抗を通ると3オームと6オームの二つの枝に分かれ、枝が再び合流して端子ビーにつながります。",
       "source": "/images/questions/shobo-setsubishi-published/otsu-page-09.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "回路の合成抵抗",
+      "rows": [
+        [
+          "並列部分",
+          "(3 × 6) ÷ (3 ＋ 6) = 2 Ω"
+        ],
+        [
+          "直列分を加える",
+          "2 Ω ＋ 2 Ω = 4 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "並列 3 Ωと6 Ω",
+        "直列 2 Ω"
+      ]
     }
   ]
 }

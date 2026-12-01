@@ -111,7 +111,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。600ボルト以下であることです。",
+      "say": "正解は2番。警戒電路の電圧は600ボルト以下です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "600ボルト以下が規格省令で定める警戒電路の電圧範囲です。",
+      "say": "2番は、警戒電路の電圧を600ボルト以下とする選択肢です。警戒電路とは、漏電が起きていないかを監視する電路です。規格省令は、警報器の電源の電圧ではなく、取り付けられる監視先の電路の電圧を定めています。ちょうど600ボルトも範囲に入ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "求めているのは取り付けられる警戒電路の電圧の上限です。",
+      "say": "漏電火災警報器を取り付ける警戒電路の電圧の上限は、600ボルトです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -142,7 +142,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "700V以下であること。",
-      "error_span": "700V以下であること。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -151,14 +151,14 @@
       "verdict": "correct",
       "judgement_span": "600V以下であること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "300V以下であること。",
-      "error_span": "300V以下であること。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -166,7 +166,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "200V以下であること。",
-      "error_span": "200V以下であること。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     }
@@ -181,6 +181,30 @@
       "literal": "V",
       "meaning": "数値に付く単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10"
+      ],
+      "kind": "table",
+      "title": "取付け先の電圧",
+      "rows": [
+        [
+          "警戒電路",
+          "漏電を監視する電路"
+        ],
+        [
+          "規格省令の上限",
+          "600 V以下"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1
+      }
     }
   ]
 }

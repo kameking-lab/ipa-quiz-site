@@ -106,7 +106,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。絶縁抵抗です。",
+      "say": "正解は4番。メガーで測るのは絶縁抵抗です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "絶縁抵抗計は導体と大地の間などの、通常は電流を通さない部分の抵抗を測る。",
+      "say": "4番は絶縁抵抗です。絶縁とは、電気が漏れないようにすることです。メガーは、導体と大地の間などで、本来は電気が流れにくい部分の抵抗を測ります。抵抗が低ければ、電気が漏れやすくなっている可能性があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。接地極の抵抗は接地抵抗計で測る。絶縁体の状態を調べる計器とは用途が異なります。",
+      "say": "1番の接地抵抗は、接地極を通して大地に電気を流すときの抵抗です。この測定には接地抵抗計を使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電池の内部抵抗は電圧降下や交流インピーダンスなどから測る。メガーの用途は絶縁抵抗の測定です。",
+      "say": "2番の電池の内部抵抗は、電池の中で電流を流すときの抵抗で、メガーが測る絶縁抵抗とは別です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電解液の抵抗は電解液の導電性に関係する。絶縁抵抗計で測る対象ではありません。",
+      "say": "3番の電解液の抵抗は、イオンを含む液体の電気の通しにくさで、メガーの用途ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計器を選ぶときは、抵抗を測る対象を確認します。",
+      "say": "メガーは、電気を通してはいけない部分が、どれだけ電流を通しにくいかを測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,15 +158,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "接地抵抗",
-      "error_span": "接地抵抗",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "電池の内部抵抗",
-      "error_span": "電池の内部抵抗",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -174,7 +174,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電解液の抵抗",
-      "error_span": "電解液の抵抗",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "絶縁抵抗",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     }
   ],
@@ -192,6 +192,42 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "抵抗を測る対象",
+      "rows": [
+        [
+          "絶縁抵抗",
+          "電気を漏らしたくない部分"
+        ],
+        [
+          "接地抵抗",
+          "大地につなぐ接地極"
+        ],
+        [
+          "内部抵抗",
+          "電池の内部"
+        ],
+        [
+          "電解液の抵抗",
+          "イオンを含む液体"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

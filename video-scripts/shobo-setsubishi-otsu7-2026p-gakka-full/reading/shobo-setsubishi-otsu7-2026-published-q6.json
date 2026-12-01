@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。工事整備対象設備等に関する技術の進歩等に伴い、消防設備士の資質の向上を図るために受講するものである。",
+      "say": "正解は4番。受講の目的は、技術の進歩に合わせて消防設備士の知識や技能を高めることです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "設備技術の進歩等に合わせ、消防設備士の知識、技能と資質を向上させる趣旨です。",
+      "say": "4番は、設備の技術が進歩するのに合わせ、消防設備士の資質を高めるという記述です。資質とは、仕事に必要な知識や技能などです。資格を取った後も、技術の変化に応じて学び、工事や整備の質を保つための講習です。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。書換え、再交付の機会にだけ受ける講習ではなく、技術の進歩等に応じて受講する。",
+      "say": "1番の書換えや再交付は免状の手続きで、講習の目的は書類を新しくすることではありません。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。受験前に必要な知識を身に付けるための受験準備講習という趣旨ではありません。",
+      "say": "2番は受験前の勉強としていますが、受講義務があるのは資格を持つ消防設備士です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。違反時の免状停止処分を免除する仕組みとして受講するものではありません。",
+      "say": "3番の違反後の処分を免除するという説明は、知識や技能を高める講習の目的と異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "講習は、免状取得後も設備技術の変化に対応するためのものです。",
+      "say": "工事や整備の講習は、資格取得後も、消防設備の技術に対応できるように受けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,24 +172,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "消防設備士が、免状の書換え又は再交付を行った場合に、受講するものである。",
-      "error_span": "消防設備士が、免状の書換え又は再交付を行った場合に、受講するものである。",
+      "judgement_span": "免状の書換え又は再交付を行った場合",
+      "error_span": "免状の書換え又は再交付を行った場合",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "消防設備士試験を受ける場合に必要な知識、技術を修得するために受講するものである。",
-      "error_span": "消防設備士試験を受ける場合に必要な知識、技術を修得するために受講するものである。",
+      "judgement_span": "消防設備士試験を受ける場合",
+      "error_span": "消防設備士試験を受ける場合",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "消防設備士が違反した場合の、免状の停止処分を免除するために受講するものである。",
-      "error_span": "消防設備士が違反した場合の、免状の停止処分を免除するために受講するものである。",
+      "judgement_span": "免状の停止処分を免除するため",
+      "error_span": "免状の停止処分を免除するため",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -198,8 +198,31 @@
       "verdict": "correct",
       "judgement_span": "工事整備対象設備等に関する技術の進歩等に伴い、消防設備士の資質の向上を図るために受講するものである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "消防設備士講習の目的",
+      "rows": [
+        [
+          "技術の変化",
+          "資格取得後も学ぶ"
+        ],
+        [
+          "知識と技能",
+          "工事・整備の質を保つ"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。変流器の二次側配線が規定の長さであるかどうかを点検する。",
+      "say": "正解は4番。この機器点検で特に必要ないのは、二次側配線が規定の長さかの確認です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二次側配線の長さが規定どおりかどうかは、ここで問う機器点検項目ではありません。",
+      "say": "4番は、変流器の二次側配線の長さを確認するという記述でした。変流器は、回路から漏れる電流を検知する部分です。二次側は、変流器から受信機へ信号を送る側です。この機器点検の対象には接続や断線が含まれますが、配線の長さは含まれません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。端子の接続不良は信号を受信機に伝えられない原因になるので点検する。",
+      "say": "1番の、端子と配線がしっかりつながっているかは、信号を送るために必要な点検です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。分割型はねじの緩みで接合部に隙間ができることがあるため点検する。",
+      "say": "2番は、分割型の変流器のねじに緩みがないかです。分割型は開閉できる形なので、つなぎ目がしっかり閉じているか確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。二次側が断線すると漏電信号を伝達できないので、断線の有無は点検対象です。",
+      "say": "3番の二次側配線の断線は、変流器から信号が届かなくなる原因なので、点検します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "機器点検では、変流器の状態と信号を伝える配線の状態を確認します。",
+      "say": "変流器の機器点検では、ねじ、端子の接続、断線など、検知や信号伝達に関わる状態を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "分割型の変流器は、ねじのゆるみがないかどうかを点検する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,8 +182,8 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "変流器の二次側配線が規定の長さであるかどうかを点検する。",
-      "error_span": "変流器の二次側配線が規定の長さであるかどうかを点検する。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s9"
     }
   ],
@@ -192,6 +192,42 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "変流器の機器点検",
+      "rows": [
+        [
+          "二次側配線の長さ",
+          "この点検の対象外"
+        ],
+        [
+          "端子と配線",
+          "接続を確認"
+        ],
+        [
+          "分割型のねじ",
+          "緩みを確認"
+        ],
+        [
+          "二次側配線",
+          "断線を確認"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

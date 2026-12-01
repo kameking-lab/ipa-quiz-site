@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄アは500平方メートル、空欄イは300平方メートルです。",
+      "say": "正解は4番。全体の延べ面積は500平方メートル以上、飲食店部分は300平方メートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "全体の延べ面積500平方メートル以上かつ飲食店部分300平方メートル以上が設問の組合せです。",
+      "say": "4番は、建物全体が500平方メートル以上、飲食店部分が300平方メートル以上という組合せです。延べ面積は、各階の床面積を足したものです。それとは別に、飲食店として使う部分だけを合計します。この2つの面積条件を満たすか確認します。実際の設置義務には、問題文にある建物の材料の条件も関わります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "延べ面積と飲食店部分の床面積を別々に確認します。",
+      "say": "漏電火災警報器の設置条件は、建物全体の面積と飲食店だけの面積を別々に確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "300 150",
-      "error_span": "300 150",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -158,7 +158,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "300 200",
-      "error_span": "300 200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "500 250",
-      "error_span": "500 250",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "500 300",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -199,6 +199,30 @@
       "literal": "m²",
       "meaning": "数値に付く単位",
       "reading": "平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "漏電火災警報器の面積条件",
+      "rows": [
+        [
+          "建物全体の延べ面積",
+          "500 m²以上"
+        ],
+        [
+          "飲食店部分の床面積の合計",
+          "300 m²以上"
+        ],
+        [
+          "設置義務",
+          "建物の材料の条件も確認"
+        ]
+      ]
     }
   ]
 }
