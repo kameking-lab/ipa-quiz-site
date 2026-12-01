@@ -1,0 +1,249 @@
+{
+  "question_id": "juishi-77-hissu-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-140.pdf",
+    "answer_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-146.pdf",
+    "paper_page": 13
+  },
+  "original": {
+    "prompt": "食道腺細胞を有するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "豚回虫（Ascaris suum）"
+      },
+      {
+        "label_official": "2",
+        "text": "指状糸状虫（Setaria digitata）"
+      },
+      {
+        "label_official": "3",
+        "text": "犬鞭虫（Trichuris vulpis）"
+      },
+      {
+        "label_official": "4",
+        "text": "馬蟯虫（Oxyuris equi）"
+      },
+      {
+        "label_official": "5",
+        "text": "乳頭糞線虫（Strongyloides papillosus）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食道腺細胞を有するのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。線虫の食道構造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食道腺細胞を有するのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。豚回虫、アスカリス スウム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。指状糸状虫、セタリア ディギタータ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。犬鞭虫、トリクリス ヴルピス。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。馬蟯虫、オキシウリス エクイ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。乳頭糞線虫、ストロンギロイデス パピロースス。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食道腺細胞を有するのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。犬鞭虫、トリクリス ヴルピスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "鞭虫類は食道の周囲に食道腺細胞、スティコサイト、が一列に並んだスティコソームを持ちます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。豚回虫の食道は筋性で、食道腺細胞の列、スティコソーム、は持ちません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。馬蟯虫の食道には後部に球部があるが、食道腺細胞は持ちません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "鞭虫では、食道に沿って腺細胞が並びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "豚回虫（Ascaris suum）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "指状糸状虫（Setaria digitata）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "犬鞭虫（Trichuris vulpis）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "馬蟯虫（Oxyuris equi）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "乳頭糞線虫（Strongyloides papillosus）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ascaris suum",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "アスカリス スウム"
+    },
+    {
+      "literal": "Setaria digitata",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "セタリア ディギタータ"
+    },
+    {
+      "literal": "Trichuris vulpis",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "トリクリス ヴルピス"
+    },
+    {
+      "literal": "Oxyuris equi",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "オキシウリス エクイ"
+    },
+    {
+      "literal": "Strongyloides papillosus",
+      "meaning": "略号・単位・学名・式の読み",
+      "reading": "ストロンギロイデス パピロースス"
+    }
+  ]
+}
