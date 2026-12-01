@@ -38,7 +38,7 @@
       "id": "title-1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。鋳鉄品の寸法検査の特性。",
+      "say": "問17。鋳鉄品の寸法検査。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -128,7 +128,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "CEメータは熱分析で溶湯の性状を調べる装置です。製品寸法を測る器具ではありません。",
+      "say": "シーイーメータは、溶けた金属が冷えて固まるときの温度変化から、成分に関わる指標を推定する装置です。鋳鉄品の厚さや外径は測りません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "外径や厚さなどの寸法を測る器具です。",
+      "say": "ノギスは、測る物を先端で挟み、目盛りで厚さや外径を読む器具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -160,7 +160,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "定盤を基準とした高さや位置の比較に用いられます。",
+      "say": "トースカンは、平らな台を基準にして、品物の高さや位置を比べるのに使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -176,7 +176,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "厚さや外径などを精密に測る器具です。",
+      "say": "マイクロメータは、ねじで測る面を少しずつ動かし、厚さや外径を細かく測る器具です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -184,7 +184,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "厚さや外径などを精密に測る器具です。",
+      "say": "シーイーメータは溶けた金属を調べる装置で、寸法検査には使いません。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -237,20 +237,37 @@
   ],
   "visuals": [
     {
-      "after_segment": "reason-9",
-      "kind": "term_list",
-      "title": "鋳鉄品の寸法検査の特性",
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16",
+        "reason-17"
+      ],
+      "kind": "compare",
+      "title": "測定器具と測る対象",
       "rows": [
         [
-          "定盤",
-          "寸法や高さを測る基準となる平らな台"
+          "CEメータ",
+          "溶けた金属の成分に関わる指標"
         ],
         [
-          "溶湯",
-          "加熱で溶けた金属"
+          "ノギス",
+          "外径・厚さなど"
+        ],
+        [
+          "トースカン",
+          "基準面からの高さ・位置"
+        ],
+        [
+          "マイクロメータ",
+          "外径や厚さの精密測定"
         ]
       ],
-      "caption": "判断に使う用語"
+      "caption": "器具の名前と、測る対象を対応させる"
     }
   ]
 }
