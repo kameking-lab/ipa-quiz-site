@@ -1,0 +1,156 @@
+{
+  "question_id": "building-cleaning3-2022-annual-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2022/11/3%E7%B4%9A%E5%AD%A6%E7%A7%91%E6%9C%AC%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C%E3%81%A8%E6%AD%A3%E8%A7%A3_HP%E5%85%AC%E9%96%8B%E7%94%A8.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "しみは、局所的に不調和・不快感をもたらす汚れである。\nこの記述は正しいか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "正",
+    "official_question_label": "A群 19"
+  },
+  "ask": {
+    "text": "しみの見た目について、記述は正しいですか。正か誤かで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。しみの見た目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "しみは、局所的に不調和・不快感をもたらす汚れである。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しいなら、せい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤りなら、ご。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "しみの見た目について、記述は正しいですか。正か誤かで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解はせい。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、しみは一部分の見た目を悪くする汚れと述べていました。例えば床の一部にコーヒーが染み込むと、その箇所だけ色が変わります。このように一部分の外観を変える汚れがしみです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "しみは表面の一部に付き、または染み込んで、色などが周りと異なって見える汚れです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "しみは、局所的に不調和・不快感をもたらす汚れである。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "しみは、局所的に不調和・不快感をもたらす汚れである。\nこの記述は正しいか。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "せい"
+    },
+    {
+      "literal": "誤",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ご"
+    }
+  ]
+}
