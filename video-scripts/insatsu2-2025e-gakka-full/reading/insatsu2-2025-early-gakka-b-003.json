@@ -1,0 +1,197 @@
+{
+  "question_id": "insatsu2-2025-early-gakka-b-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B55-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B55-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "印刷機の仕組みに関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "湿し水装置がある印刷機でも、湿し水装置を用いないことで、水なし印刷が可能である。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "BB型のオフセット輪転印刷機には、独立した圧胴がない。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "ロール紙をカットして、供給する装置を用いるオフセット枚葉印刷機は、オフセット輪転印刷機と同等の印刷速度を実現できる。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "キーレス印刷機には、インキつぼキーがなく、刷版上の網点の大きさで刷り上がりをコントロールする。"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "印刷機の仕組みについて、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。印刷機の仕組み。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "印刷機の仕組みに関する記述として、適切でないものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。湿し水装置がある印刷機でも、湿し水装置を用いないことで、水なし印刷が可能である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。ビービー型のオフセット輪転印刷機には、独立した圧胴がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。ロール紙をカットして、供給する装置を用いるオフセット枚葉印刷機は、オフセット輪転印刷機と同等の印刷速度を実現できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。キーレス印刷機には、インキつぼキーがなく、刷版上の網点の大きさで刷り上がりをコントロールする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "印刷機の仕組みについて、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はは。枚葉機で輪転機と同等の印刷速度を実現できるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ロール紙から切り出しても、印刷部は枚葉機です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "い。水なし版と対応するインキを使う場合、湿し水装置を使わずに印刷できます。装置が備わっていること自体は妨げになりません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。ビービー型は両側のブランケット胴が互いに圧胴の役割を担います。このため、独立した圧胴を持ちません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "に。キーレス方式はインキつぼキーを用いない方式です。設問はキーの有無と刷版上の網点による制御を説明しています。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "給紙方法を変えるだけで輪転機と同等の速度になるとはいえません。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "湿し水装置がある印刷機でも、湿し水装置を用いないことで、水なし印刷が可能である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "BB型のオフセット輪転印刷機には、独立した圧胴がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "ロール紙をカットして、供給する装置を用いるオフセット枚葉印刷機は、オフセット輪転印刷機と同等の印刷速度を実現できる。",
+      "error_span": "ロール紙をカットして、供給する装置を用いるオフセット枚葉印刷機は、オフセット輪転印刷機と同等の印刷速度を実現できる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "キーレス印刷機には、インキつぼキーがなく、刷版上の網点の大きさで刷り上がりをコントロールする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BB",
+      "meaning": "英字または略記",
+      "reading": "ビービー"
+    }
+  ]
+}
