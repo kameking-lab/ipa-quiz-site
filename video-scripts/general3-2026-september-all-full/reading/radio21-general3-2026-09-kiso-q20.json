@@ -168,7 +168,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述アの正解は2番。誤っているです。",
+      "say": "記述アは2番。位相差はパイ割る4ラジアンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述イの正解は1番。正しいです。",
+      "say": "記述イは1番。大きさは5ルート2オームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "記述ウの正解は2番。誤っているです。",
+      "say": "記述ウは2番。位相差はパイ割る2ラジアンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述エの正解は1番。正しいです。",
+      "say": "記述エは1番。電源電圧は電流より進みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "記述オの正解は1番。正しいです。",
+      "say": "記述オは1番。抵抗とコイルの電圧の大きさは等しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。正答2の誤り。アールイコールエックスエルイコール5オームの直列回路で電源電圧と電流の位相差はエーアールシータンジェント、かっこ開く、エックスエル割るアール、かっこ閉じる、イコールパイ割る4であり、パイ割る2ではありません。",
+      "say": "電源電圧と電流の位相差をパイ割る2としています。抵抗とコイルの流れにくさはいずれも5オームです。これらが直角の方向に同じ大きさで効くので、電源電圧の角度は45度、パイ割る4です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,7 +234,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イ。正答1の正しい。合成インピーダンスの大きさはルート、かっこ開く、アールの二乗プラスエックスエルの二乗、かっこ閉じる、イコールルート、かっこ開く、25プラス25、かっこ閉じる、イコール5ルート2オーム。",
+      "say": "合成が5ルート2オームという記述です。抵抗とコイルの作用は直角なので、5の2乗を2つ足して平方根を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウ。正答2の誤り。コイル電圧ブイエルは電流よりパイ割る2進むので、両者の位相差はパイではありません。",
+      "say": "コイルの電圧と電流の差をパイとしています。理想コイルの電圧は電流に対して4分の1周期進むので、パイ割る2です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,7 +256,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エ。正答1の正しい。誘導性リアクタンスを持つ直列回路では電源電圧ブイが回路電流より進む。",
+      "say": "電源電圧は電流より進みます。抵抗の電圧は電流と同じ向きで、コイルの電圧は先に進んでおり、足しても電圧は進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "reason-22",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "オ。正答1の正しい。直列電流が共通でアールイコールエックスエルなので、絶対値、ブイアール、絶対値終わりイコールアイアールと絶対値、ブイエル、絶対値終わりイコールアイエックスエルは等しい。",
+      "say": "抵抗とコイルの電圧の大きさは等しいです。同じ電流が直列の両方に流れ、電流に掛ける値も両方とも5オームです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -278,7 +278,7 @@
       "id": "summary-23",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "直列電流が共通でアールイコールエックスエルなので、絶対値、ブイアール、絶対値終わりイコールアイアールと絶対値、ブイエル、絶対値終わりイコールアイエックスエルは等しい。",
+      "say": "抵抗とコイルの大きさは同じでも、電圧の向きは違います。直角な2つを合わせると、45度進む電源電圧になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -411,6 +411,44 @@
       "literal": "|",
       "meaning": "絶対値",
       "reading": "絶対値、ブイエル、絶対値終わり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-18",
+        "reason-19",
+        "reason-20",
+        "reason-21",
+        "reason-22"
+      ],
+      "kind": "calc",
+      "title": "直列 RL の大きさと位相",
+      "rows": [
+        [
+          "合成インピーダンス",
+          "√(5² + 5²) = 5√2 Ω"
+        ],
+        [
+          "電源電圧の進み",
+          "角度は45° = π/4 rad"
+        ],
+        [
+          "コイル電圧の進み",
+          "90° = π/2 rad"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "抵抗 R",
+          "5 Ω"
+        ],
+        [
+          "誘導リアクタンス Xₗ",
+          "5 Ω"
+        ]
+      ]
     }
   ]
 }

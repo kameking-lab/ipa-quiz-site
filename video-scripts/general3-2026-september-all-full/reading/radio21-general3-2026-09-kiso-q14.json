@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、容量。空欄ビー、誘導です。",
+      "say": "正解は1番。ハートレー発振にするには、エックスエーが容量性、エックスビーが誘導性です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハートレー回路は二つのインダクタンスの分割で帰還する。図の固定エルとエックスビーを誘導、エックスエーを容量とします。",
+      "say": "容量、誘導です。ハートレー発振回路は、コイルを2つに分け、その途中から信号の一部を戻して振動を続けます。すでにコイルエルがあるので、それと組になるビーも誘導性です。残りのエーには、共振に必要なコンデンサの容量性が要ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エックスビーまで容量にすると図の固定エルと誘導分割を作れず、ハートレーの構成を失う。",
+      "say": "容量、容量です。ビーをコンデンサにすると、固定のコイルと組になる2つ目のコイルがなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エックス添字エーを誘導性、エックス添字ビーを容量性にすると、ベースからエミッタ間のエックス添字ビーとコレクタからエミッタ間の固定エルが異種のリアクタンスになる。求めるハートレー形ではこの両区間を誘導性とし、ベースからコレクタ間のエックス添字エーを容量性にする必要がある。",
+      "say": "誘導、容量です。コイルを入れるのは、固定のエルと同じ分割側にあるビーです。エーとビーの働きが逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エックスエーとエックスビーが両方誘導なら共振に必要な容量が図からなくなる。",
+      "say": "誘導、誘導です。両方をコイルにすると、共振に必要なコンデンサがなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "図の固定エルとエックスビーを誘導、エックスエーを容量とします。",
+      "say": "ハートレーでは、帰還の分割がコイル2つです。共振の相手として、コンデンサも1つ入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "誘導 ／ 容量",
       "error_span": "誘導 ／ 容量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -325,6 +325,23 @@
       "literal": "–",
       "meaning": "演算・比較または範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "ハートレー発振回路の役割",
+      "rows": [
+        [
+          "固定 L と Xʙ",
+          "コイルを2つに分けて帰還"
+        ],
+        [
+          "Xₐ",
+          "コンデンサで共振"
+        ]
+      ]
     }
   ]
 }

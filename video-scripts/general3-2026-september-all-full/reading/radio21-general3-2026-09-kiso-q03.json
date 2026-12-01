@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。108マイクロクーロンです。",
+      "say": "正解は3番。9マイクロファラド側の電荷は108マイクロクーロンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "キューイコールシーブイを用い、共通電圧12ボルトに9マイクロファラドを掛けると108ミューシーとなります。",
+      "say": "108マイクロクーロンです。並列の2つの部品は、3マイクロファラドと9マイクロファラドで、3のほうに36マイクロクーロンがたまっています。電荷を容量で割ると電圧なので、36割る3で12ボルトです。並列なら電圧が同じです。9に12を掛け、108になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、並列接続では両コンデンサの電圧が等しく、容量比3、9に合わせて電荷も1、3となります。54ミューシーはその比を満たさない。",
+      "say": "54マイクロクーロンだと36の1.5倍です。容量は3倍なので電荷も3倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、3マイクロファラド側の電圧は36割る3イコール12ボルトであり、9マイクロファラド側では9かける12イコール108ミューシー。86ミューシーでは同じ電圧にならない。",
+      "say": "86マイクロクーロンです。容量9で割っても、共通の12ボルトにはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、120割る9ボルトは3マイクロファラド側の36割る3イコール12ボルトと一致せず、並列接続の条件に反する。",
+      "say": "120マイクロクーロンです。9で割ると12ボルトより高くなり、並列の条件と合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "キューイコールシーブイを用い、共通電圧12ボルトに9マイクロファラドを掛けると108ミューシーとなります。",
+      "say": "並列では電圧が同じなので、容量が3倍になると、蓄える電荷も3倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "54〔μC〕",
       "error_span": "54〔μC〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "86〔μC〕",
       "error_span": "86〔μC〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -323,6 +323,34 @@
       "literal": "×",
       "meaning": "演算・比較または範囲",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "並列コンデンサの電荷",
+      "rows": [
+        [
+          "共通の電圧",
+          "36 ÷ 3 = 12 V"
+        ],
+        [
+          "9 μF 側の電荷",
+          "9 × 12 = 108 μC"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "静電容量",
+          "3 μF と9 μF"
+        ],
+        [
+          "3 μF の電荷",
+          "36 μC"
+        ]
+      ]
     }
   ]
 }

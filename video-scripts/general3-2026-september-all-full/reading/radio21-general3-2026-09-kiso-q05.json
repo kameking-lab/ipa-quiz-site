@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。60オームです。",
+      "say": "正解は3番。端子エービーから見た抵抗は60オームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右端から見て各節点の下向き経路2アールと右向き経路2アールが並列でアールとなります。入口の直列アールを加えて2アールイコール60オーム。",
+      "say": "60オームです。抵抗アールは30オームです。右端から見ると、下へ行く枝と右へ行く枝が、どちらも2アールです。同じ60オームが並列なら、電流の道が2本あるので半分の30オームです。左へ1つ戻って同じ計算をし、入口の抵抗30オームを直列で足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、右端から縮約すると、途中の並列部にも抵抗が残り、入口の直列アールだけにはならない。",
+      "say": "30オームは入口の抵抗だけです。奥の回路を縮めると、さらに30オームが残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、右側の枝はアールプラスアールイコール2アール、縦枝も2アールなので並列結果はアール。これを左側でも同様に縮約し、入口のアールを足すと2アールイコール60オーム。",
+      "say": "40オームです。同じ60オームが2本並列の部分の合成は30オームです。入口の30オームと足せば60です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、3アールイコール90オームは並列の枝を直列として扱った値であり、節点ごとの2アールと2アールの並列合成を反映しない。",
+      "say": "90オームです。横の抵抗だけを直列に足すとこの値になります。途中で電流が縦の枝にも分かれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "入口の直列アールを加えて2アールイコール60オーム。",
+      "say": "はしごのような回路は、端子から遠い側を先に合成します。同じ並列の形が繰り返し現れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "40〔Ω〕",
       "error_span": "40〔Ω〕",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -293,6 +293,38 @@
       "literal": "+",
       "meaning": "演算・比較または範囲",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "はしご形回路の合成抵抗",
+      "rows": [
+        [
+          "右端の並列",
+          "60 Ω ∥ 60 Ω = 30 Ω"
+        ],
+        [
+          "1つ左も同じ",
+          "60 Ω ∥ 60 Ω = 30 Ω"
+        ],
+        [
+          "入口の抵抗を直列に足す",
+          "30 + 30 = 60 Ω"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "抵抗 R",
+          "30 Ω"
+        ],
+        [
+          "各下向きの抵抗",
+          "2R"
+        ]
+      ]
     }
   ]
 }
