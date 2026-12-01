@@ -177,7 +177,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。エーは12分の5、ビーは4分の1、シーは3分の1です。",
+      "say": "正解は五番。定常確率はエーが十二分の五、ビーが四分の一、シーが三分の一です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "定常状態では、各状態へ移る確率を元の状態すべてについて足した値が、移る前のその状態の確率と等しくなります。",
+      "say": "五番のエー、ビー、シーの確率を求めます。定常とは、移り変わりを続けても、全体に占める割合が変わらない状態です。どこからどこへ移るかの確率に、移る前の状態の割合を掛けて足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "ビーには外から確率0.2で流入し、自分に0.4で残るので四分の一です。",
+      "say": "ビーへ来る確率は、エーとシーからがどちらも〇点二、ビーからは〇点四です。エーとシーを合わせた割合は、一からビーを引いた値です。よってビーは、〇点二にビーの〇点二倍を足した値です。ビーの〇点八倍が〇点二になるので、四分の一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -210,7 +210,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "同様にシーは三分の一です。",
+      "say": "シーへ来る確率は、エーとビーから〇点三、シーから〇点四です。同じように、シーは〇点三にシーの〇点一倍を足した値です。〇点三を〇点九で割って三分の一。最後に一からビーとシーの分を引くと、エーは十二分の五です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "合計が一なので、エーは十二分の五になります。",
+      "say": "状態ごとの割合が落ち着いたら、次の回にその状態へ来る割合は、前と同じになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,8 +233,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "エー：1/4、ビー：5/16、シー：7/16",
-      "error_span": "エー：1/4、ビー：5/16、シー：7/16",
+      "judgement_span": "ビー：5/16",
+      "error_span": "ビー：5/16",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -369,6 +369,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "定常確率を順番に求める",
+      "caption": "行先ごとに来る割合を足す",
+      "pinned_numbers": [
+        "状態はA、B、C",
+        "確率の合計は1",
+        "Bへは0.2、0.4、0.2",
+        "Cへは0.3、0.3、0.4"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "B",
+          "0.2(1 − P_B) ＋ 0.4P_B ＝ P_B → P_B ＝ 1/4"
+        ],
+        [
+          "C",
+          "0.3(1 − P_C) ＋ 0.4P_C ＝ P_C → P_C ＝ 1/3"
+        ],
+        [
+          "A",
+          "1 − 1/4 − 1/3 ＝ 5/12"
+        ]
+      ]
     }
   ]
 }

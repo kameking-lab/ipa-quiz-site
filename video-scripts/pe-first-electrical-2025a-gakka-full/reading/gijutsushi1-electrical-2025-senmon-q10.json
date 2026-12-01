@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。空欄アは極大、空欄イは分母がアール、分子がブイの分数です。",
+      "say": "正解は二番。直列共振で電流は最大になり、その値はブイをアールで割った値です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "共振ではコイルとコンデンサのリアクタンスが打ち消し合い、インピーダンスの大きさが抵抗アールまで下がります。",
+      "say": "二番は、電流が極大になり、実効値がブイ割るアールという答えでした。コイルとコンデンサには、交流に特有の電流の通りにくさがあります。周波数を変えると二つの値が変わり、同じ大きさで打ち消し合う点があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "同じ電圧に対して電流はそこで極大になります。",
+      "say": "その共振点では、回路の電流を妨げる大きさが、残った抵抗アールまで小さくなります。同じ電圧ではそこで電流が最も大きく、実効値はブイをアールで割った値です。一番の無限大にはならず、抵抗が電流を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "抵抗があるので無限大にはなりません。",
+      "say": "直列共振では、コイルとコンデンサの影響が消し合い、電流を制限するのは抵抗です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,10 +217,10 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ア：極大、イ：無限大",
-      "error_span": "ア：極大、イ：無限大",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "judgement_span": "無限大",
+      "error_span": "無限大",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "②",
@@ -313,6 +313,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "直列回路が共振するとき",
+      "caption": "抵抗が残るので電流は有限",
+      "rows": [
+        [
+          "コイルとコンデンサ",
+          "交流への影響が相殺"
+        ],
+        [
+          "回路全体の通りにくさ",
+          "最小でR"
+        ],
+        [
+          "共振時の電流",
+          "最大でV/R"
+        ]
+      ]
     }
   ]
 }

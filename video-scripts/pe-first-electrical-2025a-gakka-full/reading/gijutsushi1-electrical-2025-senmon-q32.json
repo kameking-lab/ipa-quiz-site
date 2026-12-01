@@ -197,7 +197,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。空欄アは電子、空欄イは多数キャリア、空欄ウは正孔、空欄エは少数キャリア、空欄オは積です。",
+      "say": "正解は一番。エヌ型では電子が多数、正孔が少数で、濃度の積が一定です。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "エヌ型は電子が多く、ピー型は正孔が多くなります。",
+      "say": "一番では、エヌ型で電子が多く、ピー型で正孔が多くなります。正孔は、電子が抜けて空いた場所が、正の電荷を持つ粒のように移動するものです。多いほうを多数キャリア、少ないほうを少数キャリアと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "同じ材料と温度の熱平衡では、電子濃度と正孔濃度を掛けた値が一定です。",
+      "say": "一番の最後は積です。同じ材料と温度で熱平衡、つまり全体の状態が時間とともに変わらないときは、電子の濃度と正孔の濃度を掛けた値が一定です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。エヌ型の多数キャリアを正孔とした点、質量作用則を和とした点が誤りです。",
+      "say": "二番は、エヌ型で正孔が多いとしました。エヌ型の多数キャリアは電子です。二番の最後の積は合っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。電子と正孔は合うが多数、少数の呼称が逆。",
+      "say": "三番は、多い電子を少数キャリア、少ない正孔を多数キャリアとしました。多い、少ないの名前が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。エヌ型で多いものは電子であり、多数、少数の位置と和も合わない。",
+      "say": "四番は、最初のアを正孔とし、最後に濃度を足す式を選びました。エヌ型で自由に動く粒子のうち多いのは電子で、濃度は足さずに掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,7 +262,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。キャリアの区分は正しいが保存するのは和ではなく積エヌピー。",
+      "say": "五番は、電子と正孔の種類と数の区分は合っています。最後を和とした所が誤りです。一方が増えると他方が減る、掛け算の関係です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -273,7 +273,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "一方が増えれば、もう一方が減る関係です。",
+      "say": "電子と正孔のどちらが多いかは半導体の型で決まり、温度が同じ熱平衡では二つの濃度を掛けた値が一定です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -293,8 +293,8 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "ア：正孔、イ：多数キャリア、ウ：電子、エ：少数キャリア、オ：積",
-      "error_span": "ア：正孔、イ：多数キャリア、ウ：電子、エ：少数キャリア、オ：積",
+      "judgement_span": "ア：正孔",
+      "error_span": "ア：正孔",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -317,8 +317,8 @@
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "ア：電子、イ：多数キャリア、ウ：正孔、エ：少数キャリア、オ：和",
-      "error_span": "ア：電子、イ：多数キャリア、ウ：正孔、エ：少数キャリア、オ：和",
+      "judgement_span": "オ：和",
+      "error_span": "オ：和",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
     }
@@ -368,6 +368,35 @@
       "literal": "np",
       "meaning": "原文の記号または技術表記",
       "reading": "エヌピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "compare",
+      "title": "n型・p型のキャリア",
+      "caption": "熱平衡では濃度の積が一定",
+      "rows": [
+        [
+          "n型",
+          "電子が多数、正孔が少数"
+        ],
+        [
+          "p型",
+          "正孔が多数、電子が少数"
+        ],
+        [
+          "同じ材料・温度",
+          "電子濃度 × 正孔濃度が一定"
+        ]
+      ]
     }
   ]
 }

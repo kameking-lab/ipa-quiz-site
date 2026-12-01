@@ -186,7 +186,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。インダクタンスは40マイクロヘンリー、抵抗は25ミリオーム、オン時間は7.5ミリ秒、オフ時間は2.5ミリ秒です。",
+      "say": "正解は二番。オン時間が七点五ミリ秒で、オフ時間が二点五ミリ秒の条件です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "インダクタの一周期の平均電圧はゼロです。",
+      "say": "二番は、スイッチのオンが七点五ミリ秒、オフが二点五ミリ秒です。条件は、電源が百ボルトで、必要な平均は七十五ボルト。コイルの電流は、毎周期で元の値に戻ります。そのためコイルにかかる電圧は、周期を通して平均するとゼロです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "負荷の平均電圧は電源の100ボルトにオン時間の割合を掛けた値です。",
+      "say": "負荷にかかる平均電圧は、電源の百ボルトに、スイッチが入っている時間の割合を掛けた値です。二番の周期は七点五と二点五を足して十ミリ秒。七点五を十で割ると〇点七五なので、百倍して七十五ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "7.5ミリ秒を周期の10ミリ秒で割れば、ちょうど0.75になります。",
+      "say": "直流をスイッチで調整するときは、オン時間をオフ時間でなく、一周期の長さで割ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -256,8 +256,8 @@
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "インダクタンス：40マイクロヘンリー、抵抗：75ミリオーム、オン時間：2.5ミリ秒、オフ時間：7.5ミリ秒",
-      "error_span": "インダクタンス：40マイクロヘンリー、抵抗：75ミリオーム、オン時間：2.5ミリ秒、オフ時間：7.5ミリ秒",
+      "judgement_span": "オン時間：2.5ミリ秒、オフ時間：7.5ミリ秒",
+      "error_span": "オン時間：2.5ミリ秒、オフ時間：7.5ミリ秒",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -328,6 +328,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "チョッパの平均電圧",
+      "caption": "オン時間をオン・オフの合計で割る",
+      "pinned_numbers": [
+        "電源 100 V",
+        "平均の目標 75 V",
+        "オン 7.5 ms",
+        "オフ 2.5 ms"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "1周期",
+          "7.5 ＋ 2.5 ＝ 10 ms"
+        ],
+        [
+          "オンの割合",
+          "7.5 ÷ 10 ＝ 0.75"
+        ],
+        [
+          "負荷の平均電圧",
+          "100 × 0.75 ＝ 75 V"
+        ]
+      ]
     }
   ]
 }

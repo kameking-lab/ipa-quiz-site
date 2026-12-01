@@ -215,7 +215,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。空欄アは無限大、空欄イは0、空欄ウは無限大、空欄エは0、空欄オはケー掛けるブイ添字アイのプラスからブイ添字アイのマイナスを引いた値です。",
+      "say": "正解は一番。理想オペアンプの利得と入力抵抗は無限大、出力抵抗はゼロです。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "理想モデルでは入力抵抗は無限大で、出力抵抗はゼロです。",
+      "say": "一番は、入力抵抗が無限大、出力抵抗がゼロという組合せでした。オペアンプは、二つの入力の電圧差を増幅する部品です。入力抵抗が無限大なら、入力から電流を取りません。出力抵抗がゼロなら、負荷電流による内部の電圧低下はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "出力は入力の差に電圧利得を掛けた値です。",
+      "say": "一番の出力の式は、入力の差に電圧利得ケーを掛けた値です。利得とは、入力を何倍にするかです。出力が有限に収まる状態で利得を無限大に近づけると、入力の差はゼロに近づきます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。ケー、アールアイ、アールオーがすべて理想条件と逆で、入力差も無限大ではない。",
+      "say": "四番は、利得と入力抵抗をゼロ、出力抵抗を無限大としました。そうでは差を増幅できず、負荷にも信号を出せません。理想値は逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,7 +258,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "線形動作で有限な出力を保ったまま利得を無限大に近づけると、入力の差はゼロに近づきます。",
+      "say": "理想オペアンプでは入力に電流が流れず、負帰還で有限な出力を保つと入力の二端子はほぼ同じ電圧になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -294,8 +294,8 @@
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "ア：0、イ：無限大、ウ：0、エ：無限大、オ：(K*R_i)/R_o*(vᵢ⁺−vᵢ⁻)",
-      "error_span": "ア：0、イ：無限大、ウ：0、エ：無限大、オ：(K*R_i)/R_o*(vᵢ⁺−vᵢ⁻)",
+      "judgement_span": "ア：0",
+      "error_span": "ア：0",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -411,6 +411,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "理想オペアンプの等価回路",
+      "caption": "有限な出力を保つと入力の差は0に近づく",
+      "rows": [
+        [
+          "入力抵抗",
+          "無限大"
+        ],
+        [
+          "出力抵抗",
+          "0"
+        ],
+        [
+          "利得K",
+          "無限大"
+        ],
+        [
+          "出力電圧",
+          "K × 入力電圧の差"
+        ]
+      ]
     }
   ]
 }

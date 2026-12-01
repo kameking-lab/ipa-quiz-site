@@ -204,7 +204,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。空欄アはピー、空欄イはエヌ、空欄ウは正孔、空欄エは負、空欄オはソースからドレインです。",
+      "say": "正解は五番。ピー型の端子とエヌ型の基板で、ドレイン側の電圧を低くすると正孔がソースからドレインへ動きます。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "エヌ型基板にピー型のソースとドレインを作ります。",
+      "say": "五番のアとイは、ソースとドレインがピー型で、土台の基板はエヌ型です。ソースとドレインは、電荷が通り道に出入りする両端です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "ゲートをソースより十分低い電位にすると、界面には正孔のチャネルができます。",
+      "say": "五番のウは正孔です。ゲートは、電圧によって通り道を開け閉めする部分です。ゲートの電位をソースより十分下げると、電子が抜けた穴に当たる正孔が集まり、正孔の通り道ができます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。構造と担体はよいがブイディーエスの符号と正孔の移動方向が逆。",
+      "say": "三番は、通る粒子を正孔とした所は合っています。ただし、ドレインがソースより高い電位で、正孔がドレインからソースへ進むとしました。この動作ではドレインのほうが低く、正孔は高い側のソースから進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。構造はよいが担体は正孔であり、ブイディーエスは負。",
+      "say": "四番は、電子が通り、ドレインの電圧がソースより高いとしました。ピー型の通り道で動くのは正孔です。ソースを基準にしたドレインの電圧は負で、正孔がソースからドレインへ動きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,7 +258,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "ドレインをソースより低い電位にすれば、正の電荷を持つ正孔はソースからドレインへ動きます。",
+      "say": "ピー型の通り道では、正の電荷として動く正孔が、高い電位のソースから低い電位のドレインへ動きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,16 +286,16 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "ア：p、イ：n、ウ：正孔、エ：正、オ：ドレインからソース",
-      "error_span": "ア：p、イ：n、ウ：正孔、エ：正、オ：ドレインからソース",
+      "judgement_span": "エ：正、オ：ドレインからソース",
+      "error_span": "エ：正、オ：ドレインからソース",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "ア：p、イ：n、ウ：電子、エ：正、オ：ソースからドレイン",
-      "error_span": "ア：p、イ：n、ウ：電子、エ：正、オ：ソースからドレイン",
+      "judgement_span": "ウ：電子、エ：正",
+      "error_span": "ウ：電子、エ：正",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -388,6 +388,33 @@
       "literal": "VDS",
       "meaning": "原文の記号または技術表記",
       "reading": "ブイディーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "pMOSの構造と電荷の移動",
+      "caption": "ドレインはソースより低い電位",
+      "rows": [
+        [
+          "構造",
+          "ソース・ドレインはp型、基板はn型"
+        ],
+        [
+          "ゲート電圧を下げる",
+          "正孔の通り道ができる"
+        ],
+        [
+          "正孔の移動",
+          "ソース → ドレイン"
+        ]
+      ]
     }
   ]
 }

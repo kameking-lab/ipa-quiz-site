@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。送電線路の受電端に電力用コンデンサを設置することは、フェランチ現象や自己励磁現象の対策に効果的である。",
+      "say": "正解は五番。受電端にコンデンサを付けると対策になる、という説明が最も不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "無負荷に近い線路の静電容量は進み電流を生み、受電端の電圧を上昇させます。",
+      "say": "五番は、受電端にコンデンサを付けると二つの電圧上昇を抑えられるという文でした。送電線は電荷をためる性質を持ちます。負荷が少ないと、その性質で生じる進み電流の影響が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "コンデンサを足すと進み電流が増えるので、対策としては逆効果です。",
+      "say": "進み電流とは、交流の電圧の波より電流の波が先に動く状態です。コンデンサを加えると、その電流はさらに増えます。抑えるには、反対の遅れの働きを持つ分路リアクトルなどを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。線路の分布静電容量と充電電流によるフェランチ現象の説明。",
+      "say": "一番は、受電側の電圧が送り側より高くなることがあるという文でした。電線の電気をためる性質から生じる、フェランチ現象の説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。ケーブルは静電容量が大きく、長距離になると充電電流の影響が増す。",
+      "say": "二番は、フェランチ現象が長いケーブルで生じやすいという文でした。ケーブルは静電容量が大きく、長くなるほど電線全体にたまる電気の影響が増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。進み電流の増磁作用が発電機電圧を押し上げる自己励磁の説明。",
+      "say": "三番は、発電機自身の磁気が強まって端子電圧が上がるという文でした。負荷がない長い線路に発電機をつなぐと、進み電流が発電機の磁気を強めます。これが自己励磁です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。同じ線路充電容量に対し小容量発電機では進み負荷の相対的影響が大きい。",
+      "say": "四番は、自己励磁は容量の小さな発電機で起こりやすいという文です。同じ線路なら、小さな発電機に対して進み電流の影響が相対的に大きくなるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "分路リアクトルを使うと進み無効電力を吸収できます。",
+      "say": "無負荷に近い長い送電線で進み電流が問題なら、コンデンサでその電流を増やす方法は逆効果です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,10 +253,39 @@
     {
       "choice_label": "⑤",
       "verdict": "correct",
-      "judgement_span": "送電線路の受電端に電力用コンデンサを設置することは、フェランチ現象や自己励磁現象の対策に効果的である。",
-      "error_span": null,
+      "judgement_span": "電力用コンデンサ",
+      "error_span": "電力用コンデンサ",
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "compare",
+      "title": "送電線で電圧が上がる2つの現象",
+      "caption": "コンデンサは進み電流を増やす",
+      "rows": [
+        [
+          "フェランチ現象",
+          "受電端の電圧が上がる"
+        ],
+        [
+          "自己励磁",
+          "発電機の端子電圧が上がる"
+        ],
+        [
+          "抑制策の例",
+          "分路リアクトルで進みの働きを打ち消す"
+        ]
+      ]
     }
   ]
 }

@@ -218,7 +218,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。空欄アはアール添字アイエヌ、空欄イはアール添字アイエヌイコールアール足す分母がアール添字アイエヌ足す2掛けるアール、分子が2掛けるアール添字アイエヌ掛けるアールの分数、空欄ウは2掛けるアールです。",
+      "say": "正解は二番。一段取り除いた先も元と同じ抵抗で、並列に来る縦の抵抗は二アール、全体の答えは二アールです。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "一段取り除いた残りも同じ無限回路です。",
+      "say": "二番のアは、一段除いた後も抵抗がアール添字インという内容です。無限に続く同じ形を一段除いても、残りは元と同じ形です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "したがって右端の直列抵抗アールに、二アールと残りの回路を並列にした値を足すと、元の抵抗になります。",
+      "say": "二番のイでは、最初の横のアールが直列です。その先の節点では、縦の二アールと残りの回路が並列につながります。アールに並列の値を足すと、元の抵抗を表せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -250,7 +250,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。並列側をアールとしている箇所が誤りです。縦抵抗は2アール。",
+      "say": "一番は、縦の抵抗をアールで計算していました。条件で縦は二アールです。並列の式には二アールを入れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -262,7 +262,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。一段除いても1.5倍にはならず、同じアールアイエヌです。",
+      "say": "三番は、一段除くと抵抗が一点五倍としました。段を除いた後も見える形は同じなので、一点五倍には変わりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -274,7 +274,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。残りは2アールアイエヌではなくアールアイエヌで、並列抵抗、結論も誤りです。",
+      "say": "四番は、残りを元の二倍とし、縦の抵抗をアールとしました。残りは元と等しく、縦の抵抗は二アールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -286,7 +286,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。並列式だけは正しいが自己相似性と正根が違います。残りアールアイエヌ、解2アール。",
+      "say": "五番は、並列部分の式は合いますが、残りを元の二倍、最後の値をアールとしました。式を整理すると二アールとマイナスのアールの二つの解が出ます。すべて正の抵抗なので、答えは二アールです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -298,7 +298,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "この等式を解くと二アールかマイナスアールとなり、正という条件から二アールが残ります。",
+      "say": "同じ形が無限に繰り返される回路では、一段除いてもその先の合成抵抗は変わりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -310,8 +310,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ア：R_in、イ：R_in=R+(R_in*R)/(R_in+R)、ウ：2*R",
-      "error_span": "ア：R_in、イ：R_in=R+(R_in*R)/(R_in+R)、ウ：2*R",
+      "judgement_span": "(R_in*R)/(R_in+R)",
+      "error_span": "(R_in*R)/(R_in+R)",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -326,8 +326,8 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "ア：1.5*R_in、イ：R_in=R+(2*R_in*R)/(R_in+2*R)、ウ：2*R",
-      "error_span": "ア：1.5*R_in、イ：R_in=R+(2*R_in*R)/(R_in+2*R)、ウ：2*R",
+      "judgement_span": "1.5*R_in",
+      "error_span": "1.5*R_in",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -416,6 +416,45 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "calc",
+      "title": "無限にはしごが続く回路",
+      "caption": "一段除いた先も同じ合成抵抗",
+      "pinned_numbers": [
+        "横の抵抗 R Ω",
+        "縦の抵抗 2R Ω",
+        "両方とも正"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "残りの抵抗",
+          "Rᵢₙ"
+        ],
+        [
+          "最初の1段の式",
+          "Rᵢₙ ＝ R ＋ 2R・Rᵢₙ/(Rᵢₙ ＋ 2R)"
+        ],
+        [
+          "整理",
+          "(Rᵢₙ − 2R)(Rᵢₙ ＋ R) ＝ 0"
+        ],
+        [
+          "正の解",
+          "Rᵢₙ ＝ 2R"
+        ]
+      ]
     }
   ]
 }

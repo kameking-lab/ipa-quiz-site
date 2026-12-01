@@ -177,7 +177,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。電圧は分母が1足すアール掛けるジー、分子がイー足すアール掛けるアイの分数、抵抗は分母が1足すアール掛けるジー、分子がアールの分数です。",
+      "say": "正解は二番。電圧はイーとアールアイの和を、抵抗はアールを、どちらも一足すアールジーで割った式です。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "端子間を開放したときの電圧をブイと置きます。",
+      "say": "二番は、開放時の電圧と等価抵抗を組にした答えです。テブナン等価回路では、複雑な回路を電圧源一つと直列抵抗一つに置き換えます。端子を何にもつながないときの電圧をブイとします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "アールで割ったブイ引くイーに、ジー掛けるブイを足すと電流源のアイになります。",
+      "say": "枝の電流は、電圧源がある枝ではブイからイーを引いてアールで割った値です。コンダクタンスは電気の通りやすさなので、別の枝はジーとブイの積です。この二つを足すと電流源のアイになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "これを解くと二番の電圧です。",
+      "say": "両辺にアールを掛け、イーを右へ移すと、ブイに掛かるのは一足すアールジーです。イー足すアールアイをこの係数で割った値が、二番の開放電圧です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。イーティーのイー項に加えアールティーも誤りです。直列和でなく並列合成を用います。",
+      "say": "四番は、抵抗を一足すアールジーをジーで割る式としました。これはアールとジーの逆数を足す直列の式です。電圧源を導線に置き換え、電流源の枝を外すと、残る二つは同じ端子間に並列でつながります。通りやすさの和の逆数が抵抗です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "電圧源を短絡し電流源を開放すると、アールとジーの逆数の並列が残ります。",
+      "say": "等価回路の電圧は端子を開いた状態で求め、等価抵抗は電源を無効にした状態で別に求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,8 +267,8 @@
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "電圧：R*(G*E+I)/(1+R*G)、抵抗：(1+R*G)/G",
-      "error_span": "電圧：R*(G*E+I)/(1+R*G)、抵抗：(1+R*G)/G",
+      "judgement_span": "抵抗：(1+R*G)/G",
+      "error_span": "(1+R*G)/G",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -364,6 +364,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "テブナン等価電圧と等価抵抗",
+      "caption": "電圧は開放、抵抗は電源を無効にして求める",
+      "pinned_numbers": [
+        "枝の抵抗 R Ω",
+        "コンダクタンス G S",
+        "電圧源 E V",
+        "電流源 I A"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "開放時の電流",
+          "(V − E)/R ＋ GV ＝ I"
+        ],
+        [
+          "等価電圧",
+          "Eₜ ＝ (E ＋ RI)/(1 ＋ RG)"
+        ],
+        [
+          "等価抵抗",
+          "Rₜ ＝ 1/(1/R ＋ G) ＝ R/(1 ＋ RG)"
+        ]
+      ]
     }
   ]
 }

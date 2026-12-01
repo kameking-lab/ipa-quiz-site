@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。内部抵抗は10オーム、起電力は90ボルトです。",
+      "say": "正解は二番。内部抵抗は十オームで、起電力は九十ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "起電力は、内部抵抗と負荷抵抗の和に電流を掛けた値です。",
+      "say": "二番の内部抵抗十オームと起電力九十ボルトを求めます。条件は、二十オームの負荷で三アンペア、八十オームの負荷で一アンペアです。内部抵抗は電源の中の電流の通りにくさで、負荷と直列にあると考えます。起電力は、その合計の抵抗に電流を掛けた値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "従って内部抵抗に20オームを足して三倍した値と、内部抵抗に80オームを足した値が等しくなります。",
+      "say": "一回目は内部抵抗に二十を足して三倍。二回目は内部抵抗に八十を足した値です。どちらも同じ起電力です。左は内部抵抗の三倍に六十を足した値なので、両方から内部抵抗と六十を引くと、内部抵抗の二倍が二十になります。内部抵抗は十オーム。八十に十を足して、起電力は九十ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "整理すると内部抵抗は10オーム、起電力は90ボルトです。",
+      "say": "一つの電源で負荷だけを取り替えたら、変わらない起電力について二本の式を立てます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,8 +211,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "内部抵抗：10オーム、起電力：80ボルト",
-      "error_span": "内部抵抗：10オーム、起電力：80ボルト",
+      "judgement_span": "80ボルト",
+      "error_span": "80ボルト",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -259,6 +259,40 @@
       "literal": "V_0",
       "meaning": "原文の式・変数・略号",
       "reading": "ブイ添字0"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "負荷を替えて電源の内部を求める",
+      "caption": "負荷が変わっても起電力は同じ",
+      "pinned_numbers": [
+        "負荷20 Ωで3 A",
+        "負荷80 Ωで1 A"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "1回目",
+          "V₀ ＝ 3(R₀ ＋ 20)"
+        ],
+        [
+          "2回目",
+          "V₀ ＝ R₀ ＋ 80"
+        ],
+        [
+          "内部抵抗",
+          "2R₀ ＝ 20 → R₀ ＝ 10 Ω"
+        ],
+        [
+          "起電力",
+          "10 ＋ 80 ＝ 90 V"
+        ]
+      ]
     }
   ]
 }

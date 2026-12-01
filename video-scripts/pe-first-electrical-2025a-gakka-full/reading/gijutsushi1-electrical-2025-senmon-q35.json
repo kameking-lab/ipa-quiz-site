@@ -146,7 +146,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。空欄アは対地電圧、空欄イは異常電圧、空欄ウは中性点です。",
+      "say": "正解は一番。接地する箇所は中性点で、対地電圧を下げ、異常電圧を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "中性点の接地は、地絡を確実に検出し、健全相の対地電圧上昇や過渡的な異常電圧を抑えるために使われます。",
+      "say": "一番は、対地電圧、異常電圧、中性点の組合せです。中性点は、三相を星形につないだときの共通の点です。接地すると、地面との電圧の基準が安定します。電線が地面とつながる地絡が起きても、ほかの相の対地電圧が上がるのを抑え、故障を見つける装置を働かせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。中性点と異常電圧はよいが、接地方式によっては一線地絡電流が増える。共通して下げる対象は対地電圧。",
+      "say": "二番は、低下させるものを、一線地絡電流としました。一線地絡電流は、一本の電線が地面へつながったときの電流です。接地の仕方で流れやすさが変わり、電流が増える方式もあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。通信雑音対策の接地とは目的が異なります。ここでは地絡保護と対地、異常電圧を扱う。",
+      "say": "五番は、通信雑音を低下させるため末端を接地するとしました。この問は雑音対策ではなく、電力の回路に起こる地絡を検出し、電圧を抑えるための接地です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "一線地絡電流の大きさは接地方式によって変わるので、どの方式にも共通して小さくなるとは言えません。",
+      "say": "中性点を接地する目的は、故障を検出しやすくし、地面を基準にした電圧が上がりすぎるのを抑えることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,8 +209,8 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "ア：一線地絡電流、イ：異常電圧、ウ：中性点",
-      "error_span": "ア：一線地絡電流、イ：異常電圧、ウ：中性点",
+      "judgement_span": "一線地絡電流",
+      "error_span": "一線地絡電流",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -233,8 +233,8 @@
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "ア：通信雑音、イ：過電流、ウ：末端",
-      "error_span": "ア：通信雑音、イ：過電流、ウ：末端",
+      "judgement_span": "通信雑音",
+      "error_span": "通信雑音",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     }
@@ -259,6 +259,32 @@
       "literal": "［ウ］",
       "meaning": "原文の記号または技術表記",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "中性点接地の目的",
+      "caption": "地絡電流が常に小さくなるわけではない",
+      "rows": [
+        [
+          "接地する場所",
+          "中性点"
+        ],
+        [
+          "地絡時の役割",
+          "保護継電器に故障を検出させる"
+        ],
+        [
+          "電圧への効果",
+          "対地電圧上昇と異常電圧を抑制"
+        ]
+      ]
     }
   ]
 }

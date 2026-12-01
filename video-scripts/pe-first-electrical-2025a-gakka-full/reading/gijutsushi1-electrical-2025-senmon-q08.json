@@ -174,7 +174,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。スイッチエスを閉じた直後のブイ添字エル括弧、0、括弧閉じの値は0ボルトであるが、その後大きくなる。",
+      "say": "正解は三番。スイッチを入れた直後にコイルの電圧がゼロという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "コイルの電流は瞬時には変化できません。",
+      "say": "三番は、コイルの電圧が最初はゼロで後から増えるという文でした。コイルは、電流が変わろうとするとそれを打ち消す向きに働きます。そのため、電流はスイッチを入れた瞬間にはゼロのままです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "スイッチを閉じた直後は電流がゼロで、抵抗の電圧降下もゼロなので、電源電圧がすべてコイルにかかります。",
+      "say": "電流がゼロなら抵抗の電圧もゼロです。電源の電圧は、最初はすべてコイルにかかります。時間がたつと電流が増え、抵抗の電圧は増加します。その分だけコイルの電圧は下がり、最後にはほぼゼロです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "その後、電流は時定数アール分のエルで増加し、コイルの電圧はゼロへ下がります。",
+      "say": "直列回路では、電流が増えるにつれて、最初にコイルにかかっていた電圧が抵抗へ移っていきます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,8 +234,8 @@
     {
       "choice_label": "③",
       "verdict": "correct",
-      "judgement_span": "スイッチSを閉じた直後のV_L(0)の値は0ボルトであるが、その後大きくなる。",
-      "error_span": null,
+      "judgement_span": "0ボルトであるが、その後大きくなる",
+      "error_span": "0ボルトであるが、その後大きくなる",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -324,6 +324,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "timeline",
+      "title": "直流でスイッチを入れたあとの変化",
+      "caption": "コイルの電圧は初めに最も高い",
+      "rows": [
+        [
+          "直後",
+          "電流0、電源の全電圧がコイルにかかる"
+        ],
+        [
+          "時間がたつ",
+          "電流が増え、コイルの電圧は下がる"
+        ],
+        [
+          "十分に時間がたつ",
+          "コイルの電圧は0"
+        ]
+      ]
     }
   ]
 }

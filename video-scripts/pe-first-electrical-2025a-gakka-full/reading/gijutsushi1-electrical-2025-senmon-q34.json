@@ -137,7 +137,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。避雷器は、高圧架空電線路からの受電電力容量が500キロワット以上の場合には必ず施設する必要があり、ビー種接地工事が施されるという記述です。",
+      "say": "正解は三番。避雷器にビー種の接地工事を施すという説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "避雷器の接地は原則としてエー種です。",
+      "say": "三番は、避雷器の接地をビー種としました。避雷器は、雷などで一時的に高い電圧が来たとき、地面へ逃がして機器を守ります。この避雷器はエー種接地です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "ビー種は高圧と低圧が混触した場合に低圧側の電位上昇を抑えるための接地で、変圧器の低圧側に関わります。",
+      "say": "ビー種接地は、変圧器の高圧側と低圧側が故障でつながったとき、低圧側の電圧が高くなりすぎないようにする接地です。避雷器の接地とは役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。断路器は無負荷で隔離するための機器で、負荷遮断には負荷開閉器、遮断器を使います。",
+      "say": "一番は、断路器では負荷の電流を遮断しないという内容です。断路器は、既に電流を切った回路を目で分かる形で切り離す場面などで使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。負荷開閉器は規定の負荷電流等を開閉する機器。短絡事故電流まで単独で遮断できるとは一般化しません。",
+      "say": "二番は、負荷開閉器は定格以内の電流を開閉するという内容です。定格は、その機器が扱える決められた範囲です。通常の負荷電流を切る用途です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。充電部を金属箱内に収めるため接近防止とコンパクト化に利点があります。",
+      "say": "四番は、キュービクルの安全性と省スペースについてでした。電気が通る部分を金属の箱に収めるため、人が触れにくく、設置場所もまとめられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。ピーエフが短絡電流の遮断、エスが通常の負荷開閉を分担する構成。",
+      "say": "五番は、電力ヒューズと負荷開閉器を組み合わせる方式でした。普段の開閉は開閉器が担い、短絡などの大きな電流はヒューズで遮断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "選択肢三は避雷器の接地の種別が不適切です。",
+      "say": "避雷器は雷などで生じる高い電圧を抑える機器で、接地はエー種です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,8 +241,8 @@
     {
       "choice_label": "③",
       "verdict": "correct",
-      "judgement_span": "避雷器は、高圧架空電線路からの受電電力容量が500キロワット以上の場合には必ず施設する必要があり、B種接地工事が施される。",
-      "error_span": null,
+      "judgement_span": "B種接地工事",
+      "error_span": "B種",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -278,6 +278,39 @@
       "literal": "S",
       "meaning": "原文の記号または技術表記",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5",
+        "reason-6"
+      ],
+      "kind": "table",
+      "title": "高圧受電設備の機器の役割",
+      "caption": "避雷器の接地はA種",
+      "rows": [
+        [
+          "避雷器",
+          "異常に高い電圧から守る"
+        ],
+        [
+          "断路器",
+          "電流を切った後の回路を切り離す"
+        ],
+        [
+          "負荷開閉器",
+          "通常の負荷電流を開閉"
+        ],
+        [
+          "電力ヒューズ",
+          "短絡電流を遮断"
+        ]
+      ]
     }
   ]
 }

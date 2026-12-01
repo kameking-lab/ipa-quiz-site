@@ -171,7 +171,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。時定数は0.5、ゲインは1です。",
+      "say": "正解は二番。閉ループの時定数は〇点五で、ゲインは一です。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "前向き伝達関数はエス分の二です。",
+      "say": "二番の時定数〇点五、ゲイン一を求めます。条件はケーが二、ジーがエスの逆数です。伝達関数は、入力から出力へ信号がどう変わるかを表します。前へ進む部分は、この二つを掛けたエス分の二です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "単位負帰還なので、それを一足すエス分の二で割ります。",
+      "say": "負帰還は、出力を入力から引いて、変化を抑える仕組みです。この回路は出力をそのまま戻すので、前向きの値を、一足す前向きの値で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "整理した伝達関数は、分母が一足す0.5掛けるエス、分子が一です。",
+      "say": "分子と分母にエスを掛けると、二をエス足す二で割る形です。さらに両方を二で割ると、分子は一、分母は一足す〇点五エス。出力の倍率を表すゲインは一、応答の速さの目安となる時定数は〇点五です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "時定数は0.5、ゲインは一となります。",
+      "say": "一次遅れの式で分母の定数を一にそろえると、エスの係数が時定数、分子がゲインです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -244,8 +244,8 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "時定数：0.5、ゲイン：2",
-      "error_span": "時定数：0.5、ゲイン：2",
+      "judgement_span": "ゲイン：2",
+      "error_span": "ゲイン：2",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -284,6 +284,42 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "負帰還回路の時定数とゲイン",
+      "caption": "分母の定数を1にそろえる",
+      "pinned_numbers": [
+        "K(s) ＝ 2",
+        "G(s) ＝ 1/s",
+        "出力をそのまま帰還"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "前向き",
+          "2/s"
+        ],
+        [
+          "閉ループ",
+          "(2/s) ÷ (1 ＋ 2/s) ＝ 2/(s ＋ 2)"
+        ],
+        [
+          "整理",
+          "1/(1 ＋ 0.5s)"
+        ],
+        [
+          "結果",
+          "時定数0.5、ゲイン1"
+        ]
+      ]
     }
   ]
 }

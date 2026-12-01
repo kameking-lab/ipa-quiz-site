@@ -198,7 +198,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。空欄アは1.76、空欄イは小さくです。",
+      "say": "正解は二番。エントロピーは約一点七六ビットで、一意に復号できる符号の平均長はそれより小さくできません。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "各確率に、その逆数の底二の対数を掛けて足すと、エントロピーは約1.76ビットです。",
+      "say": "二番の一点七六ビットは、出る記号が平均で持つ情報量です。条件は、四つの確率が〇点五、〇点二、〇点二、〇点一です。出にくい記号ほど意外なので、情報量は大きくなります。確率の逆数が二の何乗かを求めると、その記号の情報量がビットで出ます。それに出る確率を掛け、四つ分を足して約一点七六です。一意に復号できるとは、符号から元の記号列を一つに決められることです。それを保って、平均の符号をこの値より短くすることはできません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "一意に復号できる二元符号の平均符号長は、この値より小さくできません。",
+      "say": "平均で何ビット必要かを考えるときは、記号ごとの情報量を、実際に出る確率で重み付けします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,8 +256,8 @@
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "ア：1.76、イ：大きく",
-      "error_span": "ア：1.76、イ：大きく",
+      "judgement_span": "イ：大きく",
+      "error_span": "イ：大きく",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -313,6 +313,33 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "情報源のエントロピー",
+      "caption": "記号ごとの情報量を出現確率で重み付け",
+      "pinned_numbers": [
+        "確率 0.5、0.2、0.2、0.1",
+        "対数の底 2"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "記号ごとの情報量",
+          "log₂(1/p) bit"
+        ],
+        [
+          "平均する",
+          "0.5 log₂2 ＋ 0.4 log₂5 ＋ 0.1 log₂10"
+        ],
+        [
+          "下限",
+          "約1.76 bit/記号"
+        ]
+      ]
     }
   ]
 }

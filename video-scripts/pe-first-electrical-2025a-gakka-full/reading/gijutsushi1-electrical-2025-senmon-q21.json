@@ -178,7 +178,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。分母がアール添字1、分子がマイナスアール添字2の分数掛けるブイ添字アイです。",
+      "say": "正解は三番。出力は入力の符号を反対にして、アール二をアール一で割った倍率を掛けた値です。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "負帰還によって反転入力は非反転入力とほぼ同じゼロボルトになり、理想オペアンプの入力には電流が流れません。",
+      "say": "三番は、入力にアール二割るアール一を掛け、符号を反対にする式でした。非反転入力が接地され、負帰還で二つの入力の差がほぼゼロになります。そのため反転入力もゼロボルトとして扱えます。理想オペアンプの入力には電流が入らないので、アール一を通った電流はアール二を通ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。単なる分圧比ではない。負帰還による仮想接地を用いてアール1とアール2の電流を等置する。",
+      "say": "五番は、アール一を二つの抵抗の和で割る式です。単純な分圧と考えています。ここでは、入力電圧をアール一で割った電流が、そのままアール二を通ります。反転入力から出力へ電流が流れるので、出力はアール二と電流の積にマイナスを付けた値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -211,7 +211,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "アール一を通る電流がアール二にも流れるので、出力は入力にアール一分のアール二を掛け、符号を反転した値になります。",
+      "say": "反転増幅回路では、入力から流れる電流が帰還抵抗を通るので、倍率は帰還抵抗を入力抵抗で割った値になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,8 +255,8 @@
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "-R_1/(R_1+R_2)*v_i",
-      "error_span": "-R_1/(R_1+R_2)*v_i",
+      "judgement_span": "R_1/(R_1+R_2)",
+      "error_span": "R_1/(R_1+R_2)",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     }
@@ -324,6 +324,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "反転増幅回路の出力",
+      "caption": "反転入力は仮想的に0 V",
+      "pinned_numbers": [
+        "入力 vᵢ V",
+        "入力抵抗 R₁ Ω",
+        "帰還抵抗 R₂ Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "R₁の電流",
+          "vᵢ/R₁"
+        ],
+        [
+          "R₂の電流",
+          "(0 − vₒ)/R₂"
+        ],
+        [
+          "出力",
+          "vₒ ＝ −(R₂/R₁)vᵢ"
+        ]
+      ]
     }
   ]
 }

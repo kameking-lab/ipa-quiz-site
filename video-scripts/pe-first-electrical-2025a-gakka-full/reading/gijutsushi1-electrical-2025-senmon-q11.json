@@ -179,7 +179,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。空欄アは295掛ける10のマイナス12乗、空欄イは32.8掛ける10のマイナス12乗です。",
+      "say": "正解は三番。五百三十五キロヘルツでは約二百九十五ピコファラド、千六百五キロヘルツでは約三十二点八ピコファラドです。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "抵抗が十分小さいとき、キャパシタンスは、角周波数の二乗とインダクタンスの積の逆数です。",
+      "say": "三番の二つの容量を求めます。条件は、コイルが三百マイクロヘンリー、抵抗が十分小さく、周波数が五百三十五と千六百五キロヘルツです。共振とは、回路が特定の周波数で強く反応することです。必要な容量は、二パイと周波数の積を二乗し、コイルの値を掛けたものの逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "535キロヘルツを代入すると約295ピコファラドです。",
+      "say": "五百三十五キロヘルツを五十三万五千ヘルツに直します。コイルの値は〇点〇〇〇三ヘンリーです。この二つから容量を出すと、約二百九十五ピコファラドです。千六百五キロヘルツははじめの三倍なので、周波数の二乗は九倍です。容量は逆に九分の一、約三十二点八ピコファラドになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -212,7 +212,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "1605キロヘルツはその三倍の周波数なので、必要な容量は九分の一の約32.8ピコファラドです。",
+      "say": "周波数を三倍にして同調させる場合、コイルが同じなら必要な容量は九分の一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -225,8 +225,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ア：295*10^-9、イ：32.8*10^-9",
-      "error_span": "ア：295*10^-9、イ：32.8*10^-9",
+      "judgement_span": "295*10^-9",
+      "error_span": "10^-9",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -351,6 +351,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "共振する周波数と必要な容量",
+      "caption": "周波数の2乗に反比例",
+      "pinned_numbers": [
+        "L 300 µH",
+        "低い周波数 535 kHz",
+        "高い周波数 1,605 kHz"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "共振の式",
+          "C ＝ 1/[(2πf)²L]"
+        ],
+        [
+          "535 kHz",
+          "約295 × 10⁻¹² F"
+        ],
+        [
+          "1,605 kHz",
+          "295 ÷ 3² ≒ 32.8 × 10⁻¹² F"
+        ]
+      ]
     }
   ]
 }

@@ -258,7 +258,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。空欄アは括弧、分母がエス掛けるシー、分子が1の分数、括弧閉じ掛ける括弧、アイ括弧、エス、括弧閉じ引くシー掛けるイー、括弧閉じ、空欄イは分母がエス足す分母がシー掛ける括弧、アール添字1足すアール添字2、括弧閉じ、分子が1の分数、分子が分母がアール添字1足すアール添字2、分子がイーの分数の分数、空欄ウは分母がアール添字1足すアール添字2、分子がイーの分数掛ける指数関数括弧、分母がシー掛ける括弧、アール添字1足すアール添字2、括弧閉じ、分子がマイナスティーの分数、括弧閉じです。",
+      "say": "正解は五番。最初の電荷を引いた式になり、放電電流は正の値から減少します。",
       "transform_codes": [
         "label"
       ],
@@ -268,7 +268,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "最初の電荷は容量シーに電源電圧イーを掛けた値です。",
+      "say": "五番は、最初の電荷の項がマイナスで、その後の電流はゼロに近づく式です。条件は、コンデンサの容量シー、電源電圧イー、直列に入る抵抗アール一とアール二です。スイッチを開く前の電荷の大きさはシー掛けるイーです。設問の電流を正とする向きでは、最初の電荷の符号が負になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,7 +279,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "よってアの項では電流のラプラス変換からシー掛けるイーを引きます。",
+      "say": "ラプラス変換では、時間について足し合わせる積分が、エスで割る形になります。初期値も入れるため、空欄アでは、変換後の電流からシー掛けるイーを引き、エス掛けるシーで割ります。残る式を電流について解くと、抵抗の和で割ったイーを係数に持つ形です。これは時間に戻すと、抵抗の和と容量の積を時定数とする減少になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,7 +290,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "放電電流は抵抗の和で割ったイーから始まり、容量と抵抗の和を掛けた時定数でゼロに向かいます。",
+      "say": "コンデンサの放電では、最初にたまっていた電荷の符号と、電流が時間とともに減ることを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -302,16 +302,16 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ア：I(s)/(s*C)、イ：R_1+R_2+1/(s*C)、ウ：E/(R_1+R_2)*exp(-t/(C*(R_1+R_2)))",
-      "error_span": "ア：I(s)/(s*C)、イ：R_1+R_2+1/(s*C)、ウ：E/(R_1+R_2)*exp(-t/(C*(R_1+R_2)))",
+      "judgement_span": "I(s)/(s*C)",
+      "error_span": "I(s)/(s*C)",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "ア：(1/(s*C))*(I(s)+C*E)、イ：(-E/(R_1+R_2))/(s+1/(C*(R_1+R_2)))、ウ：-E/(R_1+R_2)*exp(t/(C*(R_1+R_2)))",
-      "error_span": "ア：(1/(s*C))*(I(s)+C*E)、イ：(-E/(R_1+R_2))/(s+1/(C*(R_1+R_2)))、ウ：-E/(R_1+R_2)*exp(t/(C*(R_1+R_2)))",
+      "judgement_span": "exp(t/(C*(R_1+R_2)))",
+      "error_span": "exp(t/(C*(R_1+R_2)))",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -493,6 +493,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "コンデンサの放電電流",
+      "caption": "最初の電荷を式に入れる",
+      "pinned_numbers": [
+        "初期電圧 E V",
+        "容量 C F",
+        "放電経路の抵抗 R₁ ＋ R₂ Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "初期値込みの項",
+          "(I(s) − CE)/(sC)"
+        ],
+        [
+          "時定数",
+          "τ ＝ C(R₁ ＋ R₂)"
+        ],
+        [
+          "放電電流",
+          "i(t) ＝ [E/(R₁ ＋ R₂)] exp(−t/τ)"
+        ]
+      ]
     }
   ]
 }

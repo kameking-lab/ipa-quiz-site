@@ -182,7 +182,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。空欄アは0、空欄イは分母がアールの二乗、分子が分母が4掛けるパイ掛けるイプシロン添字0、分子が1の分数掛けるキューの分数です。",
+      "say": "正解は五番。球の内側はゼロ、外側は中心からの距離の二乗に反比例します。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "ガウスの法則では、球の内側に取ったガウス面が包む電荷はゼロです。",
+      "say": "五番のアは、球面より内側なら電界がゼロという式でした。電界は、電荷が別の電荷に力を及ぼす働きです。中心からアールだけ離れた球を考えます。球面の電荷はすべてその外側なので、この内側の球が包む電荷はゼロです。どの方向も対称なので、内側の電界はゼロです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "外側では電荷キューを全部包むので、電界はガウス面の面積に反比例して、距離の二乗に反比例します。",
+      "say": "五番のイは、外側ではアールの二乗に反比例という式です。外の球は電荷キューを全部包みます。その働きが球の表面全体に広がり、表面積がアールの二乗に比例して増えるので、電界は逆にその二乗で割った値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。内外とも対数式は球対称電界に合わない。内部は0、外部は距離の逆二乗。",
+      "say": "一番は、球の内外をどちらも対数で表す式でした。内側はそもそも電荷を包まず、外側は球の表面積で決まるので、そのどちらにも対数は入りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -226,7 +226,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。内部のアール比例は一様体積帯電球の式。球面だけの帯電では内部0であり、外部も0にはなりません。",
+      "say": "三番は、内側の電界が距離に比例し、外側がゼロという式でした。内側で距離に比例するのは、表面だけでなく、球の内部まで同じ密度で電荷が詰まっている場合です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -238,7 +238,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "内部で距離に比例するのは、一様に体積帯電した球の場合です。",
+      "say": "球面に電荷があるときは、調べる距離の球が、その電荷を包むかどうかで内外を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -250,8 +250,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "ア：1/(4*π*ε_0)*Q*log(a^2/r)、イ：1/(4*π*ε_0)*Q*log(r)",
-      "error_span": "ア：1/(4*π*ε_0)*Q*log(a^2/r)、イ：1/(4*π*ε_0)*Q*log(r)",
+      "judgement_span": "log(a^2/r)",
+      "error_span": "log(a^2/r)",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -266,8 +266,8 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "ア：1/(4*π*ε_0)*(Q*r)/a^3、イ：0",
-      "error_span": "ア：1/(4*π*ε_0)*(Q*r)/a^3、イ：0",
+      "judgement_span": "(Q*r)/a^3",
+      "error_span": "(Q*r)/a^3",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -353,6 +353,38 @@
       "literal": "1/(4*π*ε_0)*Q/r^2",
       "meaning": "原文の式・変数・略号",
       "reading": "分母がアールの二乗、分子が分母が4掛けるパイ掛けるイプシロン添字0、分子が1の分数掛けるキューの分数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "球面だけに電荷がある場合",
+      "caption": "包む電荷を球の表面積で割る",
+      "pinned_numbers": [
+        "球の半径 a",
+        "中心からの距離 r",
+        "全電荷 Q",
+        "誘電率 ε₀"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "内側 r ＜ a",
+          "包む電荷0 → 電界0"
+        ],
+        [
+          "外側 r ＞ a",
+          "全電荷Qを包む"
+        ],
+        [
+          "外側の電界",
+          "Q ÷ (4πε₀r²)"
+        ]
+      ]
     }
   ]
 }

@@ -189,7 +189,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。有効電力は分母がエックス、分子がブイ添字エス掛けるブイ添字アールの分数掛けるサイン括弧、デルタ、括弧閉じ、無効電力は分母がエックス、分子がブイ添字エス掛けるブイ添字アール掛けるコサイン括弧、デルタ、括弧閉じ引くブイ添字アールの二乗の分数です。",
+      "say": "正解は四番。有効電力にはデルタの正弦が入り、無効電力の分子では受電側の電圧の二乗を引きます。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "送電端と受電端の電圧の差を線路インピーダンスで割って電流を求めます。",
+      "say": "四番は、有効電力に正弦、無効電力に余弦を使う式でした。受電側を位相の基準にして、送り側との電圧の差を線路のインピーダンスで割ると電流です。インピーダンスは交流の通りにくさで、この問の線路はリアクタンスだけです。受電側の電圧に、電流の虚数部分の符号を逆にした値を掛けると、実際に仕事をする有効電力と、行き来する無効電力が得られます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。有効電力にコサインを用いている点が誤りです。無効電力もサインではなくコサイン、二乗項はブイアールの二乗。",
+      "say": "一番は、有効電力に余弦を使っています。電圧の位相差がゼロなら、この線路では有効電力はゼロです。ゼロになる正弦が入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -221,7 +221,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。有効のコサインと無効のサインが誤りです。無効電力の符号も受電方向の定義と逆。",
+      "say": "二番は、無効電力で受電側電圧の二乗を先に書き、正弦の項を引きました。受け取る向きを正とするので、送り側と受け側の積に余弦を掛けた値から、受電側の二乗を引きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -232,7 +232,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。有効の三角関数と無効の二乗項が違います。受電端ではブイアールの二乗を用います。",
+      "say": "三番は、無効電力の二乗の項に送電側の電圧を使いました。求める場所は受電端です。そこでの電圧を電流に掛けるため、二乗の項も受電端の電圧です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,7 +243,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "受電端電圧にその電流の複素共役を掛けると、実部は位相差の正弦を含み、虚部には受電端電圧の二乗を引く項が現れます。",
+      "say": "受電端の無効電力を求めるとき、二乗するのは、その場所の電圧です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,8 +255,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "有効電力：(V_s*V_r)/X*cos(δ)、無効電力：(V_s*V_r*sin(δ)-V_s^2)/X",
-      "error_span": "有効電力：(V_s*V_r)/X*cos(δ)、無効電力：(V_s*V_r*sin(δ)-V_s^2)/X",
+      "judgement_span": "cos(δ)",
+      "error_span": "cos(δ)",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -271,8 +271,8 @@
     {
       "choice_label": "③",
       "verdict": "incorrect",
-      "judgement_span": "有効電力：(V_s*V_r)/X*cos(δ)、無効電力：(V_s^2-V_s*V_r*sin(δ))/X",
-      "error_span": "有効電力：(V_s*V_r)/X*cos(δ)、無効電力：(V_s^2-V_s*V_r*sin(δ))/X",
+      "judgement_span": "V_s^2",
+      "error_span": "V_s^2",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -386,6 +386,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "受電端の有効電力と無効電力",
+      "caption": "求める位置は受電端",
+      "pinned_numbers": [
+        "送電端 Vₛ",
+        "受電端 Vᵣ",
+        "線路リアクタンス X",
+        "位相差 δ rad"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "受電端の電力",
+          "Vᵣ × 電流の複素共役"
+        ],
+        [
+          "有効電力",
+          "VₛVᵣ sin δ / X"
+        ],
+        [
+          "無効電力",
+          "(VₛVᵣ cos δ − Vᵣ²) / X"
+        ]
+      ]
     }
   ]
 }

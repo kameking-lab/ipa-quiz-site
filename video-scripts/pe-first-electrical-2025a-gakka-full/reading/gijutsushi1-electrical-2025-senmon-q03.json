@@ -190,7 +190,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。キュー添字ビーイコール分母が4、分子がマイナスキュー添字エーの分数、キュー添字シーイコールキュー添字エーです。",
+      "say": "正解は一番。シーはエーと同じ電荷で、ビーはエーのマイナス四分の一です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "中央のビーでは両端までの距離が等しいので、両端の電荷は同じです。",
+      "say": "一番は、両端のエーとシーが同じ電荷という式です。点電荷は、電気が一点に集まっていると考えたものです。ビーは左右の端から等距離です。ビーにかかる左右の力が消し合うには、両端の電荷が同じになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "端のエーから見れば、シーまでの距離はビーまでの二倍です。",
+      "say": "一番のもう一つは、ビーがエーのマイナス四分の一という式です。エーからビーまでは一間隔、シーまでは二間隔です。クーロンの法則では、距離が二倍なら同じ電荷でも力は四分の一です。近いビーの電荷を遠いシーの四分の一にすると、力が同じ大きさになります。符号を反対にして力の向きも逆にすれば、つり合います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "クーロン力は距離の二乗に反比例するので、ビーの電荷がシーのマイナス四分の一なら、逆向きの二つの力が釣り合います。",
+      "say": "電荷同士の力は距離の二乗で弱まるので、距離と電荷の符号を一緒に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,8 +242,8 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "q_B=-q_A/3、q_C=q_A",
-      "error_span": "q_B=-q_A/3、q_C=q_A",
+      "judgement_span": "-q_A/3",
+      "error_span": "-q_A/3",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -350,6 +350,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "3つの点電荷の力をつり合わせる",
+      "caption": "距離が2倍なら同じ電荷の力は1/4",
+      "pinned_numbers": [
+        "A・B・Cは等間隔",
+        "ABとBCは1間隔",
+        "ACは2間隔"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "中央Bのつり合い",
+          "q_C ＝ q_A"
+        ],
+        [
+          "端Aからの距離の比較",
+          "ACはABの2倍"
+        ],
+        [
+          "端Aで引力と斥力をつり合わせる",
+          "q_B ＝ −q_A/4"
+        ]
+      ]
     }
   ]
 }
