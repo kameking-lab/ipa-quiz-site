@@ -84,7 +84,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。ディーピーアイは印刷の点の密度、ピーピーアイは画像の画素の密度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -95,7 +95,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "記述はまるです。ディーピーアイは1インチ当たりのドット数、ピーピーアイは1インチ当たりの画素数です。印刷の点の密度と画像データの画素密度を区別して理解します。",
+      "say": "「ディーピーアイは印刷、ピーピーアイは画像データの解像度」という記述でした。印刷の点は紙に付く細かな点です。画素は画像を作る色の四角です。それぞれ一インチ当たりに何個並ぶかを表していて、数えるものが違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -105,7 +105,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この記述の判定はまるです。",
+      "say": "ディーピーアイでは紙の点を、ピーピーアイでは画像の画素を一インチ当たりで数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "解像度の単位において、dpiは紙上に印刷された解像度、ppiはデータ上の解像度を表す。",
+      "judgement_span": "dpiは紙上に印刷された解像度、ppiはデータ上の解像度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-7"
@@ -140,6 +140,24 @@
       "literal": "ppi",
       "meaning": "単位・略号・用語の読み",
       "reading": "ピーピーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "印刷と画像の解像度の単位",
+      "rows": [
+        [
+          "dpi",
+          "紙に印刷される点の数"
+        ],
+        [
+          "ppi",
+          "画像を表示・印刷する際の画素数"
+        ]
+      ],
+      "caption": "どちらも1インチ当たりの密度"
     }
   ]
 }
