@@ -1,0 +1,250 @@
+{
+  "question_id": "gas-hei-2026-basic-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R8.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R8.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json"
+  },
+  "original": {
+    "prompt": "LPガス0.5 kgを燃焼させて、質量200 kgの水を温めたところ40 ℃になった。加熱前の水温（℃）として、最も近い値はどれか。ただし、LPガスの発熱量を50400 kJ/kg、水の比熱を4.2 kJ/(kg・℃)とし、燃焼により発生した熱はすべて水の温度上昇に使われるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10"
+      },
+      {
+        "label_official": "2",
+        "text": "15"
+      },
+      {
+        "label_official": "3",
+        "text": "20"
+      },
+      {
+        "label_official": "4",
+        "text": "25"
+      },
+      {
+        "label_official": "5",
+        "text": "30"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "加熱前の水温として、最も近い値を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問9。燃焼による水の加熱。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エルピーガス0.5キログラムを燃焼させて、質量200キログラムの水を温めたところ40度になった。加熱前の水温、度、として、最も近い値はどれか。ただし、エルピーガスの発熱量を50400キロジュール割るキログラム、水の比熱を4.2キロジュール割るかっこ、キログラム、度、かっこ閉じとし、燃焼により発生した熱はすべて水の温度上昇に使われるものとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。25度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加熱前の水温として、最も近い値を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、1番。10度です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "40マイナス30イコール10度で一致する。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "燃焼で得た熱量から水温の上昇分を出し、加熱後の温度から引きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": "15",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": "20",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "25",
+      "error_span": "25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": "30",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(キログラム、度)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、キログラム、度、かっこ閉じ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "LP",
+      "meaning": "英字・変数",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "kJ",
+      "meaning": "単位",
+      "reading": "キロジュール"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}
