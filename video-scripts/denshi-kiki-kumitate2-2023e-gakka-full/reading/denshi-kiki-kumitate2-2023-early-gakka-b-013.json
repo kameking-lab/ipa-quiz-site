@@ -60,7 +60,7 @@
       "id": "q38.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "問題の問題の図にあるコンデンサの容量として、正しいものはどれか。",
+      "say": "問題の図にあるコンデンサの容量として、正しいものはどれか。",
       "transform_codes": [
         "format"
       ],
@@ -70,7 +70,7 @@
       "id": "q38.figure_overview1",
       "role": "figure_overview",
       "source_ref": "figure-1",
-      "say": "104ケーと表示された2本リードのコンデンサ。",
+      "say": "リード線が2本あるコンデンサに、イチ、ゼロ、ヨン、ケーと表示されています。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -176,7 +176,7 @@
       "id": "q38.reason3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "104は10かける10の4乗ピコファラドイコール100000ピコファラドイコール0.1マイクロファラドを表します。ケーは容量の倍率ではありません。",
+      "say": "表示は、イチ、ゼロ、ヨン、ケーです。容量を示すのは数字で、最初の2桁は10です。最後の4はゼロを4つ足すという意味です。10万ピコファラドを、マイクロファラドに直すと0.1です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -257,7 +257,7 @@
       "id": "q38.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ニ、104の容量値の1000分の1です。",
+      "say": "容量の3桁表示は、初めの2桁に最後の数字だけゼロを足し、ピコファラドで読みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -346,32 +346,29 @@
     {
       "after_segment": [
         "q38.reason3",
-        "q38.reason5",
-        "q38.reason7",
-        "q38.reason9"
+        "q38.summary1"
       ],
-      "kind": "compare",
-      "title": "コンデンサの容量表示",
+      "kind": "calc",
+      "title": "コンデンサの3桁表示",
+      "pinned_numbers": [
+        "表示 104K",
+        "1 μF = 1,000,000 pF"
+      ],
       "rows": [
         [
-          "イ",
-          "104は10×10⁴pF=100000pF=0.1μFを表します"
+          "最初の2桁",
+          "10"
         ],
         [
-          "ロ",
-          "104の容量値の10分の1です"
+          "最後の数字",
+          "4 → 10⁴を掛ける"
         ],
         [
-          "ハ",
-          "104の容量値の100分の1です"
-        ],
-        [
-          "ニ",
-          "104の容量値の1000分の1です"
+          "容量の単位",
+          "100,000 pF = 0.1 μF"
         ]
       ],
-      "progressive": true,
-      "caption": "条件と判断の根拠"
+      "progressive": true
     }
   ],
   "display_title": "問38。コンデンサの容量表示。"
