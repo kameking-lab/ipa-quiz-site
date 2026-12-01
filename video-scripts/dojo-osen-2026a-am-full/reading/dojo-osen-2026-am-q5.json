@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。調査対象地ビー。情報の入手・把握エーとビーとシー。",
+      "say": "正解は4番。土の調査はビー、情報集めはエー、ビー、シーを合わせた範囲です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "法第3条第8項の調査対象地は形質変更を行う範囲ビーであり、汚染のおそれを把握するための情報は事業所の敷地エー、プラス、ビー、プラス、シーを対象に集める。",
+      "say": "形質変更とは、掘削などで土地の状態を変えることです。4番は、その工事をするビーを土の調査対象としています。一方、汚染の可能性を判断するには、昔その事業所で何をしていたかも必要です。そのため、情報を集める範囲はエー、ビー、シーを含む敷地全体です。旧施設があったシーも、その情報集めに入ります。",
       "transform_codes": [
         "formula"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、敷地全体は情報収集の範囲であり、試料採取等を行う土壌汚染状況調査の対象地を敷地全体に広げるわけではない。",
+      "say": "1番は、土の調査も情報集めも敷地全体としています。情報集めの範囲は合っていますが、土の調査は工事をするビーが対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対象地は形質変更範囲ビーで、情報収集も特定施設を設置していた建物シーだけに限定しない。",
+      "say": "2番は、土の調査を敷地全体、情報集めを旧施設シーだけとしています。土の調査はビーに絞ります。使われ方の記録はシーだけでなく事業所全体から集めます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、シーがビーと離れており、シーは形質変更を行う範囲に含まれない。一方、情報収集はビー、プラス、シーだけでは敷地全体を含まない。",
+      "say": "3番は、土の調査も情報集めもビーとシーとしています。シーは工事範囲の外です。情報集めには、事業所の残りの敷地であるエーも入ります。",
       "transform_codes": [
         "formula"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、調査対象地をビーとする点は適切だが、地歴等の情報をビーに限定すると旧施設の位置などを把握できない。",
+      "say": "5番は、土の調査も情報集めもビーとしています。土を調べる範囲は合っています。情報集めをビーだけにすると、シーにあった旧施設などの履歴が抜けます。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "形質変更の範囲が土壌調査の対象で、事業所全体が地歴などを調べる範囲です。",
+      "say": "土を調べるのは形質を変更する場所で、土地の使われ方を調べるのは事業所の敷地全体です。",
       "transform_codes": [
         "format"
       ],
@@ -214,24 +214,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "調査対象地 A+B+C／情報の入手・把握 A+B+C",
-      "error_span": "調査対象地 A+B+C／情報の入手・把握 A+B+C",
-      "reason_mode": "detailed",
+      "judgement_span": "調査対象地 A+B+C",
+      "error_span": "調査対象地 A+B+C",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "調査対象地 A+B+C／情報の入手・把握 C",
-      "error_span": "調査対象地 A+B+C／情報の入手・把握 C",
-      "reason_mode": "brief",
+      "judgement_span": "情報の入手・把握 C",
+      "error_span": "情報の入手・把握 C",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "調査対象地 B+C／情報の入手・把握 B+C",
-      "error_span": "調査対象地 B+C／情報の入手・把握 B+C",
+      "judgement_span": "調査対象地 B+C",
+      "error_span": "調査対象地 B+C",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -246,8 +246,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "調査対象地 B／情報の入手・把握 B",
-      "error_span": "調査対象地 B／情報の入手・把握 B",
+      "judgement_span": "情報の入手・把握 B",
+      "error_span": "情報の入手・把握 B",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -288,6 +288,35 @@
       "source_images": [
         "/images/questions/dojo-osen/2026/am-q5.png"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "土を調べる範囲と情報を集める範囲",
+      "rows": [
+        [
+          "土壌汚染状況調査",
+          "工事を行うB"
+        ],
+        [
+          "情報の入手・把握",
+          "事業所全体のA・B・C"
+        ],
+        [
+          "旧施設C",
+          "土地の使われ方を確認"
+        ]
+      ],
+      "progressive": true,
+      "caption": "土壌汚染対策法第3条第8項の調査"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法第3条第8項調査における調査対象地と情報の入手・把握の範囲",
+      "source": "https://www.env.go.jp/water/dojo/gl-man.html"
     }
   ]
 }

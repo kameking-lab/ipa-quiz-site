@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー 正・ビー 誤・シー 誤・ディー 正。",
+      "say": "正解は2番。エーとディーが正しく、ビーとシーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは正しい。対象物質の地下水基準と土壌溶出量基準を照合すると、同じ値です。ビーとシーは誤っている。遊離シアンには土壌含有量基準があり、水銀の土壌含有量基準にはアルキル水銀の項目はありません。ディーは正しい。土壌溶出量基準の1ミリグラム毎リットルに対して、第二溶出量基準は3ミリグラム毎リットルです。",
+      "say": "土壌の基準は、何を調べるかで分かれます。溶出量は、土から水に溶け出す量です。含有量基準は、土を直接口にする場合のリスクに対応します。エーは、地下水基準と土壌溶出量基準が同じだと言っています。ここで問われた物質では、両方に同じ値が定められています。ビーは、シアン化合物を含有量基準の対象から外しています。実際には、遊離シアンという形で基準があります。シーは、土の含有量でアルキル水銀も検出されないことを求めると言っています。このアルキル水銀の条件は地下水や溶出量の基準にあり、含有量基準にはありません。ディーは、トリクロロエタンの第二溶出量基準が3倍だという記述です。この物質では1リットルあたり1ミリグラムと3ミリグラムなので、3倍です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "土壌含有量基準を、溶出量基準や地下水基準と混同しないことが判断のポイントです。",
+      "say": "水への溶け出しを測る基準と、土を口にする場合の基準を分けて読むと判断できます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "A 正・B 正・C 誤・D 誤",
+      "judgement_span": "B 正",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -169,7 +169,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "A 誤・B 正・C 正・D 誤",
+      "judgement_span": "A 誤",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -177,7 +177,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A 誤・B 誤・C 正・D 正",
+      "judgement_span": "C 正",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -185,7 +185,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "A 誤・B 誤・C 誤・D 正",
+      "judgement_span": "A 誤",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -221,6 +221,39 @@
       "literal": "D",
       "meaning": "ラベルまたは略号",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "基準ごとに測る対象を確認",
+      "rows": [
+        [
+          "A 地下水と土壌溶出量",
+          "基準値は同じ"
+        ],
+        [
+          "B シアン化合物",
+          "遊離シアンの含有量基準がある"
+        ],
+        [
+          "C アルキル水銀",
+          "含有量基準には項目がない"
+        ],
+        [
+          "D トリクロロエタン",
+          "溶出量 1 mg/L、第二溶出量 3 mg/L"
+        ]
+      ],
+      "progressive": true,
+      "caption": "記述はどの基準について述べているか"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "土壌溶出量基準・土壌含有量基準・地下水基準・第二溶出量基準の使い分けと物質別の値",
+      "source": "https://www.env.go.jp/water/dojo/gl-man.html"
     }
   ]
 }

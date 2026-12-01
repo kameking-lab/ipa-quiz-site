@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。自然由来の土壌汚染の可能性のある重金属等とは、法の第二種特定有害物質のうち、水銀及びその化合物を除く8種類である。",
+      "say": "正解は1番。水銀及びその化合物を除くという記述が、最も不適当です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自然由来の汚染の可能性を考える第二種特定有害物質の範囲では、シアン化合物を除く。",
+      "say": "自然由来とは、物質がもともと地面の岩や鉱物などにあることです。1番は、自然由来の可能性を考える際に、水銀とその化合物を除くと言っています。実際にこの範囲から除くのはシアン化合物です。水銀にも、地質に由来する可能性があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、砒素、鉛、ふっ素及びほう素は、自然由来の汚染として比較的多く確認される。",
+      "say": "2番は、自然由来の汚染が多く見られる物質として、ひ素、鉛、ふっ素、ほう素を挙げています。これらは地質に由来する汚染の例です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、蛇紋岩帯では地質に由来するクロムが酸化して六価クロムを生じることがあり、地下水調査で考慮する。",
+      "say": "3番は、蛇紋岩が広がる地域で六価クロムが地下水に出る可能性を述べています。岩に含まれるクロムが酸化して六価クロムになる場合があり、可能性を考える必要があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、鉛の同位体比が由来によって異なる場合は、自然起源か人為起源かを比較する手掛かりになる。",
+      "say": "4番は、鉛の同位体分析が由来の判別に役立つという記述です。同位体は、同じ元素でも重さが異なる仲間です。その割合を比べると、自然由来か人の活動によるものかの手がかりになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、基準値を大きく上回る溶出量は、地質由来だけではなく人為由来などを検討する根拠になる。",
+      "say": "5番は、土から水に溶け出す量が基準の10倍を超えたら、人の活動などによる可能性が高くなるという記述です。10倍という値は由来を考える手がかりの一つです。値だけで由来が確定するわけではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水銀及びその化合物を除くという記述は不適当である。",
+      "say": "自然由来の可能性は、物質の種類に加えて、地質や濃度などの手がかりから判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,15 +183,15 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "自然由来の土壌汚染の可能性のある重金属等とは、法の第二種特定有害物質のうち、水銀及びその化合物を除く8種類である。",
-      "error_span": "自然由来の土壌汚染の可能性のある重金属等とは、法の第二種特定有害物質のうち、水銀及びその化合物を除く8種類である",
+      "judgement_span": "水銀及びその化合物を除く",
+      "error_span": "水銀及びその化合物を除く",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "自然由来の土壌汚染が多く見られる物質は、砒素、鉛、ふっ素及びほう素である。",
+      "judgement_span": "砒素、鉛、ふっ素及びほう素",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
@@ -199,7 +199,7 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "蛇紋岩帯が分布している地域では、六価クロムによる地下水汚染の可能性がある。",
+      "judgement_span": "六価クロムによる地下水汚染",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -207,17 +207,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "鉛は、同位体分析を用いることで自然由来と人為由来の起源を判別できる可能性がある。",
+      "judgement_span": "同位体分析",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "土壌溶出量が土壌溶出量基準の10倍を超える場合は、人為等に由来する汚染の可能性が高くなる。",
+      "judgement_span": "土壌溶出量基準の10倍を超える",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -226,6 +226,49 @@
       "literal": "(1)~(5)",
       "meaning": "ラベルまたは略号",
       "reading": "1番から5番まで"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "自然由来の可能性を調べる手がかり",
+      "rows": [
+        [
+          "対象から除く",
+          "シアン化合物"
+        ],
+        [
+          "地質由来の例",
+          "ひ素、鉛、ふっ素、ほう素"
+        ],
+        [
+          "蛇紋岩帯",
+          "六価クロムが地下水に出る場合"
+        ],
+        [
+          "鉛の比較",
+          "同位体の割合から由来を推定"
+        ]
+      ],
+      "active": {
+        "reason-main": 0,
+        "reason-2": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      },
+      "caption": "物質の種類と、その土地の地質を照合"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "第二種特定有害物質の自然由来の考え方と濃度の目安",
+      "source": "https://www.env.go.jp/water/dojo/gl-man.html"
     }
   ]
 }
