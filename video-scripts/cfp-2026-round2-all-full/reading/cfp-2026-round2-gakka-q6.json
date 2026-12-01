@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。補完貸付制度、日本銀行が貸付先として承認した金融機関等への貸付制度、の適用金利である基準貸付利率を、それまでの1.0パーセントから1.25パーセントとすることを決定したです。",
+      "say": "正解は2番。設問の会合で、基準貸付利率は一点五パーセントとされました。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "補完貸付制度の基準貸付利率は1.5パーセントとされた。1.25パーセントは補完当座預金制度の付利と区別する。",
+      "say": "補完貸付は、日本銀行が対象の金融機関にお金を貸す制度です。一点二五パーセントは金融機関が日銀に置く当座預金の一部への利息の率です。相手は同じ金融機関でも、貸付と預金で適用する率が違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "補完当座預金制度の付利は決定文で1.25パーセントとされた。",
+      "say": "一番の補完当座預金制度は、一定の範囲の日銀当座預金への付利です。ここでの率は一点二五パーセントです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "翌日物の無担保コールレートは1.25パーセント程度の誘導方針とされた。",
+      "say": "三番の翌日物の無担保コールレートは、金融機関同士が短期間貸し借りするときの金利で、一点二五パーセント程度へ誘導します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "名目金利の上昇と、短中期の実質金利の水準を区別する。",
+      "say": "四番の実質金利は、物価の変化を考慮した金利です。名目の政策金利を上げても、短中期の実質金利は低い状態が続く、と設問の判断は述べています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、金融政策決定会合で問われた条件です。",
+      "say": "金利を答える前に、誰が誰にお金を貸し、どんな取引に適用されるかを確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -172,8 +172,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "補完当座預金制度の適用利率（日本銀行当座預金のうち所要準備額相当部分を除く預金残高への付利金利）を、それまでの１.０％から１.２５％とすることを決定した。",
-      "error_span": "補完当座預金制度の適用利率（日本銀行当座預金のうち所要準備額相当部分を除く預金残高への付利金利）を、それまでの１.０％から１.２５％とすることを決定した。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -192,8 +192,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "政策金利である無担保コールレート（オーバーナイト物）を、それまでの１.０％程度から１.２５％程度で推移するよう促すことを決定した。",
-      "error_span": "政策金利である無担保コールレート（オーバーナイト物）を、それまでの１.０％程度から１.２５％程度で推移するよう促すことを決定した。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -202,8 +202,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "政策金利の引上げ後も、実質金利は短中期ゾーンを中心に低い水準が続いており、緩和的な金融環境は維持されている。",
-      "error_span": "政策金利の引上げ後も、実質金利は短中期ゾーンを中心に低い水準が続いており、緩和的な金融環境は維持されている。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -240,6 +240,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.boj.or.jp/mopo/mpmsche_minu/minu_2026/g260918.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "設問の日銀の金利",
+      "rows": [
+        [
+          "金融機関への貸付",
+          "基準貸付利率1.50%"
+        ],
+        [
+          "日銀当座預金の付利",
+          "1.25%"
+        ],
+        [
+          "無担保コール翌日物",
+          "1.25%程度へ誘導"
+        ]
+      ]
     }
   ]
 }

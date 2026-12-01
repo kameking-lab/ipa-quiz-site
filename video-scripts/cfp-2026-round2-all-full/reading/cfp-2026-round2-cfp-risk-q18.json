@@ -162,7 +162,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。項目ア1年項目イ80万円項目ウ1000万円です。",
+      "say": "正解は1番。一年、八十万円、一千万円の組です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1年・80万円・1000万円の3条件が一致します。",
+      "say": "少額短期保険には、契約できる期間と、支払う保険金額の上限があります。医療などを扱う第三分野は最長一年で、医療保障の上限は八十万円です。複数の種類を合わせたときも、一人当たり原則一千万円の上限があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "医療保障の上限と総額上限が異なります。",
+      "say": "二番の一年は合いますが、医療保障を百万円、総額を千三百万円とする点が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "第三分野の保険期間は2年ではなく1年、医療保障は80万円です。",
+      "say": "三番の一千万円は合います。二年の期間は損害保険の区分で、ここで問う第三分野は一年です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "医療保障80万円は合っていますが、期間と総額上限が違います。",
+      "say": "四番の八十万円は合います。期間は一年で、合計上限も千三百万円ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -206,7 +206,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第三分野商品の保険期間は1年、疾病・傷害による入院給付金等は80万円、低発生率保険を除く1被保険者の総額は1000万円が上限です。",
+      "say": "医療だけの上限と、一人分の保険を合計した上限を区別します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -228,8 +228,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(ア)1年(イ)100万円(ウ)1,300万円",
-      "error_span": "(ア)1年(イ)100万円(ウ)1,300万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -238,8 +238,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(ア)2年(イ)100万円(ウ)1,000万円",
-      "error_span": "(ア)2年(イ)100万円(ウ)1,000万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
       ]
@@ -248,8 +248,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(ア)2年(イ)80万円(ウ)1,300万円",
-      "error_span": "(ア)2年(イ)80万円(ウ)1,300万円",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
       ]
@@ -356,6 +356,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.fsa.go.jp/ordinary/syougaku/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "少額短期保険の3つの上限",
+      "rows": [
+        [
+          "医療など第三分野の契約期間",
+          "1年"
+        ],
+        [
+          "医療保障額",
+          "80万円"
+        ],
+        [
+          "被保険者1人の総額上限",
+          "原則1,000万円"
+        ]
+      ]
     }
   ]
 }

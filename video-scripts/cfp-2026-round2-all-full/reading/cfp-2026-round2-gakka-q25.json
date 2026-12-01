@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。個人が支払いを受ける割引債券です。",
+      "say": "正解は2番。割引債券の償還差益は、申告分離課税です。一般口座では、償還時にも源泉徴収があります。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "割引債の償還差益は申告分離課税の対象。一般口座で受け取る際はみなし償還差益に基づく源泉徴収と区別して扱う。",
+      "say": "割引債券は額面より安く買い、満期に額面を受け取ると差額が利益になります。一般口座の場合、受け取るときに、ルールに沿って見積もった差益をもとに税が引かれます。その扱いと、申告で計算する実際の利益は区別します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "経過利子を含めた取得価額の扱いを確認する。",
+      "say": "一番は経過利子を加える前の額が取得費とします。購入の際に支払った経過利子は取得費に含めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "利付債の償還差益を総合課税の雑所得とはしない。",
+      "say": "三番の利付債券の償還差益も、設問の特定公社債なら申告分離課税です。総合課税の雑所得にはしません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中途換金調整額は換金に伴う費用として扱う。",
+      "say": "四番の個人向け国債の中途換金調整額は、換金に要した費用として扱います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "判断の基準は、特定公社債の税金で問われた条件です。",
+      "say": "付いた利息と、買値より多く返ってくる償還差益を分けて考えます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -161,8 +161,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "個人が取得した特定公社債の取得費は、購入時に経過利子がかかるかどうかにかかわらず、経過利子の額を加える前の価額になる。",
-      "error_span": "個人が取得した特定公社債の取得費は、購入時に経過利子がかかるかどうかにかかわらず、経過利子の額を加える前の価額になる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "個人が支払いを受ける利付債券の償還差益は、雑所得として総合課税の対象となる。",
-      "error_span": "個人が支払いを受ける利付債券の償還差益は、雑所得として総合課税の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -191,8 +191,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "個人向け国債を中途換金する場合、中途換金調整額が控除されるが、中途換金調整額は換金に伴う費用とみなされない。",
-      "error_span": "個人向け国債を中途換金する場合、中途換金調整額が控除されるが、中途換金調整額は換金に伴う費用とみなされない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -213,6 +213,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "割引債券の償還と課税",
+      "rows": [
+        [
+          "償還差益",
+          "償還額と取得額の差"
+        ],
+        [
+          "課税",
+          "申告分離課税"
+        ],
+        [
+          "一般口座",
+          "償還時にみなし償還差益で源泉徴収"
+        ]
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。法定外補償条項の保険金額は、被用者1人当たりの支払限度額および1災害における総額の支払限度額を併せて設定するです。",
+      "say": "正解は3番。一人当たりと一災害当たりの両方の限度を設定するのは、使用者賠償責任条項です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1名および1災害の支払限度額を併せて設ける説明は、使用者賠償責任条項のものです。",
+      "say": "法定外補償は、従業員などが労災に遭った場合に、公的な給付に上乗せして支払うものです。一方、使用者賠償責任の補償は、会社が損害賠償を負ったときに備えます。一度の災害で何人も被害に遭う場合があるため、一人分の限度と事故全体の限度を定めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "パート・アルバイトも原則として被用者に含まれます。",
+      "say": "一番のパートやアルバイトも、原則として法定外補償の対象となる被用者に含まれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "代表者でも政府労災の特別加入等の要件を満たせば対象にできます。",
+      "say": "二番の代表取締役は、政府労災保険に特別加入しているなどの条件を満たせば、従業員とともに補償に入れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "使用者賠償責任の補償だけを契約する方式もあります。",
+      "say": "四番は、使用者賠償責任条項だけを契約することもできるという説明です。法定外補償を必ず併せる必要はありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "法定外補償条項は被用者ごとの補償額等を定めるもので、1名と1災害の限度額を併せて設定する使用者賠償責任条項と区別します。",
+      "say": "会社が負った賠償への備えか、労災給付への上乗せかを区別します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -174,8 +174,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "法定外補償条項では、パートタイマー・アルバイト従業員については、原則として補償の対象となる被用者に含める。",
-      "error_span": "法定外補償条項では、パートタイマー・アルバイト従業員については、原則として補償の対象となる被用者に含める。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -184,8 +184,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "法定外補償条項では、SY社の代表取締役が政府労災保険に特別加入していれば、同社の従業員とともに加入することができる。",
-      "error_span": "法定外補償条項では、SY社の代表取締役が政府労災保険に特別加入していれば、同社の従業員とともに加入することができる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -204,8 +204,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "使用者賠償責任条項は、法定外補償条項を伴わずに単独で契約することができる。",
-      "error_span": "使用者賠償責任条項は、法定外補償条項を伴わずに単独で契約することができる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -277,6 +277,27 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www.sonpo.or.jp/sme_insurance/explanation/article02/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "労働災害総合保険の2つの補償",
+      "rows": [
+        [
+          "法定外補償",
+          "公的な労災給付に上乗せ"
+        ],
+        [
+          "使用者賠償責任",
+          "会社の法律上の賠償に備える"
+        ],
+        [
+          "1人と1災害の限度",
+          "使用者賠償責任条項"
+        ]
+      ]
     }
   ]
 }

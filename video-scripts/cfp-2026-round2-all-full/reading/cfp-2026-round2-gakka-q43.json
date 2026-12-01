@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。項目ア短く項目イセータ項目ウ大きく項目エベガです。",
+      "say": "正解は4番。短く、セータ、大きく、ベガの組です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "満期までの時間が短くなれば時間的価値は減り、その感応度はセータ。変動性が大きくなれば時間的価値は増え、その感応度はベガ。",
+      "say": "残り時間が短くなると、有利な価格まで動く機会が減るので、時間的価値が下がります。この時間への反応の度合いがセータです。値動きが大きくなると有利な価格に達する機会が増えます。そちらへの反応がベガです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "満期までが長いほど時間的価値は小さくなるという関係ではありません。",
+      "say": "一番のセータは合いますが、残り時間が長くなるほど時間的価値が下がる、という関係ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "時間経過の感応度はデルタではなくセータ。",
+      "say": "二番のベガは合います。デルタは元の資産価格そのものへの反応で、時間への反応はセータです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "デルタとガンマは原資産価格の変化に関係する。時間経過と変動性への感応度を区別する。",
+      "say": "三番の短くは合います。セータの代わりにデルタ、ベガの代わりにガンマを使うと、それぞれ測っている変化が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、オプションのプレミアムで問われた条件です。",
+      "say": "残り時間への反応がセータ、予想される値動きの大きさへの反応がベガです。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -161,8 +161,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（ア）長く （イ）セータ （ウ）小さく （エ）ガンマ",
-      "error_span": "（ア）長く （イ）セータ （ウ）小さく （エ）ガンマ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -171,8 +171,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）長く （イ）デルタ （ウ）大きく （エ）ベガ",
-      "error_span": "（ア）長く （イ）デルタ （ウ）大きく （エ）ベガ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -181,7 +181,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）短く （イ）デルタ （ウ）小さく （エ）ガンマ",
-      "error_span": "（ア）短く （イ）デルタ （ウ）小さく （エ）ガンマ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -258,6 +258,31 @@
       "literal": "(ウ)",
       "reading": "項目ウ",
       "meaning": "空欄または項目のラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "オプションの時間的価値",
+      "rows": [
+        [
+          "満期が近づく",
+          "時間的価値は下がる"
+        ],
+        [
+          "時間の変化への感応度",
+          "セータ"
+        ],
+        [
+          "値動きの大きさが増える",
+          "時間的価値は上がる"
+        ],
+        [
+          "値動きへの感応度",
+          "ベガ"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。項目ア特定取引項目イ本人特定事項項目ウ取引を行う目的項目エ生年月日です。",
+      "say": "正解は4番。特定取引、本人特定事項、取引を行う目的、生年月日です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "特定取引が確認の契機。個人の本人特定事項に氏名、住居、生年月日が含まれ、取引目的や職業も確認する。",
+      "say": "金融商品取引業者が法律で決まった特定取引を行う際は、まず本人を特定します。個人では氏名、住居、生年月日です。また、何のために取引するかと職業を確かめます。設問にある書類の読み取りは、本人特定事項を確かめる方法です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "確認の契機は、関連取引、ではなく特定取引。",
+      "say": "一番の生年月日は合います。確認のきっかけは関連取引ではなく特定取引です。イとウの順も逆です。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "確認対象となる取引名と、個人を特定する事項が異なります。",
+      "say": "二番は本人特定事項と目的の順が合います。ただし取引の名称は特定取引で、本人を特定する項目には性別ではなく生年月日が入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本人特定事項と取引目的の空欄の順序が逆。個人の性別を当てはめない。",
+      "say": "三番は特定取引とした点は合います。書類で確認するのは本人特定事項で、氏名と住居に生年月日を加えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "判断の基準は、犯罪収益移転防止法の取引時確認で問われた条件です。",
+      "say": "本人が誰かを確かめる項目と、何のために取引するかの確認を分けます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -163,8 +163,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（ア）関連取引 （イ）取引を行う目的 （ウ）本人特定事項  （エ）生年月日",
-      "error_span": "（ア）関連取引 （イ）取引を行う目的 （ウ）本人特定事項  （エ）生年月日",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -173,8 +173,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）関連取引 （イ）本人特定事項  （ウ）取引を行う目的 （エ）性別",
-      "error_span": "（ア）関連取引 （イ）本人特定事項  （ウ）取引を行う目的 （エ）性別",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -183,8 +183,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）特定取引 （イ）取引を行う目的 （ウ）本人特定事項  （エ）性別",
-      "error_span": "（ア）特定取引 （イ）取引を行う目的 （ウ）本人特定事項  （エ）性別",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -275,6 +275,31 @@
       "literal": "(ウ)",
       "reading": "項目ウ",
       "meaning": "空欄または項目のラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "金融商品取引で確認すること",
+      "rows": [
+        [
+          "確認のきっかけ",
+          "特定取引"
+        ],
+        [
+          "本人特定事項",
+          "氏名・住居・生年月日"
+        ],
+        [
+          "あわせて確認",
+          "取引目的・職業"
+        ],
+        [
+          "2027年4月からの対面",
+          "設問の条件では原則IC情報を読み取る"
+        ]
+      ]
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。自動車を運転中の事故により被保険者が死亡し、人身傷害保険金を相続人が受け取った場合、被保険者の過失の有無に関係なくその全額が非課税であるです。",
+      "say": "正解は2番。死亡時の人身傷害保険金が、どんな場合でも全額非課税になるとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "死亡保険金のうち相続税の課税対象となる部分を検討する必要があり、一律非課税ではありません。",
+      "say": "本人がけがをして治療のために受け取るお金と、本人が亡くなったために遺族が受け取るお金では、税の扱いが違います。死亡時の受取りでは、本人の過失に相当する部分などが相続税の対象となる場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "身体の傷害に基因して受け取る損害賠償金は非課税です。",
+      "say": "一番は追突されてけがをした本人が受け取る損害賠償金です。体の傷害に対する賠償なので非課税です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "生活用動産の損害を補てんするゴルフ用品の保険金は非課税です。",
+      "say": "三番は生活用のゴルフ用品の盗難を補う保険金です。失った物の損害を埋める給付なので非課税です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "本人のケガによる入院・手術保険金は身体の傷害に基づく給付として非課税です。",
+      "say": "四番は本人のけがによる入院と手術の保険金です。体の傷害に基づく給付として非課税になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "死亡に伴う人身傷害保険金は、被保険者自身の過失に対応する部分などについて相続税の対象になる場合があります。",
+      "say": "誰が、どんな損害を理由に受け取ったかを確認します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -160,8 +160,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "自動車を運転中に後続車の追突でケガをし、相手方から受け取った損害賠償金は非課税である。",
-      "error_span": "自動車を運転中に後続車の追突でケガをし、相手方から受け取った損害賠償金は非課税である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -180,8 +180,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ゴルフクラブの盗難により、ゴルファー保険のゴルフ用品補償として被保険者が受け取った保険金は非課税である。",
-      "error_span": "ゴルフクラブの盗難により、ゴルファー保険のゴルフ用品補償として被保険者が受け取った保険金は非課税である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "交通事故でケガをして、被保険者が受け取った傷害保険の入院保険金と手術保険金は非課税である。",
-      "error_span": "交通事故でケガをして、被保険者が受け取った傷害保険の入院保険金と手術保険金は非課税である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -212,6 +212,27 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "受け取った損害保険金と税金",
+      "rows": [
+        [
+          "本人がけがで受け取る給付",
+          "原則非課税"
+        ],
+        [
+          "死亡時の人身傷害保険金",
+          "条件により相続税の対象"
+        ],
+        [
+          "生活用の物の損害",
+          "補填する保険金は原則非課税"
+        ]
+      ]
     }
   ]
 }

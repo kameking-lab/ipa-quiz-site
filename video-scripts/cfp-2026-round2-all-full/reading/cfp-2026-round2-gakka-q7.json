@@ -109,7 +109,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。項目ア4項目イ公的項目ウ国防項目エ4分の1です。",
+      "say": "正解は1番。順に、四、公的、国防、四分の一です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内閣府の資料では、中国の見通しは4パーセント台半ば、ユーロ圏の下支えは公的支出。米国で削減対象から除くのは国防で、世界ジーディーピーに占める米国は約4分の1。",
+      "say": "中国の見通しは四パーセント台半ばです。ユーロ圏では、公的な支出が成長を支えます。米国で削減の対象から除かれるのが国防です。また、世界の国内総生産のうち、米国はおよそ四分の一を占めます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "中国の見通しを3パーセント台とし、米国の支出の区分も取り違えている。",
+      "say": "二番の中国の三パーセント台と米国の三分の一は、資料に示された見通しと割合より違います。国防を選ぶ必要もあります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ユーロ圏の成長を下支えする支出は公的支出であり、米国のジーディーピー比は約4分の1。",
+      "say": "三番の民間支出は、ユーロ圏の下支えとして空欄に入る公的支出と違います。米国の割合も四分の一です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "米国のジーディーピー比は合うが、中国の成長率と二つの支出の区分が一致しない。",
+      "say": "四番は米国の割合を四分の一とした点は合います。中国は四パーセント台で、支出は公的と国防です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "判断の基準は、世界経済の成長見通しで問われた条件です。",
+      "say": "中国の成長率と、米国が世界に占める割合を取り違えないようにします。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -180,8 +180,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（ア）３ （イ）公的 （ウ）社会保障 （エ）３分の１",
-      "error_span": "（ア）３ （イ）公的 （ウ）社会保障 （エ）３分の１",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -190,7 +190,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（ア）４ （イ）民間 （ウ）国防   （エ）３分の１",
-      "error_span": "（ア）４ （イ）民間 （ウ）国防   （エ）３分の１",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -200,8 +200,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（ア）３ （イ）民間 （ウ）社会保障 （エ）４分の１",
-      "error_span": "（ア）３ （イ）民間 （ウ）社会保障 （エ）４分の１",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -323,6 +323,31 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://www5.cao.go.jp/j-j/sekai_chouryuu/sa25-02/s2_25_2_4.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "世界経済の見通しの空欄",
+      "rows": [
+        [
+          "ア・中国",
+          "4%台半ば"
+        ],
+        [
+          "イ・ユーロ圏",
+          "公的支出"
+        ],
+        [
+          "ウ・米国の削減対象から除くもの",
+          "国防"
+        ],
+        [
+          "エ・世界GDPの米国分",
+          "約1/4"
+        ]
+      ]
     }
   ]
 }

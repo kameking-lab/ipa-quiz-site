@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。従業員が業務で社有車を運転中に、エス・ワイ社の構内で作業中の他の従業員に誤って接触して負傷させた場合、対人賠償責任保険の補償の対象となるです。",
+      "say": "正解は1番。仕事中の同僚を構内で負傷させた場合は、この契約の対人賠償の対象外です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "業務中の同僚の負傷は対人賠償の免責となる場面で、労災等と分けて考えます。",
+      "say": "対人賠償は、車の事故で他人をけがさせ、法律上の賠償責任を負った場合に備えます。ただし、同じ会社で業務に従事している他の従業員へのけがは、対象から除く条件に該当します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "第三者所有の信号機の破損は対物賠償の対象です。",
+      "say": "二番で壊した信号機は他人が所有する物です。物への賠償なので対物賠償が対応します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "運転していた従業員自身のケガは人身傷害の対象です。",
+      "say": "三番でけがをしたのは運転していた従業員本人です。相手がいない事故でも、このけがは人身傷害の対象になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般車両保険では、相手不明の当て逃げによる車両損害も対象となります。",
+      "say": "四番は社有車そのものに生じた損害です。この契約の一般車両保険は、相手が分からない当て逃げも対象にします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "業務中の社有車で、同じ使用者の業務に従事する他の従業員を負傷させた場合は、対人賠償の同僚災害の免責に該当します。",
+      "say": "誰が事故に遭ったかに加え、仕事中の同僚に当たるかを見ます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -197,8 +197,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。",
-      "error_span": "従業員が業務で社有車を運転中に、交差点の信号機に誤って衝突して破損させた場合、対物賠償責任保険の補償の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -207,8 +207,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。",
-      "error_span": "従業員が業務で社有車を運転中に、ガードレールに誤って接触して運転者が負傷した場合、人身傷害保険の補償の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -217,8 +217,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。",
-      "error_span": "従業員が社有車を有料駐車場に駐車中に、当て逃げされて車体が損傷した場合、相手が特定できなくとも車両保険の補償の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -279,6 +279,31 @@
       "literal": "3,000",
       "reading": "3000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "社有車の事故と補償の区分",
+      "rows": [
+        [
+          "業務中の同僚の負傷",
+          "対人賠償の免責"
+        ],
+        [
+          "他者の信号機",
+          "対物賠償"
+        ],
+        [
+          "運転者本人のけが",
+          "人身傷害"
+        ],
+        [
+          "当て逃げされた社有車",
+          "一般車両保険"
+        ]
+      ]
     }
   ]
 }

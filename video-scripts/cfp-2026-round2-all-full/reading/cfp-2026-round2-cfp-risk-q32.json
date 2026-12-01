@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本国内で損害保険業を営んでいる外国損害保険会社が破綻した場合、保護機構の補償の対象とならないです。",
+      "say": "正解は4番。国内で免許を受けて損害保険を営む外国の会社も、保護機構の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "国内で免許を受けた外国損害保険会社も制度の対象になります。",
+      "say": "保護機構は、保険会社が破綻しても契約者などが一定の補償を受けられるようにする仕組みです。会社の国籍だけで対象かどうかを判断するのではなく、日本で免許を受けて事業をしているかを確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自賠責保険は契約者を問わず保険金等が100パーセント補償されます。",
+      "say": "一番の自賠責保険は、契約者が誰かにかかわらず、保険金と解約返戻金が全額補償される区分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "対象となる火災保険では、破綻後3ヵ月以内の保険事故の保険金は100パーセント補償されます。",
+      "say": "二番のマンション管理組合の火災保険では、破綻から三か月以内に起きた保険事故の保険金は全額補償です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "所得補償保険は契約者を問わず90パーセントの補償となる区分です。",
+      "say": "三番の所得補償保険は、法人が契約した場合も、破綻からの期間にかかわらず九割の区分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -159,7 +159,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "国内で損害保険業を営む外国損害保険会社も原則として保護機構の会員となります。",
+      "say": "どの会社が対象になるかと、保険ごとの補償割合を分けて確認します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -169,8 +169,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "自動車損害賠償責任保険の保険金および解約返戻金に対する補償割合は、保険契約者を問わず100%である。",
-      "error_span": "自動車損害賠償責任保険の保険金および解約返戻金に対する補償割合は、保険契約者を問わず100%である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "マンション管理組合が契約する火災保険において、損害保険会社が破綻して3ヵ月以内に発生した保険事故の場合、保護機構による保険金支払いの補償割合は100%である。",
-      "error_span": "マンション管理組合が契約する火災保険において、損害保険会社が破綻して3ヵ月以内に発生した保険事故の場合、保護機構による保険金支払いの補償割合は100%である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -189,8 +189,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "法人が契約する所得補償保険の保険金に対する補償割合は、破綻後の経過期間にかかわらず90%である。",
-      "error_span": "法人が契約する所得補償保険の保険金に対する補償割合は、破綻後の経過期間にかかわらず90%である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -242,6 +242,31 @@
     {
       "claim": "正答の判断に用いる制度または統計",
       "source": "https://soudanguide.sonpo.or.jp/basic/7_1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "損害保険会社が破綻したときの補償",
+      "rows": [
+        [
+          "国内で免許を受けた外国損保",
+          "対象に含まれる"
+        ],
+        [
+          "自賠責",
+          "100%"
+        ],
+        [
+          "対象火災保険の破綻後3か月以内",
+          "保険金100%"
+        ],
+        [
+          "所得補償保険",
+          "90%"
+        ]
+      ]
     }
   ]
 }

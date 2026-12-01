@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。その年に支払った地震保険の保険料が50000円を超える場合、住民税の地震保険料控除額は50000円が限度となるです。",
+      "say": "正解は3番。住民税の地震保険料控除の上限は、二万五千円です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "住民税の控除上限は25000円です。",
+      "say": "所得税は地震保険料を最大五万円まで控除できます。住民税では、支払った保険料の半分を控除し、上限が二万五千円です。設問は所得税と住民税の上限を取り違えています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "所得補償保険の対象となる保険料は介護医療保険料控除の区分です。",
+      "say": "一番の所得補償保険は、支払った保険料が要件を満たすと、介護医療保険料控除の対象です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "所得税では支払地震保険料の全額を上限50000円まで控除します。",
+      "say": "二番は所得税の話です。地震保険料が五万円以下なら、支払った額がそのまま控除の額になります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "改定等のない所定の旧長期損害保険料には経過措置があります。",
+      "say": "四番は制度が変わる前の長期損害保険です。契約の時期や変更がないことなどの条件を満たせば、経過措置の対象になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "住民税の地震保険料控除は支払保険料の2分の1、上限25000円です。",
+      "say": "同じ保険料でも、所得税と住民税で控除の計算が違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -168,8 +168,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "損害保険会社が取り扱う所得補償保険の年払保険料を支払った場合、介護医療保険料控除の対象となる。",
-      "error_span": "損害保険会社が取り扱う所得補償保険の年払保険料を支払った場合、介護医療保険料控除の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -178,8 +178,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "その年に支払った地震保険の保険料が50,000円以下の場合、所得税の地震保険料控除額は支払った保険料の全額となる。",
-      "error_span": "その年に支払った地震保険の保険料が50,000円以下の場合、所得税の地震保険料控除額は支払った保険料の全額となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -198,8 +198,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2006年12月31日以前に契約した年金払積立傷害保険で契約内容の変更をしていない場合、その保険料は旧長期損害保険料に係る経過措置として、地震保険料控除の対象となる。",
-      "error_span": "2006年12月31日以前に契約した年金払積立傷害保険で契約内容の変更をしていない場合、その保険料は旧長期損害保険料に係る経過措置として、地震保険料控除の対象となる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -230,6 +230,27 @@
       "literal": "25,000",
       "reading": "25000",
       "meaning": "数字の桁区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "地震保険料控除の上限",
+      "rows": [
+        [
+          "所得税",
+          "支払額の全額、最大50,000円"
+        ],
+        [
+          "住民税",
+          "支払額の1/2、最大25,000円"
+        ],
+        [
+          "旧長期損害保険料",
+          "所定の経過措置あり"
+        ]
+      ]
     }
   ]
 }
