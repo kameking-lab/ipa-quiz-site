@@ -1,0 +1,332 @@
+{
+  "question_id": "dekyo-chief-system-2025-first-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2512/files25126876e0f3af980.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2512/files25126876e1ef07b3e.pdf"
+  },
+  "original": {
+    "prompt": "図に示すように、抵抗4Ω 及び2Ω 、誘導性リアクタンス3Ω を接続し、端子a-b間に交流電圧を加えたとき、25Aの電流が流れた。この回路の全消費電力は、［　］Wである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,358"
+      },
+      {
+        "label_official": "2",
+        "text": "2,150"
+      },
+      {
+        "label_official": "3",
+        "text": "2,321"
+      },
+      {
+        "label_official": "4",
+        "text": "3,350"
+      },
+      {
+        "label_official": "5",
+        "text": "3,750"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端子間に交流電圧を加えたとき、全消費電力は何ワットですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "02-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。交流回路の消費電力。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗4オーム及び2オーム、誘導性リアクタンス3オームを接続し、端子エーとビーの間に交流電圧を加えたとき、25アンペアの電流が流れた。この回路の全消費電力は、空欄ワットである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "端子エーから入った電流は、4オームの抵抗の枝と、3オームの誘導性リアクタンスの枝に分かれます。2本の枝は合流してから、2オームの抵抗を通り、端子ビーへつながります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1358ワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "02-06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2150ワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "02-07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2321ワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "02-08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3350ワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "02-09-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3750ワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "02-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端子間に交流電圧を加えたとき、全消費電力は何ワットですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「2150ワット」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "02-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、並列の枝が4オームの抵抗と3オームの誘導性リアクタンスです。そこに2オームの抵抗を直列につなぎ、全体に25アンペアが流れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-13-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「2150ワット」でした。インピーダンスは、交流の電流の流れにくさを表す量です。このうち実部が電力の消費に関係します。並列部分のインピーダンスは、4とジェイ3の積を、4とジェイ3の和で割ると、実部が1.44オームです。そこに直列の2を足します。25を2乗して3.44を掛け、2150ワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "02-14-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "合成インピーダンスの実部は3.44オームです。これに25の2乗を掛けた2150ワットを消費します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,358",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02-13-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2,150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "02-13-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2,321",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3,350",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02-13-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3,750",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a-b間",
+      "meaning": "式と演算の範囲",
+      "reading": "エーとビーの間"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "W",
+      "meaning": "記号または略称",
+      "reading": "ワット"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-chief-system/2025-first-q02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "02-12-reason",
+        "02-13-reason",
+        "02-14-summary"
+      ],
+      "kind": "calc",
+      "title": "交流回路の消費電力",
+      "rows": [
+        [
+          "並列部分",
+          "(4 × j3) ÷ (4 + j3) = 1.44 + j1.92 Ω"
+        ],
+        [
+          "全回路の実部",
+          "1.44 + 2 = 3.44 Ω"
+        ],
+        [
+          "消費電力",
+          "25² × 3.44 = 2150 W"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "並列の抵抗",
+          "4 Ω"
+        ],
+        [
+          "誘導性リアクタンス",
+          "3 Ω"
+        ],
+        [
+          "直列の抵抗",
+          "2 Ω"
+        ],
+        [
+          "全電流",
+          "25 A"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
