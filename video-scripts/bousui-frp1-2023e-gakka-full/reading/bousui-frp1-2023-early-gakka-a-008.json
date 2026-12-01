@@ -1,0 +1,150 @@
+{
+  "question_id": "bousui-frp1-2023-early-gakka-a-008",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B70-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88FRP%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B70-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88FRP%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "FRP防水工事において、金属下地の塗装材は、原則として除去する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "A群 8"
+  },
+  "ask": {
+    "text": "金属下地の塗装材について、記述は正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。金属下地の塗装材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エフアールピー防水工事において、金属下地の塗装材は、原則として除去する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "正しいなら、まる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "誤りなら、ばつ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金属下地の塗装材について、記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題では、金属下地の塗装材を原則として除去すると述べていました。下地は防水層を載せる土台です。古い塗装がはがれると、その上の防水層も一緒にはがれます。元の金属にしっかり接着させるため、塗装は原則として除去します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "古い塗装が防水層の接着の弱点にならないようにします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "FRP防水工事において、金属下地の塗装材は、原則として除去する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "FRP防水工事において、金属下地の塗装材は、原則として除去する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "FRP",
+      "meaning": "略語・名称",
+      "reading": "エフアールピー"
+    },
+    {
+      "literal": "○",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ]
+}
