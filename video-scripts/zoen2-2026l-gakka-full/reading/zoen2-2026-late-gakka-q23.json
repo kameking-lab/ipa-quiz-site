@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは設計図書、空欄ビーは監督員です。",
+      "say": "正解は1番。検査する材料は設計図書で指定し、担当は監督員です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "公共工事標準請負契約約款第13条では、検査が必要な工事材料を設計図書で指定します。",
+      "say": "設計図書と監督員の組合せでした。公共工事標準請負契約約款では、工事に使う前に検査が必要な材料を、工事の仕様を示す設計図書で指定します。現場に入れた材料を外に出すときの承諾も、工事を確認する監督員が担当します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。現場代理人は受注者側で現場を運営する役割です。",
+      "say": "2番は現場代理人を検査などの担当としています。現場代理人は受注者側の現場運営を担い、設問の確認は監督員が行います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。検査が必要な材料を指定するのは設計図書です。",
+      "say": "3番は施工計画書で材料を指定するとしています。施工計画書は施工のやり方などをまとめる書類で、対象は設計図書で指定されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。材料を指定する文書と検査、承諾を行う担当者の両方が違います。",
+      "say": "4番の施工計画書と現場代理人の組合せは、工事を行う側の計画と役割です。設問は材料の指定と検査を問うています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "検査と搬出の承諾の担当は監督員です。",
+      "say": "材料検査の対象は設計図書、検査や搬出承諾の相手は監督員と覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,22 +167,22 @@
       "verdict": "correct",
       "judgement_span": "設計図書 監督員",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "設計図書 現場代理人",
-      "error_span": "設計図書 現場代理人",
+      "judgement_span": "現場代理人",
+      "error_span": "現場代理人",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "施工計画書 監督員",
-      "error_span": "施工計画書 監督員",
+      "judgement_span": "施工計画書",
+      "error_span": "施工計画書",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -213,6 +213,24 @@
       "source": [
         "https://www.cgr.mlit.go.jp/chiki/kensei/kyoka/5/koukyou_yakkan.html"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "工事材料の指定と検査",
+      "caption": "公共工事標準請負契約約款の手続",
+      "rows": [
+        [
+          "検査対象の指定",
+          "設計図書"
+        ],
+        [
+          "検査・搬出の承諾",
+          "監督員"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -128,7 +128,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "正解は2番と3番と4番です。2番。切芝を並べた後に床土と芝の根が密着するよう、ローラで転圧した。3番。切芝を張り付けた後、レーキで目土が目地や葉の間によく入るように仕上げた。4番。芝生の養生において、草丈が5、から6センチメートル、に伸びてきたため、3、から4センチメートル、程度の高さになるまで刈り込んだ。",
+      "say": "正解は2番と3番と4番。ローラで圧着する、目土を入れる、伸びたら刈り込む、の3つです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "ノシバを目地張りしたら、床土と芝を密着させて目土をすり込み、伸びた芝を刈り込みます。",
+      "say": "2番は芝を押さえる、3番は目土を入れる、4番は伸びた芝を刈る内容でした。ローラで床土と芝の根を密着させます。目土は、切った芝の間のすき間や葉の間を埋める土です。草丈が5から6センチメートルになったら、3から4センチメートル程度に整えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。目地張りは切芝の間に目地を設ける方式です。縦横とも1枚分空けると隙間が広すぎます。",
+      "say": "1番は縦横とも切芝1枚分の間隔を空ける内容でした。目地張りは芝同士の間に細いすき間を残す張り方で、1枚分は広過ぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
         "choices[3]",
         "choices[4]"
       ],
-      "say": "適切なのは2番3番4番です。",
+      "say": "目地張りでは、芝を土に密着させ、目地に土を入れ、伸びたら高さを整えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,9 +175,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "切芝と切芝の間隔を，縦・横とも切芝1 枚分あけた間隔で張った。",
-      "error_span": "切芝と切芝の間隔を，縦・横とも切芝1 枚分あけた間隔で張った。",
-      "reason_mode": "brief",
+      "judgement_span": "切芝1 枚分",
+      "error_span": "切芝1 枚分",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "切芝を並べた後に床土と芝の根が密着するよう，ローラで転圧した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "切芝を張り付けた後，レーキで目土が目地や葉の間によく入るように仕上げた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "芝生の養生において，草丈が5 ～6 cm に伸びてきたため，3 ～4 cm 程度の高さになるまで刈り込んだ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -245,6 +245,28 @@
       "literal": "(4)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ノシバの目地張りと養生",
+      "caption": "芝の根を床土になじませる",
+      "rows": [
+        [
+          "1. 圧着",
+          "ローラで芝を土に密着"
+        ],
+        [
+          "2. 目土",
+          "目地と葉の間に入れる"
+        ],
+        [
+          "3. 刈込み",
+          "5〜6 cmに伸びたら3〜4 cm程度へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

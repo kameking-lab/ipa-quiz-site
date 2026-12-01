@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カクレミノ、ヒイラギモクセイ、シラカシは、常緑広葉樹である、という記述です。",
+      "say": "正解は1番。カクレミノ、ヒイラギモクセイ、シラカシです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "常緑か落葉かと、広葉樹か針葉樹かを別々に確認します。",
+      "say": "カクレミノ、ヒイラギモクセイ、シラカシを常緑広葉樹とする組合せでした。3種とも幅のある葉を持ち、冬にも木に葉が残ります。常緑は冬に木全体の葉が一度になくならない性質です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。カラマツは落葉針葉樹、カイヅカイブキは常緑針葉樹です。",
+      "say": "2番はカラマツなどを落葉広葉樹としています。カラマツは秋に葉を落とす針葉樹です。カイヅカイブキも針葉樹ですが、冬も葉が残ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。カツラは落葉広葉樹、コウヤマキは常緑針葉樹です。",
+      "say": "3番はカツラとコウヤマキを落葉針葉樹に含めています。カツラは落葉広葉樹で、コウヤマキは常緑針葉樹です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。トチノキは落葉広葉樹、ラクウショウは落葉針葉樹です。",
+      "say": "4番にはトチノキとラクウショウがありました。トチノキは落葉広葉樹、ラクウショウは葉を落とす針葉樹です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "例えばカラマツは冬に葉を落としますが、葉の形では針葉樹に入ります。",
+      "say": "常緑と落葉は葉が残るかどうか、広葉と針葉は樹木の分類で、別々に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,32 +167,54 @@
       "verdict": "correct",
       "judgement_span": "カクレミノ，ヒイラギモクセイ，シラカシは，常緑広葉樹である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "カラマツ，カイヅカイブキ，ポプラは，落葉広葉樹である。",
-      "error_span": "カラマツ，カイヅカイブキ，ポプラは，落葉広葉樹である。",
+      "judgement_span": "カラマツ，カイヅカイブキ",
+      "error_span": "カラマツ，カイヅカイブキ",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "カツラ，コウヤマキ，メタセコイヤは，落葉針葉樹である。",
-      "error_span": "カツラ，コウヤマキ，メタセコイヤは，落葉針葉樹である。",
+      "judgement_span": "カツラ，コウヤマキ",
+      "error_span": "カツラ，コウヤマキ",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "トチノキ，ラクウショウ，ヒマラヤスギは，常緑針葉樹である。",
-      "error_span": "トチノキ，ラクウショウ，ヒマラヤスギは，常緑針葉樹である。",
+      "judgement_span": "トチノキ，ラクウショウ",
+      "error_span": "トチノキ，ラクウショウ",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "樹木を2つの観点で分類",
+      "caption": "落葉する針葉樹もある",
+      "rows": [
+        [
+          "常緑広葉樹",
+          "カクレミノ・ヒイラギモクセイ・シラカシ"
+        ],
+        [
+          "落葉広葉樹",
+          "カツラ・トチノキ"
+        ],
+        [
+          "落葉針葉樹",
+          "カラマツ・ラクウショウ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

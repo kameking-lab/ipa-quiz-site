@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。調査記録したデータを計画と比較して検討する、という記述です。",
+      "say": "正解は2番。記録したデータを計画と比べて検討する段階です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図は計画、実施、点検、処置の順に回ります。",
+      "say": "実施の後に、記録のデータを計画と比べる、という選択肢でした。工事が予定どおりかを点検するため、実際の結果と目標との差を調べます。差が見つかると、次の処置で直す内容を決められます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。施工状態の記録は実施の段階で行います。",
+      "say": "1番の施工状態を記録する作業は、工事を行う実施段階です。記録を計画と比べると、点検になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。是正処置を実行するのは点検後の処置です。",
+      "say": "3番はずれを直す処置です。点検でずれが分かった後に行います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。事前調査は、施工方法を決める計画の段階です。",
+      "say": "4番は作業の前に現場を調べます。これは施工方法を決める計画段階です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "実施の直後の記号エーは点検で、記録した実績を計画と比較します。",
+      "say": "実施の後は、まず計画と実績を比較し、必要な手直しはその次に行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "調査記録したデータを計画と比較して検討する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -228,6 +228,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "施工管理を回す4段階",
+      "caption": "点検の段階で実績と計画を比べる",
+      "rows": [
+        [
+          "1. 計画",
+          "事前調査から方法を決める"
+        ],
+        [
+          "2. 実施",
+          "工事を行い、状態を記録"
+        ],
+        [
+          "3. 点検",
+          "計画と実績を比較"
+        ],
+        [
+          "4. 処置",
+          "必要に応じて手直し"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

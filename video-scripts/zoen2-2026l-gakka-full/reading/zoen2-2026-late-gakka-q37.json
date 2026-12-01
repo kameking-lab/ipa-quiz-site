@@ -124,7 +124,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "正解は1番と2番と4番です。1番。移植作業中に根鉢の土を落とさないようにするため、根鉢の表面をわら縄で巻き締めた。2番。乾燥による根鉢の崩れを防止するため、掘取り作業の前日に、十分に灌水を行った。4番。根鉢を埋め戻した後に、雨水や灌水が根鉢に集まり、浸透しやすいよう、水鉢を切った。",
+      "say": "正解は1番と2番と4番。根鉢を縄で巻く、前日に水をやる、埋めたあと水鉢を作る、の3つです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "ケヤキの移植では根鉢を崩さず運び、植付け後に根鉢へ水が届くよう整えます。",
+      "say": "1番は根鉢をわら縄で巻く、2番は掘る前日に水をやる、4番は植えた後に水鉢を作る内容でした。根鉢は、根の周りの土のかたまりです。縄を巻き、掘る前に土を湿らせると、土が崩れて根がむき出しになるのを防げます。水鉢は土で作る浅いくぼみで、水を根の周りに集めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。傷んだ切り口は切り直して整え、根の再生を促します。",
+      "say": "3番は根の切り口をそのままにするという内容でした。傷んだ切り口はきれいに切り直し、新しい根が伸びやすい状態にします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
         "choices[2]",
         "choices[4]"
       ],
-      "say": "適切なのは1番2番4番です。",
+      "say": "移植では根についた土を保ち、掘り取る前と植えた後に水を行き渡らせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "移植作業中に根鉢の土を落とさないようにするため，根鉢の表面をわら縄で巻き締めた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -181,15 +181,15 @@
       "verdict": "correct",
       "judgement_span": "乾燥による根鉢の崩れを防止するため，掘取り作業の前日に，十分に灌水を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "新根の発生をうながすために，根の切り口は切直しをせず，そのままとした。",
-      "error_span": "新根の発生をうながすために，根の切り口は切直しをせず，そのままとした。",
-      "reason_mode": "brief",
+      "judgement_span": "切直しをせず",
+      "error_span": "切直しをせず",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "correct",
       "judgement_span": "根鉢を埋め戻した後に，雨水や灌水が根鉢に集まり，浸透しやすいよう，水鉢を切った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
   ],
@@ -241,6 +241,28 @@
       "literal": "(4)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ケヤキを移すときに根を守る",
+      "caption": "根鉢は根の周りの土のかたまり",
+      "rows": [
+        [
+          "1. 掘取りの前日",
+          "土を湿らせる"
+        ],
+        [
+          "2. 運搬前",
+          "わら縄で根鉢を巻く"
+        ],
+        [
+          "3. 植えた後",
+          "水鉢を作り根に水を集める"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

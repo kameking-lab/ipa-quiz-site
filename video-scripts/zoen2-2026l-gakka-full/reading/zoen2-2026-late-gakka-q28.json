@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述イは正しい、記述ロは正しい、という記述です。",
+      "say": "正解は1番。規格外の数と、データのばらつきの両方を読み取れます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ヒストグラムでは測定値を階級別に数えます。",
+      "say": "規格の外に出た個数と、分布の広がりが分かるという組合せでした。ヒストグラムは、測定値を幅のある区間に分け、区間ごとの個数を棒にします。規格の線を置くと外れ方が見え、棒が横に広がる範囲からばらつきも分かります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。階級が広がる範囲を見れば、ばらつきの程度も分かります。",
+      "say": "2番はばらつきが分からないとします。棒が横軸のどこからどこまで広がるかを見ると、ばらつきが分かります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。規格値を重ねれば範囲外に分布するデータも確認できます。",
+      "say": "3番は規格の線を越えたデータを読めないとします。基準を重ねると、範囲外にあるデータがどれだけあるかを把握できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。いずれも度数分布から読み取れる特徴です。",
+      "say": "4番はどちらも読み取れないとします。棒の高さは個数、横の広がりは値のばらつきを示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "規格の上限、下限と重ねて範囲外の度数を見積もり、分布の幅も把握できます。",
+      "say": "ヒストグラムでは、横軸で測定値の範囲を、縦軸でその範囲に入る個数を読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,33 +166,55 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "正 正",
-      "error_span": "正 正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "正 誤",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤 正",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤 誤",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ヒストグラムで読むもの",
+      "caption": "棒は区間ごとの個数",
+      "rows": [
+        [
+          "横軸",
+          "測定値を区切った範囲"
+        ],
+        [
+          "縦軸",
+          "各範囲に入る個数"
+        ],
+        [
+          "規格との比較",
+          "上限・下限の外側を確認"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは乗越石、空欄ビーは客石です。",
+      "say": "正解は2番。エーは乗越石、ビーは客石です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図では、中潜りを越えた内露地側の記号エーが乗越石、外露地で客が待つ側にある記号ビーが客石です。",
+      "say": "中潜りを越えた内露地側のエーと、外露地の客が待つ場所のビーでした。中潜りは、茶庭の外側と内側の間を通る小さな入口です。そこを越えた足元にある石が乗越石で、外で客が待つ方にある石が客石です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記号ビーは亭主が立つ位置の石ではありません。",
+      "say": "1番はビーを亭主石とします。問題の場所は、茶会を開く亭主の位置ではなく、招かれた客が待つ場所です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記号エーは一般の飛石を指す位置ではなく、越えた先の乗越石です。",
+      "say": "3番はエーを踏石としています。中潜りを越えた特定の位置にあるので、名前は乗越石です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記号ビーは合っていますが、記号エーは乗越石です。",
+      "say": "4番は外露地の客石を当てていますが、入口を越えた内側の石の名前が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "中潜りの線を境にして、記号エー記号ビーがそれぞれどちらの露地にあるかを読みます。",
+      "say": "茶庭では、通り抜ける場所や客が待つ場所に応じて、置かれる石に名前があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "乗越石 亭主石",
-      "error_span": "乗越石 亭主石",
+      "judgement_span": "亭主石",
+      "error_span": "亭主石",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -195,22 +195,22 @@
       "verdict": "correct",
       "judgement_span": "乗越石 客石",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "踏石 亭主石",
-      "error_span": "踏石 亭主石",
+      "judgement_span": "踏石",
+      "error_span": "踏石",
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "踏石 客石",
-      "error_span": "踏石 客石",
+      "judgement_span": "踏石",
+      "error_span": "踏石",
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -243,6 +243,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "茶庭に置く石とその位置",
+      "caption": "中潜りは外露地と内露地をつなぐ入口",
+      "rows": [
+        [
+          "乗越石",
+          "中潜りを越えた内露地側の足元"
+        ],
+        [
+          "客石",
+          "外露地の客が待つ側"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

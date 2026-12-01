@@ -134,7 +134,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは合端、ビーは控えです。",
+      "say": "正解は2番。エーが合端、ビーが控えです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "空欄エーは石同士が接する合端、空欄ビーは壁面の奥へ入る方向の長さを表す控えです。",
+      "say": "石を並べたとき隣の石と接するエーと、壁の正面から奥に入る長さのビーが問われました。間知石は石積みに使う石です。隣の石と合わせる部分を合端と呼び、奥に埋まる方向の長さを控えと呼びます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記号エーが指しているのは表に見える正面ではなく、隣の石との接合面です。",
+      "say": "1番では接合する部分を見付きとします。見付きは、積んだとき正面に見える部分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記号エーを正面とする点、記号ビーを見込みとする点が図の名称と違います。",
+      "say": "3番はエーを見付きとしていますが、エーは隣の石とのつなぎ目になる合端です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記号エーは合端ですが、記号ビーは控えです。",
+      "say": "4番はビーを見込みとしています。石積みに使う間知石で、正面から奥へ入る長さは控えといいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "矢印が石の面を指すか、寸法の方向を示すかに注目します。",
+      "say": "石同士が接する部分は合端、壁の正面から裏へ向かう奥行きは控えです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "見付き 控 え",
-      "error_span": "見付き 控 え",
+      "judgement_span": "見付き",
+      "error_span": "見付き",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "合 端 控 え",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -209,8 +209,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "合 端 見込み",
-      "error_span": "合 端 見込み",
+      "judgement_span": "見込み",
+      "error_span": "見込み",
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -243,6 +243,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "間知石の部分の名前",
+      "caption": "石積みの正面と奥行きを区別",
+      "rows": [
+        [
+          "合端",
+          "隣の石と接する部分"
+        ],
+        [
+          "控え",
+          "壁の正面から奥へ向かう長さ"
+        ],
+        [
+          "見付き",
+          "正面に見える部分"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

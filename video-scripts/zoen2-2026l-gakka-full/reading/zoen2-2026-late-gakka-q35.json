@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。当該建設工事の下請契約を締結することです。",
+      "say": "正解は2番。下請契約を結ぶことは、建設業法に定める主任技術者の職務に含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "建設業法第26条の4は、工事を適正に実施するための技術上の管理を主任技術者の職務としています。",
+      "say": "主任技術者が下請契約を結ぶ、という選択肢でした。主任技術者には、工事の作り方や品質を技術面から管理する役割があります。下請けにどの工事を任せるか契約を結ぶことは、技術管理とは別の仕事です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。施工計画の作成は、条文に明記された技術上の職務です。",
+      "say": "1番の施工計画の作成は、工事をどう進めるかを決めるための技術上の職務です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。品質管理は、同条が挙げる技術上の職務です。",
+      "say": "3番の品質管理では、材料やでき上がった部分が必要な品質を満たすかを確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。施工に従事する人への技術的な指導と監督も職務です。",
+      "say": "4番は現場の作業者への技術の指導と監督です。適切な工事の方法を伝えて、実施を確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "施工計画、品質、技術指導はいずれも同条に列挙されています。",
+      "say": "主任技術者が担当するのは、施工の計画、品質、技術上の指導と監督です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,9 +173,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "当該建設工事の下請契約を締結すること",
-      "error_span": "当該建設工事の下請契約を締結すること",
-      "reason_mode": "brief",
+      "judgement_span": "下請契約を締結",
+      "error_span": "下請契約を締結",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -201,6 +201,24 @@
       "source": [
         "https://laws.e-gov.go.jp/law/324AC0000000100/20241213_506AC0000000049"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "建設業法の主任技術者の職務",
+      "caption": "工事の技術面を管理する",
+      "rows": [
+        [
+          "技術上の職務",
+          "施工計画・品質管理・技術指導"
+        ],
+        [
+          "下請契約",
+          "契約手続"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

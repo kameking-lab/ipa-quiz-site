@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述イは正しい、記述ロは正しい、という記述です。",
+      "say": "正解は1番。資材や工具の使い回しも、作業員数の変動を抑える計画も正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "資材、工具を繰り返し使える工程にし、日ごとの作業員数の変動を抑えると、余分な資材や待ち時間を減らせます。",
+      "say": "資材や工具を繰り返し使い、日ごとの作業員数をならすという内容でした。ある作業で使い終えた資材を、次の作業に回せば余分な購入を減らせます。必要な人の数を日ごとにそろえると、人手不足や待ち時間を減らせます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。作業員の過不足を小さくする計画も適切です。",
+      "say": "2番は人の数をならすロを誤りとします。作業が同じ日に集中しないように組むと、人を急に増減させる必要が減ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。仮設資材や工具を工程間で使い回す計画も適切です。",
+      "say": "3番は資材や工具を次の作業でも使うイを誤りとします。使う日を分けて繰り返し使うと、予備の資材を抑えられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。資材の転用と労務の平準化の両方が工程の経済性に役立ちます。",
+      "say": "4番はどちらも誤りとします。道具と人手の両方の無駄を減らす計画です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "施工工程の経済性は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "資材を繰り返し使い、人の待ち時間を減らすと、工事の無駄を抑えられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,33 +166,51 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "正 正",
-      "error_span": "正 正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "正 誤",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤 正",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤 誤",
-      "error_span": null,
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "工程の経済性を高める工夫",
+      "caption": "資材と人手の過不足を減らす",
+      "rows": [
+        [
+          "資材の転用",
+          "使い終わった工具・資材を別の作業へ回す"
+        ],
+        [
+          "作業員数の平準化",
+          "日ごとの人数の増減を抑える"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

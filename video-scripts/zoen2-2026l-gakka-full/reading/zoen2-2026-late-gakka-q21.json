@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは放熱、空欄ビーは高いです。",
+      "say": "正解は3番。エーが放熱で、ビーが高い、です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "白色エルイーディーは熱を逃がして温度上昇を抑えます。",
+      "say": "白色エルイーディーは熱を逃がす対策が必要で、発光効率は高いという組合せでした。熱がたまると、部品の温度が上がり性能が落ちやすくなります。対策は放熱です。発光効率は同じ電力でどれだけ光が出るかで、設問の比較では白色エルイーディーの方が高いです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。発光効率の比較は合っていますが、必要なのは熱を逃がす対策です。",
+      "say": "1番は効率が高いとしていますが、熱をためる蓄熱も選んでいます。部品を守るには、外へ熱を逃がします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。蓄熱とする点、発光効率が低いとする点が違います。",
+      "say": "2番は蓄熱と効率が低いを選んでいます。熱を逃がし、設問のランプとの比較では効率が高い方です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。放熱は合っていますが、本問の発光効率の比較が逆です。",
+      "say": "4番の放熱は合います。エルイーディーの発光効率を低いとする点が、設問の比較と逆です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "比較対象の高圧ナトリウムランプに対して、設問では発光効率が高い組合せを選びます。",
+      "say": "白色エルイーディーを使うときは、光の効率と、部品の温度の両方を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,8 +165,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "蓄熱 高い",
-      "error_span": "蓄熱 高い",
+      "judgement_span": "蓄熱",
+      "error_span": "蓄熱",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -183,14 +183,14 @@
       "verdict": "correct",
       "judgement_span": "放熱 高い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "放熱 低い",
-      "error_span": "放熱 低い",
+      "judgement_span": "低い",
+      "error_span": "低い",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }
@@ -210,6 +210,24 @@
       "literal": "LED",
       "meaning": "英字・式・略語の読み",
       "reading": "エルイーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "白色LEDで考える2つの性質",
+      "caption": "設問の高圧ナトリウムランプとの比較",
+      "rows": [
+        [
+          "放熱",
+          "部品から熱を逃がす"
+        ],
+        [
+          "高い発光効率",
+          "同じ電力でより多くの光"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

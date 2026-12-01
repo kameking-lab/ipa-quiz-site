@@ -120,7 +120,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。排水管へ接続する取付け管を、排水管の中心線から下方に取り付けたです。",
+      "say": "正解は3番。排水の取付管を本管の中心線より下に付けるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "取付管は本管の中心線より上に接続し、本管の流れを妨げにくい位置とします。",
+      "say": "取付管を、排水の本管の中心線から下に取り付けるという内容でした。本管の下側には排水が流れます。横から来る取付管は中心線より上につなぎ、本管内の流れを妨げにくくします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。12パーミルは水が自然に流れるよう下り勾配を設けた施工です。",
+      "say": "1番は12パーミルの勾配を付けるという内容でした。パーミルは千分のいくつかを示します。下りの傾きに沿って水が自然に流れます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。流下方向に向けて接続すると、本管の流れに合流しやすくなります。",
+      "say": "2番は本管の水が流れる方へ、60度の方向でつなぐという内容でした。流れに逆らわない向きで合流させます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。桝の底から離して接続すれば、底部に沈殿物がたまる空間を確保できます。",
+      "say": "4番は排水桝の底から20センチメートル上に管を付けるという内容でした。底には泥などが沈む場所を確保できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "12パーミルの勾配や流下方向に向けた合流と、管断面の接続位置は別の条件です。",
+      "say": "取付管は本管の中心線より上から、流れる向きに合わせて合流させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,9 +187,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "排水管へ接続する取付け管を，排水管の中心線から下方に取り付けた。",
-      "error_span": "排水管へ接続する取付け管を，排水管の中心線から下方に取り付けた。",
-      "reason_mode": "brief",
+      "judgement_span": "中心線から下方",
+      "error_span": "中心線から下方",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -211,6 +211,28 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "取付管をつなぐ3つの条件",
+      "caption": "勾配・向き・高さを区別",
+      "rows": [
+        [
+          "取付管の傾き",
+          "12‰"
+        ],
+        [
+          "本管に入る向き",
+          "流下方向へ60°"
+        ],
+        [
+          "本管に入る高さ",
+          "中心線より上"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

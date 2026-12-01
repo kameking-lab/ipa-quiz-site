@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。工種イーは、工種ビー、シー、ディーが完了していなくても着手できる、という記述です。",
+      "say": "正解は3番。工種イーは、ビー、シー、ディーの完了を待たずに着手できます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "バーが重なる期間を見ます。",
+      "say": "イーを始めるとき、ビー、シー、ディーがまだ終わっていなくてもよいという記述でした。横棒は、それぞれの工事が始まってから終わるまでの期間です。イーの横棒の始まりが、ビー、シー、ディーの終わりより前にあるので、同時に作業する期間があります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。バーの長さから、シーを短縮すると工事全体も必ず短縮するとは判断できません。",
+      "say": "1番はシーを1日短くすれば、全体も必ず短くなるとします。シーの完了が他の作業の開始を左右するかは、横棒だけでは分かりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ディーが1日遅れたときの全体への影響を、この図だけから確定することはできません。",
+      "say": "2番はディーの1日の遅れで、全体も必ず延びるとします。別の作業をどれだけ待たせるかまでは示されていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。全体の工事は14日目より後も続き、工種エフのバーは17日目まであります。",
+      "say": "4番は全体を14日間とします。しかし工種エフは、17日目まで続きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "工種イーのバーは、工種ビー、シー、ディーのバーがいずれも終わっていない時点で始まっています。",
+      "say": "バーチャートでは着手と完了の日を比べられ、予定を変えたときの影響には別の情報が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,16 +182,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "工種Ｃを1 日短縮すると，必ず全体工期が1 日短縮される。",
-      "error_span": "工種Ｃを1 日短縮すると，必ず全体工期が1 日短縮される。",
+      "judgement_span": "必ず",
+      "error_span": "必ず",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "工種Ｄが1 日遅れると，必ず全体工期が1 日延びる。",
-      "error_span": "工種Ｄが1 日遅れると，必ず全体工期が1 日延びる。",
+      "judgement_span": "必ず",
+      "error_span": "必ず",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -200,14 +200,14 @@
       "verdict": "correct",
       "judgement_span": "工種Ｅは，工種Ｂ，Ｃ，Ｄが完了していなくても着手できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "全体工期は 14 日間である。",
-      "error_span": "全体工期は 14 日間である。",
+      "judgement_span": "14 日間",
+      "error_span": "14 日間",
       "reason_mode": "brief",
       "covered_by": "reason-13"
     }

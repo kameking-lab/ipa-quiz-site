@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述イは正しい、記述ロは誤りです。",
+      "say": "正解は2番。イは正しく、ロは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピートモスは植物由来の有機質材で保肥性を改善します。",
+      "say": "イはピートモスで肥料を保ちやすくするという説明でした。ピートモスは、湿地の植物などが分解しきらずに残った材料です。一方ロのバーミキュライトは、鉱物を加熱して膨らませたものです。植物由来の有機質の仲間としたところが違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。記述ロのバーミキュライトの分類が誤りです。",
+      "say": "1番はロを正とします。バーミキュライトの材料は鉱物で、分類は無機質です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。記述イは保肥性の改善を述べており正しいです。",
+      "say": "3番はイを誤りとします。ピートモスを混ぜると、肥料の成分を土に保つ働きを補えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。記述イまで誤りとする点が違います。",
+      "say": "4番はイも誤りとしますが、ピートモスを植物由来の改良材とする説明は正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "バーミキュライトは鉱物を加熱して膨張させた無機質材です。",
+      "say": "土壌改良材は、材料が何からできているかと、改善する性質を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,8 +165,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正 正",
-      "error_span": "正 正",
+      "judgement_span": "正",
+      "error_span": "正",
       "reason_mode": "brief",
       "covered_by": "reason-10"
     },
@@ -175,22 +175,22 @@
       "verdict": "correct",
       "judgement_span": "正 誤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤 正",
-      "error_span": "誤 正",
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤 誤",
-      "error_span": "誤 誤",
+      "judgement_span": "誤",
+      "error_span": "誤",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     }
@@ -200,6 +200,24 @@
       "literal": "pH",
       "meaning": "英字・式・略語の読み",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "2種類の土壌改良材",
+      "caption": "有機質と無機質は材料の違い",
+      "rows": [
+        [
+          "ピートモス",
+          "湿地の植物由来。有機質"
+        ],
+        [
+          "バーミキュライト",
+          "鉱物由来。無機質"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
