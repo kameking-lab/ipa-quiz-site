@@ -106,7 +106,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。耐熱性がよいです。",
+      "say": "正解は2番。長所として不適当なのは、耐熱性がよいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アルミニウムは鉄材より耐熱性が優れるとはいえず、この肢が長所として不適切です。",
+      "say": "2番は耐熱性がよい、という説明でした。耐熱性とは、高い温度でも性質を保つ力です。アルミニウムは鉄材と比べて、高温での強さを長所とはいえません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アルミニウムは鉄材より密度が小さく軽量であり、長所として適切な説明です。",
+      "say": "1番の軽量とは、同じ大きさなら重さが小さいことです。アルミニウムは鉄材より密度が小さいので、同じ体積なら軽くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。表面の酸化皮膜により大気中で耐食性を持つことは、長所として適切です。",
+      "say": "3番は、大気中でさびにくいという耐食性の話です。表面にできる酸化皮膜が、内側の金属まで反応が進むのを抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加工が容易であることはアルミニウムの長所であり、原問の不適切なものではありません。",
+      "say": "4番の加工が容易とは、材料の形を変えやすいということで、アルミニウムの長所です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軽さや耐食性は、高温での強さとは別の性質です。",
+      "say": "鉄材と比べるときは、軽さ、腐食への強さ、加工のしやすさを、高温への強さとは分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,15 +159,15 @@
       "verdict": "incorrect",
       "judgement_span": "軽量である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "耐熱性がよい。",
-      "error_span": "耐熱性がよい。",
-      "reason_mode": "brief",
+      "judgement_span": "耐熱性がよい",
+      "error_span": "耐熱性がよい",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "大気中で使用される場合、耐食性がよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -192,6 +192,42 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "アルミニウムの性質",
+      "rows": [
+        [
+          "耐熱性",
+          "鉄材に対する長所に当たらない"
+        ],
+        [
+          "軽さ",
+          "同じ体積で軽い"
+        ],
+        [
+          "耐食性",
+          "表面の酸化皮膜が保護"
+        ],
+        [
+          "加工性",
+          "形を変えやすい"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

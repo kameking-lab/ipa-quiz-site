@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは耐火構造、空欄イは避難階段又は特別避難階段、空欄ウは2です。",
+      "say": "正解は2番。耐火構造で、避難階段又は特別避難階段にした直通階段が2つ以上です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "特定主要構造部が耐火構造で、避難階段又は特別避難階段とした直通階段が2以上ある。",
+      "say": "2番は、耐火構造と、避難用の直通階段が2つ以上という条件でした。特定主要構造部とは、建物の柱や床などのうち法令で定める部分です。まずここを耐火構造にします。直通階段は、避難階段か特別避難階段にしたものを数えます。その数が2つ以上なら、この文の条件を満たします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。耐火構造の条件は合うが、直通階段が1以上という条件では不足する。",
+      "say": "1番は耐火構造でも階段が1つ以上という組合せなので、必要な2つを確保できない場合があります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。直通階段の数は合うが、準耐火構造まで含める点が設問の緩和条件に合いません。",
+      "say": "3番は階段を2つ以上としますが、柱や床の条件を準耐火構造まで広げています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。準耐火構造を含める点と、直通階段が1以上とする点の両方が条件に合いません。",
+      "say": "4番は準耐火構造を含み、階段も1つ以上なので、構造と数の両方が条件から外れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定主要構造部、直通階段の種類、階段の数の三つをすべて確認します。",
+      "say": "人数を2倍に読み替える条件は、建物の構造、階段の種類と数をそれぞれ確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,8 +171,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "耐火構造特別避難階段 1",
-      "error_span": "耐火構造特別避難階段 1",
+      "judgement_span": "1",
+      "error_span": "1",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -181,22 +181,22 @@
       "verdict": "correct",
       "judgement_span": "耐火構造避難階段又は特別避難階段 2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "耐火構造又は準耐火構造避難階段 2",
-      "error_span": "耐火構造又は準耐火構造避難階段 2",
+      "judgement_span": "又は準耐火構造",
+      "error_span": "又は準耐火構造",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "耐火構造又は準耐火構造避難階段又は特別避難階段 1",
-      "error_span": "耐火構造又は準耐火構造避難階段又は特別避難階段 1",
+      "judgement_span": "又は準耐火構造",
+      "error_span": "又は準耐火構造",
       "reason_mode": "brief",
       "covered_by": "s13"
     }
@@ -221,6 +221,33 @@
       "literal": "【ウ】",
       "meaning": "穴埋めのラベル",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "人員基準を2倍にできる条件",
+      "rows": [
+        [
+          "特定主要構造部",
+          "耐火構造"
+        ],
+        [
+          "直通階段の種類",
+          "避難階段または特別避難階段"
+        ],
+        [
+          "直通階段の数",
+          "2つ以上"
+        ]
+      ]
     }
   ]
 }

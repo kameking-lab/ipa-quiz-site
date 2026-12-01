@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは10、空欄イは都道府県知事です。",
+      "say": "正解は3番。アは10日、イは再交付した都道府県知事です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "再交付後に亡失免状を見つけたときは、10日以内に再交付した都道府県知事に提出する。",
+      "say": "3番は、発見から10日以内に、再交付した都道府県知事へ出す組合せです。亡失とは、免状をなくすことです。再交付で新しい免状を受けた後、見つけた古い免状を提出します。期限を数える起点は、再交付の日ではなく古い免状を見つけた日です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発見した旧免状の提出は、再交付を行った機関に対して行います。",
+      "say": "古い免状を見つけたら、発見後10日以内に、それを再交付した都道府県知事へ提出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：20　イ：市町村長",
-      "error_span": "ア：20　イ：市町村長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：14　イ：消防長",
-      "error_span": "ア：14　イ：消防長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -165,14 +165,14 @@
       "verdict": "correct",
       "judgement_span": "ア：10　イ：都道府県知事",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：7　イ：消防署長",
-      "error_span": "ア：7　イ：消防署長",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -192,6 +192,30 @@
       "literal": "【イ】",
       "meaning": "穴埋めのラベル",
       "reading": "空欄イ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "timeline",
+      "title": "再交付後に古い免状を発見",
+      "rows": [
+        [
+          "再交付",
+          "新しい免状を受け取る"
+        ],
+        [
+          "発見",
+          "古い免状が見つかる"
+        ],
+        [
+          "10日以内",
+          "再交付した都道府県知事に提出"
+        ]
+      ]
     }
   ]
 }

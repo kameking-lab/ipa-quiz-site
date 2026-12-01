@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。せん断応力です。",
+      "say": "正解は3番。リベットの断面に生じるのは、せん断応力です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "2枚の板が互いにずれる方向に引かれ、リベット断面エックスとエックスダッシュにはせん断応力が生じる。",
+      "say": "3番は、断面をずらす向きに働く、せん断応力です。リベットは重ねた板を留める金属の部品です。鋼板を逆向きに引くと、リベットにも逆向きの力がかかります。力は鋼板の境目の断面に沿っています。断面を引き離したり押しつぶしたりせず、両側を横にずらします。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "応力の種類は、板を引くという動作より、対象の断面に対する力の向きから判断します。",
+      "say": "板が引っ張られていても、リベットの断面に沿ってずらす力なら、せん断です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "引張応力",
-      "error_span": "引張応力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -165,7 +165,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "圧縮応力",
-      "error_span": "圧縮応力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -174,14 +174,14 @@
       "verdict": "correct",
       "judgement_span": "せん断応力",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ねじり応力",
-      "error_span": "ねじり応力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -215,6 +215,30 @@
       "audio_mode": "overview",
       "gist_note": "二枚の鋼板を重ね、一つのリベットでつないだ側面図です。二枚の板は反対向きに引かれ、エックスとエックスダッシュの断面は、鋼板同士の接触面に沿ってリベットを横切ります。",
       "source": "/images/questions/shobo-setsubishi-kou1/2026-q16-rivet.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "力の向きと応力",
+      "rows": [
+        [
+          "対象",
+          "鋼板の境目を通るリベット断面"
+        ],
+        [
+          "断面に沿う力",
+          "横にずらす → せん断"
+        ],
+        [
+          "断面に垂直な力",
+          "引き離す・押しつぶす"
+        ]
+      ]
     }
   ]
 }

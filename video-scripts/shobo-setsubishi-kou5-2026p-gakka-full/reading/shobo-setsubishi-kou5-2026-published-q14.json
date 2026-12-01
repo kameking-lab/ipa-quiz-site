@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。100ニュートンです。",
+      "say": "正解は3番。つり合う力は100ニュートンです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "物体とつながる下段の動滑車では、400ニュートンを二本で支えるので、張力は1本あたり200ニュートンです。中段の動滑車も二本で支えるので、力エフは100ニュートンです。",
+      "say": "3番の100ニュートンになるまで、下から順に求めます。重力は400ニュートンです。ロープと滑車の重さや摩擦は考えません。動滑車は、荷物と一緒に動く滑車です。最下段ではロープ2本で荷物を支えます。400を2で割り、張る力は200ニュートンです。次の動滑車もロープ2本で支えます。200を2で割ると100ニュートンです。上の固定滑車は、引く力の向きだけを変えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。200ニュートンは下段を支えるロープの張力であり、中段の動滑車による半減を反映していない。",
+      "say": "4番の200ニュートンは、下の動滑車を支えるロープ1本分でした。求める力は、その上でもう一度半分になった値です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動滑車を一段ずつ見て、その滑車を支えるロープの張力を求めます。",
+      "say": "荷物から上へたどり、動滑車ごとに、下から受ける力を支えるロープの本数で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "25 N",
-      "error_span": "25 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -189,7 +189,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "50 N",
-      "error_span": "50 N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -205,8 +205,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "200 N",
-      "error_span": "200 N",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     }
   ],
@@ -244,6 +244,43 @@
       "audio_mode": "overview",
       "gist_note": "物体エーを支える滑車とロープの図です。物体エーにつながる下段の動滑車を支えるロープは、中段の動滑車につながっています。力エフを加えるロープは、上段の固定滑車を通ります。",
       "source": "/images/questions/shobo-setsubishi-kou1/2026-q14-pulleys.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "動滑車を下から順に計算",
+      "rows": [
+        [
+          "下段の張力",
+          "400 N ÷ 2 = 200 N"
+        ],
+        [
+          "中段の張力",
+          "200 N ÷ 2 = 100 N"
+        ],
+        [
+          "固定滑車",
+          "向きだけ変わる → 100 N"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "重力 400 N",
+        "動滑車 2段",
+        "各段 2本で支持",
+        "自重・摩擦なし"
+      ],
+      "active": {
+        "s12": 0,
+        "s13": 1,
+        "s14": 2
+      }
     }
   ]
 }

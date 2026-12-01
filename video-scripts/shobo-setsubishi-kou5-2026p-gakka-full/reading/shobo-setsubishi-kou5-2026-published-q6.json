@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。防火管理者です。",
+      "say": "正解は2番。点検や整備を含む消防計画を作るのは、防火管理者です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "消防用設備等の点検、整備事項を含む消防計画を作成するのは、防火管理者です。",
+      "say": "2番は防火管理者です。消防計画は、建物で火災を防ぎ、いざというときに備える取決めです。防火管理者が設備の点検や整備のことも含めて、計画を作ります。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。消防設備士という資格者であることだけで、消防計画の作成主体となるわけではありません。",
+      "say": "1番の消防設備士は設備の工事や整備を担う資格で、その資格だけで計画の作成者にはなりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。防火対象物点検資格者は、消防計画の作成者を定めるこの規定の主体ではありません。",
+      "say": "3番の防火対象物点検資格者は防火管理の状況を点検する資格で、ここで問う計画を立てる役とは別です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。管理権原者は防火管理者を選任する側であり、消防計画を作成する役割とは区別する。",
+      "say": "4番は、建物を管理する権限を持つ人でした。その人は、防火管理者を選びます。計画を作るのは、選ばれた防火管理者です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "防火管理者を選任する役割と、計画を作成する役割を分けて覚えます。",
+      "say": "消防計画を作成するのは防火管理者で、その人を選任するのは建物の管理権原者です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "消防設備士",
-      "error_span": "消防設備士",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -170,14 +170,14 @@
       "verdict": "correct",
       "judgement_span": "防火管理者",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "防火対象物点検資格者",
-      "error_span": "防火対象物点検資格者",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -185,8 +185,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "防火対象物の管理について権原を有する者",
-      "error_span": "防火対象物の管理について権原を有する者",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -195,6 +195,42 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "消防計画と各資格の役割",
+      "rows": [
+        [
+          "防火管理者",
+          "計画を作成"
+        ],
+        [
+          "消防設備士",
+          "設備の工事や整備"
+        ],
+        [
+          "防火対象物点検資格者",
+          "防火管理の状況を点検"
+        ],
+        [
+          "管理権原者",
+          "防火管理者を選任"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。作動に異常を生じた場合に備えて、分解掃除のしやすい構造とすることです。",
+      "say": "正解は4番。規格に定められていないのは、分解掃除をしやすくすることです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "動作に異常が出た場合の分解掃除のしやすさは、設問の規格で要求されていない。",
+      "say": "4番は、異常に備えて分解掃除をしやすくする、という記述でした。調速器は、緩降機で人が降りる速さを調整する部分です。問われている規格は、降下中に機能を保てることを求めます。分解掃除のしやすさは、調速器の要件に挙げられていません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。降下速度を調整するときに発生する熱で、機能に異常が起きないことが必要です。",
+      "say": "1番は、降下中に出る熱で機能が異常を起こさないことです。降下中も速度を調整し続けるため、規格に含まれます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。砂などが入り込むと制動に支障を生じ得るので、異物が容易に入らない構造にする。",
+      "say": "2番は、砂などが入りにくい構造にすることです。異物が入り込むと速度の調整を妨げるおそれがあるので、これも規格に含まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。調速器を保護するカバーには、堅固な構造が求められる。",
+      "say": "3番のカバーを堅固にする条件も、調速器を保護するための規格に含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調速器の規格では、降下中に調速機能を保つ構造を確認します。",
+      "say": "緩降機の調速器は、降下時に熱や異物の影響を受けても調速できるよう、構造と機能が規定されています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "降下時に発生する熱によって機能に異常を生じないこと。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "機能に異常を生じさせるおそれのある砂その他の異物が容易に入らないよう措置されていること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,9 +182,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "作動に異常を生じた場合に備えて、分解掃除のしやすい構造とすること。",
-      "error_span": "作動に異常を生じた場合に備えて、分解掃除のしやすい構造とすること。",
-      "reason_mode": "brief",
+      "judgement_span": "分解掃除のしやすい構造",
+      "error_span": "分解掃除のしやすい構造",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     }
   ],
@@ -193,6 +193,42 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "調速器の基準",
+      "rows": [
+        [
+          "分解掃除",
+          "しやすさは要件にない"
+        ],
+        [
+          "降下中の熱",
+          "熱で機能に異常を生じない"
+        ],
+        [
+          "砂などの異物",
+          "容易に入らない構造"
+        ],
+        [
+          "カバー",
+          "堅固な構造"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }
