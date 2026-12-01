@@ -1,0 +1,296 @@
+{
+  "question_id": "ahaki-hari-kyu-2025-annual-pm-q155",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_33_harikyu_pm.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_33_hk.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題155、156 の問いに答えよ。\n「35 歳の男性。インスタント麺ばかり食べている。全身がだるく、最近は下肢にしびれがみられる。膝蓋腱反射は減弱し、近医でビタミン不足と言われた。」",
+    "conditions": [
+      "不足しているビタミンはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンA"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミンB1"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミンB12"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンD"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "不足しているビタミンはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問155。症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題155、156 の問いに答えよ。35 歳の男性。インスタント麺ばかり食べている。全身がだるく、最近は下肢にしびれがみられる。膝蓋腱反射は減弱し、近医でビタミン不足と言われた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "不足しているビタミンはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンビー1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミンビー12。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンディー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不足しているビタミンはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビタミンビー1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミンビー1という内容でした。正解です。ビタミンビー1が不足すると糖代謝が障害され、末梢神経障害を起こします。だるさ、下肢のしびれ、腱反射の減弱はこれに合います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミンエーという内容でした。ビタミンエーの不足は、夜盲症や眼球乾燥症などが典型です。本症例の末梢神経障害と腱反射の減弱とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビタミンビー12という内容でした。ビタミンビー12の不足は巨赤芽球性貧血や神経障害の原因になります。ただし、インスタント麺中心の食事、だるさ、下肢のしびれ、膝蓋腱反射減弱という組み合わせでは、公式正答はビタミンビー1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミンディーという内容でした。ビタミンディーの不足は、くる病や骨軟化症などの骨の障害が典型です。本症例の末梢神経症状とは合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インスタント麺中心の偏った食事で、全身のだるさ、下肢のしびれ、膝蓋腱反射の減弱がみられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ビタミンB1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンB12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "症例",
+      "rows": [
+        [
+          "2番",
+          "正解です"
+        ],
+        [
+          "1番",
+          "ビタミンAの不足は、夜盲症や眼球乾燥症などが典型です"
+        ],
+        [
+          "3番",
+          "ビタミンB12の不足は巨赤芽球性貧血や神経障害の原因になります"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
+    }
+  ]
+}
