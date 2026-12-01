@@ -1,0 +1,293 @@
+{
+  "question_id": "cfp-3-2026-round2-gakka-q46",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_q.pdf#page=47",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_02_CFP03_a.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "(設問F)高倉さんは、2023年1月31日にPY株式会社を退職して退職一時金を受け取り、2026年3月31日にPZ株式会社を退職して退職一時金500万円を受け取った。以下の<資料>に基づき、高倉さんがPZ社から受け取った退職一時金に係る所得税の計算上の退職所得の金額として、正しいものはどれか。\n<資料>",
+    "conditions": [
+      "特定役員退職手当等に該当せず、障害者になったことを理由とする退職ではありません。退職所得の手続きは適正に行い、ピーワイ社の退職一時金は同社の勤続年数に対応する退職所得控除額以上でした。その年とその前年以前4年以内の退職手当の算定基礎の勤続期間に重複があれば、その重複期間に対応する控除額を差し引きます。この問ではピーゼット社の勤続期間による退職所得控除額から、両社の重複期間の1年未満の端数を切り捨てて求めた退職所得控除額を引きます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "70万円"
+      },
+      {
+        "label_official": "2",
+        "text": "170万円"
+      },
+      {
+        "label_official": "3",
+        "text": "190万円"
+      },
+      {
+        "label_official": "4",
+        "text": "340万円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "退職一時金と退職所得。正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。退職一時金と退職所得。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問エフ、高倉さんは、2023年1月31日にピー ワイ株式会社を退職して退職一時金を受け取り、2026年3月31日にピー ゼット株式会社を退職して退職一時金500万円を受け取った。以下の。資料。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "に基づき、高倉さんがピー ゼット社から受け取った退職一時金に係る所得税の計算上の退職所得の金額として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-06",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "勤続期間を横向きの時間軸に示した図です。ピーワイ社は2000年4月1日入社から2023年1月31日退職まで、ピーゼット社は2017年6月1日入社から2026年3月31日退職までの8年10ヵ月です。二つの勤続期間は5年8ヵ月重なっています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-07",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "特定役員退職手当等に該当せず、障害者になったことを理由とする退職ではありません。退職所得の手続きは適正に行い、ピーワイ社の退職一時金は同社の勤続年数に対応する退職所得控除額以上でした。その年とその前年以前4年以内の退職手当の算定基礎の勤続期間に重複があれば、その重複期間に対応する控除額を差し引きます。この問ではピーゼット社の勤続期間による退職所得控除額から、両社の重複期間の1年未満の端数を切り捨てて求めた退職所得控除額を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。70万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。170万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。190万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。340万円。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "退職一時金と退職所得。正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。170万円です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ピーゼット社での8年10ヵ月は9年に切り上げ、控除額は年40万円の9年分で360万円です。重複する5年8ヵ月は資料の指示により5年に切り捨て、対応する控除額は200万円です。差し引き160万円が調整後の控除です。一時金500万円から引いた残り340万円の半分、170万円が退職所得です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "勤続期間と重複期間で、端数の扱いが異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "70万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "170万円",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "190万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "340万円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "F",
+      "meaning": "英字または略称",
+      "reading": "エフ"
+    },
+    {
+      "literal": "PY",
+      "meaning": "英字または略称",
+      "reading": "ピー ワイ"
+    },
+    {
+      "literal": "PZ",
+      "meaning": "英字または略称",
+      "reading": "ピー ゼット"
+    },
+    {
+      "literal": "(",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括りまたは引用の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ピーゼット社での8年10ヵ月は9年に切り上げ、控除額は年40万円の9年分で360万円です",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2732.htm"
+    }
+  ]
+}
