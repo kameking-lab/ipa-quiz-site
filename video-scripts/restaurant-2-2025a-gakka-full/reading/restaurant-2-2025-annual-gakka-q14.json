@@ -1,0 +1,165 @@
+{
+  "question_id": "restaurant-2-2025-annual-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=10"
+  },
+  "title": "問14。西洋料理に使用される主な食材。",
+  "original": {
+    "prompt": "西洋料理に使用される主な食材において、scallop は貝殻以外はほとんどの部位が食べられるが、ウロと呼ばれる中腸腺は食用にしない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正",
+    "question_official_label": "14"
+  },
+  "ask": {
+    "text": "西洋料理に使用される主な食材についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。西洋料理に使用される主な食材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "西洋料理に使用される主な食材において、scallop は貝殻以外はほとんどの部位が食べられるが、ウロと呼ばれる中腸腺は食用にしない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q14.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q14.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "西洋料理に使用される主な食材についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、正、記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q14.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、西洋料理に使用される主な食材において、scallop は貝殻以外はほとんどの部位が食べられるが、ウロと呼ばれる中腸腺は食用にしないという内容でした。ホタテの中腸腺であるウロは、食用にする部位から除く。貝殻を外せば内部をすべて同じように食べられるとは考えず、可食部と除去する部位を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q14.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "貝殻を外せば内部をすべて同じように食べられるとは考えず、可食部と除去する部位を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.reason1",
+        "q14.summary1"
+      ],
+      "kind": "table",
+      "title": "西洋料理に使用される主な食材",
+      "rows": [
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "ホタテの中腸腺であるウロは、食用にする部位から除く"
+        ],
+        [
+          "補足",
+          "貝殻を外せば内部をすべて同じように食べられるとは考えず、可食部と除去する部位を区別する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ]
+}

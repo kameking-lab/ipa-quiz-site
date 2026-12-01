@@ -1,0 +1,165 @@
+{
+  "question_id": "restaurant-2-2025-annual-gakka-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=5",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=10"
+  },
+  "title": "問52。リキュール。",
+  "original": {
+    "prompt": "リキュールとは、アルコールをベースに、糖分と植物系の香味成分および動物系の乳や卵などから造られる醸造酒である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤",
+    "question_official_label": "52"
+  },
+  "ask": {
+    "text": "リキュールについての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q52.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。リキュール。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リキュールとは、アルコールをベースに、糖分と植物系の香味成分および動物系の乳や卵などから造られる醸造酒である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q52.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q52.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リキュールについての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q52.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、誤、記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q52.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、リキュールとは、アルコールをベースに、糖分と植物系の香味成分および動物系の乳や卵などから造られる醸造酒であるという内容でした。リキュールを醸造酒と分類した点が誤り。酒に糖分や香味等を加えて作るもので、果実や穀類を発酵させた酒そのものという分類とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q52.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "酒に糖分や香味等を加えて作るもので、果実や穀類を発酵させた酒そのものという分類とは区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q52.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q52.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q52.reason1",
+        "q52.summary1"
+      ],
+      "kind": "table",
+      "title": "リキュール",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断の根拠",
+          "リキュールを醸造酒と分類した点が誤り"
+        ],
+        [
+          "補足",
+          "酒に糖分や香味等を加えて作るもので、果実や穀類を発酵させた酒そのものという分類とは区別する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ]
+}

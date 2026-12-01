@@ -1,0 +1,165 @@
+{
+  "question_id": "restaurant-2-2025-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a2.pdf#page=10"
+  },
+  "title": "問11。料飲サービス。",
+  "original": {
+    "prompt": "料飲サービスを行う立場から心掛けるべき食事のサービスマナーの基本の１つに、「料理や飲物の適切なサジェッションを行う」がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正",
+    "question_official_label": "11"
+  },
+  "ask": {
+    "text": "料飲サービスについての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。料飲サービス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "料飲サービスを行う立場から心掛けるべき食事のサービスマナーの基本の1つに、料理や飲物の適切なサジェッションを行うがある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q11.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "料飲サービスについての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、正、記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、料飲サービスを行う立場から心掛けるべき食事のサービスマナーの基本の1つに、料理や飲物の適切なサジェッションを行うがあるという内容でした。食事のサービスでは、注文を待つだけでなく、料理や飲み物を適切に提案します。お客が希望に合うものを選べるよう、知識を使って選択を助けることも接客の役割になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q11.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "お客が希望に合うものを選べるよう、知識を使って選択を助けることも接客の役割になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.reason1",
+        "q11.summary1"
+      ],
+      "kind": "table",
+      "title": "料飲サービス",
+      "rows": [
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "食事のサービスでは、注文を待つだけでなく、料理や飲み物を適切に提案する"
+        ],
+        [
+          "補足",
+          "お客が希望に合うものを選べるよう、知識を使って選択を助けることも接客の役割になる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ]
+}
