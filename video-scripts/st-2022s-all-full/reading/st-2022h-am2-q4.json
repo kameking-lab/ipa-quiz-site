@@ -1,0 +1,347 @@
+{
+  "question_id": "st-2022h-am2-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクト開始時点で150百万円の支出を行う IT投資プロジェクトにおいて,3 年間の金銭的価値をDCF法で算定した場合,正しい金額はa~dのどれか。 なお、割引率は20%で固定とし、キャッシュフローは全て年度末に発生するもの とする。また、金銭的価値の算定の際には年度ごとに百万円未満を切り捨てて計算し ている。",
+    "conditions": [
+      "IT投資プロジェクト（単位：百万円）",
+      "| 投資年 | プロジェクト開始時点 | 1年後 | 2年後 | 3年後 |\n|---|---:|---:|---:|---:|\n| キャッシュフロー | −150 | 100 | 100 | 100 |",
+      "DCF法による金銭的価値の算定結果（単位：百万円）",
+      "| 算定結果 | プロジェクト開始時点 | 1年後 | 2年後 | 3年後 | 合計 |\n|---|---:|---:|---:|---:|---:|\n| a | −150 | 83 | 69 | 57 | 59 |\n| b | −150 | 83 | 71 | 62 | 66 |\n| c | −150 | 83 | 83 | 83 | 99 |\n| d | −150 | 83 | 96 | 99 | 128 |"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "c"
+      },
+      {
+        "label_official": "エ",
+        "text": "d"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "システム化計画について、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。システム化計画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクト開始時点で150百万円の支出を行う IT投資プロジェクトにおいて,3年間の金銭的価値をDCF法で算定した場合、正しい金額はエーからディーのどれか。なお、割引率は20パーセントで固定とし、キャッシュフローは全て年度末に発生するものとする。また、金銭的価値の算定の際には年度ごとに百万円未満を切り捨てて計算している。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "IT投資プロジェクト、単位、百万円。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "投資年 、プロジェクト開始時点 、1年後 、2年後 、3年後。---、---、---、---、---。キャッシュフロー 、引く150 、100 、100 、100。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "DCF法による金銭的価値の算定結果、単位、百万円。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "算定結果 、プロジェクト開始時点 、1年後 、2年後 、3年後 、合計。---、---、---、---、---、---。エー 、引く150 、83 、69 、57 、59。ビー 、引く150 、83 、71 、62 、66。シー 、引く150 、83 、83 、83 、99。ディー 、引く150 、83 、96 、99 、128。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システム化計画について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.12",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア。「エー」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "キャッシュは、よく使うデータを手近に保存して、もう一度使うときに速く取り出す仕組みです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。3年を使います。20パーセント。1年。2年。3年。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「エー」という内容でした。正しいです。各年の現在価値は100割る1.2、100割る1.22、100割る1.23です。年度ごとに百万円未満を切り捨てると83、69、57となり、合計は引く150足す83足す69足す57イコール59百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「ビー」という内容でした。誤りです。表のビーは2年後71、3年後62としていますが、複利で割り引くとそれぞれ69、57です。各年末の100を1.2の経過年数乗で割り、年ごとに切り捨てる必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.17",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「シー」という内容でした。誤りです。表のシーは各年を全て83とし、経過年数の違いを反映していません。2年後と3年後は1.22と1.23で割り引くため、1年後より現在価値が小さくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.18",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「ディー」という内容でした。誤りです。表のディーの2年後96、3年後99は、正の割引率で将来の100を現在価値にする計算と一致しません。正しくは各年83、69、57で、合計は59百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年度ごとに百万円未満を切り捨てると83、69、57となり、合計は引く150足す83足す69足す57イコール59百万円です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.15"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.16"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.17"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.14",
+        "q4.15"
+      ],
+      "kind": "calc",
+      "title": "システム化計画",
+      "rows": [
+        [
+          "式 1",
+          "各年の現在価値は100÷1.2、100÷1.22、100÷1.23です"
+        ],
+        [
+          "式 2",
+          "年度ごとに百万円未満を切り捨てると83、69、57となり、合計は−150+83+69+57=59百万円です"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 年",
+        "20%",
+        "1年",
+        "2年",
+        "3年"
+      ],
+      "progressive": true
+    }
+  ]
+}

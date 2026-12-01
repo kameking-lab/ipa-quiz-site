@@ -1,0 +1,228 @@
+{
+  "question_id": "st-2022h-am1-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ITIL 2011 edition では、可用性管理における重要業績評価指標(KPI)の例として、“保守性を表す指標値”の短縮を挙げている。保守性を表す指標に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "一定期間内での中断の数"
+      },
+      {
+        "label_official": "イ",
+        "text": "平均故障間隔"
+      },
+      {
+        "label_official": "ウ",
+        "text": "平均サービス・インシデント間隔"
+      },
+      {
+        "label_official": "エ",
+        "text": "平均サービス回復時間"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "保守性を表す指標に該当するものはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。サービスマネジメント。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ITIL 2011 editionでは、可用性管理における重要業績評価指標、KPI、の例として、“保守性を表す指標値”の短縮を挙げている。保守性を表す指標に該当するものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。一定期間内での中断の数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。平均故障間隔。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。平均サービス、インシデント間隔。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。平均サービス回復時間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保守性を表す指標に該当するものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。平均サービス回復時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「平均サービス回復時間」という内容でした。可用性管理における「保守性」を表す指標は、システムが故障した場合に、どれだけ迅速かつ効率的に修理や復旧ができるかを示すものです。平均サービス回復時間、MTR、Mean Time to Recovery、は、故障発生からサービスが完全に回復するまでの平均時間を示すため、保守性の指標として適切です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「一定期間内での中断の数」という内容でした。中断の数は故障や停止の頻度に関する指標です。保守性は故障後にどれだけ早く回復できるかに関係し、平均サービス回復時間で測ります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「平均故障間隔」という内容でした。平均故障間隔は故障がどれだけ起きにくいかという信頼性の指標です。保守性の改善ではこの間隔ではなく、障害から回復する所要時間を短縮します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「平均サービス、インシデント間隔」という内容でした。平均サービス、インシデント間隔はサービス障害の起きにくさに関係します。保守性を評価するのは発生間隔ではなく、障害後の平均サービス回復時間です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "可用性管理における「保守性」を表す指標は、システムが故障した場合に、どれだけ迅速かつ効率的に修理や復旧ができるかを示すものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "一定期間内での中断の数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "平均故障間隔",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "平均サービス・インシデント間隔",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "平均サービス回復時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    }
+  ]
+}
