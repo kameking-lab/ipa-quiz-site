@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は一番。ハーフサイズのスライス、五枚入りが三パック。一パック五十グラム。広島県産。賞味期限は十一月二十六日。税込三百円です。",
+      "say": "正解は1番。3人分に必要な90グラムを確保し、巻ける形、産地、翌日の期限、価格も確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "三人分には三十グラムを三倍した九十グラムが必要です。一番は五十グラムのパックが三つで、合計百五十グラムです。野菜に巻けるスライスで、広島県産、翌日まで賞味期限内、税込三百円という条件も満たします。",
+      "say": "1番は50グラムが3パックで150グラムあり、必要な90グラムを満たします。広島県産のスライスで、翌日の11月9日にも期限内で、税込300円です。2番は60グラム、3番は80グラムで量が足りず、産地も広島県外です。4番は必要な量と値段に合いますが、角切りで野菜を巻けません。5番も角切りで、翌日には表示の期限を過ぎます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "食材は、人数分の量、使う日、料理に合う形、産地、価格で比較します。",
+      "say": "90グラム以上で、巻けるスライス、地元産、翌日も期限内、税込300円以内をすべて満たすのは1番です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "スライス3枚60 g、スペイン産、11月9日、500円の半額",
-      "error_span": "スライス3枚60 g、スペイン産、11月9日、500円の半額",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "スライス4枚80 g、カナダ産、11月20日、150円",
-      "error_span": "スライス4枚80 g、カナダ産、11月20日、150円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "角切り100 g、広島県産、11月22日、300円",
-      "error_span": "角切り100 g、広島県産、11月22日、300円",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "角切り100 g、広島県産、11月8日、500円の半額",
-      "error_span": "角切り100 g、広島県産、11月8日、500円の半額",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -266,5 +266,39 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ベーコンを3人分選ぶ",
+      "rows": [
+        [
+          "必要量",
+          "30 g × 3 = 90 g"
+        ],
+        [
+          "1番の量",
+          "50 g × 3 = 150 g"
+        ],
+        [
+          "その他の条件",
+          "広島県産・スライス・翌日も期限内・300円"
+        ]
+      ],
+      "caption": "量を計算してから残りの条件を照合",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "30 g",
+        "3人",
+        "90 g",
+        "50 g",
+        "150 g",
+        "300円"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kyoin-hiroshima/2026/senmon-q45.webp"
   ]
 }

@@ -150,7 +150,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は一番。エー市三点六、ビー市五点四です。",
+      "say": "正解は1番。四分位範囲は、箱の右端に当たる第3四分位数から、左端に当たる第1四分位数を引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "四分位範囲は、第三四分位数から第一四分位数を引きます。エー市は二十点二から十六点六を引いて三点六度。ビー市は十七点六から十二点二を引いて五点四度です。",
+      "say": "1番はエー市3.6度、ビー市5.4度です。エー市は20.2引く16.6、ビー市は17.6引く12.2です。2番の10.5と9.6は、最大値から最小値を引いた全体の範囲です。3番の7.2と5.5、4番の5.0と7.0、5番の5.5と2.6はいずれも、箱の両端の差と合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "箱の幅に当たる四分位範囲は、第一四分位数と第三四分位数の間隔です。",
+      "say": "全体の端ではなく、中央のおよそ半分を囲う二つの四分位数の差を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "A市10.5／B市9.6",
-      "error_span": "A市10.5／B市9.6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "A市7.2／B市5.5",
-      "error_span": "A市7.2／B市5.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -208,7 +208,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "A市5.0／B市7.0",
-      "error_span": "A市5.0／B市7.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -216,7 +216,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "A市5.5／B市2.6",
-      "error_span": "A市5.5／B市2.6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     }
@@ -268,6 +268,33 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2市の四分位範囲を求める",
+      "rows": [
+        [
+          "A市",
+          "20.2 − 16.6 = 3.6 ℃"
+        ],
+        [
+          "B市",
+          "17.6 − 12.2 = 5.4 ℃"
+        ]
+      ],
+      "caption": "第3四分位数から第1四分位数を引く",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "20.2 ℃",
+        "16.6 ℃",
+        "17.6 ℃",
+        "12.2 ℃",
+        "3.6 ℃",
+        "5.4 ℃"
+      ]
     }
   ]
 }
