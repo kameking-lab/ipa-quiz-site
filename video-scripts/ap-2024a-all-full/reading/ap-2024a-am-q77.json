@@ -1,0 +1,297 @@
+{
+  "question_id": "ap-2024a-am-q77",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社とB社の比較表から分かる、A社の特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "売上高の増加が大きな利益に結び付きやすい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "限界利益率が低い。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "損益分岐点が低い。"
+      },
+      {
+        "label_official": "エ",
+        "text": "不況時にも、売上高の減少が大きな損失に結び付かず不況抵抗力は強い。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "エー社とビー社の比較表から分かる、エー社の特徴はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。経営戦略。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社とビー社の比較表から分かる、エー社の特徴はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。売上高の増加が大きな利益に結び付きやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。限界利益率が低い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。損益分岐点が低い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。不況時にも、売上高の減少が大きな損失に結び付かず不況抵抗力は強い。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー社とビー社の比較表から分かる、エー社の特徴はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。売上高の増加が大きな利益に結び付きやすいです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、売上高の増加が大きな利益に結び付きやすいという内容でした。エー社の限界利益率は50パーセント、ビー社は20パーセントです。売上が同じ額だけ増えた場合、変動費を引いて残る利益の増加分はエー社の方が大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、限界利益率が低いという内容でした。エー社の限界利益率は、1000引く500、割る1000イコール50パーセントです。ビー社の20パーセントより高く、エー社の方が売上の増分を利益に反映しやすくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、損益分岐点が低いという内容でした。損益分岐点売上高は固定費割る限界利益率です。エー社は400割る0.5イコール800億円、ビー社は100割る0.2イコール500億円で、エー社は高い方です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、不況時にも、売上高の減少が大きな損失に結び付かず不況抵抗力は強いという内容でした。エー社は限界利益率が高いので、売上高が減った場合に利益が減る幅も大きくなります。固定費が高く、損益分岐点にも早く達します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "限界利益率は、売上高引く変動費、割る売上高で、エー社は50パーセント、ビー社は20パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "売上高の増加が大きな利益に結び付きやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "限界利益率が低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "損益分岐点が低い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "不況時にも、売上高の減少が大きな損失に結び付かず不況抵抗力は強い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "-",
+      "meaning": "引く",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "経営戦略",
+      "rows": [
+        [
+          "ア",
+          "A社の限界利益率は50%、B社は20%です"
+        ],
+        [
+          "イ",
+          "A社の限界利益率は(1,000-500)÷1,000=50%です"
+        ],
+        [
+          "ウ",
+          "損益分岐点売上高は固定費÷限界利益率です"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

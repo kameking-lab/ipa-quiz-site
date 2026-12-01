@@ -1,0 +1,277 @@
+{
+  "question_id": "ap-2024a-am-q44",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "DNSSEC の仕様はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS キャッシュサーバで、権威 DNS サーバに名前を問い合わせるときの送信元ポート番号を問合せのたびにランダムに変える。"
+      },
+      {
+        "label_official": "イ",
+        "text": "権威 DNS サーバで公開鍵を公開し、秘密鍵を使ってリソースレコードにデジタル署名を付与する。DNSキャッシュサーバで、権威 DNS サーバから受信したリソースレコードのデジタル署名を検証する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "電子メールを送信するメールサーバの IP アドレスを権威 DNS サーバに登録する。電子メールを受信するメールサーバで、権威DNS サーバに登録されている情報を用いて、送信元メールサーバのIPアドレスを検証する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールを送信するメールサーバの公開鍵を権威 DNS サーバで公開し、秘密鍵を使って電子メールにデジタル署名を付与する。電子メールを受信するメールサーバで、電子メールのデジタル署名を検証する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ディー・エヌ・エス・エス・イー・シー の仕様はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。DNSSEC の仕様。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー の仕様はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・エヌ・エスキャッシュサーバで、権威ディー・エヌ・エスサーバに名前を問い合わせるときの送信元ポート番号を問合せのたびにランダムに変える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。権威ディー・エヌ・エスサーバで公開鍵を公開し、秘密鍵を使ってリソースレコードにデジタル署名を付与する。ディー・エヌ・エスキャッシュサーバで、権威ディー・エヌ・エスサーバから受信したリソースレコードのデジタル署名を検証する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。電子メールを送信するメールサーバのアイ・ピー アドレスを権威ディー・エヌ・エスサーバに登録する。電子メールを受信するメールサーバで、権威ディー・エヌ・エスサーバに登録されている情報を用いて、送信元メールサーバのアイ・ピーアドレスを検証する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電子メールを送信するメールサーバの公開鍵を権威ディー・エヌ・エスサーバで公開し、秘密鍵を使って電子メールにデジタル署名を付与する。電子メールを受信するメールサーバで、電子メールのデジタル署名を検証する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー の仕様はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。秘密鍵を使ってリソースレコードにデジタル署名を付与するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、秘密鍵を使ってリソースレコードにデジタル署名を付与するという内容でした。正しいです。秘密鍵で付けたリソースレコードの署名を公開鍵で検証するため、ディー・エヌ・エスデータの改ざんを確かめられます。ディー・エヌ・エス・エス・イー・シーは権威側が秘密鍵でディー・エヌ・エスデータへ署名し、検証側が公開鍵で確認する仕組みです。ディー・エヌ・エスを使ったメールの送信元認証とは区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、権威ディー・エヌ・エスサーバに名前を問い合わせるときの送信元ポート番号を問合せのたびにランダムに変えるという内容でした。誤りです。問合せポートの乱数化は偽応答を当てにくくする別の対策で、データのデジタル署名ではありません。ディー・エヌ・エス・エス・イー・シーは権威側が秘密鍵でディー・エヌ・エスデータへ署名し、検証側が公開鍵で確認する仕組みです。ディー・エヌ・エスを使ったメールの送信元認証とは区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、送信元メールサーバのアイ・ピーアドレスを検証するという内容でした。誤りです。送信に使うアイ・ピーをディー・エヌ・エスへ公表して照合するのはエス・ピー・エフで、ディー・エヌ・エス応答そのものへの署名とは違います。ディー・エヌ・エス・エス・イー・シーは権威側が秘密鍵でディー・エヌ・エスデータへ署名し、検証側が公開鍵で確認する仕組みです。ディー・エヌ・エスを使ったメールの送信元認証とは区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、秘密鍵を使って電子メールにデジタル署名を付与するという内容でした。誤りです。メールへ署名しディー・エヌ・エスで公開鍵を配るのはディー・ケー・アイ・エムで、署名の対象がディー・エヌ・エスのレコードではありません。ディー・エヌ・エス・エス・イー・シーは権威側が秘密鍵でディー・エヌ・エスデータへ署名し、検証側が公開鍵で確認する仕組みです。ディー・エヌ・エスを使ったメールの送信元認証とは区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エス・エス・イー・シー、ディー・エヌ・エス Security Extensions、は、ディー・エヌ・エス応答の信頼性を確保するための拡張機能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS キャッシュサーバで、権威 DNS サーバに名前を問い合わせるときの送信元ポート番号を問合せのたびにランダムに変える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "権威 DNS サーバで公開鍵を公開し、秘密鍵を使ってリソースレコードにデジタル署名を付与する。DNSキャッシュサーバで、権威 DNS サーバから受信したリソースレコードのデジタル署名を検証する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールを送信するメールサーバの IP アドレスを権威 DNS サーバに登録する。電子メールを受信するメールサーバで、権威DNS サーバに登録されている情報を用いて、送信元メールサーバのIPアドレスを検証する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールを送信するメールサーバの公開鍵を権威 DNS サーバで公開し、秘密鍵を使って電子メールにデジタル署名を付与する。電子メールを受信するメールサーバで、電子メールのデジタル署名を検証する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNSSEC",
+      "meaning": "ディー・エヌ・エス・エス・イー・シー",
+      "reading": "ディー・エヌ・エス・エス・イー・シー"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "エス・ピー・エフ",
+      "reading": "エス・ピー・エフ"
+    },
+    {
+      "literal": "DKIM",
+      "meaning": "ディー・ケー・アイ・エム",
+      "reading": "ディー・ケー・アイ・エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "DNSSEC の仕様",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

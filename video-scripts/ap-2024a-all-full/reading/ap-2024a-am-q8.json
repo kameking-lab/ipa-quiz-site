@@ -1,0 +1,269 @@
+{
+  "question_id": "ap-2024a-am-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "RISC プロセッサの 5 段パイプラインの命令実行制御の順序はどれか。ここで、このパイプラインのステージは次の五つとする。\n① 書込み\n② 実行とアドレス生成\n③ 命令デコードとレジスタファイル読出し\n④ 命令フェッチ\n⑤ メモリアクセス",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "③, ④, ②, ⑤, ①"
+      },
+      {
+        "label_official": "イ",
+        "text": "③, ⑤, ②, ④, ①"
+      },
+      {
+        "label_official": "ウ",
+        "text": "④, ③, ②, ⑤, ①"
+      },
+      {
+        "label_official": "エ",
+        "text": "④, ⑤, ③, ②, ①"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "アール・アイ・エス・シー プロセッサの 5 段パイプラインの命令実行制御の順序はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。コンピュータシステム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アール・アイ・エス・シー プロセッサの 5 段パイプラインの命令実行制御の順序はどれか。ここで、このパイプラインのステージは次の五つとする。1 書込み。2 実行とアドレス生成。3 命令デコードとレジスタファイル読出し。4 命令フェッチ。5 メモリアクセス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。3、 4、 2、 5、 1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。3、 5、 2、 4、 1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。4、 3、 2、 5、 1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。4、 5、 3、 2、 1。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アール・アイ・エス・シー プロセッサの 5 段パイプラインの命令実行制御の順序はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。4、 3、 2、 5、 1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、4、 3、 2、 5、 1という内容でした。正しいです。フェッチ、デコード、実行、メモリアクセス、書戻しの順なので、五段の流れを正しく表します。命令を取り込み、解読してレジスタを読み、演算・アドレス生成後にメモリへアクセスし、最後に結果を書き戻します。順序は43251です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、3、 4、 2、 5、 1という内容でした。誤りです。命令を取り込む4より先に解読3はできないため、最初の二段の順序が逆です。命令を取り込み、解読してレジスタを読み、演算・アドレス生成後にメモリへアクセスし、最後に結果を書き戻します。順序は43251です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、3、 5、 2、 4、 1という内容でした。誤りです。命令の取込み前に解読やメモリアクセスを行う並びで、命令実行の依存順序に合いません。命令を取り込み、解読してレジスタを読み、演算・アドレス生成後にメモリへアクセスし、最後に結果を書き戻します。順序は43251です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、4、 5、 3、 2、 1という内容でした。誤りです。メモリアクセス5には実行段でのアドレス生成が必要なので、デコードや実行より前にはできません。命令を取り込み、解読してレジスタを読み、演算・アドレス生成後にメモリへアクセスし、最後に結果を書き戻します。順序は43251です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アール・アイ・エス・シープロセッサの一般的な5段パイプラインでは、命令は、命令フェッチ、4、命令デコードとレジスタファイル読出し、3、実行とアドレス生成、2、メモリアクセス、5、そして最後に、書込み、1、の順序で処理されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "③, ④, ②, ⑤, ①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "③, ⑤, ②, ④, ①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "④, ③, ②, ⑤, ①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "④, ⑤, ③, ②, ①",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RISC",
+      "meaning": "アール・アイ・エス・シー",
+      "reading": "アール・アイ・エス・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "コンピュータシステム",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

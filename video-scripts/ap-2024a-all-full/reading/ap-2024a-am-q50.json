@@ -1,0 +1,262 @@
+{
+  "question_id": "ap-2024a-am-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "レスポンシブWebデザインを実現するに当たって、単一のHTML 文書を用いて, Webコンテンツを各種端末のディスプレイの大きさに合わせた形式で表示するために使用する機能はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "User-Agent"
+      },
+      {
+        "label_official": "イ",
+        "text": "WebSocket"
+      },
+      {
+        "label_official": "ウ",
+        "text": "マッシュアップ"
+      },
+      {
+        "label_official": "エ",
+        "text": "メディアクエリ"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "レスポンシブWebデザインを実現するに当たって、単一のエイチ・ティー・エム・エル文書を用いて、 Webコンテンツを各種端末のディスプレイの大きさに合わせた形式で表示するために使用する機能はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。User-Agent。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。WebSocket。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。マッシュアップ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。メディアクエリ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "開発技術について、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。メディアクエリです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、メディアクエリという内容でした。正しいです。画面の幅などを条件にスタイルを変えられるため、一つのエイチ・ティー・エム・エルで端末に応じた表示を実現できます。シー・エス・エスのメディアクエリは画面幅などの条件に応じて適用するスタイルを切り替えます。同じエイチ・ティー・エム・エルでも端末の表示領域に合わせてレイアウトを変えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、User-Agentという内容でした。誤りです。User-Agentはブラウザなどの識別情報で、同一文書の表示幅に応じてシー・エス・エスを適用する条件式ではありません。シー・エス・エスのメディアクエリは画面幅などの条件に応じて適用するスタイルを切り替えます。同じエイチ・ティー・エム・エルでも端末の表示領域に合わせてレイアウトを変えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、WebSocketという内容でした。誤りです。WebSocketは継続的な双方向通信の仕組みで、画面サイズに応じたレイアウト制御とは違います。シー・エス・エスのメディアクエリは画面幅などの条件に応じて適用するスタイルを切り替えます。同じエイチ・ティー・エム・エルでも端末の表示領域に合わせてレイアウトを変えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、マッシュアップという内容でした。誤りです。マッシュアップは複数のサービスなどを組み合わせることで、シー・エス・エスの条件による表示調整の機能ではありません。シー・エス・エスのメディアクエリは画面幅などの条件に応じて適用するスタイルを切り替えます。同じエイチ・ティー・エム・エルでも端末の表示領域に合わせてレイアウトを変えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "レスポンシブWebデザインは、単一のエイチ・ティー・エム・エル文書で様々なデバイスの画面サイズに対応するための手法です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "User-Agent",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "WebSocket",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "マッシュアップ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "メディアクエリ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HTML",
+      "meaning": "エイチ・ティー・エム・エル",
+      "reading": "エイチ・ティー・エム・エル"
+    },
+    {
+      "literal": "CSS",
+      "meaning": "シー・エス・エス",
+      "reading": "シー・エス・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

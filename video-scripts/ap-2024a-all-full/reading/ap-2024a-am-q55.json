@@ -1,0 +1,279 @@
+{
+  "question_id": "ap-2024a-am-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、RTO(目標復旧時間),RPO(目標復旧時点) 及び RLO (目標復旧レベル) がある。RTOとRLOとを定めた例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サービスが中断する 3時間前の時点の状態にデータを復旧し、利用者の50%以上にサービスを提供できるようにする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を,サービスが中断していた時間だけ延長する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "アール・ティー・オーとアール・エル・オーとを定めた例として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。サービスマネジメント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、アール・ティー・オー、目標復旧時間、アール・ピー・オー、目標復旧時点、 及びアール・エル・オー 、目標復旧レベル、 がある。アール・ティー・オーとアール・エル・オーとを定めた例として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。サービスが中断する 3時間前の時点の状態にデータを復旧し、利用者の50パーセント以上にサービスを提供できるようにする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を、サービスが中断していた時間だけ延長する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アール・ティー・オーとアール・エル・オーとを定めた例として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。サービスの中断から1日以内にです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、サービスの中断から1日以内にという内容でした。正しいです。サービスの中断から1日以内、は、復旧までに許容する時間を示すアール・ティー・オーです。重要なサービスに限定して復旧、は、どの範囲・水準までサービスを戻すかを示すアール・エル・オーです。したがってアール・ティー・オーとアール・エル・オーを定めた例です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、サービスが中断する 3時間前の時点の状態にデータを復旧しという内容でした。誤りです。中断する3時間前の時点の状態にデータを復旧、は、どの時点まで戻すかを示すアール・ピー・オーです。利用者の50パーセント以上に提供、は復旧水準のアール・エル・オーです。復旧までの時間を示すアール・ティー・オーがないので、アール・ティー・オーとアール・エル・オーの組合せになりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、サービスが中断する直前の状態にデータを復旧しという内容でした。誤りです。中断する直前の状態にデータを復旧、はアール・ピー・オーを定めたものです。当日のサービス終了時刻を延長する、は運用時間の補填であり、復旧までの許容時間、アール・ティー・オー、や復旧させるサービスの水準、アール・エル・オー、を定めていません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧するという内容でした。誤りです。中断から1時間以内、は復旧までの時間を示すアール・ティー・オー、中断する1時間前の時点の状態にデータを復旧、はアール・ピー・オーです。この例はアール・ティー・オーとアール・ピー・オーの組合せで、復旧させるサービスの範囲や水準、アール・エル・オー、を定めていません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アール・ティー・オー、目標復旧時間、はサービス中断から目標とする復旧までの時間を示し、アール・エル・オー、目標復旧レベル、は復旧後にどの程度のサービスを提供可能とするかを示します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サービスが中断する 3時間前の時点の状態にデータを復旧し、利用者の50%以上にサービスを提供できるようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスが中断する直前の状態にデータを復旧し、当日のサービス終了時刻を,サービスが中断していた時間だけ延長する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスの中断から1時間以内に、中断する1時間前の時点の状態にデータを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "サービスの中断から1日以内に、中断したサービスのうちの重要なサービスに限定してサービスを復旧する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RTO",
+      "meaning": "アール・ティー・オー",
+      "reading": "アール・ティー・オー"
+    },
+    {
+      "literal": "RPO",
+      "meaning": "アール・ピー・オー",
+      "reading": "アール・ピー・オー"
+    },
+    {
+      "literal": "RLO",
+      "meaning": "アール・エル・オー",
+      "reading": "アール・エル・オー"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "サービスマネジメント",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

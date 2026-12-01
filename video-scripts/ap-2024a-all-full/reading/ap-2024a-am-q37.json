@@ -1,0 +1,267 @@
+{
+  "question_id": "ap-2024a-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "企業内のクライアントからクラウドサービスへのアクセスに SAML 認証を利用したときのシステムの動作に関する記述のうち、適切なものはどれか。ここで、利用者ID とパスワードは企業内のディレクトリサービスで管理し、利用者認証は企業内の認証サーバで行う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クラウドサービスがディレクトリサービスに利用者 ID とパスワードの送信を要求する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "認証サーバからクラウドサービスに、利用者IDとパスワードを送信する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "認証サーバから認証結果をクライアント経由でクラウドサービスに送信する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者が入力したパスワードとクラウドサービスから送信された乱数を組み合わせ、さらにハッシュ値に変換した結果をクライアントからクラウドサービスに送信する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "企業内のクライアントからクラウドサービスへのアクセスにエス・エー・エム・エル認証を利用したときのシステムの動作に関する記述のうち、適切なものはどれか。ここで、利用者アイ・ディー とパスワードは企業内のディレクトリサービスで管理し、利用者認証は企業内の認証サーバで行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クラウドサービスがディレクトリサービスに利用者アイ・ディー とパスワードの送信を要求する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。認証サーバからクラウドサービスに、利用者アイ・ディーとパスワードを送信する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。認証サーバから認証結果をクライアント経由でクラウドサービスに送信する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者が入力したパスワードとクラウドサービスから送信された乱数を組み合わせ、さらにハッシュ値に変換した結果をクライアントからクラウドサービスに送信する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティに関して適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。認証サーバから認証結果をクライアント経由でクラウドサービスに送信するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、認証サーバから認証結果をクライアント経由でクラウドサービスに送信するという内容でした。正しいです。企業内で得た認証結果をブラウザ等のクライアント経由でサービスへ渡すため、エス・エー・エム・エルの動作に一致します。エス・エー・エム・エルでは企業内の認証サーバが認証し、その結果を署名付きのアサーションなどでサービスへ渡します。パスワードをクラウドへ配布する方式ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、クラウドサービスがディレクトリサービスに利用者アイ・ディー とパスワードの送信を要求するという内容でした。誤りです。クラウドがディレクトリからパスワードを受け取る必要はなく、企業内での認証結果を連携します。エス・エー・エム・エルでは企業内の認証サーバが認証し、その結果を署名付きのアサーションなどでサービスへ渡します。パスワードをクラウドへ配布する方式ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、認証サーバからクラウドサービスに、利用者アイ・ディーとパスワードを送信するという内容でした。誤りです。認証済みの結果を渡すのであり、認証サーバがクラウドへ利用者のパスワードを送る方式ではありません。エス・エー・エム・エルでは企業内の認証サーバが認証し、その結果を署名付きのアサーションなどでサービスへ渡します。パスワードをクラウドへ配布する方式ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者が入力したパスワードとクラウドサービスから送信された乱数を組み合わせという内容でした。誤りです。乱数とパスワードから応答を計算するのはチャレンジレスポンスで、エス・エー・エム・エルによる認証結果の連携ではありません。エス・エー・エム・エルでは企業内の認証サーバが認証し、その結果を署名付きのアサーションなどでサービスへ渡します。パスワードをクラウドへ配布する方式ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エス・エー・エム・エル認証では、利用者の認証は企業内の認証サーバ、Idピー、で行われます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クラウドサービスがディレクトリサービスに利用者 ID とパスワードの送信を要求する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "認証サーバからクラウドサービスに、利用者IDとパスワードを送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "認証サーバから認証結果をクライアント経由でクラウドサービスに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者が入力したパスワードとクラウドサービスから送信された乱数を組み合わせ、さらにハッシュ値に変換した結果をクライアントからクラウドサービスに送信する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SAML",
+      "meaning": "エス・エー・エム・エル",
+      "reading": "エス・エー・エム・エル"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイ・ディー",
+      "reading": "アイ・ディー"
+    },
+    {
+      "literal": "P",
+      "meaning": "ピー",
+      "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

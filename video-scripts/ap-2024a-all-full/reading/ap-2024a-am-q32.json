@@ -1,0 +1,294 @@
+{
+  "question_id": "ap-2024a-am-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "1M バイトのデータの送信を5秒以内に行うための、最低速度の回線サービスはどれか。ここで、伝送制御のための情報は考慮しないこととし、回線の伝送効率は60%とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1Mビット/秒の回線サービス"
+      },
+      {
+        "label_official": "イ",
+        "text": "2Mビット/秒の回線サービス"
+      },
+      {
+        "label_official": "ウ",
+        "text": "4Mビット/秒の回線サービス"
+      },
+      {
+        "label_official": "エ",
+        "text": "10Mビット/秒の回線サービス"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "1エムバイトのデータの送信を5秒以内に行うための、最低速度の回線サービスはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1エムバイトのデータの送信を5秒以内に行うための、最低速度の回線サービスはどれか。ここで、伝送制御のための情報は考慮しないこととし、回線の伝送効率は60パーセントとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1エムビット、秒の回線サービス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2エムビット、秒の回線サービス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。4エムビット、秒の回線サービス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。10エムビット、秒の回線サービス。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1エムバイトのデータの送信を5秒以内に行うための、最低速度の回線サービスはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。4エムビット、秒の回線サービスです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、4エムビット、秒の回線サービスという内容でした。正しいです。4エムなら実効2.4エムビット、秒で約3.33秒となり、候補の中で最低速度で条件を満たします。1エムバイトは8エムビットなので、必要な公称速度は8割る、5掛ける0.6、≒2.67エムビット、秒です。提示されたサービスでは4エムが最小です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、1エムビット、秒の回線サービスという内容でした。誤りです。1エムでは実効0.6エムビット、秒で、8エムビットの送信に約13.33秒かかり5秒を超えます。1エムバイトは8エムビットなので、必要な公称速度は8割る、5掛ける0.6、≒2.67エムビット、秒です。提示されたサービスでは4エムが最小です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、2エムビット、秒の回線サービスという内容でした。誤りです。2エムでは実効1.2エムビット、秒で、送信に約6.67秒かかり期限を満たしません。1エムバイトは8エムビットなので、必要な公称速度は8割る、5掛ける0.6、≒2.67エムビット、秒です。提示されたサービスでは4エムが最小です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、10エムビット、秒の回線サービスという内容でした。誤りです。10エムでも送れますが4エムで既に5秒以内なので、最低速度という条件には合いません。1エムバイトは8エムビットなので、必要な公称速度は8割る、5掛ける0.6、≒2.67エムビット、秒です。提示されたサービスでは4エムが最小です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1エムバイトのデータを5秒以内に送信するには、データ量1048576バイトを8ビットに換算した8388608ビットを5秒で割ると、最低限必要な実効転送速度は約1.68エムビット、秒となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1Mビット/秒の回線サービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2Mビット/秒の回線サービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "4Mビット/秒の回線サービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "10Mビット/秒の回線サービス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "エム",
+      "reading": "エム"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": ",",
+      "meaning": "",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

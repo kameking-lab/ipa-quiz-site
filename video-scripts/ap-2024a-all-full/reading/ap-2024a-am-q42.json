@@ -1,0 +1,277 @@
+{
+  "question_id": "ap-2024a-am-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "DNS キャッシュポイズニング攻撃に対して有効な対策はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS サーバにおいて、侵入したマルウェアをリアルタイムに隔離する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS 問合せに使用する DNS ヘッダー内のIDを固定せずにランダムに変更する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DNS 問合せに使用する送信元ポート番号を53番に固定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "外部からのDNS 問合せに対しては、宛先ポート番号53のものだけに応答する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ディー・エヌ・エスキャッシュポイズニング攻撃に対して有効な対策はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エスキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・エヌ・エスサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディー・エヌ・エス問合せに使用するディー・エヌ・エスヘッダー内のアイ・ディーを固定せずにランダムに変更する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ディー・エヌ・エス問合せに使用する送信元ポート番号を53番に固定する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。外部からのディー・エヌ・エス問合せに対しては、宛先ポート番号53のものだけに応答する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エスキャッシュポイズニング攻撃に対して有効な対策はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ディー・エヌ・エス問合せに使用するディー・エヌ・エスヘッダー内のアイ・ディーを固定せずにランダムに変更するという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ディー・エヌ・エス問合せに使用するディー・エヌ・エスヘッダー内のアイ・ディーを固定せずにランダムに変更するという内容でした。正しいです。キャッシュサーバは、アイ・ディー・送信元ポート番号・問い合わせ内容などが一致する応答を受け入れます。攻撃者はこれらを当てた偽応答を、正規の応答より先に届けようとします。16ビットのアイ・ディーをランダムにすると推測が難しくなり、送信元ポート番号のランダム化と組み合わせるとさらに効果が高まります、アール・エフ・シー 5452。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディー・エヌ・エスサーバにおいて、侵入したマルウェアをリアルタイムに隔離するという内容でした。誤りです。マルウェアのリアルタイム隔離は、ディー・エヌ・エスサーバへの侵入やマルウェア感染への対策です。キャッシュポイズニングは、外部から偽のディー・エヌ・エス応答を送り込んでキャッシュに偽情報を覚えさせる攻撃です。そのため、アイ・ディーや送信元ポート番号のランダム化、ディー・エヌ・エス・エス・イー・シーによる応答の検証などで対策します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ディー・エヌ・エス問合せに使用する送信元ポート番号を53番に固定するという内容でした。誤りです。送信元ポート番号を53番に固定すると、攻撃者が当てなければならない値がアイ・ディーの16ビットだけになり、偽応答が受け入れられやすくなります。有効な対策はその逆で、送信元ポート番号をランダムにすることです、アール・エフ・シー 5452。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、外部からのディー・エヌ・エス問合せに対しては、宛先ポート番号53のものだけに応答するという内容でした。誤りです。ディー・エヌ・エスの問い合わせは、もともと宛先ポート53番で届きます。宛先ポートで絞り込んでも、偽の応答を防ぐ効果はありません。外部向けの対策としては、外部からの再帰問い合わせを受け付けないように設定する、オープンリゾルバにしない、ことが有効です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディー・エヌ・エスキャッシュポイズニング攻撃は、ディー・エヌ・エスサーバが正規の問い合わせと偽の応答を区別できないことを悪用します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS サーバにおいて、侵入したマルウェアをリアルタイムに隔離する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "DNS 問合せに使用する DNS ヘッダー内のIDを固定せずにランダムに変更する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS 問合せに使用する送信元ポート番号を53番に固定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "外部からのDNS 問合せに対しては、宛先ポート番号53のものだけに応答する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "ディー・エヌ・エス",
+      "reading": "ディー・エヌ・エス"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイ・ディー",
+      "reading": "アイ・ディー"
+    },
+    {
+      "literal": "RFC",
+      "meaning": "アール・エフ・シー",
+      "reading": "アール・エフ・シー"
+    },
+    {
+      "literal": "DNSSEC",
+      "meaning": "ディー・エヌ・エス・エス・イー・シー",
+      "reading": "ディー・エヌ・エス・エス・イー・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

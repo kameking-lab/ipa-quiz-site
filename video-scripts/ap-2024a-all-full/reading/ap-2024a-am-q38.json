@@ -1,0 +1,272 @@
+{
+  "question_id": "ap-2024a-am-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "インターネット上の使われていない IP アドレス空間に大量に届くパケットはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インターネット上で公開されている Web サイトに対してPC から送信するパケット"
+      },
+      {
+        "label_official": "イ",
+        "text": "インターネットにつながっており、実在する IoT 機器から実在するサーバに送信されるパケット"
+      },
+      {
+        "label_official": "ウ",
+        "text": "攻撃者やマルウェアが IoT 機器やサーバなどの攻撃対象を探すために送信するパケット"
+      },
+      {
+        "label_official": "エ",
+        "text": "有効な電子メールアドレスに対して攻撃者が標的型攻撃メールを送信する SMTP のパケット"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "インターネット上の使われていないアイ・ピー アドレス空間に大量に届くパケットはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。セキュリティ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネット上の使われていないアイ・ピー アドレス空間に大量に届くパケットはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インターネット上で公開されている Web サイトに対してピー・シー から送信するパケット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インターネットにつながっており、実在するアイ・オー・ティー 機器から実在するサーバに送信されるパケット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。攻撃者やマルウェアがアイ・オー・ティー 機器やサーバなどの攻撃対象を探すために送信するパケット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。有効な電子メールアドレスに対して攻撃者が標的型攻撃メールを送信するエス・エム・ティー・ピー のパケット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インターネット上の使われていないアイ・ピー アドレス空間に大量に届くパケットはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。攻撃者やマルウェアがアイ・オー・ティー 機器やサーバなどの攻撃対象を探すために送信するパケットという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、攻撃者やマルウェアがアイ・オー・ティー 機器やサーバなどの攻撃対象を探すために送信するパケットという内容でした。正しいです。広いアドレス範囲を無差別に探る通信は未使用領域にも届くので、観測される大量パケットの例です。未使用アドレスへ届く通信はダークネット観測の対象になります。正規の宛先として利用されていない範囲にも、無差別な探索や攻撃の通信が届きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、インターネット上で公開されている Web サイトに対してピー・シー から送信するパケットという内容でした。誤りです。公開Webサイトという実際に使われる宛先への通信なので、未使用アドレスへ大量に届く通信ではありません。未使用アドレスへ届く通信はダークネット観測の対象になります。正規の宛先として利用されていない範囲にも、無差別な探索や攻撃の通信が届きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、インターネットにつながっており、実在するアイ・オー・ティー 機器から実在するサーバに送信されるパケットという内容でした。誤りです。実在する機器と実在するサーバ間の正規通信で、使われていないアドレスへ届く理由を表していません。未使用アドレスへ届く通信はダークネット観測の対象になります。正規の宛先として利用されていない範囲にも、無差別な探索や攻撃の通信が届きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、有効な電子メールアドレスに対して攻撃者が標的型攻撃メールを送信するエス・エム・ティー・ピー のパケットという内容でした。誤りです。有効なメールアドレスの配送先は実在するメールサーバなので、未使用アイ・ピー空間への通信の説明ではありません。未使用アドレスへ届く通信はダークネット観測の対象になります。正規の宛先として利用されていない範囲にも、無差別な探索や攻撃の通信が届きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "インターネット上の使われていないアイ・ピーアドレス空間、ダークネット、に届く大量のパケットは、主に攻撃者やマルウェアが攻撃対象を探すための活動によるものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インターネット上で公開されている Web サイトに対してPC から送信するパケット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットにつながっており、実在する IoT 機器から実在するサーバに送信されるパケット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "攻撃者やマルウェアが IoT 機器やサーバなどの攻撃対象を探すために送信するパケット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "有効な電子メールアドレスに対して攻撃者が標的型攻撃メールを送信する SMTP のパケット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピー・シー",
+      "reading": "ピー・シー"
+    },
+    {
+      "literal": "IoT",
+      "meaning": "アイ・オー・ティー",
+      "reading": "アイ・オー・ティー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "エス・エム・ティー・ピー",
+      "reading": "エス・エム・ティー・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

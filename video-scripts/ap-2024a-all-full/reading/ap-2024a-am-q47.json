@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2024a-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "マイクロサービスアーキテクチャを利用するとき,システム構築上の利点はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "各サービスが使用する、プログラム言語,ライブラリ及びミドルウェアを統一しやすい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "各サービスが保有するデータの整合性を確保しやすい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "各サービスの変更がしやすい。"
+      },
+      {
+        "label_official": "エ",
+        "text": "各サービスを呼び出す回数が減るので、オーバーヘッドが削減できる。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "マイクロサービスアーキテクチャを利用するとき、システム構築上の利点はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。開発技術。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイクロサービスアーキテクチャを利用するとき、システム構築上の利点はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。各サービスが使用する、プログラム言語、ライブラリ及びミドルウェアを統一しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。各サービスが保有するデータの整合性を確保しやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。各サービスの変更がしやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。各サービスを呼び出す回数が減るので、オーバーヘッドが削減できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マイクロサービスアーキテクチャを利用するとき、システム構築上の利点はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。各サービスの変更がしやすいです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、各サービスの変更がしやすいという内容でした。正しいです。境界を明確にして他のサービスへの影響を抑えれば、個々のサービスを変更しやすくできます。マイクロサービスは機能を小さな独立サービスに分けます。境界を保てば個別に変更・配備しやすい一方、通信や分散データの整合性の課題が生じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、各サービスが使用する、プログラム言語、ライブラリ及びミドルウェアを統一しやすいという内容でした。誤りです。各サービスは別々の技術を選択できるので、言語などを必ず統一しやすくすることが主な利点ではありません。マイクロサービスは機能を小さな独立サービスに分けます。境界を保てば個別に変更・配備しやすい一方、通信や分散データの整合性の課題が生じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、各サービスが保有するデータの整合性を確保しやすいという内容でした。誤りです。データがサービスごとに分かれるため、横断的な整合性の確保はむしろ複雑になりやすい課題です。マイクロサービスは機能を小さな独立サービスに分けます。境界を保てば個別に変更・配備しやすい一方、通信や分散データの整合性の課題が生じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、各サービスを呼び出す回数が減るので、オーバーヘッドが削減できるという内容でした。誤りです。分割するとサービス間の呼出しが増える場合があり、通信回数やオーバーヘッドが必ず減るとはいえません。マイクロサービスは機能を小さな独立サービスに分けます。境界を保てば個別に変更・配備しやすい一方、通信や分散データの整合性の課題が生じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マイクロサービスアーキテクチャでは、システムを独立した小さなサービス群に分割します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "各サービスが使用する、プログラム言語,ライブラリ及びミドルウェアを統一しやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "各サービスが保有するデータの整合性を確保しやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "各サービスの変更がしやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "各サービスを呼び出す回数が減るので、オーバーヘッドが削減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "開発技術",
+      "rows": [
+        [
+          "ウ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

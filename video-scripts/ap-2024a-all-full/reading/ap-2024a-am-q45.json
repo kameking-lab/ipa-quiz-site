@@ -1,0 +1,287 @@
+{
+  "question_id": "ap-2024a-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "VLAN 機能をもった1台のレイヤー3 スイッチに40台のPCを接続している。スイッチのポートをグループ化して複数のセグメントに分けたとき、スイッチのポートをセグメントに分けない場合に比べて得られるセキュリティ上の効果の一つはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "スイッチが、PCから送出される ICMP パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スイッチが、PCのMACアドレスから接続可否を判別するので、PC の不正接続のリスクを低減できる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "スイッチが、物理ポートごとに、決まったIPアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブイ・エル・エー・エヌ機能をもった1台のレイヤー3 スイッチに40台のピー・シーを接続している。スイッチのポートをグループ化して複数のセグメントに分けたとき、スイッチのポートをセグメントに分けない場合に比べて得られるセキュリティ上の効果の一つはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。スイッチが、ピー・シーから送出されるアイ・シー・エム・ピー パケットを同一セグメント内も含め、全て遮断するので、ピー・シー間のマルウェア感染のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。スイッチが、ピー・シーからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。スイッチが、ピー・シーのエム・エー・シーアドレスから接続可否を判別するので、ピー・シー の不正接続のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。スイッチが、物理ポートごとに、決まったアイ・ピーアドレスをもつピー・シーの接続だけを許可するので、ピー・シーの不正接続のリスクを低減できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ピー・シーからのブロードキャストパケットの到達範囲を制限するのでという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ピー・シーからのブロードキャストパケットの到達範囲を制限するのでという内容でした。正しいです。ブロードキャストの到達先を同じブイ・エル・エー・エヌ内に限定できるため、別セグメントへの不要な流出を減らせます。ブイ・エル・エー・エヌはレイヤー2のブロードキャストドメインを分割します。不要なブロードキャストが別セグメントへ届かなくなり、情報の到達範囲を狭められます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ピー・シーから送出されるアイ・シー・エム・ピー パケットを同一セグメント内も含めという内容でした。誤りです。ブイ・エル・エー・エヌで分けただけでは同一セグメントも含む全アイ・シー・エム・ピーを遮断せず、個別のフィルタ設定が必要です。ブイ・エル・エー・エヌはレイヤー2のブロードキャストドメインを分割します。不要なブロードキャストが別セグメントへ届かなくなり、情報の到達範囲を狭められます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ピー・シーのエム・エー・シーアドレスから接続可否を判別するのでという内容でした。誤りです。ポートのグループ分けだけではエム・エー・シーによる認証や接続判定は追加されず、別の機能と混同しています。ブイ・エル・エー・エヌはレイヤー2のブロードキャストドメインを分割します。不要なブロードキャストが別セグメントへ届かなくなり、情報の到達範囲を狭められます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、決まったアイ・ピーアドレスをもつピー・シーの接続だけを許可するのでという内容でした。誤りです。特定アイ・ピーの機器だけを許可する制御は別途設定が必要で、ブイ・エル・エー・エヌで分割するだけの効果ではありません。ブイ・エル・エー・エヌはレイヤー2のブロードキャストドメインを分割します。不要なブロードキャストが別セグメントへ届かなくなり、情報の到達範囲を狭められます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ブイ・エル・エー・エヌ、Virtual エル・エー・エヌ、機能を用いてスイッチのポートを複数のセグメントに分割すると、ブロードキャストパケットの到達範囲がそれぞれのブイ・エル・エー・エヌ内に限定されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "スイッチが、PCから送出される ICMP パケットを同一セグメント内も含め、全て遮断するので、PC間のマルウェア感染のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "スイッチが、PCからのブロードキャストパケットの到達範囲を制限するので、アドレス情報の不要な流出のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "スイッチが、PCのMACアドレスから接続可否を判別するので、PC の不正接続のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "スイッチが、物理ポートごとに、決まったIPアドレスをもつPCの接続だけを許可するので、PCの不正接続のリスクを低減できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "VLAN",
+      "meaning": "ブイ・エル・エー・エヌ",
+      "reading": "ブイ・エル・エー・エヌ"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピー・シー",
+      "reading": "ピー・シー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "アイ・シー・エム・ピー",
+      "reading": "アイ・シー・エム・ピー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "エム・エー・シー",
+      "reading": "エム・エー・シー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "エル・エー・エヌ",
+      "reading": "エル・エー・エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

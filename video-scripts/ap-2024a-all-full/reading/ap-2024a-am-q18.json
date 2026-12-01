@@ -1,0 +1,250 @@
+{
+  "question_id": "ap-2024a-am-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "仮想記憶方式において、セグメンテーション方式と比較した場合のページング方式の長所はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "記憶領域へのアクセス保護を論理的な単位で行うことができる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "記憶領域をプログラム間で容易に共用することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "実行時に記憶領域の大きさを動的に変えることができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "主記憶の外部断片化が発生しない。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "仮想記憶方式において、セグメンテーション方式と比較した場合のページング方式の長所はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。仮想記憶方式。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "仮想記憶方式において、セグメンテーション方式と比較した場合のページング方式の長所はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。記憶領域へのアクセス保護を論理的な単位で行うことができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。記憶領域をプログラム間で容易に共用することができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。実行時に記憶領域の大きさを動的に変えることができる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。主記憶の外部断片化が発生しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仮想記憶方式において、セグメンテーション方式と比較した場合のページング方式の長所はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。主記憶の外部断片化が発生しないという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、主記憶の外部断片化が発生しないという内容でした。正しいです。ページング方式では、主記憶を固定長のページ枠に分け、どの空きページ枠にもページを割り当てられます。可変長セグメントを配置するときのように、間に使えない小さな空きが残る外部断片化は起きません。ただし、ページ内に使われない部分が残る内部断片化は起こり得ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、記憶領域へのアクセス保護を論理的な単位で行うことができるという内容でした。誤りです。コード、データ、スタックのような論理的な単位でアクセス保護を設定できるのは、セグメンテーション方式の長所です。ページング方式は、プログラムの意味とは関係なく固定長のページに分けるため、論理的な単位で保護しにくくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、記憶領域をプログラム間で容易に共用することができるという内容でした。誤りです。サブルーチンやデータ領域などの論理的な単位で共用しやすいのは、セグメンテーション方式の長所です。セグメント単位で共有を設定すればよいためです。ページング方式では、共有したい領域が固定長ページの境界とそろわないことがあり、容易に共用できるとはいえません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、実行時に記憶領域の大きさを動的に変えることができるという内容でした。誤りです。実行時に領域の大きさを変えられるのは、可変長のセグメントを使うセグメンテーション方式の特徴です。スタックやデータ領域のセグメントを伸縮できます。ページング方式ではページサイズが固定なので、領域の大きさを動的に変える柔軟性はページングの長所ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ページング方式は、固定長の、ページ、という単位で主記憶を管理します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "記憶領域へのアクセス保護を論理的な単位で行うことができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "記憶領域をプログラム間で容易に共用することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "実行時に記憶領域の大きさを動的に変えることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "主記憶の外部断片化が発生しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "仮想記憶方式",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

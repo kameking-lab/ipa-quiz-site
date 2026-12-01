@@ -1,0 +1,303 @@
+{
+  "question_id": "ap-2024a-am-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "IPv4のLANに接続されているプリンターのMACアドレスを、同一LAN上のPCから調べるときに使用するコマンドはどれか。ここで、PCはこのプリンターを直前に使用しており、プリンターのIPアドレスは分かっているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "arp"
+      },
+      {
+        "label_official": "イ",
+        "text": "ipconfig 又は ifconfig"
+      },
+      {
+        "label_official": "ウ",
+        "text": "netstat"
+      },
+      {
+        "label_official": "エ",
+        "text": "ping"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。ネットワーク。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイPv4のエル・エー・エヌに接続されているプリンターのエム・エー・シーアドレスを、同一エル・エー・エヌ上のピー・シーから調べるときに使用するコマンドはどれか。ここで、ピー・シーはこのプリンターを直前に使用しており、プリンターのアイ・ピーアドレスは分かっているものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。arp。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ipconfig 又は ifconfig。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。netstat。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ping。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。arpです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、arpという内容でした。正しいです。arpコマンド、arp -aなど、は、ピー・シーが持つエー・アール・ピーキャッシュを表示します。エー・アール・ピーキャッシュはアイ・ピーアドレスとエム・エー・シーアドレスの対応表です。ピー・シーは直前にプリンターと通信しているので対応が残っており、プリンターのアイ・ピーアドレスからエム・エー・シーアドレスが分かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ipconfig 又は ifconfigという内容でした。誤りです。ipconfig、Windows、やifconfig、ユー・エヌ・アイ・エックス系、が表示するのは、自分のピー・シーのネットワークインタフェースの設定です。アイ・ピーアドレス、サブネットマスク、自分のエム・エー・シーアドレスなどは分かりますが、プリンターなど相手機器のエム・エー・シーアドレスは表示されません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、netstatという内容でした。誤りです。netstatは、ティー・シー・ピーやユー・ディー・ピーの接続状態、待ち受けポート、ルーティングテーブル、プロトコルごとの統計を表示するコマンドです。アイ・ピーアドレスとエム・エー・シーアドレスの対応は表示されないので、プリンターのエム・エー・シーアドレスは調べられません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、pingという内容でした。誤りです。pingはアイ・シー・エム・ピーエコー要求と応答で、相手に届くかどうかと応答時間を確かめるコマンドです。送信の途中でエー・アール・ピーによるアドレス解決は起こりますが、ping自体は相手のエム・エー・シーアドレスを表示しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "`arp` コマンドは、アイ・ピーアドレスからエム・エー・シーアドレスを解決するためのエー・アール・ピープロトコルに関連するコマンドです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "arp",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ipconfig 又は ifconfig",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "netstat",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ping",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "エル・エー・エヌ",
+      "reading": "エル・エー・エヌ"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "エム・エー・シー",
+      "reading": "エム・エー・シー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "ピー・シー",
+      "reading": "ピー・シー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "アイ・ピー",
+      "reading": "アイ・ピー"
+    },
+    {
+      "literal": "ARP",
+      "meaning": "エー・アール・ピー",
+      "reading": "エー・アール・ピー"
+    },
+    {
+      "literal": "UNIX",
+      "meaning": "ユー・エヌ・アイ・エックス",
+      "reading": "ユー・エヌ・アイ・エックス"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "ティー・シー・ピー",
+      "reading": "ティー・シー・ピー"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "ユー・ディー・ピー",
+      "reading": "ユー・ディー・ピー"
+    },
+    {
+      "literal": "ICMP",
+      "meaning": "アイ・シー・エム・ピー",
+      "reading": "アイ・シー・エム・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}

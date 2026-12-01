@@ -1,0 +1,299 @@
+{
+  "question_id": "ap-2024a-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "“成績”表に対して、SQL 文1と同一の結果を得るために、SQL 文2のaに入れる字句はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ORDER BY 学生番号,実施回"
+      },
+      {
+        "label_official": "イ",
+        "text": "PARTITION BY 学生番号 ORDER BY 実施回"
+      },
+      {
+        "label_official": "ウ",
+        "text": "PARTITION BY 学生番号 ORDER BY 得点 ASC"
+      },
+      {
+        "label_official": "エ",
+        "text": "PARTITION BY 学生番号 ORDER BY 得点 DESC"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "“成績”表に対して、エス・キュー・エル文1と同一の結果を得るために、エス・キュー・エル文2のaに入れる字句はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。オー・アール・ディー・イー・アールビー・ワイ学生番号、実施回。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ実施回。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ得点エー・エス・シー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ得点ディー・イー・エス・シー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベースについて、どれが当てはまりますか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ実施回という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ実施回という内容でした。学生番号で行を分け、実施回の小さい順に番号を振ります。番号1を選ぶと、表の各学生について最小の実施回の成績だけが残ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、オー・アール・ディー・イー・アールビー・ワイ学生番号、実施回という内容でした。学生番号で整列しても、学生ごとに連番は振り直されません。表全体の先頭行にしか番号1が付かず、全学生の初回成績を出せません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ得点エー・エス・シーという内容でした。得点の昇順では、番号1が各学生の最低得点の回に付きます。例えばエス02の初回は2ですが、最低得点は5回目の82点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌビー・ワイ学生番号オー・アール・ディー・イー・アールビー・ワイ得点ディー・イー・エス・シーという内容でした。得点の降順では、番号1が各学生の最高得点の回に付きます。例えばエス01では初回の1でなく7回目の80点が選ばれます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エス・キュー・エル文1は学生別の最小の実施回を求め、元の成績表と結合して該当行を取得します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ORDER BY 学生番号,実施回",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "PARTITION BY 学生番号 ORDER BY 実施回",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "PARTITION BY 学生番号 ORDER BY 得点 ASC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "PARTITION BY 学生番号 ORDER BY 得点 DESC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "エス・キュー・エル",
+      "reading": "エス・キュー・エル"
+    },
+    {
+      "literal": "ORDER",
+      "meaning": "オー・アール・ディー・イー・アール",
+      "reading": "オー・アール・ディー・イー・アール"
+    },
+    {
+      "literal": "BY",
+      "meaning": "ビー・ワイ",
+      "reading": "ビー・ワイ"
+    },
+    {
+      "literal": "PARTITION",
+      "meaning": "ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌ",
+      "reading": "ピー・エー・アール・ティー・アイ・ティー・アイ・オー・エヌ"
+    },
+    {
+      "literal": "ASC",
+      "meaning": "エー・エス・シー",
+      "reading": "エー・エス・シー"
+    },
+    {
+      "literal": "DESC",
+      "meaning": "ディー・イー・エス・シー",
+      "reading": "ディー・イー・エス・シー"
+    },
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "イ",
+          "学生番号で行を分け、実施回の小さい順に番号を振ります"
+        ],
+        [
+          "ア",
+          "学生番号で整列しても、学生ごとに連番は振り直されません"
+        ],
+        [
+          "ウ",
+          "得点の昇順では、番号1が各学生の最低得点の回に付きます"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      }
+    }
+  ]
+}

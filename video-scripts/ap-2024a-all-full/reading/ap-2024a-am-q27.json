@@ -1,0 +1,256 @@
+{
+  "question_id": "ap-2024a-am-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "2 相コミットで分散トランザクションの原子性を保証する場合、ネットワーク障害の発生によって参加者のトランザクションが、コミットすべきか又はロールバックすべきかを判断できなくなることがある。このような状況を発生させるネットワーク障害に関する説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "調停者のトランザクションが,コミット又はロールバック可否の問合せを参加者に送る直前に障害になった。"
+      },
+      {
+        "label_official": "イ",
+        "text": "調停者のトランザクションが、コミット又はロールバックの決定を参加者に送る直前に障害になった。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "調停者のトランザクションに、コミット又はロールバック可否の応答を参加者が返す直前に障害になった。"
+      },
+      {
+        "label_official": "エ",
+        "text": "調停者のトランザクションに、コミット又はロールバックの完了を参加者が返す直前に障害になった。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "このような状況を発生させるネットワーク障害に関する説明として、適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。データベース。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 相コミットで分散トランザクションの原子性を保証する場合、ネットワーク障害の発生によって参加者のトランザクションが、コミットすべきか又はロールバックすべきかを判断できなくなることがある。このような状況を発生させるネットワーク障害に関する説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。調停者のトランザクションが、コミット又はロールバック可否の問合せを参加者に送る直前に障害になった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。調停者のトランザクションが、コミット又はロールバックの決定を参加者に送る直前に障害になった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。調停者のトランザクションに、コミット又はロールバック可否の応答を参加者が返す直前に障害になった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。調停者のトランザクションに、コミット又はロールバックの完了を参加者が返す直前に障害になった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このような状況を発生させるネットワーク障害に関する説明として、適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。調停者のトランザクションが、コミット又はロールバックの決定を参加者に送る直前に障害になったという選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、調停者のトランザクションが、コミット又はロールバックの決定を参加者に送る直前に障害になったという内容でした。正しいです。準備完了後の決定通知が届かないため、参加者は全体がコミットかロールバックかを判断できません。2相コミットで参加者が準備完了を通知すると、最終決定を待つ必要があります。その決定の通知が届かない場合、独断で確定又は取消しを選べなくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、調停者のトランザクションが、コミット又はロールバック可否の問合せを参加者に送る直前に障害になったという内容でした。誤りです。まだ準備可否を尋ねられていない段階なら、参加者は確定待ちに入る前なので、この問題の待ち状態ではありません。2相コミットで参加者が準備完了を通知すると、最終決定を待つ必要があります。その決定の通知が届かない場合、独断で確定又は取消しを選べなくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、調停者のトランザクションに、コミット又はロールバック可否の応答を参加者が返す直前に障害になったという内容でした。誤りです。可否の応答前なら、参加者はコミット可能との約束をまだ確定しておらず、最終決定待ちの状況とは違います。2相コミットで参加者が準備完了を通知すると、最終決定を待つ必要があります。その決定の通知が届かない場合、独断で確定又は取消しを選べなくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、調停者のトランザクションに、コミット又はロールバックの完了を参加者が返す直前に障害になったという内容でした。誤りです。完了通知を返す前なら既に決定を受け取って実行しており、参加者が処置を選べない段階ではありません。2相コミットで参加者が準備完了を通知すると、最終決定を待つ必要があります。その決定の通知が届かない場合、独断で確定又は取消しを選べなくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2相コミットにおいて、参加者が、準備完了、の応答を調停者に送った後、調停者が最終的な、コミット、または、ロールバック、の決定を参加者に伝える直前にネットワーク障害が発生すると、参加者はその決定を受信できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "調停者のトランザクションが,コミット又はロールバック可否の問合せを参加者に送る直前に障害になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "調停者のトランザクションが、コミット又はロールバックの決定を参加者に送る直前に障害になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "調停者のトランザクションに、コミット又はロールバック可否の応答を参加者が返す直前に障害になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "調停者のトランザクションに、コミット又はロールバックの完了を参加者が返す直前に障害になった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "誤りです"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1
+      }
+    }
+  ]
+}
