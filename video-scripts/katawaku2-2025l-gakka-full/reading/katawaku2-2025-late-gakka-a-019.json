@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。アルカリ性が弱まると鉄筋がさびやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "コンクリートのアルカリ性は内部鉄筋の腐食抑制に役立ちます。中性化などでアルカリ性が失われると、鉄筋が錆びやすくなります。",
+      "say": "コンクリートのアルカリ性が失われると、内部の鉄筋がさびやすい、という記述です。アルカリ性が強い間は、鉄筋の表面に薄い保護膜ができます。空気中の二酸化炭素などでアルカリ性が弱くなると、その膜で鉄筋を守りにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アルカリ性が失われると鉄筋は腐食しやすくなります。",
+      "say": "コンクリートのアルカリ性は、鉄筋を包むだけでなく、さびを抑える働きもします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "鉄筋がさびやすくなるまで",
+      "rows": [
+        [
+          "アルカリ性",
+          "鉄筋表面の保護膜を保つ"
+        ],
+        [
+          "中性化",
+          "表面からアルカリ性が弱まる"
+        ],
+        [
+          "鉄筋に到達",
+          "保護膜を保ちにくくなる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。25ミリメートルの1.5倍、37.5ミリメートルです。",
+      "say": "正解は、にです。基準になる最小のあきは三十七点五ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "公共建築工事標準仕様書では、粗骨材の最大寸法の1.25倍、25ミリメートル、隣り合う鉄筋の径の平均の1.5倍を比較します。20ミリメートルの1.25倍は25ミリメートルです。ディー25の鉄筋二本では25ミリメートルの1.5倍が37.5ミリメートルとなり、これが最大です。",
+      "say": "選択肢、ニ。二十五ミリメートルの一点五倍です。条件は、粗骨材の最大寸法二十ミリメートル、隣り合う鉄筋はどちらもディー二十五です。公共建築工事標準仕様書の三つの基準を比べます。骨材の二十を一点二五倍して二十五。固定の数値も二十五。鉄筋径の平均二十五を一点五倍すると、三十七点五ミリメートルです。最も大きい値を選べば、三つすべてを満たせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄筋のあき寸法は、骨材の大きさと鉄筋の径の条件を比較し、大きい方に合わせます。",
+      "say": "あきは鉄筋の表面同士のすき間です。三つの基準の最大を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,10 +187,7 @@
         "source_ref": "choices[イ]",
         "text": "20mm"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "20mm"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -201,10 +198,7 @@
         "source_ref": "choices[ロ]",
         "text": "20mm×1.1倍"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "20mm×1.1倍"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -215,10 +209,7 @@
         "source_ref": "choices[ハ]",
         "text": "25mm"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "25mm"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -262,6 +253,42 @@
     {
       "claim": "公共建築工事標準仕様書では、粗骨材の最大寸法の1.25倍、25ミリメートル、隣り合う鉄筋の径の平均の1.5倍を比較します。20ミリメートルの1.25倍は25ミリメートルです。ディー25の鉄筋二本では25ミリメートルの1.5倍が37.5ミリメートルとなり、これが最大です。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf#page=39"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "鉄筋のあきの最小値",
+      "rows": [
+        [
+          "骨材から",
+          "20 × 1.25 = 25 mm"
+        ],
+        [
+          "固定の基準",
+          "25 mm"
+        ],
+        [
+          "鉄筋から",
+          "25 × 1.5 = 37.5 mm"
+        ],
+        [
+          "採用",
+          "最大の37.5 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "20 mm",
+          "粗骨材の最大寸法"
+        ],
+        [
+          "D25・D25",
+          "隣り合う鉄筋"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

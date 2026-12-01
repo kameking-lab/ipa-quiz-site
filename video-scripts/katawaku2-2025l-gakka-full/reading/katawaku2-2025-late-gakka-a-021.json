@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。固定された側に近いエー点で大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "右端の荷重で梁を曲げる力は、荷重点から各断面までの距離に比例します。固定端寄りのエー点は、ビー点よりも右端から遠くなります。したがって、曲げモーメントの大きさはエー点の方が大きくなります。",
+      "say": "曲げモーメントはエー点よりビー点のほうが大きい、という記述です。条件は、左端を固定し、右端に同じ荷重ピーが下向きにかかることです。断面を曲げる作用は、荷重にその断面から荷重点までの距離を掛けます。エー点のほうが右端から遠いので、曲げモーメントも大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先端に荷重をかける片持ち梁では、荷重点から遠い断面ほど曲げが大きくなります。",
+      "say": "力が同じなら、その力が作用する地点まで遠い断面ほど、曲げる作用が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,6 +196,38 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "片持ち梁の曲げモーメント",
+      "rows": [
+        [
+          "使う式",
+          "荷重 × 荷重点までの距離"
+        ],
+        [
+          "A点",
+          "荷重点から遠いので大きい"
+        ],
+        [
+          "B点",
+          "荷重点に近いので小さい"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "P",
+          "自由端の下向き荷重"
+        ],
+        [
+          "距離",
+          "各断面から荷重点まで"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ハの鉄筋を帯筋とする組合せです。",
+      "say": "正解は、はです。梁の補強筋の曲げた部分を、帯筋とするのは適切ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは梁主筋を取り囲む補強筋の折り曲げ部分です。梁の主筋を囲む鉄筋はあばら筋と呼びます。帯筋は柱などで主筋を取り囲む鉄筋の呼び方なので、ハを帯筋とするのは適切ではありません。",
+      "say": "選択肢、ハ。梁の断面の途中で、右から内側に曲がる鉄筋を帯筋としたものです。帯筋は柱の主筋を囲む補強筋の呼び名です。ここは梁なので、囲う補強筋はあばら筋です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。イは梁の軸方向に配置された主筋です。",
+      "say": "選択肢、イ。上の角に丸い断面が見える主筋です。梁の長さ方向に通り、力を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ロは梁主筋を囲むあばら筋です。",
+      "say": "選択肢、ロ。梁の左の側面に沿って主筋を囲うあばら筋です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ニは幅を保持する幅止め筋を指しており、適切です。",
+      "say": "選択肢、ニ。断面の途中を横に渡る幅止め筋です。左右の鉄筋の間隔を保ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "梁と柱では、主筋を囲む補強筋の呼び方を区別します。",
+      "say": "梁の長さ方向に入る筋と、それを囲む筋を分けます。囲む筋の呼び名は、柱と梁で違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
         "text": "主筋"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -226,7 +226,7 @@
         "text": "あばら筋"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -251,7 +251,7 @@
         "text": "幅止め筋"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -260,6 +260,32 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "梁の断面の鉄筋",
+      "rows": [
+        [
+          "主筋",
+          "梁の長さ方向に通る"
+        ],
+        [
+          "あばら筋",
+          "梁の主筋を囲う"
+        ],
+        [
+          "幅止め筋",
+          "左右の鉄筋の間隔を保つ"
+        ]
+      ]
     }
   ]
 }

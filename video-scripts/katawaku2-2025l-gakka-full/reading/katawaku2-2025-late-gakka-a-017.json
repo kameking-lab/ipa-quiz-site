@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。スランプが十八センチメートルのほうがやわらかいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "スランプは大きいほど軟らかさを示します。18センチメートルの方が15センチメートルより軟らかく、硬い、は逆です。大小関係を逆に覚えないようにします。",
+      "say": "スランプが十八センチメートルのコンクリートのほうが、十五センチメートルより硬い、という記述です。スランプは、決まった形の容器を引き抜いたときに、生のコンクリートの頂点が下がった高さです。よく沈むほうが、形が崩れやすくやわらかいと判断できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -111,7 +111,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ条件なら、スランプが大きい方が軟らかいコンクリートです。",
+      "say": "沈みが大きい十八センチメートルのほうが、やわらかい状態です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,6 +164,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "スランプの大小",
+      "rows": [
+        [
+          "15 cm",
+          "沈む量が小さく硬め"
+        ],
+        [
+          "18 cm",
+          "沈む量が大きくやわらかめ"
+        ]
+      ]
     }
   ]
 }

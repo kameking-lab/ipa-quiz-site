@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。325ミリメートルです。",
+      "say": "正解は、ろです。使用長さは三百二十五ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "二本分は175ミリメートルたす175ミリメートルで350ミリメートルです。中央の接合部で重なる25ミリメートルを引くと、使用長さは325ミリメートルです。",
+      "say": "選択肢、ロ。三百二十五ミリメートルです。条件は、長さ百七十五ミリメートルのセパレータが左右に一本ずつ、中央で二十五ミリメートル重なることです。まず二本の長さを足すと三百五十ミリメートルです。重なる分を二重に数えているので、二十五ミリメートルを引きます。残りが三百二十五ミリメートルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "部材の全長を求めるときは、継ぎ目で重なる長さを二重に数えないようにします。",
+      "say": "棒をつないだ長さは、それぞれの長さを足し、重なりを一回引いて求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,10 +181,7 @@
         "source_ref": "choices[イ]",
         "text": "300mm"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "300mm"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -206,10 +203,7 @@
         "source_ref": "choices[ハ]",
         "text": "350mm"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "350mm"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -220,10 +214,7 @@
         "source_ref": "choices[ニ]",
         "text": "375mm"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "375mm"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -240,6 +231,34 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "セパレータの使用長さ",
+      "rows": [
+        [
+          "2本の合計",
+          "175 + 175 = 350 mm"
+        ],
+        [
+          "重なりを引く",
+          "350 − 25 = 325 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "175 mm",
+          "左右それぞれのセパレータ"
+        ],
+        [
+          "25 mm",
+          "中央の重なり"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

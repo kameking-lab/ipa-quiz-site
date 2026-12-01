@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。コールドジョイントです。",
+      "say": "正解は、にです。時間の差で前後の層が一体になりにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "先に打ち込んだ部分との一体化が不十分になる打重ね部分の欠陥です。時間差に注意します。",
+      "say": "選択肢、ニ。コールドジョイントです。先に入れたコンクリートが固まり始めてから次を入れると、前後の層が混ざりにくく、境目が弱くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。沈下が拘束されること等で生じるひび割れです。打重ねの時間差による一体化不良の名称ではありません。",
+      "say": "選択肢、イ。沈みひび割れです。固まる前のコンクリートが沈むのを鉄筋などが止め、ひびができる現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。粗骨材が集中し、モルタルの充填が不足した部分です。",
+      "say": "選択肢、ロ。豆板です。砂利の間に細かい材料が入り切らず、表面にすき間が残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。コンクリート中の水が上昇する現象です。",
+      "say": "選択肢、ハ。ブリージングです。材料の粒が沈み、中の水が上へ浮いてくる現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先に入れたコンクリートと後から入れたコンクリートが一体化しないと、打重ね面に欠陥が生じます。",
+      "say": "時間を空けて打ち重ねた境目に着目すると、コールドジョイントを見分けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[イ]",
         "text": "沈みひび割れ"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "沈みひび割れ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -202,11 +199,8 @@
         "source_ref": "choices[ロ]",
         "text": "豆板"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "豆板"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -216,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "ブリージング"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "ブリージング"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -233,6 +224,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "term_list",
+      "title": "コンクリートで起きる現象",
+      "rows": [
+        [
+          "コールドジョイント",
+          "前後の層が一体化しない"
+        ],
+        [
+          "沈みひび割れ",
+          "沈下が妨げられて割れる"
+        ],
+        [
+          "豆板",
+          "砂利の間に材料が足りない"
+        ],
+        [
+          "ブリージング",
+          "中の水が浮かぶ"
+        ]
+      ]
     }
   ]
 }

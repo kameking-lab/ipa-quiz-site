@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。幅と長さは、表示寸法を超えるずれが認められていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "構造用合板の幅と長さは、表示寸法に対し、プラス側がゼロ、マイナス側が3ミリメートルまでです。測定値が表示寸法を超える差を認めないという記述は正しいです。",
+      "say": "構造用合板の幅と長さは、日本農林規格でプラス側の寸法差を認めない、という記述です。寸法の差は、測った長さから表示寸法を引いて考えます。測った値が表示より大きければプラスになり、その向きのずれは認められません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -109,7 +109,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合板の規格では、厚さと幅や長さで、許容差の扱いを分けて確認します。",
+      "say": "許容差は、ずれの大きさだけでなく、表示より大きいか小さいかも見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,6 +162,23 @@
     {
       "claim": "構造用合板の幅と長さは、表示寸法に対し、プラス側がゼロ、マイナス側が3ミリメートルまでです。測定値が表示寸法を超える差を認めないという記述は正しいです。",
       "source": "https://www.maff.go.jp/j/jas/kaigi/attach/pdf/221018-14.pdf#page=46"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "幅・長さの許容差",
+      "rows": [
+        [
+          "表示より大きい",
+          "プラス側は認めない"
+        ],
+        [
+          "表示どおり",
+          "差は0"
+        ]
+      ]
     }
   ]
 }

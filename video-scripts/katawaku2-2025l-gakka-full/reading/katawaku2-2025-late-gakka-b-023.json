@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ひさしです。",
+      "say": "正解は、ろです。ひさしは条文で除かれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "建築基準法第2条の主要構造部には、壁、柱、床、梁、屋根、階段が含まれます。ひさしは、同じ条文で除かれるものとして挙げられています。",
+      "say": "選択肢、ロ。ひさしです。建築基準法第二条は、窓や出入口の上から張り出すひさしを主要構造部から除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。屋根は主要構造部に含まれます。",
+      "say": "選択肢、イ。屋根です。主要構造部に含まれます。ひさしはここでは別の扱いです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。壁は主要構造部に含まれます。構造上重要でない間仕切壁等の除外とは区別します。",
+      "say": "選択肢、ハ。壁です。原則として含まれます。ただし、構造上重要でない間仕切り壁などは除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。梁は主要構造部に含まれます。小梁等の除外とは区別します。",
+      "say": "選択肢、ニ。梁です。原則として含まれます。小梁など、条文で除く部材もあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建築基準法上の主要構造部には、屋根や壁、梁が含まれます。",
+      "say": "屋根や壁、梁は挙げられている部材です。ひさしは、名前を挙げて除かれています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "屋根"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -214,7 +214,7 @@
         "text": "壁"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -225,7 +225,7 @@
         "text": "梁"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -233,6 +233,28 @@
     {
       "claim": "建築基準法第2条の主要構造部には、壁、柱、床、梁、屋根、階段が含まれます。ひさしは、同じ条文で除かれるものとして挙げられています。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "主要構造部の扱い",
+      "rows": [
+        [
+          "含まれるもの",
+          "屋根・壁・梁など"
+        ],
+        [
+          "除外の例",
+          "ひさし、構造上重要でない間仕切壁、小梁"
+        ]
+      ]
     }
   ]
 }

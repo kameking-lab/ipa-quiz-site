@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。内壁用大パネルを躯体内法と同じ高さで作るという記述です。",
+      "say": "正解は、ろです。内壁の大パネルには施工のための余裕がいります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "内法高さと同じ寸法では、建込み・解体等の余裕を確保できません。そのまま作製するとする点が不適切です。",
+      "say": "選択肢、ロ。内壁の大パネルを、躯体の内法高さと同じに作るという内容です。内法とは、床や天井などの内側同士の距離です。その高さにぴったり合わせると、板を立てたり外したりする余裕が不足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。加工図と対応する符号を付けることは、組立て時の照合に役立ちます。",
+      "say": "選択肢、イ。加工図と同じ符号をせき板に書くという内容です。組み立てるときに、どこへ入れる板か照合できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。高さの基準となる陸墨の位置を示しておく方法は適切です。",
+      "say": "選択肢、ハ。柱の型枠に陸墨を示すという内容です。高さを測る基準を、組み立てる前に準備します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。大面・小面を決めて、部材の取合いを整理してから作図します。",
+      "say": "選択肢、ニ。図を作る前に大面と小面を決めるという内容です。板を合わせる順と重なる部分を決めてから、加工寸法を書けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内壁の大型パネルでは、組立てや取外しに必要な余裕も見込みます。",
+      "say": "完成した壁の寸法に加えて、板を立てて取り外すための空間も考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "下ごしらえをしたせき板は、加工図に従って符号を記入する。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -214,7 +214,7 @@
         "text": "柱型枠の下ごしらえでは、陸墨の位置を示しておくとよい。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -225,8 +225,34 @@
         "text": "型枠の下ごしらえ図は、作成前に大面と小面を決める。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "steps",
+      "title": "組立てを見越した下ごしらえ",
+      "rows": [
+        [
+          "作図",
+          "大面と小面を決める"
+        ],
+        [
+          "加工",
+          "建込みや解体の余裕を取る"
+        ],
+        [
+          "照合",
+          "符号と高さの目印を付ける"
+        ]
+      ]
     }
   ]
 }

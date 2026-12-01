@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エイチ形鋼です。",
+      "say": "正解は、ろです。上下のフランジが幅広いエイチ形鋼です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "中央のウェブの上下に、内外面がほぼ平行なフランジが付きます。本問ではこの断面の形がエイチ形鋼に当たります。",
+      "say": "選択肢、ロ。エイチ形鋼です。中央の細長い部分をウェブ、上下の張り出しをフランジと呼びます。図の断面では、上下に幅広いフランジがあり、その内側と外側がほぼ平行です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。等辺山形鋼はエル字形の断面です。図の上下フランジを持つ形とは異なります。",
+      "say": "選択肢、イ。等辺山形鋼です。同じ幅の板が直角につながるエル字の断面です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。本問の断面図をアイ形鋼とするのは適切ではありません。フランジの形状も見分けます。",
+      "say": "選択肢、ハ。アイ形鋼です。上下にフランジがありますが、一般にフランジの幅や内側面の勾配でエイチ形鋼と見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。溝形鋼はコの字に開いた断面で、図とは異なります。",
+      "say": "選択肢、ニ。溝形鋼です。中央の板の片側だけに上下の張り出しがあり、コの字に開きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "形鋼は、縦のウェブと横のフランジの形で分類します。",
+      "say": "上下に張り出す部分の幅と、その内外面の形で見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,11 +218,8 @@
         "source_ref": "choices[イ]",
         "text": "等辺山形鋼"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "等辺山形鋼"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -243,11 +240,8 @@
         "source_ref": "choices[ハ]",
         "text": "I形鋼"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "I形鋼"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -257,11 +251,8 @@
         "source_ref": "choices[ニ]",
         "text": "溝形鋼"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "溝形鋼"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -292,6 +283,36 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "term_list",
+      "title": "形鋼の断面",
+      "rows": [
+        [
+          "H形鋼",
+          "上下に幅広いフランジ"
+        ],
+        [
+          "I形鋼",
+          "フランジの内側に勾配がある形が一般的"
+        ],
+        [
+          "等辺山形鋼",
+          "L字"
+        ],
+        [
+          "溝形鋼",
+          "コの字"
+        ]
+      ]
     }
   ]
 }

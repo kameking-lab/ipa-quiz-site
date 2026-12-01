@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。打込み中にも型枠の変化を点検します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "打設中には荷重や側圧が加わります。型枠の変形・傾きや接合部からの漏れを点検し、異常を早く発見する必要があります。",
+      "say": "型枠のはらみ、倒れ、セメントペーストの漏れを打設中に点検する、という記述です。はらみは板が外へふくらむことです。コンクリートを入れるほど板を押す力がかかり、傾きや継ぎ目からの漏れも起きることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "打設中は、はらみや倒れ、ペーストの漏れを見て型枠の異常を確かめます。",
+      "say": "作業前だけでなく、実際に板に力がかかっている間に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "型枠は、コンクリートの打設中に型枠のはらみ、倒れ、セメントペーストの漏れなどを点検・確認する必要がある。"
+        "text": "打設中に型枠のはらみ、倒れ、セメントペーストの漏れ"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "型枠は、コンクリートの打設中に型枠のはらみ、倒れ、セメントペーストの漏れなどを点検・確認する必要がある。"
+        "text": "打設中に型枠のはらみ、倒れ、セメントペーストの漏れ"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,27 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "打込み中に見る箇所",
+      "rows": [
+        [
+          "はらみ",
+          "板のふくらみ"
+        ],
+        [
+          "倒れ",
+          "型枠の傾き"
+        ],
+        [
+          "漏れ",
+          "継ぎ目から出るペースト"
+        ]
+      ]
     }
   ]
 }

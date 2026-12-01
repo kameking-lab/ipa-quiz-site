@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。ロープ一本にかかる張力は、エーのほうが大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "荷の重さは同じです。エーでは二本のロープの角度が120度と大きく、ロープはビーより水平に近くなっています。各ロープの張力のうち上向きに働く割合が小さいので、同じ荷を支えるにはエーの方が大きな張力を必要とします。",
+      "say": "同じ荷をつるエーとビーで、ロープの張力はエーのほうが小さい、という記述です。荷はどちらも百キログラムです。ロープ二本のつり角度はエーが百二十度、ビーが六十度です。エーのロープは水平に近く、引く力のうち上向きに働く割合が小さくなります。同じ荷を支えるには、一本にかかる張力が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ質量の荷でも、ワイヤロープが開く角度によって各ロープの張力が変わります。",
+      "say": "つり角度が広くなるほど、同じ荷でもロープ一本が受ける張力は大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,6 +191,23 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "同じ100 kgの荷をつる",
+      "rows": [
+        [
+          "A・120°",
+          "ロープが水平に近く、張力が大きい"
+        ],
+        [
+          "B・60°",
+          "ロープが立っており、張力が小さい"
+        ]
+      ]
     }
   ]
 }

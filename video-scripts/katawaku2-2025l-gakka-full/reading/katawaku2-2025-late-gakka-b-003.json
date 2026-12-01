@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。せき板の外側で締め付ける金物です。",
+      "say": "正解は、にです。型枠の外側から締める部品です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニが指す、せき板の外側からパイプ側へ伸びる部品がフォームタイです。内側のセパレータと組み合わせ、外側から型枠を締め付けます。",
+      "say": "選択肢、ニ。せき板の外に伸びていて、パイプ側の締付け部につながる部品です。フォームタイは、内側を通るセパレータと組み合わせ、外から板を締めて型枠が広がらないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。イは締付け対象のパイプを指しています。",
+      "say": "選択肢、イ。せき板の外側に添える丸いパイプです。板を支え、締め付けを受ける側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ロは型枠内側の部品を指しており、フォームタイではありません。",
+      "say": "選択肢、ロ。棒が板の内側につながるところにある部品です。外からパイプを締め付ける位置にはありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ハは型枠内を通るセパレータを指しています。",
+      "say": "選択肢、ハ。向かい合う板の間を横切る棒です。板の間隔を保つセパレータです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内側で間隔を保つ部材と外側で締める部材が、型枠の両面を支えます。",
+      "say": "板の間隔を内側から保つ棒がセパレータで、外から締める部品がフォームタイです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,11 +214,8 @@
         "source_ref": "choices[イ]",
         "text": "図のイ"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "図のイ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -228,11 +225,8 @@
         "source_ref": "choices[ロ]",
         "text": "図のロ"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "図のロ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -242,11 +236,8 @@
         "source_ref": "choices[ハ]",
         "text": "図のハ"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "図のハ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -266,6 +257,32 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "compare",
+      "title": "型枠を締める部材",
+      "rows": [
+        [
+          "内側",
+          "セパレータで板の間隔を保つ"
+        ],
+        [
+          "外側",
+          "フォームタイで締める"
+        ],
+        [
+          "外側のパイプ",
+          "締付けを受けて板を支える"
+        ]
+      ]
     }
   ]
 }

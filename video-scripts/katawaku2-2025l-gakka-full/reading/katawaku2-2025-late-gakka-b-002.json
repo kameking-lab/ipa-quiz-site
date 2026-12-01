@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。陸墨です。",
+      "say": "正解は、にです。陸墨が高さの共通の基準になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "高さの基準となる水平な墨です。天井や床、梁の高さをここから求めます。",
+      "say": "選択肢、ニ。陸墨です。墨は工事の位置を示す線です。壁などに引いた水平な線から上下の距離を測って、床や天井や梁の高さをそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。部材等の中心位置を示す墨です。",
+      "say": "選択肢、イ。心墨です。部材の中心がどこに来るかを示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。取付け等の位置を定めるための墨で、高さの共通基準を指しません。",
+      "say": "選択肢、ロ。つけ代墨です。施工する部材の取付け位置などを決めるための線です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。仕上げ面等との出入りを示す墨で、高さの共通基準を指しません。",
+      "say": "選択肢、ハ。ちり墨です。仕上げ面の出入りなど、小さな位置の差を示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "陸墨は、建物の各部の高さを測るときに使う水平の基準です。",
+      "say": "床、天井、梁の高さを同じ水平線から測りたいときは、陸墨を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[イ]",
         "text": "心墨"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "心墨"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -202,11 +199,8 @@
         "source_ref": "choices[ロ]",
         "text": "つけ代墨"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "つけ代墨"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -216,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "ちり墨"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "ちり墨"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -233,6 +224,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "term_list",
+      "title": "施工位置を示す墨",
+      "rows": [
+        [
+          "陸墨",
+          "高さの共通基準"
+        ],
+        [
+          "心墨",
+          "部材の中心位置"
+        ],
+        [
+          "つけ代墨",
+          "取付け位置など"
+        ],
+        [
+          "ちり墨",
+          "仕上げ面の出入り"
+        ]
+      ]
     }
   ]
 }

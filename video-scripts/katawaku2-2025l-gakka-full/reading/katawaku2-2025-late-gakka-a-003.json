@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。コンクリートに触れる板を、決めた位置に保ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "支保工は、せき板とこれを支える部材を保持し、コンクリート等による荷重を支持する役割を持ちます。打設中も必要な形状を保ちます。",
+      "say": "型枠支保工は、せき板を所定の位置に保持するという記述です。せき板はコンクリートが触れる板です。打ち込んだばかりのコンクリートは板に力を加えます。支柱などでその力を受けて、板の位置を保ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支保工は、せき板の位置を保ちながら打設時の荷重を受け持ちます。",
+      "say": "コンクリートの形を作るのがせき板で、板を所定の位置に支えるのが支保工です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "型枠支保工は、せき板を所定の位置に保持するためのものである。"
+        "text": "せき板を所定の位置に保持"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "型枠支保工は、せき板を所定の位置に保持するためのものである。"
+        "text": "せき板を所定の位置に保持"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,28 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "steps",
+      "title": "型枠で力を受ける順序",
+      "rows": [
+        [
+          "打込み",
+          "コンクリートがせき板を押す"
+        ],
+        [
+          "保持",
+          "支保工が板や部材を支える"
+        ],
+        [
+          "成形",
+          "せき板の位置と形を保つ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

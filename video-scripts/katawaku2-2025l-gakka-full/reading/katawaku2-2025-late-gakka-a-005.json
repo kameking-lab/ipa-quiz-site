@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。上下の支柱は原則として同じ位置にそろえます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "上下階の支柱は、荷重を下階へ無理なく伝えるため、原則として平面上の同一位置にそろえます。立てない方がよい、は逆です。",
+      "say": "上下階の支柱は、上から見て同じ位置に立てない方がよい、という記述です。上下にそろえると、上の支柱から受ける力を下の支柱へ伝えやすくなります。ずらすと、その間の床などに曲げる力がかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支柱は、上階から下階へ荷重が伝わるように位置をそろえます。",
+      "say": "上から下へ荷重を伝える道が、なるべくまっすぐ続くように配置します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "上下階の支柱の位置",
+      "rows": [
+        [
+          "位置がそろう",
+          "下の支柱へ荷重を伝えやすい"
+        ],
+        [
+          "位置がずれる",
+          "間の床などに力がかかる"
+        ]
+      ]
     }
   ]
 }

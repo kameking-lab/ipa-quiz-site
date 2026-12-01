@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。脚柱の一番下で板に載る金具です。",
+      "say": "正解は、はです。脚の下でねじによって高さを変える金具です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは脚柱の下端に付く金具です。底板で支持面に荷重を伝え、ねじで高さを調整できるため、ジャッキ型ベース金具に該当します。",
+      "say": "選択肢、ハ。建枠の足元に付いた板とねじのある金具です。底板で重みを床や地面に伝え、ねじで脚の高さを調整できます。これがジャッキ型ベース金具です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。イは上部の作業床を指しています。",
+      "say": "選択肢、イ。人が立つ上部の作業床です。体を支える板で、脚元の調整をする金具とは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ロは建枠の部分を指しています。",
+      "say": "選択肢、ロ。門の形に組んだ建枠です。足場の骨組みとなる部分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ニは交差筋かいの部分を指しています。",
+      "say": "選択肢、ニ。側面で斜めに交差する筋かいです。枠を横から固めて、変形を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "足場の脚元には、高さを調整しながら荷重を支持面へ伝える金具があります。",
+      "say": "ジャッキ型ベース金具は、足場のいちばん下で高さを調整しながら荷重を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,11 +214,8 @@
         "source_ref": "choices[イ]",
         "text": "図のイ"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "図のイ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -228,11 +225,8 @@
         "source_ref": "choices[ロ]",
         "text": "図のロ"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "図のロ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -253,11 +247,8 @@
         "source_ref": "choices[ニ]",
         "text": "図のニ"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "図のニ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
     }
   ],
@@ -266,6 +257,36 @@
       "id": "fig1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "枠組足場の部材",
+      "rows": [
+        [
+          "上",
+          "作業床"
+        ],
+        [
+          "骨組み",
+          "建枠"
+        ],
+        [
+          "側面の斜め材",
+          "交差筋かい"
+        ],
+        [
+          "足元",
+          "ジャッキ型ベース金具"
+        ]
+      ]
     }
   ]
 }

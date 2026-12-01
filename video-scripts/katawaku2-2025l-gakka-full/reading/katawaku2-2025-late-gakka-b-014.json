@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。伸縮率が低いです。",
+      "say": "正解は、ろです。合板は伸び縮みが小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "繊維方向を交互に重ねるため、単板に比べて伸縮が抑えられます。",
+      "say": "選択肢、ロ。合板せき板は伸縮率が低いという内容です。合板は薄い板を、木の繊維の方向を互いに変えて貼った材料です。ある層が伸びようとしても向きの違う層が抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。杉板パネルより剛性が低いとする点は、合板の一般的な特徴として適切ではありません。",
+      "say": "選択肢、イ。杉板パネルより剛性が低いという内容です。剛性は曲がりにくさです。合板は繊維を交差させており、単純に曲がりやすいとはいえません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。合板せき板の一般的な長所を、転用度が低いと表すのは不適切です。",
+      "say": "選択肢、ハ。転用度が低いという内容です。転用は別の場所で繰り返し使うことです。合板せき板でも、状態を確認して再使用できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合板は、単板の繊維の向きを変えて貼り合わせることで伸縮を抑えます。",
+      "say": "繊維を交差させて貼ることで、木材の向きによる寸法変化を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,11 +177,8 @@
         "source_ref": "choices[イ]",
         "text": "杉板パネルよりも剛性が低い。"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "杉板パネルよりも剛性が低い。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -202,11 +199,8 @@
         "source_ref": "choices[ハ]",
         "text": "転用度が低い。"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "転用度が低い。"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -216,10 +210,7 @@
         "source_ref": "choices[ニ]",
         "text": "保温性が低い。"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "保温性が低い。"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }

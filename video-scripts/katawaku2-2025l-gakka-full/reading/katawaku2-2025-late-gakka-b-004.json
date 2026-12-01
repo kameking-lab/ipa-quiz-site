@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。控え材で支柱同士を水平につなぐという記述です。",
+      "say": "正解は、はです。支柱同士を水平につなぐ部材は水平つなぎ材です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "水平に支柱間をつなぐ部材は水平つなぎ材です。控え材の説明として不適切です。",
+      "say": "選択肢、ハ。控え材は支柱同士を横につなぐ、という内容です。その役割をするのは水平つなぎ材です。控え材は、型枠などが倒れたり動いたりしないよう別の位置から支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。底せき板を支える根太材の説明として適切です。",
+      "say": "選択肢、イ。根太材が底のせき板を支えるという内容です。せき板の下に並べる小さな横材です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。根太材を受ける大引き材の説明として適切です。",
+      "say": "選択肢、ロ。大引き材が根太材を直接受けるという内容です。根太材の下に渡して重みを受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。クランプの用途として適切です。部材を支柱に固定します。",
+      "say": "選択肢、ニ。クランプで水平材や斜材を支柱に固定するという内容です。クランプは部材同士を挟んで留める金具です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "せき板、根太、大引き、支柱へと荷重が伝わり、水平つなぎ材は支柱同士を結びます。",
+      "say": "鉛直に重みを受ける部材は、せき板、根太、大引きの順に並びます。横の移動を抑える部材も別に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "根太材とは、型枠の底せき板を支持する部材である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "大引き材とは、根太材を直接受ける部材である。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -225,8 +225,38 @@
         "text": "クランプは、水平つなぎ材や斜材を支柱に固定するのに使用される。"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_4"
+      ],
+      "kind": "table",
+      "title": "型枠の部材と役割",
+      "rows": [
+        [
+          "根太",
+          "底せき板を受ける"
+        ],
+        [
+          "大引き",
+          "根太を受ける"
+        ],
+        [
+          "水平つなぎ材",
+          "支柱同士を横につなぐ"
+        ],
+        [
+          "クランプ",
+          "部材を支柱に固定"
+        ]
+      ]
     }
   ]
 }

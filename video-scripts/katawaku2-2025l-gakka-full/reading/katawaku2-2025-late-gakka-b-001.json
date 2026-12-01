@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。3対4対5です。",
+      "say": "正解は、はです。辺の比は三対四対五です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "3の二乗は9、4の二乗は16で、和は25です。最長辺5の二乗も25なので、三平方の定理を満たし直角三角形になります。",
+      "say": "選択肢、ハ。三対四対五です。比の数字をそのまま辺の長さとみなし、短い二辺をそれぞれ二乗します。三の二乗は九、四の二乗は十六です。足すと二十五で、最長辺の五を二乗した値と等しくなります。これは三平方の定理を満たすので、直角三角形です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最も長い辺の二乗が、残り二辺の二乗の和なら直角三角形です。",
+      "say": "短い二辺の二乗を足し、最長辺の二乗と等しいかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,10 +159,7 @@
         "source_ref": "choices[イ]",
         "text": "1：2：3"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "1：2：3"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -173,10 +170,7 @@
         "source_ref": "choices[ロ]",
         "text": "2：3：4"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "2：3：4"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -198,10 +192,7 @@
         "source_ref": "choices[ニ]",
         "text": "4：5：6"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "4：5：6"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -226,6 +217,38 @@
       "literal": "4：5：6",
       "meaning": "4対5対6",
       "reading": "4対5対6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "calc",
+      "title": "三平方の定理で確かめる",
+      "rows": [
+        [
+          "短い2辺",
+          "3² + 4² = 9 + 16 = 25"
+        ],
+        [
+          "最長辺",
+          "5² = 25"
+        ],
+        [
+          "判定",
+          "2つの結果が等しい"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "3・4",
+          "短い辺の比"
+        ],
+        [
+          "5",
+          "最長辺の比"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

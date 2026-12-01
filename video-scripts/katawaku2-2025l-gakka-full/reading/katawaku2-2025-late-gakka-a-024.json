@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。通路面から一点八メートル以内に障害物を置きません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "労働安全衛生規則第542条では、屋内通路について、通路面から高さ1.8メートル以内に障害物を置かないこととしています。",
+      "say": "屋内通路の通路面から高さ一点八メートル以内に、障害物を置かないという記述です。労働安全衛生規則第五百四十二条が定める条件です。幅の話ではなく、人が通る床の面から上に測る高さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋内の通路では、通路面から一定の高さまで障害物を置きません。",
+      "say": "通路面を出発点に、高さ一点八メートル以内の空間を空けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,6 +155,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "屋内通路の高さ基準",
+      "rows": [
+        [
+          "起点",
+          "通路面"
+        ],
+        [
+          "障害物を置かない範囲",
+          "高さ1.8 m以内"
+        ]
+      ]
     }
   ]
 }

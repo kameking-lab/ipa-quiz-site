@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。筋かいは風や地震で枠が横にゆがむのを抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "筋かいは軸組の変形を抑え、風や地震による水平力に抵抗します。鉛直方向の荷重だけを対象とする部材ではありません。",
+      "say": "木造に筋かいを入れる目的は、風圧力や地震力に耐えること、という記述です。柱と梁だけの四角い枠は、横から押されるとひし形に変わりやすくなります。斜めの筋かいを入れると枠が三角形に分かれ、形を保ちやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "筋かいは、風や地震による横方向の力で軸組が変形するのを抑えます。",
+      "say": "四角い枠に斜めの部材を入れると、横向きの力に抵抗しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "木造建築物に筋かいを入れる目的の一つは、風圧力や地震力に耐えるためである。"
+        "text": "風圧力や地震力に耐える"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "木造建築物に筋かいを入れる目的の一つは、風圧力や地震力に耐えるためである。"
+        "text": "風圧力や地震力に耐える"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "枠が横から押されたとき",
+      "rows": [
+        [
+          "柱と梁だけ",
+          "四角い枠がゆがみやすい"
+        ],
+        [
+          "筋かいを追加",
+          "枠を斜めにつないで変形を抑える"
+        ]
+      ]
     }
   ]
 }

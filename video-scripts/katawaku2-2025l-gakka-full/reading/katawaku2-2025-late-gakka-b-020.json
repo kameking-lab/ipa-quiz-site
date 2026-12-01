@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。パイプサポートです。",
+      "say": "正解は、ろです。パイプサポートは上から押される力を主に受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鉛直荷重を支える柱状の部材で、主として圧縮力を負担します。",
+      "say": "選択肢、ロ。パイプサポートです。床の型枠などを下から支える柱です。上からの重みを受けて、軸に沿って押し縮められるので、主に圧縮力を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。大引は上部からの荷重を受け、主に曲げを考慮する部材です。",
+      "say": "選択肢、イ。大引です。根太を下から受ける横材で、上から押されると曲がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。チェーンは張力を負担する部材で、圧縮力を支えるものではありません。",
+      "say": "選択肢、ハ。水平変位防止用チェーンです。チェーンは引っ張られたときに力を伝えて、横への移動を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。根太パイプはせき板を受け、主に曲げを考慮する部材です。",
+      "say": "選択肢、ニ。根太パイプです。せき板を受ける横材なので、主に曲がる力を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "柱状の支柱は主に圧縮、横に渡した部材は主に曲げを負担します。",
+      "say": "縦の支柱は圧縮、横に渡す材は曲げ、チェーンは張力を主に受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[イ]",
         "text": "大引"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "大引"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -213,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "水平変位防止用チェーン"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "水平変位防止用チェーン"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,12 +221,35 @@
         "source_ref": "choices[ニ]",
         "text": "根太パイプ"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "根太パイプ"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_3",
+        "reason_4"
+      ],
+      "kind": "compare",
+      "title": "支保工の部材が受ける力",
+      "rows": [
+        [
+          "パイプサポート",
+          "圧縮"
+        ],
+        [
+          "大引・根太パイプ",
+          "曲げ"
+        ],
+        [
+          "チェーン",
+          "張力"
+        ]
+      ]
     }
   ]
 }

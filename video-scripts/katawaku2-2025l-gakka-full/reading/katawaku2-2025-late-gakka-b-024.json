@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。85センチメートルです。",
+      "say": "正解は、はです。手すりの高さは八十五センチメートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則第552条の架設通路の規定では、墜落の危険のある箇所に高さ85センチメートル以上の手すり等を設けることとしています。",
+      "say": "選択肢、ハ。八十五センチメートルです。架設通路は、工事のために一時的に設けた通路です。労働安全衛生規則第五百五十二条は、墜落の危険がある場所に、この高さ以上の手すりなどを求めています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "架設通路で墜落の危険がある箇所の手すりには、高さの下限があります。",
+      "say": "仮の通路で、墜落のおそれがある場所という条件を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,10 +168,7 @@
         "source_ref": "choices[イ]",
         "text": "65"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "65"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -182,10 +179,7 @@
         "source_ref": "choices[ロ]",
         "text": "75"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "75"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -207,10 +201,7 @@
         "source_ref": "choices[ニ]",
         "text": "95"
       },
-      "error_span": {
-        "source_ref": "choices[ニ]",
-        "text": "95"
-      },
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     }
@@ -226,6 +217,23 @@
     {
       "claim": "労働安全衛生規則第552条の架設通路の規定では、墜落の危険のある箇所に高さ85センチメートル以上の手すり等を設けることとしています。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "架設通路の手すり",
+      "rows": [
+        [
+          "場所",
+          "墜落の危険がある箇所"
+        ],
+        [
+          "高さ",
+          "85 cm以上"
+        ]
+      ]
     }
   ]
 }

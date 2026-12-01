@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。壁や柱の列の下に、帯のように続く基礎です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "布基礎は、柱列や壁の下に沿って帯状に連続させる基礎です。各柱を個別に支える独立基礎と区別します。帯状の連続性が名称を判断する手掛かりです。",
+      "say": "布基礎は、一列の柱や壁の下に帯状に設ける、という記述です。荷重を受ける部分が、柱や壁の並びに沿って連続します。柱ごとに離して支える独立基礎とは、地面の下でつながる範囲が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "布基礎は、柱や壁の下に連続して設ける帯状の基礎です。",
+      "say": "基礎が壁に沿って続くなら布基礎、柱ごとに分かれていれば独立基礎です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "布基礎とは、一連の柱又は壁の下に設ける帯状に連続した基礎をいう。"
+        "text": "帯状に連続した基礎"
       },
       "error_span": null,
       "reason_mode": "detailed",
@@ -132,7 +132,7 @@
       "verdict": "incorrect",
       "judgement_span": {
         "source_ref": "prompt",
-        "text": "布基礎とは、一連の柱又は壁の下に設ける帯状に連続した基礎をいう。"
+        "text": "帯状に連続した基礎"
       },
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -149,6 +149,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "compare",
+      "title": "地面に荷重を伝える形",
+      "rows": [
+        [
+          "布基礎",
+          "壁や柱の列に沿う帯"
+        ],
+        [
+          "独立基礎",
+          "柱ごとに分かれる"
+        ]
+      ]
     }
   ]
 }

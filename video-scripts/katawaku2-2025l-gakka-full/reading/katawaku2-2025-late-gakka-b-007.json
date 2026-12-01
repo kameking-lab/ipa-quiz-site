@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。せき板の厚さです。",
+      "say": "正解は、にです。せき板の厚さは、押される板の強さに関わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "せき板の厚さは型枠の抵抗・変形に関わる条件で、コンクリート側圧そのものの条件ではありません。",
+      "say": "選択肢、ニ。せき板の厚さです。側圧は、生のコンクリートが横から型枠を押す力です。板の厚さは押されてどれだけたわむかに関係しますが、押す側の条件とは分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。打込み速度は型枠に作用する側圧に関係します。",
+      "say": "選択肢、イ。打込み速度です。早く入れれば、固まる前にコンクリートが高くたまり、板を強く押すことがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。打込み方法によって側圧の作用が変わります。",
+      "say": "選択肢、ロ。打込み方法です。どこから入れるかや締め固め方で、板にかかる力の分布が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。鉄骨・鉄筋の密度はコンクリートの流動等に関係します。",
+      "say": "選択肢、ハ。鉄骨や鉄筋の密度です。中に部材が詰まっていると、コンクリートの流れ方が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "打設で生じる側圧の条件と、それに耐えるせき板の条件を分けて考えます。",
+      "say": "横から押す力を決める施工上の条件と、押される板が持ちこたえるための条件を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
         "text": "コンクリートの打込み速度"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -200,7 +200,7 @@
         "text": "コンクリートの打込み方法"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -211,7 +211,7 @@
         "text": "鉄骨や鉄筋の密度"
       },
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -227,6 +227,28 @@
       },
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "compare",
+      "title": "型枠を挟んだ2つの条件",
+      "rows": [
+        [
+          "押す側",
+          "コンクリートの入れ方、速さ、流れ"
+        ],
+        [
+          "受ける側",
+          "せき板の厚さとたわみにくさ"
+        ]
+      ]
     }
   ]
 }

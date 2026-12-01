@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。建築基準法では原則として階段も主要構造部です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "建築基準法第2条では、階段を主要構造部に含めています。除かれるのは、局部的な小階段や屋外階段など、同条が挙げるものです。",
+      "say": "階段は主要構造部に含まれない、という記述です。建築基準法第二条は、壁や柱、床などと並べて階段を含めます。ただし、局部的な小階段や屋外階段など、条文で除くものがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -107,7 +107,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建築基準法では、階段は主要構造部に含まれ、局部的な小階段などは除かれます。",
+      "say": "階段は含まれるのが基本です。設問が除外される種類を指定しているかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,6 +161,23 @@
       "literal": "×",
       "meaning": "記述は誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_correct",
+      "kind": "table",
+      "title": "主要構造部としての階段",
+      "rows": [
+        [
+          "原則",
+          "階段を含む"
+        ],
+        [
+          "除外例",
+          "局部的な小階段・屋外階段"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。枠組足場です。",
+      "say": "正解は、にです。門型の枠を単位に組み上げる枠組足場です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "門型建枠・布板・筋かい等でユニットを構成し、積み上げる足場です。",
+      "say": "選択肢、ニ。枠組足場です。門型の建枠に、人が立つ布板や斜めの筋かいを加えます。それを単位として積み上げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。単管を組み合わせる足場で、門型建枠を積み上げる形式ではありません。",
+      "say": "選択肢、イ。単管足場です。管を金具で一つずつつないで組みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。脚立を支持に用いる足場で、門型建枠の積層形式ではありません。",
+      "say": "選択肢、ロ。脚立足場です。作業用の板などを脚立で支える方式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。つり下げて使用する形式で、本問の構成とは異なります。",
+      "say": "選択肢、ハ。つり枠足場です。上からつり下げて支えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "門型の建枠を単位として積み上げる形式が枠組足場です。",
+      "say": "足場は、門型の枠で組むか、管で組むか、上からつるかで見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,11 +188,8 @@
         "source_ref": "choices[イ]",
         "text": "単管足場"
       },
-      "error_span": {
-        "source_ref": "choices[イ]",
-        "text": "単管足場"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_1"
     },
     {
@@ -202,11 +199,8 @@
         "source_ref": "choices[ロ]",
         "text": "脚立足場"
       },
-      "error_span": {
-        "source_ref": "choices[ロ]",
-        "text": "脚立足場"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_2"
     },
     {
@@ -216,11 +210,8 @@
         "source_ref": "choices[ハ]",
         "text": "つり枠足場"
       },
-      "error_span": {
-        "source_ref": "choices[ハ]",
-        "text": "つり枠足場"
-      },
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason_3"
     },
     {
@@ -233,6 +224,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3"
+      ],
+      "kind": "term_list",
+      "title": "足場の構成",
+      "rows": [
+        [
+          "枠組",
+          "門型の建枠を積む"
+        ],
+        [
+          "単管",
+          "管を金具でつなぐ"
+        ],
+        [
+          "脚立",
+          "脚立で作業床を支える"
+        ],
+        [
+          "つり枠",
+          "上からつる"
+        ]
+      ]
     }
   ]
 }
