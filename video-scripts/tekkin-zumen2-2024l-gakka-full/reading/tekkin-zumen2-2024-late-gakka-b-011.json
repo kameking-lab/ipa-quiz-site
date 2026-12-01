@@ -110,7 +110,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エスディー345、エスディー490です。",
+      "say": "正解はニ。エスディー三四五とエスディー四九〇は出題の指針で組み合わせません。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エスディー345とエスディー490の組合せを圧接可能とするのは、本問では不適切です。",
+      "say": "ガス圧接は、鉄筋の端を熱して押し付け、つなぐ方法です。ニは、エスディー三四五とエスディー四九〇をつなぐ組合せでした。鉄筋の強さや成分で接合部に求める条件が違うため、この指針で可能とする組合せには当たりません。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エスアール235とエスアール295の組合せは、本問では圧接可能です。",
+      "say": "イは、丸鋼のエスアール二三五と二九五の組合せでした。種類が違っても、この問の圧接可能な組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。エスディー295どうしの組合せは、本問では圧接可能です。",
+      "say": "ロは、異形鉄筋のエスディー二九五同士でした。同じ種類同士で、出題の条件に合います。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エスディー295とエスディー345の組合せは、本問では圧接可能です。",
+      "say": "ハは、エスディー二九五と三四五の組合せでした。どちらも異形鉄筋で、この組合せは可能です。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "鋼種の違いによる適用範囲を確認します。",
+      "say": "鉄筋の名前が似ていても、圧接してよいかは指針にある組合せで判断します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "SR235・・・SR295",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "SD295・・・SD295",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "SD295・・・SD345",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -222,6 +222,36 @@
       "literal": "SD",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エスディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "設問のガス圧接の組合せ",
+      "rows": [
+        [
+          "SR235とSR295",
+          "可"
+        ],
+        [
+          "SD295同士",
+          "可"
+        ],
+        [
+          "SD295とSD345",
+          "可"
+        ],
+        [
+          "SD345とSD490",
+          "不可"
+        ]
+      ]
     }
   ]
 }

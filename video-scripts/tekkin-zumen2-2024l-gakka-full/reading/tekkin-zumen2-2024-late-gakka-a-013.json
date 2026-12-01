@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。荷受け構台は、搬入する荷を受ける作業台です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "足場の外側へはね出して落下物を受け止める設備は、荷受け構台の説明ではありません。",
+      "say": "構台は、工事で人や荷を載せるための台です。問題文は、足場の外へ突き出し、落下物を受け止める設備を荷受け構台と呼んでいました。荷受け構台は、クレーンなどで運び込む資材を置くための台です。落下物を受ける設備とは用途が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "資材を受ける構台と、落下物防止用の設備を区別します。",
+      "say": "運んできた荷を置く台なのか、落下物から下を守る設備なのかを考えます。",
       "transform_codes": [
         "format"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "荷受け構台とは、足場の外側にはね出して設ける落下物防止設備をいう。",
+      "error_span": "荷受け構台とは、足場の外側にはね出して設ける落下物防止設備をいう。",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -119,11 +119,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "荷受け構台とは、足場の外側にはね出して設ける落下物防止設備をいう。",
+      "judgement_span": "荷受け構台とは、足場の外側にはね出して設ける落下物防止設備をいう。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "足場まわりの設備",
+      "rows": [
+        [
+          "荷受け構台",
+          "搬入する資材を置く"
+        ],
+        [
+          "落下物防止設備",
+          "落下物から下を守る"
+        ]
       ]
     }
   ]

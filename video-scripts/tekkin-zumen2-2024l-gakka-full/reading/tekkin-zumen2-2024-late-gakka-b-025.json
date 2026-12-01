@@ -112,7 +112,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。最大荷重が1トン以上のフォークリフトの運転業務です。道路上を走行させる運転は除きます。",
+      "say": "正解はニ。最大荷重一トン以上のフォークリフトの運転です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "最大荷重1トン以上のフォークリフト運転が、技能講習を必要とする業務です。",
+      "say": "技能講習は、決められた機械などを扱うために修了が求められる講習です。ニは、道路上を走る場合を除いた一トン以上のフォークリフトでした。見ている値は、その機械が持ち上げられる最大荷重です。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。最大積載量1トン未満という条件では、本問の技能講習の対象として選びません。",
+      "say": "ロは、最大積載量一トン未満の不整地運搬車でした。この範囲では技能講習ではなく特別教育の区分です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。作業床高さ10メートル未満という条件では、本問の技能講習の対象として選びません。",
+      "say": "ハは、作業床が十メートル未満の高所作業車でした。この範囲も特別教育で、イの研削といしの取替えなども技能講習の選択肢には当たりません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "道路走行は除く条件です。",
+      "say": "受ける教育は機械の種類ごとに、最大荷重、積載量、作業床の高さなどで分かれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "最大積載量が1トン未満の不整地運搬車の運転（道路上を走行させる運転を除く。）の業務",
       "error_span": "最大積載量が1トン未満の不整地運搬車の運転（道路上を走行させる運転を除く。）の業務",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業床の高さが10m未満の高所作業車の運転（道路上を走行させる運転を除く。）の業務",
       "error_span": "作業床の高さが10m未満の高所作業車の運転（道路上を走行させる運転を除く。）の業務",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -205,6 +205,31 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "table",
+      "title": "設問の教育区分",
+      "rows": [
+        [
+          "フォークリフト・最大荷重1 t以上",
+          "技能講習"
+        ],
+        [
+          "不整地運搬車・最大積載量1 t未満",
+          "特別教育"
+        ],
+        [
+          "高所作業車・作業床10 m未満",
+          "特別教育"
+        ]
+      ]
     }
   ]
 }

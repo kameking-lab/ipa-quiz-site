@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。鉄筋の結束にスランプコーンを組み合わせた記述です。",
+      "say": "正解はロ。スランプコーンを鉄筋の結束に使う組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "スランプコーンは鉄筋を結束する工具ではありません。",
+      "say": "結束は、鉄筋を組んだ位置がずれないよう細い針金などで留める作業です。ロのスランプコーンは、まだ固まっていないコンクリートを入れて形の崩れ方を測る容器です。鉄筋を留める工具ではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シャーカッターを鉄筋切断に使う組合せは適切です。",
+      "say": "イのシャーカッターは、刃で鉄筋をはさんで切断する工具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。多孔バーナーをガス圧接の加熱に使う組合せは適切です。",
+      "say": "ハの多孔バーナーは、いくつもの穴から炎を出し、圧接する鉄筋の端の周りを加熱します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。バーベンダーを鉄筋の曲げ加工に使う組合せは適切です。",
+      "say": "ニのバーベンダーは、鉄筋に力を加えて所定の形に曲げる工具です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "結束の作業と工具を取り違えています。",
+      "say": "スランプコーンはコンクリートの試験器で、鉄筋を切る、つなぐ、曲げる工具とは役割が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "鉄筋の切断・・・シャーカッター",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "鉄筋の圧接・・・多孔バーナー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -191,9 +191,35 @@
       "verdict": "correct",
       "judgement_span": "鉄筋の曲げ・・・バーベンダー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "term_list",
+      "title": "鉄筋を加工する道具",
+      "rows": [
+        [
+          "シャーカッター",
+          "切断"
+        ],
+        [
+          "多孔バーナー",
+          "圧接時の加熱"
+        ],
+        [
+          "バーベンダー",
+          "曲げ"
+        ]
       ]
     }
   ]

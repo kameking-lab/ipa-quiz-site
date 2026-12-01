@@ -128,7 +128,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。1番、トラス、2番、ラーメン、3番、片持ち梁、4番、アーチという記述です。",
+      "say": "正解はハ。一番からトラス、ラーメン、片持ち梁、アーチです。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "三角形の組合せがトラス、柱梁の骨組がラーメン、片側固定が片持ち梁、曲線形がアーチです。",
+      "say": "ハは、四つの形をその順で区別しています。一番は三角形がつながるトラスです。二番は柱と梁がつながるラーメンです。三番は片側だけ固定する片持ち梁で、四番は曲線で力を受けるアーチです。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。柱梁の骨組のラーメン、3番は片側固定の片持ち梁なので逆です。",
+      "say": "イは、二番を片持ち梁、三番をラーメンとしていました。二番は柱と梁が枠を作り、三番は片側だけで支えられているので逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。1番と4番、2番と3番の名称が図の形と一致しません。",
+      "say": "ロは、一番をアーチ、四番をトラスとしていました。三角形の組合せが一番で、曲線が四番です。二番と三番も逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。2番と3番は一致しますが、1番と4番を取り違えています。",
+      "say": "ニは、ラーメンと片持ち梁の順は合っていますが、一番と四番が逆です。四番には三角の骨組みではなく曲線があります。",
       "transform_codes": [
         "format",
         "label"
@@ -182,7 +182,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "接合した骨組か、片端で支える梁か、弧で支える構造かを、形から見分けます。",
+      "say": "構造の名前は、三角形、柱と梁、片側固定、曲線のどれが力を受けるかで見分けます。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "①トラス　②片持ち梁　③ラーメン　④アーチ",
       "error_span": "①トラス　②片持ち梁　③ラーメン　④アーチ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "①アーチ　②片持ち梁　③ラーメン　④トラス",
       "error_span": "①アーチ　②片持ち梁　③ラーメン　④トラス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "①アーチ　②ラーメン　③片持ち梁　④トラス",
       "error_span": "①アーチ　②ラーメン　③片持ち梁　④トラス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -259,6 +259,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "4つの構造形式",
+      "rows": [
+        [
+          "1・トラス",
+          "三角形を組み合わせる"
+        ],
+        [
+          "2・ラーメン",
+          "柱と梁をつないだ枠"
+        ],
+        [
+          "3・片持ち梁",
+          "片側だけ固定"
+        ],
+        [
+          "4・アーチ",
+          "曲線で力を受ける"
+        ]
+      ]
     }
   ]
 }

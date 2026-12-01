@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。同じ断面と荷重でも、支えの間が長いとたわみは変わります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "たわみは断面と荷重だけでなくスパンにも左右されます。",
+      "say": "たわみは、力がかかって梁が曲がり、元の位置から動く量です。問題文は、荷重と断面が同じなら、支えの間の長さに関係しないと述べました。同じ板でも、支えを離すと真ん中が曲がりやすくなります。梁も、スパンと呼ぶ支えの間の長さが変わると、たわみが変わります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "同じ条件でもスパンが長くなるとたわみは大きくなるため、長さと無関係とする説明は誤りです。",
+      "say": "梁の曲がりやすさは、断面と重さだけでなく、支えの間の長さにも左右されます。",
       "transform_codes": [
         "format"
       ],
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "単純梁のたわみは、梁の断面形状及び作用する荷重が同じであれば、スパン長さに関係なく同じである。",
+      "error_span": "単純梁のたわみは、梁の断面形状及び作用する荷重が同じであれば、スパン長さに関係なく同じである。",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,11 +117,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "単純梁のたわみは、梁の断面形状及び作用する荷重が同じであれば、スパン長さに関係なく同じである。",
+      "judgement_span": "単純梁のたわみは、梁の断面形状及び作用する荷重が同じであれば、スパン長さに関係なく同じである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "梁のスパンとたわみ",
+      "rows": [
+        [
+          "スパンが短い",
+          "支えが近い"
+        ],
+        [
+          "スパンが長い",
+          "同条件でたわみが大きい"
+        ]
       ]
     }
   ]
