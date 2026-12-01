@@ -1,0 +1,358 @@
+{
+  "question_id": "jken-katsuyo2-220619-m3-s3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk02.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk02.pdf"
+  },
+  "original": {
+    "prompt": "問題3の解答欄(3)に答えてください。",
+    "conditions": [
+      "```text\n問題３ 次のバーコード及びチェックディジットに関する記述を読み，各設問に答えよ。",
+      "バーコードは，バーとスペースの組合せにより数字や文字などを機械が読み取れる\n形で表現したもので，多くの業界で利用されている。国名や業種・商品名・価格など\n業界ごとに必要な情報を含むことができ，多くの種類のバーコードが利用されている。",
+      "＜設問１＞ 次のバーコードの種類に関する記述に最も関係の深い字句を解答群から\n選べ。",
+      "(1) 物流商品コード用のバーコードとして利用されており，主に段ボールに印刷され\nている。標準の桁数は 14 桁で，バーの幅が「細い」か「太い」の 2 パターンでし\nか判別しない単純な機構のため，読み取りやすいバーコードであり，物流関係の用\n途に向いている。",
+      "(2) 書籍，コミック，カセットテープ・ビデオ・CD などの電子出版物を含む，出版物\nを識別する 13 桁の国際標準図書番号である。書誌情報（どこの国の，何という名\n称の出版者が発行する，何という書名の書籍か）を特定して書籍の取引や図書目録\nの作成に活用されている。",
+      "(3) 2 次元バーコードの規格の 1 つで，これまでのバーコードが横方向にしか情報を\n持たないのに対し，縦横に情報を持っているため数字だけでなく英字や漢字なども\n格納でき情報量が多い。また，どの角度からも読み取りが可能であり，汚れや破損\nがあってもある程度までは読み取ることができる。",
+      "(4) ヨーロッパで規格化されたバーコード規格であり，当初ヨーロッパで普及したが\n現在は 100 カ国以上の国で利用されている。標準タイプ（13 桁）と短縮タイプ（8\n桁）の 2 つの種類があり，先頭から「国コード(2 桁)を含む事業者コード」，「商品\nコード」，「チェックディジット」の順番でデータが格納されている。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "C コード"
+      },
+      {
+        "label_official": "イ",
+        "text": "EAN コード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "QR コード"
+      },
+      {
+        "label_official": "エ",
+        "text": "UPC コード"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "問題3の解答欄(3)に答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3の3。バーコードとチェックディジット。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄、3、に答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "text。問題3次のバーコード及びチェックディジットに関する記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "バーコードは、バーとスペースの組合せにより数字や文字などを機械が読み取れる。形で表現したもので、多くの業界で利用されている。国名や業種・商品名・価格など。業界ごとに必要な情報を含むことができ、多くの種類のバーコードが利用されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "より小さい設問1より大きい次のバーコードの種類に関する記述に最も関係の深い字句を解答群から。選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "空欄1物流商品コード用のバーコードとして利用されており、主に段ボールに印刷され。ている。標準の桁数は14桁で、バーの幅が細いか太いの2パターンでし。か判別しない単純な機構のため、読み取りやすいバーコードであり、物流関係の用。途に向いている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "空欄2書籍、コミック、カセットテープ・ビデオ・シーディーなどの電子出版物を含む、出版物。を識別する13桁の国際標準図書番号である。書誌情報、どこの国の、何という名。称の出版者が発行する、何という書名の書籍か、を特定して書籍の取引や図書目録。の作成に活用されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "空欄32次元バーコードの規格の1つで、これまでのバーコードが横方向にしか情報を。持たないのに対し、縦横に情報を持っているため数字だけでなく英字や漢字なども。格納でき情報量が多い。また、どの角度からも読み取りが可能であり、汚れや破損。があってもある程度までは読み取ることができる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "空欄4ヨーロッパで規格化されたバーコード規格であり、当初ヨーロッパで普及したが。現在は100カ国以上の国で利用されている。標準タイプ、13桁、と短縮タイプ、8。桁、の2つの種類があり、先頭から国コード、2桁、を含む事業者コード、商品。コード、チェックディジットの順番でデータが格納されている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シーコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。イーエーエヌコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キューアールコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ユーピーシーコード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄、3、に答えてください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、キューアールコードです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、キューアールコード、という内容でした。縦横に情報を持ち、角度に左右されにくく、一部が損傷しても復元できることがある2次元コードはキューアールコードです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、シーコード、という内容でした。日本で図書の読者対象、発行形態や内容分類などを示すコードです。商品全般を識別するイーエーエヌとは用途が異なる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、イーエーエヌコード、という内容でした。欧州で広まり、現在は国際的に商品識別に用いられる規格です。13桁と短縮形8桁がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ユーピーシーコード、という内容でした。北米で普及した商品識別用のバーコード規格で、一般的なユーピーシー-エーは12桁です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "縦横に情報を持ち、角度に左右されにくく、一部が損傷しても復元できることがある2次元コードはキューアールコードです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "QR コード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "C コード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "EAN コード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "UPC コード",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "CD",
+      "meaning": "英字ラベル",
+      "reading": "シーディー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "EAN",
+      "meaning": "英字ラベル",
+      "reading": "イーエーエヌ"
+    },
+    {
+      "literal": "QR",
+      "meaning": "英字ラベル",
+      "reading": "キューアール"
+    },
+    {
+      "literal": "UPC",
+      "meaning": "英字ラベル",
+      "reading": "ユーピーシー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "バーコードとチェックディジット",
+      "rows": [
+        [
+          "QR コード",
+          "縦横に情報を持ち、角度に左右されにくく、一部が損傷しても復元できることがある２次"
+        ],
+        [
+          "C コード",
+          "日本で図書の読者対象、発行形態や内容分類などを示すコードである"
+        ],
+        [
+          "EAN コード",
+          "欧州で広まり、現在は国際的に商品識別に用いられる規格である"
+        ],
+        [
+          "UPC コード",
+          "北米で普及した商品識別用のバーコード規格で、一般的なＵＰＣ－Ａは12桁である"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

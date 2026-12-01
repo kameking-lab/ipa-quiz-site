@@ -1,0 +1,275 @@
+{
+  "question_id": "jken-katsuyo2-220619-m2-s7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_mondaijk02.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/220619_kaitojk02.pdf"
+  },
+  "original": {
+    "prompt": "問題2の解答欄(7)に答えてください。",
+    "conditions": [
+      "```text\n問題２ 次の監査業務に関する記述を読み，各設問に答えよ。",
+      "＜設問２＞ 次のシステム監査の手順に関する記述中の ［空欄］ に入れるべき適切な\n字句を解答群から選べ。",
+      "システム監査人は，監査の実施に当たり，常に公正かつ客観的に判断を行わなけれ\nばならない。これを (6) と呼ぶ。\nシステム監査は次の手順で行われる。\nⅠ．監査計画の策定\nⅡ．監査実施\n(7)\nⅢ．監査報告\n監査報告の提出 → 監査指導(フォローアップ)"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "本調査 → 評価・結論"
+      },
+      {
+        "label_official": "イ",
+        "text": "予備調査 → 評価・結論 → 本調査"
+      },
+      {
+        "label_official": "ウ",
+        "text": "予備調査 → 本調査 → 評価・結論"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "問題2の解答欄(7)に答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2の7。監査業務。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題2の解答欄、7、に答えてください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "text。問題2次の監査業務に関する記述を読み、各設問に答えよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "より小さい設問2より大きい次のシステム監査の手順に関する記述中の、空欄、に入れるべき適切な。字句を解答群から選べ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "システム監査人は、監査の実施に当たり、常に公正かつ客観的に判断を行わなけれ。ばならない。これを空欄6と呼ぶ。。システム監査は次の手順で行われる。。1.監査計画の策定。2.監査実施。空欄7。3.監査報告。監査報告の提出から、次に監査指導、フォローアップ。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。本調査から、次に評価・結論。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。予備調査から、次に評価・結論から、次に本調査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。予備調査から、次に本調査から、次に評価・結論。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題2の解答欄、7、に答えてください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ、予備調査から、次に本調査から、次に評価・結論です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、予備調査から、次に本調査から、次に評価・結論、という内容でした。監査証拠は、監査人が意見を出すために使う記録や確認結果です。予備調査で対象の状況を把握し、本調査で監査証拠を収集する。その結果を基に評価し、結論を出す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、本調査から、次に評価・結論、という内容でした。証拠を集めて評価する流れは合うが、本調査前に監査対象の状況を把握する予備調査が抜けている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、予備調査から、次に評価・結論から、次に本調査、という内容でした。予備調査の後、詳細な証拠を本調査で集めてから評価や結論を出す。選択肢は後の2工程を逆にしている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "その結果を基に評価し、結論を出す。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "予備調査 → 本調査 → 評価・結論",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "本調査 → 評価・結論",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "予備調査 → 評価・結論 → 本調査",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "］",
+      "meaning": "式または設問内の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "<",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "演算・対応を示す記号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "Ⅰ",
+      "meaning": "式または設問内の記号",
+      "reading": "1"
+    },
+    {
+      "literal": "Ⅱ",
+      "meaning": "式または設問内の記号",
+      "reading": "2"
+    },
+    {
+      "literal": "Ⅲ",
+      "meaning": "式または設問内の記号",
+      "reading": "3"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から、次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "監査業務",
+      "rows": [
+        [
+          "予備調査 → 本調査 → 評価・結論",
+          "予備調査で対象の状況を把握し、本調査で監査証拠を収集する"
+        ],
+        [
+          "本調査 → 評価・結論",
+          "証拠を集めて評価する流れは合うが、本調査前に監査対象の状況を把握する予備調査が抜"
+        ],
+        [
+          "予備調査 → 評価・結論 → 本調査",
+          "予備調査の後、詳細な証拠を本調査で集めてから評価や結論を出す"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2
+      }
+    }
+  ]
+}
