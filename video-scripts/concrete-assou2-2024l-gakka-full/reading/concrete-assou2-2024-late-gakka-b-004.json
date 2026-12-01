@@ -1,0 +1,311 @@
+{
+  "question_id": "concrete-assou2-2024-late-gakka-b-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B50-%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B50-%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%B3%E3%83%B3%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%88%E5%9C%A7%E9%80%81%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる語句の組合せとして、適切なものはどれか。",
+    "conditions": [
+      "鉄筋工事において、異形棒鋼で組立てを行う場合の鉄筋相互のあきは、(①)最大寸法の1.25倍以上、25mm以上、鉄筋の呼び名の数値の(②)倍以上のうち最も大きい数値とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "①粗骨材　②0.5"
+      },
+      {
+        "label_official": "ロ",
+        "text": "①細骨材　②0.5"
+      },
+      {
+        "label_official": "ハ",
+        "text": "①粗骨材　②1.5"
+      },
+      {
+        "label_official": "ニ",
+        "text": "①細骨材　②1.5"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "文中の、内に当てはまる語句の組合せとして、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。コンクリート圧送工事作業。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句の組合せとして、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "鉄筋工事において、異形棒鋼で組立てを行う場合の鉄筋相互のあきは、番号1、最大寸法の1点25倍以上、25ミリメートル以上、鉄筋の呼び名の数値の、番号2、倍以上のうち最も大きい数値とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、番号1粗骨材、番号20点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、番号1細骨材、番号20点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、番号1粗骨材、番号21点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、番号1細骨材、番号21点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の、内に当てはまる語句の組合せとして、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。番号1粗骨材、番号21点5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "骨材は、コンクリートに混ぜる砂や砂利です。鉄筋は、コンクリートを補強する鋼の棒です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、番号1粗骨材、番号21点5という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "粗骨材最大寸法の1点25倍、25ミリメートル、鉄筋の呼び名の1点5倍のうち、最大の値であきを決める。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、番号1粗骨材、番号20点5という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "骨材の種類は粗骨材でよいが、鉄筋の呼び名に掛ける倍率が0点5では不足する。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、番号1細骨材、番号20点5という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "対象は細骨材ではなく粗骨材であり、鉄筋の呼び名に掛ける倍率も異なる。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、番号1細骨材、番号21点5という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "倍率1点5はよいが、骨材最大寸法の条件を細骨材とした点が違う。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-19",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "倍率1点5はよいが、骨材最大寸法の条件を細骨材とした点が違う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①粗骨材　②0.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "①細骨材　②0.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "①粗骨材　②1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "①細骨材　②1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "①",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号1"
+    },
+    {
+      "literal": "②",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "term_list",
+      "title": "コンクリート圧送工事作業",
+      "rows": [
+        [
+          "骨材",
+          "コンクリートに混ぜる砂や砂利"
+        ],
+        [
+          "鉄筋",
+          "コンクリートを補強する鋼の棒"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}
