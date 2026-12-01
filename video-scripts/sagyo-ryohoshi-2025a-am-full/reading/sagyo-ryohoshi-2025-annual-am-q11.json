@@ -1,0 +1,275 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-am-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "この患者に当てはまる疾患で最も適切なのはどれか。",
+    "conditions": [
+      "65 歳の男性。喫煙歴40 年。最近、階段を昇ると強い息切れを感じるようになり受\n診。FEV1：1.2 L、% VC：82 %、FEV1/FVC：55 %、SpO2：95 %（安静時）、\nmMRC スケールはGrade 2 であった。日中は自宅で過ごすことが多く、洗濯や簡単\nな料理などは自分で行っている。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "COPD"
+      },
+      {
+        "label_official": "2",
+        "text": "肺線維症"
+      },
+      {
+        "label_official": "3",
+        "text": "肺結核後遺症"
+      },
+      {
+        "label_official": "4",
+        "text": "原発性肺高血圧症"
+      },
+      {
+        "label_official": "5",
+        "text": "Duchenne型筋ジストロフィー"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "この患者に当てはまる疾患で最も適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。呼吸機能と息切れ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者に当てはまる疾患で最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "65歳の男性。喫煙歴は40年です。最近、階段を昇ると強い息切れを感じるようになり受診しました。1秒量は1.2リットル、パーセント肺活量は82パーセント、1秒率は55パーセント、安静時の経皮的動脈血酸素飽和度は95パーセント、エムエムアールシースケールはグレード2でした。日中は自宅で過ごすことが多く、洗濯や簡単な料理などは自分で行っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、シーオーピーディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、肺線維症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、肺結核後遺症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、原発性肺高血圧症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、デュシェンヌ型筋ジストロフィー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この患者に当てはまる疾患で最も適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、シーオーピーディーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "長期喫煙、労作時呼吸困難、努力性肺活量に対する1秒量の割合低下、閉塞性障害、パーセント肺活量保持というシーオーピーディーの典型像に一致する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。肺線維症は拘束性換気障害、パーセント肺活量低下、が主体であり、努力性肺活量に対する1秒量の割合は正常から上昇する。本例の閉塞性パターンと合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。肺結核後遺症は拘束性または混合性障害を示すことが多い。結核の既往も本文にはなく、根拠が乏しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。原発性肺高血圧症は若年女性に多く、主な異常は肺循環にある。喫煙歴と努力性肺活量に対する1秒量の割合の低下という本例の所見を説明しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。デュシェンヌ型筋ジストロフィーは小児期発症の遺伝性筋疾患で、拘束性換気障害となります。65歳の喫煙者の閉塞性障害には当てはまらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "呼吸機能検査では、1秒率の低下が閉塞性換気障害の手がかりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "COPD",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "肺線維症",
+      "error_span": "肺線維症",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "肺結核後遺症",
+      "error_span": "肺結核後遺症",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "原発性肺高血圧症",
+      "error_span": "原発性肺高血圧症",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Duchenne型筋ジストロフィー",
+      "error_span": "Duchenne型筋ジストロフィー",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COPD",
+      "meaning": "英字の略語または記号",
+      "reading": "シーオーピーディー"
+    },
+    {
+      "literal": "Duchenne",
+      "meaning": "英字で表記された用語または項目名",
+      "reading": "デュシェンヌ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "sagyo-ryohoshi-2025-annual-am-q100",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "ベンゾジアゼピン系睡眠薬を定期的に内服している患者が「副作用が心配なので内服をやめたい」と訴えた。\n適切な声かけはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「眠れない日だけ飲むようにしてみましょう」"
+      },
+      {
+        "label_official": "2",
+        "text": "「どのような副作用が心配か、教えてください」"
+      },
+      {
+        "label_official": "3",
+        "text": "「薬には副作用がつきものです。我慢してください」"
+      },
+      {
+        "label_official": "4",
+        "text": "「依存性のある薬なので、直ちに中止して様子をみましょう」"
+      },
+      {
+        "label_official": "5",
+        "text": "「主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます」"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "適切な声かけはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。睡眠薬についての相談。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ベンゾジアゼピン系睡眠薬を定期的に内服している患者が副作用が心配なので内服をやめたいと訴えた。適切な声かけはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、眠れない日だけ飲むようにしてみましょう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、どのような副作用が心配か、教えてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、薬には副作用がつきものです。我慢してください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、依存性のある薬なので、直ちに中止して様子をみましょう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な声かけはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は2番、どのような副作用が心配か、教えてください。5番、主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできますです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "心配している副作用の内容を具体的に聞くことで、患者の不安を理解できます。その内容を主治医へ正確に伝える材料にもなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "服薬の調整は医師の役割ですが、患者が直接伝えにくい場合があります。その場合に医療者が主治医へ橋渡しをすることは、チーム医療として妥当です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。自己判断で服用の頻度を変えることを勧める声かけで、不適切です。服薬方法の変更は医師の指示のもとで行います。不規則な服用は、不眠の悪化や反跳性不眠につながるおそれもあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。患者の訴えを受け止めず、我慢を強いる声かけで、不適切です。服薬への不信感や自己中断につながるおそれがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。直ちに中止するよう勧めており、不適切です。長期服用後に急に中止すると、離脱症状や反跳性不眠が起こるおそれがあります。中止や減量は医師の指示のもとで段階的に行います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "薬への不安を受け止め、自己判断で中止せず処方医と相談できるよう支援します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「眠れない日だけ飲むようにしてみましょう」",
+      "error_span": "「眠れない日だけ飲むようにしてみましょう」",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「どのような副作用が心配か、教えてください」",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「薬には副作用がつきものです。我慢してください」",
+      "error_span": "「薬には副作用がつきものです。我慢してください」",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「依存性のある薬なので、直ちに中止して様子をみましょう」",
+      "error_span": "「依存性のある薬なので、直ちに中止して様子をみましょう」",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "「主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます」",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ]
+}
