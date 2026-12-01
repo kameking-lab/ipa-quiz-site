@@ -181,7 +181,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エーは意見、ビーは教育、シーは経済的、ディーは妊娠から出産までの組み合わせです。",
+      "say": "正解は1番。意見、教育、経済的、出産の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第3条の基本理念の文言は、その意見が尊重され、教育の支援、経済的支援、妊娠から出産まで、です。",
+      "say": "エーは、子どもの発達に応じて尊重する意見です。子どもの希望や困り事を聞き、何が本人のためになるか考えます。ビーの教育の支援と、シーの経済的支援は、生活や保護者の就労の支援とともに行います。例えば学習の機会や、家計を支える助けです。ディーは出産です。法律は、妊娠から出産、そして生まれた子が大人になるまで、支援が途切れないようにすることを求めています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "基本理念は、こどもの意見と最善の利益を重視し、必要な支援を切れ目なく行う考え方です。",
+      "say": "子どもの意見を尊重し、妊娠中から育つ過程まで、必要な支援をつなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,32 +221,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ ア　Ｂ エ　Ｃ カ　Ｄ ク",
-      "error_span": "Ａ ア　Ｂ エ　Ｃ カ　Ｄ ク",
+      "judgement_span": "Ｂ エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ イ　Ｂ ウ　Ｃ オ　Ｄ ク",
-      "error_span": "Ａ イ　Ｂ ウ　Ｃ オ　Ｄ ク",
+      "judgement_span": "Ａ イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ イ　Ｂ エ　Ｃ オ　Ｄ キ",
-      "error_span": "Ａ イ　Ｂ エ　Ｃ オ　Ｄ キ",
+      "judgement_span": "Ｂ エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ イ　Ｂ エ　Ｃ カ　Ｄ ク",
-      "error_span": "Ａ イ　Ｂ エ　Ｃ カ　Ｄ ク",
+      "judgement_span": "Ａ イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -287,6 +287,29 @@
     {
       "claim": "第3条の基本理念の文言は、「その意見が尊重され」「教育の支援」「経済的支援」「妊娠から出産まで」です。",
       "source": "https://laws.e-gov.go.jp/law/425AC1000000064"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "こどもの貧困を解消する基本理念",
+      "rows": [
+        [
+          "意見を聞く",
+          "年齢や発達に合わせて尊重"
+        ],
+        [
+          "支援を組み合わせる",
+          "教育、生活、就労、経済的支援"
+        ],
+        [
+          "途切れを防ぐ",
+          "妊娠から出産、その後成人するまで"
+        ]
+      ],
+      "progressive": true,
+      "caption": "子どもの意見と最善の利益を尊重"
     }
   ]
 }

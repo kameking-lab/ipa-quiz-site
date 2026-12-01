@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーはまる、ビーはまる、シーはばつ、ディーはまるです。",
+      "say": "正解は1番。学科指導のエー、居室のビーと、入所経路の割合を示したディーが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは、児童福祉施設の設備及び運営に関する基準、第84条第2項で、学科指導については学校教育法の規定による学習指導要領を準用するとされているのでまるである。ビーは、同基準第79条第2項で、男子と女子の居室は別にしなければならないとされているのでまるである。シーは、同調査によると、児童自立支援施設の在所期間は、1年未満、が51点一パーセントで最も多く、2年以上3年未満、は8点九パーセントにとどまるのでばつである。",
+      "say": "エーは、施設が学科を教える場合、学校教育の学習指導要領を準用するという記述です。準用は、既にある決まりを当てはめて用いることです。ビーは、子どもの居室を男子と女子で分けるという記述です。どちらも設備と運営の基準にあります。ディーは、児童養護施設から来た子が約16パーセントだという記述です。調査値の15.7パーセントを丸めた値です。シーは、2年以上3年未満の在所が最も多いとしています。調査で最も多かったのは1年未満で、51.1パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -197,7 +197,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーは、同調査による児童自立支援施設の入所経路で、児童養護施設から、が15点七パーセントであり、約16パーセントといえるのでまるである。",
+      "say": "施設の運営基準と調査の割合は資料が異なり、割合は入所経路と在所期間を分けて確認します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -219,32 +219,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ×　Ｃ×　Ｄ○",
-      "error_span": "Ａ○　Ｂ×　Ｃ×　Ｄ○",
+      "judgement_span": "Ｂ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ○　Ｃ○　Ｄ×",
-      "error_span": "Ａ×　Ｂ○　Ｃ○　Ｄ×",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ×　Ｃ○　Ｄ×",
-      "error_span": "Ａ×　Ｂ×　Ｃ○　Ｄ×",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ×　Ｃ×　Ｄ○",
-      "error_span": "Ａ×　Ｂ×　Ｃ×　Ｄ○",
+      "judgement_span": "Ｂ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -369,6 +369,33 @@
     {
       "claim": "Ａは、「児童福祉施設の設備及び運営に関する基準」第84条第2項で、学科指導については学校教育法の規定による学習指導要領を準用するとされているので○である。Ｂは、同基準第79条第2項で、男子と女子の居室は別にしなければならないとされているので○である。Ｃは、同調査によると、児童自立支援施設の在所期間は「1年未満」が51.1%で最も多く、「2年以上3年未満」は8.9%にとどまるので×である。Ｄは、同調査による児童自立支援施設の入所経路で「児童養護施設から」が15.7%であり、約16%といえるので○である。",
       "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/8aba23f3-abb8-4f95-8202-f0fd487fbe16/5c104d63/20240229_policies_shakaiteki-yougo_86.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "児童自立支援施設の運営基準と調査",
+      "rows": [
+        [
+          "学科指導",
+          "学習指導要領を準用"
+        ],
+        [
+          "居室",
+          "男子と女子を分ける"
+        ],
+        [
+          "児童養護施設からの入所",
+          "15.7％"
+        ],
+        [
+          "最も多い在所期間",
+          "1年未満、51.1％"
+        ]
+      ],
+      "progressive": true,
+      "caption": "調査値は2023年2月1日現在"
     }
   ]
 }

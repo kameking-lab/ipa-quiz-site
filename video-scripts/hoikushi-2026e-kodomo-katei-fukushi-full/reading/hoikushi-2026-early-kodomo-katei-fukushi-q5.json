@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはばつ、ビーはまる、シーはまる、ディーはばつです。",
+      "say": "正解は4番。支援センターの役割を述べたビーと、市町村の支給決定に関するシーです。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは子育て世帯訪問支援事業の説明なのでばつです。ビーは、児童福祉法第43条が児童発達支援センターを地域の障害児の健全な発達における中核的な役割を担う機関と規定しているのでまるです。シーは、給付を受けるには市町村の支給決定、通所給付決定、第21条の5の5、が必要なのでまるです。",
+      "say": "ビーは、児童発達支援センターが地域の障害児支援の中心を担うという記述です。シーは、通所サービスの費用の給付を受けるには、市町村の決定が必要という記述です。エーは、家事や養育を助ける訪問を、居宅訪問型児童発達支援と呼んでいます。家事などの援助は子育て世帯訪問支援事業です。居宅訪問型児童発達支援は、外出が難しい障害児の家を訪ね、本人の発達を支えます。ディーは、放課後等デイサービスの対象に幼稚園や大学まで含めています。法律では幼稚園と大学を除いています。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -196,7 +196,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーは、放課後等デイサービスの対象が学校教育法第1条の学校のうち幼稚園と大学を除くもの、および専修学校等、なのでばつです。",
+      "say": "障害児の支援制度では、誰を支えるか、どこで支えるか、誰が費用を決めるかを確認します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -209,24 +209,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ○　Ｃ×　Ｄ○",
-      "error_span": "Ａ○　Ｂ○　Ｃ×　Ｄ○",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ×　Ｃ○　Ｄ○",
-      "error_span": "Ａ○　Ｂ×　Ｃ○　Ｄ○",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ×　Ｃ○　Ｄ×",
-      "error_span": "Ａ○　Ｂ×　Ｃ○　Ｄ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -241,8 +241,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ○　Ｃ×　Ｄ○",
-      "error_span": "Ａ×　Ｂ○　Ｃ×　Ｄ○",
+      "judgement_span": "Ｃ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -343,6 +343,33 @@
     {
       "claim": "Ａは子育て世帯訪問支援事業の説明なので×です。Ｂは、児童福祉法第43条が児童発達支援センターを地域の障害児の健全な発達における中核的な役割を担う機関と規定しているので○です。Ｃは、給付を受けるには市町村の支給決定（通所給付決定、第21条の5の5）が必要なので○です。Ｄは、放課後等デイサービスの対象が学校教育法第1条の学校のうち幼稚園と大学を除くもの（および専修学校等）なので×です。",
       "source": "https://laws.e-gov.go.jp/api/1/lawdata/322AC0000000164"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "障害児を支える機関と制度",
+      "rows": [
+        [
+          "児童発達支援センター",
+          "地域の支援の中心"
+        ],
+        [
+          "通所の給付",
+          "市町村が支給を決定"
+        ],
+        [
+          "居宅訪問型児童発達支援",
+          "通所が難しい障害児の家を訪問"
+        ],
+        [
+          "放課後等デイサービス",
+          "就学児が対象、幼稚園と大学を除く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "名称と対象の違いを確認"
     }
   ]
 }

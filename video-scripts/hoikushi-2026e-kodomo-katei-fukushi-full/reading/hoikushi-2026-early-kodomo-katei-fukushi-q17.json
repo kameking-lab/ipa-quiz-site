@@ -172,7 +172,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーはまる、ビーはばつ、シーはまる、ディーはまるです。",
+      "say": "正解は3番。実施主体を述べたエー、病児対応型のシー、体調不良児対応型のディーが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは、病児保育事業実施要綱の、実施主体、の記述、市町村、特別区及び一部事務組合を含む、とし、市町村が認めた者へ委託等を行うことができる、と一致するのでまるである。ビーは、要綱上、病後児対応型の対象が、乳児、幼児又は小学校に就学している児童、とされているのでばつである。シーの病児対応型と、ディーの体調不良児対応型の説明は、いずれも要綱の、事業類型、の記述と一致するのでまるである。",
+      "say": "エーは、市町村が事業を行い、認めた事業者などに委託もできるという記述です。シーの病児対応型は、病気から回復する段階にまだ入っていなくても、症状が急変しそうにない子を専用の場所などで一時的に預かります。ディーの体調不良児対応型は、登園後に微熱などが出た子に対応し、園での健康も支えます。ビーは、病後児対応型を乳幼児だけとしています。回復期にある子が対象で、小学校の児童も含まれます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "病後児対応型には、小学校に就学している児童も含まれます。",
+      "say": "病気の回復前、回復期、園で急に体調が悪くなった場合で、利用する支援が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,16 +206,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ○　Ｃ○　Ｄ×",
-      "error_span": "Ａ○　Ｂ○　Ｃ○　Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ○　Ｃ×　Ｄ×",
-      "error_span": "Ａ○　Ｂ○　Ｃ×　Ｄ×",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -230,16 +230,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ○　Ｃ×　Ｄ○",
-      "error_span": "Ａ×　Ｂ○　Ｃ×　Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ×　Ｃ○　Ｄ○",
-      "error_span": "Ａ×　Ｂ×　Ｃ○　Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -340,6 +340,29 @@
     {
       "claim": "Ａは、病児保育事業実施要綱の「実施主体」の記述（市町村（特別区及び一部事務組合を含む）とし、市町村が認めた者へ委託等を行うことができる）と一致するので○である。Ｂは、要綱上、病後児対応型の対象が「乳児・幼児又は小学校に就学している児童」とされているので×である。Ｃの病児対応型と、Ｄの体調不良児対応型の説明は、いずれも要綱の「事業類型」の記述と一致するので○である。",
       "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/0e073405-9b93-46cd-a5c5-2a84767be741/2ba0a2f2/20230929_policies_kokoseido_law_tsuuchi_tsuuchi-h30-r04_280.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "病児保育の3つの対応型",
+      "rows": [
+        [
+          "病児対応型",
+          "回復期の前で、急変が見込まれない"
+        ],
+        [
+          "体調不良児対応型",
+          "保育中に体調を崩した場合など"
+        ],
+        [
+          "病後児対応型",
+          "回復期、小学生も対象"
+        ]
+      ],
+      "progressive": true,
+      "caption": "症状が出た場面と回復の段階が手がかり"
     }
   ]
 }

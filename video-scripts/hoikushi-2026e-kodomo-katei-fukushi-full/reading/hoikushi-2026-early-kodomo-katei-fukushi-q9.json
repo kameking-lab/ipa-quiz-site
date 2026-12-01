@@ -235,7 +235,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはイ、ビーはア、シーはエ、ディーはウの組み合わせです。",
+      "say": "正解は4番。利用の相談はイ、短期の預かりはア、養育支援の訪問はエ、相互援助はウです。",
       "transform_codes": [
         "label"
       ],
@@ -245,7 +245,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー利用者支援事業はイ、ビー子育て短期支援事業はア、シー養育支援訪問事業はエ、ディー子育て援助活動支援事業、ファミリー、サポート、センター事業、はウです。",
+      "say": "エーの利用者支援事業は、親子が必要なサービスを利用できるよう、情報を伝え、機関をつなぐイです。ビーの子育て短期支援事業は、保護者の病気などで一時的に世話が難しいとき、施設などで預かるアです。シーの養育支援訪問事業は、保健師などが家に行き、子育ての相談や助言をするエです。ディーの子育て援助活動支援事業は、子どもを預かってほしい会員と、預かれる会員をつなぐウです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -257,7 +257,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "事業ごとに、情報提供、一時的な養育、居宅訪問、利用者同士の相互援助という役割を確認します。",
+      "say": "事業名から、相談の窓口、一時的な預かり、家庭訪問、会員同士の助け合いのどれかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -268,24 +268,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ ア　Ｂ ウ　Ｃ イ　Ｄ エ",
-      "error_span": "Ａ ア　Ｂ ウ　Ｃ イ　Ｄ エ",
+      "judgement_span": "Ａ ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ ア　Ｂ ウ　Ｃ エ　Ｄ イ",
-      "error_span": "Ａ ア　Ｂ ウ　Ｃ エ　Ｄ イ",
+      "judgement_span": "Ａ ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ イ　Ｂ ア　Ｃ ウ　Ｄ エ",
-      "error_span": "Ａ イ　Ｂ ア　Ｃ ウ　Ｄ エ",
+      "judgement_span": "Ｂ ア　Ｃ ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -300,8 +300,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ イ　Ｂ ウ　Ｃ ア　Ｄ エ",
-      "error_span": "Ａ イ　Ｂ ウ　Ｃ ア　Ｄ エ",
+      "judgement_span": "Ｂ ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -376,6 +376,33 @@
       "literal": "D",
       "meaning": "英字の表記",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "地域の子育て支援事業の違い",
+      "rows": [
+        [
+          "利用者支援",
+          "相談、情報提供、関係機関との調整"
+        ],
+        [
+          "子育て短期支援",
+          "家庭で世話が難しい期間、施設などで保護"
+        ],
+        [
+          "養育支援訪問",
+          "家庭を訪ねて子育てを助言"
+        ],
+        [
+          "子育て援助活動支援",
+          "預けたい会員と預かれる会員をつなぐ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何を誰に提供するかを確認"
     }
   ]
 }

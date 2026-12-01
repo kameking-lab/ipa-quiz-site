@@ -172,7 +172,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーはまる、ビーはばつ、シーはまる、ディーはばつです。",
+      "say": "正解は2番。養育が難しい場合を扱うエーと、障害相談を述べたシーが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーの養護相談には、保護者の家出、失踪、死亡、離婚、入院などによる養育困難児に関する相談が含まれる、児童虐待相談も養護相談に分類される、のでまるである。ビーの育成相談は、性格行動、不登校、適性、育児やしつけなどに関する相談であり、虐待相談ではないのでばつである。シーの障害相談には知的障害、発達障害、重症心身障害などに関する相談が含まれるのでまるである。",
+      "say": "エーは、保護者の入院や死亡などで子どもを育てるのが難しい場合です。子どもの暮らしを守る養護相談に入ります。シーは、知的障害や発達障害などに関する相談で、障害相談です。ビーは、虐待を育成相談に入れています。虐待は子どもの保護が必要な問題なので、養護相談に含まれます。ディーは、家庭でのしつけや遊びを保健相談としています。こうした相談は育成相談に入り、保健相談は病気など子どもの体の状態に関する相談です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーの保健相談は、未熟児、虚弱児、内部機能障害、小児喘息その他の疾患などを有する子どもに関する相談であり、家庭内の幼児の育児、しつけなどの相談は育成相談、育児、しつけ相談、にあたるのでばつである。",
+      "say": "児童相談所の相談は、子どもの保護、障害、育ちへの関わり、体の健康など、相談内容で分かれます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -208,8 +208,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○　Ｂ○　Ｃ×　Ｄ○",
-      "error_span": "Ａ○　Ｂ○　Ｃ×　Ｄ○",
+      "judgement_span": "Ｂ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -224,24 +224,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ○　Ｃ○　Ｄ×",
-      "error_span": "Ａ×　Ｂ○　Ｃ○　Ｄ×",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ×　Ｃ○　Ｄ×",
-      "error_span": "Ａ×　Ｂ×　Ｃ○　Ｄ×",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ×　Ｂ×　Ｃ×　Ｄ○",
-      "error_span": "Ａ×　Ｂ×　Ｃ×　Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -346,6 +346,33 @@
     {
       "claim": "Ａの養護相談には、保護者の家出・失踪・死亡・離婚・入院などによる養育困難児に関する相談が含まれる（児童虐待相談も養護相談に分類される）ので○である。Ｂの育成相談は、性格行動・不登校・適性・育児やしつけなどに関する相談であり、虐待相談ではないので×である。Ｃの障害相談には知的障害・発達障害・重症心身障害などに関する相談が含まれるので○である。Ｄの保健相談は、未熟児・虚弱児・内部機能障害・小児喘息その他の疾患などを有する子どもに関する相談であり、家庭内の幼児の育児・しつけなどの相談は育成相談（育児・しつけ相談）にあたるので×である。",
       "source": "https://www.mhlw.go.jp/bunya/kodomo/dv11/01-01.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "児童相談所の相談の区分",
+      "rows": [
+        [
+          "養護相談",
+          "家庭で養育が難しい場合、虐待"
+        ],
+        [
+          "障害相談",
+          "知的障害、発達障害など"
+        ],
+        [
+          "育成相談",
+          "育児、しつけなど"
+        ],
+        [
+          "保健相談",
+          "病気や子どもの体の状態"
+        ]
+      ],
+      "progressive": true,
+      "caption": "相談する内容から区分を見分ける"
     }
   ]
 }
