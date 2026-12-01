@@ -1,0 +1,303 @@
+{
+  "question_id": "ishi-2025-annual-mondai-c-q53",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01c_01.pdf#page=33",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "医師と保護者との会話を以下に示す。\n父親：「5 歳の男の子です。幼稚園の先生から『4 月から年長組になったので、小学校に入学するまでに接種すべき予防接種があります。夏休みに接種に行ってください』と言われたので、来ました」\n医師：「これまでの予防接種歴はどうですか」\n父親：「定期接種はすべて接種しています」\n医師：「直近の予防接種はいつですか」\n父親：「昨年の夏休みです」この児に接種すべき予防接種はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "MR ワクチン"
+      },
+      {
+        "label_official": "b",
+        "text": "水痘ワクチン"
+      },
+      {
+        "label_official": "c",
+        "text": "髄膜炎菌ワクチン"
+      },
+      {
+        "label_official": "d",
+        "text": "小児用肺炎球菌ワクチン"
+      },
+      {
+        "label_official": "e",
+        "text": "インフルエンザ桿菌ワクチン"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "医師と保護者との会話について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。医師と保護者との会話。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医師と保護者との会話を以下に示す。父親、「5 歳の男の子です。幼稚園の先生から『4 月から年長組になったので、小学校に入学するまでに接種すべき予防接種があります。夏休みに接種に行ってください』と言われたので、来ました」。医師、「これまでの予防接種歴はどうですか」。父親、「定期接種はすべて接種しています」。医師、「直近の予防接種はいつですか」。父親、「昨年の夏休みです」この児に接種すべき予防接種はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。エム、アール ワクチン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。水痘ワクチン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。髄膜炎菌ワクチン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。小児用肺炎球菌ワクチン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。インフルエンザ桿菌ワクチン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医師と保護者との会話について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー、エム、アール ワクチンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「エム、アール ワクチン」という内容でした。小学校入学前の1年間は麻しん、風しん定期接種の第2期です。この児にはエム、アールワクチンが該当する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「水痘ワクチン」という内容でした。水痘の定期接種は年長組になってからの接種を指すものではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「髄膜炎菌ワクチン」という内容でした。この年齢で入学前に一般に行う定期接種としては該当しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「小児用肺炎球菌ワクチン」という内容でした。小児肺炎球菌の定期接種は通常乳幼児期に行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは「インフルエンザ桿菌ワクチン」という内容でした。Hibの定期接種は通常乳幼児期に行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "MR ワクチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "水痘ワクチン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "髄膜炎菌ワクチン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "小児用肺炎球菌ワクチン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "インフルエンザ桿菌ワクチン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "医師と保護者との会話",
+      "rows": [
+        [
+          "MR ワクチン",
+          "小学校入学前の1年間は麻しん・風しん定期接種の第2期である"
+        ],
+        [
+          "水痘ワクチン",
+          "水痘の定期接種は年長組になってからの接種を指すものではない"
+        ],
+        [
+          "髄膜炎菌ワクチン",
+          "この年齢で入学前に一般に行う定期接種としては該当しない"
+        ],
+        [
+          "小児用肺炎球菌ワクチン",
+          "小児肺炎球菌の定期接種は通常乳幼児期に行う"
+        ]
+      ]
+    }
+  ]
+}

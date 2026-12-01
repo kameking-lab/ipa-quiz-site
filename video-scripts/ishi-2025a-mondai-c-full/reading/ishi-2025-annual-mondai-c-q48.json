@@ -1,0 +1,303 @@
+{
+  "question_id": "ishi-2025-annual-mondai-c-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01c_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "31 歳の初妊婦（1 妊0 産）。妊娠34 週4 日、里帰り分娩目的で地元の産科診療所を紹介され受診した。既往歴と家族歴に特記すべきことはない。腹部超音波検査で胎児は頭位、推定体重1,500 g、羊水指数〈AFI〉は3 cm であった。次に行うべき検査はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "羊水検査"
+      },
+      {
+        "label_official": "b",
+        "text": "胎児MRI"
+      },
+      {
+        "label_official": "c",
+        "text": "胎児心拍数モニタリング"
+      },
+      {
+        "label_official": "d",
+        "text": "75 g 経口ブドウ糖負荷試験"
+      },
+      {
+        "label_official": "e",
+        "text": "成人T 細胞白血病ウイルス検査"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "妊娠について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。妊娠。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "31 歳の初妊婦、1 妊0 産。妊娠34 週4 日、里帰り分娩目的で地元の産科診療所を紹介され受診した。既往歴と家族歴に特記すべきことはない。腹部超音波検査で胎児は頭位、推定体重1500グラム、羊水指数〈エー、エフ、アイ〉は3センチメートル であった。次に行うべき検査はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。羊水検査。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。胎児エム、アール、アイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。胎児心拍数モニタリング。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。75グラム 経口ブドウ糖負荷試験。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。成人ティー 細胞白血病ウイルス検査。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解はシー、胎児心拍数モニタリングです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「胎児心拍数モニタリング」という内容でした。羊水指数3センチメートルは羊水量の減少を示す。胎児心拍数モニタリングで胎児の状態を確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「羊水検査」という内容でした。この場面でまず求める情報は、現在の胎児の状態です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「胎児エム、アール、アイ」という内容でした。構造を調べるエム、アール、アイより、まず胎児の心拍で状態を確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「75グラム 経口ブドウ糖負荷試験」という内容でした。糖負荷試験は糖代謝の検査であり、胎児の状態を直ちに評価できない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは「成人ティー 細胞白血病ウイルス検査」という内容でした。感染の検査は羊水減少時の胎児の状態を直接評価するものではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "胎児心拍数モニタリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "羊水検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "胎児MRI",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "75 g 経口ブドウ糖負荷試験",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "成人T 細胞白血病ウイルス検査",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "妊娠",
+      "rows": [
+        [
+          "胎児心拍数モニタリング",
+          "羊水指数3 cmは羊水量の減少を示す"
+        ],
+        [
+          "羊水検査",
+          "この場面でまず求める情報は、現在の胎児の状態である"
+        ],
+        [
+          "胎児MRI",
+          "構造を調べるMRIより、まず胎児の心拍で状態を確認する"
+        ],
+        [
+          "75 g 経口ブドウ糖負荷試験",
+          "糖負荷試験は糖代謝の検査であり、胎児の状態を直ちに評価できない"
+        ]
+      ]
+    }
+  ]
+}

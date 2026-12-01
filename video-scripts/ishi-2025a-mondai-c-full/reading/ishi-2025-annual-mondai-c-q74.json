@@ -1,0 +1,125 @@
+{
+  "question_id": "ishi-2025-annual-mondai-c-q74",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01c_01.pdf#page=48",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "73 歳の男性。咳嗽と呼吸困難を主訴に来院した。6 か月前から労作時の息切れと咳嗽が出現し、徐々に増悪していた。喫煙歴はない。眼瞼結膜と眼球結膜とに異常を認めない。心音に異常を認めない。呼吸音は両側肺下部にfine crackles を聴取する。胸部エックス線写真で線状網状影を認めた。動脈血ガス分析（room air）の結果を示す。pH 7.46、PaCO₂ 38 Torr、PaO₂ 68 Torr、HCO₃⁻ 25 mEq/L肺胞気-動脈血酸素分圧較差〈A-aDO₂〉を求めよ。ただし、大気圧は767 Torr、37 ℃での飽和水蒸気圧は47 Torr、呼吸商は0.8とする。また、小数点以下の数値が得られた場合には、小数第1 位を四捨五入すること。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "36"
+  },
+  "ask": {
+    "text": "咳嗽と呼吸困難を求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問74。咳嗽と呼吸困難。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "73 歳の男性。咳嗽と呼吸困難を主訴に来院した。6 か月前から労作時の息切れと咳嗽が出現し、徐々に増悪していた。喫煙歴はない。眼瞼結膜と眼球結膜とに異常を認めない。心音に異常を認めない。呼吸音は両側肺下部にfine crackles を聴取する。胸部エックス線写真で線状網状影を認めた。動脈血ガス分析、room air、の結果を示す。pH 7.46、PaCオー添字2 38 Torr、Paオー添字2 68 Torr、エイチ、シーオー添字3⁻ 25 mEq割るエル肺胞気、動脈血酸素分圧較差〈エーひくaDオー添字2〉を求めよ。ただし、大気圧は767 Torr、37度での飽和水蒸気圧は47 Torr、呼吸商は0.8とする。また、小数点以下の数値が得られた場合には、小数第1 位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "咳嗽と呼吸困難を求めてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は36です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "36"
+    },
+    {
+      "id": "reason-value",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。73歳。6か月。37度。肺胞気酸素分圧は0.21 かける 、767 マイナス 47、 マイナス 38 わる 0.8 イコール 103.7 Torr。動脈血の68 Torrを引くと35.7 Torrとなり、四捨五入して36 Torr。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "36"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "36",
+      "verdict": "correct",
+      "judgement_span": "36",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-value"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-value"
+      ],
+      "kind": "calc",
+      "title": "咳嗽と呼吸困難",
+      "rows": [
+        [
+          "手順1",
+          "0.21 × (767 − 47) − 38 ÷ 0.8 = 103.7"
+        ],
+        [
+          "手順2",
+          "動脈血の68 Torrを引くと35.7 Torrとなり、四捨五入して36 Torr"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "73歳"
+        },
+        {
+          "label": "条件2",
+          "value": "6か月"
+        },
+        {
+          "label": "条件3",
+          "value": "37℃"
+        }
+      ]
+    }
+  ]
+}
