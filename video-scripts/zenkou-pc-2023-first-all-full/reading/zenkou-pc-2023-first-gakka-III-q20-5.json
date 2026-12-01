@@ -1,0 +1,180 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-III-q20-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=44",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=54"
+  },
+  "original": {
+    "prompt": "次の記述は適切か。○または×で答えなさい。\n人気で売り切れの商品が，個人が開設したWebサイトで売っていたので，氏名や住所，クレジットカード番号を入力し注文した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。入力装置と操作。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は適切か。まるまたはばつで答えなさい。人気で売り切れの商品が、個人が開設したウェブサイトで売っていたので、氏名や住所、クレジットカード番号を入力し注文した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q20.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はばつです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "人気で売り切れの商品が、個人が開設したウェブサイトで売っていたので、氏名や住所、という記述です。希少な商品を口実に個人情報やカード番号を入力させる偽通販サイトがある。注文前に販売者の実在や取引条件、正規のユー・アール・エルを確かめる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "×",
+      "verdict": "selected",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.c07"
+      ]
+    },
+    {
+      "choice_label": "○",
+      "verdict": "not_selected",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しいことを示す記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=54"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.c07"
+      ],
+      "kind": "compare",
+      "title": "入力装置と操作の判断",
+      "rows": [
+        [
+          "記述の着目点",
+          "人気で売り切れの商品が、個人が開設したWebサイトで売っていたので"
+        ],
+        [
+          "判断の根拠",
+          "希少な商品を口実に個人情報やカード番号を入力させる偽通販サイトがある"
+        ]
+      ],
+      "active": {
+        "q20.c07": 0
+      },
+      "progressive": false
+    }
+  ]
+}

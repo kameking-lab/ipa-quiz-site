@@ -1,0 +1,117 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "容量が10MBのメールを伝送速度100Mbpsの光ケーブル回線で送信した場合，メールサーバに伝送される時間［s］を求めなさい。ただし，伝送効率を0.4とする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "問題の条件で求めた値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。ネットワークの条件。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "容量が10メガバイトのメールを伝送速度100メガビット毎秒の光ケーブル回線で送信した場合、メールサーバに伝送される時間、エス、を求めなさい。ただし、伝送効率を0.4とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の条件で求めた値を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、2秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は10メガバイト、1秒100メガビット、効率0.4です。10メガバイトを80メガビットにそろえます。実際の速度は毎秒40メガビットです。80を40で割ると2秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.c05"
+      ],
+      "kind": "calc",
+      "title": "ネットワークの条件",
+      "rows": [
+        [
+          "送信する量",
+          "10 MB × 8 ＝ 80 Mbit"
+        ],
+        [
+          "実効速度",
+          "100 × 0.4 ＝ 40 Mbps"
+        ],
+        [
+          "時間",
+          "80 ÷ 40 ＝ 2秒"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 MB",
+        "100 Mbps",
+        "効率0.4"
+      ],
+      "progressive": true
+    }
+  ]
+}

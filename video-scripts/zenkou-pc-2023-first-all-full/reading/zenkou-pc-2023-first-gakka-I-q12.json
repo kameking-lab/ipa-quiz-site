@@ -1,0 +1,114 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "次に示す仕様を持つ磁気ディスク装置の全記憶容量［GB］を計算しなさい。ただし，1000B＝1kB，1000kB＝1MB，1000MB＝1GBとする。\n\nシリンダ数／ディスク：4000 シリンダ\nトラック数／シリンダ：4 トラック\nセクタ数／トラック：2000 セクタ\nバイト数／セクタ：500 バイト",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "16"
+  },
+  "ask": {
+    "text": "問題で指定された内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。記憶容量。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す仕様を持つ磁気ディスク装置の全記憶容量、ギガバイト、を計算しなさい。ただし、1000ビーイコール1キロバイト、1000キロバイトイコール1メガバイト、1000メガバイトイコール1ギガバイトとする。シリンダ数、ディスク、4000 シリンダ。トラック数、シリンダ、4 トラック。セクタ数、トラック、2000 セクタ。バイト数、セクタ、500 バイト。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題で指定された内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、16ギガバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は4000シリンダ、各4トラック、1トラック2000セクタ、1セクタ500バイトです。数をすべて掛けて160億バイト。1ギガバイトは10億バイトなので16ギガバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c05"
+      ],
+      "kind": "calc",
+      "title": "記憶容量",
+      "rows": [
+        [
+          "容量",
+          "4,000 × 4 × 2,000 × 500"
+        ],
+        [
+          "換算",
+          "16,000,000,000 B ＝ 16 GB"
+        ]
+      ],
+      "pinned_numbers": [
+        "4,000シリンダ",
+        "4トラック/シリンダ",
+        "2,000セクタ/トラック",
+        "500バイト/セクタ"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,515 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q5-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=19",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "次にもっとも関連するものを解答群より選びなさい。\n表2「syouhin」のs_nameとs_priceのみを抽出するビュー「syouhin_tanka」を定義するSQL文",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DROP VIEW syouhin_tanka AS SELECT s_name, s_price FROM syouhin;"
+      },
+      {
+        "label_official": "イ",
+        "text": "CREATE VIEW syouhin_tanka AS SELECT s_name, s_price FROM syouhin;"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SELECT s_id, s_name, s_price * 1.1 AS tax_included FROM syouhin;"
+      },
+      {
+        "label_official": "エ",
+        "text": "SELECT s_id, s_name, s_price * 0.1 AS tax_included FROM syouhin;"
+      },
+      {
+        "label_official": "オ",
+        "text": "SELECT denpyou.d_id, SUM(denpyou.t_qty * syouhin.s_price) AS order_amount FROM denpyou, syouhin GROUP BY denpyou.d_id;"
+      },
+      {
+        "label_official": "カ",
+        "text": "SELECT denpyou.d_id, SUM(denpyou.t_qty * syouhin.s_price) AS order_amount FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id GROUP BY denpyou.d_id;"
+      },
+      {
+        "label_official": "キ",
+        "text": "SELECT tyuumon.d_date, denpyou.s_id FROM denpyou, tyuumon, kokyaku WHERE denpyou.d_id = tyuumon.d_id AND tyuumon.k_id = kokyaku.k_id AND kokyaku.k_name = '田中商事';"
+      },
+      {
+        "label_official": "ク",
+        "text": "SELECT tyuumon.d_date, denpyou.s_id FROM denpyou, tyuumon, kokyaku WHERE denpyou.d_id AND kokyaku.k_id AND kokyaku.k_name = '田中商事';"
+      },
+      {
+        "label_official": "ケ",
+        "text": "SELECT s_name, s_stock FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id AND denpyou.d_id BETWEEN (SELECT d_id FROM tyuumon WHERE d_date = #2023/07/01#);"
+      },
+      {
+        "label_official": "コ",
+        "text": "SELECT s_name, s_stock FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id AND denpyou.d_id IN (SELECT d_id FROM tyuumon WHERE d_date = #2023/07/01#);"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "最も関係の深いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。データベースのビュー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次にもっとも関連するものを解答群より選びなさい。表2、エス・ワイ・オー・ユー・エイチ・アイ・エヌ、のエスアンダースコアエヌ・エー・エム・イーとエスアンダースコアピー・アール・アイ・シー・イーのみを抽出するビュー、エス・ワイ・オー・ユー・エイチ・アイ・エヌアンダースコアティー・エー・エヌ・ケー・エー、を定義するエス・キュー・エル文。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表2は商品で、商品番号、商品名、単価、在庫の4列です。商品名の列はエス・アンダースコア・ネーム、単価の列はエス・アンダースコア・プライスです。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・アール・オー・ピー ブイ・アイ・イー・ダブリュー エス・ワイ・オー・ユー・エイチ・アイ・エヌアンダースコアティー・エー・エヌ・ケー・エー エー・エス、セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアピー・アール・アイ・シー・イー フロム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クリエイト・ビュー エス・ワイ・オー・ユー・エイチ・アイ・エヌアンダースコアティー・エー・エヌ・ケー・エー エー・エス、セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアピー・アール・アイ・シー・イー フロム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。セレクト、エスアンダースコアアイ・ディー、 エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアピー・アール・アイ・シー・イー アスタリスク 1.1 エー・エス、ティー・エー・エックスアンダースコアアイ・エヌ・シー・エル・ユー・ディー・イー・ディー フロム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。セレクト、エスアンダースコアアイ・ディー、 エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアピー・アール・アイ・シー・イー アスタリスク 0.1 エー・エス、ティー・エー・エックスアンダースコアアイ・エヌ・シー・エル・ユー・ディー・イー・ディー フロム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。セレクト、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、 サム、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ティーアンダースコアキュー・ティー・ワイ、アスタリスク、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアピー・アール・アイ・シー・イー、 エー・エス、オー・アール・ディー・イー・アールアンダースコアエー・エム・オー・ユー・エヌ・ティー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ、グループ・バイ、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q5.c10",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。セレクト、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、 サム、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ティーアンダースコアキュー・ティー・ワイ、アスタリスク、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアピー・アール・アイ・シー・イー、 エー・エス、オー・アール・ディー・イー・アールアンダースコアエー・エム・オー・ユー・エヌ・ティー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ、ウェア、ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー イコール、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアアイ・ディー グループ・バイ、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q5.c11",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。セレクト、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアディー・エー・ティー・イー、 ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 ティー・ワイ・ユー・ユー・エム・オー・エヌ、 ケー・オー・ケー・ワイ・エー・ケー・ユー ウェア、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー イコール、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアアイ・ディー アンド、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ケーアンダースコアアイ・ディー イコール、ケー・オー・ケー・ワイ・エー・ケー・ユー.ケーアンダースコアアイ・ディー アンド、ケー・オー・ケー・ワイ・エー・ケー・ユー.ケーアンダースコアエヌ・エー・エム・イー イコール '田中商事'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q5.c12",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。セレクト、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアディー・エー・ティー・イー、 ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 ティー・ワイ・ユー・ユー・エム・オー・エヌ、 ケー・オー・ケー・ワイ・エー・ケー・ユー ウェア、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー アンド、ケー・オー・ケー・ワイ・エー・ケー・ユー.ケーアンダースコアアイ・ディー アンド、ケー・オー・ケー・ワイ・エー・ケー・ユー.ケーアンダースコアエヌ・エー・エム・イー イコール '田中商事'。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q5.c13",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアエス・ティー・オー・シー・ケー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ、ウェア、ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー イコール、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアアイ・ディー アンド、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー ビー・イー・ティー・ダブリュー・イー・イー・エヌ 、セレクト、ディーアンダースコアアイ・ディー フロム、ティー・ワイ・ユー・ユー・エム・オー・エヌ、ウェア、ディーアンダースコアディー・エー・ティー・イー イコール、番号2023年07月01日番号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q5.c14",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアエス・ティー・オー・シー・ケー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ、ウェア、ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー イコール、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアアイ・ディー アンド、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー アイ・エヌ 、セレクト、ディーアンダースコアアイ・ディー フロム、ティー・ワイ・ユー・ユー・エム・オー・エヌ、ウェア、ディーアンダースコアディー・エー・ティー・イー イコール、番号2023年07月01日番号。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q5.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も関係の深いものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c16",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、クリエイト・ビュー エス・ワイ・オー・ユー・エイチ・アイ・エヌアンダースコアティー・エー・エヌ・ケー・エー エー・エス、セレクト、エスアンダースコアエヌ・エー・エム・イー、という内容です。新しいビューの定義はシー・アール・イー・エー・ティー・イー ブイ・アイ・イー・ダブリューから始める。エー・エス以降には商品表の名前と単価だけを選ぶエス・イー・エル・イー・シー・ティーを書く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.c18",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディー・アール・オー・ピー ブイ・アイ・イー・ダブリュー エス・ワイ・オー・ユー・エイチ・アイ・エヌアンダースコアティー・エー・エヌ・ケー・エー エー・エス、セレクト、エスアンダースコアエヌ・エー・エム・イー、という内容です。ディー・アール・オー・ピー ブイ・アイ・イー・ダブリューは既存のビューを削除する命令であり、エス・イー・エル・イー・シー・ティーを定義して新設する構文ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.c19",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、セレクト、エスアンダースコアアイ・ディー、 エスアンダースコアエヌ・エー・エム・イー、という内容です。税率10パーセントを元の100パーセントに足すと110パーセントなので、元の価格に1.1を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.c20",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、セレクト、エスアンダースコアアイ・ディー、 エスアンダースコアエヌ・エー・エム・イー、という内容です。0.1を掛けると税だけになるため、税を含んだ価格にならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.c21",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、セレクト、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、という内容です。商品番号による結合条件がないため、伝票の明細と関係のない商品を掛け合わせてしまう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q5.c22",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、セレクト、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、という内容です。商品番号が一致する行の単価と数量を掛け、その結果を伝票番号単位で合計する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q5.c23",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは、セレクト、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアディー・エー・ティー・イー、 ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、という内容です。伝票と注文をディーアンダースコアアイ・ディーで、注文と顧客をケーアンダースコアアイ・ディーで結び、田中商事の明細の列を取り出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q5.c24",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "クは、セレクト、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアディー・エー・ティー・イー、 ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、という内容です。伝票番号や顧客番号を相手表の列と比較しないため、各表の意味のある対応付けが行われない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q5.c25",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "ケは、セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアエス・ティー・オー・シー・ケー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、という内容です。ビー・イー・ティー・ダブリュー・イー・イー・エヌは範囲の上下限を指定する。副問合せが返した伝票番号への所属を判定する用途には適さない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q5.c26",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コは、セレクト、エスアンダースコアエヌ・エー・エム・イー、 エスアンダースコアエス・ティー・オー・シー・ケー フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、という内容です。指定日付の注文の伝票番号を副問合せで求め、それに含まれる明細の商品名と在庫を取り出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "selected",
+      "judgement_span": "CREATE VIEW syouhin_tanka AS SELECT s_name, s_price FROM syouhin;",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c17"
+      ]
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "DROP VIEW syouhin_tanka AS SELECT s_name, s_price FROM syouhin;",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c18"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT s_id, s_name, s_price * 1.1 AS tax_included FROM syouhin;",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c19"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT s_id, s_name, s_price * 0.1 AS tax_included FROM syouhin;",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c20"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT denpyou.d_id, SUM(denpyou.t_qty * syouhin.s_price) AS order_amount FROM denpyou, syouhin GROUP BY denpyou.d_id;",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c21"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT denpyou.d_id, SUM(denpyou.t_qty * syouhin.s_price) AS order_amount FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id GROUP BY denpyou.d_id;",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c22"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT tyuumon.d_date, denpyou.s_id FROM denpyou, tyuumon, kokyaku WHERE denpyou.d_id = tyuumon.d_id AND tyuumon.k_id = kokyaku.k_id AND kokyaku.k_name = '田中商事';",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c23"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT tyuumon.d_date, denpyou.s_id FROM denpyou, tyuumon, kokyaku WHERE denpyou.d_id AND kokyaku.k_id AND kokyaku.k_name = '田中商事';",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c24"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT s_name, s_stock FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id AND denpyou.d_id BETWEEN (SELECT d_id FROM tyuumon WHERE d_date = #2023/07/01#);",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.c25"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "not_selected",
+      "judgement_span": "SELECT s_name, s_stock FROM denpyou, syouhin WHERE denpyou.s_id = syouhin.s_id AND denpyou.d_id IN (SELECT d_id FROM tyuumon WHERE d_date = #2023/07/01#);",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.c26"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "表2は商品で、商品番号、商品名、単価、在庫の4列です。商品名の列はエス・アンダースコア・ネーム、単価の列はエス・アンダースコア・プライスです。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/45-1-sql-tables.webp"
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q4-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=19",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "表1「denpyou」と表2「syouhin」から，d_idでグループ化し，d_idごとの合計金額をtotalとして計算し，合計金額が15万円以上のd_idとtotalを取り出すSQL文\n\nSELECT denpyou.d_id, SUM(syouhin.s_price * (a)) (b) total\nFROM denpyou, syouhin\nWHERE (c) = denpyou.s_id\n(d) denpyou.d_id\n(e) SUM(syouhin.s_price * (a)) >= 150000;\n\n（d）にあてはまる語句を選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "denpyou.t_qty"
+      },
+      {
+        "label_official": "イ",
+        "text": "tyuumon.d_id"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ORDER BY"
+      },
+      {
+        "label_official": "エ",
+        "text": "BETWEEN"
+      },
+      {
+        "label_official": "オ",
+        "text": "denpyou.d_id"
+      },
+      {
+        "label_official": "カ",
+        "text": "syouhin.s_id"
+      },
+      {
+        "label_official": "キ",
+        "text": "AS"
+      },
+      {
+        "label_official": "ク",
+        "text": "HAVING"
+      },
+      {
+        "label_official": "ケ",
+        "text": "syouhin.s_stock"
+      },
+      {
+        "label_official": "コ",
+        "text": "syouhin.t_qty"
+      },
+      {
+        "label_official": "サ",
+        "text": "GROUP BY"
+      },
+      {
+        "label_official": "シ",
+        "text": "WHERE"
+      }
+    ],
+    "answer_official_label": "サ"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。伝票の集計。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表1、ディー・イー・エヌ・ピー・ワイ・オー・ユー、と表2、エス・ワイ・オー・ユー・エイチ・アイ・エヌ、から、ディーアンダースコアアイ・ディーでグループ化し、ディーアンダースコアアイ・ディーごとの合計金額をティー・オー・ティー・エー・エルとして計算し、合計金額が15万円以上のディーアンダースコアアイ・ディーとティー・オー・ティー・エー・エルを取り出すエス・キュー・エル文。セレクト、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、 サム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアピー・アール・アイ・シー・イー アスタリスク 、エー、ビー、 ティー・オー・ティー・エー・エル。フロム、ディー・イー・エヌ・ピー・ワイ・オー・ユー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ。ウェア 、シー、 イコール、ディー・イー・エヌ・ピー・ワイ・オー・ユー.エスアンダースコアアイ・ディー。ディー、 ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー。イー、 サム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアピー・アール・アイ・シー・イー アスタリスク 、エー、 より大きい、イコール 150000。、ディー、にあてはまる語句を選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表1は伝票です。行の識別番号、伝票番号、商品番号、数量があります。表2は商品で、商品番号、商品名、単価、在庫の列があります。表3は注文、表4は顧客です。伝票と商品に共通するのは商品番号です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディー・イー・エヌ・ピー・ワイ・オー・ユー.ティーアンダースコアキュー・ティー・ワイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアアイ・ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。オーダー・バイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー・イー・ティー・ダブリュー・イー・イー・エヌ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.c10",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアアイ・ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q4.c11",
+      "role": "choice",
+      "source_ref": "choices[キ]",
+      "say": "キ。エー・エス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q4.c12",
+      "role": "choice",
+      "source_ref": "choices[ク]",
+      "say": "ク。ハビング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q4.c13",
+      "role": "choice",
+      "source_ref": "choices[ケ]",
+      "say": "ケ。エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアエス・ティー・オー・シー・ケー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q4.c14",
+      "role": "choice",
+      "source_ref": "choices[コ]",
+      "say": "コ。エス・ワイ・オー・ユー・エイチ・アイ・エヌ.ティーアンダースコアキュー・ティー・ワイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q4.c15",
+      "role": "choice",
+      "source_ref": "choices[サ]",
+      "say": "サ。グループ・バイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "サ"
+    },
+    {
+      "id": "q4.c16",
+      "role": "choice",
+      "source_ref": "choices[シ]",
+      "say": "シ。ウェア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "シ"
+    },
+    {
+      "id": "q4.c17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c18",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はサです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c19",
+      "role": "reason",
+      "source_ref": "choices[サ]",
+      "say": "サは、グループ・バイ、という内容です。伝票番号ごとの合計額を出すため、ジー・アール・オー・ユー・ピー ビー・ワイで同じディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディーの明細をまとめる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "サ"
+    },
+    {
+      "id": "q4.c20",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ティーアンダースコアキュー・ティー・ワイ、という内容です。伝票の明細ごとの注文数量。商品単価に掛けると明細の金額になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.c21",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ティー・ワイ・ユー・ユー・エム・オー・エヌ.ディーアンダースコアアイ・ディー、という内容です。注文表の伝票番号であり、エフ・アール・オー・エムに列挙した伝票表や商品表のフィールドではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.c22",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、オーダー・バイ、という内容です。選ばれた行を指定の並び順にする。伝票番号を集計単位にする節とは区別する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.c23",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー・イー・ティー・ダブリュー・イー・イー・エヌ、という内容です。指定範囲の上下限を持つ比較条件を表す。集計結果を対象にする節のキーワードではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.c24",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、ディー・イー・エヌ・ピー・ワイ・オー・ユー.ディーアンダースコアアイ・ディー、という内容です。伝票の番号であり、集計単位を指定する列に使う。商品番号を合わせる列とは役割が違う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q4.c25",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアアイ・ディー、という内容です。商品表で各商品を識別する番号。伝票のエスアンダースコアアイ・ディーと一致する行を対応させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "q4.c26",
+      "role": "reason",
+      "source_ref": "choices[キ]",
+      "say": "キは、エー・エス、という内容です。列や式の結果に別名を与える。集計式の結果列をティー・オー・ティー・エー・エルという名前にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "キ"
+    },
+    {
+      "id": "q4.c27",
+      "role": "reason",
+      "source_ref": "choices[ク]",
+      "say": "クは、ハビング、という内容です。ジー・アール・オー・ユー・ピー ビー・ワイなどでまとめた後の集計値に対して条件で絞り込む。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ク"
+    },
+    {
+      "id": "q4.c28",
+      "role": "reason",
+      "source_ref": "choices[ケ]",
+      "say": "ケは、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エスアンダースコアエス・ティー・オー・シー・ケー、という内容です。商品の在庫数であり、この伝票で注文した数量ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ケ"
+    },
+    {
+      "id": "q4.c29",
+      "role": "reason",
+      "source_ref": "choices[コ]",
+      "say": "コは、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.ティーアンダースコアキュー・ティー・ワイ、という内容です。ティーアンダースコアキュー・ティー・ワイは表1の伝票に属する列で、表2の商品表には存在しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "コ"
+    },
+    {
+      "id": "q4.c30",
+      "role": "reason",
+      "source_ref": "choices[シ]",
+      "say": "シは、ウェア、という内容です。主に集計前の行に対して条件を指定する。グループの合計金額を判定する場合はエイチ・エー・ブイ・アイ・エヌ・ジーを使う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "シ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "サ",
+      "verdict": "selected",
+      "judgement_span": "GROUP BY",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c19"
+      ]
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "not_selected",
+      "judgement_span": "denpyou.t_qty",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c20"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "not_selected",
+      "judgement_span": "tyuumon.d_id",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c21"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "not_selected",
+      "judgement_span": "ORDER BY",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c22"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "not_selected",
+      "judgement_span": "BETWEEN",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c23"
+      ]
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "not_selected",
+      "judgement_span": "denpyou.d_id",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c24"
+      ]
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "not_selected",
+      "judgement_span": "syouhin.s_id",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c25"
+      ]
+    },
+    {
+      "choice_label": "キ",
+      "verdict": "not_selected",
+      "judgement_span": "AS",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c26"
+      ]
+    },
+    {
+      "choice_label": "ク",
+      "verdict": "not_selected",
+      "judgement_span": "HAVING",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c27"
+      ]
+    },
+    {
+      "choice_label": "ケ",
+      "verdict": "not_selected",
+      "judgement_span": "syouhin.s_stock",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c28"
+      ]
+    },
+    {
+      "choice_label": "コ",
+      "verdict": "not_selected",
+      "judgement_span": "syouhin.t_qty",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q4.c29"
+      ]
+    },
+    {
+      "choice_label": "シ",
+      "verdict": "not_selected",
+      "judgement_span": "WHERE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.c30"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c19",
+        "q4.c20",
+        "q4.c21",
+        "q4.c22"
+      ],
+      "kind": "compare",
+      "title": "伝票の集計の判断",
+      "rows": [
+        [
+          "サ　GROUP BY",
+          "伝票番号ごとの合計額を出すため"
+        ],
+        [
+          "ア　denpyou.t_qty",
+          "伝票の明細ごとの注文数量。商品単価に掛けると明細の金額になる"
+        ],
+        [
+          "イ　tyuumon.d_id",
+          "注文表の伝票番号であり"
+        ],
+        [
+          "ウ　ORDER BY",
+          "選ばれた行を指定の並び順にする。伝票番号を集計単位にする節とは区別する"
+        ]
+      ],
+      "active": {
+        "q4.c19": 0,
+        "q4.c20": 1,
+        "q4.c21": 2,
+        "q4.c22": 3
+      },
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "表1は伝票です。行の識別番号、伝票番号、商品番号、数量があります。表2は商品で、商品番号、商品名、単価、在庫の列があります。表3は注文、表4は顧客です。伝票と商品に共通するのは商品番号です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/45-1-sql-tables.webp"
+  ]
+}

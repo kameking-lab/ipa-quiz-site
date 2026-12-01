@@ -1,0 +1,161 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-II-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=29",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=50"
+  },
+  "original": {
+    "prompt": "次の表は，検定試験の合格者状況の一覧を示したものである。処理条件にしたがって，各設問に答えなさい。\n（1）セルC10は，全地区の受検者数の合計である。（a）に設定する計算式を，関数を用いて答えなさい。\n（2）セルC11は，各地区の受検者数の最大数である。（b）に設定する計算式を，関数を用いて答えなさい。\n（3）セルC12は，各地区の受検者数の最小数である。（c）に設定する計算式を，関数を用いて答えなさい。\n（4）セルF3は，各地区の合格率をもとにA地区の順位を表示したものである。（d）に設定する計算式を，RANK関数を用いて答えなさい。\n（5）セルG4は，B地区が合格率70％超えの場合に「○」を表示する。（e）に設定する計算式を，IF関数を用いて答えなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "（a）=SUM(C3:C9)\n（b）=MAX(C3:C9)\n（c）=MIN(C3:C9)\n（d）=RANK(E3,E3:E9,0)\n（e）=IF(E4>0.7,\"○\",\"\")"
+  },
+  "ask": {
+    "text": "問題で指定された内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。合格者の表計算。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、検定試験の合格者状況の一覧を示したものである。処理条件にしたがって、各設問に答えなさい。番号1、セルシー10は、全地区の受検者数の合計である。エー、に設定する計算式を、関数を用いて答えなさい。番号2、セルシー11は、各地区の受検者数の最大数である。ビー、に設定する計算式を、関数を用いて答えなさい。番号3、セルシー12は、各地区の受検者数の最小数である。シー、に設定する計算式を、関数を用いて答えなさい。番号4、セルエフ3は、各地区の合格率をもとにエー地区の順位を表示したものである。ディー、に設定する計算式を、ランク関数を用いて答えなさい。番号5、セルジー4は、ビー地区が合格率70パーセント超えの場合に、まる、を表示する。イー、に設定する計算式を、アイ・エフ関数を用いて答えなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表の列シーからジーは、受検者数、合格者数、合格率、順位、合格率70パーセント超えです。行3から9がエーからジー地区です。受検者数は862、317、488、212、423、488、944。合格者数は104、158、100、53、300、210、442。合格率は0.12、0.50、0.20、0.25、0.71、0.43、0.47です。行10は合計、11は最大、12は最小です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題で指定された内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、エーはシー3からシー9までの合計。ビーは同じ範囲の最大、シーは最小です。ディーはイー3の値をイー3からイー9の範囲で大きい順に順位付け。イーはイー4が0.7を超える場合にまる、それ以外は空白を表示します。です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "受検者数はシー3、シー9の7地区分をエス・ユー・エム、エム・エー・エックス、エム・アイ・エヌに渡し、合計、最大、最小を取り出す。エー地区の順位はイー3をイー3、イー9と比較し、第三引数を0として合格率が高いほど上位にする。ビー地区の合格率はイー4であり、70パーセントと同じ場合は丸を出さないので、厳密な不等号の、より大きい、を使う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しいことを示す記号",
+      "reading": "まる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=50"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.c07"
+      ],
+      "kind": "calc",
+      "title": "表計算の集計と判定",
+      "pinned_numbers": [
+        "受検者数 C3:C9",
+        "合格率 E3:E9",
+        "条件 70%超"
+      ],
+      "rows": [
+        [
+          "合計・最大・最小",
+          "SUM・MAX・MIN"
+        ],
+        [
+          "順位",
+          "RANKで合格率を降順に"
+        ],
+        [
+          "条件付き表示",
+          "IFで合格率が70%を超えるかを判定"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "table",
+      "audio_mode": "overview",
+      "gist_note": "表の列シーからジーは、受検者数、合格者数、合格率、順位、合格率70パーセント超えです。行3から9がエーからジー地区です。受検者数は862、317、488、212、423、488、944。合格者数は104、158、100、53、300、210、442。合格率は0.12、0.50、0.20、0.25、0.71、0.43、0.47です。行10は合計、11は最大、12は最小です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/45-2-q2.webp"
+  ]
+}

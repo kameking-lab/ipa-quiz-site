@@ -1,0 +1,180 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q7-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=20",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "次の記述は適切か。○または×で答えなさい。\nAPFSはWindowsで利用されるファイル管理システムである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。ファイルの取り扱い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は適切か。まるまたはばつで答えなさい。エー・ピー・エフ・エスはダブリュー・アイ・エヌ・ディー・オー・ダブリュー・エスで利用されるファイル管理システムである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q7.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q7.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はばつです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "エー・ピー・エフ・エスはダブリュー・アイ・エヌ・ディー・オー・ダブリュー・エスで利用されるファイル管理システムである、という記述です。エー・ピー・エフ・エスはエー・ピー・ピー・エル・イー エフ・アイ・エル・イー エス・ワイ・エス・ティー・イー・エムの略で、エム・エー・シー・オー・エスなどで使われる。ダブリュー・アイ・エヌ・ディー・オー・ダブリュー・エスが主に使うファイルシステムの一つはエヌ・ティー・エフ・エスです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "×",
+      "verdict": "selected",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.c07"
+      ]
+    },
+    {
+      "choice_label": "○",
+      "verdict": "not_selected",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.c07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しいことを示す記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.c07"
+      ],
+      "kind": "compare",
+      "title": "ファイルの取り扱いの判断",
+      "rows": [
+        [
+          "記述の着目点",
+          "APFSはWindowsで利用されるファイル管理システムである"
+        ],
+        [
+          "判断の根拠",
+          "APFSはApple File Systemの略で"
+        ]
+      ],
+      "active": {
+        "q7.c07": 0
+      },
+      "progressive": false
+    }
+  ]
+}

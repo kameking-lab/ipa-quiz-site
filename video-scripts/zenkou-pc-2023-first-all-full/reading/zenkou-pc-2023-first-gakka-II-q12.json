@@ -1,0 +1,118 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-II-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=33",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=50"
+  },
+  "original": {
+    "prompt": "横の解像度が640ドット，縦の解像度が480ドットの256色画像が圧縮されていない場合，画像のデータ量は何KBになるか答えなさい。ただし，1KB＝1,024Bとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "300"
+  },
+  "ask": {
+    "text": "問題で指定された内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。画像のデータ量。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "横の解像度が640ドット、縦の解像度が480ドットの256色画像が圧縮されていない場合、画像のデータ量は何キロバイトになるか答えなさい。ただし、1キロバイトイコール1024ビーとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題で指定された内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、300キロバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は横640、縦480ドット、256色、圧縮なしです。256色は8ビットで区別でき、1画素1バイトです。640かける480で307200バイト。1024で割ると300キロバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=50"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c05"
+      ],
+      "kind": "calc",
+      "title": "画像のデータ量",
+      "rows": [
+        [
+          "1画素",
+          "256色 ＝ 8ビット ＝ 1 B"
+        ],
+        [
+          "全画素",
+          "640 × 480 ＝ 307,200 B"
+        ],
+        [
+          "換算",
+          "307,200 ÷ 1,024 ＝ 300 KB"
+        ]
+      ],
+      "pinned_numbers": [
+        "横640ドット",
+        "縦480ドット",
+        "256色",
+        "1 KB ＝ 1,024 B"
+      ],
+      "progressive": true
+    }
+  ]
+}

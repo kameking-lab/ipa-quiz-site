@@ -1,0 +1,142 @@
+{
+  "question_id": "zenkou-pc-2023-first-pc-practical-1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=48"
+  },
+  "original": {
+    "prompt": "2023/07/02 の u_id、hinmei、tanka、uriagebi を u_id の昇順で表示するSQL文を作成する。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "```sql\nSELECT uriage.u_id, syouhin.hinmei, syouhin.tanka, uriage.uriagebi\nFROM syouhin, uriage\nWHERE syouhin.hinban = uriage.hinban AND uriage.uriagebi = #2023/07/02#\nORDER BY uriage.u_id ASC;\n```"
+  },
+  "ask": {
+    "text": "指定された作業の手順と結果を考えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。実技のSQL。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2023年07月02日、の、ユーアンダースコアアイ・ディー、エイチ・アイ・エヌ・エム・イー・アイ、ティー・エー・エヌ・ケー・エー、ユー・アール・アイ・エー・ジー・イー・ビー・アイ、を、ユーアンダースコアアイ・ディー の昇順で表示するエス・キュー・エル文を作成する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "高校の購買部で販売と在庫を管理します。商品テーブルには品番、商品名、単価、原価があります。在庫テーブルは商品を識別する項目と、在庫数、適正在庫数を持ちます。売上テーブルの項目はレシート番号、品番、売上日です。販売した商品1つにつき記録を1行追加します。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された作業の手順と結果を考えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、```エス・キュー・エル。セレクト、ユー・アール・アイ・エー・ジー・イー.ユーアンダースコアアイ・ディー、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エイチ・アイ・エヌ・エム・イー・アイ、 エス・ワイ・オー・ユー・エイチ・アイ・エヌ.ティー・エー・エヌ・ケー・エー、 ユー・アール・アイ・エー・ジー・イー.ユー・アール・アイ・エー・ジー・イー・ビー・アイ。フロム、エス・ワイ・オー・ユー・エイチ・アイ・エヌ、 ユー・アール・アイ・エー・ジー・イー。ウェア、エス・ワイ・オー・ユー・エイチ・アイ・エヌ.エイチ・アイ・エヌ・ビー・エー・エヌ、イコール、ユー・アール・アイ・エー・ジー・イー.エイチ・アイ・エヌ・ビー・エー・エヌ、アンド、ユー・アール・アイ・エー・ジー・イー.ユー・アール・アイ・エー・ジー・イー・ビー・アイ、イコール、番号2023年07月02日番号。オーダー・バイ、ユー・アール・アイ・エー・ジー・イー.ユーアンダースコアアイ・ディー アセンド。```です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "売上表には商品名と単価がないので、品番、エイチ・アイ・エヌ・ビー・エー・エヌ、で商品表を関連づける。売上日に条件を付け、レシート番号、ユーアンダースコアアイ・ディー を昇順に並べる。公式解答例は日付を、番号、で囲んでいる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=48"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c07"
+      ],
+      "kind": "steps",
+      "title": "実技のSQL",
+      "rows": [
+        [
+          "判断の出発点",
+          "売上表には商品名と単価がないので、品番 hinban で商品表を関連づける"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "高校の購買部で販売と在庫を管理します。商品テーブルには品番、商品名、単価、原価があります。在庫テーブルは商品を識別する項目と、在庫数、適正在庫数を持ちます。売上テーブルの項目はレシート番号、品番、売上日です。販売した商品1つにつき記録を1行追加します。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/45-practical-1-schema.webp",
+    "/question-assets/zenkou-pc/45-practical-1-question-3.webp"
+  ]
+}

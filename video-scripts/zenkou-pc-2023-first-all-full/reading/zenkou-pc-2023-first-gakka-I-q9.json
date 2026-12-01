@@ -1,0 +1,117 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "PCI Express 1.1は，1レーンあたり8ビットのデータを送るのにクロック信号などを2ビット付加した10ビットのデータを片方向2.5Gbpsで転送している。PCI Express x16での片方向の実効データ転送速度［GB/s］を求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "問題の条件で求めた値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。データの転送速度。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピー・シー・アイ、イー・エックス・ピー・アール・イー・エス・エス 1.1は、1レーンあたり8ビットのデータを送るのにクロック信号などを2ビット付加した10ビットのデータを片方向2.5ギガビット毎秒で転送している。ピー・シー・アイ、イー・エックス・ピー・アール・イー・エス・エス、エックス16での片方向の実効データ転送速度、ギガバイト毎秒、を求めなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の条件で求めた値を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、4ギガバイト毎秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は1レーン毎秒2.5ギガビット、10ビットのうち有効なのは8ビット、16レーンです。1レーンの有効分は2.5の10分の8で2。16レーンで32ギガビット毎秒です。8で割り、4ギガバイト毎秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.c05"
+      ],
+      "kind": "calc",
+      "title": "データの転送速度",
+      "rows": [
+        [
+          "有効分",
+          "2.5 × 8 ÷ 10 ＝ 2 Gbps"
+        ],
+        [
+          "16レーン",
+          "2 × 16 ＝ 32 Gbps"
+        ],
+        [
+          "バイトに換算",
+          "32 ÷ 8 ＝ 4 GB/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "1レーン2.5 Gbps",
+        "8ビット有効/10ビット",
+        "16レーン"
+      ],
+      "progressive": true
+    }
+  ]
+}

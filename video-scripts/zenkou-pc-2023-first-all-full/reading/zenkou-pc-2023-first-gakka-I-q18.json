@@ -1,0 +1,112 @@
+{
+  "question_id": "zenkou-pc-2023-first-gakka-I-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+  },
+  "original": {
+    "prompt": "次のシステムの稼働率Pを求めなさい。答えは小数第3位を四捨五入し，第2位まで求めなさい。\n\n平均故障間隔（MTBF）＝12時間\n平均修理時間（MTTR）＝20分",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "0.97"
+  },
+  "ask": {
+    "text": "問題の条件で求めた値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。システムの稼働率。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のシステムの稼働率ピーを求めなさい。答えは小数第3位を四捨五入し、第2位まで求めなさい。平均故障間隔、エムテラバイトエフ、イコール12時間。平均修理時間、エム・ティー・ティー・アール、イコール20分。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の条件で求めた値を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、0.97です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は平均故障間隔12時間、平均修理時間20分です。12時間は720分です。動いている720分を、修理を加えた740分で割ると約0.97です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/45pc_kekka.pdf#page=47"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.c05"
+      ],
+      "kind": "calc",
+      "title": "システムの稼働率",
+      "rows": [
+        [
+          "時間をそろえる",
+          "12時間 ＝ 720分"
+        ],
+        [
+          "稼働率",
+          "720 ÷ (720 ＋ 20) ≈ 0.97"
+        ]
+      ],
+      "pinned_numbers": [
+        "平均故障間隔12時間",
+        "平均修理時間20分"
+      ],
+      "progressive": true
+    }
+  ]
+}
