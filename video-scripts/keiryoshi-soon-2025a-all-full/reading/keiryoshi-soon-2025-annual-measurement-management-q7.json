@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。どのようなエックスに対しても、確率密度関数エフ、エックス、は非負で1以下、0以下エフ、エックス、以下1、である、という選択肢です。",
+      "say": "正解は2番。確率密度の高さは、1を超えてもかまいません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "確率密度の値は1を超えてもよい。1となるのは全領域の積分であり、密度そのものの上限ではありません。",
+      "say": "確率密度がどこでもゼロ以上1以下とする文です。高さだけは確率ではありません。高さに横の幅を掛けた面積が確率です。全体の面積が1なら、横幅がとても狭い分布では高さが1を超えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、微小区間の確率は密度と幅の積エフ、エックス、ディーエックスで近似できます。",
+      "say": "とても狭い区間に入る確率は、密度に区間の幅を掛けて近似します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、連続変数の期待値はエックスエフ、エックス、の全領域での積分で求めます。",
+      "say": "期待値は、各エックスにその密度を掛け、全範囲で足し合わせる積分で求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、密度を負の無限大からエックスまで積分したものが累積分布関数です。",
+      "say": "左端からエックスまでの密度の面積を累積分布関数と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、非負の密度の積分なので、累積分布関数は単調非減少です。",
+      "say": "上限エックスを右に動かしても、すでに数えた面積は減りません。累積確率は増えるか同じです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "1となるのは全領域の積分であり、密度そのものの上限ではありません。",
+      "say": "確率密度は高さ、区間に入る確率はその部分の面積です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -367,6 +367,27 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "密度と確率",
+      "rows": [
+        [
+          "確率密度",
+          "曲線の高さ。1を超えてもよい"
+        ],
+        [
+          "区間の確率",
+          "曲線の下にある区間の面積"
+        ],
+        [
+          "全範囲の確率",
+          "面積は1"
+        ]
+      ]
     }
   ]
 }

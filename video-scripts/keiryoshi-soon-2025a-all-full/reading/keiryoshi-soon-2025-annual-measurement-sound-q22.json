@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。75デシベルです。",
+      "say": "正解は2番。点ディーの振動加速度レベルは、約75デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "表面波ではエネルギーは距離に反比例。ビー、次いで、ディーでエーの寄与は1割る4、シーは1割る2になり、合計比0点9割る4プラス0点1割る2イコール0点275。",
+      "say": "点ビーではシーだけが70デシベル、両方では80です。10デシベル差なのでシーは全体の10分の1、エーは残りです。ディーはエーから4倍、シーから2倍の距離です。表面波のエネルギーは距離に反比例します。0.9を4で、0.1を2で割って足すと、元の0.275になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エーのビーでのエネルギーは合計の0点9、シーは0点1。ディーまでの距離減衰を別々に計算する。",
+      "say": "72デシベルです。2つとも4分の1とせず、近いシーの寄与は2分の1として残します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、距離比による減衰を考慮すると約74点4デシベルです。",
+      "say": "78デシベルです。点ディーではエーが4分の1に減るので、80より約5.6下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ディーは両振動源からビーより遠く、表面波の距離減衰によって合成振動加速度レベルは約74点4デシベルに下がるため、80デシベルではありません。",
+      "say": "80デシベルです。これは点ビーでの合計で、ディーまでの距離による減少を加えていません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ディーは両振動源から遠いため増加しない。",
+      "say": "82デシベルです。ディーは両方の振動源から遠くなるので、両方の振動が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "80プラス10常用対数0点275ほぼイコール74点4デシベル。",
+      "say": "寄与をエネルギーへ戻して別々に距離で補正し、最後にデシベルへ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "80",
       "error_span": "80",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -344,6 +344,42 @@
       "literal": "≒",
       "meaning": "演算・比較または範囲",
       "reading": "ほぼイコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "2つの表面波が届くレベル",
+      "rows": [
+        [
+          "点Bの寄与",
+          "Cが0.1、Aが0.9"
+        ],
+        [
+          "点Dの距離",
+          "Aから4倍、Cから2倍"
+        ],
+        [
+          "合計の比",
+          "0.9/4 ＋ 0.1/2 ＝ 0.275"
+        ],
+        [
+          "点Dのレベル",
+          "80 ＋ 10 log₁₀(0.275) ≈ 74.4 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "点Bの測定",
+          "Cのみ70 dB、両方80 dB"
+        ],
+        [
+          "区間の長さ",
+          "AB 4 m、BC 4 m、CD 8 m"
+        ]
+      ]
     }
   ]
 }

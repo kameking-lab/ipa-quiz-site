@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エムの二乗ジーの二乗割る、2ケーです。",
+      "say": "正解は2番。失われたエネルギーは、エムの2乗とジーの2乗の積を、2ケーで割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "釣合い伸びエックスイコールエムジー割るケー。散逸量エムジーエックスマイナスケーエックスの二乗割る2イコールエムの二乗ジーの二乗割る、2ケー、となります。",
+      "say": "ばね定数はケー、質量はエムです。自然長から放し、最後は静止します。最後の伸びは、重さエムジーをケーで割った値です。下がった分だけ失った重力のエネルギーから、ばねに残ったエネルギーを引きます。どちらの時点も速さはゼロです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、重力による位置エネルギーの減少の一部は散逸する。",
+      "say": "失った分がゼロとしています。振れが次第に小さくなる間にエネルギーが外へ移ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、重力の仕事の全てが散逸するのではなく半分はばねに蓄えられる。",
+      "say": "エムの2乗とジーの2乗の積をケーで割っています。これは重力のエネルギーの減り全部で、ばねに残る分を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、係数が正しい値の3倍となります。",
+      "say": "正しい量の3倍になる式です。最後の伸びでばねに蓄えた分を、重力による減少量から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自然長から釣合い位置までのエネルギー差はこの値の1割る4です。",
+      "say": "正しい量の4倍になる式です。振れの端の最大伸びを使わず、最後に止まるつり合いの伸びを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "散逸量エムジーエックスマイナスケーエックスの二乗割る2イコールエムの二乗ジーの二乗割る、2ケー、となります。",
+      "say": "重力のエネルギーの減りを、ばねにたまった分と外へ失われた分に分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -354,6 +354,46 @@
       "literal": "−",
       "meaning": "演算・比較または範囲",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "減衰で失ったエネルギー",
+      "rows": [
+        [
+          "最後の伸び",
+          "x ＝ mg/k"
+        ],
+        [
+          "重力の減少",
+          "mgx"
+        ],
+        [
+          "ばねに残る",
+          "½kx²"
+        ],
+        [
+          "散逸",
+          "mgx − ½kx² ＝ m²g²/(2k)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "おもりの質量",
+          "m"
+        ],
+        [
+          "ばね定数",
+          "k"
+        ],
+        [
+          "初めと最後の速さ",
+          "0"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。純音の音圧レベルは、常に騒音レベルよりも大きな値となる、という選択肢です。",
+      "say": "正解は5番。周波数によっては、エー特性をかけた騒音レベルのほうが大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー特性には正の補正となる周波数もあり、純音の音圧レベルが常に大きいとは限らない。",
+      "say": "純音ならいつも補正前の音圧レベルが大きいという文です。エー特性は、人の耳の感じ方を反映して、周波数ごとに増減する補正です。補正がプラスになる周波数もあるので、その場合は騒音レベルが上がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、音圧比に20常用対数をとるので10倍は20デシベル増です。",
+      "say": "音圧が10倍になると20デシベル増えます。音圧の比の対数を20倍します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、騒音レベルはエー特性による重み付け音圧レベルです。",
+      "say": "周波数ごとにエー特性の補正をした音圧レベルを、騒音レベルと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対数レベルは基準値との比を表す。",
+      "say": "音圧レベルは音の聞こえ方そのものではなく、音圧を基準の音圧と比べた値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ホワイトノイズは単位帯域幅あたりのエネルギー一定。2オクターブ下がると帯域幅が1割る4となり6デシベル下がる。",
+      "say": "ホワイトノイズで2キロヘルツの帯域が65デシベルなら、500ヘルツでは59です。帯域の幅が4分の1なので約6デシベル下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エー特性には正の補正となる周波数もあり、純音の音圧レベルが常に大きいとは限らない。",
+      "say": "エー特性は、周波数によって値を下げることも、上げることもあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -279,6 +279,38 @@
       "literal": "/",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "ホワイトノイズの帯域レベル",
+      "rows": [
+        [
+          "周波数と帯域幅",
+          "500 Hzは2000 Hzの1/4"
+        ],
+        [
+          "レベル差",
+          "10 log₁₀(1/4) ≈ −6 dB"
+        ],
+        [
+          "500 Hzのレベル",
+          "65 − 6 ＝ 59 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準の帯域",
+          "2 kHz、65 dB"
+        ],
+        [
+          "比較する帯域",
+          "500 Hz"
+        ]
+      ]
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。72デシベルです。",
+      "say": "正解は3番。点ビーの音圧レベルは、約72デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "距離2倍で線音源70デシベル、点音源67デシベル。10常用対数、かっこ開く、10の七乗プラス10の六乗かけるの七乗、かっこ閉じる、ほぼイコール71点8デシベル。",
+      "say": "点エーでは点音源も線音源も別々に73デシベルです。点ビーは両方の音源から2倍遠くなります。点の音は球に広がるので6デシベル低下し、線の音は円筒に広がるので3デシベル低下します。67と70は、エネルギーの比に戻してから足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、線音源は約3デシベル減、点音源は約6デシベル減で、エネルギー和は約72デシベルとなります。",
+      "say": "68デシベルです。点ビーでは線だけでも約70なので、両方の音を入れるとそれ以上です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、70デシベルは線音源単独の値であり点音源の寄与もある。",
+      "say": "70デシベルです。線音源だけの値で、67デシベルの点音源も加えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、点音源と線音源の距離減衰を各々適用すると約72デシベルとなります。",
+      "say": "74デシベルです。70と67の合成で増える分は約1.8デシベルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、元の位置での合成値約76デシベルをそのまま用いることはできません。",
+      "say": "76デシベルです。73の音が2つある点エーなら約76ですが、点ビーでは距離で下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "10常用対数、かっこ開く、10の七乗プラス10の六乗かけるの七乗、かっこ閉じる、ほぼイコール71点8デシベル。",
+      "say": "点源と線源で距離による減り方が違います。音を重ねるときはデシベルの数を直接足しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -344,6 +344,42 @@
       "literal": "⁷",
       "meaning": "演算または指数",
       "reading": "の七乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "点音源と線音源の合成",
+      "rows": [
+        [
+          "点音源",
+          "73 − 6 ≈ 67 dB"
+        ],
+        [
+          "線音源",
+          "73 − 3 ≈ 70 dB"
+        ],
+        [
+          "合成",
+          "10 log₁₀(10^6.7 ＋ 10^7) ≈ 71.8 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "点A",
+          "各73 dB"
+        ],
+        [
+          "点Bの距離",
+          "点Aの2倍"
+        ],
+        [
+          "音源同士",
+          "相関なし"
+        ]
+      ]
     }
   ]
 }

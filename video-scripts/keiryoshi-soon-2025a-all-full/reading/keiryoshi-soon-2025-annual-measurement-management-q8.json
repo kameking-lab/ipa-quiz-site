@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。正割る正割る誤割る誤です。",
+      "say": "正解は2番。アとイが正しく、ウとエが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア、イは正しい。ウは中心極限定理に反し、エは離散分布を正規分布とするため誤り。",
+      "say": "独立に取り出して平均を作ると、元が正規分布なら平均も正規分布です。幅の限られた一様分布やユー字型分布では、取り出す数が増えると平均は正規分布に近づきます。サイコロ2個の平均は、とびとびの値なので正規分布にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エが誤り。サイコロ2個の平均は離散分布であり、厳密な正規分布にはならない。",
+      "say": "アとイを正、ウを誤、エを正とする組です。サイコロ2個の平均は離散的なのでエも誤りです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウが誤り。図のユー字型分布でも独立標本の平均は標本サイズの増加で正規分布に近づく。",
+      "say": "ア、イ、ウを正、エを誤とする組です。ユー字型でも標本が大きければ平均は正規分布に近づくのでウは誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、正規母集団の標本平均も正規分布であり、アを誤とする点などが合わない。",
+      "say": "アを誤、イとウを正、エを誤とする組です。正規分布からの平均は正規分布で、ユー字型の平均も近づきます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ア、イを誤、ウ、エを正とする全ての判定が合わない。",
+      "say": "アとイを誤、ウとエを正とする組です。正規と一様の説明は正しく、ユー字型とサイコロ2個の結論は誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ウは中心極限定理に反し、エは離散分布を正規分布とするため誤り。",
+      "say": "元の分布と、何個も選んで作る平均の分布を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -346,6 +346,27 @@
       "literal": "U",
       "meaning": "英字の記号または略号",
       "reading": "ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "標本平均の分布",
+      "rows": [
+        [
+          "元が正規分布",
+          "平均も正規分布"
+        ],
+        [
+          "元が一様・U字型",
+          "標本が増えると正規分布に近づく"
+        ],
+        [
+          "サイコロ2個",
+          "平均はとびとびの値"
+        ]
+      ]
     }
   ]
 }

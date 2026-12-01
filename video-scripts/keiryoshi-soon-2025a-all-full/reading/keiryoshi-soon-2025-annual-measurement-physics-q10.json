@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ルート、かっこ開く、5ジーエル、かっこ閉じるです。",
+      "say": "正解は5番。最小の初速度は、5ジーエルの平方根です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "頂上の限界条件ブイ上の二乗イコールジーエルとエネルギー保存ブイ添字零の二乗イコールブイ上の二乗プラス4ジーエルからルート、かっこ開く、5ジーエル、かっこ閉じる。",
+      "say": "糸の長さはエル、重力加速度はジーです。一番上では、ぎりぎりなら糸の張る力はゼロです。重力だけで円を回るので、上での速さの2乗はジーエルです。下から上へ高さ2エルだけ上がるため、初めの速さの2乗にはさらに4ジーエルが要ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、頂上の速さだけでなく高さ2エルまでの位置エネルギーが必要です。",
+      "say": "ジーエルの平方根です。これは一番上で必要な速さで、下から上がる分が入りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この初速では頂上まで届かない。",
+      "say": "2ジーエルの平方根です。高さの差は糸1本分でなく直径の2エルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、頂上で糸がたるまない条件を満たさない。",
+      "say": "3ジーエルの平方根です。上へ行くときに足す速さの2乗は4ジーエルで、合計は5です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、頂上に到達するエネルギーだけでは足りず、頂上でブイの二乗以上ジーエルが必要です。",
+      "say": "ジーエルの平方根の2倍です。上で速さをゼロとするとその値ですが、糸が張った円運動には上でも速さが要ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "頂上の限界条件ブイ上の二乗イコールジーエルとエネルギー保存ブイ添字零の二乗イコールブイ上の二乗プラス4ジーエルからルート、かっこ開く、5ジーエル、かっこ閉じる。",
+      "say": "上で回り続ける速さと、そこまで上がるためのエネルギーを両方数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -357,6 +357,42 @@
       "literal": "≧",
       "meaning": "演算・比較または範囲",
       "reading": "以上"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "糸をたるませない初速度",
+      "rows": [
+        [
+          "頂上で張力0",
+          "v上²/l ＝ g"
+        ],
+        [
+          "最下点から上昇",
+          "高さ2l、位置エネルギー増加2mgl"
+        ],
+        [
+          "最下点の速さ",
+          "v₀² ＝ gl ＋ 4gl ＝ 5gl"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "糸の長さ",
+          "l"
+        ],
+        [
+          "重力加速度",
+          "g"
+        ],
+        [
+          "高さの差",
+          "2l"
+        ]
+      ]
     }
   ]
 }

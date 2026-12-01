@@ -130,7 +130,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。相関係数アールはマイナス1以下アール以下1を満たし、その値がマイナス1に近いほど相関が弱いことを示している、という選択肢です。",
+      "say": "正解は4番。相関係数がマイナス1に近いのは、強い負の相関です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "マイナス1に近いほど強い負の相関を表す。弱い直線相関は0に近い場合です。",
+      "say": "マイナス1に近いほど関係が弱いとする文です。符号は傾きの向きを示します。マイナスなら、一方が増えるともう一方が減ります。直線的な関係の強さは、ゼロからどれほど離れているかで見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、相関係数は直線的な関係の強さの指標となります。",
+      "say": "相関係数は、2つの値がどれほど直線に沿って変わるかを数字にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、非線形関係が強くても、相関係数が0に近い場合がある。",
+      "say": "曲線のような関係は強くても、直線の強さを示す相関係数では見落とすことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、相関係数は共分散を標準偏差の積で割った値です。",
+      "say": "一緒に増減する度合いを表す共分散を、両方の標準偏差の積で割って相関係数を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、散布図を併用すると非線形関係や外れ値を確認できます。",
+      "say": "相関係数だけでなく、2つの値を点で並べる散布図を見れば、曲線の形や飛び離れた点に気づけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "弱い直線相関は0に近い場合です。",
+      "say": "強さは絶対値、上がるか下がるかは符号を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -256,6 +256,27 @@
       "literal": "−",
       "meaning": "演算・比較または範囲",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "相関係数の読み方",
+      "rows": [
+        [
+          "−1に近い",
+          "強い右下がり"
+        ],
+        [
+          "0に近い",
+          "直線的な関係が弱い"
+        ],
+        [
+          "1に近い",
+          "強い右上がり"
+        ]
+      ]
     }
   ]
 }
