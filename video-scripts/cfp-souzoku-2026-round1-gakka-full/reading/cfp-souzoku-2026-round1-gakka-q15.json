@@ -1,0 +1,251 @@
+{
+  "question_id": "cfp-souzoku-2026-round1-gakka-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP06_q.pdf#page=10",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP06_a.pdf"
+  },
+  "original": {
+    "prompt": "（ 設問Ｂ）妻は、千田さんの死亡により、千田さんが勤務していた会社から、以下の退職手当金と弔慰金を受け取った。また、千田さんは１５年前から個人型確定拠出年金に加入しており、妻が死亡一時金を受け取った。これらの金額のうち、相続財産とみなされて退職手当金等として妻の相続税の課税価格に算入される金額（退職手当金等の非課税金額控除後の金額）として、正しいものはどれか。なお、千田さんの死亡時の賞与以外の普通給与は月額８００千円であり、千田さんの死亡は業務上の死亡ではない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": " ５,２００千円"
+      },
+      {
+        "label_official": "2",
+        "text": " ８,０００千円"
+      },
+      {
+        "label_official": "3",
+        "text": " ８,２００千円"
+      },
+      {
+        "label_official": "4",
+        "text": "１３,２００千円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。相続税の課税財産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問B、妻は、千田さんの死亡により、千田さんが勤務していた会社から、以下の退職手当金と弔慰金を受け取った。また、千田さんは15年前から個人型確定拠出年金に加入しており、妻が死亡一時金を受け取った。これらの金額のうち、相続財産とみなされて退職手当金等として妻の相続税の課税価格に算入される金額、退職手当金等の非課税金額控除後の金額、として、正しいものはどれか。なお、千田さんの死亡時の賞与以外の普通給与は月額800千円であり、千田さんの死亡は業務上の死亡ではない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5200千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8000千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8200千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13200千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。3番は、8200千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「8200千円」です。業務外の死亡なので、弔慰金5000千円のうち普通給与6か月分の800かける6イコール4800千円を超える200千円を退職手当金等に加えます。個人型確定拠出年金の死亡一時金3000千円も対象です。合計30000足す200足す3000イコール33200千円から、法定相続人5人分の非課税額25000千円を引き、8200千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q15.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「5200千円」です。この値は過小です。業務外の死亡なので、弔慰金5000千円のうち普通給与6か月分の800かける6イコール4800千円を超える200千円を退職手当金等に加えます。設例に従う計算結果は8200千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q15.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「8000千円」です。この値は過小です。業務外の死亡なので、弔慰金5000千円のうち普通給与6か月分の800かける6イコール4800千円を超える200千円を退職手当金等に加えます。設例に従う計算結果は8200千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q15.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「13200千円」です。この値は過大です。業務外の死亡なので、弔慰金5000千円のうち普通給与6か月分の800かける6イコール4800千円を超える200千円を退職手当金等に加えます。設例に従う計算結果は8200千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q15.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "業務外の死亡なので、弔慰金5000千円のうち普通給与6か月分の800かける6イコール4800千円を超える200千円を退職手当金等に加えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "５,２００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "８,０００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "８,２００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１３,２００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.c12"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-souzoku/2026-01/case4-p9.webp",
+    "https://www.kakomon-ai.jp/questions/cfp-souzoku/2026-01/q15-material-p10.webp"
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "相続税の課税財産の計算",
+      "pinned_numbers": [
+        "5,000千円",
+        "6か月",
+        "4,800千円",
+        "200千円",
+        "3,000千円",
+        "33,200千円",
+        "5人",
+        "25,000千円"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "業務外の死亡なので、弔慰金5,000千円のうち普通給与6か月分の800×6=4,800千円を超える200千円を退職手当金等に加えます"
+        ],
+        [
+          "手順2",
+          "個人型確定拠出年金の死亡一時金3,000千円も対象です"
+        ],
+        [
+          "手順3",
+          "合計30,000+200+3,000=33,200千円から、法定相続人5人分の非課税額25,000千円を引き、8,200千円となります"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q15.c09"
+    }
+  ]
+}

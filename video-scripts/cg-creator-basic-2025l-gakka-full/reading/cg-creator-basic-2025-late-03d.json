@@ -1,0 +1,232 @@
+{
+  "question_id": "cg-creator-basic-2025-late-03d",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/bas_cc_25b.pdf#page=15",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an01-bas_cc_25b.pdf"
+  },
+  "original": {
+    "prompt": "ノーマルマッピングに関する説明として，適切でないものはどれか．",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ハイポリゴンとローポリゴンの形状の差を用いてノーマルマップ用テクスチャとして適用することで，ローポリゴンであってもハイポリゴンの詳細な凹凸をもつように見せることができる．"
+      },
+      {
+        "label_official": "イ",
+        "text": "ジオメトリの形状が変形し，リアルな凹凸が表現される．"
+      },
+      {
+        "label_official": "ウ",
+        "text": "マッピング画像の各ピクセルIR,  G,  BMの3つの値の代わりに，法線ベクトルIx,  y,  zMの値を格納したものを使用する．"
+      },
+      {
+        "label_official": "エ",
+        "text": "ジオメトリの形状にはない凹凸が明暗で描写されるが，カメラから見た場合の輪郭部分の形状は変化しない．"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問12。ノーマルマッピング。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノーマルマッピングに関する説明として、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ハイポリゴンとローポリゴンの形状の差を用いてノーマルマップ用テクスチャとして適用することで、ローポリゴンであってもハイポリゴンの詳細な凹凸をもつように見せることができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ジオメトリの形状が変形し、リアルな凹凸が表現される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。マッピング画像の各ピクセルIR,、ジー,、ビーエムの3つの値の代わりに、法線ベクトルIx,、y,、zMの値を格納したものを使用する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ジオメトリの形状にはない凹凸が明暗で描写されるが、カメラから見た場合の輪郭部分の形状は変化しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。イは、ジオメトリの形状が変形し、リアルな凹凸が表現される。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの要点は、「ジオメトリの形状が変形し、リアルな凹凸が表現される」です。法線マップは照明計算用の法線を変えるので、ジオメトリ自体を変形させるという説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q12.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの要点は、「ローポリゴンであってもハイポリゴンの詳細な凹凸をもつように見せることができる」です。ハイポリゴンの法線情報をローポリゴンに焼き付けると、少ない面数で見かけの細部を表現できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q12.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの要点は、「法線ベクトルIx,、y,、zMの値を格納したものを使用する」です。テクスチャの3チャネルは、通常、法線のx・y・z成分を符号化した値として使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q12.c12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの要点は、「ジオメトリの形状にはない凹凸が明暗で描写されるが、カメラから見た場合の輪郭部分の形状は変化しない」です。表面の陰影は変化しますが、ポリゴンを変形しないのでシルエットは変わりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q12.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "法線マップは照明計算用の法線を変えるので、ジオメトリ自体を変形させるという説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ローポリゴンであってもハイポリゴンの詳細な凹凸をもつように見せることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.c10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ジオメトリの形状が変形し，リアルな凹凸が表現される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.c09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "法線ベクトルIx,  y,  zMの値を格納したものを使用する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.c11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ジオメトリの形状にはない凹凸が明暗で描写されるが，カメラから見た場合の輪郭部分の形状は変化しない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.c09",
+      "kind": "compare",
+      "title": "ノーマルマッピング",
+      "rows": [
+        [
+          "選択肢 イ",
+          "ジオメトリの形状が変形し,リアルな凹凸が表現される"
+        ],
+        [
+          "判断の根拠",
+          "法線マップは照明計算用の法線を変えるので、ジオメトリ自体を変形させるという説明は誤りです"
+        ]
+      ]
+    }
+  ]
+}

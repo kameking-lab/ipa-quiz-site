@@ -1,0 +1,296 @@
+{
+  "question_id": "cg-creator-expert-2025-late-03b",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/exp_cc_25b.pdf#page=14",
+    "answer_url": "https://www.cgarts.or.jp/static/past_download/past_download_files/pdf/2025/b/an01-exp_cc_25b.pdf"
+  },
+  "original": {
+    "prompt": "図４は，平たい円筒形のオブジェクトで構成したシーンのワイヤフレーム画像である．図５の画像をマテリアルの1要素にテクスチャとして使用し，凹凸を表現した結果をリアルタイム CGで表示したものが図６である．図７は，同じシーンを別の視点から見たワイヤフレーム画像とレンダリング画像の組み合わせである．ここで用いられている凹凸を表現する手法の説明として，適切なものはどれか．",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "シーン内の光源から凹凸の情報を計算し，深度をZバッファに書き込み，その情報を使用して凹凸を表現している．"
+      },
+      {
+        "label_official": "イ",
+        "text": "物体表面の色を画像によって指定し，拡散反射光成分の色を変化させ，光沢と凹凸があるように見せている．"
+      },
+      {
+        "label_official": "ウ",
+        "text": "画像の画素値によってモデルの表面や輪郭を変化させて細部の凹凸をつくり出している．"
+      },
+      {
+        "label_official": "エ",
+        "text": "画像の画素の明度によって法線ベクトルを変化させ，明るい部分を押し出したような見かけを擬似的に表現している．"
+      },
+      {
+        "label_official": "オ",
+        "text": "法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している．"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "手法について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。ノーマルマップの仕組み。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図4は、平たい円筒形のオブジェクトで構成したシーンのワイヤフレーム画像である。図5の画像をマテリアルの1要素にテクスチャとして使用し、凹凸を表現した結果をリアルタイム シージーで表示したものが図6である。図7は、同じシーンを別の視点から見たワイヤフレーム画像とレンダリング画像の組み合わせである。ここで用いられている凹凸を表現する手法の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図4は、平たい円筒形のオブジェクトで構成したシーンのワイヤフレーム画像である。図5の画像をマテリアル。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。シーン内の光源から凹凸の情報を計算し、深度をZバッファに書き込み、その情報を使用して凹凸を表現している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。物体表面の色を画像によって指定し、拡散反射光成分の色を変化させ、光沢と凹凸があるように見せている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。画像の画素値によってモデルの表面や輪郭を変化させて細部の凹凸をつくり出している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.c08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。画像の画素の明度によって法線ベクトルを変化させ、明るい部分を押し出したような見かけを擬似的に表現している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.c09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q10.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手法について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c11",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解は、オ。オは、法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q10.c12",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オの要点は、「法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している」です。レンダリングは、形や照明などのデータから、見える画像を作る処理です。アールジービーに法線の三成分を記録し、その方向を使う照明計算で、ポリゴンを変えず表面に凹凸を見せられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "q10.c13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの要点は、「シーン内の光源から凹凸の情報を計算し、深度をZバッファに書き込み、その情報を使用して凹凸を表現している」です。ゼットバッファは可視面を選ぶ深度の記憶領域で、図5の色から見かけの法線をもとめる手法とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.c14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの要点は、「物体表面の色を画像によって指定し、拡散反射光成分の色を変化させ、光沢と凹凸があるように見せている」です。図5のカラフルな値を拡散色に使うと、その色が表面に出てしまいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.c15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの要点は、「画像の画素値によってモデルの表面や輪郭を変化させて細部の凹凸をつくり出している」です。ジオメトリを変えるディスプレイスメントなら、別の角度で見ても実際の輪郭に凹凸が出ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.c16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの要点は、「画像の画素の明度によって法線ベクトルを変化させ、明るい部分を押し出したような見かけを擬似的に表現している」です。画素の明度を高さとして使うのはバンプマッピングで、図5は色成分ごとに方向を持つ画像です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q10.c17",
+      "role": "summary",
+      "source_ref": null,
+      "say": "アールジービーに法線の三成分を記録し、その方向を使う照明計算で、ポリゴンを変えず表面に凹凸を見せられます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "シーン内の光源から凹凸の情報を計算し，深度をZバッファに書き込み，その情報を使用して凹凸を表現している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.c13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "物体表面の色を画像によって指定し，拡散反射光成分の色を変化させ，光沢と凹凸があるように見せている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q10.c14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "画像の画素値によってモデルの表面や輪郭を変化させて細部の凹凸をつくり出している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.c15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "画像の画素の明度によって法線ベクトルを変化させ，明るい部分を押し出したような見かけを擬似的に表現している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.c16"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.c12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図４は，平たい円筒形のオブジェクトで構成したシーンのワイヤフレーム画像である．図５の画像をマテリアル。"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/cg-creator-expert/2025-late/03b-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q10.c12",
+      "kind": "compare",
+      "title": "ノーマルマップの仕組み",
+      "rows": [
+        [
+          "選択肢 オ",
+          "法線ベクトルの成分を画像のRGB値に対応させて凹凸のある見かけをつくり出している"
+        ],
+        [
+          "判断の根拠",
+          "ポリゴンを変えず表面に凹凸を見せられます"
+        ]
+      ]
+    }
+  ]
+}
