@@ -1,0 +1,225 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "小立方体8個が連結されて出来た大立方体がある。この大立方体の三つの面にだけ、図Ⅰのように、小立方体の一つの面に対して一つの数字が書かれている。また、この大立方体は、小立方体4個を1 組として上下左右の方向に回転できるようになっており、例えば、上の段を右に90°回すと図Ⅱのようになり、正面から見て右側を下に90°回すと図Ⅲのようになる。いま、図Ⅰの大立方体を次の⑴、⑵、⑶の順序で回転させたとき、回転後、大立方体の正面に書かれている数字の和はいくらか。\n⑴ 下の段を左に90°回す。\n⑵ 正面から見て左側を上に90°回す。\n⑶ 下の段を右に90°回す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "5"
+      },
+      {
+        "label_official": "4",
+        "text": "7"
+      },
+      {
+        "label_official": "5",
+        "text": "9"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "指定の三つの回転の後、正面にある数字の和はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。立方体の層回転。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小立方体8個が連結されて出来た大立方体がある。この大立方体の三つの面にだけ、図1のように、小立方体の一つの面に対して一つの数字が書かれている。また、この大立方体は、小立方体4個を1組として上下左右の方向に回転できるようになっており、例えば、上の段を右に90度回すと図2のようになり、正面から見て右側を下に90度回すと図3のようになる。いま、図1の大立方体を次の手順1。手順2。手順3。の順序で回転させたとき、回転後、大立方体の正面に書かれている数字の和はいくらか。手順1。下の段を左に90度回す。手順2。正面から見て左側を上に90度回す。手順3。下の段を右に90度回す。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "大立方体は、どの面も2行2列です。最初の正面は、上の行が左から1、2、下の行が4、3です。上面は、奥の行が左から1、2、手前の行が4、3です。左面は、上の行が奥から1、2、下の行が4、3です。ほかの面には数字がありません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の三つの回転の後、正面にある数字の和はいくらですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。7です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "下の段を左に回し、左側を上に回してから、下の段を右に戻します。正面の上の行は、左が無地、右が2になります。下の行は、左が1、右が4です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "無地を除いて2、1、4を足すと7です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": "9",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "度"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

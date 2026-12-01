@@ -1,0 +1,257 @@
+{
+  "question_id": "keimukan-2025-annual-kiso-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016396.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000016396.pdf#page=29"
+  },
+  "original": {
+    "prompt": "右の計算式は四桁の数字の合計を計算した結果を示している。また、A～Dはそれぞれ異なる数字であり、0、1、2、3のいずれかの数字を表している。このとき、A−B×C＋Dの値はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−5"
+      },
+      {
+        "label_official": "2",
+        "text": "−1"
+      },
+      {
+        "label_official": "3",
+        "text": "1"
+      },
+      {
+        "label_official": "4",
+        "text": "3"
+      },
+      {
+        "label_official": "5",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "エーから、ビーとシーの積を引き、ディーを足した値はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。虫食い算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読み上げる計算式は四桁の数字の合計を計算した結果を示している。また、エーからディーはそれぞれ異なる数字であり、0、1、2、3のいずれかの数字を表している。このとき、エーから、ビーとシーの積を引き、ディーを足した式の値はいくらか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "筆算です。ビーシーエーディー、ビーエービーシー、ビーエーディーシー、ディーディーエーシー、エービーディーシーの五つを足すと、ディーディーシーシーディーになります。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナス1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーから、ビーとシーの積を引き、ディーを足した値はいくらですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。4です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "一の位から4シーが10の倍数となりシーは、0です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "残る数字を筆算の繰上がりと照合するとエーは、3、ビーは、2、ディーは、1となり、式の値は4です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−5",
+      "error_span": "−5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−1",
+      "error_span": "−1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "～",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "＝",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "は、"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
