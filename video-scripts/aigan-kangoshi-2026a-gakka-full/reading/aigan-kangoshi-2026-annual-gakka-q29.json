@@ -137,7 +137,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ワクチン接種です。",
+      "say": "正解は4番。設問で愛玩動物看護師が実施できないのはワクチン接種です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -149,7 +149,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ワクチンの投与は、獣医師が実施する必要のある行為です。",
+      "say": "4番はワクチン接種でした。接種は、病気を予防するためにワクチンを投与することです。ワクチン接種は、愛玩動物看護師が行える診療の補助の範囲には含まれません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。獣医師の指示の下で行う診療の補助に含まれる。",
+      "say": "1番は採血でした。血液を採取する行為で、獣医師の指示の下で行う診療の補助に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。動物看護のために実施できます。",
+      "say": "2番は動物の保定でした。保定は、診察を安全に行えるよう動物の姿勢を支えることです。動物看護の仕事に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -184,7 +184,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。診療の補助などとして実施できます。",
+      "say": "3番は尿検査でした。尿を調べることは診療の補助などとして行えます。その結果から病名を決める診断とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -196,7 +196,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。適正な飼養を助ける指導、助言に含まれる。",
+      "say": "5番は適正飼養指導でした。動物を適切に飼うための世話や環境について、飼い主に助言する仕事です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q29-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "採血などが診療の補助に含まれることと、すべての注射が認められることは別です。",
+      "say": "診療を助ける業務と、獣医師が行うワクチン接種を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "動物の保定",
       "error_span": "動物の保定",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "aigan-kangoshi-2026-annual-gakka-q29-12"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "尿検査",
       "error_span": "尿検査",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "aigan-kangoshi-2026-annual-gakka-q29-13"
     },
     {
@@ -262,6 +262,37 @@
     {
       "claim": "ワクチンの投与は、獣医師が実施する必要のある行為です。採血などが診療の補助に含まれることと、すべての注射が認められることは別です。",
       "source": "https://www.maff.go.jp/j/syouan/tikusui/doubutsu_kango/qanda.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "aigan-kangoshi-2026-annual-gakka-q29-10",
+        "aigan-kangoshi-2026-annual-gakka-q29-11",
+        "aigan-kangoshi-2026-annual-gakka-q29-12",
+        "aigan-kangoshi-2026-annual-gakka-q29-13"
+      ],
+      "kind": "compare",
+      "title": "愛玩動物看護師の仕事",
+      "rows": [
+        [
+          "採血",
+          "獣医師の指示の下で行う診療の補助"
+        ],
+        [
+          "保定",
+          "動物の姿勢を支える"
+        ],
+        [
+          "尿検査",
+          "尿を調べる。診断とは別"
+        ],
+        [
+          "ワクチン接種",
+          "獣医師が行う"
+        ]
+      ],
+      "caption": "行える補助と獣医師の行為を区別"
     }
   ]
 }

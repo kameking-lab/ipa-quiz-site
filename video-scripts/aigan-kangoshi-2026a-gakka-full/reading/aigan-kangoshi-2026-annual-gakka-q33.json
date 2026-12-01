@@ -136,7 +136,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。心電図心調律です。",
+      "say": "正解は1番。心電図で心調律を評価する組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "心電図は心臓の電気活動を記録し、心拍数や心調律の評価に用います。",
+      "say": "1番は心電図と心調律でした。心電図は、心臓を動かす電気信号を記録するものです。心調律は心臓が打つリズムです。信号が規則正しく出ているかを心電図で見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。酸素飽和度は酸素化の指標で、筋弛緩ではありません。",
+      "say": "2番は経皮的動脈血酸素飽和度と筋弛緩でした。この測定で分かるのは、血液中で酸素を運ぶ成分のうち、酸素が付いている割合です。筋肉がゆるんだかは調べられません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。呼気終末二酸化炭素は主に換気の評価に使う。",
+      "say": "3番は呼気終末二酸化炭素分圧とヘモグロビンの酸素化でした。息を吐き終わるときの二酸化炭素を測るので、空気を出し入れする換気を評価します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。毛細血管再充満時間は末梢循環の指標です。",
+      "say": "4番は毛細血管再充満時間と痛みでした。毛細血管の色が押した後に戻るまでの時間で、末端の血流を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。体温は温度調節状態をみる項目です。",
+      "say": "5番は体温と血液循環でした。体温を測ると、体が冷えすぎたり熱くなりすぎたりしていないかが分かります。血液の流れを直接測るものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "aigan-kangoshi-2026-annual-gakka-q33-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "各モニターが直接測っている対象を対応させることが重要です。",
+      "say": "麻酔中に測る値は、それぞれ心臓のリズム、酸素、換気、血流、体温のどれを表すかで整理できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "経皮的動脈血酸素飽和度 　 筋弛緩",
       "error_span": "経皮的動脈血酸素飽和度 　 筋弛緩",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "aigan-kangoshi-2026-annual-gakka-q33-11"
     },
     {
@@ -253,8 +253,39 @@
       "verdict": "incorrect",
       "judgement_span": "体温 　 血液循環",
       "error_span": "体温 　 血液循環",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "aigan-kangoshi-2026-annual-gakka-q33-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "aigan-kangoshi-2026-annual-gakka-q33-10",
+        "aigan-kangoshi-2026-annual-gakka-q33-11",
+        "aigan-kangoshi-2026-annual-gakka-q33-12",
+        "aigan-kangoshi-2026-annual-gakka-q33-13"
+      ],
+      "kind": "table",
+      "title": "麻酔中の測定と評価対象",
+      "rows": [
+        [
+          "心電図",
+          "心臓が打つリズム"
+        ],
+        [
+          "経皮的動脈血酸素飽和度",
+          "ヘモグロビンに酸素が付く割合"
+        ],
+        [
+          "呼気終末二酸化炭素分圧",
+          "換気の指標"
+        ],
+        [
+          "毛細血管再充満時間",
+          "末端の血流の指標"
+        ]
+      ],
+      "caption": "測った量が何を表すかを対応させる"
     }
   ]
 }
