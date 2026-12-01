@@ -1,0 +1,340 @@
+{
+  "question_id": "kisho-66-senmon-q01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "paper_member": "gakka(senmon_mondai).pdf",
+    "paper_page": 2,
+    "answer_member": "cwfe_66_a(gakkajitsugi_kaitourei).pdf",
+    "question_path": "data/questions/kisho/study-data.json"
+  },
+  "original": {
+    "prompt": "気象庁で作成している推計気象分布について述べた次の文(a)~(c)の下線部の正誤の組み合わせとして正しいものを、下記の①〜⑤の中から1つ選べ。(a)推計気象分布では、天気、気温、日照時間の分布が約1km四方の細かさで提供され、10分ごとに更新される。(b)天気の推計気象分布では、レーダー観測の非降水エコーや雨量計の異常値が現れた場合には品質管理によって補正されるため、「雨」や「雪」として表示されることはない。(c)気温の推計気象分布は、アメダスの観測値に加え、メッシュ平年値などを使用し、標高による気温の違いも考慮して推計されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a)正／(b)正／(c)誤"
+      },
+      {
+        "label_official": "2",
+        "text": "(a)正／(b)誤／(c)正"
+      },
+      {
+        "label_official": "3",
+        "text": "(a)誤／(b)正／(c)正"
+      },
+      {
+        "label_official": "4",
+        "text": "(a)誤／(b)正／(c)誤"
+      },
+      {
+        "label_official": "5",
+        "text": "(a)誤／(b)誤／(c)正"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "推計気象分布について、判定箇所の正誤の組み合わせとして正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。推計気象分布。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "気象庁で作成している推計気象分布について述べた次の文エー、からシー、の判定箇所の正誤の組み合わせとして正しいものを、下記の1番から5番の中から1つ選べ。記述エー、推計気象分布では、天気、気温、日照時間の分布が、ここから判定箇所です。約1キロメートル四方の細かさで提供され、10分ごとに更新される。ここまでです。記述ビー、天気の推計気象分布では、レーダー観測の非降水エコーや雨量計の異常値が現れた場合には、ここから判定箇所です。品質管理によって補正されるため、雨や雪として表示されることはない。ここまでです。記述シー、気温の推計気象分布は、アメダスの観測値に加え、ここから判定箇所です。メッシュ平年値などを使用し、標高による気温の違いも考慮して推計されている。ここまでです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エーは正しい、記述ビーは正しい、記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述エーは正しい、記述ビーは誤り、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述エーは誤り、記述ビーは正しい、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述エーは誤り、記述ビーは正しい、記述シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述エーは誤り、記述ビーは誤り、記述シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "推計気象分布について、判定箇所の正誤の組み合わせとして正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。記述エーは誤り、記述ビーは誤り、記述シーは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "記述エー、推計気象分布は約1キロメートル四方だが更新は10分ごとではない。記述ビー、観測エラー等を完全に除去できるわけではなく、誤表示の可能性がある。記述シー、アメダスとメッシュ平年値等から標高差を考慮して気温を推計する。よって5。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不正解。エー、を正とするが、推計気象分布は約1キロメートル四方だが更新は10分ごとではない。ビー、を正とするが、観測エラー等を完全に除去できるわけではなく、誤表示の可能性がある。シー、を誤とするが、アメダスとメッシュ平年値等から標高差を考慮して気温を推計する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。不正解。エー、を正とするが、推計気象分布は約1キロメートル四方だが更新は10分ごとではない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。不正解。ビー、を正とするが、観測エラー等を完全に除去できるわけではなく、誤表示の可能性がある。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。不正解。ビー、を正とするが、観測エラー等を完全に除去できるわけではなく、誤表示の可能性がある。シー、を誤とするが、アメダスとメッシュ平年値等から標高差を考慮して気温を推計する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "記述エー、推計気象分布は約1キロメートル四方だが更新は10分ごとではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a)正／(b)正／(c)誤",
+      "error_span": "(a)正／(b)正／(c)誤",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(a)正／(b)誤／(c)正",
+      "error_span": "(a)正／(b)誤／(c)正",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(a)誤／(b)正／(c)正",
+      "error_span": "(a)誤／(b)正／(c)正",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(a)誤／(b)正／(c)誤",
+      "error_span": "(a)誤／(b)正／(c)誤",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "(a)誤／(b)誤／(c)正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a)",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述エー、"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ビー、"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述シー、"
+    },
+    {
+      "literal": "km",
+      "meaning": "測定単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "記述・対象のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "記述・対象のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "(a) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述エー、"
+    },
+    {
+      "literal": "(b) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ビー、"
+    },
+    {
+      "literal": "(c) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述シー、"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ビー、"
+    }
+  ]
+}

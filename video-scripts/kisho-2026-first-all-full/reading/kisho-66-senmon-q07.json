@@ -1,0 +1,373 @@
+{
+  "question_id": "kisho-66-senmon-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "paper_member": "gakka(senmon_mondai).pdf",
+    "paper_page": 5,
+    "answer_member": "cwfe_66_a(gakkajitsugi_kaitourei).pdf",
+    "question_path": "data/questions/kisho/study-data.json"
+  },
+  "original": {
+    "prompt": "図は、10月のある日の正午（日本時間）の気象衛星画像（可視、赤外、水蒸気）である。これらの画像に見られる現象や雲域について述べた次の文(a)〜(d)の正誤について、下記の①〜⑤の中から正しいものを1つ選べ。\n\n(a) 破線で囲まれた領域Aの筋状の雲域は、下層の寒気の吹き出しによる対流雲であると推定される。\n(b) 破線で囲まれた領域Bの雲域は、南側は雲頂高度が低く下層雲が多いが、北側に向かうにつれて雲頂高度が増し、中上層に広がっている。\n(c) 前線性の雲の帯が、華中から東シナ海、西日本、東日本、さらには日本の東海上へと東西にのびている。この雲の帯に対応する日本付近における地上前線の位置は図中の破線C付近と推定される。\n(d) 破線で囲まれた領域Dの水蒸気画像の暗域は、背の高い高気圧に伴う沈降によるものと推定される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(a)のみ誤り"
+      },
+      {
+        "label_official": "2",
+        "text": "(b)のみ誤り"
+      },
+      {
+        "label_official": "3",
+        "text": "(c)のみ誤り"
+      },
+      {
+        "label_official": "4",
+        "text": "(d)のみ誤り"
+      },
+      {
+        "label_official": "5",
+        "text": "すべて正しい"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "衛星画像の現象と雲域について、記述の正誤が正しい選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。衛星画像の雲域。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、10月のある日の正午、日本時間、の気象衛星画像、可視、赤外、水蒸気、である。これらの画像に見られる現象や雲域について述べた次の文エー、からディー、の正誤について、下記の1番から5番の中から正しいものを1つ選べ。記述エー、破線で囲まれた領域エーの筋状の雲域は、下層の寒気の吹き出しによる対流雲であると推定される。記述ビー、破線で囲まれた領域ビーの雲域は、南側は雲頂高度が低く下層雲が多いが、北側に向かうにつれて雲頂高度が増し、中上層に広がっている。記述シー、前線性の雲の帯が、華中から東シナ海、西日本、東日本、さらには日本の東海上へと東西にのびている。この雲の帯に対応する日本付近における地上前線の位置は図中の破線シー付近と推定される。記述ディー、破線で囲まれた領域ディーの水蒸気画像の暗域は、背の高い高気圧に伴う沈降によるものと推定される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "同時刻の可視、赤外、水蒸気の衛星画像を比べます。領域エーは日本北部付近の筋状の雲、ビーはアジア大陸の東岸寄りの雲域、シーは日本付近を東西に伸びる破線です。領域ディーは日本の南東海上で、水蒸気画像では暗く見えます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エーのみ誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述ビーのみ誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述シーのみ誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述ディーのみ誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、記述はすべて正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "衛星画像の現象と雲域について、記述の正誤が正しい選択肢を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。記述シーのみ誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "地上前線は、前線に伴う雲帯の中心線そのものに一致するとは限りません。この図では、寒気と暖気の境界は雲の帯の南側寄りです。破線シーの位置に地上前線を置く記述シーが誤りです。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。不正解。エー、の筋状雲は下層寒気吹き出しに対応する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。不正解。ビー、の雲頂高度の南北変化は赤外画像と整合する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。不正解。ディー、の水蒸気暗域は沈降域として読める。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。不正解。シー、に位置の誤認があるためすべて正しいとはいえない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "地上前線を判定するときは、雲帯の位置と、暖気と寒気の境界を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(a)のみ誤り",
+      "error_span": "(a)のみ誤り",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(b)のみ誤り",
+      "error_span": "(b)のみ誤り",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(c)のみ誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(d)のみ誤り",
+      "error_span": "(d)のみ誤り",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "すべて正しい",
+      "error_span": "すべて正しい",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(a) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述エー、"
+    },
+    {
+      "literal": "(b) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ビー、"
+    },
+    {
+      "literal": "(c) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述シー、"
+    },
+    {
+      "literal": "(d) ",
+      "meaning": "原典の記述ラベル",
+      "reading": "記述ディー、"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "(a)",
+      "meaning": "記述・対象のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "(d)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "(b)",
+      "meaning": "記述・対象のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "(c)",
+      "meaning": "記述・対象のラベル",
+      "reading": "シー、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

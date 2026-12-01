@@ -1,0 +1,326 @@
+{
+  "question_id": "kisho-66-ippan-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_66_z_correction1.zip",
+    "paper_member": "gakka(ippan_mondai).pdf",
+    "paper_page": 5,
+    "answer_member": "cwfe_66_a(gakkajitsugi_kaitourei).pdf",
+    "question_path": "data/questions/kisho/study-data.json"
+  },
+  "original": {
+    "prompt": "図に●で示す北緯60°の地点A、北緯30°の地点B、赤道上の地点Cの各点から水平面上の東西南北に50 km離れた4点で、矢印で示す水平風の風ベクトルが観測された。地点A、B、Cにおける絶対渦度の鉛直成分をそれぞれΩA、ΩB、ΩCとしたときの大小関係を表す式として正しいものを、下記の①〜⑤の中から1つ選べ。ただし、図の（ ）内の数値は、東向きを正とする風の東西成分[m s⁻¹]、北向きを正とする風の南北成分[m s⁻¹]であり、地点A、B、Cにおける相対渦度の鉛直成分は周囲4点の水平風から近似計算できるものとする。また、北緯90°にある空気塊の地球の自転による惑星渦度の鉛直成分は14.6×10⁻⁵ s⁻¹とし、sin90°=1、sin60°=0.87、sin30°=0.5、sin0°=0とする。",
+    "conditions": [
+      "図のベクトル成分（東・西・北・南の順）：A=(10,25),(−10,15),(15,10),(10,10)、B=(10,15),(−10,10),(20,10),(15,−10)、C=(0,10),(0,5),(−10,−5),(−5,0)。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ΩC < ΩB < ΩA"
+      },
+      {
+        "label_official": "2",
+        "text": "ΩB < ΩC < ΩA"
+      },
+      {
+        "label_official": "3",
+        "text": "ΩA < ΩC < ΩB"
+      },
+      {
+        "label_official": "4",
+        "text": "ΩB < ΩA < ΩC"
+      },
+      {
+        "label_official": "5",
+        "text": "ΩA < ΩB < ΩC"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "3地点の絶対渦度の鉛直成分の大小関係として正しい式を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。水平風と絶対渦度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に黒丸で示す北緯60度の地点エー、北緯30度の地点ビー、赤道上の地点シーの各点から水平面上の東西南北に50キロメートル離れた4点で、矢印で示す水平風の風ベクトルが観測された。地点エー、ビー、シーにおける絶対渦度の鉛直成分をそれぞれオメガ、添字エー、オメガ、添字ビー、オメガ、添字シーとしたときの大小関係を表す式として正しいものを、下記の1番から5番の中から1つ選べ。ただし、図の、内の数値は、東向きを正とする風の東西成分、単位はメートル毎秒、北向きを正とする風の南北成分、単位はメートル毎秒、であり、地点エー、ビー、シーにおける相対渦度の鉛直成分は周囲4点の水平風から近似計算できるものとする。また、北緯90度にある空気塊の地球の自転による惑星渦度の鉛直成分は14.6かける10のマイナス5乗毎秒とし、サイン90度イコール1、サイン60度イコール0.87、サイン30度イコール0.5、サイン0度イコール0とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "数値はすべてメートル毎秒です。エー地点。東は10と25、西はマイナス10と15、北は15と10、南は10と10。ビー地点。東は10と15、西はマイナス10と10、北は20と10、南は15とマイナス10。シー地点。東は0と10、西は0と5、北はマイナス10とマイナス5、南はマイナス5と0。例えばマイナス10と15なら、西向き10、北向き15です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "3地点それぞれの東、西、北、南の4点に風の矢印があります。各点は中心から50キロメートルで、数値は東向き成分、北向き成分の組です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、オメガ、添字シーは、添字ビーより小さく、添字ビーは添字エーより小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、オメガ、添字ビーは、添字シーより小さく、添字シーは添字エーより小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、オメガ、添字エーは、添字シーより小さく、添字シーは添字ビーより小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、オメガ、添字ビーは、添字エーより小さく、添字エーは添字シーより小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、オメガ、添字エーは、添字ビーより小さく、添字ビーは添字シーより小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3地点の絶対渦度の鉛直成分の大小関係として正しい式を一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。オメガ、添字ビーは、添字シーより小さく、添字シーは添字エーより小さい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "相対渦度は、北向き成分の東西方向の変化率から、東向き成分の南北方向の変化率を引きます。各点の間は10万メートルです。分子の差は、エーで10引く5、ビーで5引く5、シーで5からマイナス5を引いた値です。したがって、相対渦度は毎秒10のマイナス5乗を単位として、エーが5、ビーが0、シーが10です。惑星渦度は14.6に各緯度のサインを掛けて、約12.7、7.3、0です。足し合わせると約17.7、7.3、10です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "小さい順にビー、シー、エーです。緯度による惑星渦度も忘れずに足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ΩC < ΩB < ΩA",
+      "error_span": "ΩC < ΩB < ΩA",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ΩB < ΩC < ΩA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ΩA < ΩC < ΩB",
+      "error_span": "ΩA < ΩC < ΩB",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ΩB < ΩA < ΩC",
+      "error_span": "ΩB < ΩA < ΩC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ΩA < ΩB < ΩC",
+      "error_span": "ΩA < ΩB < ΩC",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "sin",
+      "meaning": "略語・用語の読み",
+      "reading": "サイン"
+    },
+    {
+      "literal": "°",
+      "meaning": "測定単位",
+      "reading": "度"
+    },
+    {
+      "literal": "km",
+      "meaning": "測定単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "番号",
+      "reading": "5番"
+    },
+    {
+      "literal": "⁻⁵",
+      "meaning": "指数",
+      "reading": "のマイナス5乗"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語・変数・ラベルの読み",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
