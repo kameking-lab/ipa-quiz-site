@@ -30,8 +30,8 @@
     "answer_official_label": "3"
   },
   "ask": {
-    "text": "宅地建物取引業法第41条又は第41条の2の手付金等の保全措置について、正しいものはどれですか。",
-    "direction": "correct",
+    "text": "宅地建物取引業法第41条又は第41条の2の手付金等の保全措置について、誤っているものはどれですか。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
@@ -111,7 +111,7 @@
       "id": "07-ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "宅地建物取引業法第41条又は第41条の2の手付金等の保全措置について、正しいものはどれですか。",
+      "say": "宅地建物取引業法第41条又は第41条の2の手付金等の保全措置について、誤っているものはどれですか。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -122,7 +122,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。未完成の建物で手付金300万円を受け取る前には保全措置が必要です。",
+      "say": "誤っているのは3番。未完成の建物で手付金300万円を保全せずに受け取れる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、未完成の建物で手付金300万円を受け取る場合です。代金4,000万円の5パーセントは200万円です。300万円はこれを超えるので、受け取る前に保全が必要です。",
+      "say": "3番は、未完成の建物の手付金300万円を、保全せずに受け取れるとしています。保全は、引渡し前に払ったお金を守る制度です。代金4,000万円の5パーセントは200万円です。300万円はこの額を超えるので、受け取る前に保全が必要です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -189,7 +189,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "手付金100 万円",
-      "error_span": "手付金100 万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -197,15 +197,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "中間金400 万円",
-      "error_span": "中間金400 万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "完了前の建物",
-      "error_span": null,
+      "judgement_span": "保全措置を講じずに",
+      "error_span": "保全措置を講じずに",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "中間金の支払いを拒む",
-      "error_span": "中間金の支払いを拒む",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
