@@ -1,0 +1,232 @@
+{
+  "question_id": "chizai3-2025-autumn-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://z111.secure.ne.jp/~z111098/file/seikai/251116_3Q_g.pdf",
+    "answer_url": "https://z111.secure.ne.jp/~z111098/file/seikai/251116_3Q_g.pdf",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "ア～ウを比較して、特許法上の発明に関して、最も適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "自然法則を利用した技術的創作のうち高度のもの"
+      },
+      {
+        "label_official": "イ",
+        "text": "自然法則を利用した技術的思想の創作のうち高度のもの"
+      },
+      {
+        "label_official": "ウ",
+        "text": "産業上利用できる技術的思想の創作のうち高度のもの"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "特許法上の発明について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。特許法上の発明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウまでを比較して、特許法上の発明に関して、最も適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。自然法則を利用した技術的創作のうち高度のもの。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。自然法則を利用した技術的思想の創作のうち高度のもの。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。産業上利用できる技術的思想の創作のうち高度のもの。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特許法上の発明について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。自然法則を利用した技術的思想の創作のうち高度のもの。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、自然法則を利用した技術的思想の創作のうち高度のもの、という内容でした。特許法の発明は、自然法則を利用した技術的思想の創作のうち高度のものをいいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、自然法則を利用した技術的創作のうち高度のもの、という内容でした。特許法は、技術的思想、の創作であることを定義に明記している。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、産業上利用できる技術的思想の創作のうち高度のもの、という内容でした。産業上の利用可能性は特許を受ける要件の一つで、発明の定義における自然法則の利用に置き換えられない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "特許法の発明は、自然法則を利用した技術的思想の創作のうち高度のものをいいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "自然法則を利用した技術的創作のうち高度のもの",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "自然法則を利用した技術的思想の創作のうち高度のもの",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "産業上利用できる技術的思想の創作のうち高度のもの",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "title": "問19。特許法上の発明。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "特許法上の発明",
+      "rows": [
+        [
+          "イ",
+          "特許法の発明は、自然法則を利用した技術的思想の創作のうち高度のものをいう"
+        ],
+        [
+          "ア",
+          "特許法は「技術的思想」の創作であることを定義に明記している"
+        ],
+        [
+          "ウ",
+          "発明の定義における自然法則の利用に置き換えられない"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "特許法上の発明"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}

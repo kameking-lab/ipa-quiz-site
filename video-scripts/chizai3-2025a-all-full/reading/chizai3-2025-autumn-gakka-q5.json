@@ -1,0 +1,232 @@
+{
+  "question_id": "chizai3-2025-autumn-gakka-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://z111.secure.ne.jp/~z111098/file/seikai/251116_3Q_g.pdf",
+    "answer_url": "https://z111.secure.ne.jp/~z111098/file/seikai/251116_3Q_g.pdf",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "ア～ウを比較して、商標登録等に関して、最も適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特定農林水産物等の名称の保護に関する法律に基づいて商標の保護を受けるためには、特許庁に出願しなければならない。"
+      },
+      {
+        "label_official": "イ",
+        "text": "音商標、位置商標、動き商標について商標登録を受けることができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "特許庁長官は、商標登録出願の日から6カ月を経過したときは、その商標登録出願について出願公開をしなければならない。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "商標登録等について、最も適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。商標登録等。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウまでを比較して、商標登録等に関して、最も適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特定農林水産物等の名称の保護に関する法律に基づいて商標の保護を受けるためには、特許庁に出願しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。音商標、位置商標、動き商標について商標登録を受けることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。特許庁長官は、商標登録出願の日から6カ月を経過したときは、その商標登録出願について出願公開をしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商標登録等について、最も適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。音商標、位置商標、動き商標について商標登録を受けることができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、音商標、位置商標、動き商標について商標登録を受けることができる、という内容でした。商標とは、商品やサービスの目印になる名前やマークです。商標法は音、付される位置、時間とともに変化する動きなどによる商標も認めている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、特定農林水産物等の名称の保護に関する法律に基づいて商標の保護を受けるためには、特許庁に出願しなければならない、という内容でした。農林水産物の地理的表示は、この法律に基づき農林水産大臣が登録する制度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、特許庁長官は、商標登録出願の日から6カ月を経過したときは、その商標登録出願について出願公開をしなければならない、という内容でした。商標の出願公開は出願後に行われるが、6か月の経過を待つ規定はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "商標法は音、付される位置、時間とともに変化する動きなどによる商標も認めている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "特定農林水産物等の名称の保護に関する法律に基づいて商標の保護を受けるためには、特許庁に出願しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "音商標、位置商標、動き商標について商標登録を受けることができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "特許庁長官は、商標登録出願の日から6カ月を経過したときは、その商標登録出願について出願公開をしなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "title": "問5。商標登録等。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "商標登録等",
+      "rows": [
+        [
+          "イ",
+          "商標法は音、付される位置、時間とともに変化する動きなどによる商標も認めている"
+        ],
+        [
+          "ア",
+          "農林水産物の地理的表示は、この法律に基づき農林水産大臣が登録する制度である"
+        ],
+        [
+          "ウ",
+          "商標の出願公開は出願後に行われるが、6か月の経過を待つ規定はない"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "商標登録等"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}
