@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピーエイチ11です。",
+      "say": "正解は4番。25度でのピーエイチは11です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "モル濃度0点040に電離度0点025を掛けると、水酸化物イオン濃度は1点0かける10のマイナス3乗モル毎リットルです。水のイオン積をこの濃度で割ると、水素イオン濃度は1点0かける10のマイナス11乗モル毎リットルです。したがってピーエイチは11です。",
+      "say": "4番は「ピーエイチ11」でした。条件はアンモニア水の濃度がゼロ点ゼロヨンゼロモル毎リットル、電離度がゼロ点ゼロニーゴ、温度が25度です。電離度はイオンになる割合です。濃度に掛けると、水酸化物イオンは10のマイナス3乗です。水のイオン積の10のマイナス14乗をそれで割ると、水素イオンは10のマイナス11乗です。したがってピーエイチは11です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -135,7 +135,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "塩基の濃度と電離度で水酸化物イオン濃度を求め、水のイオン積で水素イオン濃度に換算します。",
+      "say": "電離度から水酸化物イオンを求め、水のイオン積を使って水素イオンに直します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ ３",
-      "error_span": "ｐＨ ３",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ ４",
-      "error_span": "ｐＨ ４",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ １０",
-      "error_span": "ｐＨ １０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -197,6 +197,34 @@
       "literal": "(mol/L)2",
       "meaning": "水のイオン積の単位",
       "reading": "モル毎リットルの二乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "アンモニア水のpH",
+      "rows": [
+        [
+          "水酸化物イオン",
+          "0.040 × 0.025 ＝ 10⁻³ mol/L"
+        ],
+        [
+          "水素イオン",
+          "10⁻¹⁴ ÷ 10⁻³ ＝ 10⁻¹¹ mol/L"
+        ],
+        [
+          "pH",
+          "11"
+        ]
+      ],
+      "caption": "pHは水素イオンの濃度から決める",
+      "pinned_numbers": [
+        "酢酸 0.040 mol/L",
+        "電離度 0.025",
+        "25℃",
+        "水のイオン積 10⁻¹⁴"
+      ]
     }
   ]
 }

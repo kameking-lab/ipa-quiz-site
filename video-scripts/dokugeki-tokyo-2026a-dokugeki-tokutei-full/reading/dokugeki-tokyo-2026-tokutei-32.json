@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1番、負極、2番、正極、3番、鉛蓄電池です。",
+      "say": "正解は4番。放電中に酸化する負極、還元する正極、二次電池の例である鉛蓄電池の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "放電時は負極で酸化が起こり、電子が外に流れます。正極では電子を受け取る還元が起こります。鉛蓄電池は充電して再び使える二次電池です。",
+      "say": "4番は「負極、正極、鉛蓄電池」でした。放電とは、電池から外へ電気を取り出すときです。負極で電子を出す酸化が起き、正極では電子を受け取る還元が起きます。鉛蓄電池は、充電して再び使える二次電池です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "負極では酸化で電子が流れ出し、正極では還元で電子を受け取る。",
+      "say": "放電では負極が電子を出し、鉛蓄電池は充電して繰り返し使えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①：正極 ／ ②：負極 ／ ③：マンガン乾電池",
-      "error_span": "①：正極 ／ ②：負極 ／ ③：マンガン乾電池",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①：正極 ／ ②：負極 ／ ③：鉛畜電池",
-      "error_span": "①：正極 ／ ②：負極 ／ ③：鉛畜電池",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "①：負極 ／ ②：正極 ／ ③：マンガン乾電池",
-      "error_span": "①：負極 ／ ②：正極 ／ ③：マンガン乾電池",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -218,6 +218,28 @@
       "literal": ":",
       "meaning": "ラベル又は記述の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "電池の放電と充電",
+      "rows": [
+        [
+          "負極",
+          "電子を出す酸化"
+        ],
+        [
+          "正極",
+          "電子を受け取る還元"
+        ],
+        [
+          "二次電池の例",
+          "鉛蓄電池"
+        ]
+      ],
+      "caption": "放電時の各極と、二次電池の例を区別"
     }
   ]
 }

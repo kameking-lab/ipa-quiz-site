@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1番、不燃性、2番、大きい、3番、10です。",
+      "say": "正解は4番。不燃性で水より比重が大きく、製剤の区切りは10パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1番、は硫酸は不燃性である、2番、は比重は水より大きい、3番、は劇物指定の区切りは10パーセントです。",
+      "say": "4番は、不燃性、水より大きな比重、10パーセントという組合せです。同じ体積で比べると硫酸は水より重く、液自体は燃えません。設問の劇物指定は10パーセントを超える製剤なので、10パーセントちょうどはここに含めません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硫酸は不燃性で水より密度が大きい。",
+      "say": "10パーセントを超えるかどうかを、境目の値まで含めて判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①：可燃性 ／ ②：小さい ／ ③：１０",
-      "error_span": "①：可燃性 ／ ②：小さい ／ ③：１０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -158,7 +158,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①：可燃性 ／ ②：大きい ／ ③：５",
-      "error_span": "①：可燃性 ／ ②：大きい ／ ③：５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -166,7 +166,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "①：不燃性 ／ ②：小さい ／ ③：５",
-      "error_span": "①：不燃性 ／ ②：小さい ／ ③：５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -224,6 +224,28 @@
       "literal": ":",
       "meaning": "ラベル又は記述の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "硫酸の性質と濃度基準",
+      "rows": [
+        [
+          "燃焼性",
+          "不燃性"
+        ],
+        [
+          "比重",
+          "水より大きい"
+        ],
+        [
+          "製剤の劇物指定",
+          "10%を超える"
+        ]
+      ],
+      "caption": "境目の10%は「超える」に含まない"
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。小さい方から、硫酸、塩化アンモニウム、酢酸ナトリウム、水酸化カルシウムの順です。",
+      "say": "正解は2番。ピーエイチが低い順に、硫酸、塩化アンモニウム、酢酸ナトリウム、水酸化カルシウムです。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硫酸は酸性です。塩化アンモニウムの水溶液はアンモニウムイオンで酸性を示します。酢酸ナトリウムの水溶液は酢酸イオンで塩基性を示し、水酸化カルシウムは水酸化物イオンを生じる強塩基です。",
+      "say": "2番は「硫酸、塩化アンモニウム、酢酸ナトリウム、水酸化カルシウム」の順でした。ピーエイチは小さいほど酸性側、大きいほど塩基性側です。硫酸は強い酸です。塩化アンモニウムの液は弱い酸性です。酢酸ナトリウムの液は弱い塩基性で、水酸化カルシウムは強い塩基です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水溶液の酸性と塩基性には、溶けてできるイオンの性質が関係します。",
+      "say": "強い酸から弱い酸、弱い塩基、強い塩基の順にピーエイチが高くなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "硫酸 ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 水酸化カルシウム",
-      "error_span": "硫酸 ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 水酸化カルシウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水酸化カルシウム ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 硫酸",
-      "error_span": "水酸化カルシウム ＜ 塩化アンモニウム ＜ 酢酸ナトリウム ＜ 硫酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水酸化カルシウム ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 硫酸",
-      "error_span": "水酸化カルシウム ＜ 酢酸ナトリウム ＜ 塩化アンモニウム ＜ 硫酸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -198,6 +198,32 @@
       "literal": "＜",
       "meaning": "ピーエイチの大小",
       "reading": "小さい方からの順序"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "pHの小さい方から並べる",
+      "rows": [
+        [
+          "硫酸",
+          "強い酸"
+        ],
+        [
+          "塩化アンモニウム",
+          "弱い酸性の水溶液"
+        ],
+        [
+          "酢酸ナトリウム",
+          "弱い塩基性の水溶液"
+        ],
+        [
+          "水酸化カルシウム",
+          "強い塩基"
+        ]
+      ],
+      "caption": "小さいほど酸性側、大きいほど塩基性側"
     }
   ]
 }

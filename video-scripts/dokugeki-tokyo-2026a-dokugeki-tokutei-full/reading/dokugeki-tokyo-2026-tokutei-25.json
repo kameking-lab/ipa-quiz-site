@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。0点050モル毎リットルです。",
+      "say": "正解は1番。硫酸の濃度は1リットル当たりゼロ点ゼロゴゼロモルです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "0点040モル毎リットルに0点200リットルを掛けると、水酸化ナトリウムは0点0080モルです。硫酸1モルに対して水酸化ナトリウムが2モル必要なので、硫酸は0点0040モルです。0点080リットルで割り、0点050モル毎リットルとなります。",
+      "say": "1番は「ゼロ点ゼロゴゼロモル毎リットル」でした。条件は硫酸80ミリリットルと、濃度ゼロ点ゼロヨンゼロの水酸化ナトリウム水溶液200ミリリットルです。水酸化ナトリウムは濃度にゼロ点ニリットルを掛け、ゼロ点ゼロゼロハチモルです。硫酸1モルに対して2モルが必要なので、硫酸はその半分です。ゼロ点ゼロゼロヨンモルをゼロ点ゼロハチリットルで割ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硫酸1モルは水酸化ナトリウム2モルと中和するため、この二対一の比で計算します。",
+      "say": "中和の計算では、反応で必要なモルの比を使ってから濃度を求めます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -160,7 +160,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "０．１０ mol/L",
-      "error_span": "０．１０ mol/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "０．２０ mol/L",
-      "error_span": "０．２０ mol/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "０．５０ mol/L",
-      "error_span": "０．５０ mol/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -196,6 +196,34 @@
       "literal": "mol/L",
       "meaning": "計量単位",
       "reading": "モル毎リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "中和から硫酸のモル濃度を求める",
+      "rows": [
+        [
+          "水酸化ナトリウム",
+          "0.040 × 0.200 ＝ 0.0080 mol"
+        ],
+        [
+          "硫酸",
+          "0.0080 ÷ 2 ＝ 0.0040 mol"
+        ],
+        [
+          "硫酸のモル濃度",
+          "0.0040 ÷ 0.080 ＝ 0.050 mol/L"
+        ]
+      ],
+      "caption": "硫酸と水酸化ナトリウムはモル比1:2",
+      "pinned_numbers": [
+        "硫酸 80 mL",
+        "NaOH 200 mL",
+        "NaOH 0.040 mol/L",
+        "硫酸 : NaOH ＝ 1 : 2"
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エイチアイが生成する速さと分解する速さが等しくなった状態であるという記述です。",
+      "say": "正解は3番。ヨウ化水素ができる速さと、分解する速さが等しくなった状態です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "平衡状態でも、生成と分解の両方が起こっています。ヨウ化水素ができる速さと分解する速さが等しくなり、それぞれの物質量が見かけ上一定になります。",
+      "say": "3番は「生成と分解の速さが等しい」でした。化学平衡では、反応が止まるわけではありません。逆向きの反応が同じ速さで進み、全体としては量が変わらないように見えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。1対1対2は反応式の係数で、平衡の物質量の比を示すものではない。",
+      "say": "2番は「物質の量が反応式の係数の比になる」でした。式の係数は反応するときの比です。平衡になった後に残る量の比とは別のものです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "化学平衡で等しくなるのは、正反応と逆反応の速さです。",
+      "say": "化学平衡は、逆向きの反応の速さが等しい状態です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正反応も逆反応も起こらず、化学反応は完全に停止している。",
-      "error_span": "正反応も逆反応も起こらず、化学反応は完全に停止している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -168,8 +168,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｈ２とＩ２とＨＩの物質量の比が１：１：２になった状態である。",
-      "error_span": "Ｈ２とＩ２とＨＩの物質量の比が１：１：２になった状態である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "温度を変えても、平衡状態は変化せず、平衡定数も変化しない。",
-      "error_span": "温度を変えても、平衡状態は変化せず、平衡定数も変化しない。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -214,6 +214,28 @@
       "literal": "⇄",
       "meaning": "可逆反応",
       "reading": "正反応と逆反応が起こる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "化学平衡で等しくなるもの",
+      "rows": [
+        [
+          "正方向の反応",
+          "ヨウ化水素ができる"
+        ],
+        [
+          "逆方向の反応",
+          "ヨウ化水素が分解する"
+        ],
+        [
+          "平衡",
+          "2つの速さが等しい"
+        ]
+      ],
+      "caption": "残っている物質の量の比とは別"
     }
   ]
 }

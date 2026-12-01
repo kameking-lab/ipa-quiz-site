@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。加熱分解により、一酸化炭素を生じるという記述です。",
+      "say": "正解は1番。加熱分解で生じるとされるのは一酸化炭素です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加熱時には危険な分解生成物として一酸化炭素が挙げられる。",
+      "say": "1番は、一酸化炭素です。メチルエチルケトンは炭素を含む有機溶剤で、加熱で分解したときの危険な生成物として一酸化炭素が挙げられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。窒素はこの物質の構成元素ではなく、窒素酸化物は設問の対応ではない。",
+      "say": "2番は、窒素酸化物ガスです。もとの分子は炭素、水素、酸素でできています。この物質自体が熱で分かれる場合に、分子に含まれない窒素を使った生成物は選べません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "メチルエチルケトンには炭素、水素、酸素が含まれる。",
+      "say": "安全データシートの分解生成物の欄は、もとの物質に含まれる元素と照らして読みます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,15 +166,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "加熱分解により、窒素酸化物ガスを生じる。",
-      "error_span": "加熱分解により、窒素酸化物ガスを生じる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "加熱分解により、硫化水素を生じる。",
-      "error_span": "加熱分解により、硫化水素を生じる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -182,9 +182,27 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "加熱分解により、硫黄酸化物ガスを生じる。",
-      "error_span": "加熱分解により、硫黄酸化物ガスを生じる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "加熱分解の選択肢を見分ける",
+      "rows": [
+        [
+          "構成元素",
+          "C、H、O"
+        ],
+        [
+          "設問の分解生成物",
+          "一酸化炭素"
+        ]
+      ],
+      "caption": "もとの分子に含まれる元素を確かめる"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、誤、ビーは正しい、シーは正しいです。",
+      "say": "正解は4番。貯蔵場所の囲いと盗難時の届出は正しく、輸入業の設備としたエーは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーの記述は誤りです。粉じんや廃水の処理設備は製造所の設備基準に関する要件である。ビーの記述は正しいです。施錠できない貯蔵場所の周囲には堅固なさくを設ける。シーの記述は正しいです。劇物の盗難時には直ちに警察署に届け出る。",
+      "say": "4番は「エーが誤り、ビーとシーが正しい」でした。粉じんや廃水などを処理する設備は、設問の製造所の基準です。ビーの、施錠できない貯蔵場所を堅固な柵で囲う基準は正しいです。シーの盗難は、直ちに警察署へ届け出ます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "販売店舗では施錠できない貯蔵場所に堅固なさくを設ける。",
+      "say": "製造所の設備、貯蔵場所の保護、盗難時の届出を分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -227,6 +227,28 @@
       "literal": "c",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "設備の基準と盗難時の対応",
+      "rows": [
+        [
+          "処理設備",
+          "製造所の設備基準"
+        ],
+        [
+          "施錠できない貯蔵場所",
+          "堅固な柵"
+        ],
+        [
+          "盗難",
+          "直ちに警察署へ届出"
+        ]
+      ],
+      "caption": "いつ、どの場所に必要かを確認"
     }
   ]
 }

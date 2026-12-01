@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、正、ビーは正しい、シーは誤り、ディーは誤りです。",
+      "say": "正解は2番。一般試験の資格が他の道府県でも使えることと、変更後30日以内に届けることが正しい組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーの記述は正しいです。一般試験の資格は他道府県の営業所にも適用できる。ビーの記述は正しいです。変更後30日以内に届け出る。シーの記述は誤りです。18歳未満の者は従事年数にかかわらず欠格となる。ディーの記述は誤りです。特定品目試験の資格は指定された輸入業の営業所や販売店舗に限られ、製造所は含まれない。",
+      "say": "2番は「エーとビーが正しく、シーとディーが誤り」でした。エーの一般試験の資格は、他の道府県にも適用できます。ビーの責任者の変更は30日以内に届けます。シーは従事年数があっても、18歳未満という欠格条件が残ります。ディーの特定品目試験の資格は、設問の製造所には及びません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般試験の合格資格は試験を受けた都道府県に限られない。",
+      "say": "責任者の資格では年齢と試験区分による範囲を確かめ、変更したら期限内に届けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤 ／ ｄ：正",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤 ／ ｄ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正 ／ ｄ：誤",
-      "error_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正 ／ ｄ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：正",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -256,6 +256,28 @@
     {
       "claim": "ａの記述は正しいです。一般試験の資格は他道府県の営業所にも適用できる）。ｂの記述は正しいです。変更後30日以内に届け出る）。ｃの記述は誤りです。18歳未満の者は従事年数にかかわらず欠格となる）。ｄの記述は誤りです。特定品目試験の資格は指定された輸入業の営業所や販売店舗に限られ、製造所は含まれない）。",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "取扱責任者の資格と手続",
+      "rows": [
+        [
+          "一般試験",
+          "他の道府県にも適用"
+        ],
+        [
+          "変更の届出",
+          "30日以内"
+        ],
+        [
+          "欠格の例",
+          "18歳未満"
+        ]
+      ],
+      "caption": "試験区分ごとの範囲を区別"
     }
   ]
 }
