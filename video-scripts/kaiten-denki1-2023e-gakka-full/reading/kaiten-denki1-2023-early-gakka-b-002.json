@@ -124,10 +124,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、特性要因図でした。特性は、調べたい結果のことです。要因は、その結果を起こしたかもしれない原因です。例えば不良が増えたとき、材料、機械、作業方法に分けて候補を書きます。管理図は時間に沿う変化を見ます。ヒストグラムは値の分布を見ます。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "調べる結果を先に決め、材料や機械などの原因候補を枝に分けて整理します。",
+      "say": "原因の候補を探すときは、結果と候補の関係を枝で整理します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +166,9 @@
       "judgement_span": "特性要因図",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",
@@ -171,7 +181,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "特性要因図",
       "caption": "結果に対して原因候補を整理する",

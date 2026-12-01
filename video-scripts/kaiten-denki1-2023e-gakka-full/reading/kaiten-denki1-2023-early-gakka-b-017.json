@@ -135,10 +135,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、低い電圧で大きな電流を流すという答えでした。ろう付けでは、母材より先に溶ける金属を使って部品をつなぎます。抵抗ろう付けでは、電極で挟んだ接合部に強い電流を流し、その部分の電気抵抗で出た熱を使います。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "接合部で電気が流れにくいことを利用し、そこで出る熱でろうを溶かします。",
+      "say": "接合部で発生する熱が、ろうを溶かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +185,9 @@
       "judgement_span": "低電圧、大電流",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "symbols": [
@@ -189,7 +199,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "抵抗ろう付け",
       "caption": "接合部の抵抗発熱を利用する",

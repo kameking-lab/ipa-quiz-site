@@ -124,10 +124,18 @@
       "choice_label": "イ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、パルスを加えた後の減衰波形を比べるという文でした。パルスは、短い時間だけ加える電圧です。巻線の層をまたいで短絡すると、電流が本来と別の道にも流れます。すると、電圧の揺れ方や、揺れが収まる速さに違いが出ます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "巻線の層間が短絡すると電気の振る舞いが変わり、揺れが収まるまでの波形に差が出ます。",
+      "say": "波の形を正常な巻線と比べ、層の間の短絡を見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +150,9 @@
       "judgement_span": "巻線に高周波パルスを加え、その減衰波形を比較判断する試験である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ロ",
@@ -171,7 +181,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "レヤショートのインパルス試験",
       "caption": "巻線の層間短絡を調べる",

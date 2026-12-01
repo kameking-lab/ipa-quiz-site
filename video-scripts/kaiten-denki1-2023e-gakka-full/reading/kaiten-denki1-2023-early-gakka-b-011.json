@@ -135,10 +135,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、差動複巻でした。界磁は、発電機の中に磁界を作る巻線です。分巻と直巻にある二つの巻線が同じ向きの磁界を作ると、互いを強めます。反対向きなら互いを弱めます。その差で磁界が決まる方式を差動複巻と呼びます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "二つの起磁力が同じ向きなら和動、互いに弱め合う向きなら差動です。",
+      "say": "和動は磁界が足し合わさり、差動は互いを弱めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +185,9 @@
       "judgement_span": "差動複巻",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "symbols": [
@@ -189,7 +199,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "compare",
       "title": "複巻発電機の二つの磁界",
       "caption": "分巻界磁と直巻界磁を比べる",

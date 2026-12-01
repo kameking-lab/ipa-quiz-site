@@ -124,10 +124,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、振動試験でした。エナメル線とは、電気を通す線を薄い絶縁の膜で覆ったものです。膜に切れ目がないか、電圧に耐えるか、曲げても割れないかなどを調べます。この設問の規格の性能試験には振動試験が入りません。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "被膜が均一か、電気に耐えるか、曲げについていけるかを調べます。",
+      "say": "膜が電気を通さず、加工しても保たれるかに注目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +166,9 @@
       "judgement_span": "振動試験",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",
@@ -178,7 +188,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "term_list",
       "title": "エナメル線の被膜を調べる試験",
       "caption": "調べる性質が異なる",

@@ -135,10 +135,18 @@
       "choice_label": "ロ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、気泡が少なく、誘電正接が小さいという組合せでした。ワニスは、巻線のすき間を埋めて電気を通りにくくする液です。先に空気を抜き、圧力をかけてワニスをしみ込ませます。誘電正接は、交流をかけたとき絶縁材で電気のエネルギーが失われる目安です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "真空で空気を抜き、圧力をかけてワニスで隙間を埋めると、交流での絶縁の損失が減ります。",
+      "say": "空気を抜いてから液を入れると、巻線の奥まで埋まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +169,9 @@
       "judgement_span": "A：ボイド(気泡)　B：tanδ",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ハ",
@@ -182,7 +192,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "真空加圧含浸法",
       "caption": "巻線の細かな隙間までワニスを入れる",

@@ -124,10 +124,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、雲母を半導体とする説明でした。雲母はマイカとも呼ばれる薄くはがせる鉱物で、電気を通しにくいため絶縁に用います。電気の通しやすさを調整して使うシリコン型の半導体とは役割が違います。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "半導体のシリコンと、電気を通しにくいマイカや陶磁器を区別します。",
+      "say": "電流を流したくない部分を隔てる材料が絶縁材料です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,12 +174,14 @@
       "judgement_span": "半導体材料",
       "error_span": "半導体材料",
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "term_list",
       "title": "電気材料の分類",
       "caption": "電気を通しやすいかで用途が異なる",
