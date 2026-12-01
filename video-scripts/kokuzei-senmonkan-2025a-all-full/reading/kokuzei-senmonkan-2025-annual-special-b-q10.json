@@ -1,0 +1,287 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "xy平面において、曲線 y＝x³−x と直線 y＝x によって囲まれる図形の面積はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1/2"
+      },
+      {
+        "label_official": "3",
+        "text": "√2"
+      },
+      {
+        "label_official": "4",
+        "text": "3/2"
+      },
+      {
+        "label_official": "5",
+        "text": "2"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "2曲線が囲む面積について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。2曲線が囲む面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス、ワイ平面において、曲線 ワイ、イコール、エックスの3乗、マイナス、エックス と直線 ワイ、イコール、エックス によって囲まれる図形の面積はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2分の1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平方根、根の中は、2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2分の3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2曲線が囲む面積について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じエックスでの上の高さから下の高さを引くと、薄い帯の高さが出ます。その帯を交点の間で足します。条件は、交点 エックス、イコール、マイナス、平方根、根の中は、2、0、平方根、根の中は、2。左右に面積が1つずつ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reason10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『2』という内容でした。交点はエックス、イコール、マイナス、平方根、根の中は、2、0、平方根、根の中は、2です。正の半区間の面積は、角括弧、エックスの2乗、マイナス、エックスの4乗、割る、4、角括弧終わり、添字0、の指数は、平方根、根の中は、2、イコール、1で、原点対称な二領域を足すと2になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『0』という内容でした。正と負の区間を符号付きで積分すると相殺されるが、面積には各区間の絶対値を足す。二つの領域はいずれも正の面積を持つ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『2分の1』という内容でした。0から、平方根、根の中は、2までの領域だけでも面積は1です。さらに、マイナス、平方根、根の中は、2から0までの対称な領域がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『平方根、根の中は、2』という内容でした。平方根、根の中は、2は正の交点のエックス座標です。面積は高さの差2エックス、マイナス、エックスの3乗、を積分して求め、交点の座標そのものにはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.reason14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『2分の3』という内容でした。二つの領域は原点について対称です。片側の面積は1なので、合計は2分の3より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両側の和。1、プラス、1、イコール、2。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "√2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.reason09",
+        "q10.reason10"
+      ],
+      "kind": "calc",
+      "title": "2曲線が囲む面積",
+      "rows": [
+        [
+          "片側の面積",
+          "[x² − x⁴/4]₀^√2 = 1"
+        ],
+        [
+          "両側の和",
+          "1 + 1 = 2"
+        ]
+      ],
+      "progressive": false,
+      "caption": "2曲線が囲む面積",
+      "pinned_numbers": [
+        "交点 x = −√2、0、√2",
+        "左右に面積が1つずつ"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "4ビットの情報 X₁、X₂、X₃、X₄ に3ビットの検査ビット P₃、P₂、P₁ を付加し、X₁X₂X₃P₃X₄P₂P₁ の順に並べる。検査ビットは、以下の式が成り立つように定める。",
+    "conditions": [
+      "X₁ ⊕ X₃ ⊕ X₄ ⊕ P₁＝0",
+      "X₁ ⊕ X₂ ⊕ X₄ ⊕ P₂＝0",
+      "X₁ ⊕ X₂ ⊕ X₃ ⊕ P₃＝0",
+      "符号0110111に存在する1ビットの誤りを訂正した符号はどれか。ただし、⊕は排他的論理和を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1110111"
+      },
+      {
+        "label_official": "2",
+        "text": "0010111"
+      },
+      {
+        "label_official": "3",
+        "text": "0100111"
+      },
+      {
+        "label_official": "4",
+        "text": "0111111"
+      },
+      {
+        "label_official": "5",
+        "text": "0110011"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ハミング符号の検査について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。ハミング符号の検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4ビットの情報 エックス添字1、エックス添字2、エックス添字3、エックス添字4、に3ビットの検査ビット ピー添字3、ピー添字2、ピー添字1、を付加し、エックス添字1、エックス添字2、エックス添字3、ピー添字3、エックス添字4、ピー添字2、ピー添字1、の順に並べる。検査ビットは、以下の式が成り立つように定める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックス添字1、排他的論理和、エックス添字3、排他的論理和、エックス添字4、排他的論理和、ピー添字1、イコール、0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エックス添字1、排他的論理和、エックス添字2、排他的論理和、エックス添字4、排他的論理和、ピー添字2、イコール、0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エックス添字1、排他的論理和、エックス添字2、排他的論理和、エックス添字3、排他的論理和、ピー添字3、イコール、0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "符号0110111に存在する1ビットの誤りを訂正した符号はどれか。ただし、排他的論理和は排他的論理和を表す。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1、1、1、0、1、1、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0、0、1、0、1、1、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0、1、0、0、1、1、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0、1、1、1、1、1、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.choice10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0、1、1、0、0、1、1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ハミング符号の検査について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。0、1、1、0、0、1、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じビットを別々の組でチェックすると、どの組でエラーになったかから、間違った桁を絞れます。条件は、検査式は3本。誤りは1ビット。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『0、1、1、0、0、1、1』という内容でした。元の符号では三つの検査式が順に1、1、0になります。第1式と第2式にだけ含まれるエックス添字4、つまり第5ビットを1から0にすれば三式とも0になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『1、1、1、0、1、1、1』という内容でした。先頭のエックス添字1、は三つの検査式全てに含まれる。反転すると第1・第2式は0になるが、もとから0だった第3式が1になってしまう。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.reason16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『0、0、1、0、1、1、1』という内容でした。第2ビットエックス添字2、を反転すると、第2式と第3式の値が変わる。第1式の1がそのまま残るため訂正できていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『0、1、0、0、1、1、1』という内容でした。第3ビットエックス添字3、は第1式と第3式に含まれる。第2式にも誤りが出ているため、このビットの反転だけでは足りない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『0、1、1、1、1、1、1』という内容でした。第4ビットピー添字3、を変えると第3式だけが変わる。初めに1だった第1・第2式は1のままである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.summary19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "訂正。第5ビットを0にする。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1110111",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0010111",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason16"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0100111",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0111111",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason18"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "0110011",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason13",
+        "q22.reason14"
+      ],
+      "kind": "calc",
+      "title": "ハミング符号の検査",
+      "rows": [
+        [
+          "3式の結果",
+          "1、1、0"
+        ],
+        [
+          "位置",
+          "第1・第2式に含まれ第3式にはない X₄"
+        ],
+        [
+          "訂正",
+          "第5ビットを0にする"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ハミング符号の検査",
+      "pinned_numbers": [
+        "検査式は3本",
+        "誤りは1ビット"
+      ]
+    }
+  ]
+}

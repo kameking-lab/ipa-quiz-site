@@ -1,0 +1,287 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=2",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "x、yを相異なる0から9までのいずれかの整数とし、循環小数 C(x,y)＝0.xyxyxy… を考える。例えば C(2,3)＝0.232323…、2C(2,3)＝0.464646…である。このとき、99C(x,y)に関する記述として正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0である。"
+      },
+      {
+        "label_official": "2",
+        "text": "正の整数である。"
+      },
+      {
+        "label_official": "3",
+        "text": "正の整数ではないが正の実数であり、循環小数である。"
+      },
+      {
+        "label_official": "4",
+        "text": "正の整数ではないが正の実数であり、循環小数ではない。"
+      },
+      {
+        "label_official": "5",
+        "text": "いずれでもない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "循環小数の差について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。循環小数の差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス、ワイを、互いに異なる0から9までの整数とします。循環小数シー、エックス、ワイは、0点、エックス、ワイ、エックス、ワイ、エックス、ワイと続く小数です。例えば、エックスが2でワイが3なら、0.232323と23が続く小数です。その2倍は、0.464646と46が続く小数です。このとき、シー、エックス、ワイを99倍した値に関する記述として正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。正の整数である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。正の整数ではないが正の実数であり、循環小数である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。正の整数ではないが正の実数であり、循環小数ではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。いずれでもない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "循環小数の差について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。正の整数である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じ小数部分を持つ数を引くと、小数部分が消えます。循環する2桁を小数点の右から左へ移して考えます。条件は、循環する数字 エックス、ワイ。比較する数 100シー と シー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『正の整数である』という内容でした。100シーからシーを引くと、小数部分が相殺されて10エックス、プラス、ワイが残る。エックス、ワイの少なくとも一方は0でないので、この値は正の整数である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『0である』という内容でした。99シーは10エックス、プラス、ワイになります。エックス、ワイは相異なり、ともに0にはならないため、積は0より大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『正の整数ではないが正の実数であり、循環小数である』という内容でした。100シーとシーは小数部分が一致する。差である99シーには小数部分が残らず、整数になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『正の整数ではないが正の実数であり、循環小数ではない』という内容でした。シー、イコール、括弧、10エックス、プラス、ワイ、括弧終わり、割る、99です。99倍すれば分母が消え、正の整数になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『いずれでもない』という内容でした。例えばエックス、イコール、2、ワイ、イコール、3なら99シー、イコール、23になります。一般にも同様に10エックス、プラス、ワイとなります。選択肢2の条件を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "差。100シー、マイナス、シー、イコール、10エックス、プラス、ワイ。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "正の整数である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "正の整数ではないが正の実数であり、循環小数である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "正の整数ではないが正の実数であり、循環小数ではない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "いずれでもない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.reason09",
+        "q1.reason10"
+      ],
+      "kind": "calc",
+      "title": "循環小数の差",
+      "rows": [
+        [
+          "小数点を2桁移動",
+          "100C = 10x + y + C"
+        ],
+        [
+          "差",
+          "100C − C = 10x + y"
+        ]
+      ],
+      "progressive": false,
+      "caption": "循環小数の差",
+      "pinned_numbers": [
+        "循環する数字 x、y",
+        "比較する数 100C と C"
+      ]
+    }
+  ]
+}

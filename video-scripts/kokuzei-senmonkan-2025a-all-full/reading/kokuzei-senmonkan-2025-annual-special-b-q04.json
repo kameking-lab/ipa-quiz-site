@@ -1,0 +1,292 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "数列 {aₙ} が a₁＝100、aₙ₊₁＝aₙ＋n/10（n＝1、2、3、…）を満たすとき、a₁₀₀₁の整数部分の桁数はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "7"
+      },
+      {
+        "label_official": "5",
+        "text": "8"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "数列の桁数について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。数列の桁数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "数列、波括弧、エー添字エヌ、波括弧終わり、が エー添字1、イコール、100、エー添字エヌ、プラス、1、イコール、エー添字エヌ、プラス、エヌ、割る、10、括弧、エヌ、イコール、1、2、3、以下同様、括弧終わり、を満たすとき、エー添字1001、の整数部分の桁数はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "数列の桁数について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "毎回増える分を全て足すと、最初から最後までの増加が出ます。桁数は、10を何回掛けた数の間にあるかで決まります。条件は、エー添字1、イコール、100。増分 エヌ、割る、10。求める項 1001。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『5』という内容でした。エー添字1001、イコール、100、プラス、括弧、1、プラス、2、プラス、以下同様、プラス、1、000、括弧終わり、割る、10、イコール、50、150です。1万以上10万未満なので5桁である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『4』という内容でした。増分の合計は1から1、000までの和を10で割った50、050です。これだけで1万を超えるので、4桁ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.reason12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『6』という内容でした。初項と1、000回分の増分を加えると50、150になります。6桁となる最小値100、000には届かない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.reason13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『7』という内容でした。等差的に増える項は増分エヌ、割る、10です。これを1、000項足しても50、050なので、7桁にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『8』という内容でした。漸化式は各項を掛け合わせる形ではなく、増分を足し上げる形です。整数部分は50、150である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "桁数。5桁。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.reason09",
+        "q4.reason10"
+      ],
+      "kind": "calc",
+      "title": "数列の桁数",
+      "rows": [
+        [
+          "増分の和",
+          "(1 + 2 + … + 1000)/10 = 50,050"
+        ],
+        [
+          "第1001項",
+          "100 + 50,050 = 50,150"
+        ],
+        [
+          "桁数",
+          "5桁"
+        ]
+      ],
+      "progressive": true,
+      "caption": "数列の桁数",
+      "pinned_numbers": [
+        "a₁ = 100",
+        "増分 n/10",
+        "求める項 1001"
+      ]
+    }
+  ]
+}
