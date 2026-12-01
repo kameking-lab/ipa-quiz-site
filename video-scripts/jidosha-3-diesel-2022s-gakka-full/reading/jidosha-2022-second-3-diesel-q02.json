@@ -1,0 +1,269 @@
+{
+  "question_id": "jidosha-2022-second-3-diesel-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_3d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20230326_ka1.pdf"
+  },
+  "original": {
+    "prompt": "着火順序が1－3－4－2の4サイクル直列4シリンダ・エンジンにおいて、第3シリンダが圧縮上死点にあり、この位置からクランクシャフトを回転方向に540°回転させたときに、吸入行程下死点になるシリンダとして、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) 第1シリンダ"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) 第2シリンダ"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) 第3シリンダ"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) 第4シリンダ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "着火順序について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。着火順序。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "着火順序が1ひく3ひく4ひく2の4サイクル直列4シリンダ、エンジンにおいて、第3シリンダが圧縮上死点にあり、この位置からクランクシャフトを回転方向に540度回転させたときに、吸入行程下死点になるシリンダとして、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。第1シリンダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。第2シリンダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。第3シリンダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。第4シリンダ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "着火順序について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、第3シリンダです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件を確認します。540度。1。3。シリンダとは、ピストンが動く筒です。3番は「第3シリンダ」という内容でした。第3シリンダは開始時の圧縮上死点から膨張、排気、吸入の各180度を経る。合計540度後に吸入下死点となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「第1シリンダ」という内容でした。開始時には第1シリンダが膨張下死点にある。540度後は次の圧縮上死点となるので、吸入下死点にはならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「第2シリンダ」という内容でした。開始時に第2シリンダは排気上死点にある。540度後は次の膨張行程の下死点となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「第4シリンダ」という内容でした。第4シリンダは第3シリンダより180度遅れて着火する。開始から540度後は、第4シリンダの着火上死点から360度後の排気上死点となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(3) 第3シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) 第1シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(2) 第2シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4) 第4シリンダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "着火順序",
+      "rows": [
+        [
+          "手順1",
+          "第3シリンダは開始時の圧縮上死点から膨張、排気、吸入の各180°を経る"
+        ],
+        [
+          "手順2",
+          "合計540°後に吸入下死点となる"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "540 °"
+        },
+        {
+          "label": "条件2",
+          "value": "1"
+        },
+        {
+          "label": "条件3",
+          "value": "3"
+        }
+      ]
+    }
+  ]
+}
