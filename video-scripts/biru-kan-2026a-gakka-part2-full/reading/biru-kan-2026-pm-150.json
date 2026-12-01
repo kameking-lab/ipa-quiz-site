@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。コンクリート床を汚染した鉄錆の除去に、酸性洗剤を使用した。",
+      "say": "正解は5番です。酸性洗剤は、鉄さびだけでなくコンクリートも傷めます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "酸性洗剤は鉄錆だけでなくコンクリートも侵すため、床材を損傷させます。",
+      "say": "5番の「コンクリートの鉄さびに酸性洗剤」は不適当です。酸はさびに作用しますが、コンクリートの成分にも反応します。汚れと下地の両方にどう作用するかで選びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。未シールの木質床には、表面保護のためフロアオイルを用いる方法があります。",
+      "say": "1番の「表面を封じていない木の床にフロアオイル」は妥当です。木の表面を保護します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。樹脂床維持剤の皮膜を残して洗う場合は、表面洗剤を使用します。",
+      "say": "2番の「樹脂の膜を洗うのに表面洗剤」は妥当です。膜をはがすのではなく、表面の汚れを洗います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。真鍮製品の汚れには、材質への影響を確認して研磨剤入り洗剤を用いる方法があります。",
+      "say": "3番の「真鍮のノブに研磨剤入り洗剤」は、材質や表面の仕上げを確認した場合の選択肢です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。塩化ビニルタイルは、樹脂ワックス等による表面保護の対象になります。",
+      "say": "4番の「塩化ビニルタイルの汚れ防止に樹脂ワックス」も妥当です。床を薄い膜で覆います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "汚れに効くことと素材に適することを分けて選びます。",
+      "say": "汚れが落ちることと、床材を傷めないことを一緒に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,40 +184,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "シールされていない木質床材の表面保護に、フロアオイルを使用した。",
+      "judgement_span": "フロアオイルを使用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "床面に塗布された樹脂床維持剤の皮膜の洗浄に、表面洗剤を使用した。",
+      "judgement_span": "樹脂床維持剤の皮膜の洗浄に、表面洗剤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "真鍮製のドアノブの洗浄に、研磨剤入り洗剤を使用した。",
+      "judgement_span": "真鍮製のドアノブの洗浄に、研磨剤入り洗剤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "塩化ビニルタイル床の汚れ防止に、フロアポリッシュ水性ポリマータイプ(樹脂ワックス)を使用した。",
+      "judgement_span": "塩化ビニルタイル床の汚れ防止",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "コンクリート床を汚染した鉄錆の除去に、酸性洗剤を使用した。",
-      "error_span": "コンクリート床を汚染した鉄錆の除去に、酸性洗剤を使用した。",
+      "judgement_span": "コンクリート床を汚染した鉄錆の除去に、酸性洗剤",
+      "error_span": "コンクリート床を汚染した鉄錆の除去に、酸性洗剤",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -252,6 +252,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "鉄さびとコンクリートへの作用",
+      "rows": [
+        [
+          "鉄さび",
+          "酸で除去できる場合がある"
+        ],
+        [
+          "コンクリート",
+          "酸で下地も傷む"
+        ]
+      ],
+      "caption": "洗剤は床材への影響も確認"
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。触角がある。",
+      "say": "正解は2番です。ダニの体のつくりは昆虫よりクモに近いです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ダニはクモの仲間で、触角を持ちません。",
+      "say": "2番の「触角がある」が不適当です。ダニの口の周りにある器官を触角と取り違えないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ダニは昆虫のように頭部、胸部、腹部が明瞭に分かれる形態ではありません。",
+      "say": "1番の「頭部、胸部、腹部の区分がない」は適当です。昆虫のような3つの部分にはっきり分かれません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。成虫の脚は4対です。昆虫の3対の脚との違いが識別点になります。",
+      "say": "3番の「成虫に4対の脚」は適当です。左右4本ずつ、合計8本です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ヒョウヒダニ類等、室内のほこりの中を生活場所とする種類があります。",
+      "say": "4番の「屋内のほこりにもすむ」は適当です。室内のちりにヒョウヒダニ類が見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。コナダニ類等、食品に発生する種類もあります。屋内塵だけに限定されません。",
+      "say": "5番の「食品中に発生することがある」は適当です。食品にコナダニ類が発生する例があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "昆虫の形態との取り違えです。",
+      "say": "ダニの成虫は脚が8本です。触角がある昆虫の成虫は脚が6本です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "頭部・胸部・腹部の区分がない。",
+      "judgement_span": "頭部・胸部・腹部の区分がない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "触角がある。",
-      "error_span": "触角がある。",
+      "judgement_span": "触角がある",
+      "error_span": "触角がある",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "成虫には4対の脚がある。",
+      "judgement_span": "4対の脚",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "屋内塵にも生息している。",
+      "judgement_span": "屋内塵にも生息",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "食品中に発生することがある。",
+      "judgement_span": "食品中に発生",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -258,6 +258,24 @@
     {
       "claim": "ダニはクモの仲間で、触角を持ちません。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03g.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "ダニと昆虫の成虫",
+      "rows": [
+        [
+          "ダニ",
+          "触角なし・脚4対"
+        ],
+        [
+          "昆虫",
+          "触角あり・脚3対"
+        ]
+      ],
+      "caption": "昆虫は頭部・胸部・腹部に分かれる"
     }
   ]
 }

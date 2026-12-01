@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。作業点検。",
+      "say": "正解は4番です。作業点検は、作業を実施した結果を確かめる段階です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "作業点検は実施結果や履行状態を確認する段階です。",
+      "say": "4番の「作業点検」は、作業計画の項目として不適当です。決めた手順と仕上がりを、作業の実施時や終了後に確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。作業概要は、清掃の対象作業が何を行うものか示す計画項目です。",
+      "say": "1番の「作業概要」は、何を清掃するかを決める計画の項目です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。作業時間は、実施日や時間帯とともに作業計画へ記載する項目です。",
+      "say": "3番の「作業時間」も計画に入ります。いつ、どのくらいかけて作業するかを決めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。作業方法は、どのように清掃するかを示すために作業計画へ記載します。",
+      "say": "5番の「作業方法」は、道具をどう使い、何をするかを決める項目です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。作業回数は、日常、定期等の清掃頻度を定める計画項目です。",
+      "say": "2番の「作業回数」も計画です。日常や定期など、どの頻度で行うかを書きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "マニュアルで列挙する作業計画の項目とは異なります。",
+      "say": "計画では作業を決め、点検では決めた作業ができたかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業概要",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "作業方法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     }
   ],
@@ -268,6 +268,32 @@
     {
       "claim": "作業点検は実施結果や履行状態を確認する段階です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03f.pdf"
+    },
+    {
+      "claim": "清掃管理と点検",
+      "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/03.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "timeline",
+      "title": "ビル清掃の管理",
+      "rows": [
+        [
+          "作業の計画",
+          "概要・回数・時間・方法"
+        ],
+        [
+          "作業の実施",
+          "決めた内容に沿って清掃"
+        ],
+        [
+          "作業点検",
+          "履行と仕上がりを確認"
+        ]
+      ],
+      "caption": "決める段階と確認する段階"
     }
   ]
 }

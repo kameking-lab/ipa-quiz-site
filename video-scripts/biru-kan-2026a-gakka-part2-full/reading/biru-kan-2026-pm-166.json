@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。不完全変態の昆虫である。",
+      "say": "正解は5番です。昆虫の変態の種類は、幼虫と成虫の間にさなぎがあるかで見分けます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "蚊は卵、幼虫、蛹、成虫を経る完全変態です。",
+      "say": "5番の「不完全変態」が不適当です。チカイエカは卵、ボウフラと呼ばれる幼虫、さなぎ、成虫の順で育ちます。さなぎを通るので完全変態です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。閉鎖的な地下空間等でも繁殖できるよう、狭い空間で交尾できます。",
+      "say": "2番の「狭い空間でも交尾」はチカイエカの特徴です。地下設備のような閉じた場所でも繁殖できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。地下の水域等では冬でも条件が保たれ、成虫が見られることがあります。",
+      "say": "3番の「冬でも成虫が見られる」は適当です。地下の浄化槽などでは外気の変化を受けにくく、冬にも成虫が現れます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アカイエカと成虫の外見がよく似ており、外部形態だけで区別しにくい特徴があります。",
+      "say": "4番の「アカイエカに似る」は適当です。成虫の外から見える形だけでは判別が難しい仲間です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。チカイエカは、初回の産卵を吸血せずに行えることが特徴です。",
+      "say": "1番の「初回は吸血せず産卵できる」は適当です。幼虫期に蓄えた栄養を最初の産卵に使えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "不完全変態ではありません。",
+      "say": "地下で生活できる特徴と、さなぎを経る蚊の成長の順序を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "成虫になって最初の産卵は、吸血しなくてもできる。",
+      "judgement_span": "最初の産卵は、吸血しなくてもできる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "14-reason"
@@ -192,32 +192,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "狭い空間でも交尾できる。",
+      "judgement_span": "狭い空間でも交尾",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "建築物の地下にある浄化槽などでは、冬季でも成虫が見られる。",
+      "judgement_span": "冬季でも成虫",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "成虫の外部形態は、アカイエカに類似しており、両種の判別は困難である。",
+      "judgement_span": "アカイエカに類似",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "不完全変態の昆虫である。",
-      "error_span": "不完全変態の昆虫である。",
+      "judgement_span": "不完全変態の昆虫",
+      "error_span": "不完全変態の昆虫",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -258,6 +258,24 @@
     {
       "claim": "蚊は卵・幼虫・蛹・成虫を経る完全変態です。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03g.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "蚊の成長",
+      "rows": [
+        [
+          "水中",
+          "卵・幼虫・さなぎ"
+        ],
+        [
+          "羽化後",
+          "成虫"
+        ]
+      ],
+      "caption": "さなぎを経るので完全変態"
     }
   ]
 }

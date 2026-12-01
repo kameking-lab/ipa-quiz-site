@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ボトルトラップは、実験用排水などからの固形物を阻集する場合に用いる。",
+      "say": "正解は1番です。実験用排水から固形物を受けるのはドラムトラップです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "実験室の流し等で固形物を受ける用途には、ドラムトラップを用います。",
+      "say": "1番の「実験排水の固形物をボトルトラップで受ける」は不適当です。固形物をためて外へ取り出す用途には、ドラムトラップを使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。阻集器自体にトラップ機能がなければ、出口側にトラップを設けて臭気等を遮断します。",
+      "say": "2番の「阻集器に一体のトラップがなければ出口側に設ける」は妥当です。トラップに水をため、下水の臭いが戻るのを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。阻集器を兼ねる排水トラップの深さは、原文の50ミリメートル以上という条件に対応します。",
+      "say": "3番の「阻集器を兼ねるトラップの深さは50ミリ以上」は妥当です。確実に臭いを止めるための寸法です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。砂阻集器の泥だめは、砂がたまる空間として原文の150ミリメートル以上を確保します。",
+      "say": "4番の「砂阻集器の泥だめは150ミリ以上」も妥当です。落ちてくる砂を底に受ける深さです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。油分が排水管へ流出することを抑えるのが、オイル阻集器の役割です。",
+      "say": "5番の「オイル阻集器は油分の流出を止める」も正しいです。水と油を分け、油が下流へ出るのを抑えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "ボトルトラップとの取り違えです。",
+      "say": "排水に混じる固形物や油に合わせて、それを受け止める装置を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ボトルトラップは、実験用排水などからの固形物を阻集する場合に用いる。",
-      "error_span": "ボトルトラップは、実験用排水などからの固形物を阻集する場合に用いる。",
+      "judgement_span": "ボトルトラップは、実験用排水などからの固形物を阻集",
+      "error_span": "ボトルトラップは、実験用排水などからの固形物を阻集",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "トラップが直接組み込まれていない阻集器には、その出口側にトラップを設置する。",
+      "judgement_span": "その出口側にトラップ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "阻集器を兼ねる排水トラップの深さは、50mm以上とする。",
+      "judgement_span": "深さは、50mm以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "砂阻集器に設ける泥だめの深さは、150mm以上とする。",
+      "judgement_span": "泥だめの深さは、150mm以上",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "オイル阻集器は、ガソリン及び油分の流出阻止のために用いる。",
+      "judgement_span": "ガソリン及び油分の流出阻止",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -258,6 +258,28 @@
     {
       "claim": "実験室の流し等で固形物を受ける用途には、ドラムトラップを用います。",
       "source": "https://www.city.yokohama.lg.jp/kurashi/machizukuri-kankyo/kasen-gesuido/gesuido/setsuzoku/haisui/youran.files/0042_20250911.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "排水から取り除くもの",
+      "rows": [
+        [
+          "ドラムトラップ",
+          "実験用排水などの固形物"
+        ],
+        [
+          "砂阻集器",
+          "砂を泥だめに落とす"
+        ],
+        [
+          "オイル阻集器",
+          "ガソリンや油分の流出を抑える"
+        ]
+      ],
+      "caption": "阻集するものから選ぶ"
     }
   ]
 }

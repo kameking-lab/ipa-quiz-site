@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ノルボルマイドと、第1世代の抗凝血性殺鼠剤。",
+      "say": "正解は4番です。殺鼠剤は、作用が急に現れるものと、血が固まる働きを妨げるものに分けて整理します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ノルボルマイドは急性殺鼠剤で、第1世代の抗凝血性殺鼠剤ではありません。",
+      "say": "4番の「ノルボルマイドは第1世代の抗凝血性殺鼠剤」が不適当です。ノルボルマイドは急性殺鼠剤です。ワルファリンが第1世代の抗凝血性殺鼠剤に当たります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブロマジオロンは、原文のとおり建築物衛生法に基づく特定建築物内の防除で使用する成分ではありません。",
+      "say": "1番の「ブロマジオロンを特定建築物内で使えない」は、この設問の防除用途での判断です。建築物衛生法の防除では、用途について承認された製品を扱います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジフェチアロールは、第2世代の抗凝血性殺鼠剤という分類に該当します。",
+      "say": "2番の「ジフェチアロールは第2世代」は適当です。血液が固まる働きを妨げる抗凝血性殺鼠剤です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リン化亜鉛は急性殺鼠剤で、1回の経口摂取で致死効果を示す成分です。",
+      "say": "3番の「リン化亜鉛は1回の経口摂取で致死」は急性殺鼠剤の分類に合います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ワルファリンは反復摂取による効果を利用します。1回大量に与える急性殺鼠剤とは異なります。",
+      "say": "5番の「ワルファリンは1回の投与でほとんど致死効果がない」は、第1世代の抗凝血性殺鼠剤の特徴を述べています。反復摂取で作用を発揮する薬です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "殺鼠剤の性質の問いでは、4番を選びます。",
+      "say": "ノルボルマイドとリン化亜鉛は急性です。ワルファリンとジフェチアロールは抗凝血性で、世代が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,17 +184,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ブロマジオロン — 建築物衛生法に基づく特定建築物内では使用不可",
+      "judgement_span": "特定建築物内では使用不可",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ジフェチアロール — 第2世代の抗凝血性殺鼠剤",
+      "judgement_span": "ジフェチアロール — 第2世代",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "リン化亜鉛 — 1回の経口摂取で致死",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
@@ -216,9 +216,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ワルファリン — 大量に摂取しても1回の投与ではほとんど致死効果はない",
+      "judgement_span": "1回の投与ではほとんど致死効果はない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -258,6 +258,43 @@
     {
       "claim": "ノルボルマイドは急性殺鼠剤で、第1世代の抗凝血性殺鼠剤ではありません。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03g.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "12-reason",
+        "13-reason",
+        "14-reason"
+      ],
+      "kind": "table",
+      "title": "殺鼠剤の分類",
+      "rows": [
+        [
+          "ノルボルマイド",
+          "急性"
+        ],
+        [
+          "ジフェチアロール",
+          "抗凝血性・第2世代"
+        ],
+        [
+          "リン化亜鉛",
+          "急性"
+        ],
+        [
+          "ワルファリン",
+          "抗凝血性・第1世代"
+        ]
+      ],
+      "caption": "急性と抗凝血性を先に区別する",
+      "active": {
+        "10-reason": 0,
+        "12-reason": 1,
+        "13-reason": 2,
+        "14-reason": 3
+      }
     }
   ]
 }

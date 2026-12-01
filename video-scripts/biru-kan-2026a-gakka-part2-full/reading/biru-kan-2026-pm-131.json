@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。雨水排水ますの流出管は、流入管よりも管底を10ミリメートル程度下げて設置する。",
+      "say": "正解は3番です。雨水ますの流出管は、入口より底を通常20ミリほど下げます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "雨水ますの流入管と流出管の管底差は、通常20ミリメートル程度とします。",
+      "say": "3番の「雨水ますの出口の管底を10ミリ下げる」は誤りです。入口から出口へ水が流れやすいよう、通常は出口の底を20ミリ程度下げます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。立て管の詰まり等に対応できるよう、原文のように途中にも掃除口を設けます。",
+      "say": "1番の「排水の立て管に3階おき程度で掃除口」は妥当です。途中から詰まりを取り除けるようにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。厨房系統を除く125ミリメートルの管に対して、最小100ミリメートルの掃除口という組合せは適当です。",
+      "say": "2番の「厨房系統以外で管径125ミリなら掃除口は最小100ミリ」は妥当です。掃除に必要な道具を入れられる大きさです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。管径100ミリメートルの排水横管では、原文の15メートル以内という掃除口の間隔に対応します。",
+      "say": "4番の「管径100ミリの横管の掃除口は通常15メートル以内」も妥当です。掃除口と掃除口を離しすぎないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。敷地排水管が長い場合は、管内径の120倍以内を目安にますを設置します。",
+      "say": "5番の「長い敷地排水管のますの間隔は内径の120倍以内」も妥当です。管の太さをもとに設置間隔を決めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "原文の10ミリメートル程度が不適当です。",
+      "say": "掃除が届く距離と、雨水が次の管へ流れる高さの差を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "排水立て管には、3階おき程度に掃除口を設ける必要がある。",
+      "judgement_span": "3階おき程度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "厨房系統を除く管径125mmの排水管に接続する掃除口の管径は、最小100mmとする。",
+      "judgement_span": "最小100mm",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "雨水排水ますの流出管は、流入管よりも管底を10mm程度下げて設置する。",
-      "error_span": "雨水排水ますの流出管は、流入管よりも管底を10mm程度下げて設置する。",
+      "judgement_span": "管底を10mm程度下げて",
+      "error_span": "管底を10mm程度下げて",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "排水横管への掃除口の設置間隔は、管径100mmの場合は、通常15m以内とする。",
+      "judgement_span": "通常15m以内",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "敷地排水管の直管が長い場合、排水ますは管内径の120倍を超えない範囲内に設置する。",
+      "judgement_span": "管内径の120倍を超えない",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -263,6 +263,28 @@
     {
       "claim": "雨水ますの流入管と流出管の管底差は、通常20mm程度とします。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03e.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "排水管の寸法と間隔",
+      "rows": [
+        [
+          "雨水ますの管底差",
+          "出口を入口より約20 mm低くする"
+        ],
+        [
+          "管径100 mmの横管",
+          "掃除口は通常15 m以内"
+        ],
+        [
+          "長い敷地排水管",
+          "ます間隔は管内径の120倍以内"
+        ]
+      ],
+      "caption": "何の寸法を問うか確認"
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。建築物衛生法では、雑用水の水質基準項目として、シーオーディーが規定されている。",
+      "say": "正解は2番です。シーオーディーは、建築物衛生法の雑用水の基準項目にはありません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "建築物衛生法の雑用水管理基準には、残留塩素、ピーエイチ値、臭気、外観、大腸菌等が定められています。",
+      "say": "2番の「雑用水の水質基準にシーオーディーがある」は誤りです。シーオーディーは、水の中の汚れを酸化するのに使う酸素量の指標です。ここの基準では、例えば水の酸性度、臭い、見た目、大腸菌などを確認します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。再利用水は飲用とは区別し、災害時の便所洗浄等に利用する水として位置付けられます。",
+      "say": "1番の「災害時の非常用水にできる」は妥当です。飲まない用途で、便所の洗浄などに使えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。地区循環方式は、複数建物で設備や処理水を共同利用する方式です。",
+      "say": "3番の「地区循環方式は複数の建物で共同利用」は正しいです。処理した水を、地区内の建物へ届けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。処理水を貯める槽は、水質や使用条件に耐える耐食性、耐久性が必要です。",
+      "say": "4番の「受水槽は腐食に強く長持ちする材質」も正しいです。水をためる設備が傷むと、水質にも影響します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。着色水を流して飲料水系統に現れないことを確認し、誤接続を検査します。",
+      "say": "5番の「着色した再利用水が上水側に出ないか確認」は妥当です。配管を誤ってつないでいないかを調べます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "シーオーディーはその基準項目ではありません。",
+      "say": "再利用水は、飲用の水と分けて配管し、使う目的に合った水質を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "再利用水は、災害時における非常用の水として位置付けることができる。",
+      "judgement_span": "災害時における非常用の水",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "建築物衛生法では、雑用水の水質基準項目として、CODが規定されている。",
-      "error_span": "建築物衛生法では、雑用水の水質基準項目として、CODが規定されている。",
+      "judgement_span": "CODが規定されている",
+      "error_span": "CODが規定されている",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "地区循環方式は、複数の建築物間で排水再利用設備を共同利用し、処理水を各建築物に送水して利用するものである。",
+      "judgement_span": "複数の建築物間で排水再利用設備を共同利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "再利用水受水槽は、耐食性及び耐久性のある材質のものを用いる。",
+      "judgement_span": "耐食性及び耐久性",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "竣工時に、再利用水を着色して通水試験を行い、上水系の器具に着色水が出ないことを確認する。",
+      "judgement_span": "上水系の器具に着色水が出ないこと",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "14-reason"
     }
   ],
@@ -268,6 +268,28 @@
     {
       "claim": "建築物衛生法の雑用水管理基準には、残留塩素・pH値・臭気・外観・大腸菌等が定められています。",
       "source": "https://www.mhlw.go.jp/bunya/kenkou/seikatsu-eisei09/pdf/03d.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "雑用水の水質と配管",
+      "rows": [
+        [
+          "基準の項目の例",
+          "pH・臭気・外観・大腸菌など"
+        ],
+        [
+          "基準項目にない",
+          "COD"
+        ],
+        [
+          "竣工時",
+          "着色した再利用水で上水との誤接続を確認"
+        ]
+      ],
+      "caption": "用途ごとの水質と独立した配管"
     }
   ]
 }
