@@ -1,0 +1,243 @@
+{
+  "question_id": "kogai-11-2026-annual-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_11.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "下表は，ある工場従業員の純音聴力検査の結果である。左耳の2000 Hz及び4000 Hzの欄が，汚損のため読み取れなくなってしまった。2000 Hz及び4000 Hzの聴覚閾値レベル（dB）の組合せとして，正しいものはどれか。\n\n聴覚閾値レベル（dB）\n\n| 周波数（Hz） | 125 | 250 | 500 | 1000 | 2000 | 4000 | 8000 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 右耳 | 10 | 10 | 5 | 10 | 15 | 35 | 40 |\n| 左耳 | 15 | 10 | 10 | 5 | 汚損 | 汚損 | 60 |\n\n平均聴力レベル（dB）\n\n| 耳 | 3分法 | 4分法 | 6分法 |\n| --- | --- | --- | --- |\n| 右耳 | 10.0 | 10.0 | 15.0 |\n| 左耳 | 15.0 | 12.5 | 22.5 |\n\n選択肢は2000 Hz／4000 Hzの順。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10／25"
+      },
+      {
+        "label_official": "2",
+        "text": "20／35"
+      },
+      {
+        "label_official": "3",
+        "text": "20／45"
+      },
+      {
+        "label_official": "4",
+        "text": "30／55"
+      },
+      {
+        "label_official": "5",
+        "text": "30／65"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "左耳の二千ヘルツと四千ヘルツの聴覚閾値レベルの組合せで、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十三。純音聴力検査の平均値。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある工場従業員の純音聴力検査の結果です。左耳の二千ヘルツ及び四千ヘルツの欄が、汚損のため読み取れなくなってしまった。二千ヘルツ及び四千ヘルツの聴覚閾値レベルをデシベルで表した組合せとして、正しいものはどれか。選択肢は二千ヘルツ、四千ヘルツの順です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "聴覚閾値レベルをデシベルで読みます。周波数の単位はヘルツです。百二十五では右十、左十五。二百五十では右十、左十。五百では右五、左十。千では右十、左五。二千では右十五、左は汚損。四千では右三十五、左は汚損。八千では右四十、左六十です。平均聴力レベルもデシベルで、三分法、四分法、六分法の順です。右耳は十点〇、十点〇、十五点〇。左耳は十五点〇、十二点五、二十二点五です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。二千ヘルツは十デシベル、四千ヘルツは二十五デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。二千ヘルツは二十デシベル、四千ヘルツは三十五デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。二千ヘルツは二十デシベル、四千ヘルツは四十五デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。二千ヘルツは三十デシベル、四千ヘルツは五十五デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。二千ヘルツは三十デシベル、四千ヘルツは六十五デシベル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "左耳の二千ヘルツと四千ヘルツの聴覚閾値レベルの組合せで、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。左耳は二千ヘルツで三十デシベル、四千ヘルツで五十五デシベルです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "三分法では五百、千、二千ヘルツの値の合計を三で割ると十五です。十と五を引くと二千ヘルツは三十です。六分法では五百、千の二倍、二千の二倍、四千ヘルツの値の合計を六で割ると二十二点五です。二十二点五の六倍から既知の合計八十を引くと、四千ヘルツは五十五です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず三分法で二千ヘルツを求め、その値を六分法に入れて四千ヘルツを求めます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10／25",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20／35",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20／45",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "30／55",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30／65",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}
