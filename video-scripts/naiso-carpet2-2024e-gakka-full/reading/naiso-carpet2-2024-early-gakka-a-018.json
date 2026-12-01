@@ -81,7 +81,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。建築工事標準仕様書では、単層フローリングと複合フローリングに大きく分けます。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "単層と複合はフローリングの構成による区分です。カーペットの織り方による区分とは分けて覚えます。",
+      "say": "問題のフローリングは、木質の床材です。単層は、木材が単層で床板を作る方式です。複合では、土台の板に表面の材料を重ねるなど、複数を組み合わせます。見た目だけでなく、中身の作り方で分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積層構成に注目します。",
+      "say": "床板の中身がどのように組み立てられているかが、単層と複合の違いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,18 +112,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "建築工事標準仕様書(JASS)によれば、フローリングは、単層フローリングと複合フローリングに大別されている。",
+      "judgement_span": "単層フローリングと複合フローリング",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "建築工事標準仕様書(JASS)によれば、フローリングは、単層フローリングと複合フローリングに大別されている。",
+      "judgement_span": "単層フローリングと複合フローリング",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -146,6 +145,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "フローリングの材料の構成",
+      "rows": [
+        [
+          "単層",
+          "単層の木材で床板を構成"
+        ],
+        [
+          "複合",
+          "基材と表面材などを組み合わせる"
+        ]
+      ]
     }
   ]
 }

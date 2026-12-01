@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。セルフレベリング工法で、水平で平らな床下地を作れます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "流動性のある材料を広げて水平で平滑な下地を造るのがセルフレベリング工法です。",
+      "say": "問題は、水平で平滑な下地を作れないとしています。平滑とは表面に大きな凹凸がないことです。流れやすい材料を流すと、低い所に広がって表面が水平になります。その状態で固める工法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "「できない」とする部分が逆です。",
+      "say": "自分で広がる材料の性質を使って、床下地を平らにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "セルフレベリング工法では、水平で平滑な床下地を造ることはできない。",
-      "error_span": "セルフレベリング工法では、水平で平滑な床下地を造ることはできない。",
+      "judgement_span": "水平で平滑な床下地を造ることはできない",
+      "error_span": "水平で平滑な床下地を造ることはできない",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "セルフレベリング工法では、水平で平滑な床下地を造ることはできない。",
+      "judgement_span": "水平で平滑な床下地を造ることはできない",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "水平な床を作るセルフレベリング",
+      "rows": [
+        [
+          "材料",
+          "流れやすい液状の材料"
+        ],
+        [
+          "床の低い所",
+          "材料が広がる"
+        ],
+        [
+          "硬化後",
+          "水平で平らな下地"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。せっこうボードです。",
+      "say": "正解はイ。設問の耐水材料に該当しないものは、せっこうボードです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この四つでは、せっこうボードが耐水材料に該当しません。",
+      "say": "耐水材料とは、水に触れる場所で使うことを想定した、建築基準法関係法令の材料区分です。イの普通のせっこうボードは、水分を含むと強さが落ちやすい板です。他の選択肢のれんが、人造石、アスファルトは、この区分に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "耐水材料の区分は、使用箇所に適用される規定を確認します。",
+      "say": "水に触れる場所の材料を問うときは、法令上の耐水材料の区分を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "せっこうボード",
-      "error_span": "せっこうボード",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -179,6 +179,23 @@
     {
       "claim": "建築基準法施行令第49条第2項の耐水材料",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "耐水材料として扱うもの",
+      "rows": [
+        [
+          "該当しない選択肢",
+          "せっこうボード"
+        ],
+        [
+          "該当する選択肢",
+          "れんが・人造石・アスファルト"
+        ]
+      ]
     }
   ]
 }

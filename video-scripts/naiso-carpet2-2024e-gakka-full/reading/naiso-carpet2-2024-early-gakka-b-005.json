@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。柱一本を一つの底板で支える基礎です。",
+      "say": "正解はイ。柱ごとに別の底板がある独立基礎です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "独立基礎では、それぞれの柱の荷重を、柱ごとの基礎で地面に伝えます。",
+      "say": "基礎は、建物の重さを地面に伝えます。イでは柱の根元に、それぞれ別の台があります。台が隣の柱の台とつながっていないので、柱の荷重を一つずつ地面に伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、帯状の基礎が交差して連続しています。",
+      "say": "ロは帯状の基礎がつながっています。柱1本ずつに底板が分かれてはいません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、二本の柱で一つの底板を共用しています。",
+      "say": "ハでは2本の柱が同じ底板を使っています。重さを受ける底板が二つの柱で共通です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、広い面でまとめて支える、べた基礎の形です。",
+      "say": "ニはべた基礎で、建物の下の広い面をまとめて支えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "連続する基礎か、柱ごとに独立している基礎かを見分けます。",
+      "say": "独立基礎を見分ける手がかりは、柱と底板が1対1に対応することです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,8 +209,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -219,8 +219,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -229,8 +229,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -242,6 +242,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "基礎がどの範囲を支えるか",
+      "rows": [
+        [
+          "独立基礎",
+          "柱ごとに別の底板"
+        ],
+        [
+          "連続した基礎",
+          "帯状に続く"
+        ],
+        [
+          "複合基礎",
+          "複数の柱が底板を共有"
+        ],
+        [
+          "べた基礎",
+          "広い面で支える"
+        ]
+      ]
     }
   ]
 }

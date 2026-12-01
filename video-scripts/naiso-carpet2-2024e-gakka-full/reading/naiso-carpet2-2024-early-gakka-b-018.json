@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。スポンジローラーです。",
+      "say": "正解はハ。接着剤を塗り広げるスポンジローラーです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この施工ではスポンジローラーで接着剤を塗布します。",
+      "say": "問題は、床下に配線空間があるフリーアクセスフロアにタイルを敷く作業です。接着剤が一部に固まらないよう、床の上に広げます。ハのスポンジローラーは、スポンジに接着剤を含ませ、転がして塗る道具です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、この施工の接着剤塗布用具としては適切ではありません。",
+      "say": "イのカーペットスプレッダーは、この床へ接着剤を塗る工具としては適していません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、スターローラーは継目の処理などに用い、接着剤の塗布用具ではありません。",
+      "say": "ロのスターローラーは、カーペットの継目の処理などに用います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ハンドローラーは押さえ付けるための工具で、塗布用具ではありません。",
+      "say": "ニのハンドローラーは押さえ付ける工具です。問題の作業は敷いた後の押さえではなく、先に接着剤を塗る工程です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "接着剤の塗布用具が、この問の要点です。",
+      "say": "接着剤を塗り広げる工程なので、材料を含んで塗れるローラーを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "カーペットスプレッダー",
-      "error_span": "カーペットスプレッダー",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スターローラー",
-      "error_span": "スターローラー",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ハンドローラー",
-      "error_span": "ハンドローラー",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "接着剤を塗る道具と押さえる道具",
+      "rows": [
+        [
+          "塗布",
+          "スポンジローラーで接着剤を広げる"
+        ],
+        [
+          "押さえ",
+          "ハンドローラーなどで床材を押す"
+        ]
       ]
     }
   ]

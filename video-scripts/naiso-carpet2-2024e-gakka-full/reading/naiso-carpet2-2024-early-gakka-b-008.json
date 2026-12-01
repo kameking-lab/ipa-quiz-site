@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。30分です。",
+      "say": "正解はニ。加熱を始めてから30分間です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "通常の火災による火熱を受けたとき、耐力壁である外壁には、加熱開始後30分間、構造耐力に支障を生じさせないことが求められます。",
+      "say": "問いは、建物を支える外壁に通常の火災の熱が加わった場面です。耐力壁とは、建物にかかる力を支える壁です。加熱で曲がるなどして力を支えられなくなると危険です。建築基準法関係法令は、問題の条件では30分間、このような損傷が出ないことを求めています。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "この設問では、火熱を受け始めてからの時間を問います。",
+      "say": "30分は、通常の火災の熱を受ける耐力壁の外壁についての基準です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -177,7 +177,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -205,6 +205,27 @@
     {
       "claim": "建築基準法施行令第108条の防火性能に関する技術的基準",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "耐力壁である外壁の防火性能",
+      "rows": [
+        [
+          "火の条件",
+          "建物の周囲で発生する通常の火災"
+        ],
+        [
+          "時間",
+          "加熱開始後30分間"
+        ],
+        [
+          "性能",
+          "強度に支障を生じる損傷がない"
+        ]
+      ]
     }
   ]
 }

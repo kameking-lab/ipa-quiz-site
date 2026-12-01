@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。耐火被覆をしなくても耐火性に優れているという記述です。",
+      "say": "正解はニ。耐火被覆なしで耐火性に優れるとする説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鋼材は高温で強度が低下するため、耐火被覆をせず耐火性に優れるとする点が誤りです。",
+      "say": "ニは、鋼が火に強いので、周囲を覆わなくてもよいという記述です。鋼は燃えにくくても、火災で熱くなると力を支える強さが低下します。耐火被覆は、熱の伝わりにくい材料で鋼を覆い、その温度の上がり方を遅くします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、鉄骨造の軽さに関する適切な説明です。",
+      "say": "イの鉄骨造は、強さに対して骨組みを軽くしやすい構造です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、大スパンを取りやすいという鉄骨造の特徴です。",
+      "say": "ロの大スパンは柱と柱の間の広さをいいます。鉄骨の梁を使うと、この間を広く取りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、骨組みに鋼材を使う構造が鉄骨造です。",
+      "say": "ハの骨組みに鋼材を使うという点が、鉄骨造の基本です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "鋼材は燃えにくくても、高温では強度が下がります。",
+      "say": "鉄骨が燃えにくくても、高温で力を支える性能は別に確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋コンクリート造よりも軽い構造である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄筋コンクリート造よりも大スパンの構造物を造ることができる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "建物の骨組み部分に鋼材を使用した構造である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,10 +201,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "耐火被覆をしなくても、耐火性に優れている。",
-      "error_span": "耐火被覆をしなくても、耐火性に優れている。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "鉄骨造の特徴と火災時の弱点",
+      "rows": [
+        [
+          "平常時",
+          "軽く、柱の間を広くしやすい"
+        ],
+        [
+          "火災時",
+          "加熱された鋼は強度が落ちる"
+        ],
+        [
+          "耐火被覆",
+          "鋼へ熱が伝わるのを遅らせる"
+        ]
       ]
     }
   ]

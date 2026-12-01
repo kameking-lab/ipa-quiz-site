@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。防湿層をコンクリート床板の上面に置くという記述です。",
+      "say": "正解はイ。地面に接する床では、コンクリート床板の下に防湿層を置きます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "土間床では、地盤からの湿気が床板に届く前に遮るため、通常はコンクリート床板の下に防湿層を設けます。",
+      "say": "土間床は、地面の上に下地と床を作るものです。イは、床板の上に防湿層を置くとしています。湿気は地面から上に来るので、コンクリートに届く前に遮ります。水分を通しにくい層を、通常はコンクリート床板の下に設けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、表面の弱い層が残ると、仕上げ材との接着性を低下させます。",
+      "say": "ロのレイタンスは表面の弱い層です。残したまま仕上げを貼ると、その層ごとはがれやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、床下地に関する硬練りの説明は、この設問では適切です。",
+      "say": "ハの硬練りは、流れやすさを抑えたコンクリートです。設問の床下地で使う調合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、下地表面のむらを取ってから木ごてずりを行う順序は適切です。",
+      "say": "ニの木ごてずりは木の道具で表面をこする工程です。先に大きなむらを取り、その後に行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "土間床の防湿層は、地盤側から上がる湿気を遮る役割です。",
+      "say": "湿気が来る地面の側で遮るため、防湿層は土間床の下側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "土間床に設ける防湿層は、コンクリート床板の上面とする。",
-      "error_span": "土間床に設ける防湿層は、コンクリート床板の上面とする。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイタンスは、床仕上げ材との接着性を低下させる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンクリートの調合は、硬練りとする。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -205,6 +205,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "土間床の湿気と表面処理",
+      "rows": [
+        [
+          "防湿層",
+          "コンクリート床板の下に設ける"
+        ],
+        [
+          "表面の弱い層",
+          "仕上げの付着を弱める"
+        ],
+        [
+          "木ごてずり",
+          "表面のむらを取った後"
+        ]
       ]
     }
   ]
