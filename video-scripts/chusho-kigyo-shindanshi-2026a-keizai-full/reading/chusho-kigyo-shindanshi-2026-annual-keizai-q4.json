@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。持ち家の帰属家賃は、営業余剰に含まれるです。",
+      "say": "正解はエ。持ち家の帰属家賃は営業余剰に含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "持ち家に住むと、自分に住宅サービスを提供しているとみなし、相当する家賃を評価します。その所得は営業余剰に入ります。",
+      "say": "エは、持ち家に住むことの価値を営業余剰に入れる話でした。帰属家賃は、同じ家を借りるなら払うはずの家賃です。自分が自分に住まいを提供したとみなし、その分を経済の計算に入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アルバイト給与は雇用者報酬であり、個人企業の労働と資本の所得が分離できない混合所得ではない。",
+      "say": "アは、アルバイトの給料を混合所得とする話でした。雇われた人の給料は雇用者報酬です。混合所得は、個人経営などで働いた分と商売のもうけを分けにくい所得です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "自家消費の家事サービスは通常ジー ディー ピーの生産境界外で、混合所得に計上しない。",
+      "say": "イは、家族のためにする家事を混合所得に含める話でした。家庭内の無償の家事は、通常の国内総生産の集計には入りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ジー ディー ピーにはこれらに加え固定資本減耗や生産、輸入品税引く補助金等が入り、二項だけの合計ではない。",
+      "say": "ウは、国内総生産を賃金と事業の所得だけで求める話でした。建物や設備の消耗にあたる分や、生産にかかる税から補助金を引いた分なども加わります。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "所得の区分は、誰がどの経済活動から受け取るかで決まります。",
+      "say": "持ち家の住宅サービスは、家賃を払っていなくても帰属家賃として計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,31 +176,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "大学生が夏休みのアルバイトで得る所得は、混合所得に含まれる。",
-      "error_span": "大学生が夏休みのアルバイトで得る所得は、混合所得に含まれる。",
+      "judgement_span": "アルバイトで得る所得",
+      "error_span": "アルバイトで得る所得",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "共稼ぎ世帯の家事労働は、混合所得に含まれる。",
-      "error_span": "共稼ぎ世帯の家事労働は、混合所得に含まれる。",
+      "judgement_span": "家事労働は、混合所得",
+      "error_span": "家事労働は、混合所得",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "分配面からみたGDP は、雇用者報酬と営業余剰・混合所得の合計に等しい。",
-      "error_span": "分配面からみたGDP は、雇用者報酬と営業余剰・混合所得の合計に等しい。",
+      "judgement_span": "雇用者報酬と営業余剰・混合所得の合計",
+      "error_span": "雇用者報酬と営業余剰・混合所得の合計",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "持ち家の帰属家賃は、営業余剰に含まれる。",
+      "judgement_span": "持ち家の帰属家賃",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -221,6 +221,37 @@
       "literal": "−",
       "meaning": "演算子",
       "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "term_list",
+      "title": "分配面のGDPの用語",
+      "rows": [
+        [
+          "持ち家の帰属家賃",
+          "営業余剰に含まれる"
+        ],
+        [
+          "アルバイトの給料",
+          "雇用者報酬"
+        ],
+        [
+          "個人事業の所得",
+          "労働と事業収益を分けにくい場合は混合所得"
+        ],
+        [
+          "家庭内の無償の家事",
+          "通常のGDPの計算の外"
+        ]
+      ],
+      "caption": "所得の発生源で区別"
     }
   ]
 }

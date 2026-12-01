@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。日本は、第一次所得収支の黒字が経常収支の黒字に寄与しているという選択肢です。",
+      "say": "正解はエ。日本は第一次所得収支の黒字が、経常収支の黒字を支えています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "日本では、海外投資から得られる所得などによる第一次所得収支の黒字が、貿易収支などの赤字を補い、経常黒字に寄与しています。",
+      "say": "エは、日本の黒字を支えているのが第一次所得収支だとする記述でした。第一次所得には、外国に投資して受け取る配当や利子などが入ります。日本ではこの受け取りの超過が大きく、貿易などの赤字を補っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アメリカは大幅な貿易赤字を所得黒字で相殺できず、経常収支は赤字傾向である。",
+      "say": "アは、アメリカが貿易で赤字でも、全体では黒字になるという話でした。図では、所得の黒字で貿易の赤字を埋めきれず、経常収支は赤字です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イギリスは貿易収支が赤字、サービス収支が黒字であり、記述は逆。",
+      "say": "イは、イギリスの貿易が黒字、サービスが赤字という話でした。図では貿易は赤字で、サービスは黒字です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ドイツは貿易収支を中心として経常黒字があり、赤字という前提が違う。",
+      "say": "ウは、ドイツの貿易の赤字が経常赤字につながるという話でした。ドイツは貿易が黒字で、それが経常収支の黒字を支えています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "経常収支は、貿易に加えて第一次所得収支などを合算して考えます。",
+      "say": "経常収支は貿易だけで決まらず、サービスや海外投資からの所得なども加わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,31 +211,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "アメリカは、貿易収支が赤字であるが、第一次所得収支の黒字が大きく、経\n常収支は黒字の傾向である。",
-      "error_span": "アメリカは、貿易収支が赤字であるが、第一次所得収支の黒字が大きく、経\n常収支は黒字の傾向である。",
+      "judgement_span": "黒字の傾向である",
+      "error_span": "黒字の傾向である",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "イギリスは、貿易収支は黒字であるが、サービス収支は赤字である。",
-      "error_span": "イギリスは、貿易収支は黒字であるが、サービス収支は赤字である。",
-      "reason_mode": "brief",
+      "judgement_span": "貿易収支は黒字",
+      "error_span": "貿易収支は黒字",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "ドイツの経常収支の赤字は、貿易収支の赤字が原因である。",
-      "error_span": "ドイツの経常収支の赤字は、貿易収支の赤字が原因である。",
-      "reason_mode": "brief",
+      "judgement_span": "ドイツの経常収支の赤字",
+      "error_span": "ドイツの経常収支の赤字",
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "日本は、第一次所得収支の黒字が経常収支の黒字に寄与している。",
+      "judgement_span": "第一次所得収支の黒字が経常収支の黒字に寄与",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -285,5 +285,39 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "table",
+      "title": "4か国の経常収支を支える項目",
+      "rows": [
+        [
+          "日本",
+          "第1次所得の黒字が大きい"
+        ],
+        [
+          "アメリカ",
+          "貿易の赤字を補いきれない"
+        ],
+        [
+          "イギリス",
+          "貿易は赤字・サービスは黒字"
+        ],
+        [
+          "ドイツ",
+          "貿易の黒字が寄与"
+        ]
+      ],
+      "caption": "貿易・サービス・所得を区別"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/chusho-kigyo-shindanshi/2026/keizai/2026-keizai-q2.png"
   ]
 }

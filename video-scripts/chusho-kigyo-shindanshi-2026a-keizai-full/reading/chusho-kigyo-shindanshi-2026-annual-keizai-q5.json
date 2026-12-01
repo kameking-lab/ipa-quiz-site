@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。名目ジー ディー ピー の成長率よりも実質ジー ディー ピー の成長率が小さいとき、ジー ディー ピー デフレーターの変化率はプラスであるという選択肢です。",
+      "say": "正解はエ。名目の成長率が実質の成長率を上回ると、デフレーターは上がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "名目成長率が実質成長率を上回れば名目スラッシュ実質の比率が上昇し、デフレーターの変化率は正となる。",
+      "say": "エは、金額で見た成長率が、物価の影響を除いた成長率より大きい場合でした。デフレーターは、名目の国内総生産を実質の国内総生産で割ったものです。分子の方が速く増えれば、割った値も大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ジー ディー ピーデフレーターは比較時点の数量を用いるパーシェ型が基本で、基準年数量固定のラスパイレス型ではない。",
+      "say": "アは、基準年の数量を固定するラスパイレス型とする話でした。基本の比較では、比較する年の数量を使うパーシェ型の考え方です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "名目ジー ディー ピー割る実質ジー ディー ピー掛ける100という比率であり、差額ではない。",
+      "say": "イは、名目から実質を引く話でした。値の差ではなく、名目が実質の何倍かを比べるので、割り算です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ジー ディー ピー統計は四半期、年次で公表され、ジー ディー ピーデフレーターも毎月の指数ではない。",
+      "say": "ウは、毎月出る指数とする話でした。国内総生産のデフレーターは、四半期や年ごとの国民経済計算で公表されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "物価の変化は、名目と実質のジーディーピーの比率から読み取れます。",
+      "say": "デフレーターは名目を実質で割るので、名目の方が速く伸びると上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,31 +181,31 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "GDP デフレーターは、基準年次の名目ウェイトを基準にして計算されるので、\nラスパイレス型の指数である。",
-      "error_span": "GDP デフレーターは、基準年次の名目ウェイトを基準にして計算されるので、\nラスパイレス型の指数である。",
+      "judgement_span": "ラスパイレス型の指数",
+      "error_span": "ラスパイレス型の指数",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "GDP デフレーターは、名目GDP から実質GDP を差し引くことで得ることが\nできる。",
-      "error_span": "GDP デフレーターは、名目GDP から実質GDP を差し引くことで得ることが\nできる。",
-      "reason_mode": "brief",
+      "judgement_span": "差し引くことで得る",
+      "error_span": "差し引くことで得る",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "内閣府は、物価の動きを捉えるために、GDP デフレーターを毎月公表してい\nる。",
-      "error_span": "内閣府は、物価の動きを捉えるために、GDP デフレーターを毎月公表してい\nる。",
+      "judgement_span": "毎月公表",
+      "error_span": "毎月公表",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "名目GDP の成長率よりも実質GDP の成長率が小さいとき、GDP デフレー\nターの変化率はプラスである。",
+      "judgement_span": "実質GDP の成長率が小さいとき",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -236,6 +236,31 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "名目GDPと実質GDP",
+      "rows": [
+        [
+          "名目GDP",
+          "実際の価格で評価"
+        ],
+        [
+          "実質GDP",
+          "物価変動の影響を除く"
+        ],
+        [
+          "デフレーター",
+          "名目 ÷ 実質 × 100"
+        ]
+      ],
+      "caption": "割り算で物価の影響を捉える"
     }
   ]
 }
