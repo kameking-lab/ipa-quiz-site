@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。シーアイエフです。",
+      "say": "正解はニ。運賃と保険料を含む条件はシーアイエフです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "シーアイエフは、売主が指定仕向港までの運賃と貨物保険料を負担する条件です。",
+      "say": "シーアイエフの売主は、指定の仕向港までの運賃に加え、輸送中の貨物にかける保険料も負担します。この二つを含むのが名称の手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "シーエフアールでは運賃を含みますが、売主に同じ保険手配の義務はありません。",
+      "say": "シーエフアールと比べると、売主が貨物保険を手配する点が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,6 +200,27 @@
       "literal": "CIF",
       "meaning": "原文の記号または技術表記",
       "reading": "シーアイエフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "海上輸送の貿易条件",
+      "caption": "売主の費用負担を比べる",
+      "rows": [
+        [
+          "CIF",
+          "指定仕向港までの運賃と保険料"
+        ],
+        [
+          "CFR",
+          "指定仕向港までの運賃"
+        ]
+      ]
     }
   ]
 }

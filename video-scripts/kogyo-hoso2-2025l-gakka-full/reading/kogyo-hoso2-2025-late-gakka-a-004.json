@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。容器と包装材料の質量は、風袋といいます。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "中身だけの質量を正味質量といいます。",
+      "say": "正味質量は、箱を外して中身だけを量った値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "容器やその他の包装材料の質量は風袋です。",
+      "say": "箱や緩衝材など、包むために足した分の質量が風袋です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "正味質量と風袋を合わせたものが総質量です。",
+      "say": "中身と包装を合わせて量った質量が総質量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -129,8 +129,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、正味質量は、包装に用いられた容器その他の包装材料の質量である。",
-      "error_span": "日本産業規格(JIS)によれば、正味質量は、包装に用いられた容器その他の包装材料の質量である。",
+      "judgement_span": "容器その他の包装材料の質量",
+      "error_span": "容器その他の包装材料の質量",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -148,6 +148,32 @@
       "literal": "JIS",
       "meaning": "原文の記号または技術表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "包装貨物の質量",
+      "caption": "総質量は正味質量と風袋の合計",
+      "rows": [
+        [
+          "正味質量",
+          "中身"
+        ],
+        [
+          "風袋",
+          "容器・包装材料"
+        ],
+        [
+          "総質量",
+          "中身と包装を合わせた質量"
+        ]
+      ]
     }
   ]
 }

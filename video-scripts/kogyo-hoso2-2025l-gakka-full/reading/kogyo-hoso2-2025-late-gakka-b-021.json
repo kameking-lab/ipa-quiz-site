@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。価格です。",
+      "say": "正解はニ。取引価格は、ふつうパッキングリストに書きません。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "パッキングリストには、寸法、体積など、どの貨物がどのように梱包されているかを示す情報を記載します。",
+      "say": "箱の寸法や体積が分かると、貨物を扱う人が荷姿を確認できます。価格は荷物の包み方ではなく売買の情報なので、商業送り状の項目です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "取引価格は通常、商業送り状に記載する項目です。",
+      "say": "包装の明細はパッキングリスト、取引価格は商業送り状で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,6 +178,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "輸出書類の記載事項",
+      "caption": "荷姿と取引の情報を区別する",
+      "rows": [
+        [
+          "パッキングリスト",
+          "寸法・体積・荷揚港など"
+        ],
+        [
+          "商業送り状",
+          "価格などの取引情報"
+        ]
+      ]
     }
   ]
 }
