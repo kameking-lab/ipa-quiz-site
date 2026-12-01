@@ -60,7 +60,7 @@
       "id": "choice-1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。5人割る1人。",
+      "say": "1番。従業員5人、技能検定に合格した整備士1人。",
       "transform_codes": [
         "format",
         "label",
@@ -74,7 +74,7 @@
       "id": "choice-2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。6人割る1人。",
+      "say": "2番。従業員6人、技能検定に合格した整備士1人。",
       "transform_codes": [
         "format",
         "label",
@@ -88,7 +88,7 @@
       "id": "choice-3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。18人割る4人。",
+      "say": "3番。従業員18人、技能検定に合格した整備士4人。",
       "transform_codes": [
         "format",
         "label",
@@ -102,7 +102,7 @@
       "id": "choice-4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。25人割る7人。",
+      "say": "4番。従業員25人、技能検定に合格した整備士7人。",
       "transform_codes": [
         "format",
         "label",
@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、25人割る7人です。",
+      "say": "正解は4番。従業員25人に対し、技能検定に合格した整備士7人です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「25人割る7人」という内容でした。従業員の4分の1以上という要件を算出すると25わる4イコール6.25人であり、整数で7人以上が必要となる。",
+      "say": "4番は、従業員25人、技能検定に合格した整備士7人という組合せでした。道路運送車両法施行規則のこの問題では、従業員の4分の1以上が必要です。条件の従業員数は5人、6人、18人、25人です。25を4で割ると6.25です。人数は整数なので、7人以上必要です。要件を満たします。",
       "transform_codes": [
         "format",
         "label",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「5人割る1人」という内容でした。従業員5人の4分の1は1.25人であり、要件を満たすには2人以上が必要となる。",
+      "say": "1番は、従業員5人、技能検定に合格した整備士1人という組合せでした。5を4で割ると1.25です。人数は整数なので、2人以上必要です。必要な人数に足りません。",
       "transform_codes": [
         "format",
         "label",
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「6人割る1人」という内容でした。従業員6人の4分の1は1.5人なので、1人では足りず2人以上が必要となる。",
+      "say": "2番は、従業員6人、技能検定に合格した整備士1人という組合せでした。6を4で割ると1.5です。人数は整数なので、2人以上必要です。必要な人数に足りません。",
       "transform_codes": [
         "format",
         "label",
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「18人割る4人」という内容でした。従業員18人の4分の1は4.5人です。4人では不足するので5人以上が必要となる。",
+      "say": "3番は、従業員18人、技能検定に合格した整備士4人という組合せでした。18を4で割ると4.5です。人数は整数なので、5人以上必要です。必要な人数に足りません。",
       "transform_codes": [
         "format",
         "label",
@@ -227,6 +227,54 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "／",
+      "meaning": "従業員数と技能検定合格者数の区切り",
+      "reading": "従業員何人、技能検定に合格した整備士何人"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "従業員の1/4以上に必要な人数",
+      "rows": [
+        [
+          "従業員5人",
+          "5 ÷ 4＝1.25 → 2人以上"
+        ],
+        [
+          "従業員6人",
+          "6 ÷ 4＝1.5 → 2人以上"
+        ],
+        [
+          "従業員18人",
+          "18 ÷ 4＝4.5 → 5人以上"
+        ],
+        [
+          "従業員25人",
+          "25 ÷ 4＝6.25 → 7人以上"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "割合",
+          "value": "従業員の1/4以上"
+        },
+        {
+          "label": "従業員数",
+          "value": "5人、6人、18人、25人"
+        }
+      ]
     }
   ]
 }
