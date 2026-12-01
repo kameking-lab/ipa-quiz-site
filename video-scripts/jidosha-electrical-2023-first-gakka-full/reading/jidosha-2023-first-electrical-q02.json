@@ -1,0 +1,299 @@
+{
+  "question_id": "jidosha-2023-first-electrical-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/jidosha/content/001766392.pdf#page=2",
+    "answer_url": "https://www.mlit.go.jp/jidosha/content/001766393.pdf",
+    "law_reference_date": "2023-07-19"
+  },
+  "original": {
+    "prompt": "抵抗をR、電流をI、電流を流している時間をt、発熱量をHとした場合、ジュールの法則を表す式として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "H = IRt²"
+      },
+      {
+        "label_official": "2",
+        "text": "H = I²Rt"
+      },
+      {
+        "label_official": "3",
+        "text": "H = (IR)²t"
+      },
+      {
+        "label_official": "4",
+        "text": "H = IR²t"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ジュールの法則について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ジュールの法則。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗をアール、電流をアイ、電流を流している時間をt、発熱量をエイチとした場合、ジュールの法則を表す式として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エイチに等しいアイRtの2乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチに等しいアイの2乗Rt。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エイチに等しい、アイアール、の2乗t。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エイチに等しいアイアールの2乗t。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジュールの法則について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エイチに等しいアイの2乗Rtです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エイチに等しいアイの2乗Rt、という内容でした。抵抗で消費する電力アイの2乗アールに通電時間tを掛けると、発熱量エイチに等しいアイの2乗Rtになります。電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エイチに等しいアイRtの2乗、という内容でした。電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エイチに等しい、アイアール、の2乗t、という内容でした。括弧内全体を二乗すると抵抗アールも二乗されるが、発熱量は抵抗に比例する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エイチに等しいアイアールの2乗t、という内容でした。二乗するのは抵抗アールではなく電流アイです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "H = IRt²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "H = I²Rt",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "H = (IR)²t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "H = IR²t",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "英字または略語",
+      "reading": "アール"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字または略語",
+      "reading": "アイ"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字または略語",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "IR",
+      "meaning": "英字または略語",
+      "reading": "アイアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "ジュールの法則",
+      "rows": [
+        [
+          "2番 H = I²Rt",
+          "抵抗で消費する電力I²Rに通電時間tを掛けると、発熱量H = I²Rtとなる"
+        ],
+        [
+          "1番 H = IRt²",
+          "電流は二乗し、時間は一乗で掛けるため、この式では指数が入れ替わっている"
+        ],
+        [
+          "3番 H = (IR)²t",
+          "括弧内全体を二乗すると抵抗Rも二乗されるが、発熱量は抵抗に比例する"
+        ],
+        [
+          "4番 H = IR²t",
+          "二乗するのは抵抗Rではなく電流Iである"
+        ]
+      ]
+    }
+  ]
+}
