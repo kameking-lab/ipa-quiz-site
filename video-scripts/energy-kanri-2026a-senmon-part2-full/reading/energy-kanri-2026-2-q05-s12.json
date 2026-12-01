@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。キュー、添字エイチ割るダブリューです。",
+      "say": "正解はア。温熱利用の成績係数は、放出熱を入力仕事で割った値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -205,7 +205,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "温熱利用では高温側に与える熱キュー添字エイチを有用出力とし、シー、オー、ピーイコールキュー、添字エイチ割るダブリュー。",
+      "say": "アは高温側に渡した熱を、圧縮に使った仕事で割ります。暖房などに使うときの目的は、温めたい場所に熱を届けることです。",
       "transform_codes": [
         "formula"
       ],
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。これは冷熱利用時の成績係数です。",
+      "say": "イは低温側の吸収熱を使う計算です。どれだけ冷やせたかを示します。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。定義が逆であり、キュー、添字エイチ割るダブリューが温熱利用シー、オー、ピー。",
+      "say": "ウは仕事を高温側の放出熱で割っています。温熱利用の成績係数の逆数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -236,7 +236,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。冷熱利用シー、オー、ピーの逆数で、温熱利用時の有用熱量キュー添字エイチも含まない。",
+      "say": "エは仕事を低温側から奪った熱で割ります。暖房で利用する熱は高温側の放出熱です。",
       "transform_codes": [
         "formula",
         "label"
@@ -247,7 +247,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄12は、キュー、添字エイチ割るダブリューです。",
+      "say": "同じ装置でも、冷房の成績と暖房の成績は、利用する側の熱を選んで計算します。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "q_L/w",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "w/q_H",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -424,6 +424,38 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "calc",
+      "title": "温熱利用の成績係数",
+      "rows": [
+        [
+          "暖房の効果",
+          "高温側の放出熱 q_H"
+        ],
+        [
+          "必要な入力",
+          "圧縮仕事 w"
+        ],
+        [
+          "温熱 COP",
+          "q_H ÷ w"
+        ]
+      ],
+      "pinned_numbers": [
+        "放熱：状態2から3",
+        "圧縮：状態1から2"
+      ],
+      "progressive": true
     }
   ]
 }

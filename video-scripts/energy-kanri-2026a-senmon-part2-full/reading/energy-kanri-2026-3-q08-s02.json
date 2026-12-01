@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。窒素酸化物です。",
+      "say": "正解はイ。排気処理の対象になるのは窒素酸化物です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エヌ、エイチ、添字3、中の窒素から燃料由来のノックスが生成し得るため、低減・除去が課題となります。",
+      "say": "イの窒素酸化物です。アンモニアには窒素が含まれます。燃えるときにその窒素の一部が酸素と結び付くので、空気を汚す窒素酸化物ができることがあります。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エヌ、エイチ、添字3、は硫黄を含まず、その組成に由来するソックスは生じない。",
+      "say": "アの硫黄酸化物のもとになる硫黄は、アンモニアには含まれません。",
       "transform_codes": [
         "formula",
         "label",
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水蒸気は生成するが、この文脈で除去装置を必要とする燃焼汚染物質はノックス。",
+      "say": "ウの水蒸気は燃焼でできますが、この設問で除去すべき汚染物質として問うものではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。エヌ、エイチ、添字3、は炭素を含まないため、組成に由来する炭素質のすすを生じない。",
+      "say": "エのすすのもとになる炭素も、アンモニア自体には含まれません。",
       "transform_codes": [
         "formula",
         "label"
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄2は、窒素酸化物です。",
+      "say": "二酸化炭素が燃料から出ない場合でも、燃料中の窒素に由来する排出物を確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "水蒸気",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "すす",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -307,6 +307,33 @@
       "literal": "SOx",
       "meaning": "読み方",
       "reading": "ソックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "アンモニア燃焼で対策する排出物",
+      "rows": [
+        [
+          "燃料に含まれる元素",
+          "N と H"
+        ],
+        [
+          "窒素が酸素と反応",
+          "窒素酸化物ができることがある"
+        ],
+        [
+          "排出を抑える対象",
+          "窒素酸化物 NOₓ"
+        ]
+      ]
     }
   ]
 }

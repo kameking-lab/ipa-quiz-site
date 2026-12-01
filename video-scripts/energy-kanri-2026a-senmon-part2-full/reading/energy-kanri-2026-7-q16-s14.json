@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ブイ、ダブリュー、ブイです。",
+      "say": "正解はエ。水の流量を負荷に合わせて変えるのは、ブイダブリューブイです。",
       "transform_codes": [
         "formula",
         "label"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "水系統の流量を負荷に応じて変える方式はブイ、ダブリュー、ブイ括弧、ブイ、エー、アール、アイ、エー、ビー、エル、イーダブリュー、エー、ティー、イー、アールブイ、オー、エル、ユー、エム、イー、括弧閉じ。",
+      "say": "エのブイダブリューブイは変流量方式です。冷房の必要量が小さいときは、水を送るポンプの回転を落とします。送る水の量が減り、動かす電力を抑えられます。",
       "transform_codes": [
         "format",
         "formula"
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。シー、エー、ブイは定風量の空気系統の方式。この空欄ではブイ、ダブリュー、ブイが該当します。",
+      "say": "アのシーエーブイは、空気を一定量送る定風量方式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シー、ダブリュー、ブイは定流量の水系統の方式。",
+      "say": "イのシーダブリューブイは、水を一定量送る定流量方式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ブイ、エー、ブイは変風量の空気系統の方式。",
+      "say": "ウのブイエーブイは、空気の量を変える変風量方式です。",
       "transform_codes": [
         "formula",
         "label"
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "ポンプの回転数を下げると部分負荷時の搬送動力を削減できます。",
+      "say": "エーは空気、ダブリューは水です。量を一定に保つ方式と、必要に応じて変える方式を区別します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "CAV",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -335,6 +335,37 @@
       "literal": "Volume",
       "meaning": "英字・変数",
       "reading": "ブイ、オー、エル、ユー、エム、イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "空調で風量と水量を制御する",
+      "rows": [
+        [
+          "CAV",
+          "空気・定風量"
+        ],
+        [
+          "VAV",
+          "空気・変風量"
+        ],
+        [
+          "CWV",
+          "水・定流量"
+        ],
+        [
+          "VWV",
+          "水・変流量"
+        ]
+      ]
     }
   ]
 }

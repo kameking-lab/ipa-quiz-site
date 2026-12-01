@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。どちらにも依存しないです。",
+      "say": "正解はエ。十分に発達した層流のヌセルト数は、どちらの数にも依存しません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "物性一定で十分発達した円管層流ではエヌ、ユーは境界条件に応じた定数となり、アール、イーとピー、アールに依存しません。",
+      "say": "エの、どちらにも依存しない、です。円管の中で流れと温度の分布が十分に発達し、流体の性質が一定なら、ヌセルト数は加熱の仕方ごとに一定です。",
       "transform_codes": [
         "formula"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。十分発達した円管層流のエヌ、ユーはこの条件ではピー、アールにも依存しません。",
+      "say": "アはプラントル数だけで変わるとしています。これは熱と流れの広がり方の比ですが、この層流の条件では使いません。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。十分発達した円管層流のエヌ、ユーはアール、イーにも依存しません。",
+      "say": "イはレイノルズ数だけで変わるとしています。流れの形が十分に発達したという前提では、その数を変えて決める値ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。両方に依存するのは代表的な乱流相関式の性質です。",
+      "say": "ウは両方で変わるとしています。代表的な乱流の計算式はそのような形ですが、設問は十分に発達した層流です。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄5は、どちらにも依存しないです。",
+      "say": "層流で流れと温度の分布が十分整っている場合は、壁の温度を一定にするか、与える熱を一定にするかで値が決まります。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "プラントル数のみに依存する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイノルズ数のみに依存する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "両方に依存する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -292,6 +292,33 @@
       "literal": "Pr",
       "meaning": "英字・変数",
       "reading": "ピー、アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "十分に発達した円管層流",
+      "rows": [
+        [
+          "前提",
+          "物性一定、流れと温度分布が十分に発達"
+        ],
+        [
+          "ヌセルト数",
+          "加熱の条件ごとに一定"
+        ],
+        [
+          "この前提で依存しない数",
+          "Re と Pr"
+        ]
+      ]
     }
   ]
 }

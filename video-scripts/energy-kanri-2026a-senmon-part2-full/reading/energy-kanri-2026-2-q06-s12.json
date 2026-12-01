@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エー、添字シー割るエー、添字エーです。",
+      "say": "正解はア。流速エーを流速シーで割ると、面積シーを面積エーで割った値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "非圧縮性なのでエー添字エー、ダブリュー添字エーイコールエー、添字シーダブリュー添字シー。",
+      "say": "アは、シーの断面積をエーの断面積で割ります。流体の密度を一定とすると、1秒に各断面を通る体積が同じです。断面が狭い方では、同じ量を通すため速さが大きくなります。",
       "transform_codes": [
         "formula"
       ],
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。断面積が大きいほど速度は小さく、速度比と面積比は逆になります。",
+      "say": "イは面積エーをシーで割ります。流速の割り算とは逆の向きで面積を割ります。",
       "transform_codes": [
         "label"
       ],
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。連続の式は流速と面積の積が一定で、平方根を取らない。",
+      "say": "ウは面積比の向きは合いますが、同じ流量を表すには平方根を取りません。",
       "transform_codes": [
         "label"
       ],
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。面積比の向きが逆であり、平方根も不要。",
+      "say": "エはエーをシーで割った値の平方根です。比が逆で、平方根も不要です。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。面積比は逆数を1乗で用いる。2乗ではありません。",
+      "say": "オは面積エーをシーで割って2乗します。流量は断面積と速さを1回ずつ掛けた量です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "したがってダブリュー添字エー割るダブリュー、添字シーイコールエー、添字シー割るエー、添字エーとなります。",
+      "say": "面積と流速の積を両方の断面で書いてから、流速の比が残るように式を移します。",
       "transform_codes": [
         "formula"
       ],
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "A_A/A_C",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -279,7 +279,7 @@
       "verdict": "incorrect",
       "judgement_span": "√(A_A/A_C)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -424,6 +424,35 @@
       "literal": "Aw",
       "meaning": "英字・変数",
       "reading": "エー、ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "calc",
+      "title": "オリフィスでの流速と断面積",
+      "rows": [
+        [
+          "流れる体積は同じ",
+          "A_A × w_A = A_C × w_C"
+        ],
+        [
+          "流速の比",
+          "w_A/w_C = A_C/A_A"
+        ]
+      ],
+      "pinned_numbers": [
+        "断面Aと断面C",
+        "密度は一定"
+      ],
+      "progressive": true
     }
   ]
 }

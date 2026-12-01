@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。潜熱です。",
+      "say": "正解はイ。高発熱量に足されるのは、水蒸気が水に戻るときの潜熱です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "高発熱量は生成水蒸気を液体まで凝縮したときの潜熱を含む。",
+      "say": "イの潜熱です。水蒸気が水になると、温度を下げた分とは別に、状態の変化で熱が出ます。高発熱量ではこの熱も回収できると考え、低発熱量では含めません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。顕熱は温度変化による熱で、同じ基準温度における水の相変化の差ではありません。",
+      "say": "アの顕熱は、物の温度が変わったときに受け渡す熱です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。比熱は温度を変えるのに必要な熱の係数で、発熱量差そのものではありません。",
+      "say": "ウの比熱は、同じ質量の物の温度を1度変えるのに必要な熱を表します。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。比容積は単位質量の体積であり、熱量ではありません。",
+      "say": "エの比容積は、物の1キログラム当たりの体積です。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "低発熱量はその凝縮潜熱を含まない。",
+      "say": "高発熱量と低発熱量は、燃焼でできた水を液体まで戻すか、水蒸気として扱うかが違います。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "顕熱",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "比熱",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -328,6 +328,33 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "高発熱量と低発熱量",
+      "rows": [
+        [
+          "高発熱量",
+          "生成した水の凝縮潜熱を含める"
+        ],
+        [
+          "低発熱量",
+          "生成した水の凝縮潜熱を含めない"
+        ],
+        [
+          "両者の差",
+          "水が気体から液体になるときの熱"
+        ]
+      ]
     }
   ]
 }

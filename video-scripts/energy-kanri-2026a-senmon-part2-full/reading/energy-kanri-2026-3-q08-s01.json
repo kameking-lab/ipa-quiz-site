@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。シーオーツーです。",
+      "say": "正解はア。アンモニア自体の燃焼で生じないのは、二酸化炭素です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エヌ、エイチ、添字3、は炭素を含まないため、燃料中の炭素に由来するシーオーツーを燃焼時に排出しません。",
+      "say": "アの二酸化炭素です。二酸化炭素を作るには炭素が必要です。アンモニアは窒素と水素の化合物なので、その燃料中の元素から二酸化炭素はできません。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。燃料中の窒素からエヌ、オー等の窒素酸化物が生じ得るため、排出しない物質とはいえない。",
+      "say": "イの一酸化窒素は、燃料や空気の窒素が関わって生じることがあります。",
       "transform_codes": [
         "formula",
         "label"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エヌオーツーも窒素酸化物の一種で、燃焼時の生成・排出の抑制が必要。",
+      "say": "ウの二酸化窒素も窒素酸化物で、燃焼後の排気に含まれ得ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。水素を含むエヌ、エイチ、添字3、の燃焼ではエイチツーオーが生成します。",
+      "say": "エの水は、燃料の水素が酸素と結び付くとできます。",
       "transform_codes": [
         "formula",
         "label",
@@ -213,7 +213,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "製造時の排出とは区別します。",
+      "say": "燃料そのものが燃える段階と、燃料を作ったり運んだりする段階の排出は区別します。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "NO",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -322,6 +322,33 @@
       "literal": "H₂O",
       "meaning": "読み方",
       "reading": "エイチツーオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "アンモニア燃焼時の生成物",
+      "rows": [
+        [
+          "燃料 NH₃",
+          "窒素と水素。炭素を含まない"
+        ],
+        [
+          "炭素由来",
+          "アンモニア自体からCO₂は出ない"
+        ],
+        [
+          "燃焼後に確認するもの",
+          "水、窒素酸化物など"
+        ]
+      ]
     }
   ]
 }

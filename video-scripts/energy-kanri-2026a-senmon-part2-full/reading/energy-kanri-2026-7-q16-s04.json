@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。二次エネルギーです。",
+      "say": "正解はイ。設問の成績係数を計算する基準は二次エネルギーです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "出題時点のジェー、アイ、エスに関する原問では、使用した電力と加熱源を二次エネルギー基準で扱う成績係数を問う。",
+      "say": "イの二次エネルギーです。成績係数は、使ったエネルギーでどれだけ冷やせたかの割合です。設問の規格では、発電前のもとの資源までさかのぼらず、装置に入る電力や加熱源のエネルギーで数えます。",
       "transform_codes": [
         "formula"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。一次エネルギーは発電等の変換前まで遡る評価だが、原問の出題時点のジェー、アイ、エスによる成績係数は二次エネルギー基準。",
+      "say": "アの一次エネルギーは、発電などで形を変える前の資源の段階で数えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。高発熱量は生成水の凝縮潜熱を含む燃料の熱量であり、電力と加熱源に共通するここでの評価基準の名称ではありません。",
+      "say": "ウの高発熱量は、燃えてできた水蒸気が水になるときの熱を含めます。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。低発熱量は凝縮潜熱を含めない発熱量であり、電力も含めたエネルギー基準の分類ではありません。",
+      "say": "エの低発熱量は、燃えてできた水蒸気を水に戻す熱を含めず数えます。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄4は、二次エネルギーです。",
+      "say": "成績係数を比べるときは、電力や熱をどの段階で数える値かを確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "一次エネルギー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "高発熱量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "低発熱量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -266,6 +266,33 @@
       "literal": "JIS",
       "meaning": "英字・変数",
       "reading": "ジェー、アイ、エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "吸収冷凍機の成績係数で数えるもの",
+      "rows": [
+        [
+          "分子",
+          "装置が取り除いた熱"
+        ],
+        [
+          "分母",
+          "装置が使った電力や加熱源のエネルギー"
+        ],
+        [
+          "設問の基準",
+          "2次エネルギー"
+        ]
+      ]
     }
   ]
 }

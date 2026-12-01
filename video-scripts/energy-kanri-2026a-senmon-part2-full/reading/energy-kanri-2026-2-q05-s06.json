@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。等エントロピーです。",
+      "say": "正解はイ。理想の圧縮では、エントロピーが変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "理論圧縮は可逆断熱であり、エントロピーが変化しません。",
+      "say": "イの等エントロピーです。エントロピーは、熱の出入りや摩擦などで変化する状態量です。理想の圧縮では外と熱を交換せず、摩擦などの損失もないと考えるので、一定になります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。等エンタルピーは絞り過程で比エンタルピーが一定となる変化。この空欄では等エントロピーが適切。",
+      "say": "アの等エンタルピーは、主に圧力を弁で下げる絞りに用いる条件です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。等圧は圧力が一定の変化。",
+      "say": "ウの等圧は圧力一定です。圧縮機では圧力が上がります。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等温は温度が一定の変化。",
+      "say": "エの等温は温度一定です。断熱で圧縮すると温度は上がります。",
       "transform_codes": [
         "label"
       ],
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。等容は体積が一定の変化。",
+      "say": "オの等容は容積一定です。気体を押し縮める圧縮では容積が減ります。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ティー対エス線図で1から次に2は鉛直線となります。",
+      "say": "熱を受け渡しせず損失のない理想過程では、圧力や温度が変わってもエントロピーが一定です。",
       "transform_codes": [
         "formula",
         "label"
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "等エンタルピー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "等圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "等温",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "等容",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -363,6 +363,34 @@
       "literal": "→",
       "meaning": "式・化学式の記号",
       "reading": "から次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "理想的な冷媒の圧縮",
+      "rows": [
+        [
+          "前提",
+          "断熱・摩擦などの損失なし"
+        ],
+        [
+          "一定の量",
+          "比エントロピー s₁ = s₂"
+        ],
+        [
+          "変わる量",
+          "圧力・温度・比容積"
+        ]
+      ]
     }
   ]
 }

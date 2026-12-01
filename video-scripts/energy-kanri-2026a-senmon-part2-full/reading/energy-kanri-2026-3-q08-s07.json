@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アンモニアの方が小さいです。",
+      "say": "正解はイ。同じ1キログラムなら、アンモニアの発熱量の方が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "単位質量では水素が約143メガジュール毎キログラム、アンモニアが22.5メガジュール毎キログラムなので、アンモニアの方が小さい。",
+      "say": "イのアンモニアの方が小さい、です。アンモニアの測定値は1キログラム当たり22.5メガジュールです。水素は1キロモルが約2キログラムで、286メガジュールを2で割ると143です。質量をそろえると水素が大きくなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。水素は約286割る2イコール143メガジュール毎キログラムで、アンモニアの22.5メガジュール毎キログラムより大きい。",
+      "say": "アのアンモニアの方が大きいという向きは、22.5と143の比較と逆です。",
       "transform_codes": [
         "format",
         "formula",
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。窒素を含むエヌ、エイチ、添字3、の単位質量発熱量は水素より大幅に小さく、同程度ではありません。",
+      "say": "ウの同程度という説明も、1キログラム当たりでは6倍以上の差があるので合いません。",
       "transform_codes": [
         "formula",
         "label"
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄7は、アンモニアの方が小さいです。",
+      "say": "キロモルごとの熱を比べる前に、設問が求めるように、どちらも同じ質量当たりに直します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "アンモニアの方が大きい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "両者同程度である",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -307,6 +307,37 @@
       "literal": "NH",
       "meaning": "英字・変数",
       "reading": "エヌ、エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "1 kg当たりの高発熱量を比較",
+      "rows": [
+        [
+          "水素",
+          "286 MJ/kmol ÷ 2 kg/kmol ≈ 143 MJ/kg"
+        ],
+        [
+          "アンモニア",
+          "測定値22.5 MJ/kg"
+        ],
+        [
+          "比較",
+          "アンモニア ＜ 水素"
+        ]
+      ],
+      "pinned_numbers": [
+        "水素286 MJ/kmol、約2 kg/kmol",
+        "アンモニア22.5 MJ/kg"
+      ],
+      "progressive": true
     }
   ]
 }

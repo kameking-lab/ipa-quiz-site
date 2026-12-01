@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。比熱です。",
+      "say": "正解はエ。小さい方が望ましいのは比熱です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "比熱が小さく軽量なら、昇温時に炉壁や断熱材に蓄える熱を減らし、起動時のエネルギー損失を抑えられる。",
+      "say": "エの比熱は、同じ重さの材料を同じ温度だけ上げるのにいる熱です。比熱の小さい材料を使うと、炉を温め始めたとき、壁に取られる熱を減らせます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -184,7 +184,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。温度勾配は運転や配置で決まる状態の勾配で、ここで小さくしたい材料自体の熱容量の物性ではありません。",
+      "say": "アの温度勾配は、場所によって温度がどれだけ変わるかを表します。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。熱抵抗はむしろ大きいほど伝熱損失を減らせるため、小さいことを望むという説明と逆。",
+      "say": "イの熱抵抗は、熱の通りにくさです。外への熱を抑えるには、大きい方が向きます。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。熱伝達率は境界面の熱交換に関係する量で、材料の蓄熱を小さくする物性としては比熱が適切。",
+      "say": "ウの熱伝達率は、表面と流体の間での熱のやりとりのしやすさです。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄9は、比熱です。",
+      "say": "運転を始めるときの壁の蓄熱は、壁を軽くし、同じ重さで必要な熱も小さくすると減らせます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "温度勾配",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱伝達率",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -288,6 +288,29 @@
       "literal": "[10]",
       "meaning": "識別記号",
       "reading": "空欄10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "炉壁の熱損失を抑える",
+      "rows": [
+        [
+          "外へ逃げる熱",
+          "熱抵抗を大きくする"
+        ],
+        [
+          "昇温時に壁にたまる熱",
+          "比熱と質量を小さくする"
+        ]
+      ]
     }
   ]
 }

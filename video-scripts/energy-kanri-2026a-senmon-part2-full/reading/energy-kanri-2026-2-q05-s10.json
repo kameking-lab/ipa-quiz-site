@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エイチ、添字2、マイナスエイチ、添字3です。",
+      "say": "正解はア。放出熱は、状態2から状態3の比エンタルピーを引いた値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "凝縮器から放出する熱量は冷媒の比エンタルピー減少分で、エイチ、添字2、マイナスエイチ、添字3。",
+      "say": "アは入口の状態2から出口の状態3を引きます。凝縮器では冷媒が気体から液になり、エネルギーを熱として外へ渡します。その減った分が放出熱です。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。放出量を正とするので入口エイチ、添字2、から出口エイチ、添字3、を引く。",
+      "say": "イは出口から入口を引くので、外へ出た熱の量を正で表せません。",
       "transform_codes": [
         "formula",
         "label"
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。凝縮時の熱量は入口と出口のエンタルピー差であり、温度差とエントロピー差の積ではありません。",
+      "say": "ウはエントロピー差と温度差の積です。気体が液に変わって放つ熱は、比エンタルピーの減り方で求めます。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。この積は熱移動の一般式ではなく、エイチ、添字2、マイナスエイチ、添字3、を用います。",
+      "say": "エも同じ2種類の差を掛けています。ここでは入口と出口の比エンタルピーの引き算です。",
       "transform_codes": [
         "formula",
         "label"
@@ -224,7 +224,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄10は、エイチ、添字2、マイナスエイチ、添字3です。",
+      "say": "凝縮器では、冷媒から減ったエネルギーが外に渡ります。入口の値から出口の値を引きます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "(s₃−s₂)(T₃−T₂)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -396,6 +396,38 @@
       "literal": "₃",
       "meaning": "式・化学式の記号",
       "reading": "、添字3、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "凝縮器で外に捨てる熱",
+      "rows": [
+        [
+          "入口",
+          "状態2の高圧蒸気"
+        ],
+        [
+          "出口",
+          "状態3の高圧液"
+        ],
+        [
+          "放出した熱",
+          "q_H = h₂ − h₃"
+        ]
+      ],
+      "pinned_numbers": [
+        "凝縮：状態2から3",
+        "凝縮器では軸仕事をしない"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エネルギー損失です。",
+      "say": "正解はア。実際の流れを求めるときは、エネルギー損失を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "理想的なベルヌーイの式で求めた速度と実際の速度の差を、エネルギー損失を考慮する係数シーで補正します。",
+      "say": "アのエネルギー損失です。穴を通って速さが大きく変わると、流れが乱れ、そのエネルギーの一部が摩擦などで失われます。損失がない式で求めた量に係数を掛けて補正します。",
       "transform_codes": [
         "label"
       ],
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。サージングは系の自励振動であり、この定常流量の補正要因ではありません。",
+      "say": "イのサージングは、送風機や管の圧力や流量が自ら振動する現象です。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。可逆断熱変化は損失を伴わない理想過程で、実流量の減少を補正しません。",
+      "say": "ウの可逆断熱変化は、熱の出入りや損失のない理想の変化です。実際の流れの損失を表せません。",
       "transform_codes": [
         "label"
       ],
@@ -238,7 +238,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。非圧縮性は既に仮定した条件で、係数シーは実際の損失を表す。",
+      "say": "エの非圧縮性は、圧力が変わっても密度を一定とみなす前提です。損失とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -248,7 +248,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄13は、エネルギー損失です。",
+      "say": "理想式で求めた流れと実際の流れがずれる場合は、摩擦や流れの乱れによる損失を補正します。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -267,7 +267,7 @@
       "verdict": "incorrect",
       "judgement_span": "サージング",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -283,7 +283,7 @@
       "verdict": "incorrect",
       "judgement_span": "非圧縮性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s20"
     }
   ],
@@ -450,6 +450,33 @@
       "literal": "④",
       "meaning": "識別記号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21"
+      ],
+      "kind": "compare",
+      "title": "穴を通る実際の流れ",
+      "rows": [
+        [
+          "理想の式",
+          "エネルギーの損失なし"
+        ],
+        [
+          "実際の流れ",
+          "摩擦や乱れでエネルギーを失う"
+        ],
+        [
+          "補正",
+          "係数で実際の流れに近づける"
+        ]
+      ]
     }
   ]
 }

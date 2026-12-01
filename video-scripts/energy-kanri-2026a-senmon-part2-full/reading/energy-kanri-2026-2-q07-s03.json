@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。層流です。",
+      "say": "正解はア。レイノルズ数250では層流です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アール、イーイコール250は円管内流れの遷移の目安約2300より十分小さく、層流です。",
+      "say": "アの層流です。層流では、液体は層になって流れ、流れの向きが大きく乱れません。円管の流れが乱れ始める目安はレイノルズ数2300前後です。250はこれより十分小さい値です。",
       "transform_codes": [
         "formula"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アール、イーイコール250は十分小さく、乱流となる範囲ではありません。",
+      "say": "イの乱流は、流れの向きや速さが不規則に変わる状態です。250ではその領域から離れています。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。アール、イーイコール250は層流であり、強く乱れた流れではありません。",
+      "say": "ウの高乱流は強く乱れた状態を指します。今回の数値はむしろ層流の範囲です。",
       "transform_codes": [
         "formula",
         "label"
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。アール、イーイコール250は遷移域の目安より十分小さい。",
+      "say": "エの遷移流は、層流から乱流になる途中の流れです。250は境目よりかなり小さい値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄3は、層流です。",
+      "say": "円管では、レイノルズ数を流れが乱れ始める目安と比べれば、層流かどうかを判断できます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "乱流",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "高乱流",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "遷移流",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -304,6 +304,33 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "円管の流れの判定",
+      "rows": [
+        [
+          "今回のレイノルズ数",
+          "250"
+        ],
+        [
+          "境目の目安",
+          "約2,300"
+        ],
+        [
+          "判定",
+          "十分小さいので層流"
+        ]
+      ]
     }
   ]
 }

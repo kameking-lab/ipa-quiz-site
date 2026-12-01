@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1割る括弧、1割るエイチ、添字1、プラス2かけるエル、添字ジー割るケー、添字ジープラスエル、添字エー割るケー、添字エープラス1割るエイチ、添字2、括弧閉じです。",
+      "say": "正解はイ。両面と空気層に加えて、ガラス2枚の熱抵抗を足し、その逆数を取ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "直列の熱抵抗は高温側対流1割るエイチ、添字1、ガラス2枚2エル添字ジー割るケー、添字ジー、空気層エル添字エー割るケー、添字エー、低温側対流1割るエイチ、添字2、の和。",
+      "say": "イは両側の空気との熱のやり取り、ガラス2枚、間の空気層を足してから逆数を取ります。熱抵抗は熱の通りにくさです。熱はこれらを順番に通るので、それぞれの抵抗を足します。",
       "transform_codes": [
         "formula"
       ],
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ガラスは2枚あるので、ガラスの熱抵抗を2倍する必要があります。",
+      "say": "アはガラスの抵抗を1枚分だけ足しています。熱は2枚とも通ります。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ガラスは並列ではなく直列に2枚あるため、抵抗は半分ではなく2倍。",
+      "say": "ウはガラスの抵抗を半分にしています。横に並ぶのではなく、熱の進む方向に重なっています。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。空気層の厚さはエル添字エーのままで、ガラス抵抗は2枚分必要。",
+      "say": "エは空気層の抵抗を半分にしています。空気層は設問の厚さのままで、ガラスを2枚分にします。",
       "transform_codes": [
         "label"
       ],
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ケーはその逆数。",
+      "say": "複数の層を順に通るときは熱抵抗を足します。最後に逆数を取ると熱の通りやすさになります。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/(1/h₁＋l_G/k_G＋l_A/k_A＋1/h₂)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/(1/h₁＋l_G/k_G＋(1/2)×l_A/k_A＋1/h₂)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -409,6 +409,38 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "二重ガラスの熱通過率",
+      "rows": [
+        [
+          "両側の空気との境",
+          "1/h₁ ＋ 1/h₂"
+        ],
+        [
+          "ガラス2枚と空気層",
+          "2l_G/k_G ＋ l_A/k_A"
+        ],
+        [
+          "熱通過率 K",
+          "合計の熱抵抗の逆数"
+        ]
+      ],
+      "pinned_numbers": [
+        "ガラス2枚、空気層1層",
+        "放射と隙間の対流は無視"
+      ],
+      "progressive": true
     }
   ]
 }

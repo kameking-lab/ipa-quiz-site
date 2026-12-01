@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。吸収器と凝縮器です。",
+      "say": "正解はア。冷却水へ熱を捨てるのは吸収器と凝縮器です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "吸収器は冷媒を吸収するときの熱を、凝縮器は冷媒の凝縮熱を冷却水へ放出します。",
+      "say": "アの吸収器と凝縮器です。吸収器では、蒸気を液に取り込むときに熱が出ます。凝縮器では、冷媒が気体から液体に戻るときに熱が出ます。冷却水が両方の熱を運び出します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。吸収器は放熱するが、再生器は外部から熱を加えて冷媒を分離する側です。",
+      "say": "イの吸収器は熱を出します。再生器には、冷媒を取り出すため外から熱を入れます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。凝縮器は放熱するが、蒸発器は冷水から熱を奪って冷媒を蒸発させる吸熱側。",
+      "say": "ウの凝縮器は熱を出します。蒸発器は冷やしたい水から熱を受け取ります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。蒸発器と再生器はいずれもサイクルへ熱を受け入れる側で、冷却塔へ除去する熱の発生箇所ではありません。",
+      "say": "エの蒸発器と再生器はいずれも、冷媒を蒸発させるため熱を受け取る側です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄6は、吸収器と凝縮器です。",
+      "say": "冷却水が運ぶのは、蒸気を吸収液に取り込むときの熱と、蒸気が液体になるときの熱です。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸発器と再生器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -246,6 +246,33 @@
       "literal": "i) ",
       "meaning": "識別記号",
       "reading": "項目一。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "吸収冷凍機で熱を出す場所",
+      "rows": [
+        [
+          "吸収器",
+          "吸収の熱を冷却水に渡す"
+        ],
+        [
+          "凝縮器",
+          "冷媒が液に戻る熱を冷却水に渡す"
+        ],
+        [
+          "蒸発器・再生器",
+          "冷媒の蒸発に熱を使う"
+        ]
+      ]
     }
   ]
 }

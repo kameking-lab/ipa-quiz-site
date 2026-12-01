@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。シー、添字ブイ、括弧、ティー、添字4、マイナスティー、添字1、括弧閉じです。",
+      "say": "正解はア。放出する熱は、定容比熱に状態4と状態1の温度差を掛けた値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "等容放熱の放出量を正とすると、キュー、添字エルイコールシー、添字ブイ、括弧、ティー、添字4、マイナスティー、添字1、括弧閉じとなります。",
+      "say": "アは定容比熱に、状態4から状態1を引いた温度差を掛けます。状態4から1では容積は同じで、温度だけが下がります。出ていく熱の量を正の値で表すので、高い状態4から低い状態1を引きます。",
       "transform_codes": [
         "formula"
       ],
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。4から次に1は等容変化なので定圧比熱は用いない。",
+      "say": "イは定圧比熱を使っていますが、状態4から1は容積が一定です。",
       "transform_codes": [
         "formula",
         "label"
@@ -219,7 +219,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。放熱量は温度低下分に比例し、温度比ではありません。",
+      "say": "ウの状態4を状態1で割った値は温度比です。熱を求めるには温度の下がった分が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等容過程の温度差と定容比熱の積が必要。",
+      "say": "エは定圧比熱と温度比の積です。この場合は定容比熱と温度差の積です。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄2は、シー、添字ブイ、括弧、ティー、添字4、マイナスティー、添字1、括弧閉じです。",
+      "say": "入る熱と出る熱を両方とも正で表すなら、温度差は高い方から低い方を引きます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "cᵥT₄/T₁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "cₚT₄/T₁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     }
   ],
@@ -426,6 +426,38 @@
       "literal": "→",
       "meaning": "式・化学式の記号",
       "reading": "から次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "calc",
+      "title": "オットーサイクルの放熱",
+      "rows": [
+        [
+          "放熱区間",
+          "状態4から1へ。容積は一定"
+        ],
+        [
+          "温度低下の大きさ",
+          "T₄ − T₁"
+        ],
+        [
+          "放出する熱",
+          "q_L = cᵥ(T₄ − T₁)"
+        ]
+      ],
+      "pinned_numbers": [
+        "状態4から1に放熱",
+        "cᵥ：定容比熱"
+      ],
+      "progressive": true
     }
   ]
 }

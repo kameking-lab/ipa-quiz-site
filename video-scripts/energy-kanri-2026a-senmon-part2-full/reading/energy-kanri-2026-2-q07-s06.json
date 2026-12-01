@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。両方に依存するです。",
+      "say": "正解はウ。乱流のヌセルト数は、レイノルズ数とプラントル数の両方に依存します。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "乱流の代表的な熱伝達相関はエヌ、ユーに比例するアール、イーの0.8乗ピー、アールのエヌ乗の形であり、アール、イーとピー、アールの両方に依存します。",
+      "say": "ウの両方に依存する、です。乱流で壁の熱がどれだけ広がるかは、流れの速さや乱れ方にも、流体の中で熱が広がりやすいかにも左右されます。",
       "transform_codes": [
         "format",
         "formula",
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。乱流ではピー、アールだけでなくアール、イーにも依存します。",
+      "say": "アはプラントル数だけとしています。熱や流れの広がり方に加え、レイノルズ数で表す流れの状態も関係します。",
       "transform_codes": [
         "formula",
         "label"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。乱流ではアール、イーだけでなくピー、アールにも依存します。",
+      "say": "イはレイノルズ数だけとしています。熱の広がり方を含むプラントル数も式に入ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。十分発達した層流の性質であり、乱流相関には当てはまらない。",
+      "say": "エはどちらにもよらないとしています。十分発達した層流の扱いと区別します。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄6は、両方に依存するです。",
+      "say": "乱流の熱伝達では、流れの強さと、熱が流体内で広がる速さの両方を見ます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "プラントル数のみに依存する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイノルズ数のみに依存する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "どちらにも依存しない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -314,6 +314,33 @@
       "literal": "∝",
       "meaning": "式・化学式の記号",
       "reading": "に比例する"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "乱流のヌセルト数に関わる量",
+      "rows": [
+        [
+          "Re",
+          "流れの慣性と粘性の比"
+        ],
+        [
+          "Pr",
+          "運動の広がりと熱の広がりの比"
+        ],
+        [
+          "乱流の Nu",
+          "Re と Pr の両方で変わる"
+        ]
+      ]
     }
   ]
 }

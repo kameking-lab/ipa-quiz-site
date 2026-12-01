@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。アノードです。",
+      "say": "正解はア。不純物を含む粗銅を取り付けるのはアノードです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "粗銅をアノードとして酸化溶解させ、カソードに純銅を析出させる。",
+      "say": "アのアノードでは酸化が起きます。ここでは粗銅の中の銅が電子を離し、銅イオンとして液に移ります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。カソードは純銅を析出させる側であり、溶解させる粗銅はアノードとします。",
+      "say": "イのカソードでは、液の銅イオンが電子を受け取り、純度の高い銅が付きます。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。陰極は電解装置では還元・析出する側であり、粗銅を溶解させる電極ではありません。",
+      "say": "ウの陰極は、電気分解の装置で電池のマイナス側につながる還元側です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。作用極は電気化学測定における電極の呼び方で、粗銅の溶解反応を定める呼称はアノード。",
+      "say": "エの作用極は、電気化学の測定で反応や電位を調べる対象の電極です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄7は、アノードです。",
+      "say": "粗銅を溶かす側では電子が出るので酸化、純銅が付く側では電子を受け取るので還元です。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "カソード",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "陰極",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "作用極",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -273,6 +273,33 @@
       "literal": "%",
       "meaning": "数値、単位又は核種",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "電解精製で銅が移る向き",
+      "rows": [
+        [
+          "アノード",
+          "粗銅から銅が溶け出す"
+        ],
+        [
+          "溶液",
+          "電気を帯びた銅イオンが移動"
+        ],
+        [
+          "カソード",
+          "純度の高い銅が付く"
+        ]
+      ]
     }
   ]
 }

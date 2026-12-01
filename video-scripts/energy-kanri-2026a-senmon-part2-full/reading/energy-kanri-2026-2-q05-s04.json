@@ -231,7 +231,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。凝縮器です。",
+      "say": "正解はエ。状態2から3で、高圧の冷媒を液に戻すのは凝縮器です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "2から次に3では高圧冷媒が熱を放出して飽和液になります。",
+      "say": "エの凝縮器で、冷媒は周りに熱を渡して気体から液に戻ります。ここでは高い圧力のまま液になります。",
       "transform_codes": [
         "formula"
       ],
@@ -251,7 +251,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。タービンは流体の膨張から軸仕事を得る装置。この空欄では凝縮器が適切。",
+      "say": "アのタービンは、圧力のある流体から回転の力を取り出します。冷媒を液に戻す役割ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。圧縮機は冷媒へ仕事を加え圧力を上げる装置。",
+      "say": "イの圧縮機は、その前に、冷媒が凝縮できる圧力まで押し縮めます。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸収器は吸収式冷凍で冷媒蒸気を吸収する装置。",
+      "say": "ウの吸収器は蒸気を別の液に取り込む機器です。ここでは冷媒そのものが液になります。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。蒸発器は低温側から熱を吸収して冷媒を蒸発させる装置。",
+      "say": "オの蒸発器では、熱を吸って液から気体になります。凝縮は逆向きです。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。燃焼器は燃料を燃やして熱を発生させる装置。",
+      "say": "カの燃焼器は、燃焼して熱を冷媒の外で作る装置です。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キ。膨張弁は絞りにより冷媒の圧力を下げる装置。",
+      "say": "キの膨張弁は、凝縮して液になった後の冷媒の圧力を下げます。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "凝縮器で行われる。",
+      "say": "冷媒を液に戻すと熱が外へ出ます。冷房を使うときは、その熱を冷やしたい場所の外へ運びます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -338,7 +338,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸収器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -354,7 +354,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸発器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -492,6 +492,36 @@
       "literal": "[5]",
       "meaning": "識別記号",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "冷媒が外へ熱を渡す部分",
+      "rows": [
+        [
+          "機器",
+          "凝縮器"
+        ],
+        [
+          "状態2",
+          "高圧の冷媒蒸気"
+        ],
+        [
+          "状態3",
+          "外へ放熱して液になる"
+        ]
+      ]
     }
   ]
 }

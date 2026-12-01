@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エイチ、添字2、マイナスエイチ、添字1です。",
+      "say": "正解はイ。圧縮の仕事は、状態2と状態1の比エンタルピーの差です。",
       "transform_codes": [
         "formula",
         "label"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "断熱圧縮機へ加えた仕事は比エンタルピー増加エイチ、添字2、マイナスエイチ、添字1、となります。",
+      "say": "イは状態2から状態1を引く式です。圧縮機では外から熱を受け取らないと考えます。冷媒のエネルギーの増加は、圧縮機が与えた仕事だけです。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。加えられる仕事を正とするので、出口エイチ、添字2、から入口エイチ、添字1、を引く。",
+      "say": "アは入口の状態1から出口の状態2を引き、入力の仕事を負にしてしまいます。",
       "transform_codes": [
         "formula",
         "label"
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。等エントロピー圧縮ではエス、添字1、イコールエス、添字2、であり、この候補は0となって圧縮仕事を表さない。",
+      "say": "ウは状態1と2のエントロピー差を使います。理想圧縮でこの差はゼロでも、仕事は必要です。",
       "transform_codes": [
         "formula",
         "label"
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。エス、添字2、マイナスエス、添字1、イコール0でも圧縮仕事が必要なので、この積ではありません。",
+      "say": "エもエントロピー差に温度差を掛けています。圧縮では比エンタルピーの増加を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -225,7 +225,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄9は、エイチ、添字2、マイナスエイチ、添字1です。",
+      "say": "外から与えた仕事は、断熱圧縮で冷媒の比エンタルピーがどれだけ増えたかで分かります。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "(s₂−s₁)(T₂−T₁)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -402,6 +402,38 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "断熱圧縮で必要な仕事",
+      "rows": [
+        [
+          "入口",
+          "状態1"
+        ],
+        [
+          "出口",
+          "状態2"
+        ],
+        [
+          "冷媒に入る仕事",
+          "w = h₂ − h₁"
+        ]
+      ],
+      "pinned_numbers": [
+        "圧縮：状態1から2",
+        "断熱なので熱の移動なし"
+      ],
+      "progressive": true
     }
   ]
 }

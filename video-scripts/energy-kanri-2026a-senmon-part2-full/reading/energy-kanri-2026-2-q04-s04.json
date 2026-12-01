@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。括弧、ブイ、添字2、割るブイ、添字1、括弧閉じの、括弧、カッパマイナス1、括弧閉じ、乗です。",
+      "say": "正解はイ。圧縮前後の温度比は、体積比を比熱比マイナス1乗した値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "理想気体の可逆断熱関係ティー、ブイの、括弧、カッパマイナス1、括弧閉じ、乗イコール一定、及びブイ、添字3、イコールブイ、添字2、ブイ、添字4、イコールブイ、添字1、から、どちらの温度比も括弧、ブイ、添字2、割るブイ、添字1、括弧閉じの、括弧、カッパマイナス1、括弧閉じ、乗となります。",
+      "say": "イは状態2の比容積を状態1の比容積で割り、比熱比から1を引いた指数を付ける式です。比容積は気体1キログラム当たりの体積です。熱を出し入れせず圧縮すると、温度と比容積の、比熱比マイナス1乗の積が一定になります。",
       "transform_codes": [
         "formula"
       ],
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。カッパはピーとブイの断熱関係ピー、ブイのカッパ乗の指数。ティーとブイの関係にはカッパマイナス1を用います。",
+      "say": "アは指数が比熱比そのものです。これは断熱で圧力と比容積を結ぶときの指数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。カッパ割る括弧、カッパマイナス1、括弧閉じは圧力比を温度比から求めるときの指数です。",
+      "say": "ウは比熱比を比熱比マイナス1で割る指数です。圧力比を温度比から求める場合の形です。",
       "transform_codes": [
         "formula",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。括弧、カッパマイナス1、括弧閉じ割るカッパは温度比を圧力比から求めるときの指数です。",
+      "say": "エは比熱比マイナス1を比熱比で割る指数です。温度比を圧力比から求めるときの形です。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄4は、括弧、ブイ、添字2、割るブイ、添字1、括弧閉じの、括弧、カッパマイナス1、括弧閉じ、乗です。",
+      "say": "断熱の温度と比容積を結び付けるときは、比熱比より1小さい指数を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "(v₂/v₁)^{κ/(κ−1)}",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "(v₂/v₁)^{(κ−1)/κ}",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -460,6 +460,38 @@
       "literal": "^5",
       "meaning": "式・化学式の記号",
       "reading": "の5乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "calc",
+      "title": "断熱圧縮の温度比",
+      "rows": [
+        [
+          "断熱の関係",
+          "T₁v₁^(κ−1) = T₂v₂^(κ−1)"
+        ],
+        [
+          "比をとる",
+          "T₁/T₂ = (v₂/v₁)^(κ−1)"
+        ],
+        [
+          "向きの確認",
+          "圧縮で v₂ ＜ v₁、温度は T₂ ＞ T₁"
+        ]
+      ],
+      "pinned_numbers": [
+        "圧縮：状態1から2",
+        "κ：比熱比"
+      ],
+      "progressive": true
     }
   ]
 }

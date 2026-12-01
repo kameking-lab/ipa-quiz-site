@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。分離です。",
+      "say": "正解はエ。再生器では冷媒を吸収液から分離します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "再生器で溶液を加熱して冷媒を蒸発させ、吸収液から冷媒を分離します。",
+      "say": "エの分離です。冷媒は、蒸発するときに熱を奪う物質です。吸収液に取り込まれた冷媒を、再生器では熱を加えて蒸気として取り出します。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。攪拌はかき混ぜる操作で、吸収液から冷媒を取り出すことではない。この空欄では分離が該当します。",
+      "say": "アの攪拌は液をかき混ぜる操作です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。混合は物質を合わせる操作で、再生器で冷媒を取り出す操作とは逆。",
+      "say": "イの混合は成分を合わせる操作で、冷媒を吸収液から取り出す分離と向きが逆です。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。濃縮は吸収液側では生じるが、文章の目的語である冷媒に対する操作ではありません。",
+      "say": "ウの濃縮は、残った吸収液について起きる変化です。設問は冷媒をどうするかを問います。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄1は、分離です。",
+      "say": "冷媒を吸収液に入れるのは吸収器で、取り出して再利用できるようにするのは再生器です。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "攪拌",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "混合",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -272,6 +272,33 @@
       "literal": "[3]",
       "meaning": "識別記号",
       "reading": "空欄3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "吸収冷凍機の再生器",
+      "rows": [
+        [
+          "入るもの",
+          "冷媒を取り込んだ吸収液"
+        ],
+        [
+          "熱を加える",
+          "冷媒が蒸発して分離"
+        ],
+        [
+          "残るもの",
+          "濃くなった吸収液"
+        ]
+      ]
     }
   ]
 }

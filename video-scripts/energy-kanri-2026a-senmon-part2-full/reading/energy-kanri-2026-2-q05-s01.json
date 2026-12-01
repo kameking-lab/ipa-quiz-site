@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。沸点です。",
+      "say": "正解はウ。圧力を変えると、冷媒の沸点が変わります。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "低圧では低い沸点で蒸発し、高圧では高い沸点で凝縮する性質を利用して熱を移す。",
+      "say": "ウの沸点は、液体が沸騰して気体になる温度です。冷媒の圧力を低くすると、冷やしたい場所の温度でも蒸発し、周りの熱を奪えます。圧力を高くした側では、外へ熱を捨てて液に戻せます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。凝固点は液体と固体の相変化で、ここで利用する気液相変化ではありません。",
+      "say": "アの凝固点は、液体が固まる温度です。今回、冷媒が変わるのは気体と液体の間です。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。この蒸気圧縮サイクルは濃度差を利用する方式ではありません。",
+      "say": "イの濃度は、別の物質を含む割合です。この冷凍機では圧力を変えます。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。融点は固体と液体の相変化であり、蒸気圧縮冷凍の原理ではありません。",
+      "say": "エの融点は固体が液になる温度です。冷媒を凍らせたり溶かしたりする仕組みではありません。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄1は、沸点です。",
+      "say": "水も冷媒も、圧力が低いと沸点が下がります。冷凍機はこの性質を使って、低温側から高温側へ熱を運びます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "濃度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "融点",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -327,6 +327,29 @@
       "literal": "→",
       "meaning": "式・化学式の記号",
       "reading": "から次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "冷媒の圧力と沸点",
+      "rows": [
+        [
+          "低圧",
+          "低温で蒸発して熱を取る"
+        ],
+        [
+          "高圧",
+          "高温側で凝縮して熱を捨てる"
+        ]
+      ]
     }
   ]
 }

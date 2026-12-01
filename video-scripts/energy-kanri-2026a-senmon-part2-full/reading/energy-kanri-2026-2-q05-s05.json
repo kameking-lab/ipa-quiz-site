@@ -231,7 +231,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[キ]",
-      "say": "正解はキ。膨張弁です。",
+      "say": "正解はキ。液になった冷媒の圧力を下げるのは膨張弁です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "3から次に4では膨張弁による絞りで圧力を下げる。",
+      "say": "キの膨張弁では、高圧の冷媒を細い通り道に通します。圧力は下がりますが、軸を回す仕事は取り出しません。低圧になった冷媒は次の蒸発に進みます。",
       "transform_codes": [
         "formula"
       ],
@@ -251,7 +251,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。タービンは流体の膨張から軸仕事を得る装置。この空欄では膨張弁が適切。",
+      "say": "アのタービンは、流体の圧力を下げながら仕事を取り出します。絞り弁にはそのような回転軸がありません。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。圧縮機は冷媒へ仕事を加え圧力を上げる装置。",
+      "say": "イの圧縮機では、外から力を入れて圧力を上げます。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸収器は吸収式冷凍で冷媒蒸気を吸収する装置。",
+      "say": "ウの吸収器は冷媒の蒸気を液が取り込む場所です。圧縮式では吸収液を使いません。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。凝縮器は冷媒から熱を放出させ液化する装置。",
+      "say": "エの凝縮器では冷媒が熱を放ち、高い圧力のまま液になります。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。蒸発器は低温側から熱を吸収して冷媒を蒸発させる装置。",
+      "say": "オの蒸発器は、絞りで圧力を下げた先で、冷媒が熱を吸う部分です。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。燃焼器は燃料を燃やして熱を発生させる装置。",
+      "say": "カの燃焼器は燃料を燃やして熱を作ります。冷媒の通路を絞る装置ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[キ]",
-      "say": "外部への仕事は取り出さない。",
+      "say": "高圧側と低圧側を隔てる弁を通すことで、次に低い温度で蒸発できる圧力に下げます。",
       "transform_codes": [],
       "choice_label": "キ"
     }
@@ -338,7 +338,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸収器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -362,7 +362,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s25"
     },
     {
@@ -492,6 +492,36 @@
       "literal": "[5]",
       "meaning": "識別記号",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "膨張弁を通る前と後",
+      "rows": [
+        [
+          "状態3",
+          "高圧の液体"
+        ],
+        [
+          "膨張弁",
+          "絞りで圧力低下、軸仕事なし"
+        ],
+        [
+          "状態4",
+          "低圧になり蒸発器へ"
+        ]
+      ]
     }
   ]
 }

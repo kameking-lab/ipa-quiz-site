@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エイチ、添字1、マイナスエイチ、添字4です。",
+      "say": "正解はア。吸収熱は、出口の状態1から入口の状態4の比エンタルピーを引いた値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "蒸発器では軸仕事がなく、冷媒が吸収する熱は出口と入口の比エンタルピー差エイチ、添字1、マイナスエイチ、添字4。",
+      "say": "アは状態1の比エンタルピーから状態4の値を引きます。比エンタルピーの差は、流れる冷媒が受け渡したエネルギーを表せます。蒸発器では仕事がないので、吸った熱だけ冷媒の値が増えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。冷媒の吸収熱を正とするので出口エイチ、添字1、から入口エイチ、添字4、を引く。",
+      "say": "イは状態4から状態1を引くので、吸収量を負にしてしまいます。",
       "transform_codes": [
         "formula",
         "label"
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。二相域の等温蒸発ではティー、添字1、イコールティー、添字4、でも熱を吸収するため、この式は成り立たない。",
+      "say": "ウはエントロピー差に状態1と4の温度差を掛けます。冷媒は、同じ温度で蒸発しても熱を吸います。",
       "transform_codes": [
         "formula",
         "label"
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等温の蒸発で温度差は0となるが吸収熱は0ではありません。",
+      "say": "エも温度差とエントロピー差の積です。温度差がゼロでも吸収熱はあります。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄8は、エイチ、添字1、マイナスエイチ、添字4です。",
+      "say": "冷媒に入った熱を正で数えるときは、後の値から前の値を引きます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "(s₄−s₁)(T₄−T₁)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -401,6 +401,38 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "蒸発器で冷媒が吸収する熱",
+      "rows": [
+        [
+          "入口",
+          "状態4"
+        ],
+        [
+          "出口",
+          "状態1"
+        ],
+        [
+          "冷媒に入る熱",
+          "q_L = h₁ − h₄"
+        ]
+      ],
+      "pinned_numbers": [
+        "蒸発：状態4から1",
+        "蒸発器では軸仕事をしない"
+      ],
+      "progressive": true
     }
   ]
 }

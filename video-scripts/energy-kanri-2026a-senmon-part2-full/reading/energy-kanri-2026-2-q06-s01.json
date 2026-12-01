@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ダブリューの2乗割る括弧、2ジー、括弧閉じです。",
+      "say": "正解はイ。流速の2乗を、重力加速度の2倍で割ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダルシー・ワイスバッハ式はエイチ添字エフイコールエフ括弧、エル割るディー、括弧閉じダブリューの2乗割る括弧、2ジー、括弧閉じ。",
+      "say": "イは流速の2乗を2と重力加速度の積で割る式です。ヘッドとは、液体の持つエネルギーを高さで表したものです。流速の2乗を2で割って運動エネルギーを求め、重力加速度で割って高さに直します。",
       "transform_codes": [
         "formula"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。これは単位質量当たりの運動エネルギーであり、ヘッドにするにはジーで割る。",
+      "say": "アの流速の2乗を2で割った値は、質量当たりの運動エネルギーのままです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。これは動圧であり、ヘッドにするにはロー添字ダブリュー、ジーで割る必要があります。",
+      "say": "ウは流速の2乗に密度を掛け2で割ります。高さではなく、圧力の単位になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ヘッドには密度の因子は不要で、ダブリューの2乗割る括弧、2ジー、括弧閉じとなります。",
+      "say": "エはさらに密度を掛けています。高さへの換算には重力加速度で割るだけです。",
       "transform_codes": [
         "formula",
         "label"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "速度ヘッドを摩擦係数と長さ割る直径比で補正します。",
+      "say": "水の摩擦で失うエネルギーを高さの単位で表すには、速度ヘッドに摩擦係数と管の長さと直径の比を掛けます。",
       "transform_codes": [
         "formula"
       ],
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "w²/2",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_Ww²/2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_Ww²/(2g)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -330,6 +330,39 @@
       "literal": "Wg",
       "meaning": "英字・変数",
       "reading": "ダブリュー、ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "管の摩擦損失ヘッド",
+      "rows": [
+        [
+          "速度ヘッド",
+          "w² ÷ (2g) ［m］"
+        ],
+        [
+          "管の形と摩擦",
+          "f × L/D"
+        ],
+        [
+          "摩擦損失ヘッド",
+          "h_f = f(L/D) × w²/(2g)"
+        ]
+      ],
+      "pinned_numbers": [
+        "w：平均流速",
+        "L/D：管の長さ ÷ 内径",
+        "g：重力加速度"
+      ],
+      "progressive": true
     }
   ]
 }

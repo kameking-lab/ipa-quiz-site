@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。アイ、ピー、エル、ブイです。",
+      "say": "正解はウ。負荷が小さいときの運転も入れて評価するのは、アイピーエルブイです。",
       "transform_codes": [
         "formula",
         "label"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "出題時点のジェー、アイ、エスに関する原問では、部分負荷での運転を含む期間成績係数としてアイ、ピー、エル、ブイを用い、年間の実態に近い効率を評価します。",
+      "say": "ウのアイピーエルブイです。冷凍機に必要な冷却力はいつも最大ではありません。この指標は、負荷の異なる条件での効率と、それぞれで使う割合を組み合わせます。",
       "transform_codes": [
         "formula"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。シー、オー、ピーはある運転条件での冷凍能力と入力の比を表す成績係数。この空欄ではアイ、ピー、エル、ブイが該当します。",
+      "say": "アのシーオーピーは、ある条件での冷却などの能力と、使うエネルギーの比です。",
       "transform_codes": [
         "formula",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アイ、ピー、エフは氷蓄熱における氷の割合の指標。",
+      "say": "イのアイピーエフは、氷で冷たさを蓄える設備などで、氷の割合を表す指標です。",
       "transform_codes": [
         "formula",
         "label"
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。エス、エイチ、エフは全熱負荷に対する顕熱負荷の割合。",
+      "say": "エのエスエイチエフは、冷却や除湿のための全熱負荷に対し、温度を下げる分が占める割合です。",
       "transform_codes": [
         "formula",
         "label"
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄13は、アイ、ピー、エル、ブイです。",
+      "say": "冷房の必要量が変わる実際の使い方に近づけるため、負荷別の効率を組み合わせて評価します。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "COP",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -319,6 +319,33 @@
       "literal": "SHF",
       "meaning": "英字・変数",
       "reading": "エス、エイチ、エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "冷凍機の効率を測る指標",
+      "rows": [
+        [
+          "COP",
+          "ある条件の能力 ÷ 入力"
+        ],
+        [
+          "IPLV",
+          "部分負荷を含む複数条件で評価"
+        ],
+        [
+          "SHF",
+          "全熱負荷のうち顕熱負荷の割合"
+        ]
+      ]
     }
   ]
 }

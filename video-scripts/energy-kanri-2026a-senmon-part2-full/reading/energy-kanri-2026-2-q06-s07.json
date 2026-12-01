@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。比速度です。",
+      "say": "正解はウ。羽根車の方式を分ける目安は比速度です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "比速度は回転速度・流量・ヘッドを組み合わせた相似指標で、羽根車型式の分類に用いられる。",
+      "say": "ウの比速度です。送風機の回る速さ、1秒に送る空気の量、空気に与えるエネルギーを組み合わせます。大きさが違っても似た形の羽根車を比べられます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。圧縮比は吐出し圧力と吸込圧力の比で、羽根車型式の相似指標ではありません。",
+      "say": "アの圧縮比は、空気が出る側の圧力を入る側の圧力で割った値です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。断熱ヘッドは送風機のエネルギー上昇を表し、大きさに依存しない型式指標ではありません。",
+      "say": "イの断熱ヘッドは、空気が受け取るエネルギーを高さに換算した量です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。風量そのものは大きさによって変わり、相似な羽根車で一定とはならない。",
+      "say": "エの風量は、単位時間に送る空気の体積です。大きさの違う羽根車では値が変わります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄7は、比速度です。",
+      "say": "比速度は回転数、流量、ヘッドを合わせて評価するので、羽根車の型式を選ぶ手がかりになります。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧縮比",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "断熱ヘッド",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -268,6 +268,37 @@
       "literal": "[7]",
       "meaning": "識別記号",
       "reading": "空欄7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "羽根車の型式と比速度",
+      "rows": [
+        [
+          "回転速度",
+          "羽根が回る速さ"
+        ],
+        [
+          "流量",
+          "送る空気の量"
+        ],
+        [
+          "ヘッド",
+          "エネルギーを高さで表した値"
+        ],
+        [
+          "比速度",
+          "3つを組み合わせた比較の指標"
+        ]
+      ]
     }
   ]
 }

@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。残留炭素です。",
+      "say": "正解はウ。セノスフェアの発生を考えるときに見るのは、燃料の残留炭素です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "残留炭素分が多い燃料は熱分解時に炭素質残渣が残りやすく、セノスフェア形成に影響します。",
+      "say": "ウの残留炭素です。加熱した油にどのくらい炭素の多い残りができるかを表します。残りやすい油では、滴が炭化してできる粒にも影響します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。オゾン分は重質油の炭化粒子形成を評価する燃料性状ではありません。",
+      "say": "アのオゾンは酸素原子3個からなる気体です。油から炭素が残りやすいかを表す性質ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。硫黄分は主にソックスや低温腐食等に関係し、セノスフェアの生成に関するこの空欄ではありません。",
+      "say": "イの硫黄は燃焼時の硫黄酸化物などに関係します。炭素の残りやすさとは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。窒素分は燃料由来ノックスに関係し、この炭化粒子の生成指標は残留炭素分。",
+      "say": "エの窒素は燃料からできる窒素酸化物に関わる元素です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄10は、残留炭素です。",
+      "say": "燃料の性質を見分けるときは、どの種類の残りやガスが出るかと結び付けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "オゾン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "窒素",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -279,6 +279,33 @@
       "literal": "NOx",
       "meaning": "読み方",
       "reading": "ノックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "燃料の成分と燃焼後の影響",
+      "rows": [
+        [
+          "残留炭素",
+          "炭素質の粒の生成に関係"
+        ],
+        [
+          "硫黄分",
+          "硫黄酸化物に関係"
+        ],
+        [
+          "窒素分",
+          "燃料由来の窒素酸化物に関係"
+        ]
+      ]
     }
   ]
 }

@@ -354,7 +354,7 @@
       "id": "s28",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。シー、添字ブイ、自然対数括弧、ティー、添字3、割るティー、添字2、括弧閉じです。",
+      "say": "正解はウ。定容比熱に、加熱後と加熱前の温度比の自然対数を掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -366,7 +366,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "理想気体の等容変化ではデルタエスイコールシー、添字ブイ、自然対数括弧、ティー、添字3、割るティー、添字2、括弧閉じ。",
+      "say": "ウは定容比熱と、状態3の温度を状態2の温度で割った値の自然対数の積です。エントロピーは、熱をやりとりしたときの変化を表す量です。容積一定で温めると、この増加量は温度の比で決まります。",
       "transform_codes": [
         "format",
         "formula"
@@ -377,7 +377,7 @@
       "id": "s30",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。等容過程では定圧比熱シー、添字ピー、ではなく定容比熱シー、添字ブイ、を用います。",
+      "say": "アは温度の比は合いますが、圧力を一定にしたときの比熱を使っています。",
       "transform_codes": [
         "formula",
         "label"
@@ -388,7 +388,7 @@
       "id": "s31",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。比熱が異なり、加熱でエントロピーが増える符号にも反します。",
+      "say": "イは定圧比熱を使い、温度の比も逆です。その比の対数は負になります。",
       "transform_codes": [
         "label"
       ],
@@ -398,7 +398,7 @@
       "id": "s32",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。比を逆にすると加熱時に負となり、エントロピー増加と矛盾します。",
+      "say": "エは定容比熱を使っていますが、状態2を3で割るため、加熱で減る計算になります。",
       "transform_codes": [
         "label"
       ],
@@ -408,7 +408,7 @@
       "id": "s33",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ティー、添字3、より大きいティー、添字2、なので正になります。",
+      "say": "容積一定の加熱なので定容比熱です。加熱後を加熱前で割ると、エントロピーの増加が正になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -430,7 +430,7 @@
       "verdict": "incorrect",
       "judgement_span": "cₚ ln(T₂/T₃)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s31"
     },
     {
@@ -690,6 +690,38 @@
       "literal": ">",
       "meaning": "式・化学式の記号",
       "reading": "より大きい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s29",
+        "s30",
+        "s31",
+        "s32",
+        "s33"
+      ],
+      "kind": "calc",
+      "title": "等容加熱のエントロピー増加",
+      "rows": [
+        [
+          "容積一定",
+          "cᵥ を使う"
+        ],
+        [
+          "絶対温度の比",
+          "T₃/T₂ ＞ 1"
+        ],
+        [
+          "エントロピー変化",
+          "Δs = cᵥ ln(T₃/T₂) ＞ 0"
+        ]
+      ],
+      "pinned_numbers": [
+        "状態2から3に加熱",
+        "T₂・T₃は絶対温度"
+      ],
+      "progressive": true
     }
   ]
 }

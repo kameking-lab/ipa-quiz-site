@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。紫外放射です。",
+      "say": "正解はア。波長254ナノメートルの光は紫外放射です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "254ナノメートルは紫外域であり、水銀放電で生じる紫外放射が蛍光体を励起します。",
+      "say": "アの紫外放射です。254ナノメートルは、人に見える光より波長が短い範囲です。蛍光ランプでは、この光を管の内側の蛍光体が吸って、人に見える光を出します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。254ナノメートルは赤外域ではなく紫外域の波長です。",
+      "say": "イの赤外放射は、人に見える光より波長が長い範囲です。",
       "transform_codes": [
         "format",
         "label",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。電子線は電子の流れであり、原問の254ナノメートルの光による蛍光体励起とは異なる。",
+      "say": "ウの電子線は、光ではなく、電子の粒が移動する流れです。",
       "transform_codes": [
         "format",
         "label",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。このランプでは熱による放射ではなく、水銀放電の紫外放射を利用します。",
+      "say": "エの熱放射は、物体の温度に応じて光が出る現象です。蛍光ランプの254ナノメートルの光は水銀の放電で生じます。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄5は、紫外放射です。",
+      "say": "蛍光ランプは、水銀の放電で生じた紫外線を、蛍光体で目に見える光に変えます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子線",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -294,6 +294,33 @@
       "literal": "[7]",
       "meaning": "識別記号",
       "reading": "空欄7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "蛍光ランプが光る流れ",
+      "rows": [
+        [
+          "水銀の放電",
+          "254 nmの紫外線が出る"
+        ],
+        [
+          "蛍光体",
+          "紫外線を吸収"
+        ],
+        [
+          "照明に使う光",
+          "蛍光体から出る可視光"
+        ]
+      ]
     }
   ]
 }

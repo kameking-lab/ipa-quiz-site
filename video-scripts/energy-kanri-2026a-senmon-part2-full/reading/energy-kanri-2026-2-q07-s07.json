@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。大きくなるです。",
+      "say": "正解はア。管の直径を小さくすると、熱伝達率は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "層流ではエヌ、ユーが一定なのでエイチイコールエヌ、ユーケー割るディーとなります。",
+      "say": "アの大きくなる、です。ヌセルト数は、熱伝達率に直径を掛けて、熱伝導率で割った値です。同じヌセルト数と同じ熱伝導率なら、熱伝達率は直径に反比例します。",
       "transform_codes": [
         "format",
         "formula"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エヌ、ユー一定ではエイチは直径に反比例するため、直径が小さいと増加します。",
+      "say": "イは小さくなるとしています。直径が分母なので、小さくすると熱伝達率は増えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。一定なのはこの条件でのエヌ、ユーであり、熱伝達率エイチではありません。",
+      "say": "ウは一定値に近づくとしています。設問の条件で一定なのは、単位のないヌセルト数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "物性が同じなら直径ディーを小さくすると熱伝達率エイチは大きくなる。",
+      "say": "ヌセルト数が同じでも、熱伝達率そのものは、式に入る管の直径で変わります。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "一定値に近づく",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     }
   ],
@@ -278,6 +278,32 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "管内径と熱伝達率",
+      "rows": [
+        [
+          "ヌセルト数",
+          "Nu = hD/k"
+        ],
+        [
+          "熱伝達率",
+          "h = Nu × k/D"
+        ],
+        [
+          "Nu と k が一定",
+          "D が小さいほど h が大きい"
+        ]
+      ]
     }
   ]
 }

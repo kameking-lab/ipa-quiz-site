@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。再生です。",
+      "say": "正解はウ。二重効用式で高温側と低温側があるのは再生器です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "二重効用式では高温・低温の二つの再生器を設け、冷媒蒸気の凝縮熱を再利用して成績係数を高める。",
+      "say": "ウの再生です。高温側で発生した冷媒の蒸気が液に戻るときに、熱を放ちます。二重効用式ではその熱を低温側の再生器に回し、さらに冷媒を取り出します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。吸収は冷媒蒸気を溶液へ吸収させる過程。この空欄では再生が該当します。",
+      "say": "アの吸収は、冷媒の蒸気を吸収液に取り込む段階です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。凝縮は冷媒蒸気を液化する過程。",
+      "say": "イの凝縮は、冷媒の蒸気が冷えて液体に戻る段階です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。蒸発は冷媒の蒸発潜熱で冷却する過程。",
+      "say": "エの蒸発は、冷媒が熱を吸って気体になる段階です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄5は、再生です。",
+      "say": "高温側から出る熱を低温側でも利用すると、外から与えた熱をより有効に使えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸収",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -249,6 +249,33 @@
       "literal": "[5]",
       "meaning": "識別記号",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "二重効用吸収冷凍機",
+      "rows": [
+        [
+          "高温再生器",
+          "冷媒蒸気を取り出す"
+        ],
+        [
+          "蒸気の凝縮",
+          "熱が出る"
+        ],
+        [
+          "低温再生器",
+          "その熱でさらに冷媒を取り出す"
+        ]
+      ]
     }
   ]
 }

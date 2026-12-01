@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ロー添字エー、ジー、エイチ、キュー割るイータです。",
+      "say": "正解はイ。必要な軸動力は、空気に渡る動力を全圧効率で割った値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "有効動力ロー添字エー、ジー、エイチ、キューを全圧効率イータで割った値が必要な軸動力となります。",
+      "say": "イは、密度、重力加速度、ヘッド、流量を掛けて、効率で割ります。効率は、軸から入れた動力のうち、空気に届く割合です。空気に届いた分から、もとの軸動力に戻すために割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。流量キューが欠け、効率も掛けずに割る必要があります。",
+      "say": "アは効率を掛け、流量も使っていません。1秒当たりの量にするには流量も必要です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。断熱ヘッドエイチと重力加速度ジーが反映されず、効率の扱いも逆です。",
+      "say": "ウは体積流量を2乗し効率を掛けています。必要な軸動力は、空気に届く値より大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ヘッドエイチを4乗で割る式は有効動力を表さず、次元も一致しません。",
+      "say": "エはヘッドの4乗で割っています。単位体積当たりのエネルギーはヘッドに比例します。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄10は、ロー添字エー、ジー、エイチ、キュー割るイータです。",
+      "say": "効率が1より小さい送風機では、空気に渡す分より大きな動力を、軸に入れる必要があります。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_AgHη",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_AQ³/(H⁴η)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -361,6 +361,38 @@
       "literal": "⁴",
       "meaning": "式・化学式の記号",
       "reading": "の4乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "送風機の軸動力",
+      "rows": [
+        [
+          "空気に渡る動力",
+          "ρ_A g H Q"
+        ],
+        [
+          "全圧効率",
+          "η = 有効動力 ÷ 軸動力"
+        ],
+        [
+          "必要な軸動力",
+          "ρ_A g H Q ÷ η"
+        ]
+      ],
+      "pinned_numbers": [
+        "断熱ヘッドH、体積流量Q",
+        "全圧効率η"
+      ],
+      "progressive": true
     }
   ]
 }

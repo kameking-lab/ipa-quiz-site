@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。一次エネルギー消費量です。",
+      "say": "正解はウ。年間の収支を評価するのは、一次エネルギー消費量です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ゼット、イー、ビーは省エネと再生可能エネルギー導入により、年間の一次エネルギー消費量の収支をゼロにすることを目指す。",
+      "say": "ウの一次エネルギー消費量です。電気も燃料も、発電や加工をする前のエネルギーにそろえると、種類が違っても合計できます。建物が使った分と、建物で作った分を1年単位で比べます。",
       "transform_codes": [
         "formula"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。シーオーツー削減にも関係するが、引用されたゼット、イー、ビー定義の年間収支の評価対象は一次エネルギー消費量。",
+      "say": "アの二酸化炭素排出量も省エネと関係しますが、この定義でゼロを目指す対象はエネルギーです。",
       "transform_codes": [
         "formula",
         "label",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。料金は契約条件等にも左右され、ゼット、イー、ビーの収支の定義はコストではありません。",
+      "say": "イのエネルギーコストは料金に左右されるため、エネルギーを使った量とは別の指標です。",
       "transform_codes": [
         "formula",
         "label"
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。電力だけでなく他のエネルギー源も一次エネルギーへ換算して評価するため、消費電力量だけではありません。",
+      "say": "エの消費電力量は電気だけを数えます。建物で燃料を使う場合なども含めて比べます。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄10は、一次エネルギー消費量です。",
+      "say": "違う種類のエネルギーを、同じ一次エネルギーの単位に換算してから年間収支を出します。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "CO₂排出量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "エネルギーコスト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -323,6 +323,33 @@
       "literal": "CO₂",
       "meaning": "読み方",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "ZEBの年間収支",
+      "rows": [
+        [
+          "消費",
+          "電力や燃料を1次エネルギーに換算"
+        ],
+        [
+          "生成",
+          "建物で作ったエネルギーも同じ基準で評価"
+        ],
+        [
+          "比較",
+          "年間の差をゼロに近づける"
+        ]
+      ]
     }
   ]
 }

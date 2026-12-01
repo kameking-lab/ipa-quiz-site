@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。流量係数です。",
+      "say": "正解はエ。差圧から流量に換算する式の係数は、流量係数です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "開口面積と差圧による理論流量を補正するシー、添字エム、は流量係数。",
+      "say": "エの流量係数は、穴の面積と前後の圧力差から求める流量を補正する値です。穴の後で流れがさらに細くなったり、損失が生じたりするため、測って決めます。",
       "transform_codes": [
         "formula",
         "label"
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。圧力係数は一般に圧力を無次元化する指標です。",
+      "say": "アの圧力係数は、圧力を基準となる動圧などで割って表す指標です。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。回復係数はここでの差圧と流量を結ぶ係数の名称ではありません。",
+      "say": "イの回復係数は、何かがどれだけ戻ったかを表す係数です。ここでは差圧から流量を得る式を問います。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。動作係数はこのオリフィス流量式の係数名ではありません。",
+      "say": "ウの動作係数は、このオリフィスの流量式で使う係数の名称ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "収縮と損失等を含め実験で求める。",
+      "say": "穴の前後の圧力差から流量を推定するとき、実際の流量に合うようにするのが流量係数です。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "回復係数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -463,6 +463,33 @@
       "literal": "√",
       "meaning": "式・化学式の記号",
       "reading": "平方根"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "オリフィスの流量係数",
+      "rows": [
+        [
+          "入力",
+          "開口面積と穴の前後の差圧"
+        ],
+        [
+          "係数の役割",
+          "収縮や損失をまとめて補正"
+        ],
+        [
+          "出力",
+          "体積流量"
+        ]
+      ]
     }
   ]
 }

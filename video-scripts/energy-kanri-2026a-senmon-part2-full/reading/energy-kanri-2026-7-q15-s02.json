@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。平均演色評価数です。",
+      "say": "正解はエ。物体の色の再現を比べる平均演色評価数です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "平均演色評価数アール、エーは基準光源と比べた物体色の見え方の近さを表し、光源の演色性を評価します。",
+      "say": "エの平均演色評価数です。演色性は、照明の下で物の色がどう見えるかを表します。基準の光と試したい光で、複数の色がどれくらい近く見えるかを数値にします。",
       "transform_codes": [
         "formula"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。グレアはまぶしさによる不快感や見えにくさで、光源による色の再現性の尺度ではありません。",
+      "say": "アのグレアは、強い光が目に入ったときのまぶしさです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。相関色温度は光源の光色を表すもので、物体色の再現性を直接評価する指標ではありません。",
+      "say": "イの相関色温度は、照明の光そのものが暖色系か青白いかを表します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。標準比視感度は波長ごとの目の感度を表すもので、光源の演色性の総合指標ではありません。",
+      "say": "ウの標準比視感度は、光の波長によって目の感じる明るさがどう変わるかを表します。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄2は、平均演色評価数です。",
+      "say": "ランプそのものの色と、そのランプで照らされた物の色の見え方を区別します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "グレア",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "相関色温度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "標準比視感度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -249,6 +249,33 @@
       "literal": "Ra",
       "meaning": "英字・変数",
       "reading": "アール、エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "照明の色や明るさの評価",
+      "rows": [
+        [
+          "平均演色評価数 Ra",
+          "照らされた物の色の再現"
+        ],
+        [
+          "相関色温度",
+          "光源自体の光の色"
+        ],
+        [
+          "標準比視感度",
+          "波長に対する目の感度"
+        ]
+      ]
     }
   ]
 }

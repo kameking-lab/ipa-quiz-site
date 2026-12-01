@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。等エンタルピーです。",
+      "say": "正解はア。絞り弁の前後で一定なのは、比エンタルピーです。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "膨張弁での断熱絞りは軸仕事がなく、速度・位置エネルギーを無視するとエイチ、添字3、イコールエイチ、添字4、の等エンタルピー変化。",
+      "say": "アの等エンタルピーです。比エンタルピーは、流れる物のエネルギーを熱や仕事と結び付ける量です。弁は外と熱をやり取りせず、軸を回す仕事もしません。流れる速さや高さの違いを無視すると、弁の前後で同じ値です。",
       "transform_codes": [
         "formula"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。等エントロピーは可逆断熱過程で比エントロピーが一定となる変化。この空欄では等エンタルピーが適切。",
+      "say": "イの等エントロピーは、損失のない断熱圧縮などの条件です。急な絞りでは損失があり、エントロピーが増えます。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。等圧は圧力が一定の変化。",
+      "say": "ウの等圧は圧力一定です。膨張弁では圧力が下がります。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等温は温度が一定の変化。",
+      "say": "エの等温は温度一定です。この条件から温度一定とは決まりません。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。等容は体積が一定の変化。",
+      "say": "オの等容は体積一定です。圧力が下がり、一部が気体になると比容積は変わります。",
       "transform_codes": [
         "label"
       ],
@@ -227,7 +227,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄7は、等エンタルピーです。",
+      "say": "膨張弁では圧力は下がりますが、熱も軸仕事もやり取りしないので、入口と出口の比エンタルピーが等しくなります。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "等圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "等温",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "等容",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -377,6 +377,34 @@
       "literal": "=",
       "meaning": "式・化学式の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "冷媒の絞りで一定の値",
+      "rows": [
+        [
+          "圧力",
+          "状態3から4で低下"
+        ],
+        [
+          "熱と軸仕事",
+          "外とやり取りしない"
+        ],
+        [
+          "比エンタルピー",
+          "h₃ = h₄"
+        ]
+      ]
     }
   ]
 }

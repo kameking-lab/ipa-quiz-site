@@ -231,7 +231,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。圧縮機です。",
+      "say": "正解はイ。状態1から2で冷媒の圧力を上げるのは圧縮機です。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1から次に2は気体冷媒へ軸仕事を加え高圧にする圧縮過程で、圧縮機が担う。",
+      "say": "イの圧縮機は、モーターなどから力を受けて冷媒の気体を圧縮します。圧力が上がり、後の凝縮器で周りに熱を渡せる状態になります。",
       "transform_codes": [
         "formula"
       ],
@@ -251,7 +251,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。タービンは流体の膨張から軸仕事を得る装置。この空欄では圧縮機が適切。",
+      "say": "アのタービンは、気体の圧力を下げながら軸の力を取り出す側です。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸収器は吸収式冷凍で冷媒蒸気を吸収する装置。",
+      "say": "ウの吸収器は気体の冷媒を液に取り込みます。気体を押し縮める装置ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。凝縮器は冷媒から熱を放出させ液化する装置。",
+      "say": "エの凝縮器は、圧力を上げた後の冷媒を冷やして液に戻します。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。蒸発器は低温側から熱を吸収して冷媒を蒸発させる装置。",
+      "say": "オの蒸発器で冷媒は熱を受けて気体になります。その後で冷媒を圧縮します。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。燃焼器は燃料を燃やして熱を発生させる装置。",
+      "say": "カの燃焼器は燃焼で熱を出します。気体を押し縮める仕事をする機器ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キ。膨張弁は絞りにより冷媒の圧力を下げる装置。",
+      "say": "キの膨張弁を通ると冷媒の圧力が下がります。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄3は、圧縮機です。",
+      "say": "外から力を加えて冷媒を高圧にすることで、その先で冷媒を高温側の環境に冷やしてもらえます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -322,7 +322,7 @@
       "verdict": "incorrect",
       "judgement_span": "タービン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -338,7 +338,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸収器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -354,7 +354,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸発器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -362,7 +362,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼器",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -492,6 +492,36 @@
       "literal": "[5]",
       "meaning": "識別記号",
       "reading": "空欄5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "compare",
+      "title": "状態1から2の冷媒",
+      "rows": [
+        [
+          "入口",
+          "低圧の冷媒蒸気"
+        ],
+        [
+          "圧縮機",
+          "外から仕事を受け取る"
+        ],
+        [
+          "出口",
+          "高圧の冷媒蒸気"
+        ]
+      ]
     }
   ]
 }

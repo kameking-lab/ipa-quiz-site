@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1マイナス1割るイプシロンの、括弧、カッパマイナス1、括弧閉じ、乗です。",
+      "say": "正解はイ。熱効率は、1から圧縮比の比熱比マイナス1乗の逆数を引いた値です。",
       "transform_codes": [
         "formula",
         "label"
@@ -207,7 +207,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "括弧、ティー、添字4、マイナスティー、添字1、括弧閉じ割る括弧、ティー、添字3、マイナスティー、添字2、括弧閉じイコールイプシロンの、括弧、1マイナスカッパ、括弧閉じ、乗なのでイータイコール1マイナス1割るイプシロンの、括弧、カッパマイナス1、括弧閉じ、乗。",
+      "say": "イは1から、圧縮比を比熱比マイナス1乗した値の逆数を引きます。圧縮前と後の比容積の比が圧縮比です。2つの断熱区間の温度比が同じなので、放熱と供給熱の比も、その温度比に等しくなります。",
       "transform_codes": [
         "formula"
       ],
@@ -217,7 +217,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。体積比による温度の断熱関係の指数はカッパマイナス1です。",
+      "say": "アは圧縮比の指数を比熱比そのものにしています。この式では温度比なので、比熱比から1を引きます。",
       "transform_codes": [
         "formula",
         "label"
@@ -228,7 +228,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。括弧、カッパプラス1、括弧閉じ割るカッパはオットーサイクルの効率を表す指数ではありません。",
+      "say": "ウは比熱比に1を足し、比熱比で割る指数を使っています。断熱の温度と比容積の関係からは出ません。",
       "transform_codes": [
         "format",
         "formula",
@@ -240,7 +240,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。括弧、カッパマイナス1、括弧閉じ割るカッパは圧力比に対する温度比の指数で、ここでは体積比を用います。",
+      "say": "エは比熱比マイナス1を比熱比でさらに割っています。圧縮比を使うので、その割り算は不要です。",
       "transform_codes": [
         "formula",
         "label"
@@ -251,7 +251,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄6は、1マイナス1割るイプシロンの、括弧、カッパマイナス1、括弧閉じ、乗です。",
+      "say": "圧縮比は大きい体積を小さい体積で割った値です。放熱の割合を求める式では、その逆向きの体積比を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "1−1/ε^κ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -278,7 +278,7 @@
       "verdict": "incorrect",
       "judgement_span": "1−1/ε^{(κ＋1)/κ}",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -483,6 +483,38 @@
       "literal": "^",
       "meaning": "式・化学式の記号",
       "reading": "の累乗、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "calc",
+      "title": "圧縮比から理論熱効率へ",
+      "rows": [
+        [
+          "圧縮比",
+          "ε = v₁/v₂"
+        ],
+        [
+          "放熱 ÷ 供給熱",
+          "q_L/q_H = (v₂/v₁)^(κ−1)"
+        ],
+        [
+          "理論熱効率",
+          "η = 1 − 1/ε^(κ−1)"
+        ]
+      ],
+      "pinned_numbers": [
+        "断熱区間：状態1から2、状態3から4",
+        "ε：圧縮前の比容積 ÷ 圧縮後"
+      ],
+      "progressive": true
     }
   ]
 }

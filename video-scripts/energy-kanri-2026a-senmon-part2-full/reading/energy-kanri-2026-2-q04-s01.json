@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。シー、添字ブイ、括弧、ティー、添字3、マイナスティー、添字2、括弧閉じです。",
+      "say": "正解はア。定容比熱に、状態3と状態2の温度差を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "等容加熱では境界仕事が0で、供給熱は内部エネルギーの増加シー、添字ブイ、括弧、ティー、添字3、マイナスティー、添字2、括弧閉じに等しい。",
+      "say": "アは定容比熱に、状態3から状態2を引いた温度差を掛けます。状態2から3では容積が変わらないため、気体は外へ仕事をしません。入れた熱は、気体そのものの温度を上げます。",
       "transform_codes": [
         "formula",
         "label"
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。定圧比熱ではなく定容比熱シー、添字ブイ、を用います。",
+      "say": "イは圧力を一定にしたときの比熱です。状態2から3では容積を一定にします。",
       "transform_codes": [
         "formula",
         "label"
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。熱量は温度差と比熱の積であり、温度比ではありません。",
+      "say": "ウは比熱に温度の比を掛けています。温度が何度変わったかを求めるので、引き算です。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等容過程なのでシー、添字ブイ、を用い、温度も比ではなく差を取る。",
+      "say": "エは定圧比熱を温度の比に掛けています。容積一定の比熱と温度差を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -241,7 +241,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄1は、シー、添字ブイ、括弧、ティー、添字3、マイナスティー、添字2、括弧閉じです。",
+      "say": "容積を変えない加熱では、定容比熱と温度の上がり幅から供給熱を求めます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "cₚ(T₃−T₂)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "cᵥT₃/T₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "cₚT₃/T₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     }
   ],
@@ -423,6 +423,38 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "calc",
+      "title": "オットーサイクルの供給熱",
+      "rows": [
+        [
+          "加熱区間",
+          "状態2から3へ。容積は一定"
+        ],
+        [
+          "温度上昇",
+          "T₃ − T₂"
+        ],
+        [
+          "供給熱",
+          "q_H = cᵥ(T₃ − T₂)"
+        ]
+      ],
+      "pinned_numbers": [
+        "状態2から3に加熱",
+        "cᵥ：定容比熱"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。外気冷房です。",
+      "say": "正解はウ。冷たい外の空気を直接入れるのは、外気冷房です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "空調時間帯に室内より低温の外気を導入し冷房に利用する方式は外気冷房です。",
+      "say": "ウの外気冷房は、室内より冷たい外の空気を室内に入れ、直接室内を冷やします。その分だけ、装置で冷やさなければならない熱が減ります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ナイトパージは夜間の外気で建物躯体等に蓄えた熱を排出する手法。この空欄では外気冷房が該当します。",
+      "say": "アのナイトパージは、夜に外気を入れて昼間に建物にたまった熱を出す方法です。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。フリークーリングは低温外気を用いた冷却塔等の冷却で冷凍機動力を減らす手法。",
+      "say": "イのフリークーリングは、外気の冷たさで冷却水などを冷やし、冷房に利用します。",
       "transform_codes": [
         "label"
       ],
@@ -217,7 +217,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。全熱交換器は給排気間で顕熱と潜熱を回収する機器。",
+      "say": "エの全熱交換器は、室内から出る空気と外から入る空気の間で、温度や湿り気に関わる熱を移す機器です。",
       "transform_codes": [
         "label"
       ],
@@ -227,7 +227,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄11は、外気冷房です。",
+      "say": "冷たい空気を室内に直接入れるか、水などを介して冷やすかを見分けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "ナイトパージ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "フリークーリング",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -316,6 +316,33 @@
       "literal": "[12]",
       "meaning": "識別記号",
       "reading": "空欄12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "外気の冷たさを使う方式",
+      "rows": [
+        [
+          "外気冷房",
+          "冷たい空気を室内へ直接入れる"
+        ],
+        [
+          "ナイトパージ",
+          "夜の外気で建物の蓄熱を排出"
+        ],
+        [
+          "フリークーリング",
+          "外気で冷却水などを冷やす"
+        ]
+      ]
     }
   ]
 }

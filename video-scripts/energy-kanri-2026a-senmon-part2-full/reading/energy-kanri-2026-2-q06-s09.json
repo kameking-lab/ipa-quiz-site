@@ -226,7 +226,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ロー添字エー、ジー、エイチ、キューです。",
+      "say": "正解はウ。毎秒空気に伝わるエネルギーは、密度と重力加速度とヘッドと体積流量の積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -237,7 +237,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "単位体積当たりの有効エネルギーロー添字エー、ジー、エイチに毎秒の体積流量キューを掛け、有効動力はロー添字エー、ジー、エイチ、キューとなります。",
+      "say": "ウは空気の密度、重力加速度、ヘッド、体積流量の積です。最初の3つを掛けると1立方メートル当たりです。1秒に送る体積をさらに掛けると、その秒に渡る量になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -248,7 +248,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ジー、エイチではありません。",
+      "say": "アは重力加速度とヘッドだけなので、質量1キログラム当たりです。",
       "transform_codes": [
         "formula",
         "label"
@@ -259,7 +259,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ロー添字エー、ジー、エイチではありません。",
+      "say": "イは密度を掛けたところまでで、空気1立方メートル当たりです。",
       "transform_codes": [
         "formula",
         "label"
@@ -270,7 +270,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ロー添字エー、ジー、エイチ割るキューではありません。",
+      "say": "エは体積流量で割っています。毎秒送る体積は掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -281,7 +281,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。ロー添字エー、ジー、キューの2乗ではありません。",
+      "say": "オは体積流量を2乗していますが、1秒に送る体積は1回だけ掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -292,7 +292,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。括弧、1割る2、括弧閉じロー添字エー、キューの2乗ではありません。",
+      "say": "カは体積流量の2乗を半分にしています。ヘッドに表されたエネルギーが抜けています。",
       "transform_codes": [
         "formula",
         "label"
@@ -303,7 +303,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キ。ロー添字エー、キューの2乗割るエイチの4乗ではありません。",
+      "say": "キはヘッドの4乗で割る形です。ヘッド自体を単位体積の重さに掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -314,7 +314,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。ロー添字エー、キューの3乗割るエイチの4乗ではありません。",
+      "say": "クは体積流量を3乗します。ここでは、得たエネルギーを流れる体積分だけ数えます。",
       "transform_codes": [
         "formula",
         "label"
@@ -325,7 +325,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄9は、ロー添字エー、ジー、エイチ、キューです。",
+      "say": "1立方メートル当たりのエネルギーに、毎秒に流れる立方メートル数を掛けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -360,7 +360,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_AgH/Q",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -376,7 +376,7 @@
       "verdict": "incorrect",
       "judgement_span": "(1/2)ρ_AQ²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -384,7 +384,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_AQ²/H⁴",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -392,7 +392,7 @@
       "verdict": "incorrect",
       "judgement_span": "ρ_AQ³/H⁴",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s25"
     }
   ],
@@ -511,6 +511,42 @@
       "literal": "³",
       "meaning": "式・化学式の記号",
       "reading": "の3乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26"
+      ],
+      "kind": "calc",
+      "title": "送風機から空気へ渡る動力",
+      "rows": [
+        [
+          "単位体積当たり",
+          "ρ_A g H ［J/m³］"
+        ],
+        [
+          "毎秒の体積",
+          "Q ［m³/s］"
+        ],
+        [
+          "有効動力",
+          "ρ_A g H Q ［J/s］"
+        ]
+      ],
+      "pinned_numbers": [
+        "ρ_A：空気の密度、H：断熱ヘッド",
+        "Q：体積流量"
+      ],
+      "progressive": true
     }
   ]
 }

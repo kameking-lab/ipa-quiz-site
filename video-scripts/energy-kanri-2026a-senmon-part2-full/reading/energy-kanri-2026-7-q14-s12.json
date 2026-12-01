@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。268です。",
+      "say": "正解はエ。必要な理論電気量は268アンペア時です。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "水素1モル当たり電子2モルより、キューイコール5.00かける2かける26.8イコール268アンペア・時間。",
+      "say": "エの268アンペア時です。作る水素は5モルで、水素1モル当たり電子2モルが必要です。5を2倍すると電子は10モルです。電子1モル当たり26.8アンペア時を掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。536アンペア・時間は必要量の2倍であり、2電子反応をさらに重複して数えた値となります。",
+      "say": "オの536アンペア時は268の2倍です。水素1分子に原子が2個あることは、電子2個としてもう数えています。",
       "transform_codes": [
         "format",
         "label",
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄12は、268です。",
+      "say": "水素の量を電子の量に換算してから、電子1モル分の電気量を掛けます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -334,6 +334,33 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "水素5 molの理論電気量",
+      "rows": [
+        [
+          "必要な電子",
+          "5.00 × 2 = 10.0 mol"
+        ],
+        [
+          "電気量",
+          "10.0 × 26.8 = 268 Ah"
+        ]
+      ],
+      "pinned_numbers": [
+        "水素5.00 mol",
+        "水素1 mol当たり電子2 mol",
+        "ファラデー定数26.8 Ah/mol"
+      ],
+      "progressive": true
     }
   ]
 }
