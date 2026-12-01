@@ -1,0 +1,250 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q106",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=44",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "このときの看護師のトリアージで診察を受ける優先度が高いのはどれか。",
+    "conditions": [
+      "次の文を読み106〜108 の問いに答えよ。\nA ちゃん（1歳4か月、女児）は、午前9時ころ、ポータブル型のゲーム機用の直\n径10 mm のボタン型電池を誤飲し、午前10 時に両親に付き添われ外来を受診した。\n看護師がA ちゃんを観察すると、機嫌は良くバイタルサインも安定していた。A\nちゃんに成長や発達の遅れはない。\n待合室にはA ちゃんの他に3人の患児が診察を待っていた。それぞれは以下のと\nおりである。\nB 君（1歳3か月、男児）：今朝、カーペットの敷かれたフロアで歩行中に転倒。バイ\nタルサインは正常、顔色良好。母親に抱っこされて遊んで\nいる。\nC ちゃん（3歳、女児）：体温39.5 ℃、呼吸数23/分、脈拍100/分、鼻汁多量、機嫌\n良好、顔色良好。\nD 君（9か月、男児）：自宅で痙攣したため受診。初めての痙攣で、5分間継続した\nが、受診時には止まっている。待合室にて3回の嘔吐。体温\n38.7 ℃。声かけで開眼するが、すぐにうとうとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A ちゃん"
+      },
+      {
+        "label_official": "2",
+        "text": "B 君"
+      },
+      {
+        "label_official": "3",
+        "text": "C ちゃん"
+      },
+      {
+        "label_official": "4",
+        "text": "D 君"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "看護師のトリアージで、診察を受ける優先度が高いのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問106。小児外来のトリアージ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "次の文を読み106から108 の問いに答えよ。エーちゃん、1歳4か月、女児、は、午前9時ころ、ポータブル型のゲーム機用の直径10ミリメートルのボタン型電池を誤飲し、午前10時に両親に付き添われ外来を受診した。看護師がエーちゃんを観察すると、機嫌は良くバイタルサインも安定していた。エー。ちゃんに成長や発達の遅れはない。待合室にはエーちゃんの他に3人の患児が診察を待っていた。それぞれは以下のとおりである。ビー君、1歳3か月、男児、今朝、カーペットの敷かれたフロアで歩行中に転倒。バイタルサインは正常、顔色良好。母親に抱っこされて遊んでいる。シーちゃん、3歳、女児、体温39.5 度、呼吸数1分当たり23回、脈拍1分当たり100回、鼻汁多量、機嫌良好、顔色良好。ディー君、9か月、男児、自宅で痙攣したため受診。初めての痙攣で、5分間継続したが、受診時には止まっている。待合室にて3回の嘔吐。体温。38.7 度。声かけで開眼するが、すぐにうとうとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このときの看護師のトリアージで診察を受ける優先度が高いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーちゃん。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー君。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーちゃん。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディー君。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "看護師のトリアージで、診察を受ける優先度が高いのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ディー君です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "本問は、4人の患児のうち診察を受ける優先度が最も高い児を選ぶトリアージ問題です。公式正答は4、ディー君。ディー君、9か月、は、初めての痙攣が5分間継続し、受診時には止まっているものの、待合室で3回嘔吐し、体温38.7度で、声かけで開眼してもすぐにうとうとする。痙攣後の意識状態が十分に回復していない可能性があり、嘔吐を繰り返しているため誤嚥や気道の問題も懸念される。そのため、現在の意識レベル・気道・呼吸・循環を最優先で評価する必要があり、4人の中で診察の優先度が最も高い。原因、発熱に伴う痙攣、中枢神経感染症、頭蓋内病変など、は、問題文の情報だけでは確定できないため、診断を推測せず、まず意識と気道の評価と緊急の医師報告が必要と考える。エーちゃん、10ミリメートルボタン型電池の誤飲、は、機嫌が良くバイタルサインが安定しているが、無症状でも緊急のエックス線評価を要する状況であり、「安全」「緊急性が低い」とは判断できない。したがって、エーちゃんも早急な評価が必要だが、本問の比較では、痙攣後に意識状態の低下が疑われ、嘔吐も反復しているディー君の現在の意識・気道の評価を優先する。ビー君は転倒後だがバイタルサインが正常で顔色良好、抱っこされて遊んでおり、シーちゃんは高熱だが呼吸数・脈拍の記載に大きな異常はなく、機嫌・顔色が良好で、相対的に優先度は低い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーちゃんは10ミリメートルボタン型電池を誤飲しており、現在は機嫌が良くバイタルサインも安定しているが、無症状でも緊急のエックス線評価を要するため、「安全」「緊急性が低い」とは判断できない。誤飲から受診まで約1時間で、食道損傷は早期に生じうるため、早急な医師報告と評価が必要です。ただし本問の比較では、痙攣後に意識状態の低下が疑われ嘔吐を反復しているディー君の、現在の意識・気道の評価を優先するため、最優先の選択肢にはならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビー君は転倒したが、バイタルサインは正常で顔色良好、抱っこされて遊んでいる。問題文の情報では、4人の中で優先度は相対的に低い。ただし、嘔吐や活気低下などの状態変化があれば再評価する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シーちゃんは体温39.5度と高熱だが、呼吸数23スラッシュ分、脈拍100スラッシュ分、機嫌良好、顔色良好と記載されている。問題文の情報では、意識状態の低下を示す所見がなく、ディー君より優先度は低い。ただし、経過中の状態変化があれば再評価する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "ただし、状態変化があれば再評価する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A ちゃん",
+      "error_span": "A ちゃん",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B 君",
+      "error_span": "B 君",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C ちゃん",
+      "error_span": "C ちゃん",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "D 君",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度",
+      "reading": "度"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "本問は、4人の患児のうち診察を受ける優先度が最も高い児を選ぶトリアージ問題です。公式正答は4、ディー君。ディー君、9か月、は、初めての痙攣が5分間継続し、受診時には止まっているものの、待合室で3回嘔吐し、体温38.7度で、声かけで開眼してもすぐにうとうとする。痙攣後の意識状態が十分に回復していない可能性があり、嘔吐を繰り返しているため誤嚥や気道の問題も懸念される。そのため、現在の意識レベル・気道・呼吸・循環を最優先で評価する必要があり、4人の中で診察の優先度が最も高い。原因、発熱に伴う痙攣、中枢神経感染症、頭蓋内病変など、は、問題文の情報だけでは確定できないため、診断を推測せず、まず意識と気道の評価と緊急の医師報告が必要と考える。エーちゃん、10ミリメートルボタン型電池の誤飲、は、機嫌が良くバイタルサインが安定しているが、無症状でも緊急のエックス線評価を要する状況であり、「安全」「緊急性が低い」とは判断できない。したがって、エーちゃんも早急な評価が必要だが、本問の比較では、痙攣後に意識状態の低下が疑われ、嘔吐も反復しているディー君の現在の意識・気道の評価を優先する。ビー君は転倒後だがバイタルサインが正常で顔色良好、抱っこされて遊んでおり、シーちゃんは高熱だが呼吸数・脈拍の記載に大きな異常はなく、機嫌・顔色が良好で、相対的に優先度は低い。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

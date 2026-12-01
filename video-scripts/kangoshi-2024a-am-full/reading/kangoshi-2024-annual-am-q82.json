@@ -1,0 +1,271 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q82",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "口渇、多飲、多尿を主訴とする患者が、夜間の排尿が頻回で不眠を訴えている。1日の尿量は5Lほどで、尿比重は1.005、尿浸透圧は110mOsm/kgであった。この症状の原因と考えられるホルモンの内分泌器官はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "下垂体後葉"
+      },
+      {
+        "label_official": "2",
+        "text": "甲状腺"
+      },
+      {
+        "label_official": "3",
+        "text": "膵臓"
+      },
+      {
+        "label_official": "4",
+        "text": "副甲状腺"
+      },
+      {
+        "label_official": "5",
+        "text": "副腎"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "口渇、多飲、多尿を引き起こしたと考えられるホルモンの内分泌器官はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問82。口渇と多尿。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "口渇、多飲、多尿を主訴とする患者が、夜間の排尿が頻回で不眠を訴えている。1日の尿量は5リットルほどで、尿比重は1.005、尿浸透圧は1キログラム当たり110ミリオスモルであった。この症状の原因と考えられるホルモンの内分泌器官はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。下垂体後葉。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。甲状腺。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。膵臓。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。副甲状腺。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。副腎。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "口渇、多飲、多尿を引き起こしたと考えられるホルモンの内分泌器官はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。下垂体後葉です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "多飲・多尿、低比重尿、1.005、低浸透圧尿、110mOsmスラッシュキログラム、から尿崩症が考えられる。抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、甲状腺ホルモンの異常は代謝や体温などに影響し、この所見の原因ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、膵臓のインスリン異常は糖尿病で、尿比重は通常高くなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、副甲状腺ホルモンはカルシウム代謝に関わる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、副腎のホルモンは電解質やストレス応答に関わるが、本事例の原因ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "下垂体後葉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "甲状腺",
+      "error_span": "甲状腺",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "膵臓",
+      "error_span": "膵臓",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "副甲状腺",
+      "error_span": "副甲状腺",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "副腎",
+      "error_span": "副腎",
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "多飲・多尿、低比重尿、1.005、低浸透圧尿、110mOsmスラッシュキログラム、から尿崩症が考えられる。抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

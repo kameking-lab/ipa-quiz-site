@@ -1,0 +1,223 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q70",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "精神科病院入院患者の身体的拘束中に発生しやすい合併症はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "糖尿病\ndiabetes mellitus"
+      },
+      {
+        "label_official": "2",
+        "text": "足白癬\ntinea pedis"
+      },
+      {
+        "label_official": "3",
+        "text": "悪性症候群\nmalignant syndrome"
+      },
+      {
+        "label_official": "4",
+        "text": "肺血栓塞栓症\npulmonary thromboembolism"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "精神科病院入院患者の身体的拘束中に発生しやすい合併症はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。身体的拘束と合併症。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "精神科病院入院患者の身体的拘束中に発生しやすい合併症はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。糖尿病。diabetes mellitus。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。足白癬。tinea pedis。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。悪性症候群。malignant syndrome。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。肺血栓塞栓症。pulmonary thromboembolism。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "精神科病院入院患者の身体的拘束中に発生しやすい合併症はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。肺血栓塞栓症。pulmonary thromboembolismです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "身体的拘束により下肢の運動が制限されると、静脈血のうっ滞から深部静脈血栓症が生じ、肺血栓塞栓症へ進展する危険がある。抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、糖尿病はインスリン作用の不足による慢性の代謝疾患です。抗精神病薬の副作用で高血糖をきたすことはあるが、身体的拘束中に発生しやすい合併症ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、足白癬は白癬菌による皮膚真菌感染症であり、身体的拘束に特有の合併症ではありません。拘束中に起こりやすい皮膚の問題は、褥瘡や擦過傷です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、悪性症候群は主に抗精神病薬などの薬剤によって起こる重篤な副作用で、高熱・筋強剛・意識障害などを呈する。身体的拘束の代表的合併症ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "糖尿病\ndiabetes mellitus",
+      "error_span": "糖尿病\ndiabetes mellitus",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "足白癬\ntinea pedis",
+      "error_span": "足白癬\ntinea pedis",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "悪性症候群\nmalignant syndrome",
+      "error_span": "悪性症候群\nmalignant syndrome",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "肺血栓塞栓症\npulmonary thromboembolism",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "身体的拘束により下肢の運動が制限されると、静脈血のうっ滞から深部静脈血栓症が生じ、肺血栓塞栓症へ進展する危険がある。抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

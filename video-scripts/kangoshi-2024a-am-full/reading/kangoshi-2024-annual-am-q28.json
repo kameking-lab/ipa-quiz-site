@@ -1,0 +1,219 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "胸管について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "集めたリンパを左鎖骨下動脈に注ぐ。"
+      },
+      {
+        "label_official": "2",
+        "text": "右側の頸リンパ本幹と合流する。"
+      },
+      {
+        "label_official": "3",
+        "text": "毛細リンパ管網である。"
+      },
+      {
+        "label_official": "4",
+        "text": "乳び槽から始まる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "胸管について正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。胸管とリンパ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胸管について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。集めたリンパを左鎖骨下動脈に注ぐ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。右側の頸リンパ本幹と合流する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。毛細リンパ管網である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。乳び槽から始まる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胸管について正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。乳び槽から始まるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "胸管は全身で最も太いリンパ管で、腹部の乳び槽から始まり、下半身と左上半身のリンパを集めて左静脈角、左鎖骨下静脈と左内頸静脈の合流部、に注ぎます。正答は4です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、胸管が注ぐのは左静脈角、左鎖骨下静脈と左内頸静脈の合流部、で、動脈ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、胸管に合流するのは左側の頸リンパ本幹です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、胸管は全身で最も太いリンパ本幹で、組織中に網目状に広がる毛細リンパ管網ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "胸管は全身で最も太いリンパ管で、腹部の乳び槽から始まり、下半身と左上半身のリンパを集めて左静脈角、左鎖骨下静脈と左内頸静脈の合流部、に注ぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "集めたリンパを左鎖骨下動脈に注ぐ。",
+      "error_span": "集めたリンパを左鎖骨下動脈に注ぐ。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "右側の頸リンパ本幹と合流する。",
+      "error_span": "右側の頸リンパ本幹と合流する。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "毛細リンパ管網である。",
+      "error_span": "毛細リンパ管網である。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "乳び槽から始まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "胸管は全身で最も太いリンパ管で、腹部の乳び槽から始まり、下半身と左上半身のリンパを集めて左静脈角、左鎖骨下静脈と左内頸静脈の合流部、に注ぎます。正答は4です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

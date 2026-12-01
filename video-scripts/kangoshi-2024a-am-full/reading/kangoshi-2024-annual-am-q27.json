@@ -1,0 +1,220 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=13",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "規則的な日常生活を送っている成人で、血中濃度が1日のうち起床時に最も高くなるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アドレナリン"
+      },
+      {
+        "label_official": "2",
+        "text": "コルチゾール"
+      },
+      {
+        "label_official": "3",
+        "text": "成長ホルモン"
+      },
+      {
+        "label_official": "4",
+        "text": "メラトニン"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "規則的な日常生活を送っている成人で、血中濃度が1日のうち起床時に最も高くなるのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。血中濃度の日内変動。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "規則的な日常生活を送っている成人で、血中濃度が1日のうち起床時に最も高くなるのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アドレナリン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コルチゾール。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。成長ホルモン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。メラトニン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "規則的な日常生活を送っている成人で、血中濃度が1日のうち起床時に最も高くなるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。コルチゾールです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "コルチゾールには明確な日内変動があり、規則的な生活をしている成人では、早朝の起床時ごろに血中濃度が最も高く、夜間、入眠前後、に最も低くなります。正答は2です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アドレナリンは活動やストレスに応じて分泌が増えるホルモンで、起床時に最も高くなるという日内変動は代表的ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、成長ホルモンは入眠後の深い睡眠時に多く分泌されます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、メラトニンは夜間の暗いときに分泌が増え、朝に光を浴びると分泌が抑えられます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "コルチゾールには明確な日内変動があり、規則的な生活をしている成人では、早朝の起床時ごろに血中濃度が最も高く、夜間、入眠前後、に最も低くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アドレナリン",
+      "error_span": "アドレナリン",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "コルチゾール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "成長ホルモン",
+      "error_span": "成長ホルモン",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "メラトニン",
+      "error_span": "メラトニン",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "コルチゾールには明確な日内変動があり、規則的な生活をしている成人では、早朝の起床時ごろに血中濃度が最も高く、夜間、入眠前後、に最も低くなります。正答は2です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

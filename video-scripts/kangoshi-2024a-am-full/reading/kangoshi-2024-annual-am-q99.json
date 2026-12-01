@@ -1,0 +1,238 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q99",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=39",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "A さんの回復は順調で、後遺症なく退院した。退院1か月後の外来で、A さん\nに生活状況を聞くと、会話に対する反応は鈍く｢この間、尿を漏らしてしまいまし\nた｣と話した。家族は｢最近物忘れが激しく、歩くのも遅くなりました｣と話した。\n看護師がA さんに書類を渡すと、スムーズに受け取り、きれいな文字で名前を書\nいた。家族は｢入院前と変わらない字で書けています｣と言った。\nA さんに起こっている可能性が高いのはどれか。",
+    "conditions": [
+      "次の文を読み97〜99 の問いに答えよ。\nA さん（50 歳、女性、会社員）は、職場で激しい頭痛を訴えて倒れ、意識を失って、\n救急搬送された。救命救急センター到着時のバイタルサインは、体温36.7 ℃、呼吸\n数20/分、脈拍88/分、血圧168/88 mmHg、経皮的動脈血酸素飽和度〈SpO2〉98 %\n（room air）であった。閉眼していたので、大声で話しかけると開眼したが、すぐに閉\n眼して眠り込んでしまう。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "脳血管攣縮"
+      },
+      {
+        "label_official": "2",
+        "text": "正常圧水頭症\nnormal pressure hydrocephalus"
+      },
+      {
+        "label_official": "3",
+        "text": "脳動脈瘤の破\ncerebral aneurysm 裂"
+      },
+      {
+        "label_official": "4",
+        "text": "Parkinson〈パーキンソン〉病\nParkinson disease"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "退院1か月後のエーさんに起こっている可能性が高いのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問99。くも膜下出血の退院後。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーさんは50歳の女性です。脳動脈瘤の破裂によるくも膜下出血でクリッピング術を受けました。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんの回復は順調で、後遺症なく退院した。退院1か月後の外来で、エーさんに生活状況を聞くと、会話に対する反応は鈍く「この間、尿を漏らしてしまいました」と話した。家族は「最近物忘れが激しく、歩くのも遅くなりました」と話した。看護師がエーさんに書類を渡すと、スムーズに受け取り、きれいな文字で名前を書いた。家族は「入院前と変わらない字で書けています」と言った。エーさんに起こっている可能性が高いのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。脳血管攣縮。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。正常圧水頭症。normal pressure hydrocephalus。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脳動脈瘤の破。cerebral aneurysm 裂。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。Parkinson、パーキンソン、病。Parkinson disease。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "退院1か月後のエーさんに起こっている可能性が高いのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。正常圧水頭症。normal pressure hydrocephalusです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "物忘れ、認知症状、歩行の遅さ、尿失禁の三徴がそろい、字は問題なく書けているため、くも膜下出血後の正常圧水頭症が疑われる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、脳血管攣縮はくも膜下出血後早期に起こるもので、退院1か月後の経過には合いにくい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、再破裂では突然の激しい頭痛や意識障害が想定される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、パーキンソン病では書字が小さくなる、小字症、ことが多く、整った字とは合わない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "物忘れ、認知症状、歩行の遅さ、尿失禁の三徴がそろい、字は問題なく書けているため、くも膜下出血後の正常圧水頭症が疑われる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "脳血管攣縮",
+      "error_span": "脳血管攣縮",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "正常圧水頭症\nnormal pressure hydrocephalus",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "脳動脈瘤の破\ncerebral aneurysm 裂",
+      "error_span": "脳動脈瘤の破\ncerebral aneurysm 裂",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Parkinson〈パーキンソン〉病\nParkinson disease",
+      "error_span": "Parkinson〈パーキンソン〉病\nParkinson disease",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "物忘れ、認知症状、歩行の遅さ、尿失禁の三徴がそろい、字は問題なく書けているため、くも膜下出血後の正常圧水頭症が疑われる。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

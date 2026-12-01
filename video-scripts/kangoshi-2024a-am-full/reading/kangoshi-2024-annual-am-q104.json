@@ -1,0 +1,235 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q104",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=43",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "入院5日。A さんは座位訓練の後、車椅子に座って食事を摂取することになっ\nた。食事動作は自助具を使用すれば少しずつ自分で摂取できるようになったが、時\n間が経過すると上体が右側に傾くため、体幹の右側にクッションを入れて食事をし\nている。\nA さんが安定して食事ができるための援助で適切なのはどれか。",
+    "conditions": [
+      "次の文を読み103〜105 の問いに答えよ。\nA さん（76 歳、男性）は妻（72 歳）と2人で暮らしている。ベッドからトイレに起き\nようとしたところ右上下肢にしびれと脱力感があり、動けなくなったため救急車で来\n院した。頭部CT で左中大脳動脈領域のラクナ梗塞と診断\nlacunar infarction\nされ、緊急入院し血栓溶解\n療法が施行された。\n既往歴：53 歳で高血圧症\nhypertension と診断され内服治療を継続している。\n生活歴：60 歳まで食品会社に勤務していた。\n入院時の身体所見：身長168 cm、体重65 kg、体温37.2 ℃、呼吸数20/分、脈拍\n78/分、整、血圧210/88 mmHg、経皮的動脈血酸素飽和度\n〈SpO2〉97 %（room air）、右上下肢麻痺を認めた。\n入院時の検査所見：白血球3,600/μL、赤血球420 万/μL、Hb 11.2 g/dL、総蛋白6.2\ng/dL、アルブミン3.6 g/dL、空腹時血糖108 mg/dL、CRP 0.1\nmg/dL。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "座位時間を徐々に短縮する。"
+      },
+      {
+        "label_official": "2",
+        "text": "テーブルの高さを高くする。"
+      },
+      {
+        "label_official": "3",
+        "text": "背部にタオルを入れ軽く前傾姿勢にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "A さん自身で左側に重心を傾けるよう指導する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エーさんが車椅子で安定して食事をするための援助で適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問104。車椅子での食事。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーさんは76歳の男性です。左中大脳動脈領域のラクナ梗塞で入院し、右上下肢に麻痺があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入院5日。エーさんは座位訓練の後、車椅子に座って食事を摂取することになった。食事動作は自助具を使用すれば少しずつ自分で摂取できるようになったが、時間が経過すると上体が右側に傾くため、体幹の右側にクッションを入れて食事をしている。エーさんが安定して食事ができるための援助で適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。座位時間を徐々に短縮する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。テーブルの高さを高くする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。背部にタオルを入れ軽く前傾姿勢にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーさん自身で左側に重心を傾けるよう指導する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんが車椅子で安定して食事をするための援助で適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。背部にタオルを入れ軽く前傾姿勢にするという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "右片麻痺で上体が右に傾くため、背部にタオルを入れ軽く前傾にして体幹を安定させ、食事動作を行いやすくする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、座位時間を短縮するだけでは姿勢保持の改善につながらない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、テーブルを高くすると肩が挙上しやすく、姿勢保持に不利になる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、自力で重心移動を指導しても、麻痺側の認識が不十分なら代償が難しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "右片麻痺で上体が右に傾くため、背部にタオルを入れ軽く前傾にして体幹を安定させ、食事動作を行いやすくする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "座位時間を徐々に短縮する。",
+      "error_span": "座位時間を徐々に短縮する。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "テーブルの高さを高くする。",
+      "error_span": "テーブルの高さを高くする。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "背部にタオルを入れ軽く前傾姿勢にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A さん自身で左側に重心を傾けるよう指導する。",
+      "error_span": "A さん自身で左側に重心を傾けるよう指導する。",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "右片麻痺で上体が右に傾くため、背部にタオルを入れ軽く前傾にして体幹を安定させ、食事動作を行いやすくする。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

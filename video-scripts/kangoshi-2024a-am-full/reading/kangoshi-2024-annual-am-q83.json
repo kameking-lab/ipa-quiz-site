@@ -1,0 +1,246 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "血液凝固因子はどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "トロンボプラスチン"
+      },
+      {
+        "label_official": "2",
+        "text": "エリスロポエチン"
+      },
+      {
+        "label_official": "3",
+        "text": "ウロビリノゲン"
+      },
+      {
+        "label_official": "4",
+        "text": "フィブリノゲン"
+      },
+      {
+        "label_official": "5",
+        "text": "プラスミノゲン"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "血液凝固因子はどれですか。2つ選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。血液凝固因子。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液凝固因子はどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。トロンボプラスチン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エリスロポエチン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ウロビリノゲン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フィブリノゲン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。プラスミノゲン。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液凝固因子はどれですか。2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は、1番、トロンボプラスチン。4番、フィブリノゲンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "血液凝固因子にはⅠ因子のフィブリノゲンやⅢ因子の組織トロンボプラスチン、組織因子、が含まれる。エリスロポエチンは赤血球産生ホルモン、ウロビリノゲンはビリルビン代謝産物、プラスミノゲンは線溶系の因子です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エリスロポエチンは腎臓から分泌され赤血球産生を促す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ウロビリノゲンはビリルビンが腸内細菌で変化した物質で、凝固因子ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、プラスミノゲンは線溶系でプラスミンになり、フィブリンを分解する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エリスロポエチンは赤血球産生ホルモン、ウロビリノゲンはビリルビン代謝産物、プラスミノゲンは線溶系の因子です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "トロンボプラスチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エリスロポエチン",
+      "error_span": "エリスロポエチン",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ウロビリノゲン",
+      "error_span": "ウロビリノゲン",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "フィブリノゲン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "プラスミノゲン",
+      "error_span": "プラスミノゲン",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "血液凝固因子にはⅠ因子のフィブリノゲンやⅢ因子の組織トロンボプラスチン、組織因子、が含まれる。エリスロポエチンは赤血球産生ホルモン、ウロビリノゲンはビリルビン代謝産物、プラスミノゲンは線溶系の因子です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

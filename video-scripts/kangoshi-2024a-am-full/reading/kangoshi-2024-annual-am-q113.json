@@ -1,0 +1,243 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q113",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=48",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "産褥3日、乳房は緊満、乳管開通は左右とも5、6本、射乳がある。1日8回授\n乳をしている。児の体重は3,080 g で前日よりも20 g 減少している。｢母乳で育て\nたいと思っていたけど、乳房が張って授乳がうまくできないです｣と話す。\nこのときのA さんへの説明で適切なのはどれか。",
+    "conditions": [
+      "次の文を読み112〜114 の問いに答えよ。\nA さん（36 歳、経産婦）は、夫（35 歳）、男児（3歳）と3人で暮らしている。妊娠、\n分娩経過は順調で、妊娠39 週5日で3,200 g の女児を経腟分娩で出産した。1分後\nのApgar〈アプガー〉スコア9点、5分後のApgar〈アプガー〉スコア10 点であった。\n産褥1日、A さんの子宮底は臍下2横指、硬度良好、悪露は赤色であった。｢1人\n目の出産後よりもお腹が痛くて眠れませんでした｣と看護師に話す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢水分を多めに摂りましょう｣"
+      },
+      {
+        "label_official": "2",
+        "text": "｢時間を決めて授乳をしましょう｣"
+      },
+      {
+        "label_official": "3",
+        "text": "｢乳房の張りは2週間程度続きます｣"
+      },
+      {
+        "label_official": "4",
+        "text": "｢授乳の前に乳輪部のマッサージをしましょう｣"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "産褥3日、授乳がうまくできないと話すエーさんへの説明で適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問113。乳房緊満と授乳。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーさんは36歳の経産婦です。妊娠39週5日に、3200グラムの女児を経腟分娩で出産しました。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "産褥3日、乳房は緊満、乳管開通は左右とも5、6本、射乳がある。1日8回授乳をしている。児の体重は3080グラムで前日よりも20グラム減少している。「母乳で育てたいと思っていたけど、乳房が張って授乳がうまくできないです」と話す。このときのエーさんへの説明で適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「水分を多めに摂りましょう」",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「時間を決めて授乳をしましょう」",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「乳房の張りは2週間程度続きます」",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「授乳の前に乳輪部のマッサージをしましょう」",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "産褥3日、授乳がうまくできないと話すエーさんへの説明で適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「授乳の前に乳輪部のマッサージをしましょう」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "乳房緊満で授乳が難しい場合は、授乳前に乳輪部をマッサージして柔らかくし、吸着しやすくする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水分を増やしても緊満の解決にならない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、時間を決めた授乳ではなく、児の欲しがるときに頻回に授乳する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、張りは通常数日で軽減し、2週間続くとは言えない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "乳房緊満で授乳が難しい場合は、授乳前に乳輪部をマッサージして柔らかくし、吸着しやすくする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "｢水分を多めに摂りましょう｣",
+      "error_span": "｢水分を多めに摂りましょう｣",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "｢時間を決めて授乳をしましょう｣",
+      "error_span": "｢時間を決めて授乳をしましょう｣",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "｢乳房の張りは2週間程度続きます｣",
+      "error_span": "｢乳房の張りは2週間程度続きます｣",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "｢授乳の前に乳輪部のマッサージをしましょう｣",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "乳房緊満で授乳が難しい場合は、授乳前に乳輪部をマッサージして柔らかくし、吸着しやすくする。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

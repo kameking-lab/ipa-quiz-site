@@ -1,0 +1,248 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=12",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "成人の持続点滴静脈内注射の方法で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "点滴筒には1/5の薬液を満たす。"
+      },
+      {
+        "label_official": "2",
+        "text": "刺入部が見えないように固定する。"
+      },
+      {
+        "label_official": "3",
+        "text": "刺入部は関節などの活動を妨げる部位を避ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "液面が刺入部から30cmの高さになるように輸液バッグをかける。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "成人の持続点滴静脈内注射の方法で適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。持続点滴静脈内注射。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成人の持続点滴静脈内注射の方法で適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。点滴筒には5分の1の薬液を満たす。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。刺入部が見えないように固定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。刺入部は関節などの活動を妨げる部位を避ける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。液面が刺入部から30センチメートルの高さになるように輸液バッグをかける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "成人の持続点滴静脈内注射の方法で適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。刺入部は関節などの活動を妨げる部位を避けるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "持続点滴の刺入部は、関節など動きの多い部位を避けて選びます。体動で針がずれて血管外へ漏れることや、患者の活動の妨げになることを防ぐためです。正答は3です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、点滴筒には3分の1から2分の1程度の薬液を満たし、滴下を確認できるようにします。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、刺入部は発赤・腫脹・漏れなどを観察できるよう、透明なドレッシング材などで見えるように固定します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、自然落下で安定して滴下させるには落差が必要で、輸液バッグは刺入部から30センチメートルよりも十分高い位置にかけます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "体動で針がずれて血管外へ漏れることや、患者の活動の妨げになることを防ぐためです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "点滴筒には1/5の薬液を満たす。",
+      "error_span": "点滴筒には1/5の薬液を満たす。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "刺入部が見えないように固定する。",
+      "error_span": "刺入部が見えないように固定する。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "刺入部は関節などの活動を妨げる部位を避ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "液面が刺入部から30cmの高さになるように輸液バッグをかける。",
+      "error_span": "液面が刺入部から30cmの高さになるように輸液バッグをかける。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/5",
+      "meaning": "分数",
+      "reading": "5分の1"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "持続点滴の刺入部は、関節など動きの多い部位を避けて選びます。体動で針がずれて血管外へ漏れることや、患者の活動の妨げになることを防ぐためです。正答は3です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

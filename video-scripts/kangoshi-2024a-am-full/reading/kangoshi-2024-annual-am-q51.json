@@ -1,0 +1,271 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "A さん（27 歳、男性）は、突然の胸痛と呼吸困難があり、救急外来を受診した。\n意識は清明。身長179 cm、体重63 kg、胸郭は扁平である。20 歳から1日50 本の\n喫煙をしている。バイタルサインは、体温36.1 ℃、呼吸数22/分、経皮的動脈血\n酸素飽和度（SpO2）96 %（room air）である。\n胸部CT（別冊No. 2）を示す。\nA さんの所見から考えられるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "酸素吸入が必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "抗菌薬投与が必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "右肺野の呼吸音は減弱している。"
+      },
+      {
+        "label_official": "4",
+        "text": "左胸腔内は液体成分で占められている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "胸部CTなどのエーさんの所見から考えられるのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。突然の胸痛と呼吸困難。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "胸を輪切りに見たシーティー画像です。患者の右側は、肺の模様がない空間が胸壁との間に広がり、肺が内側に寄っています。左側では肺の模様が胸壁の近くまで見えます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、27歳、男性、は、突然の胸痛と呼吸困難があり、救急外来を受診した。意識は清明。身長179センチメートル、体重63キログラム、胸郭は扁平である。20歳から1日50本の喫煙をしている。バイタルサインは、体温36.1 度、呼吸数1分当たり22回、経皮的動脈血酸素飽和度、エスピーオーツー、96パーセント、室内気で測定、である。先に説明した画像は、エーさんの胸部CTです。エーさんの所見から考えられるのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。酸素吸入が必要である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。抗菌薬投与が必要である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。右肺野の呼吸音は減弱している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左胸腔内は液体成分で占められている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胸部CTなどのエーさんの所見から考えられるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。右肺野の呼吸音は減弱しているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "高身長でやせ型、胸郭扁平、重喫煙の若年男性に突然の胸痛と呼吸困難が起こっており、自然気胸の典型像です。胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、SpO2は室内気で96パーセントと保たれており、現時点で低酸素血症はないため酸素吸入が必須とはいえない。治療は虚脱の程度に応じた安静観察や胸腔ドレナージによる脱気が中心となる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、発熱はなく、体温36.1度、CTの所見も感染による浸潤影ではなく胸腔内への空気貯留です。気胸そのものに抗菌薬投与の適応はない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、CTで異常があるのは右側で、貯留しているのは液体ではなく空気です。左胸腔に液体成分が占める所見、胸水・血胸、はみられない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "酸素吸入が必要である。",
+      "error_span": "酸素吸入が必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "抗菌薬投与が必要である。",
+      "error_span": "抗菌薬投与が必要である。",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "右肺野の呼吸音は減弱している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "左胸腔内は液体成分で占められている。",
+      "error_span": "左胸腔内は液体成分で占められている。",
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度",
+      "reading": "度"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高身長でやせ型、胸郭扁平、重喫煙の若年男性に突然の胸痛と呼吸困難が起こっており、自然気胸の典型像です。胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

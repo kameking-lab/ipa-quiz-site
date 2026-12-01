@@ -1,0 +1,219 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "急性期の患者に起きる生体反応で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エネルギー代謝が低下する。"
+      },
+      {
+        "label_official": "2",
+        "text": "蛋白質の同化が異化を上回る。"
+      },
+      {
+        "label_official": "3",
+        "text": "カテコールアミンの分泌が亢進する。"
+      },
+      {
+        "label_official": "4",
+        "text": "抗利尿ホルモン〈ADH〉の分泌が低下する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "急性期の患者に起きる生体反応で正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。急性期の生体反応。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "急性期の患者に起きる生体反応で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エネルギー代謝が低下する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。蛋白質の同化が異化を上回る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。カテコールアミンの分泌が亢進する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。抗利尿ホルモン、ADH、の分泌が低下する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "急性期の患者に起きる生体反応で正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。カテコールアミンの分泌が亢進するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "手術や外傷などの侵襲を受けた急性期には、交感神経が緊張し、カテコールアミン、コルチゾール、抗利尿ホルモンなどの分泌が増えて、代謝が亢進します。正答は3です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、急性期は侵襲に対応するためにエネルギー代謝が亢進し、低下はしません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、急性期は蛋白質の分解、異化、が合成、同化、を上回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、急性期は体液を保持するため抗利尿ホルモンの分泌が増加し、尿量が減少します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "手術や外傷などの侵襲を受けた急性期には、交感神経が緊張し、カテコールアミン、コルチゾール、抗利尿ホルモンなどの分泌が増えて、代謝が亢進します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "エネルギー代謝が低下する。",
+      "error_span": "エネルギー代謝が低下する。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白質の同化が異化を上回る。",
+      "error_span": "蛋白質の同化が異化を上回る。",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "カテコールアミンの分泌が亢進する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "抗利尿ホルモン〈ADH〉の分泌が低下する。",
+      "error_span": "抗利尿ホルモン〈ADH〉の分泌が低下する。",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "手術や外傷などの侵襲を受けた急性期には、交感神経が緊張し、カテコールアミン、コルチゾール、抗利尿ホルモンなどの分泌が増えて、代謝が亢進します。正答は3です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

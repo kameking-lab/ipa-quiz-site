@@ -1,0 +1,221 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q73",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "精神科病院での行動制限で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "家族の同意により身体的拘束を決定する。"
+      },
+      {
+        "label_official": "2",
+        "text": "行動制限最小化委員会は患者の隔離の具体的な内容を決定する。"
+      },
+      {
+        "label_official": "3",
+        "text": "12 時間を超える隔離については、精神保健指定医の判断が必要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "暴力行為があった場合は、当該患者の精神症状が落ち着くまで身体的拘束を\nする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "精神科病院での行動制限で正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。精神科病院での行動制限。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "精神科病院での行動制限で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。家族の同意により身体的拘束を決定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。行動制限最小化委員会は患者の隔離の具体的な内容を決定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12 時間を超える隔離については、精神保健指定医の判断が必要である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。暴力行為があった場合は、当該患者の精神症状が落ち着くまで身体的拘束を。する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "精神科病院での行動制限で正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。12 時間を超える隔離については、精神保健指定医の判断が必要であるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "精神保健福祉法と厚生労働大臣の定める基準により、身体的拘束と12時間を超える隔離は精神保健指定医の判断が必要とされる。行動制限は必要最小限にとどめ、頻回な観察と診察を行う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、身体的拘束の実施は精神保健指定医が診察したうえで判断する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、行動制限最小化委員会は、行動制限の状況を定期的に評価し、最小化に向けた検討や職員研修を行う組織です。個々の患者の隔離内容を決定するのは医師です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、身体的拘束は代替手段がない場合に限り、必要最小限の期間で行う。症状が落ち着くまで漫然と続けるのではなく、頻回に診察し、早期の解除に努める。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "行動制限は必要最小限にとどめ、頻回な観察と診察を行う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "家族の同意により身体的拘束を決定する。",
+      "error_span": "家族の同意により身体的拘束を決定する。",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "行動制限最小化委員会は患者の隔離の具体的な内容を決定する。",
+      "error_span": "行動制限最小化委員会は患者の隔離の具体的な内容を決定する。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "12 時間を超える隔離については、精神保健指定医の判断が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "暴力行為があった場合は、当該患者の精神症状が落ち着くまで身体的拘束を\nする。",
+      "error_span": "暴力行為があった場合は、当該患者の精神症状が落ち着くまで身体的拘束を\nする。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "精神保健福祉法と厚生労働大臣の定める基準により、身体的拘束と12時間を超える隔離は精神保健指定医の判断が必要とされる。行動制限は必要最小限にとどめ、頻回な観察と診察を行う。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

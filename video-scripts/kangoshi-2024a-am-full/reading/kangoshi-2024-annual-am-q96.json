@@ -1,0 +1,237 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q96",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=37",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "A さんの術後の経過は良好で、退院した。その後の外来受診で｢下痢をすること\nが多いです｣という訴えがあった。\n下痢を予防するために控えるもので正しいのはどれか。",
+    "conditions": [
+      "次の文を読み94〜96 の問いに答えよ。\nA さん（56 歳、女性、主婦）は、食後に冷汗を伴う腹痛があり外来を受診した。腹\n部超音波検査の結果、胆石症と\ncholelithiasis 診断され、腹腔鏡下胆囊摘出術の目的で入院した。\n看護師は手術オリエンテーションで、術後の入院期間は2日と説明した。A さん\nは、同じ手術を受けた妹が合併症で3週間以上食事もできなかったので、自分も同じ\n合併症を発症するかもしれないと心配そうに話した。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "塩\n分"
+      },
+      {
+        "label_official": "2",
+        "text": "脂\n質"
+      },
+      {
+        "label_official": "3",
+        "text": "糖\n質"
+      },
+      {
+        "label_official": "4",
+        "text": "蛋白質"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "胆嚢摘出後の下痢を予防するために、控えるもので正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問96。胆嚢摘出後の下痢。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーさんは56歳の女性で、胆石症に対して腹腔鏡下胆嚢摘出術を受けました。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんの術後の経過は良好で、退院した。その後の外来受診で「下痢をすることが多いです」という訴えがあった。下痢を予防するために控えるもので正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。塩。分。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。脂。質。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。糖。質。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。蛋白質。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胆嚢摘出後の下痢を予防するために、控えるもので正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。脂。質です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "胆嚢摘出後は胆汁の貯留・濃縮調整ができなくなり、脂質の消化吸収に関連して下痢が起こりうるため、脂質を控える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、塩分制限は下痢予防の主眼ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、糖質を控える根拠は乏しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、蛋白質を控える根拠は乏しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "胆嚢摘出後は胆汁の貯留・濃縮調整ができなくなり、脂質の消化吸収に関連して下痢が起こりうるため、脂質を控える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "塩\n分",
+      "error_span": "塩\n分",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "脂\n質",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "糖\n質",
+      "error_span": "糖\n質",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白質",
+      "error_span": "蛋白質",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "胆嚢摘出後は胆汁の貯留・濃縮調整ができなくなり、脂質の消化吸収に関連して下痢が起こりうるため、脂質を控える。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

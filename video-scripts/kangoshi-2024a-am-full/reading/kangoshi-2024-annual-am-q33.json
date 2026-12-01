@@ -1,0 +1,242 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "令和元年（2019年）の国民健康・栄養調査で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "20歳以上女性の喫煙率は7.6％"
+      },
+      {
+        "label_official": "2",
+        "text": "20歳代女性のやせの割合は10.5％"
+      },
+      {
+        "label_official": "3",
+        "text": "20歳以上女性の食塩摂取量の平均値は6.5g/日"
+      },
+      {
+        "label_official": "4",
+        "text": "20歳以上女性の野菜摂取量の平均値は400g/日"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "令和元年、2019年、の国民健康・栄養調査で正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。国民健康と栄養の調査。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和元年、2019年、の国民健康・栄養調査で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。20歳以上女性の喫煙率は7.6パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20歳代女性のやせの割合は10.5パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20歳以上女性の食塩摂取量の平均値は6.5グラムスラッシュ日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20歳以上女性の野菜摂取量の平均値は400グラムスラッシュ日。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和元年、2019年、の国民健康・栄養調査で正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。20歳以上女性の喫煙率は7.6パーセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。正答は1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、20歳代女性のやせの者の割合は20.7パーセントで、10.5パーセントではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、20歳以上女性の食塩摂取量の平均値は9.3グラムスラッシュ日で、6.5グラムスラッシュ日ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、20歳以上女性の野菜摂取量の平均値は273.6グラムスラッシュ日で、400グラムスラッシュ日ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "20歳以上女性の喫煙率は7.6％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20歳代女性のやせの割合は10.5％",
+      "error_span": "20歳代女性のやせの割合は10.5％",
+      "reason_mode": "brief",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20歳以上女性の食塩摂取量の平均値は6.5g/日",
+      "error_span": "20歳以上女性の食塩摂取量の平均値は6.5g/日",
+      "reason_mode": "brief",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20歳以上女性の野菜摂取量の平均値は400g/日",
+      "error_span": "20歳以上女性の野菜摂取量の平均値は400g/日",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。正答は1です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

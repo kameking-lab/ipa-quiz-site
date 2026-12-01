@@ -1,0 +1,229 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q64",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=26",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "A 君（6歳、男児）は腹痛のため来院し、ネフローゼ症候群〈nephrotic syndrome〉と診断され入院した。\nステロイド治療が開始され、本日が7日目である。尿量の増加がみられ浮腫が軽減\nし、血圧は128/80 mmHg、尿蛋白＋であった。\nA 君に説明する必要があるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "手指衛生"
+      },
+      {
+        "label_official": "2",
+        "text": "床上安静"
+      },
+      {
+        "label_official": "3",
+        "text": "水分摂取の制限"
+      },
+      {
+        "label_official": "4",
+        "text": "蛋白質の摂取の制限"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ステロイド治療7日目のエー君に、説明する必要があるのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。小児のネフローゼ症候群。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー君、6歳、男児、は腹痛のため来院し、ネフローゼ症候群、nephrotic syndrome、と診断され入院した。ステロイド治療が開始され、本日が7日目である。尿量の増加がみられ浮腫が軽減し、血圧は上が128、下が80ミリメートル水銀柱、尿蛋白は陽性であった。エー君に説明する必要があるのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。手指衛生。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。床上安静。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水分摂取の制限。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。蛋白質の摂取の制限。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ステロイド治療7日目のエー君に、説明する必要があるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。手指衛生です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ステロイド治療中は免疫が抑制され、ネフローゼ症候群自体による低ガンマグロブリン血症も加わって易感染状態となる。利尿期に入り浮腫が軽減しているため、感染予防の指導が優先される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、尿量が増えて浮腫は軽減しており、厳しい床上安静は不要です。過度の安静は血栓症や筋力低下を招くため、症状に応じて活動を広げていく。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、尿量が増加して浮腫も軽減している時期であり、水分制限の必要性は低い。水分制限は高度の浮腫や乏尿がある場合に限って検討する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、小児のネフローゼ症候群では成長に必要な蛋白質を適正量摂取するのが基本であり、蛋白制限は推奨されない。浮腫がある時期には塩分制限を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "利尿期に入り浮腫が軽減しているため、感染予防の指導が優先される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "手指衛生",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "床上安静",
+      "error_span": "床上安静",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水分摂取の制限",
+      "error_span": "水分摂取の制限",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白質の摂取の制限",
+      "error_span": "蛋白質の摂取の制限",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "γ",
+      "meaning": "ギリシャ文字または単位記号",
+      "reading": "ガンマ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ステロイド治療中は免疫が抑制され、ネフローゼ症候群自体による低ガンマグロブリン血症も加わって易感染状態となる。利尿期に入り浮腫が軽減しているため、感染予防の指導が優先される。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}

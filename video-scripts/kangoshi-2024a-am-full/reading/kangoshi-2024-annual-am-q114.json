@@ -1,0 +1,287 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q114",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf#page=49",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "日齢4、A さんの児の体重は3,100 g。体温37.1 ℃、呼吸数48/分、心拍数\n130/分。経皮ビリルビン10.0 mg/dL。排尿9回/日、排便8回/日。\n児のアセスメントで正しいのはどれか。",
+    "conditions": [
+      "次の文を読み112〜114 の問いに答えよ。\nA さん（36 歳、経産婦）は、夫（35 歳）、男児（3歳）と3人で暮らしている。妊娠、\n分娩経過は順調で、妊娠39 週5日で3,200 g の女児を経腟分娩で出産した。1分後\nのApgar〈アプガー〉スコア9点、5分後のApgar〈アプガー〉スコア10 点であった。\n産褥1日、A さんの子宮底は臍下2横指、硬度良好、悪露は赤色であった。｢1人\n目の出産後よりもお腹が痛くて眠れませんでした｣と看護師に話す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "経皮ビリルビン値は光線療法が必要な値である。"
+      },
+      {
+        "label_official": "2",
+        "text": "生理的体重減少の範囲を超えている。"
+      },
+      {
+        "label_official": "3",
+        "text": "バイタルサインは正常である。"
+      },
+      {
+        "label_official": "4",
+        "text": "排尿回数が少ない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "日齢4のエーさんの児のアセスメントで正しいのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問114。日齢4の新生児の所見。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーさんの児は妊娠39週5日に経腟分娩で生まれた女児です。出生体重は3200グラムで、アプガースコアは生後1分で9点、5分で10点でした。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日齢4、エーさんの児の体重は3100グラム。体温37.1 度、呼吸数1分当たり48回、心拍数。1分当たり130回。経皮ビリルビン10.0ミリグラム毎デシリットル。排尿1日9回、排便1日8回。児のアセスメントで正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。経皮ビリルビン値は光線療法が必要な値である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。生理的体重減少の範囲を超えている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バイタルサインは正常である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排尿回数が少ない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日齢4のエーさんの児のアセスメントで正しいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。バイタルサインは正常であるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "出生時3200グラムから日齢4の3100グラムへの減少は100グラム、3.125パーセント。体温37.1 度、呼吸数48スラッシュ分、心拍数130スラッシュ分は新生児の通常の範囲内で、公式正答は3、ウ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、在胎39週5日・日齢4の経皮ビリルビン10.0ミリグラム毎デシリットル、約171 ミューmolスラッシュL、は、満期産児の96時間以降の光線療法目安、血清ビリルビン350 ミューmolスラッシュL超、より低い。治療判断は在胎週数・出生後時間・危険因子と必要時の血清値で行うため、この値を直ちに「光線療法が必要」とはしない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、3200ハイフン3100、 割る 3200 かける 100 イコール 3.125パーセントの減少。生後早期の体重減少として、10パーセント超の著しい減少には当たらない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、日齢4の排尿9回スラッシュ日は、少ない排尿回数ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "経皮ビリルビン値10.0ミリグラム毎デシリットルだけで光線療法が必要とはいえず、排尿9回スラッシュ日も少なくない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "経皮ビリルビン値は光線療法が必要な値である。",
+      "error_span": "経皮ビリルビン値は光線療法が必要な値である。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "生理的体重減少の範囲を超えている。",
+      "error_span": "生理的体重減少の範囲を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "バイタルサインは正常である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排尿回数が少ない。",
+      "error_span": "排尿回数が少ない。",
+      "reason_mode": "brief",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度",
+      "reading": "度"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "単位",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "字句内の斜線",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "μ",
+      "meaning": "ギリシャ文字または単位記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "-",
+      "meaning": "識別子内のつなぎ",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "=",
+      "meaning": "等しい",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出生時3200グラムから日齢4の3100グラムへの減少は100グラム、3.125パーセント。体温37.1 度、呼吸数48スラッシュ分、心拍数130スラッシュ分は新生児の通常の範囲内で、公式正答は3、ウ。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "question_id": "kangoshi-2024-annual-am-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf"
+  },
+  "original": {
+    "prompt": "高齢者の転倒予防のための環境づくりで適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "玄関にマットを敷く。"
+      },
+      {
+        "label_official": "2",
+        "text": "廊下に手すりをつける。"
+      },
+      {
+        "label_official": "3",
+        "text": "夜間は廊下の照明を消す。"
+      },
+      {
+        "label_official": "4",
+        "text": "椅子にキャスターをつける。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "高齢者の転倒予防のための環境づくりで適切なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。高齢者の療養環境。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高齢者の転倒予防のための環境づくりで適切なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。玄関にマットを敷く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。廊下に手すりをつける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。夜間は廊下の照明を消す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。椅子にキャスターをつける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高齢者の転倒予防のための環境づくりで適切なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。廊下に手すりをつけるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "高齢者の転倒予防では、つまずきや滑りの原因を取り除き、移動を支える設備を整えることが基本です。廊下に手すりをつけると、歩行時にからだを支えられ、ふらつきによる転倒を防ぎやすくなります。正答は2です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、玄関マットは、段差やめくれ、床との滑りによってつまずきや転倒の原因になります。転倒予防のための環境づくりとしては適切ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高齢者は夜間にトイレへ行くことが多く、暗いと段差や障害物に気づきにくくなって転倒の危険が高まります。足元灯などで夜間も照明を確保します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、キャスター付きの椅子は、座ったり立ち上がったりするときに動いてしまい、転倒の原因になります。高齢者には固定した安定のよい椅子が適しています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "廊下に手すりをつけると、歩行時にからだを支えられ、ふらつきによる転倒を防ぎやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "玄関にマットを敷く。",
+      "error_span": "玄関にマットを敷く。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "廊下に手すりをつける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "夜間は廊下の照明を消す。",
+      "error_span": "夜間は廊下の照明を消す。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "椅子にキャスターをつける。",
+      "error_span": "椅子にキャスターをつける。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高齢者の転倒予防では、つまずきや滑りの原因を取り除き、移動を支える設備を整えることが基本です。廊下に手すりをつけると、歩行時にからだを支えられ、ふらつきによる転倒を防ぎやすくなります。正答は2です。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ]
+}
