@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ディー、と、イー。歯質削除量。補綴前処置の必要性。ポンティック基底面形態です。",
+      "say": "エーの歯質削除量、ディーの補綴前処置の必要性、イーのポンティック基底面形態です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "診断用ワックスアップで最終形態を模型上に再現すると、必要な歯質削除量、補綴前処置の要否、ポンティック基底面の形態を検討できる。",
+      "say": "歯の模型にろうを盛り、完成したときの歯の形を先に作ります。歯をどの程度削るか、作る前に歯や周囲にどんな処置が要るか、人工歯の歯肉側がどんな形になるかを確認できます。",
       "transform_codes": [],
       "choice_label": [
         "a",
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。下顎は、下あごです。側方顆路角は下顎運動の記録、咬合器調節から求め、ワックスアップ単独では得られない。",
+      "say": "ビーの側方顆路角は、顎を横に動かすときの関節の動きから求めます。完成形を作った静止模型だけでは測れません。",
       "transform_codes": [
         "label",
         "format"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。クレンチングは患者の機能行動で、静的な模型のワックスアップから直接判定できない。",
+      "say": "シーのクレンチングは、歯を強くかみしめる行動です。患者の動きや症状を診て判断します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "診断用ワックスアップで最終形態を模型上に再現すると、必要な歯質削除量、補綴前処置の要否、ポンティック基底面の形態を検討できる。",
+      "say": "模型から読める形や空間の情報と、患者が顎を動かしたときの情報を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "側方顆路角",
       "error_span": "側方顆路角",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "クレンチングの状態",
       "error_span": "クレンチングの状態",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -223,22 +223,24 @@
   "visuals": [
     {
       "after_segment": [
-        "s10"
+        "s10",
+        "s11",
+        "s12"
       ],
       "kind": "table",
-      "title": "完成形を模型で確かめる",
+      "title": "完成形を模型で先に見る",
       "rows": [
         [
-          "削る量",
-          "歯に確保する空間"
+          "歯の表面",
+          "必要な削除量を調べる"
         ],
         [
-          "前処置",
-          "補綴前に整える部位"
+          "作る前",
+          "追加の処置がいるか検討"
         ],
         [
-          "人工歯の底面",
-          "歯肉に向く面の形"
+          "人工歯の歯肉側",
+          "基底面の形を確認"
         ]
       ]
     }

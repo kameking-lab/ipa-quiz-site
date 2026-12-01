@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。歯周プローブの滅菌です。",
+      "say": "ビーの歯周プローブの滅菌です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ビーは、歯周プローブの滅菌です。標準予防策では全患者に血液、体液等による感染リスクを想定し、再使用する侵襲的器具は適切に再処理する。歯周プローブは粘膜、歯周組織へ接触するため滅菌する。公式個別通知は正解者のみ採点対象とした。",
+      "say": "標準予防策では、どの患者でも血液や体液などから感染し得ると考えます。歯周プローブは歯と歯肉の間に入り、血液に触れることもあるので、再使用する前に滅菌します。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーは、滅菌手袋の着用です。すべての診療行為で滅菌手袋が必要なわけではない。用途に応じて手袋を選ぶ。",
+      "say": "エーの滅菌手袋は、手術など無菌的な処置に使います。普段の診療で着ける手袋は処置に応じて選びます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。エイチイーピーエーフィルター排気は空気感染対策等で用いる環境制御で、標準予防策の基本措置ではない。",
+      "say": "シーの高性能フィルターで空気を処理する方法は、空気感染などへの追加対策です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーは、陰圧個室における患者の管理です。陰圧個室は空気感染隔離に用いる。",
+      "say": "ディーの陰圧個室は、空気を通して感染する病気を隔離するときなどに使います。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーは、患者の集団隔離、コホーティングです。コホーティングは特定の感染経路対策であり、全患者への標準予防策ではない。",
+      "say": "イーのコホーティングは、同じ感染症の患者をまとめて管理するなどの対策です。全患者に行う標準予防策とは分けます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "歯周プローブは粘膜、歯周組織へ接触するため滅菌する。",
+      "say": "全患者で行う器具の再処理と、感染経路に応じて加える対策を分けます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "滅菌手袋の着用",
       "error_span": "滅菌手袋の着用",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "患者の集団隔離（コホーティング）",
       "error_span": "患者の集団隔離（コホーティング）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -248,18 +248,26 @@
   "visuals": [
     {
       "after_segment": [
-        "s10"
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
       ],
       "kind": "compare",
-      "title": "診療器具と滅菌",
+      "title": "すべての患者に行う対策",
       "rows": [
         [
-          "歯周プローブ",
-          "歯肉に接触する器具"
+          "標準予防策",
+          "再使用の歯周プローブを滅菌"
         ],
         [
-          "必要な処理",
-          "滅菌"
+          "空気感染への追加策",
+          "陰圧個室など"
+        ],
+        [
+          "患者の管理",
+          "必要時にコホーティング"
         ]
       ]
     }

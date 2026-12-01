@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー、と、イー。舌の筋力訓練。舌接触補助床の装着です。",
+      "say": "シーの舌の筋力訓練と、イーの舌接触補助床の装着です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "シーは舌の筋力訓練です。舌で押す力は23キロパスカルで、30未満の低下基準に当たります。イーは舌接触補助床です。これは、舌が上あごに触れやすくする装置です。タとカを繰り返す速さも、毎秒5回で基準の6回を下回ります。舌の力をつけ、上あごに触れやすくすると、食べ物をまとめて奥へ送りやすくなります。",
+      "say": "口の写真で残っている歯と舌の状態を見ます。食事に時間がかかる原因を、かむ力と舌の動きの検査で分けます。舌の圧は二十三キロパスカルで、三十未満の基準に当たります。タとカを続けて言う速さも毎秒五回で、毎秒六回未満です。舌に抵抗をかける練習で力をつけます。口蓋側の形を補う舌接触補助床で、舌と上あごを接触させやすくし、食べ物をまとめて送る動きも助けます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーは、咬合調整です。咬合力610ニュートンで低下基準の500ニュートン未満ではない。",
+      "say": "エーの咬合調整を優先する根拠として、かむ力が落ちているわけではありません。六百十ニュートンで、低下の基準の五百未満には当たりません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーは、舌の清掃です。舌苔11パーセントで清掃不良の基準50パーセント以上ではない。",
+      "say": "ビーの舌の清掃を優先する根拠は、舌苔の付着の多さです。この人は十一パーセントで、五十パーセント以上には当たりません。",
       "transform_codes": [
         "label",
         "format",
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーは、唾液腺マッサージです。口腔は、口の中です。口腔粘膜湿潤度30で乾燥基準27未満ではない。",
+      "say": "ディーの唾液腺マッサージは乾燥時に考えます。湿潤度は三十で、乾燥の基準の二十七未満ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "咬合力、湿潤度、咀嚼能力は閾値を満たす。",
+      "say": "かむ力などが保たれる一方、舌の力と素早さが低いので、舌を鍛え、装置で上あごとの接触を助けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "咬合調整",
       "error_span": "咬合調整",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "舌の清掃",
       "error_span": "舌の清掃",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "唾液腺マッサージ",
       "error_span": "唾液腺マッサージ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -297,23 +297,61 @@
   ],
   "visuals": [
     {
-      "after_segment": "s13",
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
       "kind": "table",
-      "title": "舌の機能に関わる検査値",
+      "title": "低い検査値と対応",
       "rows": [
         [
-          "舌で押す力",
-          "23 kPa（低下は30 kPa未満）"
+          "舌圧",
+          "23 kPa、基準は30 kPa未満"
         ],
         [
-          "タ・カの速さ",
-          "各5回/秒（低下は6回/秒未満）"
+          "舌の動き",
+          "タ・カ各5回/秒、基準は6回/秒未満"
         ],
         [
-          "対応",
-          "筋力訓練と舌接触補助床"
+          "舌そのもの",
+          "筋力訓練"
+        ],
+        [
+          "舌と口蓋の接触",
+          "舌接触補助床で補う"
         ]
+      ],
+      "pinned_numbers": [
+        "舌圧23 kPa、基準30 kPa未満",
+        "タ・カ各5回/秒、基準は6回/秒未満"
       ]
     }
+  ],
+  "figure_min_font_px": 24.8,
+  "figure_regions": [
+    [
+      0.165,
+      0.119,
+      0.861,
+      0.297
+    ],
+    [
+      0.165,
+      0.24,
+      0.861,
+      0.493
+    ],
+    [
+      0.165,
+      0.397,
+      0.861,
+      0.565
+    ]
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q055-original-p033.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p020.webp"
   ]
 }

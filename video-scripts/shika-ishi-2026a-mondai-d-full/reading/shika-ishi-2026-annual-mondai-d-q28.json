@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。長さです。",
+      "say": "シーの長さです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "シーは、金具の長さです。条件は、1つの値を2倍にしたときに、たわみが8倍になることです。大連結子は、部分入れ歯を左右でつなぐ部品です。たわみは、力をかけたときに曲がる量です。荷重とほかの条件が同じなら、たわみは長さの3乗に比例します。長さが2倍だと、2を3回掛けて8倍です。",
+      "say": "同じ力をかけて、幅や厚さが変わらない場合を考えます。たわみは長さの三乗に比例します。長さが二倍なら、二かける二かける二で、たわみは八倍です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーは幅です。幅を2倍にすると曲がりにくくなり、同じ力でのたわみは半分になります。",
+      "say": "エーの幅を二倍にすると断面が広くなり、たわみは増えるより減ります。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーは厚さです。厚さを2倍にすると曲がりにくくなります。たわみは、2の3乗で割って8分の1になります。",
+      "say": "ビーの厚さを二倍にすると、たわみは厚さの三乗に反比例するので、八分の一になります。",
       "transform_codes": [
         "label",
         "formula"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーは密度です。密度は同じ体積あたりの質量です。この問題のように同じ力で曲げるときの式には入りません。",
+      "say": "ディーの密度は同じ体積がどれだけ重いかです。この静的なたわみを求める式の主な変数には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーは弾性係数です。これは材料の変形しにくさです。2倍にするとたわみは半分になります。",
+      "say": "イーの弾性係数は変形しにくさです。二倍にすると、同じ力でたわむ量は半分です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "同じ力で曲げるとき、長さの倍率は3乗してたわみの倍率になります。",
+      "say": "三乗が付くものの中で、長くするとたわみを増やし、厚くするとたわみを減らす関係を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "密　度",
       "error_span": "密　度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "弾性係数",
       "error_span": "弾性係数",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -240,24 +240,33 @@
   ],
   "visuals": [
     {
-      "after_segment": "s10",
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
       "kind": "calc",
-      "title": "連結子の長さとたわみ",
+      "title": "連結子のたわみを比べる",
       "rows": [
         [
           "長さを2倍",
-          "たわみは長さの3乗に比例"
+          "2 × 2 × 2 = 8倍"
         ],
         [
-          "たわみの倍率",
-          "2 × 2 × 2 ＝ 8倍"
+          "厚さを2倍",
+          "1 / 8になる"
+        ],
+        [
+          "弾性係数を2倍",
+          "1 / 2になる"
         ]
       ],
       "pinned_numbers": [
-        "変える値 2倍",
-        "必要なたわみの倍率 8倍"
-      ],
-      "progressive": true
+        "荷重・幅・厚さを変えず長さを2倍",
+        "たわみは長さの3乗に比例"
+      ]
     }
   ]
 }

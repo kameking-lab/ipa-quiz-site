@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、イー。樋状根。根尖病変の頰舌的大きさです。",
+      "say": "エーの樋状根と、イーの根尖病変の頰舌的大きさです。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "エーは、樋状根です。下顎は、下あごです。イーは、根尖病変の頰舌的大きさです。二次元の口内法画像では重なる歯根、根尖周囲が、シービーシーティーの断面像で頰舌方向に分離して見える。下顎第二大臼歯の樋状根と根尖病変の頰舌的広がりが新たに明らかになる。",
+      "say": "一方向から撮るエックス線像では、頰の側と舌の側の構造が重なります。断面の画像では、その二つの方向を分けて見られます。歯根を輪切りにした像では、根が溝のある樋のような形だと分かります。頰から舌へ切った像では、根の先の病変が奥行きにどこまで広がるかを確認できます。",
       "transform_codes": [
         "label",
         "format"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。根管イスムスは本画像で新たに示された主な所見ではない。",
+      "say": "ビーの根管イスムスは、根管の間にある細い連絡です。この画像で新たに分かる主な所見は根全体の形です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。歯根内部吸収を示す根管内からの欠損像はない。",
+      "say": "シーの歯根内部吸収なら、根の中の管が広がるような欠損を探します。この断面にその所見はありません。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。垂直性歯根破折を示す明瞭な破折線は示されない。",
+      "say": "ディーの垂直性歯根破折なら、根に縦の割れ目を探します。ここでは明らかな割れ目は示されません。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "下顎第二大臼歯の樋状根と根尖病変の頰舌的広がりが新たに明らかになる。",
+      "say": "断面にして初めて、根の横の形と、病変の頰から舌への広がりが見えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "根管イスムス",
       "error_span": "根管イスムス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "歯根内部吸収",
       "error_span": "歯根内部吸収",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "垂直性歯根破折",
       "error_span": "垂直性歯根破折",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -286,20 +286,30 @@
   "visuals": [
     {
       "after_segment": [
-        "s12"
+        "s12",
+        "s13",
+        "s14",
+        "s15"
       ],
       "kind": "compare",
-      "title": "断面画像から分かる所見",
+      "title": "断面画像で加わる情報",
       "rows": [
         [
-          "歯の根",
-          "樋のようにつながる樋状根"
+          "歯根の輪切り",
+          "溝のある樋状根"
         ],
         [
-          "根の先の病変",
-          "頬から舌に向かう広がり"
+          "頰舌方向の断面",
+          "根尖病変の奥行き"
+        ],
+        [
+          "単純X線",
+          "頰側と舌側が重なる"
         ]
       ]
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p008.webp"
   ]
 }

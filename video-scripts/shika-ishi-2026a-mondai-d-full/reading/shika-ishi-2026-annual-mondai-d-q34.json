@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。エスダブリューテストです。",
+      "say": "ビーのエスダブリューテストです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ビーは、エスダブリューテストです。下顎は、下あごです。下顎の囊胞摘出と歯根尖切除後は、下歯槽神経の知覚障害がないかを確認する。次回来院時にはセメス、ワインスタインモノフィラメントを用いるエスダブリューテストで下唇等の知覚を評価する。",
+      "say": "断層像は下の右の奥歯の根と骨の位置を示します。手術中の写真では、頰側の骨に処置のための穴を開けています。下顎の骨の中には、下唇などの感覚を伝える神経があります。手術の後は、細い糸状の検査器具で皮膚に触れ、弱い刺激が分かるかを調べます。",
       "transform_codes": [
         "label",
         "format"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。舌圧検査は舌運動機能の評価である。",
+      "say": "エーの舌圧検査は舌が押す力を調べる検査です。下唇の感覚を測りません。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。感染根管治療はこの術後の神経機能評価の代わりではない。",
+      "say": "シーの感染根管治療は、感染した歯の根の中を処置します。術後の神経の検査とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーは、栓塞子の装着です。栓塞子は顎欠損などを補う装置で、この術後評価には不要。",
+      "say": "ディーの栓塞子は顎にできた欠損などをふさぐ装置です。下唇の感覚を調べる目的には当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。濾紙ディスク法は味覚検査で、下歯槽神経知覚の検査ではない。",
+      "say": "イーの濾紙ディスク法は、舌に味の付いた紙を当てて味覚を調べます。検査する感覚の種類が違います。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "次回来院時にはセメス、ワインスタインモノフィラメントを用いるエスダブリューテストで下唇等の知覚を評価する。",
+      "say": "手術部位の近くを走る神経が、唇へ伝える触った感覚を術後に確認します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "舌圧検査",
       "error_span": "舌圧検査",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "感染根管治療",
       "error_span": "感染根管治療",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "栓塞子の装着",
       "error_span": "栓塞子の装着",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "濾紙ディスク法",
       "error_span": "濾紙ディスク法",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -300,20 +300,31 @@
   "visuals": [
     {
       "after_segment": [
-        "s12"
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
       ],
-      "kind": "compare",
-      "title": "下唇の知覚を確かめる検査",
+      "kind": "steps",
+      "title": "下顎の手術後に確認する感覚",
       "rows": [
         [
-          "SWテスト",
-          "太さの異なる細い糸を触れさせる"
+          "手術部位",
+          "下顎の骨に近い処置"
         ],
         [
-          "評価",
-          "どの程度の刺激を感じ取れるか"
+          "神経の担当",
+          "下唇やあご先の感覚"
+        ],
+        [
+          "SWテスト",
+          "糸状の器具で触覚を評価"
         ]
       ]
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p011.webp"
   ]
 }

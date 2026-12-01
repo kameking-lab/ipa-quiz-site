@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。直径4ミリメートル、回転速度は毎分8000回転です。",
+      "say": "シーの直径四ミリメートル、毎分八千回転です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "シーは、直径4ミリメートル、毎分8000回転です。周速は、刃の先が1分でどれだけ進むかです。円周は直径に円周率を掛けた長さです。どの組でも円周率が同じなので、直径と回転数の積を比べます。シーは4掛ける8000で、3万2000です。",
+      "say": "周速は工具の外側が一分で進む距離です。一回転に進む距離は、直径に円周率をかけた長さです。どの選択肢でも円周率は同じなので、直径と毎分の回転数をかけて比べます。シーは四ミリメートルに八千回をかけて三万二千です。五つの中で、この積が最大です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーは直径1ミリで毎分1万5000回転です。積は1万5000です。",
+      "say": "エーは一ミリメートルで毎分一万五千回転です。かけると一万五千で、シーより小さくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーは直径2ミリで毎分1万回転です。積は2万です。",
+      "say": "ビーは二ミリメートルで毎分一万回転です。積は二万です。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーは直径5ミリで毎分6000回転です。積は3万です。",
+      "say": "ディーは五ミリメートルで毎分六千回転です。積は三万で、シーには二千届きません。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーは直径6ミリで毎分4000回転です。積は2万4000です。",
+      "say": "イーは六ミリメートルで毎分四千回転です。積は二万四千で、直径が最大でも周速は最大になりません。",
       "transform_codes": [
         "label",
         "format",
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "最大になるのは、直径4ミリメートルで毎分8000回転の組合せです。",
+      "say": "回転数の大きさだけでは決められません。外周の長さと何回転するかを組にして比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "1  ",
       "error_span": "1  ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "2  ",
       "error_span": "2  ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "5  ",
       "error_span": "5  ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "6  ",
       "error_span": "6  ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -276,28 +276,41 @@
   ],
   "visuals": [
     {
-      "after_segment": "s10",
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
       "kind": "calc",
-      "title": "直径と回転数から周速を比べる",
+      "title": "直径と回転数の積を比べる",
       "rows": [
         [
-          "周速",
-          "円周率 × 直径 × 毎分の回転数"
+          "A・B",
+          "1 × 15,000 = 15,000／2 × 10,000 = 20,000"
         ],
         [
-          "シー",
-          "4 × 8,000 ＝ 32,000"
+          "C",
+          "4 × 8,000 = 32,000で最大"
         ],
         [
-          "次に大きいディー",
-          "5 × 6,000 ＝ 30,000"
+          "D",
+          "5 × 6,000 = 30,000"
+        ],
+        [
+          "E",
+          "6 × 4,000 = 24,000"
         ]
       ],
       "pinned_numbers": [
-        "シー 4 mm、8,000 rpm",
-        "ディー 5 mm、6,000 rpm"
-      ],
-      "progressive": true
+        "A: 1 mm・15,000 rpm",
+        "B: 2 mm・10,000 rpm",
+        "C: 4 mm・8,000 rpm",
+        "D: 5 mm・6,000 rpm",
+        "E: 6 mm・4,000 rpm",
+        "周速 = 円周率 × 直径 × 回転数"
+      ]
     }
   ]
 }

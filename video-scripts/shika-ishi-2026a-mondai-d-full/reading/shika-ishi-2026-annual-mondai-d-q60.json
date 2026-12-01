@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、シー。紅板症。多形腺腫です。",
+      "say": "ビーの紅板症と、シーの多形腺腫です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ビーは、紅板症です。シーは、多形腺腫です。紅板症には高度異形成、癌の可能性があり、周囲を含めた切除を考える。多形腺腫は被膜外へ微小突出し得るため、腫瘍のみをくり抜かず周囲正常組織を含め切除する。",
+      "say": "紅板症の赤い病変には、がんに近い変化や、がんが隠れている場合があります。多形腺腫は良性でも、周りを包む膜から小さく飛び出すことがあるため、見える病変より外を含めて切除します。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。外骨症は良性の骨隆起で、悪性腫瘍のような安全域を必要としない。",
+      "say": "エーの外骨症は、骨が出っ張った良性の変化です。腫瘍の残りを防ぐための安全域は通常設けません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。類皮囊胞は良性囊胞で、通常は被膜を含め摘出する。",
+      "say": "ディーの類皮囊胞は袋状の良性病変です。通常は袋の壁を含めて取り出します。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。線維性異形成症は非腫瘍性の骨病変で、原則として安全域切除を行わない。",
+      "say": "イーの線維性異形成症は、骨の中が線維を含む組織に置き換わる病変です。原則として周りに安全域を取って切る扱いとは違います。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "多形腺腫は被膜外へ微小突出し得るため、腫瘍のみをくり抜かず周囲正常組織を含め切除する。",
+      "say": "見た目の境目の外に病変が続く危険があるかを考えると、安全域を取る理由が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "外骨症",
       "error_span": "外骨症",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "類皮囊胞",
       "error_span": "類皮囊胞",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -224,8 +224,34 @@
       "verdict": "incorrect",
       "judgement_span": "線維性異形成症",
       "error_span": "線維性異形成症",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "病変の外も含める理由",
+      "rows": [
+        [
+          "紅板症",
+          "高度異形成やがんを含む可能性"
+        ],
+        [
+          "多形腺腫",
+          "被膜を越えて小さく突出し得る"
+        ],
+        [
+          "類皮囊胞",
+          "通常は袋の壁まで摘出"
+        ]
+      ]
     }
   ]
 }

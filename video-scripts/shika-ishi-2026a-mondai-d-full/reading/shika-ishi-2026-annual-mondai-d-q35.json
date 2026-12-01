@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、ディー。不顕性誤嚥。誤嚥物の喀出困難です。",
+      "say": "ビーの不顕性誤嚥と、ディーの誤嚥物の喀出困難です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ビーは、不顕性誤嚥です。嚥下は、食べ物や飲み物を飲み込むことです。ディーは、誤嚥物の喀出困難です。嚥下後にむせがなくても咳テスト陽性であり、嚥下造影写真では気道側への造影剤侵入がみられる。気管切開で有効な咳、喀出も妨げられるため、不顕性誤嚥と誤嚥物の喀出困難に注意する。",
+      "say": "のどの横からの画像で、飲んだ造影剤が気道側に入っています。口でむせる様子はありませんでした。唾液を飲む検査は四回で、水飲みテストは五点です。一見よくても、咳テストではむせず陽性です。むせずに異物が気道に入るのが不顕性誤嚥です。気管切開で咳に十分な力が入りにくいと、入った物を外へ出すことも難しくなります。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。気道狭窄を示す所見より、気道防御、喀出の問題が中心。",
+      "say": "エーの気道狭窄は空気の通り道が狭くなることです。この画像で問題になっているのは飲み物が気道へ入ることです。",
       "transform_codes": [
         "label",
         "format"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。絞扼反射消失は提示検査から特定できない。",
+      "say": "シーの絞扼反射の消失は、のどを刺激したときの反射が出ないことです。表と画像からその有無は判断できません。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーは、唾液分泌量の増加です。唾液分泌増加を示す所見はない。",
+      "say": "イーの唾液分泌量の増加を示す測定はありません。唾液を飲む回数のテストは分泌量の測定とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "気管切開で有効な咳、喀出も妨げられるため、不顕性誤嚥と誤嚥物の喀出困難に注意する。",
+      "say": "むせなかったという観察だけで安心せず、画像で気道へ入ったかと、咳で出せるかを分けて見ます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "気道狭窄",
       "error_span": "気道狭窄",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "絞扼反射の消失",
       "error_span": "絞扼反射の消失",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "唾液分泌量の増加",
       "error_span": "唾液分泌量の増加",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -275,5 +275,44 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "むせない場合の誤嚥",
+      "rows": [
+        [
+          "嚥下造影",
+          "造影剤が気道側へ入る"
+        ],
+        [
+          "反応",
+          "むせなし、咳テスト陽性"
+        ],
+        [
+          "管理",
+          "不顕性誤嚥と喀出困難に注意"
+        ]
+      ]
+    }
+  ],
+  "figure_min_font_px": 24.8,
+  "figure_regions": [
+    [
+      0.166,
+      0.225,
+      0.824,
+      0.386
+    ]
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q035-original-p024.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p012.webp"
   ]
 }
