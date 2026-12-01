@@ -428,7 +428,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "オ",
     "officialAnswerNumber": "5",
-    "explanation": "電線AとBの張力は水平方向で直交するため、合力の大きさは √2 T です。支線は鉛直方向と30°をなすので、支線張力T₁の水平成分は T₁ sin 30° = T₁/2 です。水平成分が電線の合力とつり合うことから T₁ = 2√2 T になります。",
+    "explanation": "平面図を見ると、電線AとBには直角の二方向に同じ大きさTの張力が働きます。二つを合わせた力は直角三角形の斜辺に当たるので√(T²＋T²)＝√2Tです。支線は斜め下に伸び、鉛直と30°をなすため、地面に平行な成分はT₁sin30°＝T₁/2です。この水平成分が電線の合力と釣り合うので、T₁/2＝√2T、したがってT₁/T＝2√2でオです。√2は水平成分だけの比です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20190901_ch_third_q02.pdf#page=18",
@@ -465,7 +465,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "気体、液体、固体の特性を一括して扱わず、抵抗率、誘電率、絶縁破壊の振る舞いを区別します。材料の状態だけから抵抗率の大小を決めつけた記述に注意します。",
+    "explanation": "絶縁物の中に気泡などの空洞があると、電荷を蓄える性質を表す誘電率が周囲の固体より小さいため、空洞に電界が集中しやすくなります。気体だから電気抵抗率が一般に低いとする説明は成り立ちません。この二つを一緒に理由にしたアが誤りです。イのように気体の絶縁破壊のしにくさは圧力などで変わります。ウ・エのように空洞の中だけで部分放電が起こることがあり、長く続くとオのように絶縁物全体が傷んで絶縁破壊に至る場合があります。",
     "explanationCoverage": "official-summary",
     "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20190901_ch_third_q02.pdf#page=19",
@@ -496,7 +496,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "1kWhの仕事は3,600kJです。タービン出力1kWh当たりの熱消費8,000kJから仕事を引いた4,400kJを冷却水が持ち去るので、毎時の排熱量をこの差で割ります。",
+    "explanation": "タービンが1 kWhの仕事をするときに入る熱は8,000 kJです。1 kWhは1 kWを3,600秒使ったエネルギーなので、仕事は3,600 kJです。他の損失がなければ、差の8,000−3,600＝4,400 kJが冷却水へ渡ります。毎時の排熱3.1×10⁹ kJ/hを1 kWh当たりの4,400 kJで割ると、出力は約7.05×10⁵ kW＝705 MWです。最も近い700 MWの原本の(3)です。8,000 kJで直接割ると、仕事に変わった分も冷却水の熱として扱ってしまいます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -534,7 +534,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "冷却水の流量に密度と1時間当たりの秒数を掛けて質量流量を求めます。毎時の排熱量を、その質量と比熱容量の積で割ると温度上昇が得られます。",
+    "explanation": "水の温度を上げる熱量は、質量×比熱容量×温度差です。海水は毎秒30 m³流れ、1 m³の質量は1.1×10³ kgです。1時間に流れる質量は30×1.1×10³×3,600＝1.188×10⁸ kg/hです。毎時3.1×10⁹ kJの熱を受け取るので、温度差は3.1×10⁹÷(1.188×10⁸×4.0)≒6.52 Kです。原本の(4)の6.5 Kが最も近い値です。毎時の熱量を使うので、冷却水の質量も毎時にそろえます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -572,7 +572,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "受電端が無負荷でも、受電端側の静電容量が進み電流を流します。その電流による直列リアクタンスの電圧を考慮すると、受電端電圧が送電端電圧より高くなります。",
+    "explanation": "受電端が無負荷でも、電線の静電容量に充電電流が流れます。図の1相で受電端電圧をV_rとすると、受電端側を流れる電流はj(B/2)V_rです。直列のリアクタンスjXを掛けると、送電端電圧はV_s＝V_r＋jX×j(B/2)V_r＝(1−XB/2)V_rです。X＝200、B＝0.000800を入れると係数は0.92です。線間電圧も同じ比なので受電端は66.0/0.92≒71.7 kVで、原本の(2)です。無負荷時に受電端電圧が高くなるこれをフェランチ現象と呼びます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -610,7 +610,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "π形等価回路では、送電端側と受電端側の両方の分路に充電電流が流れます。線間電圧を相電圧に直し、各分路の電流を足します。",
+    "explanation": "負荷がなくても、図の送電端側と受電端側の静電容量にそれぞれ充電電流が流れます。一相の電圧は線間電圧を√3で割った値です。両端の電圧は同じ位相で、送電端は66.0 kV、受電端は66.0/0.92≒71.7 kVです。各分路のアドミタンスの大きさは0.800/2＝0.400 mSで、進み向きが同じ二つの電流を足します。0.000400×(66,000＋71,700)/√3≒31.8 Aなので原本の(4)です。15.2 Aと16.6 Aはそれぞれ片側だけの値です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -648,7 +648,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "60kWを√3、受電端の線間電圧、力率の積で割ると線電流です。抵抗は1線当たり2.5km分なので、3本分のI²Rを合計します。",
+    "explanation": "三相負荷の有効電力は√3×線間電圧×線電流×力率です。線電流は60,000/(√3×6,600×0.8)≒6.56 Aです。線路の1線の抵抗は0.5 Ω/km×2.5 km＝1.25 Ωで、1線で電気が熱になる損失はI²Rです。3本分は3×6.56²×1.25≒161 Wです。原本の(4)です。約54 Wは1本分、力率を省くと実際より小さな電流で計算してしまいます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -686,7 +686,7 @@ export const DENKEN3_2019_DENRYOKU: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "電圧降下の近似式に、線路抵抗とリアクタンス、負荷の力率を入れます。許容できる降下から負荷の合計上限を求め、既設の60kWを差し引きます。",
+    "explanation": "受電端6,600 Vの2.0％は132 Vなので、線間の電圧降下をここまでに抑えます。線1本の抵抗は0.5×2.5＝1.25 Ω、リアクタンスは0.2×2.5＝0.50 Ωです。力率cosφ＝0.8からsinφ＝0.6で、三相の近似式の電圧降下は√3 I(1.25×0.8＋0.50×0.6)です。132 Vに達する電流は約58.6 Aで、全負荷の有効電力は√3×6,600×58.6×0.8≒536 kWです。すでに60 kWがつながっているので、追加できるのは536−60＝476 kWの原本の(1)です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
