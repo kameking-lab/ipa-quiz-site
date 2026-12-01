@@ -33,7 +33,7 @@
     "answer_official_label": "5"
   },
   "ask": {
-    "text": "ブレンステッド、ローリーの定義による、水 エイチツーオー の働きの組合せを一つ選んでください。",
+    "text": "ブレンステッド・ローリーの定義で、水が酸か塩基かの組合せを選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -52,7 +52,7 @@
       "id": "q12.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ブレンステッド、ローリーの定義による、水 エイチツーオー の働きの組合せを選びなさい。",
+      "say": "ブレンステッド、ローリーの定義による、水、エイチツーオーの働きの組合せを選びなさい。",
       "transform_codes": [
         "format"
       ],
@@ -63,11 +63,8 @@
       "id": "q12.03",
       "role": "condition",
       "source_ref": "prompt",
-      "say": "ア エヌエイチの3 足す エイチツーオー ⇌ エヌエイチの4足す 足す オー、エイチ引く。",
-      "transform_codes": [
-        "format",
-        "formula"
-      ],
+      "say": "ア。アンモニアと水から、アンモニウムイオンと水酸化物イオンが生じます。反応はどちら向きにも進みます。",
+      "transform_codes": [],
       "choice_label": null,
       "pause_after_sec": 0.6
     },
@@ -75,11 +72,8 @@
       "id": "q12.04",
       "role": "condition",
       "source_ref": "prompt",
-      "say": "イ エイチ、シー、エル 足す エイチツーオー から エイチの3オー足す 足す シー、エル引く。",
-      "transform_codes": [
-        "format",
-        "formula"
-      ],
+      "say": "イ。塩化水素と水から、オキソニウムイオンと塩化物イオンが生じます。",
+      "transform_codes": [],
       "choice_label": null,
       "pause_after_sec": 0.6
     },
@@ -87,11 +81,8 @@
       "id": "q12.05",
       "role": "condition",
       "source_ref": "prompt",
-      "say": "ウ エヌエイチの4足す 足す エイチツーオー ⇌ エヌエイチの3 足す エイチの3オー足す。",
-      "transform_codes": [
-        "format",
-        "formula"
-      ],
+      "say": "ウ。アンモニウムイオンと水から、アンモニアとオキソニウムイオンが生じます。反応はどちら向きにも進みます。",
+      "transform_codes": [],
       "choice_label": null,
       "pause_after_sec": 0.6
     },
@@ -99,11 +90,8 @@
       "id": "q12.06",
       "role": "condition",
       "source_ref": "prompt",
-      "say": "エ シーオーの3²引く 足す エイチツーオー ⇌ エイチ、シーオーの3引く 足す オー、エイチ引く。",
-      "transform_codes": [
-        "format",
-        "formula"
-      ],
+      "say": "エ。炭酸イオンと水から、炭酸水素イオンと水酸化物イオンが生じます。反応はどちら向きにも進みます。",
+      "transform_codes": [],
       "choice_label": null
     },
     {
@@ -170,7 +158,7 @@
       "id": "q12.12",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ブレンステッド、ローリーの定義による、水 エイチツーオー の働きの組合せを一つ選んでください。",
+      "say": "ブレンステッド・ローリーの定義で、水が酸か塩基かの組合せを選んでください。",
       "transform_codes": [
         "oral_syntax",
         "oral_reference"
@@ -193,11 +181,10 @@
       "id": "q12.14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番の内容は、酸、塩基、塩基、酸です。アとエでは水がプロトンを与えてオー、エイチ引くとなります。イとウではプロトンを受け取ってエイチの3オー足すとなります。",
+      "say": "5番の内容は、酸、塩基、塩基、酸です。ここでいうプロトンは、水素原子が電子を1個失った水素イオンです。水素イオンを渡す物質が酸、受け取る物質が塩基です。水が水素イオンを渡すのはアとエです。この2つで水は酸です。イとウでは水が水素イオンを受け取るので塩基です。",
       "transform_codes": [
         "oral_syntax",
-        "format",
-        "formula"
+        "format"
       ],
       "choice_label": "5"
     },
@@ -205,7 +192,7 @@
       "id": "q12.15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番の内容は、酸、塩基、酸、塩基です。アとイは合う。ウでは水がプロトンを受け取る塩基、エではプロトンを渡す酸として働く。",
+      "say": "1番の内容は、酸、塩基、酸、塩基です。アとイは合っています。ウでは水がアンモニウムイオンから水素イオンを受け取るので塩基です。エでは水が炭酸イオンに水素イオンを渡すので酸です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -216,11 +203,10 @@
       "id": "q12.16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の内容は、酸、塩基、酸、酸です。ウでは水がエヌエイチの4足すからプロトンを受け取ってエイチの3オー足すになるので、塩基です。",
+      "say": "2番の内容は、酸、塩基、酸、酸です。ウでは水が水素イオンを受け取ってオキソニウムイオンになるので塩基です。エでは水が水素イオンを渡すので酸です。",
       "transform_codes": [
         "oral_syntax",
-        "format",
-        "formula"
+        "format"
       ],
       "choice_label": "2"
     },
@@ -228,11 +214,10 @@
       "id": "q12.17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番の内容は、塩基、酸、酸、塩基です。アとエでは水がプロトンを渡してオー、エイチ引くになるため酸であり、イとウではプロトンを受け取って塩基として働く。",
+      "say": "3番の内容は、塩基、酸、酸、塩基です。アでは水がアンモニアに水素イオンを渡すので酸です。イでは水が塩化水素から水素イオンを受け取るので塩基です。ウでも水が受け取るので塩基、エでは水が渡すので酸です。",
       "transform_codes": [
         "oral_syntax",
-        "format",
-        "formula"
+        "format"
       ],
       "choice_label": "3"
     },
@@ -240,11 +225,10 @@
       "id": "q12.18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番の内容は、塩基、酸、塩基、酸です。ウとエは合う。アで水はエヌエイチの3にプロトンを渡す酸、イでエイチ、シー、エルからプロトンを受け取る塩基です。",
+      "say": "4番の内容は、塩基、酸、塩基、酸です。ウとエは合っています。アでは水が水素イオンを渡す酸です。イでは水が水素イオンを受け取る塩基です。",
       "transform_codes": [
         "oral_syntax",
-        "format",
-        "formula"
+        "format"
       ],
       "choice_label": "4"
     },
@@ -252,11 +236,9 @@
       "id": "q12.19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イとウではプロトンを受け取ってエイチの3オー足すとなります。",
+      "say": "水は、相手に水素イオンを渡すときに酸、相手から受け取るときに塩基です。",
       "transform_codes": [
-        "oral_syntax",
-        "format",
-        "formula"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -305,74 +287,49 @@
   ],
   "symbols": [
     {
-      "literal": "H₂O",
+      "literal": "NH₃",
       "meaning": "化学式",
-      "reading": "エイチツーオー"
+      "reading": "アンモニア"
     },
     {
-      "literal": "H₃",
-      "meaning": "添字",
-      "reading": "エイチの3"
+      "literal": "NH₄⁺",
+      "meaning": "化学式",
+      "reading": "アンモニウムイオン"
     },
     {
-      "literal": "H₄",
-      "meaning": "添字",
-      "reading": "エイチの4"
-    },
-    {
-      "literal": "+",
-      "meaning": "演算・関係・移動",
-      "reading": "足す"
-    },
-    {
-      "literal": "−",
-      "meaning": "演算・関係・移動",
-      "reading": "引く"
-    },
-    {
-      "literal": "N",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "エヌ"
-    },
-    {
-      "literal": "OH",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "オー、エイチ"
-    },
-    {
-      "literal": "→",
-      "meaning": "演算・関係・移動",
-      "reading": "から"
+      "literal": "H₃O⁺",
+      "meaning": "化学式",
+      "reading": "オキソニウムイオン"
     },
     {
       "literal": "HCl",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "エイチ、シー、エル"
+      "meaning": "化学式",
+      "reading": "塩化水素"
     },
     {
-      "literal": "O",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "オー"
+      "literal": "Cl⁻",
+      "meaning": "化学式",
+      "reading": "塩化物イオン"
     },
     {
-      "literal": "Cl",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "シー、エル"
+      "literal": "CO₃²⁻",
+      "meaning": "化学式",
+      "reading": "炭酸イオン"
     },
     {
-      "literal": "O₃",
-      "meaning": "添字",
-      "reading": "オーの3"
+      "literal": "HCO₃⁻",
+      "meaning": "化学式",
+      "reading": "炭酸水素イオン"
     },
     {
-      "literal": "C",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "シー"
+      "literal": "OH⁻",
+      "meaning": "化学式",
+      "reading": "水酸化物イオン"
     },
     {
-      "literal": "HC",
-      "meaning": "数式や図の変数・ラベル",
-      "reading": "エイチ、シー"
+      "literal": "⇌",
+      "meaning": "可逆反応",
+      "reading": "反応はどちら向きにも進む"
     }
   ],
   "visuals": [
@@ -386,7 +343,7 @@
       "rows": [
         [
           "判断のポイント",
-          "アとエでは水がプロトンを与えてOH−となります。イとウではプロトンを受け取ってH₃O+となります"
+          "水が水素イオンを渡すのはアとエです。この2つで水は酸です。イとウでは水が水素イオンを受け取るので塩基です"
         ],
         [
           "該当する選択肢",
