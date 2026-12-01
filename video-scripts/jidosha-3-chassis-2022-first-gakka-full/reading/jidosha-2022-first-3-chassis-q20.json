@@ -1,0 +1,311 @@
+{
+  "question_id": "jidosha-2022-first-3-chassis-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路の電圧測定において、接続されている電圧計A、B、C、Dが表示する電圧値として、適切なものは次のうちどれか。ただし、回路中のスイッチはON（閉）で、バッテリ、配線等の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電圧計Aは0 Vを表示する。"
+      },
+      {
+        "label_official": "2",
+        "text": "電圧計Bは0 Vを表示する。"
+      },
+      {
+        "label_official": "3",
+        "text": "電圧計Cは0 Vを表示する。"
+      },
+      {
+        "label_official": "4",
+        "text": "電圧計Dは0 Vを表示する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電気回路について、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。電気回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す電気回路の電圧測定において、接続されている電圧計エー、ビー、シー、ディーが表示する電圧値として、適切なものは次のうちどれか。ただし、回路中のスイッチはオン、閉、で、バッテリ、配線等の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "12ボルトの電源、リレー、スイッチ、ヒューズとランプを結ぶ回路です。電圧計ディーの端子はヒューズの両側にあります。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電圧計エーは0ボルトを表示する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電圧計ビーは0ボルトを表示する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。電圧計シーは0ボルトを表示する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。電圧計ディーは0ボルトを表示する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気回路について、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番、電圧計ディーは0ボルトを表示するです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、電圧計ディーは0ボルトを表示する、という内容でした。ヒューズは、電流が大き過ぎると切れて回路を守る部品です。ディーは正常なヒューズ両端の電圧を測る。導通しているため両端に電圧降下がなく、0ボルトとなる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、電圧計エーは0ボルトを表示する、という内容でした。エーの両端は給電側と接地側につながり、電源電圧が現れる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、電圧計ビーは0ボルトを表示する、という内容でした。ビーはリレー・コイル両端を測定している。スイッチを閉じるとコイルに電源電圧がかかる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、電圧計シーは0ボルトを表示する、という内容でした。シーの測定点には接地側との電位差があり、電圧は0ボルトではない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "導通しているため両端に電圧降下がなく、0ボルトとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "電圧計Dは0 Vを表示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電圧計Aは0 Vを表示する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電圧計Bは0 Vを表示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "電圧計Cは0 Vを表示する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ON",
+      "meaning": "英字の読み",
+      "reading": "オン"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    }
+  ],
+  "imageUrls": [
+    "/questions/automotive/3-chassis/2022/first/18ba5915b26fedac2645030cc799e6c097cd5182fd47aad572b39b57ae281d32.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "12 Vの電源、リレー、スイッチ、ヒューズとランプを結ぶ回路です。電圧計Dの端子はヒューズの両側にあります。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "電気回路",
+      "rows": [
+        [
+          "電圧計Dは0 Vを表示する",
+          "Dは正常なヒューズ両端の電圧を測る"
+        ],
+        [
+          "電圧計Aは0 Vを表示する",
+          "Aの両端は給電側と接地側につながり、電源電圧が現れる"
+        ],
+        [
+          "電圧計Bは0 Vを表示する",
+          "Bはリレー・コイル両端を測定している"
+        ],
+        [
+          "電圧計Cは0 Vを表示する",
+          "Cの測定点には接地側との電位差があり、電圧は0 Vではない"
+        ]
+      ],
+      "active": {
+        "reason-4": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-3": 3
+      }
+    }
+  ]
+}
