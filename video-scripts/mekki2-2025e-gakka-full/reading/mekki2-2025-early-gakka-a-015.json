@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。一般に、クロムめっきはニッケルめっきより陰極電流効率が低いです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "陰極を流れた電気量の全てが金属の析出に使われるわけではありません。",
+      "say": "記述は、陰極に流した電気の使われ方を比べています。電気の全てが、金属を表面に付けるために使われるわけではありません。ほかの反応にも多く使われるほど、めっきに使えた割合は小さくなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般にクロムめっきの陰極電流効率はニッケルめっきより低くなります。",
+      "say": "陰極電流効率は、通した電気のうち、金属を付ける反応に使えた割合です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "陰極電流効率は、一般に、ニッケルめっきよりもクロムめっきの方が低い。",
+      "judgement_span": "ニッケルめっきよりもクロムめっきの方が低い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "陰極電流効率は、一般に、ニッケルめっきよりもクロムめっきの方が低い。",
-      "error_span": "陰極電流効率は、一般に、ニッケルめっきよりもクロムめっきの方が低い。",
+      "judgement_span": "ニッケルめっきよりもクロムめっきの方が低い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -139,6 +139,23 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "めっきの陰極電流効率",
+      "rows": [
+        [
+          "電流効率",
+          "金属を付ける反応に使えた電気の割合"
+        ],
+        [
+          "一般的な比較",
+          "クロムめっきはニッケルめっきより低い"
+        ]
+      ]
     }
   ]
 }

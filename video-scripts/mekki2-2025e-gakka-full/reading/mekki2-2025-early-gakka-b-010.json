@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。亜鉛めっきです。",
+      "say": "正解は、記号ロ。鉄に対して先に腐食する亜鉛めっきです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "亜鉛が鉄より先に腐食することで鉄を守るため、鉄素地上で犠牲防食作用があります。",
+      "say": "ロは亜鉛めっきでした。犠牲防食は、守りたい鉄より先に別の金属を腐食させる方法です。亜鉛は鉄より先に腐食するので、めっきに傷ができても露出した鉄を守る方向に働きます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。すずめっきは、鉄の代わりに優先して溶ける犠牲防食の組合せとしては選びません。",
+      "say": "ハはすずめっきです。表面を覆う働きはありますが、鉄の代わりに先に溶けるという関係になりません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この合金めっきは、鉄に対して亜鉛のような犠牲防食作用を持つものとしては選びません。",
+      "say": "ニはすずとニッケルの合金めっきです。亜鉛のように先に腐食して鉄を守るめっきとしては選びません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -141,7 +141,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄素地の保護では、亜鉛めっきという選択肢が答えです。",
+      "say": "犠牲防食の金属は、守られる鉄より自分が先に腐食します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ニッケルめっき",
-      "error_span": "ニッケルめっき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -160,14 +160,14 @@
       "verdict": "correct",
       "judgement_span": "亜鉛めっき",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "すずめっき",
-      "error_span": "すずめっき",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "すず－ニッケル合金めっき",
-      "error_span": "すず－ニッケル合金めっき",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -205,6 +205,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "めっきで鉄を守るしくみ",
+      "rows": [
+        [
+          "犠牲防食",
+          "亜鉛が鉄より先に腐食する"
+        ],
+        [
+          "表面を覆う保護",
+          "膜が水や空気を遮る"
+        ]
+      ]
     }
   ]
 }

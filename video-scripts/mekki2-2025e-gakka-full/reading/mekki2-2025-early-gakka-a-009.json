@@ -80,7 +80,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。キャス試験液には食塩と塩化第二銅を含め、酢酸で酸性にします。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "キャス試験では塩化ナトリウムと塩化第二銅を含む試験液を用い、酢酸でピーエイチを調整します。",
+      "say": "設問は、腐食を短時間で調べるキャス試験の液を聞いています。食塩水に銅の塩を含め、酢酸で酸性にします。中性の食塩水を使う試験より、めっきが腐食する傾向を早く調べられます。",
       "transform_codes": [
         "label"
       ],
@@ -100,7 +100,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中性塩水噴霧試験との違いを確認します。",
+      "say": "キャス試験は、酸性にした塩水と銅の塩を使う点が特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,16 +109,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "キャス試験の試験液は、塩化ナトリウムと塩化第二銅を成分とし、酢酸でpHを調整する。",
+      "judgement_span": "塩化ナトリウムと塩化第二銅を成分とし、酢酸でpHを調整",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "キャス試験の試験液は、塩化ナトリウムと塩化第二銅を成分とし、酢酸でpHを調整する。",
-      "error_span": "キャス試験の試験液は、塩化ナトリウムと塩化第二銅を成分とし、酢酸でpHを調整する。",
+      "judgement_span": "塩化ナトリウムと塩化第二銅を成分とし、酢酸でpHを調整",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -148,6 +148,29 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "compare",
+      "title": "塩水を使った耐食性試験",
+      "rows": [
+        [
+          "中性塩水噴霧",
+          "中性の食塩水"
+        ],
+        [
+          "キャス試験",
+          "酢酸で酸性にした食塩水に銅の塩を含む"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "キャス試験には酢酸で酸性にした塩化ナトリウム水溶液と塩化銅を用いる。",
+      "source": "https://www.jaim-skill.or.jp/assets/files/exam/materials/studyguide1_03.pdf#page=69"
     }
   ]
 }

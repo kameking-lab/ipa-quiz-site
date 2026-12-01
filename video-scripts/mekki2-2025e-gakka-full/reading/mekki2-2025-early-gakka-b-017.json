@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。アルミニウムの電流容量は銅より大きいです。",
+      "say": "正解は、記号ロ。同じ断面積で、アルミニウムの電流容量を銅より大きいとした記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "同じ断面積では、アルミニウムの電流容量が銅より大きいとした大小関係が誤りです。",
+      "say": "ロはアルミニウムが銅より多くの電流を流せるとしています。断面積は同じという条件です。この比較では銅の方が電気を通しやすく、電流を流せる容量が大きくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。銅の方が鉄より大きいという比較は正しく、この設問の誤った比較には当たりません。",
+      "say": "イは銅を鉄より大きくしています。銅が電気を通しやすいことと合っています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。りん青銅を鉄より大きいとした比較は、この設問では正しいものとして扱います。",
+      "say": "ニはりん青銅を鉄より大きくしています。本問のひっかけ材では、この比較は適切です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料どうしの比較では、設問のように断面積をそろえます。",
+      "say": "ひっかけ材の電流容量は、断面積をそろえ、材料ごとの違いを比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "アルミニウム＞銅",
       "error_span": "アルミニウム＞銅",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -222,6 +222,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "同じ断面積の電流容量の比較",
+      "rows": [
+        [
+          "設問の誤り",
+          "アルミニウムを銅より大きくした"
+        ],
+        [
+          "正しい比較",
+          "この条件では銅がアルミニウムより大きい"
+        ]
+      ]
     }
   ]
 }

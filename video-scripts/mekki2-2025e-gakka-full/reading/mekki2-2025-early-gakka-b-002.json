@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。15ミリリットルです。",
+      "say": "正解は、記号イ。中和に必要な水酸化ナトリウム溶液は、15ミリリットルです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "塩酸の濃度は1リットル当たり0.5モルで、30ミリリットルは0.030リットルなので、塩酸は0.015モルです。塩酸と水酸化ナトリウムは1対1で反応します。1リットル当たり1モルの溶液から0.015モルを得るには、0.015リットル、すなわち15ミリリットルが必要です。",
+      "say": "イは15ミリリットルです。条件は、塩酸が1リットル当たり0.5モルで30ミリリットルです。水酸化ナトリウムは1リットル当たり1モルです。モルは粒子をまとめて数える単位です。30ミリリットルを0.030リットルに直して0.5を掛けると、塩酸は0.015モルです。二つは1対1で反応します。濃度1で割ると0.015リットルで、15ミリリットルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "濃度に体積をかけて物質量に直してから、反応の比を使います。",
+      "say": "まず反応する粒子の量を求め、相手の液の濃度で割って体積に直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "20 mL",
-      "error_span": "20 mL",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "30 mL",
-      "error_span": "30 mL",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "60 mL",
-      "error_span": "60 mL",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -220,6 +220,42 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "中和に使う溶液の体積",
+      "rows": [
+        [
+          "塩酸の量",
+          "0.5 × 0.030 = 0.015 mol"
+        ],
+        [
+          "反応比",
+          "塩酸と水酸化ナトリウムが1対1"
+        ],
+        [
+          "必要な体積",
+          "0.015 ÷ 1 = 0.015 L = 15 mL"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "塩酸の濃度",
+          "0.5 mol/L"
+        ],
+        [
+          "塩酸の体積",
+          "30 mL"
+        ],
+        [
+          "水酸化ナトリウムの濃度",
+          "1 mol/L"
+        ]
+      ]
     }
   ]
 }

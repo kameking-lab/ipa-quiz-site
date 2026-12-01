@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。空欄1は、50、空欄2は、35です。",
+      "say": "正解は、記号ハ。塩は1リットル当たり50グラム、槽の温度は35度を基準にします。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "塩化ナトリウム濃度は50プラスマイナス5グラム毎リットル、試験槽内温度は35プラスマイナス2度セルシウスであり、この組合せです。",
+      "say": "ハは、塩化ナトリウムの濃さが50、温度が35という組合せでした。中性の塩水を吹き付けて、めっきがどの程度腐食するかを見ます。基準から認めるずれは、濃さが5グラム毎リットル、温度が2度です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。試験槽内温度35度セルシウスは合っていますが、塩化ナトリウム濃度は35グラム毎リットルではなく50グラム毎リットルです。",
+      "say": "イは塩の濃さも35にしています。温度は合っていますが、液の濃さの基準は50グラム毎リットルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。塩化ナトリウム濃度も試験槽内温度も、この中性塩水噴霧試験の条件と一致しません。",
+      "say": "ロは濃さが35で温度が50です。中性塩水噴霧の2つの基準が逆です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。塩化ナトリウム濃度は合っていますが、試験槽内温度を50度セルシウスとした点が誤りです。",
+      "say": "ニは濃さが50で合いますが、温度は35度のため50度ではありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "濃度の単位はグラム毎リットル、試験槽内温度の単位は度セルシウスです。",
+      "say": "中性塩水噴霧の数値は、液の濃さと槽の温度を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①35　②35",
-      "error_span": "①35　②35",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①35　②50",
-      "error_span": "①35　②50",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -206,14 +206,14 @@
       "verdict": "correct",
       "judgement_span": "①50　②35",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①50　②50",
-      "error_span": "①50　②50",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
@@ -293,6 +293,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "中性塩水噴霧試験の条件",
+      "rows": [
+        [
+          "塩化ナトリウムの濃度",
+          "50 ± 5 g/L"
+        ],
+        [
+          "試験槽の温度",
+          "35 ± 2°C"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "中性塩水噴霧試験の塩化ナトリウム濃度は50±5 g/L、試験槽は35±2°C。",
+      "source": "https://www.jaim-skill.or.jp/assets/files/exam/materials/studyguide1_03.pdf#page=69"
     }
   ]
 }

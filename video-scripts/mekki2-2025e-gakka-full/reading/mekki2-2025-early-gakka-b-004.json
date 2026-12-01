@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。銅です。",
+      "say": "正解は、記号イ。設問の法令の有害物質の区分に入らないのは銅です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "銅含有量は生活環境項目に位置付けられます。",
+      "say": "イは銅です。排水基準には、健康への影響を防ぐ有害物質の項目と、生活環境を守る項目があります。銅の含有量は、後者の生活環境項目です。規制がないという意味ではなく、区分が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。六価クロム化合物は有害物質の排水基準の対象です。金属一般の区分と混同しないようにします。",
+      "say": "ハは六価クロムです。六価クロムの化合物は有害物質の項目で、銅と区分が異なります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。カドミウム及びその化合物は有害物質の排水基準の対象として挙げられています。",
+      "say": "ニはカドミウムです。カドミウムとその化合物は有害物質の項目です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排水基準がないという意味ではなく、有害物質の区分とは異なります。",
+      "say": "銅には排水の基準があり、この表では生活環境項目に入ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "verdict": "correct",
       "judgement_span": "銅",
       "error_span": "銅",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -199,6 +199,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "排水基準での分類",
+      "rows": [
+        [
+          "生活環境項目",
+          "銅含有量"
+        ],
+        [
+          "有害物質の項目",
+          "六価クロム化合物、カドミウムなど"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "銅含有量は生活環境項目に区分される。",
+      "source": "https://www.env.go.jp/water/impure/haisui.html"
     }
   ]
 }

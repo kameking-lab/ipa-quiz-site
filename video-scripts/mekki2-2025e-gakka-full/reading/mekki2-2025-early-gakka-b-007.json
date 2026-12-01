@@ -127,7 +127,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。2です。",
+      "say": "正解は、記号ハ。亜鉛の一般排水基準は、1リットル当たり2ミリグラムです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "亜鉛含有量の一般排水基準は2ミリグラム毎リットルです。設問の条件に対応する許容限度を選びます。",
+      "say": "ハの数値は2です。ここでいう許容限度は、排水に含まれる亜鉛の濃さの上限です。設問は1日当たり50立方メートル以上を排水する事業場の場合です。排水量と、液1リットル当たりに含まれる量は別の数字です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "亜鉛の許容限度と、基準が適用される事業所の排水量を区別します。",
+      "say": "50立方メートルは適用の条件で、亜鉛の濃度の上限は2ミリグラム毎リットルです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -232,6 +232,27 @@
     {
       "claim": "亜鉛含有量の一般排水基準は1リットル当たり2ミリグラム。",
       "source": "https://www.env.go.jp/water/impure/haisui.html"
+    },
+    {
+      "claim": "亜鉛含有量の一般排水基準は2 mg/L。",
+      "source": "https://www.env.go.jp/water/impure/haisui.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "亜鉛の一般排水基準",
+      "rows": [
+        [
+          "排水量の条件",
+          "日平均50 m³/日以上"
+        ],
+        [
+          "亜鉛含有量の許容限度",
+          "2 mg/L"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。光沢ニッケルめっきです。",
+      "say": "正解は、記号ロ。先に腐食するのは、光沢ニッケルめっきの層です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "光沢ニッケル層が半光沢ニッケル層より優先的に腐食し、鉄素地への腐食の進行を抑えます。",
+      "say": "ロは光沢ニッケルでした。層を二つ重ねるときは、外側の光沢ニッケルが、下の半光沢ニッケルより腐食しやすくなるようにします。傷が下に届いても光沢層側が先に腐食するため、鉄の側へ深く進むのを抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。この段階で優先的に腐食する層はクロムではなく、光沢ニッケル層です。層の位置だけで判断しません。",
+      "say": "イは一番外側のクロムめっきです。問われた段階で先に腐食する層は、外側の位置だけでは決まりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。この構成は、優先して光沢ニッケルを腐食させることで、鉄素地へ貫通する腐食を抑えます。",
+      "say": "ニは底の鉄です。ニッケル層を使う構造は、鉄の方へ腐食が進みにくいようにするものです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -143,7 +143,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "光沢層が優先的に腐食することで、半光沢層から鉄素地へ進む腐食を抑えます。",
+      "say": "層の位置だけでなく、どの層が先に腐食するよう作ってあるかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "クロムめっき",
-      "error_span": "クロムめっき",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -162,14 +162,14 @@
       "verdict": "correct",
       "judgement_span": "光沢ニッケルめっき",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "半光沢ニッケルめっき",
-      "error_span": "半光沢ニッケルめっき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -177,7 +177,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "鉄素地",
-      "error_span": "鉄素地",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -207,6 +207,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "2層ニッケルで鉄を守る",
+      "rows": [
+        [
+          "外側",
+          "クロムと光沢ニッケル"
+        ],
+        [
+          "その下",
+          "半光沢ニッケル"
+        ],
+        [
+          "腐食が進むと",
+          "光沢ニッケルが優先して腐食"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

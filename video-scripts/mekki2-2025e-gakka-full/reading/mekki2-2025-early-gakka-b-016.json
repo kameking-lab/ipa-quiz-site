@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。めっきしている品物の付近から液を採取することです。",
+      "say": "正解は、記号ハ。めっきしている品物のすぐ近くから液を取る、という方法が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "品物のすぐ近くでは局所的な濃度差が生じるため、浴全体を代表する試料として不適切です。",
+      "say": "ハは、めっき中の品物の近くにある液を採る説明でした。金属が析出している表面のそばでは、使われた成分が一時的に少なくなることがあります。分析には、その場所だけの状態でなく槽全体を表す液を使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。浴量を規定量に整えることは適切です。蒸発などによる濃縮の影響を避けて分析します。",
+      "say": "イは浴の量を規定量に合わせる方法です。水分が減って濃くなった状態の影響を避けます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。均一にかくはんした浴から採ることは適切です。局所的な濃度の偏りを避けられます。",
+      "say": "ロは、よく混ぜてから取るという方法です。場所によって濃さが違う状態を減らします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。大きな槽の各所から採取して平均化するのは、浴全体を代表する試料を得る適切な方法です。",
+      "say": "ニは、大きい槽の何か所かから少しずつ取る方法です。合わせた試料が槽全体に近くなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "めっき浴の試料採取では、記号ハの内容が該当します。",
+      "say": "めっき液を分析するときは、成分が偏っている場所を避けて試料を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "めっきしている品物の付近から液を採取すること。",
       "error_span": "めっきしている品物の付近から液を採取すること。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -207,6 +207,28 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "槽全体を代表する試料を採る",
+      "rows": [
+        [
+          "液量",
+          "規定量に整える"
+        ],
+        [
+          "濃さ",
+          "よく混ぜてむらを減らす"
+        ],
+        [
+          "大きい槽",
+          "各所から採って混ぜる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。エージー、次にシーユー、次にエーユーです。",
+      "say": "正解は、記号ハ。常温で電気を通しやすい順は、銀、銅、金です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "常温では、銀、銅、金の順に電気伝導性が優れています。",
+      "say": "ハは銀、銅、金の順です。電気伝導性は、電気が通りやすいことです。金は接点にも使われますが、さびにくさと電気の通りやすさは別の性質です。この三つの中では銀が最もよく通し、次が銅です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。金を銀より上位にした順序が誤りです。この3種では銀の電気伝導性が最も優れています。",
+      "say": "イは金を銀より先にしています。銀が三つの中で最上位です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。銀が最上位である点は合っていますが、金と銅の順番が逆になっています。",
+      "say": "ロは銀を最初にしていますが、金と銅が逆です。銅が金より通しやすいです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。金を最上位、銀を最下位にした順序が誤りです。正しい順序は銀、銅、金です。",
+      "say": "ニは金が最初で銀が最後です。銀が最も電気を通すので成り立ちません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -154,7 +154,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "元素記号はエージー、シーユー、エーユーです。",
+      "say": "電気の通りやすさを比較するなら、金属のさびにくさではなく伝導性の順で考えます。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Au＞Ag＞Cu",
-      "error_span": "Au＞Ag＞Cu",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "Ag＞Au＞Cu",
-      "error_span": "Ag＞Au＞Cu",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -183,14 +183,14 @@
       "verdict": "correct",
       "judgement_span": "Ag＞Cu＞Au",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "Au＞Cu＞Ag",
-      "error_span": "Au＞Cu＞Ag",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -230,6 +230,27 @@
       "literal": "Au",
       "meaning": "原文の英字記号、略語または単位",
       "reading": "エーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "常温で電気を通しやすい順",
+      "rows": [
+        [
+          "1",
+          "銀 Ag"
+        ],
+        [
+          "2",
+          "銅 Cu"
+        ],
+        [
+          "3",
+          "金 Au"
+        ]
+      ]
     }
   ]
 }

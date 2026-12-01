@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。20、質量パーセントです。",
+      "say": "正解は、記号ニ。溶液の濃度は、質量で20パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "水1000グラムと水酸化ナトリウム250グラムを足すと、溶液は1250グラムです。溶質の250グラムを1250グラムで割り、100をかけると20質量パーセントです。",
+      "say": "ニは20質量パーセントです。条件は水1000グラムと、水に溶ける水酸化ナトリウム250グラムです。溶液全体は、両方を足して1250グラムです。250を1250で割ると0.2です。100を掛けて20パーセントになります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。溶質250グラムをそのまま百分率にすることはできません。分母には溶液全体の質量を使います。",
+      "say": "イは250パーセントでした。溶けた物の250グラムを、そのまま割合の数にしてはいけません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。溶質は溶液全体の一部なので、この質量百分率が100パーセントを超えることはありません。",
+      "say": "ロは200パーセントです。溶けた物は溶液の一部なので、全体の100パーセントを超えません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。250割る1000かける100の値ですが、分母を水だけの質量にした点が誤りです。",
+      "say": "ハの25パーセントは、250を水だけの1000で割った値です。溶液全体で割る必要があります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分母は水だけの重さではなく、溶液全体の重さです。",
+      "say": "質量パーセントは、水だけでなく、溶けた物も含めた全体を分母にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "250 mass%",
-      "error_span": "250 mass%",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "200 mass%",
-      "error_span": "200 mass%",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "25 mass%",
-      "error_span": "25 mass%",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -256,6 +256,38 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "溶液全体から質量パーセントを出す",
+      "rows": [
+        [
+          "全体の質量",
+          "1,000 + 250 = 1,250 g"
+        ],
+        [
+          "溶質の割合",
+          "250 ÷ 1,250 = 0.2"
+        ],
+        [
+          "百分率",
+          "0.2 × 100 = 20%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "水",
+          "1,000 g"
+        ],
+        [
+          "水酸化ナトリウム",
+          "250 g"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。切削加工です。",
+      "say": "正解は、記号ロ。材料を削り取る切削加工は、塑性加工ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "切削は工具で材料を削り取る加工です。",
+      "say": "ロは切削加工でした。塑性加工とは、押したり引いたりして、力を抜いた後も残る変形を利用して形を作る方法です。切削では材料を押し曲げるのでなく、刃物で一部を取り去ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。鍛造は力を加えて材料を変形させる塑性加工なので、塑性加工法でないもの、には当たりません。",
+      "say": "イの鍛造は、金属を打つ、または押す力で、材料の形を変える塑性加工です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。プレスによる成形は塑性加工に含まれます。材料を削り取る切削加工と区別します。",
+      "say": "ニはプレス加工でした。板を型で押して成形する使い方は、残る変形を利用します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -142,7 +142,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料の塑性変形で形を作る塑性加工とは区別します。",
+      "say": "力で形を変える加工と、材料を削って形を作る加工を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "切削加工",
       "error_span": "切削加工",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -211,6 +211,23 @@
       "literal": "」",
       "meaning": "書式上の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "材料から形を作る方法",
+      "rows": [
+        [
+          "塑性加工",
+          "力をかけ、残る変形で形を作る"
+        ],
+        [
+          "切削加工",
+          "刃物で一部を取り去る"
+        ]
+      ]
     }
   ]
 }
