@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2000です。",
+      "say": "正解は2番。計数回路を通るパルスは、約2000個です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "分周器1の出力は2000メガヘルツを10で割った200メガヘルツです。分周器2は10メガヘルツを100で割るので、その周期は10マイクロ秒。1秒に2億個のパルスのうち、10マイクロ秒分を数えると2000個です。",
+      "say": "2番は2000個でした。入力は2000メガヘルツで、最初の分周比は10です。ゲートを開ける側の基準は10メガヘルツで、そちらの分周比は100です。入力側は10で割られ、毎秒2億個のパルスになります。基準側は100キロヘルツです。1周期だけゲートが開くので、開く時間は10マイクロ秒です。2億に、秒に直した0点00001を掛けると、数えるパルスは2000個です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計数値は、信号側の分周後の周波数に、基準側で作ったゲート時間をかけて求めます。",
+      "say": "ゲートを通るパルスの頻度と、ゲートが開く時間を別々に求めて掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "1,000",
       "error_span": "1,000",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "2,000",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "2,500",
       "error_span": "2,500",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "3,000",
       "error_span": "3,000",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "4,000",
       "error_span": "4,000",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -279,6 +289,45 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q13"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q13-source-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q13-source-p04.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "周波数計で数えるパルスの個数",
+      "rows": [
+        [
+          "パルスの頻度",
+          "2,000 ÷ 10 ＝ 200 MHz"
+        ],
+        [
+          "ゲートの時間",
+          "1 ÷ 100 kHz ＝ 10 µs"
+        ],
+        [
+          "数える個数",
+          "200,000,000 × 0.00001 ＝ 2,000個"
+        ]
+      ],
+      "caption": "ゲートは基準側の1周期だけ開く",
+      "pinned_numbers": [
+        [
+          "入力",
+          "2,000 MHz、分周比10"
+        ],
+        [
+          "基準発振",
+          "10 MHz、分周比100"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

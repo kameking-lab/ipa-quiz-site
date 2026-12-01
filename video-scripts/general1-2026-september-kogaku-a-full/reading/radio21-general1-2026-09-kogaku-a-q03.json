@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは0又はパイ、ビーは2分のパイ又は2分の3パイ、シーは2です。",
+      "say": "正解は3番。エーは0またはパイ、ビーは2分のパイまたは2分の3パイで、シーは2ビットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "変調器1は搬送波に対して0又はパイの二相を取ります。変調器2には搬送波を2分のパイずらして入れるので、その二相は2分のパイと2分の3パイです。各枝に二通りあるため、合成後は四通りになり、1シンボルで2ビットを送れます。",
+      "say": "3番は、変調器1と2で異なる2組の角度を使い、1回で2ビットを伝える組合せです。変調器1は、元の波と同じ0度か、反対の180度です。変調器2には、もとの波を90度ずらして入れます。したがって出力は90度か270度です。それぞれ2通りあるので、合わせると2かける2で4通りです。4通りは、2ビットの組合せに対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの枝の二相を組み合わせると、四つの位相状態が得られます。",
+      "say": "2つの変調器で1ビットずつ選び、合成した4通りの位相に対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "A 0又はπ/4、B π/2又は3π/2、C 4",
       "error_span": "A 0又はπ/4、B π/2又は3π/2、C 4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "A 0又はπ/4、B π/4又は3π/4、C 2",
       "error_span": "A 0又はπ/4、B π/4又は3π/4、C 2",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "A 0又はπ、B π/2又は3π/2、C 2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "A 0又はπ、B π/4又は3π/4、C 4",
       "error_span": "A 0又はπ、B π/4又は3π/4、C 4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "A 0又はπ、B π/4又は3π/4、C 2",
       "error_span": "A 0又はπ、B π/4又は3π/4、C 2",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -299,6 +309,43 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q03"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q03-source-p01.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "四相位相変調の4通り",
+      "rows": [
+        [
+          "変調器1",
+          "0度または180度"
+        ],
+        [
+          "変調器2",
+          "90度または270度"
+        ],
+        [
+          "状態の数",
+          "2 × 2 ＝ 4 ＝ 2²"
+        ]
+      ],
+      "caption": "位相を90度ずらした2つの枝を使う",
+      "pinned_numbers": [
+        [
+          "変調器ごとの位相の数",
+          "2通り"
+        ],
+        [
+          "変調器間の位相差",
+          "90度"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

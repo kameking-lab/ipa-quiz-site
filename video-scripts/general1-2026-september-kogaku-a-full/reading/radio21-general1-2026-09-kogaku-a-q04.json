@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1220キロヘルツです。",
+      "say": "正解は5番。影像周波数は、1220キロヘルツになります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "局部発振周波数は受信周波数より低いので、2130から455を引いて1675キロヘルツです。局部発振周波数の反対側に455キロヘルツ離れた電波も、同じ中間周波数に変換されます。1675から455を引くと、影像周波数は1220キロヘルツです。",
+      "say": "5番は1220キロヘルツでした。条件は受信したい電波が2130キロヘルツ、中間周波数が455キロヘルツで、局部発振は受信より低い値です。受信機では、電波と内部の発振の周波数の差を取り出します。2130から455を引くと、内部の発振は1675キロヘルツです。影像周波数は、内部の発振を挟んだ反対側でも同じ差になる電波です。1675からさらに455を引き、1220キロヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受信周波数と影像周波数は、局部発振周波数の両側に同じ間隔で現れます。",
+      "say": "局部発振を中心にすると、受信周波数と影像周波数は同じ距離だけ左右に離れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "3,495〔kHz〕",
       "error_span": "3,495〔kHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,7 +188,9 @@
       "judgement_span": "3,040〔kHz〕",
       "error_span": "3,040〔kHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,7 +198,9 @@
       "judgement_span": "2,585〔kHz〕",
       "error_span": "2,585〔kHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,7 +208,9 @@
       "judgement_span": "1,675〔kHz〕",
       "error_span": "1,675〔kHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -210,7 +218,9 @@
       "judgement_span": "1,220〔kHz〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -229,6 +239,39 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q04"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "受信機に混ざる影像周波数",
+      "rows": [
+        [
+          "局部発振",
+          "2,130 − 455 ＝ 1,675 kHz"
+        ],
+        [
+          "影像周波数",
+          "1,675 − 455 ＝ 1,220 kHz"
+        ]
+      ],
+      "caption": "局部発振を挟んで差が同じになる",
+      "pinned_numbers": [
+        [
+          "受信周波数",
+          "2,130 kHz"
+        ],
+        [
+          "中間周波数",
+          "455 kHz"
+        ],
+        [
+          "局部発振",
+          "受信周波数より低い側"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

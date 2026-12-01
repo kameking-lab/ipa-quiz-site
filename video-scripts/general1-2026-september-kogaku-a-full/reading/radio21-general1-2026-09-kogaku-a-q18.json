@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。比例し、周波数差は2と偏移幅と遅れの積を周期で割った値です。",
+      "say": "正解は4番。周波数差は遅れに比例し、偏移幅の2倍に遅れを掛け、周期で割った値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "三角波は半周期の間に周波数偏移幅だけ変化します。傾きは偏移幅の2倍を周期で割った値です。傾きが一定の区間で比べると、周波数差はこの傾きに遅れをかけた値なので、遅れに比例します。",
+      "say": "4番は、周波数差が遅れに比例するという組合せです。送る電波の周波数を三角形の形で変えます。周波数が上がる区間では、半周期の間に偏移幅だけ上がります。1秒当たりの変化は、偏移幅を半周期で割った値です。反射した波は往復分だけ遅れるので、その傾きに遅れを掛けると周波数の差が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三角波の傾きから遅れを求め、電波の往復距離を半分にすると高度が分かります。",
+      "say": "周波数が一定の割合で変わる区間では、往復の遅れが大きいほど、送信と反射の周波数差が大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "A 反比例、B Δf=ΔFT/ΔT",
       "error_span": "A 反比例、B Δf=ΔFT/ΔT",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "A 反比例、B Δf=2ΔFΔT/T",
       "error_span": "A 反比例、B Δf=2ΔFΔT/T",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "A 比例、B Δf=ΔFΔT/T",
       "error_span": "A 比例、B Δf=ΔFΔT/T",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "A 比例、B Δf=2ΔFΔT/T",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "A 比例、B Δf=ΔFΔT/(2T)",
       "error_span": "A 比例、B Δf=ΔFΔT/(2T)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -299,6 +309,32 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q18"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q18-source-p05.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p05.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "三角波の送信と反射で生じる周波数差",
+      "rows": [
+        [
+          "周波数の傾き",
+          "ΔF ÷ (T/2) ＝ 2ΔF/T"
+        ],
+        [
+          "周波数差",
+          "傾き × 遅れΔT"
+        ],
+        [
+          "高度",
+          "電波の速さ × 遅れΔT ÷ 2"
+        ]
+      ],
+      "caption": "同じ傾きの区間で比べる"
     }
   ]
 }

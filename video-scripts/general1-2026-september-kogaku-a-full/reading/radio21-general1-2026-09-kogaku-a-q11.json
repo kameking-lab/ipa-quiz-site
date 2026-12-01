@@ -191,7 +191,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。交流、直流、交流の組合せです。",
+      "say": "正解は1番。バイパスが交流、蓄電池が直流、発電機が交流です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -202,7 +202,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "故障時に使うバイパスは、交流の商用電源を負荷へ直に送ります。短時間停電では蓄電池の直流を交流に変換し、長時間停電では発電機の交流で供給を続けます。",
+      "say": "1番は、交流、直流、交流の順でした。故障したときのバイパスは、商用電源の交流を迂回路でそのまま負荷に送ります。短い停電では、蓄電池から出る直流を、インバータで交流に変えます。停電が長びけば、発電機が作る交流を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "短時間停電を支える蓄電池と、長時間停電を支える発電機では、取り出す電流の種類が異なります。",
+      "say": "蓄電池が出す直流と、商用電源や発電機が出す交流を、経路ごとに確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,9 @@
       "judgement_span": "A 交流、B 直流、C 交流",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -232,7 +234,9 @@
       "judgement_span": "A 交流、B 直流、C 直流",
       "error_span": "A 交流、B 直流、C 直流",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -240,7 +244,9 @@
       "judgement_span": "A 交流、B 交流、C 直流",
       "error_span": "A 交流、B 交流、C 直流",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -248,7 +254,9 @@
       "judgement_span": "A 直流、B 直流、C 交流",
       "error_span": "A 直流、B 直流、C 交流",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -256,7 +264,9 @@
       "judgement_span": "A 直流、B 交流、C 直流",
       "error_span": "A 直流、B 交流、C 直流",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -307,6 +317,32 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q11-source-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "電源を切り替える条件",
+      "rows": [
+        [
+          "バイパス",
+          "商用電源の交流"
+        ],
+        [
+          "短時間の停電",
+          "蓄電池の直流を交流に変換"
+        ],
+        [
+          "長時間の停電",
+          "発電機で交流を供給"
+        ]
+      ],
+      "caption": "電源そのものが出す電流の種類"
     }
   ]
 }

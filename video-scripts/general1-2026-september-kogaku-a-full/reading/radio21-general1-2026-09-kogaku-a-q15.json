@@ -204,7 +204,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。正弦波とスペクトルアナライザです。",
+      "say": "正解は4番。変調に正弦波を用い、スペクトルアナライザで測ります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -215,7 +215,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "所定の単一周波数の正弦波で変調すると、上側波帯の測定成分を一つにできます。上側波帯と残留搬送波は異なる周波数に現れるので、周波数ごとの電力を測るスペクトルアナライザで差を求めます。",
+      "say": "4番は正弦波とスペクトルアナライザでした。1つの周波数の正弦波で変調すると、上側波帯に対応した成分が決まります。残った搬送波とは周波数が違うため、周波数ごとの電力を表示する計器で、2つを分けて測れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "オシロスコープの通常の時間波形表示では、二つの周波数成分の電力を直接分けて読みません。",
+      "say": "オシロスコープは普通、時間に沿った電圧を表示します。その時間波形だけでは、2つの周波数成分の電力を別々に読み出せません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,7 +235,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "搬送波抑圧の程度は、周波数の異なる二つの成分の電力差で確かめます。",
+      "say": "求めるのは周波数の異なる2成分の電力なので、周波数ごとの強さを表示する計器を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -247,7 +247,9 @@
       "judgement_span": "A 三角波、B オシロスコープ",
       "error_span": "A 三角波、B オシロスコープ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -255,15 +257,19 @@
       "judgement_span": "A 三角波、B スペクトルアナライザ",
       "error_span": "A 三角波、B スペクトルアナライザ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A 正弦波、B オシロスコープ",
       "error_span": "A 正弦波、B オシロスコープ",
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "4",
@@ -271,7 +277,9 @@
       "judgement_span": "A 正弦波、B スペクトルアナライザ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -279,7 +287,9 @@
       "judgement_span": "A パルス波、B オシロスコープ",
       "error_span": "A パルス波、B オシロスコープ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -336,5 +346,9 @@
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q15"
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q15-source-p04.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p04.png"
   ]
 }

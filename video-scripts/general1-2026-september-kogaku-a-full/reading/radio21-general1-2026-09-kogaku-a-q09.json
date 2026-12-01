@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。30.0ワットです。",
+      "say": "正解は4番。パルスレーダーの平均電力は、30ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1秒に1200回、各0.5マイクロ秒だけ送信するので、送信時間の割合は0.0006です。尖頭電力の5万ワットにこの割合をかけ、平均電力は30ワットになります。",
+      "say": "4番は30ワットでした。条件は、送信中の尖頭電力が50キロワット、1秒当たり1200回で、1回の幅は0点5マイクロ秒です。送信していない時間を含めて平均を求めます。1秒に送信する時間は、1200かける0点5で600マイクロ秒です。これは1秒の0点0006に当たります。50キロワットを5万ワットに直し、その割合を掛けると30ワットになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "矩形パルスの平均電力は、尖頭電力に送信中の時間割合をかけて求めます。",
+      "say": "送っている間の電力に、1秒のうち実際に送信している時間の割合を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "3.0〔W〕",
       "error_span": "3.0〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,7 +188,9 @@
       "judgement_span": "7.2〔W〕",
       "error_span": "7.2〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,7 +198,9 @@
       "judgement_span": "24.0〔W〕",
       "error_span": "24.0〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,7 +208,9 @@
       "judgement_span": "30.0〔W〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -210,7 +218,9 @@
       "judgement_span": "300.0〔W〕",
       "error_span": "300.0〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -244,6 +254,43 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "パルス1秒当たりの平均電力",
+      "rows": [
+        [
+          "送信時間",
+          "1,200 × 0.5 ＝ 600 µs"
+        ],
+        [
+          "時間の割合",
+          "600 ÷ 1,000,000 ＝ 0.0006"
+        ],
+        [
+          "平均電力",
+          "50,000 × 0.0006 ＝ 30 W"
+        ]
+      ],
+      "caption": "送信していない間も含めて平均",
+      "pinned_numbers": [
+        [
+          "尖頭電力",
+          "50 kW"
+        ],
+        [
+          "繰り返し",
+          "1,200 Hz"
+        ],
+        [
+          "パルス幅",
+          "0.5 µs"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

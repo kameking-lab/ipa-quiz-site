@@ -178,7 +178,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。負荷が開放のとき、0.2アンペア、1.0ワットです。",
+      "say": "正解は5番。負荷が開放されたときに最大となり、0点2アンペア、1ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "負荷を開放すると負荷電流がゼロになり、直列抵抗の電流が全部ダイオードへ流れます。直列抵抗の電圧は15から5を引いた10ボルトです。これを50オームで割ると0.2アンペア。消費電力はダイオードの5ボルトをかけて1ワットです。",
+      "say": "5番は、負荷を開放したときの0点2アンペアと1ワットです。条件は、電源15ボルト、ツェナー電圧5ボルト、抵抗50オームです。負荷が開放されると負荷には電流が流れず、抵抗を流れる電流がすべてダイオードへ行きます。抵抗にかかる電圧は15から5を引いた10ボルトです。10を50で割ると0点2アンペアです。ダイオードにかかる5ボルトを掛け、消費する電力は1ワットになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列の負荷が電流を取らないとき、ツェナーダイオードの消費電力が最大になります。",
+      "say": "負荷がないとき、直列抵抗の電流がすべてツェナーダイオードを流れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -211,7 +211,9 @@
       "judgement_span": "A 短絡、B 0.1、C 1.0",
       "error_span": "A 短絡、B 0.1、C 1.0",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -219,7 +221,9 @@
       "judgement_span": "A 短絡、B 0.2、C 0.5",
       "error_span": "A 短絡、B 0.2、C 0.5",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -227,7 +231,9 @@
       "judgement_span": "A 開放、B 0.1、C 1.0",
       "error_span": "A 開放、B 0.1、C 1.0",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -235,7 +241,9 @@
       "judgement_span": "A 開放、B 0.2、C 0.5",
       "error_span": "A 開放、B 0.2、C 0.5",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -243,7 +251,9 @@
       "judgement_span": "A 開放、B 0.2、C 1.0",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -294,6 +304,47 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q10-source-p03.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ツェナーダイオードの最大電流と電力",
+      "rows": [
+        [
+          "抵抗の電圧",
+          "15 − 5 ＝ 10 V"
+        ],
+        [
+          "最大電流",
+          "10 ÷ 50 ＝ 0.2 A"
+        ],
+        [
+          "ダイオードで消費する電力",
+          "5 × 0.2 ＝ 1 W"
+        ]
+      ],
+      "caption": "負荷開放時は電流がダイオードへ集中",
+      "pinned_numbers": [
+        [
+          "直流入力",
+          "15 V"
+        ],
+        [
+          "ツェナー電圧",
+          "5 V"
+        ],
+        [
+          "直列抵抗",
+          "50 Ω"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

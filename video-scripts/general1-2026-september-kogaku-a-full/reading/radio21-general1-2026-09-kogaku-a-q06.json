@@ -191,7 +191,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーもビーも、4分の7パイです。",
+      "say": "正解は1番。空欄エーとビーには、どちらも4分の7パイが入ります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -202,7 +202,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "乗算後に高周波成分を除くと、出力1はシータのコサインに、出力2はシータのサインに比例します。コサインが正なのは第1と第4象限で、位相は4分のパイと4分の7パイ。サインが負なのは第3と第4象限で、4分の5パイと4分の7パイです。",
+      "say": "1番は、出力1が正になる追加の角度も、出力2が負になる追加の角度も、4分の7パイとしました。条件の位相は45度、135度、225度、315度の4通りです。枝ごとに搬送波を掛け、速く変化する成分を除くと、出力1はコサイン、出力2はサインに比例します。コサインが正なのは45度と315度、サインが負なのは225度と315度です。両方の空欄に入る315度が、4分の7パイに当たります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "搬送波を掛けて低域成分を残すと、位相を二つの直交成分に分けられます。",
+      "say": "2つの出力が表すコサインとサインの符号で、どの位相かを判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,9 @@
       "judgement_span": "A 7π/4、B 7π/4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -232,7 +234,9 @@
       "judgement_span": "A 5π/4、B π/4",
       "error_span": "A 5π/4、B π/4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -240,7 +244,9 @@
       "judgement_span": "A 5π/4、B 3π/4",
       "error_span": "A 5π/4、B 3π/4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -248,7 +254,9 @@
       "judgement_span": "A 3π/4、B π/4",
       "error_span": "A 3π/4、B π/4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -256,7 +264,9 @@
       "judgement_span": "A 3π/4、B 7π/4",
       "error_span": "A 3π/4、B 7π/4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -317,6 +327,36 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q06"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q06-source-p02.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "4つの位相で見る出力の符号",
+      "rows": [
+        [
+          "45度",
+          "正、正"
+        ],
+        [
+          "135度",
+          "負、正"
+        ],
+        [
+          "225度",
+          "負、負"
+        ],
+        [
+          "315度",
+          "正、負"
+        ]
+      ],
+      "caption": "出力1はコサイン、出力2はサインに比例"
     }
   ]
 }

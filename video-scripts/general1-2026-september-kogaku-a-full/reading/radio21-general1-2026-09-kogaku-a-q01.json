@@ -165,7 +165,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。800.0メガヘルツです。",
+      "say": "正解は5番。シンセサイザの出力は、800メガヘルツです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -176,7 +176,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "位相ロック時は、位相比較器に入る二つの周波数が等しくなります。基準側は10メガヘルツを5で割って2メガヘルツ。帰還側は出力を8と50の積、400で割ります。そこで、2メガヘルツに400をかけると、800メガヘルツです。",
+      "say": "5番は800メガヘルツでした。分周器は、入力の周波数を指定の数で割る回路です。条件は基準の発振が10メガヘルツ、基準側の分周比が5、帰還側が8と50です。基準側は10を5で割り、2メガヘルツになります。帰還側は出力の周波数を8と50の積、400で割ります。位相が同期すると、比較器に入る両方の周波数が等しくなります。出力は、2メガヘルツに400を掛けた800メガヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "比較器の両入力が同じ周波数になるように、出力と分周比を結び付けます。",
+      "say": "比較器の両側で周波数がそろう条件を使い、帰還側の分周を逆算します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,7 +198,9 @@
       "judgement_span": "0.5〔MHz〕",
       "error_span": "0.5〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -206,7 +208,9 @@
       "judgement_span": "8.0〔MHz〕",
       "error_span": "8.0〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -214,7 +218,9 @@
       "judgement_span": "12.5〔MHz〕",
       "error_span": "12.5〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -222,7 +228,9 @@
       "judgement_span": "400.0〔MHz〕",
       "error_span": "400.0〔MHz〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -230,7 +238,9 @@
       "judgement_span": "800.0〔MHz〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -261,6 +271,47 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q01"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q01-source-p01.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p01.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "位相同期ループの出力周波数",
+      "rows": [
+        [
+          "基準側",
+          "10 ÷ 5 ＝ 2 MHz"
+        ],
+        [
+          "帰還側の総分周比",
+          "8 × 50 ＝ 400"
+        ],
+        [
+          "出力",
+          "2 × 400 ＝ 800 MHz"
+        ]
+      ],
+      "caption": "位相ロック時は比較器の両入力が同じ周波数",
+      "pinned_numbers": [
+        [
+          "水晶発振器",
+          "10 MHz"
+        ],
+        [
+          "基準側の分周比",
+          "5"
+        ],
+        [
+          "帰還側の分周比",
+          "8、50"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

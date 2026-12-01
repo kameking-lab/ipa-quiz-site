@@ -184,7 +184,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。片側は4分の、5かけるエムの二乗。全平均電力は6.6ワットと7.5ワットです。",
+      "say": "正解は2番。片側の平均電力は5にエムの2乗を掛けて4で割った値で、全体は6点6ワットと7点5ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一つの側帯波の振幅は搬送波の振幅の、エムを2で割った倍です。電力は振幅の二乗に比例するため、片側の電力は5かけるエムの二乗を4で割った値です。両側を合わせて搬送波の5ワットを加えると、エムが0.8なら6.6ワット、1なら7.5ワットです。",
+      "say": "2番は、片側の平均電力と、変調度が0点8と1の場合の全電力の組合せでした。条件は搬送波が5ワットです。変調度をエムとすると、片側の波の振幅は元のエムの半分です。電力は振幅の2乗に比例するので、片側は5に、エムの2乗を4で割った値を掛けます。0点8なら片側が0点8ワットで、両側と搬送波を足すと6点6です。エムが1なら片側が1点25ワットなので、全体は7点5です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全平均電力には、搬送波と二つの側帯波を合わせて数えます。",
+      "say": "振幅から電力に直すときは比を2乗し、両側の波と元の搬送波を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,9 @@
       "judgement_span": "A 5m²/4、B 5.8、C 6.25",
       "error_span": "A 5m²/4、B 5.8、C 6.25",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -225,7 +227,9 @@
       "judgement_span": "A 5m²/4、B 6.6、C 7.5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -233,7 +237,9 @@
       "judgement_span": "A 5m²/2、B 5.8、C 6.25",
       "error_span": "A 5m²/2、B 5.8、C 6.25",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -241,7 +247,9 @@
       "judgement_span": "A 5m²/2、B 5.8、C 7.5",
       "error_span": "A 5m²/2、B 5.8、C 7.5",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -249,7 +257,9 @@
       "judgement_span": "A 5m²/2、B 6.6、C 7.5",
       "error_span": "A 5m²/2、B 6.6、C 7.5",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -323,6 +333,39 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "振幅変調波全体の平均電力",
+      "rows": [
+        [
+          "片側の電力",
+          "5 × (m/2)² W"
+        ],
+        [
+          "m＝0.8の場合",
+          "5 ＋ 2 × 0.8 ＝ 6.6 W"
+        ],
+        [
+          "m＝1の場合",
+          "5 ＋ 2 × 1.25 ＝ 7.5 W"
+        ]
+      ],
+      "caption": "元の搬送波の電力も足す",
+      "pinned_numbers": [
+        [
+          "搬送波",
+          "5 W"
+        ],
+        [
+          "単一正弦波の変調度",
+          "0.8、1"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

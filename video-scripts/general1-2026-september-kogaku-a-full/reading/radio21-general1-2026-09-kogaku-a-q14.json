@@ -191,7 +191,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。一次の低域フィルタ、0.1とシーとアールの積、その次は2パイとシーとアールの積の逆数です。",
+      "say": "正解は4番。一次の低域フィルタ、0点1かけるシーアール、2パイかけるシーアールの逆数です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -202,7 +202,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "周波数が高いほど出力が小さくなるので、等価回路は低域フィルタです。振幅比0.1のとき、指数部分の値は0.9です。0.9分の1の自然対数0.1に時定数シーアールをかけると、10パーセントに達する時間になります。遮断周波数は角周波数の換算が必要なので、時定数と2パイの積の逆数です。",
+      "say": "4番は、低域フィルタと、応答が10パーセントに達する時刻、遮断周波数の組合せでした。高い周波数ほど減衰する条件なので、低域フィルタを選びます。式に振幅比0点1を入れると、指数の項は1から0点1を引いた0点9です。自然対数を使うと、問題で与えた0点1が時定数シーアールに掛かります。遮断周波数は、1を2パイと時定数の積で割ります。90パーセントまでの時刻から10パーセントまでの時刻を引けば、立ち上がり時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一次回路では、時定数が大きいほど応答は遅く、遮断周波数は低くなります。",
+      "say": "立ち上がり時間は、最終値の10パーセントと90パーセントに到達する時刻の差です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,9 @@
       "judgement_span": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)",
       "error_span": "A 高域フィルタ(HPF)、B 0.01CR、C 1/(2πCR)",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -232,7 +234,9 @@
       "judgement_span": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR",
       "error_span": "A 高域フィルタ(HPF)、B 0.1CR、C 2πCR",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -240,7 +244,9 @@
       "judgement_span": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR",
       "error_span": "A 低域フィルタ(LPF)、B 0.01CR、C 2πCR",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -248,7 +254,9 @@
       "judgement_span": "A 低域フィルタ(LPF)、B 0.1CR、C 1/(2πCR)",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -256,7 +264,9 @@
       "judgement_span": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR",
       "error_span": "A 低域フィルタ(LPF)、B 0.1CR、C 2πCR",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -312,6 +322,47 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general1/2026/radio21-general1-2026-09-kogaku-a-q14-source-p04.png",
+    "https://www.kakomon-ai.jp/questions/general1/2026/2026-09-kogaku-a-official-p04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "一次低域フィルタの立ち上がり",
+      "rows": [
+        [
+          "10％に達する時刻",
+          "0.1 CR"
+        ],
+        [
+          "90％に達する時刻",
+          "2.3 CR"
+        ],
+        [
+          "立ち上がり時間",
+          "2.3 CR − 0.1 CR ＝ 2.2 CR"
+        ],
+        [
+          "遮断周波数",
+          "1/(2πCR) Hz"
+        ]
+      ],
+      "caption": "時間と遮断周波数は時定数CRで決まる",
+      "pinned_numbers": [
+        [
+          "応答の範囲",
+          "10％から90％"
+        ],
+        [
+          "問題で与えた自然対数",
+          "0.1、2.3"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

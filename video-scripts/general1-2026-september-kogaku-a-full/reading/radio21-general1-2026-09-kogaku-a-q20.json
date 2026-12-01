@@ -171,7 +171,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。電圧値、1個、1024です。",
+      "say": "正解は2番。電圧値を1個の代表値で表し、10ビットでは最大1024段階です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "標本化で取り出した各時点の電圧値を、入った区間に対応する一つの代表値へ置き換えます。10ビットには各桁に二通りあるので、2の10乗で1024通りの値を表せます。",
+      "say": "2番は、電圧値を区間ごとに1個の値で表し、最大1024段階という組合せでした。標本化では、時間を区切って、それぞれの時点で電圧を測ります。次に量子化では、測った値が入る区間を選び、区間の代表値に置き換えます。条件は2進の10ビットです。1桁ごとに0と1があるので、2を10回掛けた1024通りを区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標本化は時間を区切り、量子化は振幅の範囲を区切ります。",
+      "say": "標本化で時間を区切り、量子化で電圧の高さを段階に置き換えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -204,7 +204,9 @@
       "judgement_span": "A 電圧値、B 1個、C 256",
       "error_span": "A 電圧値、B 1個、C 256",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -212,7 +214,9 @@
       "judgement_span": "A 電圧値、B 1個、C 1,024",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -220,7 +224,9 @@
       "judgement_span": "A 電圧値、B 複数個、C 256",
       "error_span": "A 電圧値、B 複数個、C 256",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -228,7 +234,9 @@
       "judgement_span": "A パルス幅、B 1個、C 256",
       "error_span": "A パルス幅、B 1個、C 256",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "5",
@@ -236,7 +244,9 @@
       "judgement_span": "A パルス幅、B 複数個、C 1,024",
       "error_span": "A パルス幅、B 複数個、C 1,024",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -285,6 +295,39 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general1/two-sittings.json#radio21-general1-2026-09-kogaku-a-q20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "10ビットで表せる量子化の段階",
+      "rows": [
+        [
+          "標本化",
+          "一定時間ごとに電圧を取り出す"
+        ],
+        [
+          "量子化",
+          "区間に対応する代表値へ置き換える"
+        ],
+        [
+          "最大ステップ数",
+          "2¹⁰ ＝ 1,024段階"
+        ]
+      ],
+      "caption": "2進数は1桁に0と1の2通り",
+      "pinned_numbers": [
+        [
+          "符号の長さ",
+          "10 bit"
+        ],
+        [
+          "1桁の値",
+          "2通り"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
