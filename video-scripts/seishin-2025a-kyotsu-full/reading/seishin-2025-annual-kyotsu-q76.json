@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。目標を達成するために変化を必要とする人々です。",
+      "say": "正解は5番。目標を実現するために、働きかけて変わってもらう必要がある相手のことです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ピンカスとミナハンは、チェンジ、エージェント、クライエント、ターゲット、アクションの4つのシステムを示した。",
+      "say": "「目標を達成するために変化を必要とする人々」です。ターゲットは、働きかけの対象という意味です。たとえば本人が住まいを借りられるように、家主の対応の変化が必要なら、その家主が対象になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。変化をもたらすために働く人や機関は、ソーシャルワーカーとその所属機関を指すチェンジ、エージェント、システムにあたる。",
+      "say": "1番の変化をもたらすために働く人や機関は、チェンジ・エージェント・システムです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。支援や利益を受ける人々は、クライエント、システムにあたる。ターゲットとは区別される。",
+      "say": "2番の支援や利益を受ける人は、クライエント・システムです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。目標達成に向けて協働する人々は、アクション、システムにあたる。",
+      "say": "3番の目標に向けて協力して働く人は、アクション・システムです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ターゲット、システムは、機能不全の有無で定義されるものではない。目標達成のために変化が必要かどうかで定義され、クライエント自身が該当することもある。",
+      "say": "4番は機能がうまく働かない制度や人に限っています。対象を選ぶ基準は、目標を実現するために変化が必要かどうかです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ターゲット、システムは、目標を達成するために変化させる必要のある人々や組織です。",
+      "say": "誰が働きかけるか、誰が支援を受けるか、誰の変化が必要かを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,15 +191,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "変化をもたらすために働く人や機関",
-      "error_span": "変化をもたらすために働く人や機関",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ソーシャルワークの支援や利益を享受する人々",
-      "error_span": "ソーシャルワークの支援や利益を享受する人々",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "目標達成に向けて協働する人々",
-      "error_span": "目標達成に向けて協働する人々",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -215,8 +215,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "機能不全状態にある社会制度や人々",
-      "error_span": "機能不全状態にある社会制度や人々",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "目標を達成するために変化を必要とする人々",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -238,6 +238,32 @@
       "literal": "Minahan, A.",
       "meaning": "式・略語の読み",
       "reading": "ミナハン、エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "ピンカスとミナハンの4つのシステム",
+      "caption": "支援する人、受ける人、変わる対象、協力者",
+      "rows": [
+        [
+          "チェンジ・エージェント",
+          "変化をもたらす人や機関"
+        ],
+        [
+          "クライエント",
+          "支援や利益を受ける人"
+        ],
+        [
+          "ターゲット",
+          "目標達成に変化が必要な人や機関"
+        ],
+        [
+          "アクション",
+          "目標に向け協力して働く人"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

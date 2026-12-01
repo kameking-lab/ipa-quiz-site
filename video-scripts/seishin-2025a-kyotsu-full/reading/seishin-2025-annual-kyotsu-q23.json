@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。サービスを受けた人々の生活の質、キューオーエル、の向上です。",
+      "say": "正解は4番。サービスを受けた人の暮らしの質が良くなることが、成果です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ロッシらのプログラム評価は、ニーズ評価、プログラム理論、セオリー、評価、プロセス評価、アウトカム、インパクト、評価、効率性評価の5段階で構成される。",
+      "say": "利用した人の生活の質が向上することです。アウトカムとは、サービスを行った結果として、相手に生まれた変化です。生活の質が良くなることは、支援が相手にどんな結果をもたらしたかを表します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。利用者数は、サービスがどれだけ提供されたかを示すアウトプットの指標です。サービスの提供状況を監視するプロセス評価で扱う情報であり、対象者の状態変化であるアウトカムではない。",
+      "say": "1番の利用者数は、サービスがどのくらい届いたかを示す実績です。受けた人の生活の変化は示しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。費用対効果は、得られた成果と投入した費用との関係を分析する効率性評価の指標です。成果そのものではなく、成果を前提とした上位の評価段階にあたる。",
+      "say": "2番の費用対効果は、費用に対して成果をどれだけ得たかを見る効率性の評価です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。実施計画と実際に行われた内容の適合性、実施の忠実度、を確かめるのはプロセス評価です。プログラムが計画どおり運営されたかを問うもので、成果の測定ではない。",
+      "say": "3番は計画どおりに実施できたかを見ます。これは実施過程の評価です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。予算額は、プログラムに投入される資源、インプット、です。成果ではなく、効率性評価などで費用側の情報として用いられる。",
+      "say": "5番の予算額は、いくら用意したかという投入の情報です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アウトカムとは、サービスによって対象者の状態や生活に生じた変化を指す。",
+      "say": "何人に届けたかを数えるだけでなく、受けた人の暮らしがどう変わったかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,24 +191,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "サービスの利用者数",
-      "error_span": "サービスの利用者数",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "サービスの費用対効果",
-      "error_span": "サービスの費用対効果",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "サービスの実施計画と実施された内容との適合性",
-      "error_span": "サービスの実施計画と実施された内容との適合性",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -216,15 +216,15 @@
       "verdict": "correct",
       "judgement_span": "サービスを受けた人々の生活の質（ＱＯＬ）の向上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "サービスの予算額",
-      "error_span": "サービスの予算額",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -268,6 +268,32 @@
       "literal": "QOL",
       "meaning": "英字・式・略語の読み",
       "reading": "キューオーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "サービスの規模と成果の違い",
+      "caption": "成果は利用者に起きた変化",
+      "rows": [
+        [
+          "準備",
+          "予算額"
+        ],
+        [
+          "実施状況",
+          "計画に沿って行ったか"
+        ],
+        [
+          "実績",
+          "利用者数"
+        ],
+        [
+          "成果",
+          "利用者の生活の質が向上したか"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

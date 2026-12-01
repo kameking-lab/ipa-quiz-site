@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーさんの介護保険料は、健康保険の保険料と一体的に徴収されているです。",
+      "say": "正解は3番。50歳で会社員のビーさんは、健康保険料と一緒に介護保険料を納めます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "事例の家族について、年齢と就労状況から年金、医療、介護の被保険者区分を判断する設問。ビーさん、50歳の会社員、は介護保険の第2号被保険者であり、介護保険料は健康保険料と一体的に徴収される。",
+      "say": "「ビーさんの介護保険料は、健康保険料と一体で徴収される」です。50歳で会社勤めをしているので、40歳から64歳で医療保険に入る第2号被保険者です。勤め先の医療保険を通して介護保険料も払います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。学生納付特例制度の所得審査は、学生本人の前年所得だけで行われ、親などの世帯主の所得は問われない。エーさんが利用できるかどうかにビーさんの年収は関係しない。",
+      "say": "1番は父親の年収で学生納付特例が決まるとします。この制度では学生本人の所得を見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。厚生年金保険の被保険者であるビーさんは、国民年金の第2号被保険者です。納めるのは厚生年金保険料だけで、基礎年金の分は制度間の拠出金で賄われる。国民年金保険料を別に納める必要はない。",
+      "say": "2番は厚生年金に加えて別に国民年金の保険料も納めるとします。会社員は厚生年金を通じて基礎年金にも加入します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。シーさんは52歳で介護保険の第2号被保険者です。ビーさんの健康保険の被扶養者である場合、介護保険料は健康保険の保険者が被保険者全体の保険料で納付金として負担するため、シーさん個人が納める必要はない。",
+      "say": "4番は52歳で扶養されるシーさんが自分で介護保険料を払うとします。この例では夫の医療保険の扶養に入っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。シーさんは無職でビーさんに生計を維持され、申告書を提出していることから、ビーさんの健康保険の被扶養者と考えられる。したがって国民健康保険には加入せず、保険料、税、も納めない。",
+      "say": "5番の国民健康保険料は、夫の勤務先の健康保険で扶養される人に別に課されません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この点が正答です。",
+      "say": "40歳から64歳までの会社員は、介護保険の第2号被保険者として健康保険料と一緒に納めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。",
       "error_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
       "error_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "correct",
       "judgement_span": "Ｂさんの介護保険料は，健康保険の保険料と一体的に徴収されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｃさんは，自ら介護保険料を納付する必要がある。",
       "error_span": "Ｃさんは，自ら介護保険料を納付する必要がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。",
       "error_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],

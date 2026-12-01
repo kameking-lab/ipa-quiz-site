@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。過程叙述体です。",
+      "say": "正解は3番。連絡から面接までを、発言や応答とともに順に書いています。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "事例の記録は、連絡から来室、シーさんの発言、ディーの応答までを時間の流れに沿って詳しく書いている。",
+      "say": "過程叙述体です。叙述は、起きたことを文章で説明することです。この記録では、看護師から連絡が来たあと、本人が来室し、本人の発言と職員の応答を時間順に詳しく書いています。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。インターライ方式は、高齢者などのアセスメントに使う標準化された評価方式です。面接の経過を叙述する記録形式ではない。",
+      "say": "1番のインターライ方式は、高齢者などの生活や健康を決まった項目で評価する方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エスオーエーピーは、主観的情報、客観的情報、アセスメント、計画に分けて書く、問題志向型の記録です。事例の記録はこの4区分になっていない。",
+      "say": "2番のソープ形式は、本人の訴え、客観的な情報、評価、計画の4つに分けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ディーエーピーは、データ、アセスメント、計画の3項目で構成する記録形式です。事例のように経過を順に叙述するものではない。",
+      "say": "4番のダップ形式は、情報、評価、計画の3つに分けます。この記録は起きた順に書かれています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。要約体は、援助の要点を整理して簡潔にまとめる形式です。事例は発言や経過を詳細に書いているので、要約体にはあたらない。",
+      "say": "5番の要約体は、面接などの要点を短くまとめます。設問の記録は発言や身ぶりまで残しています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この形式は過程叙述体にあたる。",
+      "say": "出来事を時間順にたどり、その場で何を話し、どう応じたかを残すのが過程叙述体です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "インターライ方式",
-      "error_span": "インターライ方式",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＳＯＡＰ",
-      "error_span": "ＳＯＡＰ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "過程叙述体",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＤＡＰ",
-      "error_span": "ＤＡＰ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "要約体",
-      "error_span": "要約体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -258,6 +258,28 @@
       "literal": "DAP",
       "meaning": "英字・式・略語の読み",
       "reading": "ディーエーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "支援の記録の作り方",
+      "caption": "時間順か、項目ごとかを確認",
+      "rows": [
+        [
+          "過程叙述体",
+          "経過を発言や反応と一緒に時間順に記録"
+        ],
+        [
+          "SOAPとDAP",
+          "情報、評価、計画などの項目別に記録"
+        ],
+        [
+          "要約体",
+          "要点を短く整理して記録"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -137,7 +137,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "正解は2番と5番です。2番。ビービーエス会は、青年のボランティア団体である。5番。地域生活定着支援センターは、地域生活定着促進事業に基づき、すべての都道府県に設置されている。",
+      "say": "正解は2番と5番。ビービーエス会は青年のボランティア団体です。地域生活定着支援センターはすべての都道府県にあります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "ビービーエス会は青年ボランティア団体であり、地域生活定着支援センターは全都道府県に設置されているので、この2つが適切です。",
+      "say": "2番の「ビービーエス会は青年ボランティア団体」と、5番の「地域生活定着支援センターは全都道府県に設置」です。前者は地域で少年などを支え、後者は刑事施設などを出る人を福祉につなぎます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。保護司は、法務大臣から委嘱される非常勤の国家公務員である、保護司法。給与は支給されず、実費弁償のみである。",
+      "say": "1番は保護司を地方公務員とします。保護司は非常勤の国家公務員として委嘱される民間の協力者です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。更生保護女性会は、女性のボランティア団体です。ただし対象は性別を問わず、犯罪をした人や非行少年の立ち直り支援と犯罪予防活動を行う。",
+      "say": "3番は更生保護女性会が男性や男子少年を対象にしないとします。活動の相手を女性だけに限りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。協力雇用主は、犯罪歴などを理由に雇用が難しい人を雇用する意思をもって登録する事業主です。登録の時点で実際に雇用している必要はない。",
+      "say": "4番はすでに対象者を雇っていないと協力雇用主になれないとします。今後の雇用に協力する事業主も登録できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[2]",
         "choices[5]"
       ],
-      "say": "更生保護活動の担い手は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "更生を支える活動では、地域のボランティア団体と、福祉につなぐ窓口の役割を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,8 +198,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "保護司は，非常勤の地方公務員である。",
-      "error_span": "保護司は，非常勤の地方公務員である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,23 +207,23 @@
       "verdict": "correct",
       "judgement_span": "ＢＢＳ会は，青年のボランティア団体である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "更生保護女性会の活動は，犯罪をした男性や非行のある男子少年は対象としない。",
-      "error_span": "更生保護女性会の活動は，犯罪をした男性や非行のある男子少年は対象としない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "協力雇用主になるには，現に保護観察対象者を雇用していなければならない。",
-      "error_span": "協力雇用主になるには，現に保護観察対象者を雇用していなければならない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "地域生活定着支援センターは，地域生活定着促進事業に基づき，すべての都道府県に設置されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -265,6 +265,28 @@
       "literal": "Movement",
       "meaning": "英字・式・略語の読み",
       "reading": "エムオーブイイーエムイーエヌティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "地域で更生を支える団体や人",
+      "caption": "支援の内容と身分を区別",
+      "rows": [
+        [
+          "BBS会",
+          "青年のボランティア団体"
+        ],
+        [
+          "地域生活定着支援センター",
+          "全都道府県に設置。福祉へつなぐ"
+        ],
+        [
+          "保護司",
+          "非常勤の国家公務員として委嘱"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

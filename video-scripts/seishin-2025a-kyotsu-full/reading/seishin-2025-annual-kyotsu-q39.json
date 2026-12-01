@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。市町村による要介護認定です。",
+      "say": "正解は5番。市町村が要介護認定をすると、介護保険サービスを使うときの区分が決まります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "行政行為とは、行政庁が法律に基づいて一方的に国民の権利義務を具体的に決める行為、処分、です。要介護認定はこれに当たる。",
+      "say": "市町村による要介護認定です。行政行為は、行政が法令に基づき、相手の権利や義務などを具体的に決める行為です。要介護認定によって、介護保険でサービスを受ける際の区分が決まります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。介護保険制度に関する教示は、情報提供にあたる事実行為です。住民の権利義務を直接形成したり確定したりする法的効果がないため、行政行為には当たらない。",
+      "say": "1番の制度の教示は、職員が仕組みや手続を説明することです。説明で本人の権利は変わりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。介護予防ケアプランの作成は、サービス利用に向けて計画を立てる事実行為です。行政直営のセンター職員が作成しても、利用者の権利義務を一方的に決めるものではないため、行政行為ではない。",
+      "say": "2番の介護予防ケアプランは、利用する支援を調整する計画です。それ自体で法律上の権利を決める処分ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。介護保険法に基づく事業者への改善勧告は、法的拘束力のない行政指導です。従わない場合に公表や改善命令へ進むことはあるが、勧告そのものは行政行為ではない。",
+      "say": "3番の改善勧告は、事業者に改善を求める行政指導です。勧告と、法的に従わせる命令を区別します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。介護保険審査会への審査請求は、処分に不服のある被保険者などの私人が行う不服申立てである。行政庁の行為ではないため、行政行為に当たらない。",
+      "say": "4番の審査請求は、処分に不服がある人が、見直しを求める手続です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "教示、計画作成といった事実行為、行政指導、私人が行う不服申立てとの区別が判断の基準となる。",
+      "say": "行政行為を見分けるには、説明や助言にとどまるか、法律上の扱いを決めるかを比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,32 +191,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "行政直営の地域包括支援センター職員による介護保険制度に関する教示",
-      "error_span": "行政直営の地域包括支援センター職員による介護保険制度に関する教示",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "行政直営の地域包括支援センター職員による介護予防ケアプランの作成",
-      "error_span": "行政直営の地域包括支援センター職員による介護予防ケアプランの作成",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "指定介護サービス事業者に対する改善勧告",
-      "error_span": "指定介護サービス事業者に対する改善勧告",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "介護保険審査会への審査請求",
-      "error_span": "介護保険審査会への審査請求",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -224,8 +224,34 @@
       "verdict": "correct",
       "judgement_span": "市町村による要介護認定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "介護保険での行政行為",
+      "caption": "行政が法的な扱いを決めるかを見る",
+      "rows": [
+        [
+          "要介護認定",
+          "市町村が区分を決定する"
+        ],
+        [
+          "教示・ケアプラン",
+          "説明や支援の計画"
+        ],
+        [
+          "改善勧告",
+          "改善を求める行政指導"
+        ],
+        [
+          "審査請求",
+          "本人などが見直しを求める"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

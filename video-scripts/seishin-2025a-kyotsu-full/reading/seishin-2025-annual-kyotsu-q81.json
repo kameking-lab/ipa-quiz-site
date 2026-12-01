@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。順序尺度です。",
+      "say": "正解は3番。朝食の頻度に多い、少ないの順はありますが、差は決まっていません。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "週に3回以上割る週に1から2回程度割る月に1から2回程度、は頻度の大小という順序を持つが、カテゴリー間の間隔は等しくない。",
+      "say": "順序尺度です。週3回以上、週1回から2回程度、月1回から2回程度と、食べる頻度の順が分かります。どの区分にも幅があるので、区分どうしの差は同じ大きさといえません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エスディー法、セマンティック、ディファレンシャル法、は、明るい、暗い、のような対になる形容詞の間で対象のイメージを評定させる手法です。頻度を尋ねる選択肢には当たらない。",
+      "say": "1番のエスディー法は、「明るい」と「暗い」など反対の言葉を両端に置いて、印象を答える方法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。比例尺度は絶対的な原点0番があり、比率の計算に意味がある尺度、年齢、収入など、です。本問の選択肢はカテゴリー区分であり、数値として比率を扱えない。",
+      "say": "2番の比例尺度では、ゼロが基準になり、何倍かも計算できます。この例は頻度を範囲でまとめた選択肢です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。複数回答法は、該当する選択肢をいくつでも選べる形式です。朝食の頻度は一人につき一つの回答になるので、単一回答で集計する設問となる。",
+      "say": "4番の複数回答法は、当てはまるものを複数選びます。この例では、自分の頻度に当てはまる区分を一つ選びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。リッカート法は、そう思うからそう思わない、などの段階で態度への賛否の程度を尋ね、合計得点で態度を測る尺度構成法です。行動の頻度区分とは異なる。",
+      "say": "5番のリッカート法は、賛成や反対の程度を段階で答え、考え方などを測る方法です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "したがって順序尺度3番が正答です。",
+      "say": "多い順に並べられても、区分の差や何倍かが分からない場合は順序尺度です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ＳＤ法",
-      "error_span": "ＳＤ法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "比例尺度",
-      "error_span": "比例尺度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "順序尺度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "複数回答法",
-      "error_span": "複数回答法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "リッカート法",
-      "error_span": "リッカート法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -263,6 +263,28 @@
       "literal": "(0)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "0番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "朝食の頻度は順序尺度",
+      "caption": "多いか少ないかは分かるが、差は一定でない",
+      "rows": [
+        [
+          "多い方",
+          "週3回以上"
+        ],
+        [
+          "中間",
+          "週1〜2回程度"
+        ],
+        [
+          "少ない方",
+          "月1〜2回程度"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。厚生年金保険において、離婚時の年金分割制度を導入したです。",
+      "say": "正解は3番。2000年以降の改正で、離婚時に厚生年金の記録を分ける制度が入りました。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "離婚時の年金分割は2004年の年金制度改正で導入され、2007年に合意分割、2008年に3号分割が始まった。",
+      "say": "「離婚時の年金分割制度を導入した」です。離婚のときに、婚姻中の厚生年金の計算に使う給与などの記録を分ける制度です。2004年の改正で導入し、そのあと合意による分割や第3号の分割が始まりました。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。20歳以上の学生が国民年金に強制加入となったのは1991年、平成3年、4月であり、2000年より前の改正です。",
+      "say": "1番の20歳以上の学生の強制加入は1991年に始まりました。2000年には学生納付特例が設けられました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。障害基礎年金は、1985年の年金制度改正で基礎年金制度が導入された際に、1986年4月から設けられた。2000年以降の改正ではない。",
+      "say": "2番の障害基礎年金は、1980年代の基礎年金を導入する改正で設けられました。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。年金額の物価スライド制は、1973年、昭和48年、の改正で導入された。2004年改正で導入されたマクロ経済スライドとは別の仕組みである。",
+      "say": "4番の物価スライドは、物価の変化に合わせ年金額を見直す仕組みで、1973年に導入されています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。第3号被保険者制度は、1985年改正による基礎年金の導入に伴い、1986年4月に設けられた。2000年以降の改正ではない。",
+      "say": "5番の第3号被保険者は、会社員などに扶養される配偶者の区分です。1980年代の基礎年金の改正で設けられました。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -185,7 +185,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "2000年以降の改正に当たるのはこれだけである。",
+      "say": "年金分割は、婚姻中の厚生年金の記録を離婚時に分け、その後の年金額に反映する制度です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "20歳以上の学生を国民年金の強制加入とした。",
       "error_span": "20歳以上の学生を国民年金の強制加入とした。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "国民年金に障害基礎年金制度が創設された。",
       "error_span": "国民年金に障害基礎年金制度が創設された。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "correct",
       "judgement_span": "厚生年金保険において，離婚時の年金分割制度を導入した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "年金額の改定の仕組みとして，物価スライド制を導入した。",
       "error_span": "年金額の改定の仕組みとして，物価スライド制を導入した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -228,8 +228,30 @@
       "verdict": "incorrect",
       "judgement_span": "国民年金に第3号被保険者を設けた。",
       "error_span": "国民年金に第3号被保険者を設けた。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "公的年金の主な制度改正",
+      "caption": "2000年以降に入ったのは離婚時の年金分割",
+      "rows": [
+        [
+          "1980年代",
+          "障害基礎年金・第3号被保険者"
+        ],
+        [
+          "1991年",
+          "20歳以上の学生の強制加入"
+        ],
+        [
+          "2004年の改正",
+          "離婚時の年金分割"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

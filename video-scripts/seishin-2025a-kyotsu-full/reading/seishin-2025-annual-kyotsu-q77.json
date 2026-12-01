@@ -137,7 +137,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "正解は3番と5番です。3番。個人と環境が相互に影響し合うことで、バランスのとれた支援関係を築く継続的なプロセスである。5番。個人はニーズに合わせるために環境を変え、自らもその変化に適合させる。",
+      "say": "正解は3番と5番。人と環境は互いに影響します。環境を変えるとともに、その変化に本人も合わせていきます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "ライフモデルの、適応、は、人と環境が相互に影響し合う、動的で継続的な交互作用のプロセスです。",
+      "say": "3番の「人と環境が影響し合う継続的な過程」と、5番の「環境を変え、自分もその変化に合わせる」です。適応は一度で決まるものではありません。双方が影響し合いながら、より生活しやすい形を探す過程です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。環境を変えて個人に合わせるという、一方向の説明にとどまる。ライフモデルは、人と環境の双方が変化し合う相互作用として適応を捉える。",
+      "say": "1番は環境を変えて本人の必要に合わせることだけを挙げます。本人もその変化に合わせるという面が抜けています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。能力と環境条件が拮抗して均衡を保つという説明は、静的な均衡状態を示すものである。適応を継続的なプロセスとみる考え方と合わない。",
+      "say": "2番は力がつり合う状態を説明します。適応では、関係がどう変わっていくかに注目します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。個人の能力発揮だけで適応が確保されるという説明は、個人側に偏っている。環境との交互作用という視点が欠けている。",
+      "say": "4番は本人が力を発揮すれば適応できるとします。環境も本人に合わせて変わることが大切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "人は環境を変えるとともに、自らもその変化に適合させていく。",
+      "say": "ライフモデルの適応は、人が環境に働きかけ、環境が変わると人の暮らし方も変わることです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "環境を変えることにより，個人の特性やニーズに合致する。",
       "error_span": "環境を変えることにより，個人の特性やニーズに合致する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "個人の能力と環境条件が拮抗｛きっこう｝することによって，均衡が保たれる。",
       "error_span": "個人の能力と環境条件が拮抗｛きっこう｝することによって，均衡が保たれる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "correct",
       "judgement_span": "個人と環境が相互に影響し合うことで，バランスのとれた支援関係を築く継続的なプロセスである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "人々と環境との関係の中で，個人が能力を発揮することによって適応が確保される。",
       "error_span": "人々と環境との関係の中で，個人が能力を発揮することによって適応が確保される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "個人はニーズに合わせるために環境を変え，自らもその変化に適合させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -250,6 +250,28 @@
       "literal": "Gitterman, A.",
       "meaning": "式・略語の読み",
       "reading": "ギッターマン、エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ライフモデルで考える適応",
+      "caption": "人と環境の変化は一方向ではない",
+      "rows": [
+        [
+          "人から環境へ",
+          "必要に合わせて周囲に働きかける"
+        ],
+        [
+          "環境から人へ",
+          "周囲の変化に応じて本人も行動を変える"
+        ],
+        [
+          "適応",
+          "両方の影響が続く過程"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

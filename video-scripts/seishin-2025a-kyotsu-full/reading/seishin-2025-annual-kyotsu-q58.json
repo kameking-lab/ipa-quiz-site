@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。罰金の金額は、1万円以上とされる、という記述です。",
+      "say": "正解は4番。罰金は原則として1万円以上です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2025年6月施行の改正刑法、懲役、禁錮を拘禁刑に一本化、を前提に、刑罰の種類、期間、金額を条文どおりに判断する。",
+      "say": "「罰金の金額は1万円以上」です。罰金は、犯罪に対する刑として金銭を納めるものです。原則の下限は1万円です。刑を軽くする場合は、例外として1万円未満になることもあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。付加刑は没収のみである、刑法9条。罰金と科料は主刑であり、付加刑ではない。",
+      "say": "1番は罰金、科料、没収を付加刑とします。刑に付け加えられる付加刑は没収で、罰金と科料は主刑です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。有期拘禁刑の期間は1月以上20年以下である、刑法12条。下限は1年ではない。",
+      "say": "2番は有期拘禁刑を1年以上とします。原則として1か月以上、20年以下です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。改正刑法では、拘禁刑は刑事施設に拘置し、改善更生を図るために必要な作業を行わせたり、必要な指導を行ったりすることが、できる、とされる。作業は一律の義務ではない。",
+      "say": "3番は拘禁刑で所定の作業を行わせるとします。必要な作業や指導を行うことができる仕組みです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。罰金を完納できない者は労役場に留置される、刑法18条。協力雇用主の下で働く義務を負わせる制度はない。",
+      "say": "5番は罰金を納められない人に、協力雇用主のもとで働く義務が生じるとします。刑法が定めるのは労役場への留置です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -187,7 +187,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "罰金は1万円以上とする規定、刑法15条、が正しい。",
+      "say": "金額と期間は、刑の名前ごとに分けます。罰金の下限は原則1万円です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,25 +196,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "付加刑として罰金，科料及び没収の3種が定められている。",
-      "error_span": "付加刑として罰金，科料及び没収の3種が定められている。",
+      "judgement_span": "罰金，科料及び没収",
+      "error_span": "罰金，科料及び没収",
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "有期拘禁刑は，1年以上20年以下の期間と定められている。",
-      "error_span": "有期拘禁刑は，1年以上20年以下の期間と定められている。",
+      "judgement_span": "1年以上20年以下",
+      "error_span": "1年以上20年以下",
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "拘禁刑は，刑事施設に拘置して所定の作業を行わせると定められている。",
-      "error_span": "拘禁刑は，刑事施設に拘置して所定の作業を行わせると定められている。",
-      "reason_mode": "detailed",
+      "judgement_span": "所定の作業を行わせる",
+      "error_span": "所定の作業を行わせる",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "correct",
       "judgement_span": "罰金の金額は，1万円以上とされる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -230,8 +230,30 @@
       "verdict": "incorrect",
       "judgement_span": "罰金を完納することができない者は，所定の期間，協力雇用主の下での労働を義務づけられる。",
       "error_span": "罰金を完納することができない者は，所定の期間，協力雇用主の下での労働を義務づけられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "刑罰の種類と基本の範囲",
+      "caption": "罰金の額と、拘禁刑の期間を分ける",
+      "rows": [
+        [
+          "罰金",
+          "原則1万円以上"
+        ],
+        [
+          "有期拘禁刑",
+          "原則1か月以上、20年以下"
+        ],
+        [
+          "付加刑",
+          "没収"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

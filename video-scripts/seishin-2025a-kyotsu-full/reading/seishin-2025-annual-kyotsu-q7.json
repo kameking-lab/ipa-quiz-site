@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。般化です。",
+      "say": "正解は3番。バスから電車などにも恐怖が広がることを般化といいます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "学習理論の用語を事例に当てはめる設問。",
+      "say": "般化です。バスで経験した恐怖のあと、バス以外の乗り物にも同じ恐怖が現れました。このように、特定の刺激への反応が、似た刺激にも起こることを般化といいます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。強化は、行動の後に報酬などが伴うことでその行動の生起頻度が高まる過程を指す。恐怖反応が他の乗り物に広がった現象を説明する概念ではない。",
+      "say": "1番の強化は、行動の後に起きたことによって、同じ行動が増えることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。消去は、条件刺激のみを繰り返し提示したり強化をやめたりすることで条件反応が弱まり消えていく過程です。事例では恐怖が弱まるどころか拡大している。",
+      "say": "2番の消去は、反応を保っていた関係がなくなり、反応が減ることです。この例では恐怖の対象が広がっています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。弁別は、類似した刺激の違いを区別し、特定の刺激にだけ反応するようになることである。事例は恐怖が他の乗り物に広がっており、弁別とは逆の方向です。",
+      "say": "4番の弁別は、似たものを区別し、一方にだけ反応することです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。馴化は、同じ刺激を繰り返し受けるうちに反応が次第に弱まる現象です。事例では恐怖反応が弱まっておらず、むしろ対象が拡大しているため当てはまらない。",
+      "say": "5番の馴化は、同じ刺激を何度も受けるうちに反応が弱くなることです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "バスで条件づけられた恐怖反応が、類似する別の刺激である電車など他の乗り物にも生じるようになった状態は、刺激般化で説明される。",
+      "say": "一つの場面で覚えた反応が似た場面に広がるとき、学習理論では般化と呼びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "強化",
-      "error_span": "強化",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "消去",
-      "error_span": "消去",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "般化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "弁別",
-      "error_span": "弁別",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "馴化｛じゅんか｝",
-      "error_span": "馴化｛じゅんか｝",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "literal": "A",
       "meaning": "英字・式・略語の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "似た刺激への反応",
+      "caption": "乗り物への恐怖がバスの外にも広がった",
+      "rows": [
+        [
+          "般化",
+          "似た刺激にも同じ反応が出る"
+        ],
+        [
+          "弁別",
+          "似た刺激を見分けて反応を変える"
+        ],
+        [
+          "馴化",
+          "同じ刺激を繰り返し受けて反応が弱まる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

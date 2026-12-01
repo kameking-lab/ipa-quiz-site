@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。作業療法士です。",
+      "say": "正解は2番。一人で入浴したいという希望に合わせ、生活動作を練習する作業療法士です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーさんの希望は利き手交換を含めた身の回り動作や一人での入浴といった応用的な日常生活動作の自立であり、エーディーエル訓練や住環境調整を担う作業療法士が最も適切。",
+      "say": "作業療法士です。作業療法の作業には、着替えや入浴など暮らしに必要な動作も含まれます。この人は左手を使い、一人で入浴したいと希望しています。動作の練習や手すりのある浴室での工夫が作業療法士の担当です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。理学療法士は起居、立位、歩行などの基本的動作能力の回復を主に担う。事例の中心は入浴や利き手交換による身の回り動作の練習であり、主な職種としては作業療法士の方が適切です。",
+      "say": "1番の理学療法士は、立つ、歩くなど基本的な体の動きを練習する職種です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。言語聴覚士は構音障害や失語症、嚥下障害などの訓練を担う。エーさんには構音障害もあるが、希望の中心は入浴動作の自立であり、主な職種には当たらない。",
+      "say": "3番の言語聴覚士は、話す、聞く、飲み込むなどの機能を支えます。症例の話しにくさには関係します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。義肢装具士は医師の指示の下で義肢や装具の採型、製作、適合を行う職種です。事例では装具の作製が主題ではなく、入浴動作の訓練を主に担う職種ではない。",
+      "say": "4番の義肢装具士は、義足や体の動きを支える装具を作り、体に合わせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。看護師は療養上の世話や診療の補助を担い病棟生活を支えるが、利き手交換や入浴動作の専門的な訓練、住環境調整の評価を主に担う職種ではない。",
+      "say": "5番の看護師は療養生活と治療を支えます。この問いは生活動作の訓練と住まいの調整を主に担う職種です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "リハビリテーションの職種は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "病気の後の訓練では、本人が取り戻したい活動を先に考えると、担当する職種が分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "理学療法士",
-      "error_span": "理学療法士",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,31 +200,31 @@
       "verdict": "correct",
       "judgement_span": "作業療法士",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "言語聴覚士",
-      "error_span": "言語聴覚士",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "義肢装具士",
-      "error_span": "義肢装具士",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "看護師",
-      "error_span": "看護師",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -238,6 +238,28 @@
       "literal": "ADL",
       "meaning": "英字・式・略語の読み",
       "reading": "エーディーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "リハビリの職種と主な役割",
+      "caption": "本人が希望するのは一人での入浴",
+      "rows": [
+        [
+          "作業療法士",
+          "入浴や着替えなどの生活動作"
+        ],
+        [
+          "理学療法士",
+          "立つ、歩くなど基本動作"
+        ],
+        [
+          "言語聴覚士",
+          "話す、聞く、飲み込む機能"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

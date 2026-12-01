@@ -139,7 +139,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "正解は4番と5番です。4番。遺族基礎年金の支給対象が父子家庭に拡大された。5番。市町村とともに都道府県も国民健康保険の保険者となった。",
+      "say": "正解は4番と5番。遺族基礎年金は父子家庭にも広がり、都道府県も国民健康保険を運営する側になりました。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "社会保障と税の一体改革の関連法で実施された施策を見分ける設問。",
+      "say": "4番の「遺族基礎年金を父子家庭にも広げる」と、5番の「都道府県も国民健康保険の保険者になる」です。保険者は保険を運営する側です。前者は給付の対象を広げ、後者は市町村と都道府県で運営を担うようにしました。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -163,7 +163,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。一体改革で恒久化されたのは、基礎年金給付費の国庫負担2分の1です。財源は消費税の引上げによる。厚生年金保険の給付費全体に対する国庫負担を引き上げたものではない。",
+      "say": "1番の国の負担を3分の1から2分の1に引き上げる話は、基礎年金の国庫負担についてです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。子ども手当は2010年に民主党政権下で創設された時限的な制度であり、一体改革の施策ではない。児童手当法は廃止されず、2012年度から児童手当に戻された。",
+      "say": "2番の子ども手当の創設は、この改革とは別の経緯です。一体改革では児童手当の制度を活用しました。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。被用者の医療保険は、健康保険、協会けんぽ、健保組合、と各種共済組合などに分立したままである。健康保険への一元化は行われていない。",
+      "say": "3番は会社員などの医療保険が一本化されたとします。健康保険や共済などの仕組みは残っています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -190,7 +190,7 @@
         "choices[4]",
         "choices[5]"
       ],
-      "say": "年金機能強化法による遺族基礎年金の父子家庭への拡大と、国民健康保険法の改正により2018年度から都道府県が市町村とともに保険者となったことが正答です。",
+      "say": "一体改革では、受け取れる人の範囲が変わった制度と、運営する主体が変わった制度があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,9 +199,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "厚生年金保険の給付費に係る国庫負担が，3分の1から2分の1に恒久的に引き上げられた。",
-      "error_span": "厚生年金保険の給付費に係る国庫負担が，3分の1から2分の1に恒久的に引き上げられた。",
-      "reason_mode": "detailed",
+      "judgement_span": "厚生年金保険の給付費",
+      "error_span": "厚生年金保険の給付費",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "子ども手当制度が創設され，それに伴い児童手当制度が廃止された。",
       "error_span": "子ども手当制度が創設され，それに伴い児童手当制度が廃止された。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "公的医療保険のうち被用者の医療保険が，健康保険に一元化された。",
       "error_span": "公的医療保険のうち被用者の医療保険が，健康保険に一元化された。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "correct",
       "judgement_span": "遺族基礎年金の支給対象が父子家庭に拡大された。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -233,8 +233,26 @@
       "verdict": "correct",
       "judgement_span": "市町村とともに都道府県も国民健康保険の保険者となった。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "一体改革で変わった2つの点",
+      "caption": "給付の範囲と保険を運営する側を分ける",
+      "rows": [
+        [
+          "遺族基礎年金",
+          "父子家庭へ対象を拡大"
+        ],
+        [
+          "国民健康保険",
+          "市町村と都道府県が保険者"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

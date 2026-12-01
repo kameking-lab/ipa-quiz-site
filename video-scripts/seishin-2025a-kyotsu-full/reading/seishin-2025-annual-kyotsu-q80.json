@@ -137,7 +137,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "正解は3番と5番です。3番。実験計画法は、因果関係の検証に適した方法である。5番。パイロット調査は、調査地域や実施計画、調査にかかるコスト等の適切さを確認するために、まずは小規模な標本に対して行う方法である。",
+      "say": "正解は3番と5番。原因と結果を確かめるには実験を計画し、調査のやり方を事前に試すには小規模に行います。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "因果関係の検証に適した実験計画法3番と、本調査の前に小規模で計画の妥当性を確かめるパイロット調査5番が正しい。",
+      "say": "3番の実験計画法と、5番のパイロット調査です。実験計画法では、条件を変えたときに結果も変わるかを比べます。パイロット調査では、本調査の前に、予定した手順や費用で進められるかを小規模に確かめます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。有意抽出は、調査者の判断で典型例などを意図的に選ぶ非確率抽出です。抽出確率を等しくする方法は無作為抽出、確率抽出、であり、説明が逆になっている。",
+      "say": "1番の有意抽出は、調査の目的に合う人などを選ぶ方法です。誰もが等しい確率で選ばれる方法ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。無作為抽出による標本調査の目的は、標本から母集団の特性を推測することである。関心の対象は、標本の特性、ではなく母集団であり、ここを取り違えている。",
+      "say": "2番の無作為抽出は、偶然に任せて一部を選び、そのデータから元の集団の特徴を推定します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。縦断調査は、同じ対象を複数の時点で繰り返し調べ、変化を捉える方法です。一時点でデータを集めるのは横断調査であり、記述は横断調査の説明になっている。",
+      "say": "4番は一時点でデータを取るとします。縦断調査では、時間をおいて同じ対象などを繰り返し調べ、変化を見ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -188,7 +188,7 @@
         "choices[3]",
         "choices[5]"
       ],
-      "say": "調査デザインは、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "何を確かめたいかで調査の方法を選びます。因果関係の検証と、本番前の点検では方法が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,16 +198,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "有意抽出は，標本数が限定されている場合に，標本抽出の確率を等しくする方法である。",
-      "error_span": "有意抽出は，標本数が限定されている場合に，標本抽出の確率を等しくする方法である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "無作為抽出による標本調査は，標本の特性を推論することを目指す方法である。",
-      "error_span": "無作為抽出による標本調査は，標本の特性を推論することを目指す方法である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -215,15 +215,15 @@
       "verdict": "correct",
       "judgement_span": "実験計画法は，因果関係の検証に適した方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "縦断調査は，複数の母集団を対象に一時点のデータを収集する方法である。",
-      "error_span": "縦断調査は，複数の母集団を対象に一時点のデータを収集する方法である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "パイロット調査は，調査地域や実施計画，調査にかかるコスト等の適切さを確認するために，まずは小規模な標本に対して行う方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -245,6 +245,28 @@
       "literal": "(5)",
       "meaning": "空欄・本文中の参照ラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "調査方法と何を確かめるか",
+      "caption": "方法を調査の目的と結び付ける",
+      "rows": [
+        [
+          "実験計画法",
+          "条件によって結果が変わるか"
+        ],
+        [
+          "パイロット調査",
+          "本調査の計画が成り立つか"
+        ],
+        [
+          "縦断調査",
+          "時間の経過によって何が変わるか"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

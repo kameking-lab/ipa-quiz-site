@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。試験観察です。",
+      "say": "正解は3番。最終判断の前に、調査官が生活の様子を見守る試験観察です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "家庭裁判所が終局決定の前に少年を家庭裁判所調査官の観察に付し、社会内で要保護性の変化をみる中間決定は、少年法25条の試験観察です。",
+      "say": "試験観察です。家庭裁判所が最終的な処分を決める前に、少年の生活を調査官が一定期間見守る仕組みです。事例では面接や社会奉仕に取り組む様子から、保護がなお必要かを判断しました。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。保護処分は、保護観察、児童自立支援施設等送致、少年院送致といった終局決定です。事例のように最終判断の前に行う中間決定ではない。",
+      "say": "1番の保護処分は、保護観察にするなどの最終的な処分です。ここで問われるのはその前の中間決定です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。観護処遇は、観護措置によって少年鑑別所に収容された少年への処遇を指す。自宅で生活させながら観察する措置ではない。",
+      "say": "2番の観護処遇は、観護措置で少年鑑別所に収容された少年への処遇です。事例では自宅で生活を続けています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。補導援護は、保護観察で住居、就労などを援助する措置である、更生保護法58条。審判前の中間決定とは異なる。",
+      "say": "4番の補導援護は、保護観察で住まいや仕事などを援助する取組です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。改善指導は、刑事施設が受刑者に行う矯正処遇の一つである、刑事収容施設法。少年審判の中間決定ではない。",
+      "say": "5番の改善指導は、刑事施設で受刑者などに行う指導です。家庭裁判所の中間決定を指しません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "少年審判の手続は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "試験観察は、支援や指導を受けながら生活する様子を見て、最終判断につなげる中間の決定です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,16 +191,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "保護処分",
-      "error_span": "保護処分",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "観護処遇",
-      "error_span": "観護処遇",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -208,23 +208,23 @@
       "verdict": "correct",
       "judgement_span": "試験観察",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "補導援護",
-      "error_span": "補導援護",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "改善指導",
-      "error_span": "改善指導",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -233,6 +233,28 @@
       "literal": "A",
       "meaning": "英字・式・略語の読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "少年審判の中間決定と最終決定",
+      "caption": "事例では自宅で生活しながら観察を受けた",
+      "rows": [
+        [
+          "最終判断の前",
+          "試験観察を決める"
+        ],
+        [
+          "観察期間",
+          "調査官が面接し、生活の様子を確認"
+        ],
+        [
+          "最終判断",
+          "事例では不処分"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
