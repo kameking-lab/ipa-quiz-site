@@ -1,0 +1,307 @@
+{
+  "question_id": "chuzo1-2023-early-gakka-b-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる語句の組合せとして、正しいものはどれか。",
+    "conditions": [
+      "鋳込作業上の留意点として、鋳込速度が遅すぎると溶湯が途切れて(①)を起こし、鋳込温度が高すぎると(②)が生じる。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "①あらされ／②ピンホール"
+      },
+      {
+        "label_official": "ロ",
+        "text": "①湯境／②焼着き"
+      },
+      {
+        "label_official": "ハ",
+        "text": "①焼着き／②ピンホール"
+      },
+      {
+        "label_official": "ニ",
+        "text": "①あらされ／②湯境"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "文中の、内に当てはまる語句の組合せとして、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。文中のの特性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句の組合せとして、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "鋳込作業上の留意点として、鋳込速度が遅すぎると溶湯が途切れて、番号1、を起こし、鋳込温度が高すぎると、番号2、が生じる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、番号1あらされまたは番号2ピンホール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、番号1湯境または番号2焼着き。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、番号1焼着きまたは番号2ピンホール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、番号1あらされまたは番号2湯境。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の、内に当てはまる語句の組合せとして、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。番号1湯境または番号2焼着き。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "溶湯は、加熱で溶けた金属です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、番号1湯境または番号2焼着きという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "流れの途切れによる湯境と、高温による焼着きの組合せです。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、番号1あらされまたは番号2ピンホールという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "途切れた溶湯同士が十分に融合しない欠陥は湯境であり、番号1が違います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、番号1焼着きまたは番号2ピンホールという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "番号1は焼着きではなく湯境であり、番号2も本問の対応と異なります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、番号1あらされまたは番号2湯境という内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "番号1は湯境、番号2は焼着きなので、二つの位置がどちらも合いません。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-19",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "番号1は湯境、番号2は焼着きなので、二つの位置がどちらも合いません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①あらされ／②ピンホール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "①湯境／②焼着き",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "①焼着き／②ピンホール",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "①あらされ／②湯境",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号1"
+    },
+    {
+      "literal": "②",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "番号2"
+    },
+    {
+      "literal": "/",
+      "meaning": "併記",
+      "reading": "または"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "term_list",
+      "title": "文中のの特性",
+      "rows": [
+        [
+          "溶湯",
+          "加熱で溶けた金属"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}

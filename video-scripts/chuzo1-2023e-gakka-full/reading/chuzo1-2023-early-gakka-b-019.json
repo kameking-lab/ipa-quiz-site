@@ -1,0 +1,286 @@
+{
+  "question_id": "chuzo1-2023-early-gakka-b-019",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "低周波誘導炉の操業に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "装入地金は、錆の少ないものを使用する。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "溶湯を炉内で長時間保持する場合、1500℃以上で保持する。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "冷材溶解を行うときは、スターティングブロックを用いる。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "連続溶解を行うときは、炉内に溶湯を1/3～1/2ほど残す。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "低周波誘導炉の操業に関する記述として、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。低周波誘導炉の操業。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低周波誘導炉の操業に関する記述として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、装入地金は、錆の少ないものを使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、溶湯を炉内で長時間保持する場合、1500度以上で保持する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、冷材溶解を行うときは、スターティングブロックを用いる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、連続溶解を行うときは、炉内に溶湯を3分の1から2分の1ほど残す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "低周波誘導炉の操業に関する記述として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。溶湯を炉内で長時間保持する場合、1500度以上で保持する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "溶湯は、加熱で溶けた金属です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、溶湯を炉内で長時間保持する場合、1500度以上で保持するという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "高温での長時間保持は炉材への負担や溶湯性状の変化を招きます。1500度以上で保持するという指示が誤りです。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、装入地金は、錆の少ないものを使用するという内容でした。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "錆の少ない装入材を選ぶことは、溶解時の余分な酸化物を抑える管理です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、冷材溶解を行うときは、スターティングブロックを用いるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "低周波炉で冷材を溶解する際の始動方法として適切です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、連続溶解を行うときは、炉内に溶湯を3分の1から2分の1ほど残すという内容でした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "連続操業で一定量の溶湯を残すという説明は、本問では適切です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-18",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "連続操業で一定量の溶湯を残すという説明は、本問では適切です。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "装入地金は、錆の少ないものを使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12",
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "溶湯を炉内で長時間保持する場合、1500℃以上で保持する",
+      "error_span": "溶湯を炉内で長時間保持する場合、1500℃以上で保持する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10",
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "冷材溶解を行うときは、スターティングブロックを用いる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "連続溶解を行うときは、炉内に溶湯を1/3～1/2ほど残す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "度"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "term_list",
+      "title": "低周波誘導炉の操業",
+      "rows": [
+        [
+          "溶湯",
+          "加熱で溶けた金属"
+        ]
+      ],
+      "caption": "判断に使う用語"
+    }
+  ]
+}
