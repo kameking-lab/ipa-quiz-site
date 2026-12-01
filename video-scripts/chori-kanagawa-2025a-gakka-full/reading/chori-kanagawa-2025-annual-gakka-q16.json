@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-kanagawa-2025-annual-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r7mondai.pdf#page=6",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r7kaitou.pdf#page=1",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "次の記述の空欄に入る語句の組合せとして、正しいものを 1 つ選びなさい。人体は様々な元素で構成されているが、主要なものは約［A］種である。中でも最も含有量が多いものは［B］である。［A］ ［B］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "200 ――― 炭素"
+      },
+      {
+        "label_official": "2",
+        "text": "200 ――― 水素"
+      },
+      {
+        "label_official": "3",
+        "text": "20 ――― 酸素"
+      },
+      {
+        "label_official": "4",
+        "text": "20 ――― 窒素"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "人体を構成する元素の空欄に入る組合せで、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。人体を構成する元素。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄に入る語句の組合せとして、正しいものを1つ選びなさい。人体は様々な元素で構成されているが、主要なものは約空欄アンペア種である。中でも最も含有量が多いものは空欄ビーである。空欄アンペア、空欄ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。200、組み合わせは、炭素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。200、組み合わせは、水素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20、組み合わせは、酸素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。20、組み合わせは、窒素。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人体を構成する元素の空欄に入る組合せで、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。20、組み合わせは、酸素。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、20、組み合わせは、酸素、という内容でした。人体の主要元素は約20種で、質量で最も多いのは水などを構成する酸素です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、200、組み合わせは、炭素、という内容でした。主な元素を約200種とするのは多すぎ、質量で最も多いのは酸素です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、200、組み合わせは、水素、という内容でした。主要な元素は約20種で、水素は質量では酸素より少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、20、組み合わせは、窒素、という内容でした。約20種は合うが、窒素より酸素の含有量が多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人体の主要元素は約20種で、質量で最も多いのは水などを構成する酸素です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "200 ――― 炭素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "200 ――― 水素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20 ――― 酸素",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20 ――― 窒素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問16。人体を構成する元素。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "人体を構成する元素",
+      "rows": [
+        [
+          "3番",
+          "人体の主要元素は約20種で、質量で最も多いのは水などを構成する酸素である"
+        ],
+        [
+          "1番",
+          "主な元素を約200種とするのは多すぎ、質量で最も多いのは酸素である"
+        ],
+        [
+          "2番",
+          "主要な元素は約20種で、水素は質量では酸素より少ない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "人体を構成する元素"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    }
+  ]
+}
