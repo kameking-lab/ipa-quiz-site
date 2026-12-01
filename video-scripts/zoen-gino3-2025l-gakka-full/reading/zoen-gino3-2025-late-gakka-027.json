@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。近隣公園と地区公園は、どちらも住区基幹公園に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "住区基幹公園には街区公園、近隣公園、地区公園があります。",
+      "say": "問題の住区とは、人が日常生活を送る身近な範囲です。住区基幹公園は、住民がふだん使うことを考えた公園です。その分類には、街区公園、近隣公園、地区公園が入ります。名前の違いは、主にどの広さの範囲から利用するかの違いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "身近な生活圏での利用を受け持つ公園の分類です。",
+      "say": "街区、近隣、地区は、身近な生活圏の公園を表す3つの分類です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,18 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "都市公園法関係法令によれば、近隣公園及び地区公園は、住区基幹公園である。",
+      "judgement_span": "近隣公園及び地区公園は、住区基幹公園",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "都市公園法関係法令によれば、近隣公園及び地区公園は、住区基幹公園である。",
+      "judgement_span": "近隣公園及び地区公園は、住区基幹公園",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -144,6 +143,27 @@
     {
       "claim": "街区公園、近隣公園、地区公園の配置と用途",
       "source": "https://laws.e-gov.go.jp/law/331CO0000000290"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "term_list",
+      "title": "住区基幹公園の3種類",
+      "rows": [
+        [
+          "街区公園",
+          "身近な街区のための公園"
+        ],
+        [
+          "近隣公園",
+          "近所の住民が使う公園"
+        ],
+        [
+          "地区公園",
+          "より広い地区を対象にする公園"
+        ]
+      ]
     }
   ]
 }

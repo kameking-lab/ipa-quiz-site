@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。シラカシは、冬も葉を付ける常緑広葉樹です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シラカシは常緑広葉樹です。落葉広葉樹とする記述は誤りです。",
+      "say": "問題は、シラカシを冬に葉を落とす落葉広葉樹としています。広葉樹は幅のある葉を持つ木です。常緑樹では、古い葉が入れ替わっても、木には冬を含めて葉が付き続けます。シラカシはその常緑の仲間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "冬に葉を落とす樹木とは葉の維持の仕方が異なります。",
+      "say": "シラカシは、葉の形では広葉樹、葉を保つ時期では常緑樹です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "シラカシは、落葉広葉樹である。",
-      "error_span": "シラカシは、落葉広葉樹である。",
+      "judgement_span": "落葉広葉樹である",
+      "error_span": "落葉広葉樹である",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "シラカシは、落葉広葉樹である。",
+      "judgement_span": "落葉広葉樹である",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "シラカシの葉",
+      "rows": [
+        [
+          "葉の形",
+          "幅のある広葉樹"
+        ],
+        [
+          "葉を保つ時期",
+          "冬にも葉を付ける常緑樹"
+        ]
+      ]
     }
   ]
 }
