@@ -1,0 +1,303 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-kiso-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002457.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000002457.pdf#page=34"
+  },
+  "original": {
+    "prompt": "A、B、Cの3人が買った果物（リンゴ、ナシ、モモ）について、次のことが分かっているとき、確実にいえるのはどれか。\n○ 3人が買った果物の種類ごとの合計は、リンゴが3個、ナシが3個、モモが4個である。\n○ 3人が買った果物の数は、Aが3個、Bが3個、Cが4個である。\n○ 3人全員がモモを買っており、Aが買ったモモの数は、1個である。\n○ ナシを買った人は、リンゴも買った。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aが買ったリンゴの数は、2個である。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bが買った果物は、リンゴ、ナシ、モモの3種類である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bが買ったリンゴの数は、1個である。"
+      },
+      {
+        "label_official": "4",
+        "text": "Cが買ったモモの数は、1個である。"
+      },
+      {
+        "label_official": "5",
+        "text": "Cが買ったナシの数は、2個である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "A、B、Cの3人が買った果物（リンゴ、ナシ、モモ）について、次のことが分かっているとき、確実にいえるのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。モモ）。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーの3人が買った果物、リンゴ、ナシ、モモ、について、次のことが分かっているとき、確実にいえるのはどれか。まる 3人が買った果物の種類ごとの合計は、リンゴが3個、ナシが3個、モモが4個である。まる 3人が買った果物の数は、エーが3個、ビーが3個、シーが4個である。まる 3人全員がモモを買っており、エーが買ったモモの数は、1個である。まる ナシを買った人は、リンゴも買った。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーが買ったリンゴの数は、2個である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーが買った果物は、リンゴ、ナシ、モモの3種類である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーが買ったリンゴの数は、1個である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーが買ったモモの数は、1個である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーが買ったナシの数は、2個である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーの3人が買った果物、リンゴ、ナシ、モモ、について、次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、ビーが買ったリンゴの数は、1個です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーが買ったリンゴの数は、1個である」という内容でした。ビーのモモは1個か2個なので、3個を買うには残りをリンゴかナシで補う。ナシを買った人もリンゴを買うため3人全員がリンゴを買い、計3個を1個ずつ買ったことになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーが買ったリンゴの数は、2個である」という内容でした。3人ともモモ以外にも果物を買い、ナシを買えばリンゴも買うため、3人ともリンゴを最低1個買う。リンゴは計3個なのでエーも1個です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーが買った果物は、リンゴ、ナシ、モモの3種類である」という内容でした。ビーがモモを2個買った場合、残りはリンゴ1個となり、ナシは買えない。この組合せでも他の条件を満たす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーが買ったモモの数は、1個である」という内容でした。ビーがモモを1個買う場合、シーはモモを2個買い、残りをリンゴとナシ1個ずつにできる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーが買ったナシの数は、2個である」という内容でした。シーはモモが1個ならナシ2個になるが、モモが2個でリンゴ1個、ナシ1個を買う場合も条件を満たす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Bが買ったリンゴの数は、1個である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aが買ったリンゴの数は、2個である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bが買った果物は、リンゴ、ナシ、モモの3種類である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Cが買ったモモの数は、1個である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Cが買ったナシの数は、2個である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "モモ）",
+      "rows": [
+        [
+          "Bが買ったリンゴの数は、1個である",
+          "Bのモモは1個か2個なので、3個を買うには残りをリンゴかナシで補う"
+        ],
+        [
+          "Aが買ったリンゴの数は、2個である",
+          "3人ともモモ以外にも果物を買い"
+        ],
+        [
+          "Bが買った果物は",
+          "Bがモモを2個買った場合、残りはリンゴ1個となり、ナシは買えない"
+        ],
+        [
+          "Cが買ったモモの数は、1個である",
+          "Bがモモを1個買う場合"
+        ]
+      ]
+    }
+  ]
+}

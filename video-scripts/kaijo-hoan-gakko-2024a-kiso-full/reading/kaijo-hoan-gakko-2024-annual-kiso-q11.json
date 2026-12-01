@@ -1,0 +1,303 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-kiso-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002457.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/000002457.pdf#page=34"
+  },
+  "original": {
+    "prompt": "A～Gの七つの委員会があり、これらの委員会の人数は全て異なっている。各委員会の人数について次のことが分かっているとき、確実にいえるのはどれか。\n○ Aの人数は、B、C、Dの人数の合計と等しい。\n○ Aの人数は、BとGの人数の合計と等しい。\n○ Aの人数は、Eの人数より少ない。\n○ Bの人数は、CとFの人数の合計と等しい。\n○ Bの人数は、Dの人数より少ない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aの人数は5番目に多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bの人数は4番目に多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "Eの人数は2番目に多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "Fの人数は6番目に多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "Gの人数は3番目に多い。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "各委員会の人数について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。各委員会の人数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからジーの七つの委員会があり、これらの委員会の人数は全て異なっている。各委員会の人数について次のことが分かっているとき、確実にいえるのはどれか。まる エーの人数は、ビー、シー、ディーの人数の合計と等しい。まる エーの人数は、ビーとジーの人数の合計と等しい。まる エーの人数は、イーの人数より少ない。まる ビーの人数は、シーとエフの人数の合計と等しい。まる ビーの人数は、ディーの人数より少ない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの人数は5番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーの人数は4番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イーの人数は2番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エフの人数は6番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジーの人数は3番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各委員会の人数について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番、ジーの人数は3番目に多いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ジーの人数は3番目に多い」という内容でした。二つのエーの式を比較するとジーイコールCたすディーとなる。イーより大きいエーより大きいジーより大きいディーより大きいビーで、ビーはシーとエフより多いので、ジーは3番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーの人数は5番目に多い」という内容でした。エーはビーとジーを合わせた人数であり、ビー、シー、ディーの合計でもある。エーより多いのはイーだけです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーの人数は4番目に多い」という内容でした。ビーより多いのはディー、さらにディーより多いジー、エー、イーである。ビーは5番目に多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「イーの人数は2番目に多い」という内容でした。イーはエーより多く、エーは残りの全委員会より多い。したがってイーは最多です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エフの人数は6番目に多い」という内容でした。エフとシーの合計はビーなので、エフとシーはビーより少ないが、エフとシーのどちらが多いかは定まらない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "Gの人数は3番目に多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aの人数は5番目に多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bの人数は4番目に多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Eの人数は2番目に多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Fの人数は6番目に多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-5",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "各委員会の人数",
+      "rows": [
+        [
+          "Gの人数は3番目に多い",
+          "2つのAの式を比較するとG＝C＋Dとなる"
+        ],
+        [
+          "Aの人数は5番目に多い",
+          "AはBとGを合わせた人数であり、B、C、Dの合計でもある"
+        ],
+        [
+          "Bの人数は4番目に多い",
+          "Bより多いのはD、さらにDより多いG、A、Eである"
+        ],
+        [
+          "Eの人数は2番目に多い",
+          "EはAより多く、Aは残りの全委員会より多い"
+        ]
+      ]
+    }
+  ]
+}

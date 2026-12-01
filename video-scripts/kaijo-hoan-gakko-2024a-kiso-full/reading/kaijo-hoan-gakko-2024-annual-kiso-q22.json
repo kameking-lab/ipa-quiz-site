@@ -1,0 +1,310 @@
+{
+  "question_id": "kaijo-hoan-gakko-2024-annual-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002457.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/000002457.pdf#page=34"
+  },
+  "original": {
+    "prompt": "抵抗値が等しい三つの抵抗 R₁、R₂、R₃ がある。これらを図のようにつないだ場合、合成抵抗の抵抗値が最も小さくなるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の回路"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の回路"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の回路"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の回路"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の回路"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "抵抗値について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。抵抗値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗値が等しい三つの抵抗 アール添字1、アール添字2、アール添字3 がある。これらを図のようにつないだ場合、合成抵抗の抵抗値が最も小さくなるのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。図1の回路。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図2の回路。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図3の回路。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。図4の回路。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。図5の回路。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗値について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、図1の回路です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「図1の回路」という内容でした。各抵抗をアールとすると、3個を並列にした回路の合成抵抗はアール割る3となる。直列の部分がある他の全てのつなぎ方より小さい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「図2の回路」という内容でした。アール添字2とアール添字3を並列にしてアール割る2とし、それにアール添字1を直列につなぐので、3アール割る2である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「図3の回路」という内容でした。アール添字2とアール添字3は直列で2アールとなる。アール添字1とその枝を並列にすると、1割るアールたす1割る、2アール、の逆数で2アール割る3となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「図4の回路」という内容でした。最初の並列部分の値はアール割る2で、アール添字3を直列につなぐためアール割る2たすアールイコール3アール割る2である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「図5の回路」という内容でした。三つがすべて直列なので、抵抗値は加算され3アールになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "図1の回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図4の回路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図5の回路",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "抵抗値",
+      "rows": [
+        [
+          "図1の回路",
+          "各抵抗をRとすると、3個を並列にした回路の合成抵抗はR/3となる"
+        ],
+        [
+          "図2の回路",
+          "R₂とR₃を並列にしてR/2とし"
+        ],
+        [
+          "図3の回路",
+          "R₂とR₃は直列で2Rとなる"
+        ],
+        [
+          "図4の回路",
+          "最初の並列部分の値はR/2で"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kaijo-hoan-gakko/2024/kiso/q22-1.webp",
+    "/questions/kaijo-hoan-gakko/2024/kiso/q22-2.webp",
+    "/questions/kaijo-hoan-gakko/2024/kiso/q22-3.webp",
+    "/questions/kaijo-hoan-gakko/2024/kiso/q22-4.webp",
+    "/questions/kaijo-hoan-gakko/2024/kiso/q22-5.webp"
+  ]
+}
