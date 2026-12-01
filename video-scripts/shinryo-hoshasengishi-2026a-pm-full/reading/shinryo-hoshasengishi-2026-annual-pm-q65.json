@@ -1,0 +1,359 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q65",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問65（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "図A の単パルスvi を図B の回路に入力したとき、図C の出力波形vo が得られた。抵抗R［kΩ］に最も近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "5"
+      },
+      {
+        "label_official": "4",
+        "text": "10"
+      },
+      {
+        "label_official": "5",
+        "text": "30"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "パルスの入出力波形から求めた抵抗アールに最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。抵抗とコンデンサの回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図エー の単パルスvi を図ビー の回路に入力したとき、図シー の出力波形vo が得られた。抵抗アールキロオームに最も近いのはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "エーは10ボルトのパルスで、幅は10ミリ秒です。ビーは抵抗アールと1マイクロファラドのコンデンサを直列にした回路で、コンデンサの両端から出力を取ります。シーの出力は10ミリ秒まで10ボルトに近づき、その後0ボルトに向けて下がります。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、30。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パルスの入出力波形から求めた抵抗アールに最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "図ビーは出力をコンデンサ両端から取り出すアールシー回路で、時定数はタウ、イコール、アールシーである。10ボルトのステップ入力に対する充電電圧はブイオー、イコール、10、1、マイナス、exp、マイナス、ティー割るタウ、となる。図シーでは約3ミリ秒で約6.3ボルト、すなわち最終値の約63パーセントに達しているので、タウ、ほぼ等しい、3ミリ秒。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シー、イコール、1マイクロファラドよりアール、イコール、3、掛ける、10のマイナス3乗、10のマイナス6乗、イコール、3、掛ける、10の3乗オーム、イコール、3キロオームとなる。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［kΩ］",
+      "meaning": "数値・単位",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "ラベルまたは略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "R",
+      "meaning": "ラベルまたは略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "10V",
+      "meaning": "数値・単位",
+      "reading": "10ボルト"
+    },
+    {
+      "literal": "3ms",
+      "meaning": "数値・単位",
+      "reading": "3ミリ秒"
+    },
+    {
+      "literal": "6.3V",
+      "meaning": "数値・単位",
+      "reading": "6.3ボルト"
+    },
+    {
+      "literal": "63％",
+      "meaning": "数値・単位",
+      "reading": "63パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "τ",
+      "meaning": "式または演算",
+      "reading": "タウ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "−",
+      "meaning": "式または演算",
+      "reading": "、マイナス、"
+    },
+    {
+      "literal": "≒",
+      "meaning": "式または演算",
+      "reading": "、ほぼ等しい、"
+    },
+    {
+      "literal": "［",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "（",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "］",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "1μF",
+      "meaning": "数値・単位",
+      "reading": "1マイクロファラド"
+    },
+    {
+      "literal": "3kΩ",
+      "meaning": "数値・単位",
+      "reading": "3キロオーム"
+    },
+    {
+      "literal": "⁻³",
+      "meaning": "式または演算",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "⁻⁶",
+      "meaning": "式または演算",
+      "reading": "のマイナス6乗"
+    },
+    {
+      "literal": "³",
+      "meaning": "式または演算",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "式または演算",
+      "reading": "オーム"
+    },
+    {
+      "literal": "×",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/shinryo-hoshasengishi/2026/annual/pm/q65-figure.png"
+      ]
+    }
+  ]
+}

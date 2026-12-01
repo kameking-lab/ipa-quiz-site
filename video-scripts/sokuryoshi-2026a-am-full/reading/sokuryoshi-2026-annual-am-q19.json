@@ -1,0 +1,345 @@
+{
+  "question_id": "sokuryoshi-2026-annual-am-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278970.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278971.pdf",
+    "attribution": "出典：国土地理院 令和8年測量士試験 午前 No.19（公式問題・公式解答）。原文は原本画像、解説は過去問AIの独自作成。",
+    "official_question_label": "〔No. 19〕"
+  },
+  "original": {
+    "prompt": "公共測量において数値地形モデルを作成するため、図19のように航空レーザ測量を実施した。このとき、飛行方向の標準的取得点間距離は幾らか。最も近いものを次の1〜5の中から選べ。\nただし、使用するレーザ測距装置のパルスレート（1秒当たりの照射回数）は毎秒500,000回、スキャンレート（1秒当たりの走査回数）は毎秒100往復、スキャン角度は±30°、計測時の航空機の対地高度は2,000 m、対地飛行速度は秒速80 mとし、いずれも一定とする。\nまた、計測範囲は平たんであり、航空機の機体の傾きや回転は考慮しないものとする。\nなお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.2 m"
+      },
+      {
+        "label_official": "2",
+        "text": "0.4 m"
+      },
+      {
+        "label_official": "3",
+        "text": "0.8 m"
+      },
+      {
+        "label_official": "4",
+        "text": "1.3 m"
+      },
+      {
+        "label_official": "5",
+        "text": "2.5 m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "航空レーザ測量で、飛行方向の標準的取得点間距離に最も近い値を選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。航空レーザの走査間隔。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "航空機は前進しながら、飛行直交方向にレーザを往復させます。求める飛行方向の点間距離は、範囲の中心線上で隣り合う二つの取得点の間隔です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共測量において数値地形モデルを作成するため、図19で説明した方法で航空レーザ測量を実施した。このとき、飛行方向の標準的取得点間距離は幾らか。最も近いものを次の1から5の中から選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、使用するレーザ測距装置のパルスレート、1秒当たりの照射回数、は毎秒500000回、スキャンレート、1秒当たりの走査回数、は毎秒100往復、スキャン角度はプラスマイナス30度、計測時の航空機の対地高度は2000メートル、対地飛行速度は秒速80メートルとし、いずれも一定とする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、計測範囲は平たんであり、航空機の機体の傾きや回転は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。零点二メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。零点四メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。零点八メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1点三メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2点五メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "航空レーザ測量で、飛行方向の標準的取得点間距離に最も近い値を選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。飛行方向の標準的な点の間隔は0.4メートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番を求める条件は、飛行速度が秒速80メートルで、レーザの走査が毎秒100往復です。往復するレーザは、行きと帰りに1回ずつ、飛行方向に沿う中央線を横切ります。そのため、中央線には1秒間に200点分の間隔ができます。飛行機はその1秒で80メートル進むので、80を200で割り、0.4メートルです。毎秒50万回の照射は走査全体の点の数で、ここで使うのは中央を通る回数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "飛行方向の点の間隔は、1秒に進む距離を、1秒に走査が中央を通る回数で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.2 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.4 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.8 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.3 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.5 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "数式、範囲または単位",
+      "reading": "から"
+    },
+    {
+      "literal": "±",
+      "meaning": "数式、範囲または単位",
+      "reading": "プラスマイナス"
+    },
+    {
+      "literal": "°",
+      "meaning": "数式、範囲または単位",
+      "reading": "度"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "0.2",
+      "meaning": "小数",
+      "reading": "零点二"
+    },
+    {
+      "literal": "0.4",
+      "meaning": "小数",
+      "reading": "零点四"
+    },
+    {
+      "literal": "0.8",
+      "meaning": "小数",
+      "reading": "零点八"
+    },
+    {
+      "literal": "1.3",
+      "meaning": "小数",
+      "reading": "1点三"
+    },
+    {
+      "literal": "2.5",
+      "meaning": "小数",
+      "reading": "2点五"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "レーザは往路と復路でそれぞれ中心を横切ります。1秒に100往復なので、中心を横切るのは1秒に200回です。",
+      "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "飛行方向での点の間隔",
+      "rows": [
+        [
+          "毎秒の中心の通過回数",
+          "100 × 2 ＝ 200回/秒"
+        ],
+        [
+          "飛行方向の点の間隔",
+          "80 ÷ 200 ＝ 0.4 m"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1往復では中心を2回通過",
+      "pinned_numbers": [
+        [
+          "対地飛行速度",
+          "80 m/秒"
+        ],
+        [
+          "スキャンレート",
+          "100往復/秒"
+        ]
+      ]
+    }
+  ]
+}

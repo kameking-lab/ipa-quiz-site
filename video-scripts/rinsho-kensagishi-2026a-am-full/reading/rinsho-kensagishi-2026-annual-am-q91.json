@@ -1,0 +1,223 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q91",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問91（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "食事バランスガイド（厚生労働省・農林水産省決定）における主菜はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ごはん"
+      },
+      {
+        "label_official": "2",
+        "text": "チーズ"
+      },
+      {
+        "label_official": "3",
+        "text": "みかん"
+      },
+      {
+        "label_official": "4",
+        "text": "焼き魚"
+      },
+      {
+        "label_official": "5",
+        "text": "野菜サラダ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "食事バランスガイド、厚生労働省・農林水産省決定、における主菜はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。食事バランスガイド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食事バランスガイド、厚生労働省・農林水産省決定、における主菜はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、ごはん。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、チーズ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、みかん。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、焼き魚。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、野菜サラダ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食事バランスガイド、厚生労働省・農林水産省決定、における主菜はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。焼き魚。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正解は焼き魚です。食事バランスガイドの主菜は、魚、肉、卵、大豆や大豆製品を主な材料とする料理です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ごはんは米などの穀類を主な材料とする主食に分類されます。魚や肉などを主な材料とする主菜とは区別します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、チーズは牛乳・乳製品のグループです。たんぱく質を含むという理由だけで、主菜のグループへ分類するものではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、みかんは果物のグループです。食事バランスガイドでは、果物と魚・肉・卵などの主菜を別に扱います。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、野菜サラダは野菜を主な材料とする副菜に分類されます。魚などを主な材料とする主菜とは区別します。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ごはんは主食、野菜サラダは副菜、チーズは牛乳・乳製品、みかんは果物という料理グループに対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ごはん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "チーズ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "みかん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "焼き魚",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "野菜サラダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ]
+}

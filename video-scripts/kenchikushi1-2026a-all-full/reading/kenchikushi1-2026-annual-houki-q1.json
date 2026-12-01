@@ -1,0 +1,220 @@
+{
+  "question_id": "kenchikushi1-2026-annual-houki-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka3.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅲ（法規）No.1（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "｢特定天井｣は、脱落によって重大な危害を生ずるおそれがあるものとして国土交通大臣が定める天井をいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "「特定防火設備」は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "限界耐力計算において、建築物の各階の構造耐力上主要な部分の断面に生ずる応力度が短期に生ずる力に対する許容応力度に達する場合の建築物の各階の水平力に対する耐力を、｢損傷限界耐力｣という。"
+      },
+      {
+        "label_official": "4",
+        "text": "一戸建て住宅に附属する塀で幅員４mの道路に接して設けられるものは、｢延焼のおそれのある部分｣に該当する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建築基準法の用語。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、｢特定天井｣は、脱落によって重大な危害を生ずるおそれがあるものとして国土交通大臣が定める天井をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、特定防火設備は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、限界耐力計算において、建築物の各階の構造耐力上主要な部分の断面に生ずる応力度が短期に生ずる力に対する許容応力度に達する場合の建築物の各階の水平力に対する耐力を、｢損傷限界耐力｣という。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、一戸建て住宅に附属する塀で幅員4メートルの道路に接して設けられるものは、｢延焼のおそれのある部分｣に該当する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。特定防火設備は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "特定防火設備は所定の遮炎性能を備える防火設備であり、煙感知による自動閉鎖の有無だけで定義されない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、特定天井は脱落により重大な危害を生ずるおそれのある天井として告示で定められるもので、高さ・面積・質量等の条件で対象を判断する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、損傷限界耐力は、構造耐力上主要な部分の応力度が短期許容応力度に達する段階の水平耐力として定義され、安全限界耐力と区別される。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、延焼のおそれのある部分は道路中心線等からの距離で判定する。幅員4メートルの道路に接する塀は中心線から2メートルであり、該当する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "閉鎖方式と防火性能を区別する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "｢特定天井｣は、脱落によって重大な危害を生ずるおそれがあるものとして国土交通大臣が定める天井をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「特定防火設備」は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう。",
+      "error_span": "「特定防火設備」は、火災により煙が発生した場合に自動的に閉鎖又は作動をする防火設備をいう",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "限界耐力計算において、建築物の各階の構造耐力上主要な部分の断面に生ずる応力度が短期に生ずる力に対する許容応力度に達する場合の建築物の各階の水平力に対する耐力を、｢損傷限界耐力｣という。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "一戸建て住宅に附属する塀で幅員４mの道路に接して設けられるものは、｢延焼のおそれのある部分｣に該当する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4m",
+      "meaning": "数値・単位",
+      "reading": "4メートル"
+    },
+    {
+      "literal": "2m",
+      "meaning": "数値・単位",
+      "reading": "2メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    },
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ]
+}

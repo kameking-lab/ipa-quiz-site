@@ -1,0 +1,309 @@
+{
+  "question_id": "keiryoshi-nodo-2025-annual-measurement-management-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/6_R07kanri.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 管理 問10（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "次の表は一元配置の分散分析を行った際の分散分析表である。下に示す関係式の中で誤っているものを一つ選べ。ここで、S は平方和(変動)、f は自由度、V は平均平方(分散)を表しており、添え字の A は因子、e は誤差、T は合計を表している。a は因子の水準数(a ≧ 2)、n は各水準での繰返し数(n ≧ 2)とする。\n\n表 一元配置の分散分析表\n\n| 要因 | 平方和(変動)S | 自由度 f | 平均平方(分散)V |\n|---|---|---|---|\n| 因子 A | S_A | f_A | V_A |\n| 誤差 e | S_e | f_e | V_e |\n| 合計 T | S_T | f_T | ― |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "S_T = S_A + S_e"
+      },
+      {
+        "label_official": "2",
+        "text": "f_A = a − 1"
+      },
+      {
+        "label_official": "3",
+        "text": "f_e = n − 1"
+      },
+      {
+        "label_official": "4",
+        "text": "V_A = S_A / f_A"
+      },
+      {
+        "label_official": "5",
+        "text": "V_e = S_e / f_e"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "一元配置の分散分析表の関係式で、誤っているものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。一元配置の分散分析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一元配置の分散分析表について、関係式の中で誤っているものを一つ選べ。エスは平方和、すなわち変動を、エフは自由度を、ブイは平均平方、すなわち分散を表す。添字のエーは因子、イーは誤差、ティーは合計を表す。小文字のエーは因子の水準数で、2以上とする。小文字のエヌは各水準での繰返し数で、2以上とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "分散分析表では列を平方和、自由度、平均平方の順に示します。因子エーの行は、エスの添字エー、エフの添字エー、ブイの添字エー。誤差イーの行は、エスの添字イー、エフの添字イー、ブイの添字イー。合計ティーの行は、エスの添字ティー、エフの添字ティーで、平均平方の欄は空欄です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エスの添字ティー 、イコール、エスの添字エー 、プラス、エスの添字イー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エフの添字エー 、イコール、エー 、マイナス、1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エフの添字イー 、イコール、エヌ 、マイナス、1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ブイの添字エー 、イコール、エスの添字エー 割るエフの添字エー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ブイの添字イー 、イコール、エスの添字イー 割るエフの添字イー。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一元配置の分散分析表の関係式で、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "答えは3番。繰り返し数から1を引いた値は、1水準分の誤差の自由度です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の式は、誤差の自由度を繰り返し数エヌから1を引いた値としています。水準はエー個あり、それぞれにエヌ回の測定があります。各水準で平均を1つ使うので、自由に変えられる値はエヌから1を引いた個数です。それを全水準分足して、エー掛ける、エヌ引く1、となります。1番は、全体のばらつきに、因子によるばらつきと各水準内の誤差が含まれることを示しています。2番の因子の自由度は、水準がエー個なのでエー引く1です。4番と5番では、因子と誤差それぞれの平方和を、それぞれに対応する自由度で割って平均平方を出します。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各水準の繰り返しで得た自由度を、すべての水準について足すと、誤差の自由度が求まります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "S_T = S_A + S_e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "f_A = a − 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "f_e = n − 1",
+      "error_span": "f_e = n − 1",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "V_A = S_A / f_A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "V_e = S_e / f_e",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_T",
+      "meaning": "式または演算",
+      "reading": "の添字ティー"
+    },
+    {
+      "literal": "_A",
+      "meaning": "式または演算",
+      "reading": "の添字エー"
+    },
+    {
+      "literal": "_e",
+      "meaning": "式または演算",
+      "reading": "の添字イー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または演算",
+      "reading": "、プラス、"
+    },
+    {
+      "literal": "−",
+      "meaning": "式または演算",
+      "reading": "、マイナス、"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/keiryoshi/kanri-q10.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "分散分析で誤差の自由度を数える",
+      "rows": [
+        [
+          "1水準の誤差の自由度",
+          "n − 1"
+        ],
+        [
+          "誤差の自由度",
+          "a × (n − 1)"
+        ],
+        [
+          "因子の自由度",
+          "a − 1"
+        ],
+        [
+          "誤差の平均平方",
+          "Sₑ ÷ fₑ"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1水準ごとの自由度を、全水準について合計",
+      "pinned_numbers": [
+        [
+          "因子の水準数",
+          "a（2以上）"
+        ],
+        [
+          "各水準の繰り返し数",
+          "n（2以上）"
+        ]
+      ]
+    }
+  ]
+}

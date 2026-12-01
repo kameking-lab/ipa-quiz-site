@@ -1,0 +1,393 @@
+{
+  "question_id": "keiryoshi-2025-annual-measurement-mass-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/8_R07keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 計質 問16（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "ひょう量 50 t、目量 10 kg のトラックスケールを A 市から B 市へ移設する。A市で 50 t の分銅を負荷した時の表示は「50.00 t」であった。B 市において感度調整前に 50 t の分銅を負荷した時の表示として最も近いものはどれか。次の中から一つ選べ。ただし、A 市の重力加速度は 9.804 m/s²、B 市の重力加速度は 9.794 m/s² である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50.10 t"
+      },
+      {
+        "label_official": "2",
+        "text": "50.05 t"
+      },
+      {
+        "label_official": "3",
+        "text": "50.00 t"
+      },
+      {
+        "label_official": "4",
+        "text": "49.95 t"
+      },
+      {
+        "label_official": "5",
+        "text": "49.90 t"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ビー 市において感度調整前に 50トンの分銅を負荷した時の表示として最も近いものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。トラックスケールの移設。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ひょう量 50トン、目量 10キログラムのトラックスケールをエー 市からビー 市へ移設する。エー市で 50トンの分銅を負荷した時の表示は、50.00トン、であった。ビー 市において感度調整前に 50トンの分銅を負荷した時の表示として最も近いものはどれか。次の中から一つ選べ。ただし、エー 市の重力加速度は 9.804メートル毎秒毎秒、ビー 市の重力加速度は 9.794メートル毎秒毎秒である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "日本列島の地図です。エー市は東北地方、ビー市は九州地方にあり、各地点に設問の重力加速度が記されています。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50.10トン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、50.05トン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、50.00トン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、49.95トン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、49.90トン。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビー 市において感度調整前に 50トンの分銅を負荷した時の表示として最も近いものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "答えは4番。移設先で調整する前の表示は、約49.95トンです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、50トンのおもりを使い、はかりの最小表示は10キログラムです。重力加速度はエー市で9.804、ビー市で9.794です。はかりはおもりが押す力を測るので、おもりが同じなら、表示は重力加速度の比で変わります。50.00トンに、9.794を9.804で割った値を掛けます。最小表示の0.01トンに合わせると49.95トンです。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の50.10トンは、移設後に表示が増えています。ビー市の重力加速度は小さいので表示は減ります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の50.05トンは、変化の大きさは近いですが、増減の向きが逆です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の50.00トンは、エー市での表示です。移設先で調整する前なら重力加速度の差が表示に出ます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の49.90トンは0.10トンの減少です。計算すると減少は約0.05トンです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ質量でも場所で重さは変わります。移設先の重力加速度を、調整した場所の重力加速度で割ります。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50.10 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "50.05 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "50.00 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "49.95 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "49.90 t",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "50 t",
+      "meaning": "数値・単位",
+      "reading": "50トン"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "10 kg",
+      "meaning": "数値・単位",
+      "reading": "10キログラム"
+    },
+    {
+      "literal": "50.00 t",
+      "meaning": "数値・単位",
+      "reading": "50.00トン"
+    },
+    {
+      "literal": "9.804 m/s²",
+      "meaning": "数値・単位",
+      "reading": "9.804メートル毎秒毎秒"
+    },
+    {
+      "literal": "9.794 m/s²",
+      "meaning": "数値・単位",
+      "reading": "9.794メートル毎秒毎秒"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "50.10 t",
+      "meaning": "数値・単位",
+      "reading": "50.10トン"
+    },
+    {
+      "literal": "50.05 t",
+      "meaning": "数値・単位",
+      "reading": "50.05トン"
+    },
+    {
+      "literal": "49.95 t",
+      "meaning": "数値・単位",
+      "reading": "49.95トン"
+    },
+    {
+      "literal": "49.90 t",
+      "meaning": "数値・単位",
+      "reading": "49.90トン"
+    },
+    {
+      "literal": "9.794/9.804",
+      "meaning": "式または演算",
+      "reading": "9.804分の9.794"
+    },
+    {
+      "literal": "×",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "…",
+      "meaning": "式または演算",
+      "reading": "、省略、"
+    },
+    {
+      "literal": "0.05 t",
+      "meaning": "数値・単位",
+      "reading": "0.05トン"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/keiryoshi/keishitsu-q16.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "移設前後のはかりの表示",
+      "rows": [
+        [
+          "移設先と元の重力加速度の比",
+          "9.794 ÷ 9.804"
+        ],
+        [
+          "移設先での計算値",
+          "50.00 × 9.794/9.804 ≈ 49.949 t"
+        ],
+        [
+          "10 kg単位の表示",
+          "49.95 t"
+        ]
+      ],
+      "progressive": true,
+      "caption": "重力加速度が小さくなると表示も小さくなる",
+      "pinned_numbers": [
+        [
+          "A市の表示",
+          "50.00 t"
+        ],
+        [
+          "重力加速度",
+          "A市9.804、B市9.794 m/s²"
+        ],
+        [
+          "表示の刻み",
+          "10 kg = 0.01 t"
+        ]
+      ]
+    }
+  ]
+}

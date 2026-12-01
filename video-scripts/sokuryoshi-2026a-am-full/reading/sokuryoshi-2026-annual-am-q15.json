@@ -1,0 +1,351 @@
+{
+  "question_id": "sokuryoshi-2026-annual-am-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278970.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278971.pdf",
+    "attribution": "出典：国土地理院 令和8年測量士試験 午前 No.15（公式問題・公式解答）。原文は原本画像、解説は過去問AIの独自作成。",
+    "official_question_label": "〔No. 15〕"
+  },
+  "original": {
+    "prompt": "トータルステーション（以下「TS」という。）を用いて、放射法により既知点Aから求点Bまでの高低差を求めるものとする。既知点Aから求点Bまでの斜距離をD、高低角をθ、高低差をZとすると高低差Zは式15−1で表される。\nZ = f(D,θ) = D sin θ。式15−1。\n斜距離D、高低角θそれぞれの観測値の標準偏差をσ_D、σ_θとする。また、TSによる距離測定と角度測定は互いに影響を与えないものとし、その他の誤差は考えないものとする。\n斜距離Dと高低角θの観測が互いに独立であることから、両者の共分散は0となる。それぞれの観測値の分散をσ_D²、σ_θ²とした場合、高低差Zの分散σ_Z²は、誤差伝播の法則から式15−2で求められる。\nσ_Z² = (∂f(D,θ)/∂D)² σ_D² + (∂f(D,θ)/∂θ)² σ_θ²。式15−2。\nここで、既知点Aから求点Bを観測した測定値は、斜距離の測定距離100.000 m、高低角24° 00′ 00″であった。使用したTSの距離測定の精度（標準偏差）は（5＋5×10⁻⁶D）mm（Dはmm単位の測定距離）、角度測定の精度（標準偏差）は5″とする。このとき、高低差Zの標準偏差は幾らか。最も近いものを次の1〜5の中から選べ。\nただし、式15−1及び式15−2の測定距離の単位はmm、角度の単位はラジアンとし、1ラジアンは（2×10⁵）″とする。\nなお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.0 mm"
+      },
+      {
+        "label_official": "2",
+        "text": "3.2 mm"
+      },
+      {
+        "label_official": "3",
+        "text": "4.6 mm"
+      },
+      {
+        "label_official": "4",
+        "text": "5.5 mm"
+      },
+      {
+        "label_official": "5",
+        "text": "6.1 mm"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "放射法で求めた高低差ゼットの標準偏差に最も近いものを選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。高低差の標準偏差。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トータルステーション、以下ティーエスという、を用いて、放射法により既知点エーから求点ビーまでの高低差を求めるものとする。斜距離をディー、高低角をシータ、高低差をゼットとすると、式15の1で、ゼットはエフのディーとシータ、すなわちディーにシータのサインを掛けた値です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "斜距離ディー、高低角シータそれぞれの観測値の標準偏差を、シグマの添字ディー、シグマの添字シータとする。また、ティーエスによる距離測定と角度測定は互いに影響を与えないものとし、その他の誤差は考えないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "斜距離と高低角の観測が互いに独立であることから、両者の共分散はゼロとなる。それぞれの観測値の分散をシグマの添字ディーの二乗、シグマの添字シータの二乗とする。誤差伝播の法則から、式15の2で、高低差の分散、つまりシグマの添字ゼットの二乗は、エフをディーで偏微分した値の二乗にシグマの添字ディーの二乗を掛けた値と、エフをシータで偏微分した値の二乗にシグマの添字シータの二乗を掛けた値の和です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "既知点エーから求点ビーを観測した測定値は、斜距離100点零零零メートル、高低角24度0分0秒であった。ティーエスの距離測定の標準偏差は、5に5かける10のマイナス6乗かけるディーを足した値をミリメートルで表す。ディーはミリメートル単位の測定距離です。角度測定の標準偏差は5秒とする。このとき、高低差ゼットの標準偏差は幾らか。最も近いものを1番から5番の中から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-5",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、式15の1と式15の2の測定距離の単位はミリメートル、角度の単位はラジアンとし、1ラジアンは2かける10の5乗秒とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-6",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2点零ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3点二ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4点六ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5点五ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6点一ミリメートル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射法で求めた高低差ゼットの標準偏差に最も近いものを選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。高低差の標準偏差は約3.2ミリメートルです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の3.2ミリメートルは、距離と角度の測定のばらつきを合わせた値です。条件は、斜距離100メートル、高低角24度です。距離は10万ミリメートルに直します。5に100万分の5と距離の積を足すので、距離の標準偏差は5.5ミリメートルです。角度の標準偏差5秒は、1ラジアンの20万秒で割り、0.000025ラジアンです。高低差は距離に角度のサインを掛ける式です。距離の小さなずれが高低差に伝わる割合は、24度のサインです。角度の小さなずれの係数は、距離と24度のコサインの積です。各係数と標準偏差の積は、それぞれ約2.24と2.28ミリメートルです。二つの誤差は独立なので、それぞれを二乗して足し、平方根を取ると約3.2ミリメートルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "独立な測定値のばらつきは、求めたい量への影響に直し、二乗してから足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3.2 mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4.6 mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5.5 mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6.1 mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2.0",
+      "meaning": "小数",
+      "reading": "2点零"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "3.2",
+      "meaning": "小数",
+      "reading": "3点二"
+    },
+    {
+      "literal": "4.6",
+      "meaning": "小数",
+      "reading": "4点六"
+    },
+    {
+      "literal": "5.5",
+      "meaning": "小数",
+      "reading": "5点五"
+    },
+    {
+      "literal": "6.1",
+      "meaning": "小数",
+      "reading": "6点一"
+    },
+    {
+      "literal": "∂",
+      "meaning": "偏微分",
+      "reading": "で偏微分する"
+    },
+    {
+      "literal": "σ",
+      "meaning": "標準偏差を表す記号",
+      "reading": "シグマ"
+    },
+    {
+      "literal": "″",
+      "meaning": "角度の単位",
+      "reading": "秒"
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の二乗"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "距離100メートルを100000ミリメートルに直すと、距離の標準偏差は5点五ミリメートルです。角度の標準偏差5秒を200000で割ると、零点零零零零二五ラジアンです。距離で偏微分した係数は24度のサイン、角度で偏微分した係数は100000に24度のコサインを掛けた値です。それぞれに対応する標準偏差を掛けて二乗し、足し合わせます。",
+      "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "距離と角度のばらつきを合成",
+      "rows": [
+        [
+          "距離の影響",
+          "sin 24° × 5.5 ≈ 2.24 mm"
+        ],
+        [
+          "角度の影響",
+          "100,000 × cos 24° × 0.000025"
+        ],
+        [
+          "角度の寄与",
+          "約2.28 mm"
+        ],
+        [
+          "合成",
+          "√(2.24² ＋ 2.28²) ≈ 3.2 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの影響を高低差のmmに換算",
+      "pinned_numbers": [
+        [
+          "斜距離・高低角",
+          "100.000 m、24°"
+        ],
+        [
+          "距離の標準偏差",
+          "5 ＋ 5 × 10⁻⁶D mm、Dはmm"
+        ],
+        [
+          "角度の標準偏差",
+          "5秒、1ラジアン＝200,000秒"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "question_id": "denshi-kiki-kumitate3-2025-late-gakka-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D04-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D04-%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E9%9B%BB%E5%AD%90%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "attribution": "出典：中央職業能力開発協会 令和7年度後期 3級電子機器組立て（電子機器組立て作業）学科試験 問16。解説は過去問AIの独自作成。",
+    "official_question_label": "16"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）の「色又は数字による電線の識別」によれば、配線の色別において、緑／黄の組合せ、及び緑は保護接地線の識別に使用するものであるが、その他の目的に使用してもよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "日本産業規格の電線の識別について、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。保護接地線の識別色。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格ジスの、色又は数字による電線の識別によれば、配線の色別において、緑と黄の組合せ、及び緑は保護接地線の識別に使用するものであるが、その他の目的に使用してもよい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格の電線の識別について、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。保護接地線の色は、別の用途に自由には使えません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "緑と黄の組み合わせや緑を、保護接地以外にも使えるという記述です。保護接地線は、機器の外側などを地面につなぎ、故障時の危険を減らす線です。色で見分けられることが安全につながるため、別の用途への使用には制限があります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電線の色には安全上の意味があり、保護接地の色は取り違えを防ぐために区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "その他の目的に使用してもよい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "保護接地線の識別",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の選択肢ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の選択肢ラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "／",
+      "meaning": "配線の識別色の組合せ",
+      "reading": "と"
+    }
+  ],
+  "visuals": []
+}

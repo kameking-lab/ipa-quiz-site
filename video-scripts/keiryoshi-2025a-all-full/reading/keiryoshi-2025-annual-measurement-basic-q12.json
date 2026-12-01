@@ -1,0 +1,248 @@
+{
+  "question_id": "keiryoshi-2025-annual-measurement-basic-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/7_R07ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 一基 問12（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "2 枚の硬貨を同時に投げるとき、表の出る枚数の期待値として正しいものを次の中から一つ選べ。ただし、いずれの硬貨も表と裏が出る確率は同じとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5/4"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "3/4"
+      },
+      {
+        "label_official": "4",
+        "text": "1/2"
+      },
+      {
+        "label_official": "5",
+        "text": "1/4"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2枚の硬貨を同時に投げるとき、表の出る枚数の期待値として正しいものを次の中から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。硬貨の表の期待値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2枚の硬貨を同時に投げるとき、表の出る枚数の期待値として正しいものを次の中から一つ選べ。ただし、いずれの硬貨も表と裏が出る確率は同じとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、4分の5。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、4分の3。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2分の1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、4分の1。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2枚の硬貨を同時に投げるとき、表の出る枚数の期待値として正しいものを次の中から一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2枚の硬貨から出る表の枚数の期待値は、1枚です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、硬貨は2枚あり、どちらも表と裏の確率が同じです。期待値は、何度も試したときの平均です。1枚の結果を、表なら1枚、裏なら0枚と数えると、平均は2分の1枚です。2枚分の平均を足して1枚です。1番の4分の5と3番の4分の3は、2枚の平均の和と合いません。4番の2分の1は硬貨1枚の場合で、5番の4分の1も2枚分の平均の和とは違います。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "硬貨1枚あたりの平均は2分の1枚で、2枚分を足すと期待値は1枚です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1/2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "5/4",
+      "meaning": "式または演算",
+      "reading": "4分の5"
+    },
+    {
+      "literal": "3/4",
+      "meaning": "式または演算",
+      "reading": "4分の3"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "式または演算",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "式または演算",
+      "reading": "4分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "表が出る枚数の期待値",
+      "rows": [
+        [
+          "硬貨1枚の期待値",
+          "1 × 1/2 + 0 × 1/2 = 1/2枚"
+        ],
+        [
+          "硬貨2枚の期待値",
+          "1/2 + 1/2 = 1枚"
+        ]
+      ],
+      "progressive": true,
+      "caption": "期待値は、試行を繰り返したときの平均",
+      "pinned_numbers": [
+        [
+          "硬貨",
+          "2枚"
+        ],
+        [
+          "各硬貨が表になる確率",
+          "1/2"
+        ]
+      ]
+    }
+  ]
+}

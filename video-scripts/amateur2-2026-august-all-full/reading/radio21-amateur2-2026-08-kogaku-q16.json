@@ -1,0 +1,396 @@
+{
+  "question_id": "radio21-amateur2-2026-08-kogaku-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku-kaito.pdf",
+    "attribution": "出典：公益財団法人日本無線協会"
+  },
+  "original": {
+    "prompt": "次の記述は、30〔MHz〕を超える電波の強度に対する安全基準及び電波の強度の算出方法の概要について述べたものである。□内に入れるべき字句の正しい組合せを下の番号から選べ。\n\n次の表は、アマチュア局に適用する基準値の一部を示したものである。ただし、fはMHzを単位とする周波数とし、電界強度、磁界強度及び電力束密度は、それらの6分間における平均値とする。\n\n周波数｜電界強度の実効値E〔V/m〕｜磁界強度の実効値H〔A/m〕｜電力束密度の実効値S〔mW/cm²〕\n30MHzを超え300MHz以下｜27.5｜0.0728｜0.2\n300MHzを超え1.5GHz以下｜1.585√f｜√f/237.8｜f/1500\n1.5GHzを超え300GHz以下｜61.4｜0.163｜1\n\nこの表の電力束密度Sを算出する基本算出式は、次式で与えられている。\nS=PG/A×K〔mW/cm²〕\nP：空中線入力電力〔W〕　G：空中線の主放射方向の絶対利得（真数）\nR：空中線からの距離（算出地点までの距離）〔m〕　K：大地等の反射係数\n\nまた、上記のSと電界強度E〔V/m〕の相互換算をする場合には、次式を用いる。\nS=B/3770〔mW/cm²〕",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：4πR²　B：2E"
+      },
+      {
+        "label_official": "2",
+        "text": "A：4πR²　B：E²"
+      },
+      {
+        "label_official": "3",
+        "text": "A：40πR²　B：2E"
+      },
+      {
+        "label_official": "4",
+        "text": "A：40πR²　B：E²"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "電力束密度の算出式の空欄エーとビーの、正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。電波の強度の安全基準。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、30メガヘルツを超える電波の強度に対する安全基準及び電波の強度の算出方法の概要について述べたものです。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。表はアマチュア局に適用する基準値の一部です。エフはメガヘルツを単位とする周波数で、電界強度、磁界強度及び電力束密度はそれぞれ6分間の平均値とします。表の電力束密度エスの基本算出式は、空欄エーを分母にしたピー掛けるジーに、ケーを掛けた値です。単位はミリワット毎平方センチメートルです。ピーは空中線入力電力で単位はワット。ジーは空中線の主放射方向の絶対利得の真数。アールは空中線から算出地点までの距離で単位はメートル。ケーは大地等の反射係数です。電力束密度エスと電界強度イーを相互換算する式では、エスは空欄ビーを3770で割った値です。単位はミリワット毎平方センチメートルです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "表の各列は、周波数、電界強度の実効値、磁界強度の実効値、電力束密度の実効値です。電界の単位はボルト毎メートル、磁界はアンペア毎メートル、電力束密度はミリワット毎平方センチメートルです。30メガヘルツを超え300メガヘルツ以下では、順に27.5、0.0728、0.2です。300メガヘルツを超え1.5ギガヘルツ以下では、1.585掛けるエフの平方根、エフの平方根を237.8で割った値、エフを1500で割った値です。1.5ギガヘルツを超え300ギガヘルツ以下では、61.4、0.163、1です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄エーは、4掛けるパイ掛けるアールの2乗、空欄ビーは、2掛けるイー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄エーは、4掛けるパイ掛けるアールの2乗、空欄ビーは、イーの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄エーは、40掛けるパイ掛けるアールの2乗、空欄ビーは、2掛けるイー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄エーは、40掛けるパイ掛けるアールの2乗、空欄ビーは、イーの2乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電力束密度の算出式の空欄エーとビーの、正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。分母は40パイと距離の二乗の積で、電界から換算するときの分子は電界の二乗です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番を判断する条件は、電力の密度をミリワット毎平方センチメートルで表すことです。電波が球に広がるとき、半径アールの球の面積は4パイアールの二乗です。その面積で割ると、ワット毎平方メートルになります。1ワットは1,000ミリワット、1平方メートルは1万平方センチメートルです。換算すると値は10分の1なので、分母を10倍の40パイアールの二乗にします。電界の強さから出す場合、電力の密度は電界の二乗に比例します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、分母を4パイとし、電界を2倍しています。単位の換算と、電界の二乗が抜けています。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、電界を二乗する点は合いますが、球の面積からの単位の換算がまだありません。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、分母は40パイですが、電界を2倍にしています。電界を自分自身に掛けます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電力を面積で割った後で単位をそろえ、電界から求める場合は電界の二乗を使います。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4πR²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4πR²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2E",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "40πR²　B：E²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "4πR²",
+      "meaning": "式または演算",
+      "reading": "4掛けるパイ掛けるアールの2乗"
+    },
+    {
+      "literal": "2E",
+      "meaning": "ラベルまたは略号",
+      "reading": "2掛けるイー"
+    },
+    {
+      "literal": "²",
+      "meaning": "式または演算",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "E",
+      "meaning": "ラベルまたは略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "40πR²",
+      "meaning": "式または演算",
+      "reading": "40掛けるパイ掛けるアールの2乗"
+    },
+    {
+      "literal": "〔mW/cm²〕",
+      "meaning": "式または演算",
+      "reading": "ミリワット毎平方センチメートル"
+    },
+    {
+      "literal": "〔W/m²〕",
+      "meaning": "式または演算",
+      "reading": "ワット毎平方メートル"
+    },
+    {
+      "literal": "mW/cm²",
+      "meaning": "数値・単位",
+      "reading": "ミリワット毎平方センチメートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "K",
+      "meaning": "ラベルまたは略号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "PGK",
+      "meaning": "ラベルまたは略号",
+      "reading": "ピージーケー"
+    },
+    {
+      "literal": "〔W〕",
+      "meaning": "数値・単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "〔m〕",
+      "meaning": "数値・単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "P",
+      "meaning": "ラベルまたは略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "R",
+      "meaning": "ラベルまたは略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "S",
+      "meaning": "ラベルまたは略号",
+      "reading": "エス"
+    },
+    {
+      "literal": "W/m²",
+      "meaning": "数値・単位",
+      "reading": "ワット毎平方メートル"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "S=E²/3770",
+      "meaning": "式または演算",
+      "reading": "エスはイーの2乗を3770で割った値"
+    },
+    {
+      "literal": "S=E²/377",
+      "meaning": "式または演算",
+      "reading": "エスはイーの2乗を377で割った値"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "/questions/amateur2/2026-08-kogaku-q16.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電力束密度の単位を換算する",
+      "rows": [
+        [
+          "球の面積で割る",
+          "PGK ÷ (4πR²)、単位はW/m²"
+        ],
+        [
+          "単位を換算",
+          "1 W/m² ＝ 0.1 mW/cm²"
+        ],
+        [
+          "換算後の式",
+          "PGK ÷ (40πR²)"
+        ],
+        [
+          "電界からの換算",
+          "S ＝ E² ÷ 3770"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電界から求めるときはEを2乗",
+      "pinned_numbers": [
+        [
+          "空中線入力電力",
+          "P〔W〕"
+        ],
+        [
+          "空中線からの距離",
+          "R〔m〕"
+        ],
+        [
+          "電界強度",
+          "E〔V/m〕"
+        ],
+        [
+          "電力束密度",
+          "S〔mW/cm²〕"
+        ]
+      ]
+    }
+  ]
+}

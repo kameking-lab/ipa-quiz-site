@@ -1,0 +1,264 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問48（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "細胞外液性造影剤を用いたMRI 検査前に確認を要する血液検査項目で正しいの\nはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ALT"
+      },
+      {
+        "label_official": "2",
+        "text": "AST"
+      },
+      {
+        "label_official": "3",
+        "text": "BUN"
+      },
+      {
+        "label_official": "4",
+        "text": "eGFR"
+      },
+      {
+        "label_official": "5",
+        "text": "白血球数"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "細胞外液性造影剤を用いたエムアールアイ検査前に確認を要する血液検査項目で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。造影検査前の血液検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "細胞外液性造影剤を用いたエムアールアイ検査前に確認を要する血液検査項目で正しいのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーエルティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーエスティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビーユーエヌ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、eGFR。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、白血球数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "細胞外液性造影剤を用いたエムアールアイ検査前に確認を要する血液検査項目で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。eGFR。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エムアールアイの細胞外液性ガドリニウム造影剤は主に腎臓から排泄されます。高度腎障害などでは腎性全身性線維症、エヌエスエフ、のリスクを考慮するため、緊急検査などやむを得ない場合を除き、投与前にeGFR、推算糸球体濾過量、で腎機能を評価します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーエルティーは肝細胞障害の指標である。細胞外液性ガドリニウム造影剤は主に腎臓から排泄されるため、投与前に必ず確認する項目ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーエスティーも肝障害などの指標で、細胞外液性造影剤の投与前に確認すべき主な項目ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビーユーエヌも腎機能に関係するが、食事・脱水・消化管出血などの影響を受けやすく、腎機能を評価するには不十分である。ガドリニウム造影剤のリスク評価には、通常eGFRが用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、白血球数は感染や炎症などの指標で、造影剤投与の可否を判断する主な項目ではない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "腎機能、造影剤の種類、検査の必要性を踏まえて使用を判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ALT",
+      "error_span": "ALT",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "AST",
+      "error_span": "AST",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "BUN",
+      "error_span": "BUN",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "eGFR",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "白血球数",
+      "error_span": "白血球数",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRI",
+      "meaning": "ラベルまたは略号",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "ALT",
+      "meaning": "ラベルまたは略号",
+      "reading": "エーエルティー"
+    },
+    {
+      "literal": "AST",
+      "meaning": "ラベルまたは略号",
+      "reading": "エーエスティー"
+    },
+    {
+      "literal": "BUN",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビーユーエヌ"
+    },
+    {
+      "literal": "NSF",
+      "meaning": "ラベルまたは略号",
+      "reading": "エヌエスエフ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://cdn.jsn.or.jp/data/guideline_nsf_20240520.pdf"
+    }
+  ]
+}

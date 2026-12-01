@@ -1,0 +1,338 @@
+{
+  "question_id": "sokuryoshi-2026-annual-am-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278970.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278971.pdf",
+    "attribution": "出典：国土地理院 令和8年測量士試験 午前 No.7（公式問題・公式解答）。原文は原本画像、解説は過去問AIの独自作成。",
+    "official_question_label": "〔No. 7〕"
+  },
+  "original": {
+    "prompt": "公共測量におけるトータルステーションを用いた1級基準点測量において、図7に示すように、点A、点B間の斜距離及び高低角の観測を行い、観測結果を得た。点A、点B間の基準面上の距離を示す数式として最も適当なものはどれか。次のページの1〜5の中から選べ。\nただし、数式中の記号が示すものは表7のとおりとし、点A及び点Bにおける器械高、目標高及び反射鏡高は、図7のとおりそれぞれ同じとする。",
+    "conditions": [
+      "表7。点Aの標高はH_A、点Bの標高はH_B。点Aと点Bの間の斜距離はD。",
+      "点Aから点B方向の高低角はα_A。ただしα_A > 0。点Bから点A方向の高低角はα_B。ただしα_B < 0。",
+      "点A、点Bにおける器械高はそれぞれi_A、i_B、目標高及び反射鏡高はそれぞれf_A、f_B。",
+      "地球の平均曲率半径はR。点A、点Bのジオイド高を平均した値はN。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)＋(H_B＋i_B)}/2＋N]"
+      },
+      {
+        "label_official": "2",
+        "text": "Dcos((α_A＋α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]"
+      },
+      {
+        "label_official": "3",
+        "text": "Dcos((α_A−α_B)/2) × R/[R＋{(H_A＋i_A)＋(H_B＋i_B)}/2＋N]"
+      },
+      {
+        "label_official": "4",
+        "text": "Dcos((α_A−α_B)/2) × R/[R＋{(H_A＋i_A)−(H_B＋i_B)}/2＋N]"
+      },
+      {
+        "label_official": "5",
+        "text": "Dcos(√(α_A×α_B)) × R/[R＋√((H_A＋i_A)×(H_B＋i_B))＋N]"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "点エーと点ビーの基準面上の距離を示す数式として最も適当なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。斜距離と基準面上の距離。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つの測点の側面図です。斜距離は、標高の低い点エーから高い点ビーへ上がる一本の線で表されています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共測量におけるトータルステーションを用いた1級基準点測量で、点エーと点ビーの間の斜距離及び高低角を観測した。点エーと点ビーの間の基準面上の距離を示す数式として最も適当なものはどれか。1番から5番の中から選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、式に使う記号は表7で定義し、点エーと点ビーのそれぞれで、器械高、目標高及び反射鏡高は同じとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表7。点エーの標高はエイチの添字エー、点ビーの標高はエイチの添字ビー。二点の間の斜距離はディー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エーからビー方向の高低角はアルファの添字エー。ただしゼロより大きい。ビーからエー方向の高低角はアルファの添字ビー。ただしゼロより小さい。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エー、ビーでの器械高はアイの添字エー、アイの添字ビー。目標高及び反射鏡高はエフの添字エー、エフの添字ビー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "地球の平均曲率半径はアール。点エーと点ビーのジオイド高を平均した値はエヌ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーに、アルファの添字エーとアルファの添字ビーの和を2で割った角のコサインを掛け、さらに次の分数を掛けます。分子はアール。分母は、アールに、エイチの添字エーとアイの添字エーを足した値と、エイチの添字ビーとアイの添字ビーを足した値の和を2で割った値とエヌを足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーに、アルファの添字エーとアルファの添字ビーの和を2で割った角のコサインを掛け、さらに次の分数を掛けます。分子はアール。分母は、アールに、エイチの添字エーとアイの添字エーを足した値と、エイチの添字ビーとアイの添字ビーを足した値の差を2で割った値とエヌを足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーに、アルファの添字エーとアルファの添字ビーの差を2で割った角のコサインを掛け、さらに次の分数を掛けます。分子はアール。分母は、アールに、エイチの添字エーとアイの添字エーを足した値と、エイチの添字ビーとアイの添字ビーを足した値の和を2で割った値とエヌを足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーに、アルファの添字エーとアルファの添字ビーの差を2で割った角のコサインを掛け、さらに次の分数を掛けます。分子はアール。分母は、アールに、エイチの添字エーとアイの添字エーを足した値と、エイチの添字ビーとアイの添字ビーを足した値の差を2で割った値とエヌを足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーに、アルファの添字エーとアルファの添字ビーの積の平方根のコサインを掛け、さらに次の分数を掛けます。分子はアール。分母は、アールに、エイチの添字エーとアイの添字エーを足した値と、エイチの添字ビーとアイの添字ビーを足した値の積の平方根とエヌを足したものです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点エーと点ビーの基準面上の距離を示す数式として最も適当なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。高低角を引いて半分にし、2地点の高さを平均して補正する式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、斜めに測った距離を、水平にしたあと基準面上の距離に直す式です。条件は、エーからビーへの角度が正で、ビーからエーへの角度が負です。二つの角度を同じ向きとして平均するため、エーの角度からビーの角度を引き、2で割ります。この角度のコサインを斜距離に掛けると、測った高さでの水平距離です。次に、標高に器械高を足した値をエーとビーで平均し、ジオイド高を加えます。この高さがある分、測った場所の曲率半径は基準面より大きくなります。地球の平均曲率半径を、高さを足した半径で割った比を掛けて補正します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水平に直すときは観測角の符号に着目し、基準面に直すときは2地点の高さの平均を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "α_A＋α_B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "α_A＋α_B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "α_A−α_B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "{(H_A＋i_A)−(H_B＋i_B)}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "√(α_A×α_B)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "α_A",
+      "meaning": "エーからビーへの高低角",
+      "reading": "アルファの添字エー"
+    },
+    {
+      "literal": "α_B",
+      "meaning": "ビーからエーへの高低角",
+      "reading": "アルファの添字ビー"
+    },
+    {
+      "literal": "cos",
+      "meaning": "余弦",
+      "reading": "コサイン"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数の区切り",
+      "reading": "分母と分子を明示"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "点ビーから見下ろす角が負なので、斜距離の水平成分を求めるときには、点エー側の角度からビー側の角度を引いて2で割った角度を用います。次いで両点の標高と器械高の和を平均し、平均ジオイド高を加えます。その高さを地球の平均曲率半径に加えた値を分母、平均曲率半径を分子とする比を、水平成分に掛けます。",
+      "source": "https://www.gsi.go.jp/common/000278970.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "斜距離から基準面上の距離へ",
+      "rows": [
+        [
+          "高低角をそろえる",
+          "(αA − αB) ÷ 2"
+        ],
+        [
+          "水平距離にする",
+          "斜距離 × cos(そろえた角)"
+        ],
+        [
+          "観測地点の高さ",
+          "標高と器械高の平均 ＋ ジオイド高"
+        ],
+        [
+          "基準面に直す",
+          "水平距離 × R ÷ (R ＋ 高さ)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "角度補正と高さの補正を順に行う"
+    }
+  ]
+}

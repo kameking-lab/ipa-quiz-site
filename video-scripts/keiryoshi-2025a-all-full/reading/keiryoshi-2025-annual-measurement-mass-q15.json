@@ -1,0 +1,351 @@
+{
+  "question_id": "keiryoshi-2025-annual-measurement-mass-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/8_R07keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 計質 問15（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "オシロスコープを用いて正弦波信号の測定を行ったところ、図のような波形が観測された。この波形の周波数と振幅（ピークピーク値）の組合せとして正しいものを一つ選べ。ただし、オシロスコープの水平軸および垂直軸のスケールは、単位グリッドあたりそれぞれ 10 ms、1 V とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15 Hz、4.0 V"
+      },
+      {
+        "label_official": "2",
+        "text": "15 Hz、8.0 V"
+      },
+      {
+        "label_official": "3",
+        "text": "30 Hz、4.0 V"
+      },
+      {
+        "label_official": "4",
+        "text": "30 Hz、8.0 V"
+      },
+      {
+        "label_official": "5",
+        "text": "33 Hz、4.0 V"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この波形の周波数と振幅、ピークピーク値、の組合せとして正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。オシロスコープの波形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "オシロスコープを用いて正弦波信号の測定を行ったところ、図で示された波形が観測された。この波形の周波数と振幅、ピークピーク値、の組合せとして正しいものを一つ選べ。ただし、オシロスコープの水平軸および垂直軸のスケールは、単位グリッドあたりそれぞれ 10ミリ秒、1ボルトとする。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "方眼上にほぼ三周期分の正弦波が描かれています。上下の振れ幅は山から谷まで8目盛で、横方向は10目盛にほぼ三周期です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、15ヘルツ、4.0ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、15ヘルツ、8.0ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、30ヘルツ、4.0ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、30ヘルツ、8.0ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、33ヘルツ、4.0ボルト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この波形の周波数と振幅、ピークピーク値、の組合せとして正しいものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。周波数は30ヘルツ、最も高い点から低い点までは8.0ボルトです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番では、横の目盛り1マスが10ミリ秒、縦の1マスが1ボルトです。横に10マスで3周期あるので、1周期は約33.3ミリ秒です。1秒に30回振動します。縦は、山の頂上から谷の底まで8マスです。1マスが1ボルトなので、ピーク間の電圧は8.0ボルトです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1周期を2倍ほど長く読み、縦の幅を半分にしています。山の間隔と山から谷までを別々に見ます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の8.0ボルトは合っています。15ヘルツだと1周期が約67ミリ秒となり、横の波の間隔より長いです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の30ヘルツは合っています。4.0ボルトは中心から山までで、山から谷までは8.0ボルトです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の33ヘルツは、1周期を3マスとした値に近いです。10マスで3周期なので、1周期は約3.33マスです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "横では1周期の時間を読み、縦では中心からの高さでなく山から谷までの差を読みます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15 Hz、4.0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15 Hz、8.0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30 Hz、4.0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "30 Hz、8.0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "33 Hz、4.0 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "10 ms",
+      "meaning": "数値・単位",
+      "reading": "10ミリ秒"
+    },
+    {
+      "literal": "1 V",
+      "meaning": "数値・単位",
+      "reading": "1ボルト"
+    },
+    {
+      "literal": "15 Hz",
+      "meaning": "数値・単位",
+      "reading": "15ヘルツ"
+    },
+    {
+      "literal": "4.0 V",
+      "meaning": "数値・単位",
+      "reading": "4.0ボルト"
+    },
+    {
+      "literal": "8.0 V",
+      "meaning": "数値・単位",
+      "reading": "8.0ボルト"
+    },
+    {
+      "literal": "30 Hz",
+      "meaning": "数値・単位",
+      "reading": "30ヘルツ"
+    },
+    {
+      "literal": "33 Hz",
+      "meaning": "数値・単位",
+      "reading": "33ヘルツ"
+    },
+    {
+      "literal": "33.3 ms",
+      "meaning": "数値・単位",
+      "reading": "33.3ミリ秒"
+    },
+    {
+      "literal": "8 V",
+      "meaning": "数値・単位",
+      "reading": "8ボルト"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/keiryoshi/keishitsu-q15.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "波形から周波数とピーク間電圧を読む",
+      "rows": [
+        [
+          "図の横10目盛り",
+          "3周期 = 100 ms"
+        ],
+        [
+          "1周期",
+          "100 ÷ 3 ≈ 33.3 ms"
+        ],
+        [
+          "周波数",
+          "1 ÷ 0.0333 ≈ 30 Hz"
+        ],
+        [
+          "ピーク間電圧",
+          "8目盛り × 1 V = 8.0 V"
+        ]
+      ],
+      "progressive": true,
+      "caption": "横は山から次の山、縦は山から谷まで",
+      "pinned_numbers": [
+        [
+          "横1目盛り",
+          "10 ms"
+        ],
+        [
+          "縦1目盛り",
+          "1 V"
+        ]
+      ]
+    }
+  ]
+}

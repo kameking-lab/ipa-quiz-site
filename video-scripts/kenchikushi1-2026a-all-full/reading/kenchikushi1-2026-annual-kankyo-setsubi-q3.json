@@ -1,0 +1,290 @@
+{
+  "question_id": "kenchikushi1-2026-annual-kankyo-setsubi-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka1_2.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅱ（環境・設備）No.3（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "軽作業が行われている室内の定常状態における二酸化炭素濃度を、上限の基準である1,000 ppm以下に保つために、最低限必要な外気の取入量として、最も適当な値は、次のうちどれか。ただし、一人当たりの二酸化炭素発生量は0.030 m³／（h・人）であり、発生した二酸化炭素は直ちに室全体に一様に拡散するものとする。また、外気の二酸化炭素濃度を400 ppmとし、隙間風は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "18 m³／（h・人）"
+      },
+      {
+        "label_official": "2",
+        "text": "20 m³／（h・人）"
+      },
+      {
+        "label_official": "3",
+        "text": "42 m³／（h・人）"
+      },
+      {
+        "label_official": "4",
+        "text": "50 m³／（h・人）"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "二酸化炭素濃度を上限以下に保つ外気の取入量として、最も適当な値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。室内の二酸化炭素濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "軽作業が行われている室内の定常状態における二酸化炭素濃度を、上限の基準である1000ピーピーエム以下に保つために、最低限必要な外気の取入量として、最も適当な値は、次のうちどれか。ただし、一人当たりの二酸化炭素発生量は0.030立方メートル毎時毎人であり、発生した二酸化炭素は直ちに室全体に一様に拡散するものとする。また、外気の二酸化炭素濃度を400ピーピーエムとし、隙間風は考慮しないものとする。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、18立方メートル毎時毎人。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、20立方メートル毎時毎人。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、42立方メートル毎時毎人。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、50立方メートル毎時毎人。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二酸化炭素濃度を上限以下に保つ外気の取入量として、最も適当な値はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。50立方メートル毎時毎人。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "定常時の収支は換気量キューに室内濃度シーアイと外気濃度シーオーの差を掛けた値が、発生量ジーに等しい。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、必要量は発生量を室内外濃度差で割った50立方メートル毎時毎人である。18では濃度差に対する希釈能力が不足し、室内濃度を1000ピーピーエム以下に保てない。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、20立方メートル毎時毎人では濃度上昇が0.030、割る、20、イコール、0.0015となり、外気400ピーピーエムを加えると1900ピーピーエムになる。上限を超える。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、42立方メートル毎時毎人では0.030、割る、42、掛ける、10の6乗、プラス、400がおよそ1114ピーピーエムとなり、基準の1000ピーピーエムを超える。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "濃度差は括弧1000、マイナス、400括弧閉じ、掛ける、10のマイナス6乗、イコール、0.0006なので、キュー、イコール、0.030、割る、0.0006、イコール、50立方メートル毎時毎人となる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "18 m³／（h・人）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20 m³／（h・人）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "42 m³／（h・人）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "50 m³／（h・人）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³／（h・人）",
+      "meaning": "式または演算",
+      "reading": "立方メートル毎時毎人"
+    },
+    {
+      "literal": "1000 ppm",
+      "meaning": "数値・単位",
+      "reading": "1000ピーピーエム"
+    },
+    {
+      "literal": "400 ppm",
+      "meaning": "数値・単位",
+      "reading": "400ピーピーエム"
+    },
+    {
+      "literal": "Q(Ci-Co)=G",
+      "meaning": "式または演算",
+      "reading": "換気量キューに室内濃度シーアイと外気濃度シーオーの差を掛けた値が、発生量ジーに等しい"
+    },
+    {
+      "literal": "1900 ppm",
+      "meaning": "数値・単位",
+      "reading": "1900ピーピーエム"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式または演算",
+      "reading": "、割る、"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "1114 ppm",
+      "meaning": "数値・単位",
+      "reading": "1114ピーピーエム"
+    },
+    {
+      "literal": "⁶",
+      "meaning": "式または演算",
+      "reading": "の6乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または演算",
+      "reading": "、プラス、"
+    },
+    {
+      "literal": "⁻⁶",
+      "meaning": "式または演算",
+      "reading": "のマイナス6乗"
+    },
+    {
+      "literal": "-",
+      "meaning": "式または演算",
+      "reading": "、マイナス、"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    }
+  ]
+}

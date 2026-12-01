@@ -1,0 +1,277 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-pm-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf",
+    "attribution": "出典：厚生労働省「第78回診療放射線技師国家試験」午後 問11（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "放射化学分離で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "溶媒抽出法は溶解度積を利用した分離法である。"
+      },
+      {
+        "label_official": "2",
+        "text": "担体は対象とする放射性核種の同位体に限られる。"
+      },
+      {
+        "label_official": "3",
+        "text": "担体を加えてもラジオコロイドの生成は防げない。"
+      },
+      {
+        "label_official": "4",
+        "text": "無担体の放射性核種の比放射能はその核種によって決まる。"
+      },
+      {
+        "label_official": "5",
+        "text": "目的の放射性核種の沈殿を防ぐためにスカベンジャを加える。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "放射化学分離で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。放射化学分離。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "放射化学分離で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、溶媒抽出法は溶解度積を利用した分離法である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、担体は対象とする放射性核種の同位体に限られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、担体を加えてもラジオコロイドの生成は防げない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、無担体の放射性核種の比放射能はその核種によって決まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、目的の放射性核種の沈殿を防ぐためにスカベンジャを加える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射化学分離で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。無担体の放射性核種の比放射能はその核種によって決まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "無担体、キャリアフリー、の放射性核種は、その核種の原子だけからなります。そのため比放射能は、壊変定数ラムダ、アボガドロ数エヌの添字エー、質量数、原子量、エムから、ラムダエヌの添字エー割るエム、イコール、ln2、掛ける、エヌの添字エー割る括弧ティー½、掛ける、エム括弧閉じ、として核種ごとに一意に決まります。正解は4です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、溶媒抽出法は、互いに混ざらない2液相間の分配、分配係数・分配比、の違いを利用する分離法です。溶解度積を利用するのは沈殿法、共沈法、です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、担体には、目的核種の安定同位体である同位体担体だけでなく、化学的性質の似た別元素の非同位体担体もあります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、極微量の放射性核種は器壁への吸着やラジオコロイドの形成を起こしやすくなります。担体を加えて化学量を増やすと、これらを抑えることができます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、スカベンジャは、不要な放射性不純物を共沈・吸着させて除去するために加えるものです。目的核種の沈殿を防ぐ目的で加えるのは保持担体、ホールドバックキャリア、です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正解は4です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "溶媒抽出法は溶解度積を利用した分離法である。",
+      "error_span": "溶媒抽出法は溶解度積を利用した分離法である",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "担体は対象とする放射性核種の同位体に限られる。",
+      "error_span": "担体は対象とする放射性核種の同位体に限られる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "担体を加えてもラジオコロイドの生成は防げない。",
+      "error_span": "担体を加えてもラジオコロイドの生成は防げない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "無担体の放射性核種の比放射能はその核種によって決まる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "目的の放射性核種の沈殿を防ぐためにスカベンジャを加える。",
+      "error_span": "目的の放射性核種の沈殿を防ぐためにスカベンジャを加える",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_A",
+      "meaning": "式または演算",
+      "reading": "の添字エー"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "λ",
+      "meaning": "式または演算",
+      "reading": "ラムダ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "·",
+      "meaning": "式または演算",
+      "reading": "、掛ける、"
+    },
+    {
+      "literal": "（",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "式または演算",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    }
+  ]
+}

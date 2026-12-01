@@ -1,0 +1,306 @@
+{
+  "question_id": "keiryoshi-2025-annual-measurement-basic-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/7_R07ichiki.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 一基 問5（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "次の文中のa、bの組合せとして正しいものを以下の中から一つ選べ。\n\ny＝cos xのグラフは、直線x＝aに対して線対称で、点(b, 0)に対して点対称である。ただし、m、nは整数である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "mπ＋π/2／nπ"
+      },
+      {
+        "label_official": "2",
+        "text": "mπ＋π/2／nπ＋π/2"
+      },
+      {
+        "label_official": "3",
+        "text": "mπ／nπ"
+      },
+      {
+        "label_official": "4",
+        "text": "mπ／nπ＋π/2"
+      },
+      {
+        "label_official": "5",
+        "text": "mπ＋π/4／nπ＋π/4"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の文中のa、bの組合せとして正しいものを以下の中から一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。余弦関数の対称性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文中のエー、ビーの組合せとして正しいものを以下の中から一つ選べ。ワイ、イコール、cos エックスのグラフは、直線エックス、イコール、エーに対して線対称で、点括弧ビー, 0括弧閉じに対して点対称である。ただし、エム、エヌは整数である。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーはエム掛けるパイに2分のパイを足した値。ビーはエヌ掛けるパイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーはエム掛けるパイに2分のパイを足した値。ビーはエヌ掛けるパイに2分のパイを足した値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーはエム掛けるパイ。ビーはエヌ掛けるパイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーはエム掛けるパイ。ビーはエヌ掛けるパイに2分のパイを足した値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エーはエム掛けるパイに4分のパイを足した値。ビーはエヌ掛けるパイに4分のパイを足した値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の文中のa、bの組合せとして正しいものを以下の中から一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。線対称の軸はエム・パイ、点対称の中心はエヌ・パイにパイの半分を足した位置です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のコサインの波は、エックスが0の山で左右を折り返すと重なります。山や谷の位置は、整数エムにパイを掛けた位置です。波が横軸を横切る位置で半回転すると、プラス側とマイナス側が重なります。その位置は、整数エヌにパイを掛け、パイの半分を足したところです。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、横軸と交わる位置を対称の軸、山や谷を点対称の中心にしています。波は逆の対応です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、点対称の中心が合います。線対称の軸は横軸を横切る位置でなく、山や谷を通ります。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の線対称の軸は合います。点対称の中心は、山や谷からパイの半分ずれた横軸上です。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、両方をパイの4分の1だけずらしています。そこは山や谷でも、横軸を横切る位置でもありません。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コサインの波は山や谷で折り返せ、横軸との交点を中心に半回転できます。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "mπ＋π/2／nπ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "mπ＋π/2／",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "／nπ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "mπ／nπ＋π/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "π/4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式または演算",
+      "reading": "、イコール、"
+    },
+    {
+      "literal": "(",
+      "meaning": "式または演算",
+      "reading": "括弧"
+    },
+    {
+      "literal": ")",
+      "meaning": "式または演算",
+      "reading": "括弧閉じ"
+    },
+    {
+      "literal": "/",
+      "meaning": "区切りまたは記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "π",
+      "meaning": "式または演算",
+      "reading": "パイ"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または演算",
+      "reading": "、プラス、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_images": [
+        "/images/questions/keiryoshi/ichiki-q5.png"
+      ],
+      "source_refs": [
+        "choices[1]",
+        "choices[2]",
+        "choices[3]",
+        "choices[4]",
+        "choices[5]"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "コサインの波の2つの対称性",
+      "rows": [
+        [
+          "線対称の軸",
+          "x = mπ、山または谷を通る縦線"
+        ],
+        [
+          "点対称の中心",
+          "(nπ + π/2, 0)、横軸の交点"
+        ]
+      ],
+      "progressive": true,
+      "caption": "折り返しと半回転で重なる場所を比べる"
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "question_id": "kenchikushi1-2026-annual-houki-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka3.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅲ（法規）No.27（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "以下の条件に該当する建築物の新築に係る設計に際して、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。",
+    "conditions": [
+      "構造：耐火構造",
+      "用途：共同住宅",
+      "階数：地上3 階建て",
+      "延べ面積：2,000 m²"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "各戸の界壁を天井裏に達せしめる代わりに、天井の構造については、隣接する住戸からの騒音を低減する性能が確保された天井であって、かつ、延焼を有効に防止することができる強化天井とし、共用廊下に通ずる出入口には防火設備を設置することとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "当該建築物の新築に係る設計受託契約を締結する際に、建築士の氏名、報酬の額及び支払の時期、契約の解除に関する事項などを記載した書面を、署名をして、建築主との間で相互に交付することとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋内消火栓設備を設置する代わりに、壁及び天井を難燃材料で仕上げることとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "｢住宅の品質確保の促進等に関する法律｣に基づく｢耐震等級２（構造躯体の倒壊等防止）｣を表示するため、極めて稀に発生する地震による力の1.2 倍の力に対して倒壊、崩壊等しないことを確認した。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法その他の法令上、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。共同住宅の設計と法令。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の条件に該当する建築物の新築に係る設計に際して、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "構造、耐火構造。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "用途、共同住宅。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "階数、地上3階建て。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "延べ面積、2000平方メートル。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、各戸の界壁を天井裏に達せしめる代わりに、天井の構造については、隣接する住戸からの騒音を低減する性能が確保された天井であって、かつ、延焼を有効に防止することができる強化天井とし、共用廊下に通ずる出入口には防火設備を設置することとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、当該建築物の新築に係る設計受託契約を締結する際に、建築士の氏名、報酬の額及び支払の時期、契約の解除に関する事項などを記載した書面を、署名をして、建築主との間で相互に交付することとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、屋内消火栓設備を設置する代わりに、壁及び天井を難燃材料で仕上げることとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、｢住宅の品質確保の促進等に関する法律｣に基づく｢耐震等級2、構造躯体の倒壊等防止、｣を表示するため、極めて稀に発生する地震による力の1.2倍の力に対して倒壊、崩壊等しないことを確認した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法その他の法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。｢住宅の品質確保の促進等に関する法律｣に基づく｢耐震等級2、構造躯体の倒壊等防止、｣を表示するため、極めて稀に発生する地震による力の1.2倍の力に対して倒壊、崩壊等しないことを確認した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "耐震等級2の地震力は、建築基準法の極めて稀な地震に対する力の1.25倍である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、共同住宅の界壁を小屋裏・天井裏まで達しさせる原則に対し、遮音性能及び防火性能を備えた所定の強化天井等による代替措置が認められる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、延べ面積300平方メートルを超える建築物の設計等の契約では、氏名・報酬・解除等の所定事項を記載し署名等した書面を相互に交付する。設問の2000平方メートルは対象となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、主要構造部が耐火構造の場合等に屋内消火栓の面積基準を緩和する制度があり、設問の耐火構造・2000平方メートルの共同住宅は所定の緩和後の基準内となる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1.2倍では耐震等級2の要件を満たさない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "各戸の界壁を天井裏に達せしめる代わりに、天井の構造については、隣接する住戸からの騒音を低減する性能が確保された天井であって、かつ、延焼を有効に防止することができる強化天井とし、共用廊下に通ずる出入口には防火設備を設置することとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "当該建築物の新築に係る設計受託契約を締結する際に、建築士の氏名、報酬の額及び支払の時期、契約の解除に関する事項などを記載した書面を、署名をして、建築主との間で相互に交付することとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "屋内消火栓設備を設置する代わりに、壁及び天井を難燃材料で仕上げることとした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "｢住宅の品質確保の促進等に関する法律｣に基づく｢耐震等級２（構造躯体の倒壊等防止）｣を表示するため、極めて稀に発生する地震による力の1.2 倍の力に対して倒壊、崩壊等しないことを確認した。",
+      "error_span": "｢住宅の品質確保の促進等に関する法律｣に基づく｢耐震等級２（構造躯体の倒壊等防止）｣を表示するため、極めて稀に発生する地震による力の1.2 倍の力に対して倒壊、崩壊等しないことを確認した",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "2000 m²",
+      "meaning": "数値・単位",
+      "reading": "2000平方メートル"
+    },
+    {
+      "literal": "300m²",
+      "meaning": "数値・単位",
+      "reading": "300平方メートル"
+    },
+    {
+      "literal": "2000m²",
+      "meaning": "数値・単位",
+      "reading": "2000平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断に用いる法令・制度等の参照資料",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

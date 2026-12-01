@@ -1,0 +1,222 @@
+{
+  "question_id": "kenchikushi1-2026-annual-kankyo-setsubi-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gakka1_2.pdf#page=13",
+    "answer_url": "https://www.jaeic.or.jp/.assets/1k-2026-1st-gokakukijun.pdf",
+    "attribution": "出典：公益財団法人建築技術教育普及センター 令和8年一級建築士試験 学科Ⅱ（環境・設備）No.8（問題・最終正答）。解説は独自作成。",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "色彩に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "XYZ表色系は、加法混色の原理に基づいて色を体系化している混色系に分類される。"
+      },
+      {
+        "label_official": "2",
+        "text": "減法混色は、特定の波長の光を吸収する媒質を混ぜ合わせて別の色をつくることをいい、混ぜ合わせを増やすごとに黒に近づく。"
+      },
+      {
+        "label_official": "3",
+        "text": "マンセル表色系において、「５B 4／6」よりも「５B 6／4」と表される色のほうが明度は高い。"
+      },
+      {
+        "label_official": "4",
+        "text": "波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "色彩に関する次の記述のうち、最も不適当なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。色彩。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "色彩に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エックスワイゼット表色系は、加法混色の原理に基づいて色を体系化している混色系に分類される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、減法混色は、特定の波長の光を吸収する媒質を混ぜ合わせて別の色をつくることをいい、混ぜ合わせを増やすごとに黒に近づく。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、マンセル表色系において、5B 6分の4、よりも、5B 4分の6、と表される色のほうが明度は高い。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "色彩に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "赤系の可視光は長波長側、青系は短波長側に位置する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エックスワイゼット表色系は三刺激値によって色を数値化する混色系であり、加法混色の原理に基づく。色票を配列する顕色系とは区別する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、減法混色は色材等による選択的な吸収を重ねるもので、混色が進むと反射又は透過する光が少なくなり黒に近づく。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、マンセル表記は色相、明度、彩度の順である。5B 6分の4の明度4に対して、5B 4分の6は明度6なので後者のほうが明度が高い。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "暖色・寒色という色の印象と、波長の長短の対応が逆になっている。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "XYZ表色系は、加法混色の原理に基づいて色を体系化している混色系に分類される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "減法混色は、特定の波長の光を吸収する媒質を混ぜ合わせて別の色をつくることをいい、混ぜ合わせを増やすごとに黒に近づく。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "マンセル表色系において、「５B 4／6」よりも「５B 6／4」と表される色のほうが明度は高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という。",
+      "error_span": "波長が短く赤みがかった色を暖色、波長が長く青みがかった色を寒色という",
+      "reason_mode": "brief",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "XYZ",
+      "meaning": "ラベルまたは略号",
+      "reading": "エックスワイゼット"
+    },
+    {
+      "literal": "4／6",
+      "meaning": "式または演算",
+      "reading": "6分の4"
+    },
+    {
+      "literal": "6／4",
+      "meaning": "式または演算",
+      "reading": "4分の6"
+    },
+    {
+      "literal": "／",
+      "meaning": "区切りまたは記号",
+      "reading": "、"
+    }
+  ]
+}

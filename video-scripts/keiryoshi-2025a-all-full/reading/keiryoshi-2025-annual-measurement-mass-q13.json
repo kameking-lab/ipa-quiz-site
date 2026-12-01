@@ -1,0 +1,250 @@
+{
+  "question_id": "keiryoshi-2025-annual-measurement-mass-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/8_R07keishitsu.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 計質 問13（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "ある流量計は常温の気体および液体の両方に適用でき、圧力損失が小さく、可動部がないという特徴を有している。この流量計はどれか、次の中から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コリオリ式流量計"
+      },
+      {
+        "label_official": "2",
+        "text": "電磁流量計"
+      },
+      {
+        "label_official": "3",
+        "text": "タービン流量計"
+      },
+      {
+        "label_official": "4",
+        "text": "超音波流量計"
+      },
+      {
+        "label_official": "5",
+        "text": "オリフィス流量計"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この流量計はどれか、次の中から一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。流量計の特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある流量計は常温の気体および液体の両方に適用でき、圧力損失が小さく、可動部がないという特徴を有している。この流量計はどれか、次の中から一つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、コリオリ式流量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、電磁流量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、タービン流量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、超音波流量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、オリフィス流量計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この流量計はどれか、次の中から一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "答えは4番。気体と液体の両方で使え、流れを妨げにくい超音波流量計です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の超音波流量計は、音が流れに沿う場合と逆らう場合の届く時間の違いなどから、流量を求めます。測るために動く部品がなく、流路に突き出す部品が少ない構成なので、圧力の低下が小さくなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のコリオリ式は、測定管を振動させ、その管のねじれなどを検出します。動く部分がないという条件に合いません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の電磁流量計は、電気を通す液体が磁場を横切るときに生じる電圧を使います。普通の気体には使えません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のタービン流量計は、流れによって羽根車が回る速さを測ります。羽根車が動く部品です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のオリフィス流量計は、流路を絞った前後の圧力差を使います。絞るので圧力の低下が大きくなります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "常温の気体と液体に使え、動く部品がなく、流れを妨げにくいのは超音波流量計です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "コリオリ式流量計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電磁流量計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "タービン流量計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "超音波流量計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "オリフィス流量計",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "流量計が測るものと使う条件",
+      "rows": [
+        [
+          "超音波式",
+          "音の伝わり方を測り、流れを妨げにくい"
+        ],
+        [
+          "電磁式",
+          "電気を通す液体が必要"
+        ],
+        [
+          "タービン式",
+          "流れで羽根車が回る"
+        ],
+        [
+          "オリフィス式",
+          "流路を絞り、前後の圧力差を測る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "流体の種類、可動部、圧力の低下を比べる"
+    }
+  ]
+}

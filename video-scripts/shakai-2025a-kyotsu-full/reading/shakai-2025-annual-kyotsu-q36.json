@@ -1,0 +1,277 @@
+{
+  "question_id": "shakai-2025-annual-kyotsu-q36",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/sp_am_05_38.pdf#page=4",
+    "answer_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/s_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "事例を読んで，Ａさんの家族に適用される社会保障制度に関する次の記述のうち，最も適切なものを1つ選びなさい。\n〔事　例〕\n5年前に夫と死別したＡさん（40歳）は，遺族基礎年金を受給しながら中学生の子どもＢさんと2人で暮らしていたが，会社員のＣさんと再婚し3人で一緒に暮らすようになった。Ｃさんは健康保険組合の被保険者である。ＡさんとＢさんはＣさんに生計を維持されるようになったが，ＣさんとＢさんは養子縁組をする予定はない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "再婚前に，Ａさんは児童扶養手当の支給を受けることができた。"
+      },
+      {
+        "label_official": "2",
+        "text": "再婚前に，Ａさんは寡婦年金の支給を受けることができた。"
+      },
+      {
+        "label_official": "3",
+        "text": "再婚後も，Ａさんは引き続き遺族基礎年金の支給を受けることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "再婚後は，ＡさんとＢさんはＣさんの健康保険の被扶養者になることができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "再婚後は，ＡさんではなくＣさんが児童手当の支給を受けることになる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エーさんの家族に適用される社会保障制度について、最も適切なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。家族の社会保障。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事例を読んで、エーさんの家族に適用される社会保障制度に関する次の記述のうち、最も適切なものを1つ選びなさい。事例。5年前に夫と死別したエーさん、40歳は、遺族基礎年金を受給しながら中学生の子どもビーさんと2人で暮らしていたが、会社員のシーさんと再婚し3人で一緒に暮らすようになった。シーさんは健康保険組合の被保険者である。エーさんとビーさんはシーさんに生計を維持されるようになったが、シーさんとビーさんは養子縁組をする予定はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、再婚前に、エーさんは児童扶養手当の支給を受けることができた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、再婚前に、エーさんは寡婦年金の支給を受けることができた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、再婚後も、エーさんは引き続き遺族基礎年金の支給を受けることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、再婚後は、エーさんとビーさんはシーさんの健康保険の被扶養者になることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、再婚後は、エーさんではなくシーさんが児童手当の支給を受けることになる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんの家族に適用される社会保障制度について、最も適切なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。再婚後は、エーさんとビーさんがシーさんの健康保険の扶養に入れます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、再婚相手のシーさんが、エーさんと子どものビーさんの生活を支え、3人で暮らすことに注目しています。配偶者と、その配偶者の子で同じ世帯にいるビーさんは、扶養の条件を満たせます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、再婚前にエーさんが児童扶養手当を受け取れたとしています。受け取っていた遺族基礎年金の額が手当の額を上回るため、差額が生じません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、再婚前に寡婦年金を受け取れたとしています。寡婦年金の支給年齢は60歳から65歳になるまでで、40歳のエーさんはまだ受け取れません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、再婚後も遺族基礎年金を受け取れるとしています。再婚すると、エーさんが受け取る権利は消滅します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、シーさんに児童手当が支給されるとしています。シーさんは養子縁組をしないので、子どもを育てている母親のエーさんが引き続き受け取ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "再婚で変わる年金と、同居や養子縁組の条件が関わる健康保険や児童手当を分けて考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａさんは児童扶養手当の支給を受ける",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "寡婦年金の支給を受ける",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "引き続き遺族基礎年金の支給",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ｃさんの健康保険の被扶養者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ＡさんではなくＣさん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔事　例〕",
+      "meaning": "ラベルまたは略号",
+      "reading": "事例。"
+    },
+    {
+      "literal": "A",
+      "meaning": "ラベルまたは略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ラベルまたは略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "ラベルまたは略号",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "再婚後に利用できる制度",
+      "rows": [
+        [
+          "健康保険",
+          "AさんとBさんはCさんの扶養に入れる"
+        ],
+        [
+          "遺族基礎年金",
+          "Aさんは受給権を失う"
+        ],
+        [
+          "児童手当",
+          "Bさんの母であるAさんが引き続き受給"
+        ]
+      ],
+      "progressive": true,
+      "caption": "3人の同居と、養子縁組をしないことに注目"
+    }
+  ]
+}

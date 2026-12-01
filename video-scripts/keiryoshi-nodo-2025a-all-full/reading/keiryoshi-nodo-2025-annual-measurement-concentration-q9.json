@@ -1,0 +1,258 @@
+{
+  "question_id": "keiryoshi-nodo-2025-annual-measurement-concentration-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.meti.go.jp/policy/economy/hyojun/techno_infra/00_download/3_R07kannou.pdf",
+    "answer_url": "https://www.meti.go.jp/information/license/data/pdf/c251215aj.pdf",
+    "attribution": "出典：経済産業省 第76回計量士国家試験 環濃 問9（問題・訂正版正答）。テキスト化・図の切り出しは過去問AI、解説は独自作成。"
+  },
+  "original": {
+    "prompt": "「JIS K 0121 原子吸光分析通則」に規定されている原子吸光分析法に関する次の記述の中から、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分析結果の信頼性を確保するためには、使用する装置、測定条件、測定操作などを適正に選択することが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "フレーム及び電気加熱炉中で原子がイオン化することによって、基底状態の原子数が減少し、吸光度が低下することがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "定量方法として検量線法を用いる場合の検量線は、直線を示す範囲での使用が望ましい。"
+      },
+      {
+        "label_official": "4",
+        "text": "標準添加法を用いることで、検量線が直線でない場合やバックグラウンド吸収が大きい場合にも、それらの影響を補正せずに正しい定量値が得られる。"
+      },
+      {
+        "label_official": "5",
+        "text": "ゼーマン分裂補正方式は、磁場によってゼーマン分裂したスペクトル線を、バックグラウンド補正に用いる光学系の一方式である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "原子吸光分析について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。原子吸光分析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジスケー 0121原子吸光分析通則、に規定されている原子吸光分析法に関する次の記述の中から、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、分析結果の信頼性を確保するためには、使用する装置、測定条件、測定操作などを適正に選択することが望ましい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、フレーム及び電気加熱炉中で原子がイオン化することによって、基底状態の原子数が減少し、吸光度が低下することがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、定量方法として検量線法を用いる場合の検量線は、直線を示す範囲での使用が望ましい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、標準添加法を用いることで、検量線が直線でない場合やバックグラウンド吸収が大きい場合にも、それらの影響を補正せずに正しい定量値が得られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ゼーマン分裂補正方式は、磁場によってゼーマン分裂したスペクトル線を、バックグラウンド補正に用いる光学系の一方式である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原子吸光分析について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "答えは4番。標準添加法でも、濃度と信号の関係や背景の吸収を確認します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、標準添加法なら、検量線が曲がっていたり背景の吸収が大きかったりしても、そのまま正しく測れるとしています。標準添加法は、同じ試料に量が分かった物質を足し、信号の増え方から元の濃度を求める方法です。濃度と信号が直線の関係になり、別の物質が吸う光も補正する必要があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、機器、操作、設定を目的に合わせることです。これらは測定結果の信頼性に関わります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、原子が電子を失いイオンになる場合です。光を吸う状態の原子が減るので、吸光度が下がることがあります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の検量線は、濃度の分かった試料を使い、信号との関係を表す線です。直線の範囲で使うと濃度が求めやすくなります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のゼーマン分裂補正は、磁場で原子の吸収線が分かれることを利用して、背景の吸収を分けて測ります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "標準添加法では、加えた濃度に応じて信号が直線的に増えることを確かめ、背景の吸収は別に補正します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測定操作などを適正に選択",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "基底状態の原子数が減少",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "直線を示す範囲での使用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "それらの影響を補正せずに正しい定量値が得られる",
+      "error_span": "それらの影響を補正せずに正しい定量値が得られる",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "バックグラウンド補正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "ラベルまたは略号",
+      "reading": "ジス"
+    },
+    {
+      "literal": "K",
+      "meaning": "ラベルまたは略号",
+      "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "標準添加法で濃度を測る条件",
+      "rows": [
+        [
+          "試料に標準を加える",
+          "既知量を段階的に加えて信号を測る"
+        ],
+        [
+          "信号の変化を確認",
+          "濃度と信号の関係が直線になる範囲を使う"
+        ],
+        [
+          "背景を補正する",
+          "目的の物質以外による光の吸収を取り除く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "試料の性質による影響と、背景の吸収を区別"
+    }
+  ]
+}

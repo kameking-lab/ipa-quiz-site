@@ -1,0 +1,285 @@
+{
+  "question_id": "radio21-amateur2-2026-08-kogaku-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/1/ama-2-kogaku-kaito.pdf",
+    "attribution": "出典：公益財団法人日本無線協会"
+  },
+  "original": {
+    "prompt": "次の記述は、FM(F3E)受信機に用いられる周波数弁別器の原理的な動作について述べたものである。□内に入れるべき字句の正しい組合せを下の番号から選べ。\n\n周波数弁別器は、FM(F3E)波の A の変化から信号波を取り出す回路であり、フォスターシーリー回路や B などがある。周波数弁別器の入力周波数－出力電圧特性は C である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：振幅、B：比検波器、C：図2"
+      },
+      {
+        "label_official": "2",
+        "text": "A：振幅、B：リング検波器、C：図1"
+      },
+      {
+        "label_official": "3",
+        "text": "A：周波数、B：比検波器、C：図1"
+      },
+      {
+        "label_official": "4",
+        "text": "A：周波数、B：リング検波器、C：図2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。周波数弁別器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、エフエム、エフスリー イー、受信機に用いられる周波数弁別器の原理的な動作について述べたものである。空欄内に入れるべき字句の正しい組合せを下の番号から選べ。周波数弁別器は、エフエム、エフスリー イー、波の空欄エー の変化から信号波を取り出す回路であり、フォスターシーリー回路や空欄ビー などがある。周波数弁別器の入力周波数、出力電圧特性は空欄シー である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つのグラフは横軸が入力周波数、縦軸が出力電圧です。図1は中心周波数付近で負から正に移るエス字状の曲線で、図2は中心に谷のある曲線です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄エーは振幅。空欄ビーは比検波器。空欄シーは中心周波数に谷がある図2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄エーは振幅。空欄ビーはリング検波器。空欄シーは中心周波数で負から正に移る図1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄エーは周波数。空欄ビーは比検波器。空欄シーは中心周波数で負から正に移る図1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄エーは周波数。空欄ビーはリング検波器。空欄シーは中心周波数に谷がある図2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。周波数、比検波器、図1のエス字状の特性です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の周波数弁別器は、受け取った電波の周波数のずれを電圧の変化に直し、音などの信号を取り出します。比検波器はその一例です。図1では、中心の周波数より低いと電圧が負、高いと正になるので、ずれの向きも分かります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、周波数弁別器が振幅の変化を使うとしています。エフエムでは、情報を置くのは周波数の変化です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番も振幅を使うとし、回路をリング検波器としています。周波数に応じて電圧を出す回路の例は比検波器です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、中心に谷がある図2を選んでいます。中心からどちらに外れたかが分かるのは、出力の符号が反対になる図1です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エフエムの信号を取り出すには、中心の周波数からのずれを、向きのある電圧に変えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：振幅",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B：リング検波器",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A：周波数、B：比検波器、C：図1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C：図2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "□",
+      "meaning": "ラベルまたは略号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "F3E",
+      "meaning": "ラベルまたは略号",
+      "reading": "エフ スリー イー"
+    },
+    {
+      "literal": "-",
+      "meaning": "ラベルまたは略号",
+      "reading": "、"
+    },
+    {
+      "literal": "FM",
+      "meaning": "ラベルまたは略号",
+      "reading": "エフエム"
+    },
+    {
+      "literal": "S",
+      "meaning": "ラベルまたは略号",
+      "reading": "エス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "source_images": [
+        "/questions/amateur2/2026-08-kogaku-q12.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "周波数弁別器の入出力",
+      "rows": [
+        [
+          "入力",
+          "中心周波数からのずれ"
+        ],
+        [
+          "検波回路",
+          "周波数のずれを電圧に変える"
+        ],
+        [
+          "出力",
+          "元の信号を表す電圧"
+        ]
+      ],
+      "progressive": true,
+      "caption": "中心周波数の前後で電圧の符号が変わる"
+    }
+  ]
+}
