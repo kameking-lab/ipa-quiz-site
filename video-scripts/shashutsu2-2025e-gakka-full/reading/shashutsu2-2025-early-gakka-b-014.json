@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。タンブラーです。",
+      "say": "正解はニ。単独で材料などを混ぜるタンブラーです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "材料や着色剤を混合する機器で、成形サイクルとは独立して使用します。",
+      "say": "ニは「タンブラー」でした。タンブラーは、材料と色を付ける成分などを混ぜる機械です。混合は成形機が製品を1個ずつ作る動きとは別に行えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。型開きなど成形サイクルと連動する機器です。",
+      "say": "イは「製品取出し装置」でした。型が開くのを待って製品を取り出すので、成形機の動きに合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ホッパードライヤーは、成形機へ供給する樹脂をホッパー内で乾燥させます。",
+      "say": "ロは「ホッパードライヤー」でした。材料の投入口にある容器内で樹脂を乾かし、機械に送ります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。成形材料をホッパーへ供給するための機器です。",
+      "say": "ハは「ホッパーローダー」でした。樹脂を成形機の投入口へ送り、材料が足りるよう補います。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "成形と連動する機器に対し、材料を前もって混合する機器は単独で使えます。",
+      "say": "材料を先に混ぜる操作と、成形機に材料や製品を出し入れする操作を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホッパードライヤー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホッパーローダー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -191,6 +191,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "射出成形機の付属機器の役割",
+      "rows": [
+        [
+          "タンブラー",
+          "材料を別工程で混ぜる"
+        ],
+        [
+          "取出し装置",
+          "型が開くと製品を取り出す"
+        ],
+        [
+          "ホッパードライヤー",
+          "投入口側で材料を乾かす"
+        ],
+        [
+          "ホッパーローダー",
+          "投入口側に材料を送る"
+        ]
+      ]
     }
   ]
 }

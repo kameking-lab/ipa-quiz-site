@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。透明成形品のキャビティのごみをウエスでふき取る記述です。",
+      "say": "正解はニ。透明製品用のキャビティのごみを、ウエスで拭く方法が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "透明製品用の精密な面をウエスでこすると、異物を引きずって傷を付けるおそれがあります。表面を傷つけない清掃方法を選びます。",
+      "say": "ニは「レンズ用のキャビティのごみをウエスで拭く」でした。キャビティは、製品の表側の形を写す型の面です。布でこすって異物を引きずると、精密な面に傷が付き、製品に跡が移るおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ピーエル面の異物はばりや型傷の原因になるため、日常の清掃が必要です。",
+      "say": "イは「ピーエル面は日常的に清掃する」でした。ピーエル面は型が合わさる境目です。ごみが挟まると、すき間や傷の原因になります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。保管時はキャビティとコアを閉じ、内部への異物付着や損傷を防ぎます。",
+      "say": "ロは「保管時にはキャビティとコアを閉じる」でした。型を合わせておくと、内側への異物の付着や傷を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。湿気によるさびを避けるため、乾燥した保管環境を選びます。",
+      "say": "ハは「湿度が低く風通しのよい場所に保管」でした。湿気を避けると、金属のさびを抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "透明な製品を成形する面では、小さな傷も製品に影響するため、清掃方法に注意します。",
+      "say": "型の面を清掃するときも保管するときも、傷、異物、さびを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "金型を保管する場合、キャビティとコアは閉じておく。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -187,8 +187,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "レンズなど透明な成形品のキャビティに付着しているゴミは、ウエスでふき取る。",
-      "error_span": "レンズなど透明な成形品のキャビティに付着しているゴミは、ウエスでふき取る。",
+      "judgement_span": "ウエスでふき取る",
+      "error_span": "ウエスでふき取る",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -198,6 +198,32 @@
       "literal": "PL",
       "meaning": "原文の英字表記",
       "reading": "ピーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "金型の面を守る方法",
+      "rows": [
+        [
+          "透明品用の型面",
+          "異物を引きずって傷をつけない"
+        ],
+        [
+          "合わせ面",
+          "日常的に清掃"
+        ],
+        [
+          "保管",
+          "型を閉じ、湿気を避ける"
+        ]
+      ]
     }
   ]
 }

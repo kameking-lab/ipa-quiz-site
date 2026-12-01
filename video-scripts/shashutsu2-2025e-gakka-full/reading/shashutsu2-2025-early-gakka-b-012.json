@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。八百ワット時です。",
+      "say": "正解はハ。2時間の電力量は800ワット時です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "電力は、電流四アンペアを二乗し、抵抗二十五オームを掛けて四百ワットです。この電力で二時間消費するので、四百に二を掛けて、電力量は八百ワット時になります。",
+      "say": "ハの「800ワット時」が当てはまります。条件は抵抗25オーム、電流4アンペア、時間が2時間です。消費電力は、電流の2乗に抵抗を掛けます。4を2乗した16に25を掛けると400ワットです。400に2時間を掛けると800ワット時になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。四百ワットは消費する電力です。ここでは二時間の合計を問うので、時間を掛けてワット時で表します。",
+      "say": "ロは「400ワット時」でした。計算途中の400は、その時々に使う電力をワットで表した値です。2時間分の電力量にするには、時間を掛ける必要があります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消費電力量は、電力に電流を流した時間を掛けて求めます。",
+      "say": "そのときの電力を求めてから、使った時間を掛けて電力量にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -203,6 +203,32 @@
       "literal": "W",
       "meaning": "数量の単位",
       "reading": "ワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "抵抗が2時間で使う電力量",
+      "rows": [
+        [
+          "消費電力",
+          "4² × 25 ＝ 400 W"
+        ],
+        [
+          "電力量",
+          "400 W × 2 h ＝ 800 Wh"
+        ]
+      ],
+      "pinned_numbers": [
+        "抵抗25 Ω",
+        "電流4 A",
+        "2時間"
+      ],
+      "progressive": true
     }
   ]
 }

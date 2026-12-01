@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ポリアセタールとピーエーの組合せです。",
+      "say": "正解はロ。ポリアセタールの略をピーエーとする組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ポリアセタールはピーオーエムです。ピーエーはポリアミドを表します。",
+      "say": "ロは「ポリアセタールがピーエー」でした。ポリアセタールはピーオーエムです。ピーエーはポリアミドを表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ピーピーはポリプロピレンの略語です。",
+      "say": "イは「ポリプロピレンはピーピー」でした。この樹脂名にはピーピーを使います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ピービーティーはポリブチレンテレフタレートの略語です。",
+      "say": "ハは「ポリブチレンテレフタレートはピービーティー」でした。樹脂名の成分に対応する略号です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ピーブイシーはポリ塩化ビニルの略語です。",
+      "say": "ニは「ポリ塩化ビニルはピーブイシー」でした。英語名で塩化ビニルを表す文字が略号に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポリアセタールとポリアミドは、正式名も略語も異なります。",
+      "say": "似た樹脂名の先頭の文字だけで決めず、正式な略号と組み合わせて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリプロピレン：PP",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリブチレンテレフタレート：PBT",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ポリ塩化ビニル：PVC",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -228,6 +228,36 @@
       "literal": "POM",
       "meaning": "原文の英字表記",
       "reading": "ピーオーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "成形材料の名称と略号",
+      "rows": [
+        [
+          "ポリアセタール・ポリアミド",
+          "POM・PA"
+        ],
+        [
+          "ポリプロピレン",
+          "PP"
+        ],
+        [
+          "ポリブチレンテレフタレート",
+          "PBT"
+        ],
+        [
+          "ポリ塩化ビニル",
+          "PVC"
+        ]
+      ]
     }
   ]
 }

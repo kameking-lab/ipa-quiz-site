@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エムエフアールです。",
+      "say": "正解はロ。成形材料の流れやすさの指標は、エムエフアールです。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エムエフアールは規定条件で一定時間に流れる樹脂の質量を測り、流動性の目安にします。",
+      "say": "ロの「エムエフアール」が入ります。これは、決められた温度と荷重で溶けた樹脂を押し、一定時間に出る質量を測った値です。同じ条件で多く流れれば、流れやすいと判断できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。応力下での割れに関する性質で、流動性の指標ではありません。",
+      "say": "イは「ストレスクラッキング性」でした。これは力がかかるときに割れが生じる性質に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。安全性に関わる規格で、樹脂の流動性を表す指標ではありません。",
+      "say": "ハは「ユーエル規格」でした。製品の安全性に関わる取り決めで、溶けた樹脂が流れた量ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。燃えにくさの性質で、流動性とは異なります。",
+      "say": "ニは「耐燃性」でした。火が付いたときに燃えにくいという性質です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流動性の指標は、決められた条件での樹脂の流れを測るものです。",
+      "say": "指標が何を測った値かを確認すると、割れや燃え方に関する別の性質と区別できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストレスクラッキング性",
       "error_span": "ストレスクラッキング性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -224,6 +224,36 @@
       "literal": "UL",
       "meaning": "原文の英字表記",
       "reading": "ユーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "樹脂に関する用語と意味",
+      "rows": [
+        [
+          "MFR",
+          "決められた条件で流れた樹脂の質量"
+        ],
+        [
+          "ストレスクラッキング性",
+          "力を受けたときの割れ"
+        ],
+        [
+          "UL規格",
+          "製品の安全性に関わる規格"
+        ],
+        [
+          "耐燃性",
+          "燃えにくい性質"
+        ]
+      ]
     }
   ]
 }

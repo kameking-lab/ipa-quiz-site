@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。型を開こうとする力は600キロニュートンなので、設問の条件で成形できます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "射出力百五十キロニュートンをスクリューの断面積十平方センチメートルで割ると、射出圧力の目安は平方センチメートル当たり十五キロニュートンです。これに総投影面積四十平方センチメートルを掛けると、金型を開こうとする力は六百キロニュートンです。型締力の七百五十キロニュートンを下回り、樹脂の体積も十分という条件なので、成形可能と判断します。",
+      "say": "総投影面積40平方センチメートルの型で成形できる、という記述でした。射出力は150キロニュートン、スクリューの断面積は10平方センチメートルです。型締力は750キロニュートンです。まず150を10で割り、単位面積当たりの力を求めると15です。これに、型を開く向きに見た合計の面積40を掛けると600キロニュートンです。型を閉じる750より小さく、樹脂の体積も足りる条件なので使えます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "型を開こうとする力は、射出圧力と金型内の総投影面積で見積もります。",
+      "say": "型締力は、圧力と総投影面積から求めた、型を開く力と比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,7 +108,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "型締力750kN、射出力150kN、スクリュー断面積10cm²の射出成形機は、成形品、スプルー、ランナー及びゲートの総投影面積が40cm²の金型を使用した成形が可能である。ただし、射出樹脂の体積は十分大きいものとする。",
+      "judgement_span": "総投影面積が40cm²",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -116,7 +116,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "型締力750kN、射出力150kN、スクリュー断面積10cm²の射出成形機は、成形品、スプルー、ランナー及びゲートの総投影面積が40cm²の金型を使用した成形が可能である。ただし、射出樹脂の体積は十分大きいものとする。",
+      "judgement_span": "総投影面積が40cm²",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -132,6 +132,34 @@
       "literal": "cm²",
       "meaning": "数量の単位",
       "reading": "平方センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "型締力と型を開く力を比べる",
+      "rows": [
+        [
+          "射出圧力の目安",
+          "150 kN ÷ 10 cm² ＝ 15 kN/cm²"
+        ],
+        [
+          "型を開く力",
+          "15 kN/cm² × 40 cm² ＝ 600 kN"
+        ],
+        [
+          "比較",
+          "600 kN ＜ 型締力750 kN"
+        ]
+      ],
+      "pinned_numbers": [
+        "射出力150 kN",
+        "断面積10 cm²",
+        "総投影面積40 cm²",
+        "型締力750 kN"
+      ],
+      "progressive": true
     }
   ]
 }

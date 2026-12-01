@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。各部の温度を調整できるように冷却回路を設ける記述です。",
+      "say": "正解はニ。金型の各部の温度を調整できるよう、冷却回路を設けます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "温度の偏りや成形サイクルを管理できるように冷却回路を配置します。",
+      "say": "ニは「各部を適温にする冷却回路を設ける」でした。冷却回路は、型の中で冷やすための液を通す道です。樹脂が固まる速さに偏りが出ないよう、場所ごとに温度を整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。一般に厚肉側から薄肉側へ充塡できる位置を検討し、薄肉部がよいと一律にはいえません。",
+      "say": "イは「樹脂の入口を薄い所に付けるのがよい」でした。一般には、樹脂が厚い所から薄い所へ入る位置も検討します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ランナーを分離するプレートは三プレート型で用いられます。",
+      "say": "ロは「ランナーを外す板を2プレート型に使う」でした。この板を使って樹脂の通り道を分けるのは、3プレート型です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。両者を組み合わせた取出し構造も可能です。",
+      "say": "ハは「取出し用の板とピンは併用できない」でした。板とピンを組み合わせて製品を押し出す設計もできます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金型では、樹脂を入れる経路、製品を外す構造、冷却する経路を別に考えます。",
+      "say": "金型では、樹脂を入れる、冷やす、固まった製品を出す、の各工程を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "ゲート位置は、成形品の薄肉部に付けるのがよい。",
       "error_span": "ゲート位置は、成形品の薄肉部に付けるのがよい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランナーストリッピングプレートは、2プレート型に使われる。",
       "error_span": "ランナーストリッピングプレートは、2プレート型に使われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -189,10 +189,36 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "各部の温度を適正に調整できるように冷却回路を設ける。",
+      "judgement_span": "各部の温度を適正に調整",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "射出成形の金型で行うこと",
+      "rows": [
+        [
+          "樹脂を入れる",
+          "ゲートの位置を決める"
+        ],
+        [
+          "冷やす",
+          "冷却回路で各部の温度を調整"
+        ],
+        [
+          "取り出す",
+          "板やピンで製品を押し出す"
+        ]
+      ]
     }
   ]
 }

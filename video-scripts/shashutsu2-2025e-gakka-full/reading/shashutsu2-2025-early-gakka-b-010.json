@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。未計量の状態で半自動に切り替えてもスタートしないという記述です。",
+      "say": "正解はニ。射出する樹脂の計量が済んでいなければ、半自動に切り替えても始まりません。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "未計量では射出準備が整わず、半自動運転を開始できません。",
+      "say": "ニは「未計量の状態で半自動にしても始まらない」でした。半自動運転で射出するには、次に使う樹脂を必要な量だけ用意する必要があります。計量前には、その準備が済んでいません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。成形機側の平行度も型締めや品質に影響するため、金型だけを見ればよいとはいえません。",
+      "say": "イは「取付け板が平行でなくても金型だけ平行ならよい」でした。板が傾くと型へ力が均等に伝わりにくく、品質に影響します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。高負荷を長く掛けても影響しない、という断定は不適切です。",
+      "say": "ロは「高い型締圧力を長くかけても影響しない」でした。型を閉じる強い荷重をかけ続けると、機械にも負担がかかります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ヒーター交換で応答が変わるため、温度制御の調整が不要とはいえません。",
+      "say": "ハは「ヒーターを換えても温度制御の調整は不要」でした。交換後に温度の上がり方が変われば、制御の調整も必要になります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "半自動運転に切り替える前に、射出の準備が整っているかを確認します。",
+      "say": "運転を始める条件だけでなく、型の取付けや温度制御の状態も品質に関わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイプレートの平行度が悪くても金型の平行度が保たれていれば、成形品の品質を保つことができる。",
       "error_span": "ダイプレートの平行度が悪くても金型の平行度が保たれていれば、成形品の品質を保つことができる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -181,13 +181,13 @@
       "verdict": "incorrect",
       "judgement_span": "バンドヒーターを交換しても、PID制御のチューニングは必要ない。",
       "error_span": "バンドヒーターを交換しても、PID制御のチューニングは必要ない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "未計量状態で運転を手動から半自動に切り替えても、スタートしない。",
+      "judgement_span": "未計量状態で運転を手動から半自動に切り替えても、スタートしない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"

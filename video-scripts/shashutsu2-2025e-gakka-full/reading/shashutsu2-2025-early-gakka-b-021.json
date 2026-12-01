@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ピーエスです。",
+      "say": "正解はロ。1000分の5の成形収縮率に当てはまるのは、ピーエスです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ピーエスは非晶性樹脂で収縮が比較的小さく、この設問では千分の五に対応します。",
+      "say": "ロの「ピーエス」が入ります。これはポリスチレンです。成形収縮率は、型の寸法に対して製品が冷えて縮む割合です。ピーエスは、分子がそろって結晶になる部分が少なく、縮みが比較的小さい樹脂です。",
       "transform_codes": [
         "formula",
         "label",
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ピーピーは結晶性の樹脂です。冷却中の結晶化で体積が変わり、一般に非晶性のピーエスより成形収縮率が大きくなります。",
+      "say": "イは「ピーピー」でした。ポリプロピレンは冷えるときに分子がそろって結晶になります。その分、ポリスチレンより一般に縮みが大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "金型の寸法は、樹脂ごとの成形収縮を見込んで決めます。",
+      "say": "成形する樹脂によって冷えたときの縮み方が違うため、金型の寸法に反映します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -221,6 +221,26 @@
       "literal": "PE",
       "meaning": "原文の英字表記",
       "reading": "ピーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "樹脂の成形収縮率の違い",
+      "rows": [
+        [
+          "PS",
+          "非晶性で小さめ。設問は5/1,000"
+        ],
+        [
+          "PP",
+          "結晶性で一般にPSより大きい"
+        ]
+      ]
     }
   ]
 }

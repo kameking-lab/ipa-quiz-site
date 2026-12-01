@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ホッパーローダーです。",
+      "say": "正解はハ。ホッパーローダーは材料を運ぶ装置です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "材料を搬送、供給する装置で、乾燥を行う装置ではありません。",
+      "say": "ハは「ホッパーローダー」でした。ホッパーは、樹脂の粒を受けて機械に送る容器です。ローダーは、その容器まで材料を運びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ホッパー内の材料を乾燥させる装置です。",
+      "say": "イは「ホッパードライヤー」でした。容器の中で材料を乾かします。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。材料を箱形の乾燥室に入れて乾燥させます。",
+      "say": "ロは「箱形乾燥機」でした。箱形の部屋に材料を入れて乾かします。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。真空下で水分を除去する乾燥装置です。",
+      "say": "ニは「真空乾燥機」でした。圧力を下げた環境で水分を取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "付属装置の名前から、材料の乾燥と搬送の違いを押さえます。",
+      "say": "機器の名前で、材料を運ぶ機能か、材料の水分を除く機能かを判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "真空乾燥機",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -199,6 +199,36 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "成形材料を運ぶ機器と乾かす機器",
+      "rows": [
+        [
+          "ローダー",
+          "ホッパーへ材料を運ぶ"
+        ],
+        [
+          "ホッパードライヤー",
+          "ホッパー内で乾燥"
+        ],
+        [
+          "箱形乾燥機",
+          "箱形の部屋で乾燥"
+        ],
+        [
+          "真空乾燥機",
+          "気圧を下げて乾燥"
+        ]
+      ]
     }
   ]
 }

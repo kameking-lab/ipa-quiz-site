@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ロケートリングの材料をプラスチックとする記述です。",
+      "say": "正解はニ。ロケートリングの材料をプラスチックとする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "金型の位置決めに使うリングをプラスチック製とする説明は誤りです。",
+      "say": "ニは「ロケートリングの材料はプラスチック」でした。このリングは、射出成形機に金型を付けるときに中心を合わせる部品です。規格の名称にある「プラスチック用」は、作る製品に関わる用途です。リングの材料を指すわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。射出金型の位置決め部品としての用途を対象にしています。",
+      "say": "ロは「射出金型の用途について定める」でした。金型を成形機に取り付ける位置合わせの部品を対象としています。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。取付けの互換性を確保するため、基本寸法と許容差を定めます。",
+      "say": "ハは「種類に対応する基本寸法と許容差がある」でした。許容差は決めた大きさからずれてもよい範囲です。取付け部品を互いに合わせるために必要です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロケートリングの基本寸法や許容差は、取付け時の位置と互換性に関わります。",
+      "say": "規格を読むときは、金型が何を成形するかと、金型部品の材料を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "ロケートリングの材料は、プラスチックである。",
-      "error_span": "ロケートリングの材料は、プラスチックである。",
+      "judgement_span": "ロケートリングの材料は、プラスチック",
+      "error_span": "ロケートリングの材料は、プラスチック",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -197,6 +197,31 @@
       "literal": "ISO",
       "meaning": "原文の英字表記",
       "reading": "アイエスオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "ロケートリングの役割と規格",
+      "rows": [
+        [
+          "役割",
+          "金型の中心位置を合わせる"
+        ],
+        [
+          "規格の用途",
+          "プラスチック用の射出金型"
+        ],
+        [
+          "許容差",
+          "基本寸法からのずれを認める範囲"
+        ]
+      ]
     }
   ]
 }

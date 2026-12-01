@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。アキュムレータには酸素が封入されているとする記述です。",
+      "say": "正解はロ。油圧アキュムレータに酸素を封入する、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "酸素を封入する説明は誤りです。一般に不活性な窒素ガスを用います。",
+      "say": "ロは「アキュムレータの中は酸素」でした。アキュムレータは、気体を縮めて圧力を蓄える装置です。油圧用では一般に、反応しにくい窒素を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。バックアップリングは高圧下でオーリングが隙間にはみ出すのを抑えます。",
+      "say": "イは「オーリングとバックアップリングを併用する」でした。丸い形のシールが高い圧力ですき間にはみ出すのを、もう1つのリングで抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。かみ合う歯車とハウジングで油を送り出すポンプです。",
+      "say": "ハは「駆動歯車と従動歯車がケースの内側に密接する」でした。ギヤポンプは回る歯車とケースの間で油を運びます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。必要量に応じて吐出を調整し、無駄な動力を減らします。",
+      "say": "ニは「可変吐出量ポンプは消費電力を減らす」でした。必要な量に合わせて油を送り出し、余分な仕事を減らせます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油圧回路では、シール、蓄圧、送油をそれぞれの部品が担います。",
+      "say": "油圧の装置は、圧力を蓄える部分、油を送る部分、漏れを抑える部分に役割が分かれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,14 +165,14 @@
       "verdict": "incorrect",
       "judgement_span": "型締めシリンダとピストンのシールにOリングを用いる場合は、バックアップリングを併用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "油圧アキュムレータの中には、酸素が封入されている。",
-      "error_span": "油圧アキュムレータの中には、酸素が封入されている。",
+      "judgement_span": "酸素が封入されている",
+      "error_span": "酸素が封入されている",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "ギヤポンプは、ハウジングに密接した駆動歯車と従動歯車で構成されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "可変吐出量ポンプは、消費電力を削減するために用いられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -198,6 +198,36 @@
       "literal": "O",
       "meaning": "原文の英字表記",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "油圧部品が受け持つ役割",
+      "rows": [
+        [
+          "アキュムレータ",
+          "一般に窒素を使い蓄圧"
+        ],
+        [
+          "バックアップリング",
+          "シールのはみ出しを抑える"
+        ],
+        [
+          "ギヤポンプ",
+          "歯車で油を運ぶ"
+        ],
+        [
+          "可変吐出量ポンプ",
+          "必要な油の量を送る"
+        ]
+      ]
     }
   ]
 }
