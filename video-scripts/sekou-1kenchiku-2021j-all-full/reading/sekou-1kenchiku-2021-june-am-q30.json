@@ -1,0 +1,267 @@
+{
+  "question_id": "sekou-1kenchiku-2021-june-am-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r03_1kg_mondai.pdf#page=13",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r03_1kg_mondai.pdf#page=35"
+  },
+  "original": {
+    "prompt": "建設機械に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建設用リフトの定格速度とは，搬器に積載荷重に相当する荷重の荷をのせて上昇させる場合の最高の速度をいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "油圧式トラッククレーンのつり上げ荷重とは，アウトリガーを最大限に張り出し，ジブ長さを最短にし，ジブの傾斜角を最大にした場合のつり上げることができる最大の荷重で示す。"
+      },
+      {
+        "label_official": "3",
+        "text": "最大混合容量4.5m³のトラックアジテータの最大積載時の総質量は，約20tである。"
+      },
+      {
+        "label_official": "4",
+        "text": "ロングスパン工事用エレベーターは，搬器の傾きが1/8の勾配を超えた場合，動力を自動的に遮断する装置を設ける。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建設機械に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。建設機械の用語と安全装置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建設機械に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建設用リフトの定格速度とは、搬器に積載荷重に相当する荷重の荷をのせて上昇させる場合の最高の速度をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。油圧式トラッククレーンのつり上げ荷重とは、アウトリガーを最大限に張り出し、ジブ長さを最短にし、ジブの傾斜角を最大にした場合のつり上げることができる最大の荷重で示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。最大混合容量4.5立方メートルのトラックアジテータの最大積載時の総質量は、約20トンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ロングスパン工事用エレベーターは、搬器の傾きが8分の1の勾配を超えた場合、動力を自動的に遮断する装置を設ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建設機械に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。ロングスパン工事用エレベーターは、搬器の傾きが8分の1の勾配を超えた場合、動力を自動的に遮断する装置を設ける。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ロングスパン工事用エレベーターは、搬器の傾きが8分の1の勾配を超えた場合、動力を自動的に遮断する装置を設けるという内容でした。8分の1は10分の1より急な勾配です。規格は10分の1を超える前に自動で動力を遮断する装置を求めています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、建設用リフトの定格速度とは、搬器に積載荷重に相当する荷重の荷をのせて上昇させる場合の最高の速度をいうという内容でした。建設用リフトの定格速度は、搬器に積載荷重に相当する荷を載せて上昇するときの最高速度です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、油圧式トラッククレーンのつり上げ荷重とは、アウトリガーを最大限に張り出し、ジブ長さを最短にし、ジブの傾斜角を最大にした場合のつり上げることができる最大の荷重で示すという内容でした。つり上げ荷重は機械の構造上の最大能力を示す荷重です。使用中の作業半径などによって変わる定格荷重とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、最大混合容量4.5立方メートルのトラックアジテータの最大積載時の総質量は、約20トンであるという内容でした。4.5立方メートルはドラムの混合容量です。最大積載時の総質量には、積んだ材料のほか架装や車両自体の質量も含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "規格は10分の1を超える前に自動で動力を遮断する装置を求めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建設用リフトの定格速度とは，搬器に積載荷重に相当する荷重の荷をのせて上昇させる場合の最高の速度をいう",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "油圧式トラッククレーンのつり上げ荷重とは，アウトリガーを最大限に張り出し，ジブ長さを最短にし，ジブの傾斜角を最大にした場合のつり上げることができる最大の荷重で示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "最大混合容量4.5m³のトラックアジテータの最大積載時の総質量は，約20tである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ロングスパン工事用エレベーターは，搬器の傾きが1/8の勾配を超えた場合，動力を自動的に遮断する装置を設ける",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000034/20201225_502M60000100208"
+    },
+    {
+      "claim": "出題時点の公式資料",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74025010"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.09",
+        "q30.10",
+        "q30.11",
+        "q30.12"
+      ],
+      "kind": "compare",
+      "title": "建設機械の用語と安全装置",
+      "rows": [
+        [
+          "4番",
+          "8分の1は10分の1より急な勾配です"
+        ],
+        [
+          "1番",
+          "建設用リフトの定格速度は、搬器に積載荷重に相当する荷を載せて上昇するときの最高速度です"
+        ],
+        [
+          "2番",
+          "つり上げ荷重は機械の構造上の最大能力を示す荷重です"
+        ],
+        [
+          "3番",
+          "4.5立方メートルはドラムの混合容量です"
+        ]
+      ],
+      "active": {
+        "q30.09": 0,
+        "q30.10": 1,
+        "q30.11": 2,
+        "q30.12": 3
+      }
+    }
+  ]
+}

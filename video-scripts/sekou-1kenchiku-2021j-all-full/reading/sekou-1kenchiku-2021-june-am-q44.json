@@ -1,0 +1,257 @@
+{
+  "question_id": "sekou-1kenchiku-2021-june-am-q44",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r03_1kg_mondai.pdf#page=18",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r03_1kg_mondai.pdf#page=35"
+  },
+  "original": {
+    "prompt": "工程計画に関する記述として，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "マイルストーンは，工事の進捗を表す主要な日程上の区切りを示す指標で，掘削完了日，鉄骨建方開始日，外部足場解体日等が用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "工程短縮を図るために行う工区の分割は，各工区の作業数量がほぼ均等になるように計画する。"
+      },
+      {
+        "label_official": "3",
+        "text": "全体工期に制約がある場合，積上方式（順行型）を用いて工程表を作成する。"
+      },
+      {
+        "label_official": "4",
+        "text": "工程計画では，各作業の手順計画を立て，次に日程計画を決定する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工程計画に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q44.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。工程計画の組立て。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程計画に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイルストーンは、工事の進捗を表す主要な日程上の区切りを示す指標で、掘削完了日、鉄骨建方開始日、外部足場解体日等が用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q44.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。工程短縮を図るために行う工区の分割は、各工区の作業数量がほぼ均等になるように計画する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q44.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。全体工期に制約がある場合、積上方式、順行型、を用いて工程表を作成する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q44.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工程計画では、各作業の手順計画を立て、次に日程計画を決定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q44.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程計画に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。全体工期に制約がある場合、積上方式、順行型、を用いて工程表を作成する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q44.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、全体工期に制約がある場合、積上方式、順行型、を用いて工程表を作成するという内容でした。完了日が決まっている場合は、工期の終点から戻って各作業の着手時期を求める方式が適します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q44.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、マイルストーンは、工事の進捗を表す主要な日程上の区切りを示す指標で、掘削完了日、鉄骨建方開始日、外部足場解体日等が用いられるという内容でした。完了や着手など次の工事段階につながる日をマイルストーンとすることで、工事の進み具合を確認できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q44.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、工程短縮を図るために行う工区の分割は、各工区の作業数量がほぼ均等になるように計画するという内容でした。各工区の作業量を均すと、班が工区を移る間隔を合わせやすくなり、待ち時間を減らせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、工程計画では、各作業の手順計画を立て、次に日程計画を決定するという内容でした。工事の順序と作業間の関係を決めてから、所要日数を割り当てて日程を決めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q44.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "完了日が決まっている場合は、工期の終点から戻って各作業の着手時期を求める方式が適します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "マイルストーンは，工事の進捗を表す主要な日程上の区切りを示す指標で，掘削完了日，鉄骨建方開始日，外部足場解体日等が用いられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q44.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "工程短縮を図るために行う工区の分割は，各工区の作業数量がほぼ均等になるように計画する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q44.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "全体工期に制約がある場合，積上方式（順行型）を用いて工程表を作成する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q44.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工程計画では，各作業の手順計画を立て，次に日程計画を決定する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q44.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q44.09",
+        "q44.10",
+        "q44.11",
+        "q44.12"
+      ],
+      "kind": "compare",
+      "title": "工程計画の組立て",
+      "rows": [
+        [
+          "3番",
+          "完了日が決まっている場合は、工期の終点から戻って各作業の着手時期を求める方式が適します"
+        ],
+        [
+          "1番",
+          "完了や着手など次の工事段階につながる日をマイルストーンとすることで、工事の進み具合を確認できます"
+        ],
+        [
+          "2番",
+          "各工区の作業量を均すと、班が工区を移る間隔を合わせやすくなり、待ち時間を減らせます"
+        ],
+        [
+          "4番",
+          "工事の順序と作業間の関係を決めてから、所要日数を割り当てて日程を決めます"
+        ]
+      ],
+      "active": {
+        "q44.09": 0,
+        "q44.10": 1,
+        "q44.11": 2,
+        "q44.12": 3
+      }
+    }
+  ]
+}
