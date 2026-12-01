@@ -1,0 +1,236 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q86",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/2/_/%E3%80%90%E5%8D%88%E5%BE%8C%E3%80%91.pdf#page=14",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "次の１～５で示される成分を含有する製剤のうち、指定濫用防止医薬品はどれか。ただし、外用剤を除くものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "トリメトキノール"
+      },
+      {
+        "label_official": "2",
+        "text": "ノスカピン"
+      },
+      {
+        "label_official": "3",
+        "text": "ジフェンヒドラミン"
+      },
+      {
+        "label_official": "4",
+        "text": "アリルイソプロピルアセチル尿素"
+      },
+      {
+        "label_official": "5",
+        "text": "カフェイン"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "指定濫用防止医薬品の指定成分について、該当するものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。指定濫用防止医薬品の指定成分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の1から5で示される成分を含有する製剤のうち、指定濫用防止医薬品はどれか。ただし、外用剤を除くものとする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。トリメトキノール。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ノスカピン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジフェンヒドラミン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アリルイソプロピルアセチル尿素。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。カフェイン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定濫用防止医薬品の指定成分について、該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ジフェンヒドラミンです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ジフェンヒドラミンを含有する製剤は指定対象である、外用剤を除く。1番トリメトキノールは気管支拡張成分だが、この制度の指定成分に含まれない。2番非麻薬性鎮咳成分のノスカピンは指定成分に含まれない。4番催眠鎮静成分のアリルイソプロピルアセチル尿素は指定成分に含まれない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "5番カフェインは法に基づく指定成分の一覧に含まれない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "トリメトキノール",
+      "error_span": "トリメトキノール",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ノスカピン",
+      "error_span": "ノスカピン",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ジフェンヒドラミン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アリルイソプロピルアセチル尿素",
+      "error_span": "アリルイソプロピルアセチル尿素",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "カフェイン",
+      "error_span": "カフェイン",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "単位・演算・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "番号",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ジフェンヒドラミンを含有する製剤は指定対象である（外用剤を除く）。 （1）トリメトキノールは気管支拡張成分だが、この制度の指定成分に含まれない。 （2）非麻薬性鎮咳成分のノスカピンは指定成分に含まれない。 （4）催眠鎮静成分のアリルイソプロピルアセチル尿素は指定成分に含まれない。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

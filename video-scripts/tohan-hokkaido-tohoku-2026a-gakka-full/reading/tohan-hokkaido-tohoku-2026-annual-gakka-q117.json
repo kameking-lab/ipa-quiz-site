@@ -1,0 +1,250 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q117",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/2/_/%E3%80%90%E5%8D%88%E5%BE%8C%E3%80%91.pdf#page=30",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "次のうち、一般用医薬品の添付文書の「してはいけないこと」の項目に、授乳中の人は本剤を服用しないか、本剤を服用する場合は授乳を避ける旨が記載される主な成分・薬効群等として、正しいものの組み合わせはどれか。",
+    "conditions": [
+      "ａ ウルソデオキシコール酸",
+      "ｂ ジフェンヒドラミン塩酸塩",
+      "ｃ ブロモバレリル尿素",
+      "ｄ ダイオウ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｃ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｄ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "配合成分と授乳時の使用上の注意について、正しい組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問117。配合成分と授乳時の使用上の注意。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、一般用医薬品の添付文書の、してはいけないこと、の項目に、授乳中の人は本剤を服用しないか、本剤を服用する場合は授乳を避ける旨が記載される主な成分・薬効群等として、正しいものの組み合わせはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。ウルソデオキシコール酸。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。ジフェンヒドラミン塩酸塩。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。ブロモバレリル尿素。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。ダイオウ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配合成分と授乳時の使用上の注意について、正しい組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビー、ディーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エー。ウルソデオキシコール酸は胆汁分泌を促す成分で、設問の授乳に関する禁止事項の対象外である。ビー。ジフェンヒドラミンは一部が乳汁に移行して乳児への影響が懸念されるため、服用する場合は授乳を避ける。シー。催眠鎮静成分のブロモバレリル尿素は設問の授乳に関する禁止事項の対象成分に挙げられていない。ディー。ダイオウの成分は母乳を介して乳児に下痢を起こすおそれがあるため、服用中は授乳を避ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "配合成分と授乳時の使用上の注意の問題では、3番の記述が問いの条件に当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ",
+      "error_span": "ａ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ",
+      "error_span": "ａ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ",
+      "error_span": "ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述ラベル",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ ウルソデオキシコール酸は胆汁分泌を促す成分で、設問の授乳に関する禁止事項の対象外である。\nｂ ジフェンヒドラミンは一部が乳汁に移行して乳児への影響が懸念されるため、服用する場合は授乳を避ける。\nｃ 催眠鎮静成分のブロモバレリル尿素は設問の授乳に関する禁止事項の対象成分に挙げられていない。\nｄ ダイオウの成分は母乳を介して乳児に下痢を起こすおそれがあるため、服用中は授乳を避ける。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

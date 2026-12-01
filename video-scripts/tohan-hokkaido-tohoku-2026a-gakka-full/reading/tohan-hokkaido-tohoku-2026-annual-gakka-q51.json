@@ -1,0 +1,197 @@
+{
+  "question_id": "tohan-hokkaido-tohoku-2026-annual-gakka-q51",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/8/0/_/%E3%80%90%E5%8D%88%E5%89%8D%E3%80%91.pdf#page=25",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/1/0/9/3/_/%E3%80%90%E8%A7%A3%E7%AD%94%E3%80%91.pdf"
+  },
+  "original": {
+    "prompt": "歯や口中に用いる薬に関する以下の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "歯痛薬では、齲蝕が修復されることはない。"
+      },
+      {
+        "label_official": "2",
+        "text": "歯槽膿漏薬には、炎症を起こした歯周組織からの出血を抑える作用を期待して、カルバゾクロムが配合されている場合がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "歯槽膿漏薬には、患部局所に適用する外用薬のほか、内服で用いるものもあり、外用薬と併せて用いると効果的である。"
+      },
+      {
+        "label_official": "4",
+        "text": "歯槽膿漏薬には、歯周組織の修復を促すことを目的として、チモールが配合されている場合がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "歯や口中に用いる薬について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。歯や口中に用いる薬。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "歯や口中に用いる薬に関する以下の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。歯痛薬では、齲蝕が修復されることはない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。歯槽膿漏薬には、炎症を起こした歯周組織からの出血を抑える作用を期待して、カルバゾクロムが配合されている場合がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。歯槽膿漏薬には、患部局所に適用する外用薬のほか、内服で用いるものもあり、外用薬と併せて用いると効果的である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。歯槽膿漏薬には、歯周組織の修復を促すことを目的として、チモールが配合されている場合がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "歯や口中に用いる薬について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。歯槽膿漏薬には、歯周組織の修復を促すことを目的として、チモールが配合されている場合があるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "チモールは殺菌消毒成分であり、組織の修復を促す成分の例はアラントインである。1番歯痛薬は歯痛を一時的に和らげるもので、齲蝕の修復には歯科治療が必要である。2番カルバゾクロムは歯周組織からの出血を抑える目的で用いる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "3番歯槽膿漏薬には外用と内服の両方があり、併用が効果的な場合もある。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "歯痛薬では、齲蝕が修復されることはない",
+      "error_span": "歯痛薬では、齲蝕が修復されることはない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "歯槽膿漏薬には、炎症を起こした歯周組織からの出血を抑える作用を期待して、カルバゾクロムが配合されている場合がある",
+      "error_span": "歯槽膿漏薬には、炎症を起こした歯周組織からの出血を抑える作用を期待して、カルバゾクロムが配合されている場合がある",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "歯槽膿漏薬には、患部局所に適用する外用薬のほか、内服で用いるものもあり、外用薬と併せて用いると効果的である",
+      "error_span": "歯槽膿漏薬には、患部局所に適用する外用薬のほか、内服で用いるものもあり、外用薬と併せて用いると効果的である",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "歯槽膿漏薬には、歯周組織の修復を促すことを目的として、チモールが配合されている場合がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "チモールは殺菌消毒成分であり、組織の修復を促す成分の例はアラントインである。 （1）歯痛薬は歯痛を一時的に和らげるもので、齲蝕の修復には歯科治療が必要である。 （2）カルバゾクロムは歯周組織からの出血を抑える目的で用いる。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}
