@@ -1,0 +1,242 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-c-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02c_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "パルスオキシメータで正しいのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "貧血で低値を示す。"
+      },
+      {
+        "label_official": "b",
+        "text": "動脈血酸素分圧を測定する。"
+      },
+      {
+        "label_official": "c",
+        "text": "拍動がなくても測定できる。"
+      },
+      {
+        "label_official": "d",
+        "text": "血中の溶存酸素量を測定できる。"
+      },
+      {
+        "label_official": "e",
+        "text": "赤色光と赤外光の吸光度を測定する。"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "パルスオキシメータで正しいのはどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。パルスオキシメータ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パルスオキシメータで正しいのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。貧血で低値を示す。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。動脈血酸素分圧を測定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。拍動がなくても測定できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。血中の溶存酸素量を測定できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。赤色光と赤外光の吸光度を測定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パルスオキシメータで正しいのはどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイー。赤色光と赤外光の吸光度を測定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "パルスオキシメータは赤色光と赤外光の吸光度差を、動脈拍動成分に着目して解析し末梢酸素飽和度を推定する。酸素分圧や溶存酸素量を直接測る装置ではない。",
+      "transform_codes": [],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。単純な貧血ではヘモグロビン量が減るが、残存ヘモグロビンの酸素飽和度が必ず低下するわけではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。測定値はエスピーオー2であり、ピーエーオー2は動脈血ガス分析で測る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。動脈の拍動成分を利用するため、拍動がなければ信頼できる測定ができない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。溶存酸素量を直接定量せず、ヘモグロビンの酸素飽和度を推定する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "酸素分圧や溶存酸素量を直接測る装置ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "貧血で低値を示す",
+      "error_span": "貧血で低値を示す",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "動脈血酸素分圧を測定する",
+      "error_span": "動脈血酸素分圧を測定する",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "拍動がなくても測定できる",
+      "error_span": "拍動がなくても測定できる",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "血中の溶存酸素量を測定できる",
+      "error_span": "血中の溶存酸素量を測定できる",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "赤色光と赤外光の吸光度を測定する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SpO",
+      "meaning": "英字の読み",
+      "reading": "エスピーオー"
+    },
+    {
+      "literal": "PaO",
+      "meaning": "英字の読み",
+      "reading": "ピーエーオー"
+    }
+  ]
+}
