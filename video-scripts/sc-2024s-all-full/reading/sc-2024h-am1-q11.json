@@ -1,0 +1,307 @@
+{
+  "question_id": "sc-2024h-am1-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ビット誤り率が0.0001%の回線を使って,1,500バイトのパケットを10,000個送信するとき、誤りが含まれるパケットの個数の期待値はおよそ幾らか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "15"
+      },
+      {
+        "label_official": "ウ",
+        "text": "80"
+      },
+      {
+        "label_official": "エ",
+        "text": "120"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ビット誤り率とパケットについて、該当するものはいくつか。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ビット誤り率とパケット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビット誤り率が0.0001パーセントの回線を使って、1500バイトのパケットを10、ゼロ、ゼロ、ゼロ個送信するとき、誤りが含まれるパケットの個数の期待値はおよそ幾らか。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。10。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。15。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。80。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。120。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビット誤り率とパケットについて、該当するものはいくつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、120です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。ビット誤り率 0.0001パーセント。1パケット 1500バイト。送信 10、ゼロ、ゼロ、ゼロ個。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、120という内容でした。ビット。0または1を表す情報の単位です。0.0001パーセント イコール 10のマイナス6乗で、1パケットは1500 かける 8 イコール 12、ゼロ、ゼロ、ゼロビットです。1パケットに誤りが含まれる確率は1 マイナス、1 マイナス 10のマイナス6乗、の12000乗 はおよそ 12、ゼロ、ゼロ、ゼロ かける 10のマイナス6乗 イコール 0.012と近似できます。10、ゼロ、ゼロ、ゼロ個分では0.012 かける 10、ゼロ、ゼロ、ゼロ イコール 120個、厳密計算でも約119個、となります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、10という内容でした。ビット。0または1を表す情報の単位です。10個になるのは、1パケットに誤りが含まれる確率が0.001、つまり約1、ゼロ、ゼロ、ゼロビットのパケットの場合です。実際は1500バイト イコール 12、ゼロ、ゼロ、ゼロビットで、ビット誤り率0.0001パーセント イコール 10のマイナス6乗を掛けると、1パケット当たりの確率は0.012です。0.012 かける 10、ゼロ、ゼロ、ゼロ イコール 120個となり、10は小さすぎます。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、15という内容でした。15個は、1500 かける 10のマイナス6乗 かける 10、ゼロ、ゼロ、ゼロ イコール 15のように、パケット長をバイト数のまま計算した値です。ビット誤り率はビット単位の確率なので、1500バイトを8倍して12、ゼロ、ゼロ、ゼロビットにする必要があります。正しくは12、ゼロ、ゼロ、ゼロ かける 10のマイナス6乗 かける 10、ゼロ、ゼロ、ゼロ イコール 120個です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、80という内容でした。80個になるのは、1パケットの誤り確率が0.008、つまりパケット長が約8、ゼロ、ゼロ、ゼロビットの場合です。問題の条件では1500バイト かける 8 イコール 12、ゼロ、ゼロ、ゼロビットなので、12、ゼロ、ゼロ、ゼロ かける 10のマイナス6乗 イコール 0.012となります。これに10、ゼロ、ゼロ、ゼロ個を掛けると期待値は約120個で、80とは合いません。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤りを含むパケット。10、ゼロ、ゼロ、ゼロ かける 0.012 イコール 約120個。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q11.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "000",
+      "meaning": "連続する2進数の桁",
+      "reading": "ゼロ、ゼロ、ゼロ"
+    },
+    {
+      "literal": "⁻⁶",
+      "meaning": "累乗の指数",
+      "reading": "のマイナス6乗"
+    },
+    {
+      "literal": "^12000",
+      "meaning": "累乗の指数",
+      "reading": "の12000乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "≒",
+      "meaning": "式の演算・関係",
+      "reading": "はおよそ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.09",
+        "q11.10"
+      ],
+      "kind": "calc",
+      "title": "ビット誤り率とパケット",
+      "pinned_numbers": [
+        "ビット誤り率 0.0001%",
+        "1パケット 1,500バイト",
+        "送信 10,000個"
+      ],
+      "rows": [
+        [
+          "ビットに換算",
+          "1,500 × 8 = 12,000ビット"
+        ],
+        [
+          "パケットの誤り確率",
+          "およそ12,000 × 0.000001 = 0.012"
+        ],
+        [
+          "誤りを含むパケット",
+          "10,000 × 0.012 = 約120個"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

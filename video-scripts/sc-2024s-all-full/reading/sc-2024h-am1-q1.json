@@ -1,0 +1,355 @@
+{
+  "question_id": "sc-2024h-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ATM(現金自動預払機)が1台ずつ設置してある二つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間はM/M/1の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。\n[条件]\n(1) 統合後の平均サービス時間: Ts\n(2) 統合前のATMの利用率: 両支店ともρ\n(3) 統合後の利用者数: 統合前の両支店の利用者数の合計",
+    "conditions": [
+      "[条件]",
+      "(1) 統合後の平均サービス時間: Ts",
+      "(2) 統合前のATMの利用率: 両支店ともρ",
+      "(3) 統合後の利用者数: 統合前の両支店の利用者数の合計"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ρ / (1-ρ) × Ts"
+      },
+      {
+        "label_official": "イ",
+        "text": "ρ / (1-2ρ) × Ts"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2ρ / (1-ρ) × Ts"
+      },
+      {
+        "label_official": "エ",
+        "text": "2ρ / (1-2ρ) × Ts"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "統合後のATMの平均待ち時間を求める式はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ATM。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ATM、現金自動預払機、が1台ずつ設置してある二つの支店を統合し、統合後の支店にはATMを1台設置する。統合後のATMの平均待ち時間を求める式はどれか。ここで、待ち時間はM スラッシュ M スラッシュ 1の待ち行列モデルに従い、平均待ち時間にはサービス時間を含まず、ATMを1台に統合しても十分に処理できるものとする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、統合後の平均サービス時間、Ts。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、統合前のATMの利用率、両支店ともρ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "3、統合後の利用者数、統合前の両支店の利用者数の合計。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ρ スラッシュ、1-ρ、かける Ts。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ρ スラッシュ、1 マイナス 2ρ、かける Ts。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。2ρ スラッシュ、1-ρ、かける Ts。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.10",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。2ρ スラッシュ、1 マイナス 2ρ、かける Ts。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "統合後のATMの平均待ち時間を求める式はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.12",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、2ρ スラッシュ、1 マイナス 2ρ、かける Tsです。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、2ρ スラッシュ、1 マイナス 2ρ、かける Tsという内容でした。M スラッシュ M スラッシュ 1 でサービス時間を含まない平均待ち時間は u スラッシュ、1 マイナス u、かける Ts です。統合後の利用者数は両支店の合計なので、利用率は ρ プラス ρ イコール 2ρ になります。代入すると 2ρ スラッシュ、1 マイナス 2ρ、かける Ts です。十分に処理できる、は 2ρ 小なり 1 を意味します。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ρ スラッシュ、1-ρ、かける Tsという内容でした。ρ スラッシュ、1 マイナス ρ、かける Ts は統合前の各支店の平均待ち時間です。統合後は両支店の利用者が 1 台に集まるので到着率が 2 倍になり、利用率は 2ρ になります。この式では利用率の増加が反映されていません。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ρ スラッシュ、1 マイナス 2ρ、かける Tsという内容でした。分母には統合後の利用率 2ρ を使っていますが、分子は統合前の ρ のままです。M スラッシュ M スラッシュ 1 の待ち時間 u スラッシュ、1 マイナス u、かける Ts では分子と分母に同じ利用率 u を入れる必要があり、u イコール 2ρ とすると分子も 2ρ になります。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、2ρ スラッシュ、1-ρ、かける Tsという内容でした。分子は統合後の利用率 2ρ になっていますが、分母が統合前の 1 マイナス ρ のままです。u イコール 2ρ を分母にも代入すると 1 マイナス 2ρ になり、利用率が 1 に近づくほど待ち時間が急増するという性質も正しく表せます。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "M スラッシュ M スラッシュ 1モデルのサービス時間を含まない平均待ち時間は、利用率をu、平均サービス時間をTsとして、u スラッシュ、1 マイナス u、かける Tsです。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ρ / (1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ρ / (1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.15"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2ρ / (1-ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.16"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "2ρ / (1-2ρ) × Ts",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式の演算・関係",
+      "reading": "イコール"
+    },
+    {
+      "literal": "<",
+      "meaning": "式の演算・関係",
+      "reading": "小なり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.14",
+        "q1.15",
+        "q1.16",
+        "q1.13",
+        "q1.17"
+      ],
+      "kind": "compare",
+      "title": "ATM",
+      "rows": [
+        [
+          "ア",
+          "ρ/(1−ρ)×Ts は統合前の各支店の平均待ち時間です"
+        ],
+        [
+          "イ",
+          "分母には統合後の利用率 2ρ を使っていますが、分子は統合前の ρ のままです"
+        ],
+        [
+          "ウ",
+          "分子は統合後の利用率 2ρ になっていますが、分母が統合前の 1−ρ のままです"
+        ],
+        [
+          "エ",
+          "M/M/1 でサービス時間を含まない平均待ち時間は u/(1−u)×Ts です"
+        ]
+      ],
+      "active": {
+        "q1.14": 0,
+        "q1.15": 1,
+        "q1.16": 2,
+        "q1.13": 3
+      }
+    }
+  ]
+}

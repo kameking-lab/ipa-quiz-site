@@ -1,0 +1,243 @@
+{
+  "question_id": "sc-2024h-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "TCP のサブミッションポート(ポート番号 587)の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FTP サービスで、制御用コネクションのポート番号 21 とは別にデータ転送用に使用する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サービスで、ポート番号 80のHTTP 要求とは別に、サブミットボタンをクリックした際の入力フォームのデータ送信に使用する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "コマンド操作の遠隔ログインで、通信内容を暗号化するために TELNET のポート番号23の代わりに使用する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メールサービスで、迷惑メール対策などのために SMTP のポート番号 25 の代わりに使用する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "TCP のサブミッションポート、ポート番号 587、の説明として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。TCP のサブミッションポート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "TCP のサブミッションポート、ポート番号 587、の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。FTP サービスで、制御用コネクションのポート番号 21 とは別にデータ転送用に使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。Web サービスで、ポート番号 80のHTTP 要求とは別に、サブミットボタンをクリックした際の入力フォームのデータ送信に使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。コマンド操作の遠隔ログインで、通信内容を暗号化するために TELNET のポート番号23の代わりに使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。電子メールサービスで、迷惑メール対策などのために SMTP のポート番号 25 の代わりに使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "TCP のサブミッションポート、ポート番号 587、の説明として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、電子メールサービスで、迷惑メール対策などのために SMTP のポート番号 25 の代わりに使用する。です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、電子メールサービスで、迷惑メール対策などのために SMTP のポート番号 25 の代わりに使用するという内容でした。認証。相手が本当に本人かを確かめることです。ポート587は、メールクライアントがメールサーバへメールを投稿、submission、するためのポートです、RFC 6409。SMTP ハイフン AUTHによる利用者認証と組み合わせて使います。ISPがOP 25 Bで動的IPアドレスから外部の25番への送信を遮断して迷惑メールを抑えている環境でも、正規の利用者は587番を使って認証付きでメールを送信できます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、FTP サービスで、制御用コネクションのポート番号 21 とは別にデータ転送用に使用するという内容でした。FTPのデータ転送用コネクションには、アクティブモードではポート番号20を使います。パッシブモードでは、サーバがPASVコマンドへの応答で通知した任意のポートを使います。587番はメール投稿用のポートで、FTPとは関係がありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、Web サービスで、ポート番号 80のHTTP 要求とは別に、サブミットボタンをクリックした際の入力フォームのデータ送信に使用するという内容でした。入力フォームのサブミットボタンを押すと、データはHTTPのPOSTメソッドなどで送信されます。このとき通常のHTTP要求と同じポート80、HTTPSなら443、を使い、フォーム送信専用のポートは使いません。名前にサブミッションと付いていても、587番はWebサービスのポートではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、コマンド操作の遠隔ログインで、通信内容を暗号化するために TELNET のポート番号23の代わりに使用するという内容でした。TELNET、ポート23、は通信内容を平文でやり取りします。その代わりに暗号化された遠隔ログインを行うのはSSHで、ポート番号は22です。587番はSSHではなく、電子メールの投稿に使われるポートです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "TCPのサブミッションポート、ポート番号587、は、電子メールクライアントがメールサーバにメールを送信する際に使用されるポートです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FTP サービスで、制御用コネクションのポート番号 21 とは別にデータ転送用に使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サービスで、ポート番号 80のHTTP 要求とは別に、サブミットボタンをクリックした際の入力フォームのデータ送信に使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "コマンド操作の遠隔ログインで、通信内容を暗号化するために TELNET のポート番号23の代わりに使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "電子メールサービスで、迷惑メール対策などのために SMTP のポート番号 25 の代わりに使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q19.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.10",
+        "q19.12",
+        "q19.13"
+      ],
+      "kind": "compare",
+      "title": "TCP のサブミッションポート",
+      "rows": [
+        [
+          "ア",
+          "FTPのデータ転送用コネクションには、アクティブモードではポート番号20を使います"
+        ],
+        [
+          "ウ",
+          "TELNET（ポート23）は通信内容を平文でやり取りします"
+        ]
+      ],
+      "active": {
+        "q19.10": 0,
+        "q19.12": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "question_id": "sc-2024h-am1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "各ノードがもつデータを出力する再帰処理f(ノードn)を定義した。この処理を、次の2分木の根から始めたときの出力はどれか。\n\n2分木は、根が+、根の左の子がA、右の子が÷である。÷の左の子は×、右の子は−である。×の左の子はB、右の子はC、−の左の子はD、右の子はEである。\n\n〔f(ノードn)の定義〕\n1. ノードnの右に子ノードrがあれば、f(ノードr)を実行\n2. ノードnの左に子ノードlがあれば、f(ノードl)を実行\n3. 再帰処理f(ノードr)、f(ノードl)を未実行の子ノード、又は子ノードがなければ、ノード自身がもつデータを出力\n4. 終了",
+    "conditions": [
+      "2分木は、根が+、根の左の子がA、右の子が÷である。÷の左の子は×、右の子は−である。×の左の子はB、右の子はC、−の左の子はD、右の子はEである。",
+      "〔f(ノードn)の定義〕",
+      "1. ノードnの右に子ノードrがあれば、f(ノードr)を実行",
+      "2. ノードnの左に子ノードlがあれば、f(ノードl)を実行",
+      "3. 再帰処理f(ノードr)、f(ノードl)を未実行の子ノード、又は子ノードがなければ、ノード自身がもつデータを出力",
+      "4. 終了"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "+÷−ED×CBA"
+      },
+      {
+        "label_official": "イ",
+        "text": "ABC×DE−÷+"
+      },
+      {
+        "label_official": "ウ",
+        "text": "E−D÷C×B+A"
+      },
+      {
+        "label_official": "エ",
+        "text": "ED−CB×÷A+"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "この処理を、次の2分木の根から始めたときの出力はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。各ノード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各ノードがもつデータを出力する再帰処理f、ノードn、を定義した。この処理を、次の2分木の根から始めたときの出力はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2分木は、根が プラス、根の左の子がA、右の子が 割る である。割る の左の子は かける、右の子は マイナス である。かける の左の子はB、右の子はC、マイナス の左の子はD、右の子はEである。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "f、ノードn、の定義。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "1. ノードnの右に子ノードrがあれば、f、ノードr、を実行。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "2. ノードnの左に子ノードlがあれば、f、ノードl、を実行。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "3. 再帰処理f、ノードr、f、ノードl、を未実行の子ノード、又は子ノードがなければ、ノード自身がもつデータを出力。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "4. 終了。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。プラス 割る マイナス ED かける CBA。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.10",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ABC かける DE マイナス 割る プラス。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.11",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。E マイナス D 割る C かける B プラス A。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.12",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ED マイナス CB かける 割る A プラス。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この処理を、次の2分木の根から始めたときの出力はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.14",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、ED マイナス CB かける 割る A プラス です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ED マイナス CB かける 割る A プラス という内容でした。f、プラス、は右の 割る に進み、f、割る、は右の マイナス に進みます。f、マイナス、で右のE、左のDを出力してから マイナス を出力します。次に 割る の左の かける でC、B、かける を出力してから 割る を出力します。最後に プラス の左のAを出力してから プラス を出力するので、出力はED マイナス CB かける 割る A プラス です。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、プラス 割る マイナス ED かける CBAという内容でした。プラス 割る マイナス ED かける CBAは、各ノードでまず自身を出力し、その後に右の子、左の子の順で辿った前順の出力です。定義の手順3では、右と左の子の処理を終えてから、子がなければすぐに、自身を出力します。そのため根の プラス は最初ではなく最後に出力され、出力の末尾に来ます。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ABC かける DE マイナス 割る プラス という内容でした。ABC かける DE マイナス 割る プラス は、左の子、右の子、自身の順に辿った通常の後順の出力です。定義では手順1で右の子を先に処理するので、f、プラス、はまず右の 割る の部分木に進みます。根の左の子Aが出力されるのは 割る の部分木をすべて出力した後なので、先頭はAではなくEになります。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.18",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、E マイナス D 割る C かける B プラス Aという内容でした。E マイナス D 割る C かける B プラス Aは、右の子、自身、左の子の順に辿った中順の出力で、演算子が二つの子の間に入っています。定義では、マイナス は右の子Eと左の子Dを両方処理した後に初めて出力されます。そのためE、D、マイナス の順となり、演算子が子の間に出力されることはありません。",
+      "transform_codes": [
+        "formula",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各ノードで右の子、左の子の順に再帰処理を終えてから、そのノード自身を出力します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "+÷−ED×CBA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.16"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ABC×DE−÷+",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.17"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "E−D÷C×B+A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.18"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ED−CB×÷A+",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "式の演算・関係",
+      "reading": "プラス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "式の演算・関係",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "式の演算・関係",
+      "reading": "かける"
+    },
+    {
+      "literal": "−",
+      "meaning": "式の演算・関係",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.17",
+        "q3.15",
+        "q3.19"
+      ],
+      "kind": "compare",
+      "title": "各ノード",
+      "rows": [
+        [
+          "イ",
+          "ABC×DE−÷+は、左の子、右の子、自身の順に辿った通常の後順の出力です"
+        ],
+        [
+          "エ",
+          "f(+)は右の÷に進み、f(÷)は右の−に進みます"
+        ]
+      ],
+      "active": {
+        "q3.17": 0,
+        "q3.15": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "question_id": "sc-2024h-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sc_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メール又はその通信を暗号化する三つのプロトコルについて、公開鍵を用意する単位の組合せのうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "PGP: メールアドレスごと, S/MIME: メールアドレスごと, SMTP over TLS: メールサーバごと"
+      },
+      {
+        "label_official": "イ",
+        "text": "PGP: メールアドレスごと, S/MIME: メールサーバごと, SMTP over TLS: メールアドレスごと"
+      },
+      {
+        "label_official": "ウ",
+        "text": "PGP: メールサーバごと, S/MIME: メールアドレスごと, SMTP over TLS: メールアドレスごと"
+      },
+      {
+        "label_official": "エ",
+        "text": "PGP: メールサーバごと, S/MIME: メールサーバごと, SMTP over TLS: メールサーバごと"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "電子メール又はその通信を暗号化する3つのプロトコルについて、公開鍵を用意する単位の組合せのうち、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。電子メール又はその通信を暗号化する3つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メール又はその通信を暗号化する三つのプロトコルについて、公開鍵を用意する単位の組合せのうち、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。PGP、メールアドレスごと、S スラッシュ MIME、メールアドレスごと、SMTP over TLS、メールサーバごと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。PGP、メールアドレスごと、S スラッシュ MIME、メールサーバごと、SMTP over TLS、メールアドレスごと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。PGP、メールサーバごと、S スラッシュ MIME、メールアドレスごと、SMTP over TLS、メールアドレスごと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。PGP、メールサーバごと、S スラッシュ MIME、メールサーバごと、SMTP over TLS、メールサーバごと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子メール又はその通信を暗号化する3つのプロトコルについて、公開鍵を用意する単位の組合せのうち、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア、PGP、メールアドレスごと、S スラッシュ MIME、メールアドレスごと、SMTP over TLS、メールサーバごとです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、PGP、メールアドレスごと、S スラッシュ MIME、メールアドレスごと、SMTP over TLS、メールサーバごとという内容でした。PGPとS スラッシュ MIMEは、送信者と受信者の間でメール本文を暗号化したり署名したりする方式です。そのため、利用者のメールアドレスごとに鍵ペアを用意します。S スラッシュ MIMEでは証明書にメールアドレスが記載されます。一方、SMTP over TLSはサーバ間の通信経路を暗号化するもので、メールサーバごとのサーバ証明書を使います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、PGP、メールアドレスごと、S スラッシュ MIME、メールサーバごと、SMTP over TLS、メールアドレスごとという内容でした。S スラッシュ MIMEとSMTP over TLSの単位が逆になっています。S スラッシュ MIMEでは、利用者のメールアドレスを記載したX.509証明書を使って、メール本文を暗号化・署名します。SMTP over TLSでは、STARTTLSなどでサーバ同士がTLSセッションを確立するときに、メールサーバのサーバ証明書を使います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、PGP、メールサーバごと、S スラッシュ MIME、メールアドレスごと、SMTP over TLS、メールアドレスごとという内容でした。PGPでは、利用者が自分のメールアドレスをユーザIDとして持つ鍵ペアを生成し、公開鍵を配布します。メールサーバ単位ではありません。また、SMTP over TLSは送信側と受信側のメールサーバ間の通信を暗号化するため、公開鍵はメールアドレスごとではなくメールサーバごとに用意します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、PGP、メールサーバごと、S スラッシュ MIME、メールサーバごと、SMTP over TLS、メールサーバごとという内容でした。PGPとS スラッシュ MIMEは、メール本文を送信者から受信者まで暗号化したまま届ける方式です。公開鍵をメールサーバ単位にすると、中継するサーバで復号しなければならず、この性質が損なわれます。これらは利用者のメールアドレスごとに鍵を用意します。サーバ単位で正しいのはSMTP over TLSだけです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "PGPとS スラッシュ MIMEは、主に個々の電子メールアドレスごとに公開鍵ペアを生成し、メールの暗号化や署名に利用します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "PGP: メールアドレスごと, S/MIME: メールアドレスごと, SMTP over TLS: メールサーバごと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "PGP: メールアドレスごと, S/MIME: メールサーバごと, SMTP over TLS: メールアドレスごと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "PGP: メールサーバごと, S/MIME: メールアドレスごと, SMTP over TLS: メールアドレスごと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "PGP: メールサーバごと, S/MIME: メールサーバごと, SMTP over TLS: メールサーバごと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式の演算・関係",
+      "reading": "スラッシュ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.09",
+        "q16.10",
+        "q16.12",
+        "q16.13"
+      ],
+      "kind": "compare",
+      "title": "電子メール又はその通信を暗号化する3つ",
+      "rows": [
+        [
+          "ア",
+          "PGPとS/MIMEは、送信者と受信者の間でメール本文を暗号化したり署名したりする方式です"
+        ],
+        [
+          "イ",
+          "S/MIMEとSMTP over TLSの単位が逆になっています"
+        ],
+        [
+          "エ",
+          "PGPとS/MIMEは、メール本文を送信者から受信者まで暗号化したまま届ける方式です"
+        ]
+      ],
+      "active": {
+        "q16.09": 0,
+        "q16.10": 1,
+        "q16.12": 2
+      }
+    }
+  ]
+}
