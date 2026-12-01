@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。音声周波をプラス20デシベル以下、高周波をプラス30デシベル以下とする記述です。",
+      "say": "正解は4番。音声周波と高周波の電力の上限を、それぞれ十デシベル高くした記述が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "有線電気通信設備令では、通信回線の電力は絶対レベルで音声周波がプラス10デシベル以下、高周波がプラス20デシベル以下です。4番ではそれぞれ10デシベル大きくなっています。",
+      "say": "絶対レベルは、一定の基準と比べた電力の強さをデシベルで表します。四番は、音声周波をプラス二十、高周波をプラス三十としました。正しい上限は、音声周波がプラス十、高周波がプラス二十です。一番の電線の種類、二番の平衡度、三番の線路電圧、五番の架空電線の高さは、それぞれ別の基準です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "通信回線の電力は、音声周波か高周波かによって上限が変わります。",
+      "say": "電力の上限を読むときは、周波数の区分を先に確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "有線電気通信設備に使用する電線は、絶縁電線又はケーブルでなければならない。ただし、総務省令で定める場合は、この限りでない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "通信回線の平衡度は、１,０００ヘルツの交流において３４デシベル以上でなければならない。ただし、総務省令で定める場合は、この限りでない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "通信回線の線路の電圧は、１００ボルト以下でなければならない。ただし、電線としてケーブルのみを使用するとき、又は人体に危害を及ぼし、若しくは物件に損傷を与えるおそれがないときは、この限りでない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,8 +190,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "通信回線の電力は、絶対レベルで表わした値で、その周波数が音声周波であるときは、プラス２０デシベル以下、高周波であるときは、プラス３０デシベル以下でなければならない。ただし、総務省令で定める場合は、この限りでない。",
-      "error_span": "通信回線の電力は、絶対レベルで表わした値で、その周波数が音声周波であるときは、プラス２０デシベル以下、高周波であるときは、プラス３０デシベル以下でなければならない。ただし、総務省令で定める場合は、この限りでない。",
+      "judgement_span": "プラス２０デシベル以下",
+      "error_span": "プラス２０デシベル以下",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "架空電線の高さは、その架空電線が道路上にあるとき、鉄道又は軌道を横断するとき、及び河川を横断するときは、総務省令で定めるところによらなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -219,6 +219,23 @@
     {
       "claim": "通信回線の電力の上限は音声周波がプラス10デシベル以下、高周波がプラス20デシベル以下。",
       "source": "https://laws.e-gov.go.jp/law/328CO0000000131#Mp-At_4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "通信回線の電力の上限",
+      "rows": [
+        [
+          "音声周波",
+          "＋10 dB"
+        ],
+        [
+          "高周波",
+          "＋20 dB"
+        ]
+      ]
     }
   ]
 }

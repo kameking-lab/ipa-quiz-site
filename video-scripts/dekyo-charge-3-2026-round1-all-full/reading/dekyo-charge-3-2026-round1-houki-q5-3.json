@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1メートルです。",
+      "say": "正解は3番。指定された特別高圧絶縁電線との間隔は一メートル以上です。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電圧と電線の種別の両方を照合します。",
+      "say": "離隔距離とは、設備を互いに離して置くための間隔です。三番は、三万五千ボルト以下の特別高圧で、強電流絶縁電線を使う場合を一メートル以上としました。必要な間隔は電圧だけで決まらず、電線をどう覆うかによっても違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "設問の条件では、必要な離隔距離は1メートル以上です。",
+      "say": "三万五千ボルト以下と絶縁電線という二つの条件で、表の一メートルを選びます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -223,6 +223,27 @@
       "literal": "m",
       "meaning": "単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "架空電線の支持物との離隔",
+      "rows": [
+        [
+          "使用電圧",
+          "35,000 V以下の特別高圧"
+        ],
+        [
+          "電線の種別",
+          "特別高圧強電流絶縁電線"
+        ],
+        [
+          "必要な間隔",
+          "1 m以上"
+        ]
+      ]
     }
   ]
 }

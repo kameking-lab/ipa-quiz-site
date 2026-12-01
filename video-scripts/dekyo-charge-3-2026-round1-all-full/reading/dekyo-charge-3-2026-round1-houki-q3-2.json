@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。鳴音です。",
+      "say": "正解は3番。発振が起きて音が鳴り続ける状態は鳴音です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電気的または音響的な結合で生じる発振状態を、ここでは鳴音と呼びます。",
+      "say": "発振は、信号の揺れが繰り返し続くことです。三番の鳴音は、電気や音が結び付いて発振する状態でした。例えば、スピーカーの音をマイクが拾い、その音をまたスピーカーが出し続ける場合です。一番の漏話は別の回線から音が漏れることです。四番の反響音は、出した音が遅れて戻ってくることです。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "電話の発振状態の答えは、鳴音です。",
+      "say": "鳴音は、出た信号が戻って増幅され、繰り返すことで起きます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "漏話",
       "error_span": "漏話",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "反響音",
       "error_span": "反響音",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -211,6 +211,23 @@
       "literal": "(イ)",
       "meaning": "対象の空欄",
       "reading": "空欄イ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "鳴音が生じる仕組み",
+      "rows": [
+        [
+          "出た信号",
+          "入力へ回り込む"
+        ],
+        [
+          "繰り返す",
+          "発振して音が続く"
+        ]
+      ]
     }
   ]
 }

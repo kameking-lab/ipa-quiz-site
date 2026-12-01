@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イーかけるアイかけるサインシータです。",
+      "say": "正解は5番。無効電力はイーかけるアイかけるサインシータです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "無効電力は電圧と電流の実効値の積に、位相差の正弦をかけた値です。イーかけるアイに、サインシータをかけます。",
+      "say": "条件は、交流の電圧と電流の実効値がイーとアイ、波のずれがシータです。無効電力は、電源と部品の間を行き来する電力の成分です。五番は、実効値の積に、ずれの角度の正弦を掛ける式でした。この正弦は、電圧の波と直角方向の成分の割合です。四番の余弦を掛ける式は、実際に仕事をする有効電力です。一番の実効値の積は皮相電力です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "有効電力では余弦、無効電力では正弦を使います。",
+      "say": "正弦は無効電力、余弦は有効電力と使い分けます。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "E・I",
       "error_span": "E・I",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "E・I・cosθ",
       "error_span": "E・I・cosθ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -262,5 +262,43 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "交流の3つの電力",
+      "rows": [
+        [
+          "皮相電力",
+          "E × I"
+        ],
+        [
+          "有効電力",
+          "E × I × cos θ"
+        ],
+        [
+          "無効電力",
+          "E × I × sin θ"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "電圧の実効値",
+          "E V"
+        ],
+        [
+          "電流の実効値",
+          "I A"
+        ],
+        [
+          "位相差",
+          "θ rad"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-charge-3/2026-round1/kiso-q1-4.webp"
   ]
 }

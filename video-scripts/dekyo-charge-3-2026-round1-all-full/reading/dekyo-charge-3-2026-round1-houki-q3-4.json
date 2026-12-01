@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄に入る数は58で、最大時はマイナス58デシベル以下です。",
+      "say": "正解は5番。最大時の評価雑音電力はマイナス五十八デシベル以下です。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "定常時の条件と最大時の条件は別です。",
+      "say": "評価雑音電力は、耳で聞こえる程度を考慮した雑音の強さです。五番は、雑音が一番大きいときの上限をマイナス五十八デシベルとしました。普段の上限はマイナス六十四です。負の数では、マイナス五十八の方が大きく、最大時にはより大きな雑音まで許されます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "問題が空欄で問う最大時の上限は、絶対レベルでマイナス58デシベルです。",
+      "say": "普段の上限と、最大時に許される上限は別です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -216,6 +216,23 @@
       "literal": "dB",
       "meaning": "単位",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "配線設備の評価雑音電力",
+      "rows": [
+        [
+          "定常時",
+          "−64 dB以下"
+        ],
+        [
+          "最大時",
+          "−58 dB以下"
+        ]
+      ]
     }
   ]
 }

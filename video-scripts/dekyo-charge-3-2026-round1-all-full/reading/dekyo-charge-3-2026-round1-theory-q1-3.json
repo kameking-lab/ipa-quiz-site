@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。600ミリアンペアの電流です。",
+      "say": "正解は2番。タイプ二、クラス四の一つのポートで、最大六百ミリアンペアです。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "問題が問うのはピーエスイーの1ポート当たりの電流です。",
+      "say": "ピーオーイーは、通信ケーブルでデータと一緒に電気を送る仕組みです。条件は、電気を送る側の一つのポートで、直流五十から五十七ボルトのタイプ二、クラス四です。二番の六百ミリアンペアは、その電流の上限に当たります。四番や五番のワットは電力の単位で、ここで選ぶ電流の値とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "50から57ボルトという電圧条件に対応する電流の値は600ミリアンペアです。",
+      "say": "規格の区分と、給電側の一つのポートでの電流の上限を結び付けます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "１５.４ワットの電力",
       "error_span": "１５.４ワットの電力",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "６８.４ワットの電力",
       "error_span": "６８.４ワットの電力",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -273,6 +273,23 @@
       "literal": "mA",
       "meaning": "単位",
       "reading": "ミリアンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "PoE Type 2 Class 4",
+      "rows": [
+        [
+          "給電側の電圧",
+          "50〜57 V DC"
+        ],
+        [
+          "給電側の最大電流",
+          "1ポートあたり600 mA"
+        ]
+      ]
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。可変不在転送です。",
+      "say": "正解は5番。不在時に指定の内線へ転送するのは可変不在転送です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "不在時の内線着信を、利用者が登録した行先へ振り替える機能は可変不在転送です。",
+      "say": "アイピーピービーエックスは、社内などの内線電話をつなぐ交換機です。五番は、不在にする人が行き先を登録し、自分宛ての着信をそこへ回す機能でした。四番の話中転送は、一時的にほかの通話で電話がふさがっているときに使います。三番の保留は、すでにつながった通話を待たせます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "構内交換機の内線転送の答えは、可変不在転送です。",
+      "say": "不在になる前に別の内線を登録して、あとから来る電話を回すのが可変不在転送です。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "コールホールド",
       "error_span": "コールホールド",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "話中転送",
       "error_span": "話中転送",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -229,6 +229,23 @@
       "literal": "B",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "内線の着信を転送する条件",
+      "rows": [
+        [
+          "可変不在転送",
+          "不在時に登録先へ"
+        ],
+        [
+          "話中転送",
+          "通話中に別の宛先へ"
+        ]
+      ]
     }
   ]
 }

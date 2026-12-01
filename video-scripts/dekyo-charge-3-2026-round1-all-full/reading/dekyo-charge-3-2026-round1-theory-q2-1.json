@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ピーシーエスです。",
+      "say": "正解は1番。送るデータを符号化するのはピーシーエスです。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ピーシーエスは物理層の符号化副層です。",
+      "say": "物理層は、通信のデータを電気や光として送る部分です。一番のピーシーエスは、その中でデータを伝送に使う符号に変える部分です。千ベースティーでは、符号を五段階の電圧で表し、四対のより線で一緒に送ります。四番と五番のエルエルシーやマックは、その上のデータリンク層の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "信号を線路へ送る前の符号化の段階を問うています。",
+      "say": "物理層のうち、実際の電圧にする前に送信データを符号へ変える部分がピーシーエスです。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＬＬＣ",
       "error_span": "ＬＬＣ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＭＡＣ",
       "error_span": "ＭＡＣ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -248,6 +248,27 @@
       "literal": "MAC",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エムエーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "1000BASE-Tで送るまで",
+      "rows": [
+        [
+          "PCS",
+          "送信データを符号化"
+        ],
+        [
+          "信号化",
+          "5段階の電圧に変換"
+        ],
+        [
+          "伝送",
+          "4対のより線を使う"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ふくそうの信号を受けた端末に呼の集中を規制する機能が必要だという記述です。",
+      "say": "正解は2番。混雑を通知された端末が、呼の集中を規制するという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "端末設備等規則では、ふくそうの信号を受けた固定電話端末には、その旨を利用者に通知する機能が必要です。2番にある、呼の集中を規制する機能とは別です。",
+      "say": "ふくそうは、通信が集中して回線などが混むことです。二番は、混雑の信号が届いた端末が、呼の集中を規制するとしました。この端末に必要なのは、混雑を利用者に知らせる機能です。一番の切断メッセージは通話の終了に使います。三番の緊急通報機能は通話用の端末に必要です。四番の送出電力の上限は通話用を除く条件です。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "固定電話端末に求められるのは、ふくそうを知った利用者への通知です。",
+      "say": "混雑の信号を受けた固定電話端末がするのは、利用者への通知です。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "verdict": "correct",
       "judgement_span": "通信を終了する場合にあっては、呼の切断、解放若しくは取消しを行うためのメッセージ又は当該メッセージに対応するためのメッセージを送出するものであること。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -153,8 +153,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "固定電話用設備からふくそうが発生している旨の信号を受信した場合は呼の集中を規制するための機能を備えなければならない。",
-      "error_span": "固定電話用設備からふくそうが発生している旨の信号を受信した場合は呼の集中を規制するための機能を備えなければならない。",
+      "judgement_span": "呼の集中を規制するため",
+      "error_span": "呼の集中を規制するため",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "固定電話端末であって、通話の用に供するものは、緊急通報を発信する機能を備えなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "送出電力は、通話の用に供する場合を除き、平均レベル(端末設備の使用状態における平均的なレベル(実効値))でマイナス３デシベルミリワット以下でなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -192,6 +192,23 @@
     {
       "claim": "ふくそう信号受信時に必要なのは利用者への通知機能。",
       "source": "https://laws.e-gov.go.jp/law/360M50001000031#Mp-At_32_5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "固定電話端末のふくそう通知",
+      "rows": [
+        [
+          "固定電話用設備",
+          "混雑の信号を送る"
+        ],
+        [
+          "端末",
+          "利用者に混雑を知らせる"
+        ]
+      ]
     }
   ]
 }

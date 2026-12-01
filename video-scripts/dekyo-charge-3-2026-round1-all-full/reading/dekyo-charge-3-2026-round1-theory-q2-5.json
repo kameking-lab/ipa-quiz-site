@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エル2ヘッダです。",
+      "say": "正解は4番。加えるのはエルツーヘッダとエムピーエルエスヘッダです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イーオーエムピーエルエスでエムピーエルエス網を通すため、入口で元のフレームからピーエーとエフシーエスを取り除き、エル2ヘッダとエムピーエルエスヘッダを付加します。",
+      "say": "ヘッダとは、データの前に付ける宛先などの情報です。四番のエルツーヘッダは、エムピーエルエス網で次の装置へ送るための情報です。入口で元のフレームの始まりの目印と誤りを調べる情報を外し、エルツーと、ラベルを持つヘッダを付けます。一番のアイピーヘッダを挿入してアイピー通信に変える手順ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "広域イーサネットのフレームの答えは、エル2ヘッダです。",
+      "say": "元のイーサネットのデータを、中継網の形式で運ぶためのヘッダを付けます。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＩＰヘッダ",
       "error_span": "ＩＰヘッダ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -256,6 +256,23 @@
       "literal": "VC",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "ブイシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "EoMPLSの入口で行う処理",
+      "rows": [
+        [
+          "元のフレーム",
+          "PAとFCSを除去"
+        ],
+        [
+          "中継網用",
+          "L2ヘッダとMPLSヘッダを付加"
+        ]
+      ]
     }
   ]
 }

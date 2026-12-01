@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2周波の電力差は5デシベル以内で、低群の電力は高群を超えません。",
+      "say": "正解は4番。二つの周波数の電力差は五デシベル以内で、低い側の電力は高い側を超えません。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "許容される2周波電力差は5デシベル以内で、低群の電力が高群を超えません。",
+      "say": "押しボタンダイヤル信号は、低い音と高い音の組合せで数字を知らせます。四番は、低群と高群の電力差を五デシベル以内とし、低群を高群より強くしない条件でした。一番の低群の帯域や、二番の周波数のずれ、三番の信号の長さは、いずれも選択肢の数値と規則に定める条件が合いません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "押しボタンダイヤル信号では、4番の記述が条件を満たします。",
+      "say": "押したボタンを区別するには、音の周波数と、二つの音の強さのバランスが必要です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "verdict": "incorrect",
       "judgement_span": "低群周波数は、６００ヘルツから９００ヘルツまでの範囲内における特定の四つの周波数で規定されている。",
       "error_span": "低群周波数は、６００ヘルツから９００ヘルツまでの範囲内における特定の四つの周波数で規定されている。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "信号周波数偏差は、信号周波数の±２.５パーセント以内でなければならない。",
       "error_span": "信号周波数偏差は、信号周波数の±２.５パーセント以内でなければならない。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "信号送出時間は、４０ミリ秒以上でなければならない。",
       "error_span": "信号送出時間は、４０ミリ秒以上でなければならない。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -176,7 +176,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "信号送出電力の許容範囲のうち２周波電力差は、５デシベル以内であり、かつ、低群周波数の電力が高群周波数の電力を超えないものでなければならない。",
+      "judgement_span": "５デシベル以内",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -199,6 +199,23 @@
       "literal": "dB",
       "meaning": "単位",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "押しボタンダイヤルの電力",
+      "rows": [
+        [
+          "2周波の差",
+          "5 dB以内"
+        ],
+        [
+          "強さの順",
+          "低群は高群を超えない"
+        ]
+      ]
     }
   ]
 }

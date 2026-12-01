@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ペネトレーションテストです。",
+      "say": "正解は2番。許可された範囲で侵入への耐性を調べるのはペネトレーションテストです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "想定する攻撃への耐性を許可された範囲で検証する方式がペネトレーションテストです。",
+      "say": "情報システムは、設定や作りに弱い所があると、守るべき情報に影響が出ます。二番のペネトレーションテストは、事前に許可された範囲で防御がどこまで機能するかを調べ、直す箇所を見つける試験です。五番のリグレッションテストは、変更後に既存の機能が引き続き動くかを確かめる試験です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "情報システムの安全性検証の答えは、ペネトレーションテストです。",
+      "say": "二つの試験は、侵入に対する防御を確認するか、以前からの機能を確認するかで区別します。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "リグレッションテスト",
       "error_span": "リグレッションテスト",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,6 +206,23 @@
       "literal": "(ウ)",
       "meaning": "対象の空欄",
       "reading": "空欄ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "情報システムの試験",
+      "rows": [
+        [
+          "ペネトレーションテスト",
+          "許可範囲で防御を検証"
+        ],
+        [
+          "リグレッションテスト",
+          "変更後に既存機能を再確認"
+        ]
+      ]
     }
   ]
 }

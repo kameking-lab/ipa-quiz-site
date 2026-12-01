@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄には真正に成立が入ります。",
+      "say": "正解は5番。本人の署名があれば、真正に成立したものと推定します。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "本人だけができる電子署名が行われている場合に問題となるのは、記録が真正に成立したことの推定です。",
+      "say": "真正に成立するとは、文書などが作成者とされる人の意思で作られたという意味です。五番は、本人だけができる電子署名が付いた記録について、この成立を推定するという規定です。一番のように記録の内容が事実だと保証することとは別です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電子署名による推定の対象は、電磁的記録が真正に成立したことです。",
+      "say": "電子署名の推定が及ぶのは、誰の意思で記録が作られたかです。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "内容を保証",
       "error_span": "内容を保証",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -212,6 +212,23 @@
       "literal": "(オ)",
       "meaning": "対象の空欄",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "電子署名のある記録",
+      "rows": [
+        [
+          "推定の対象",
+          "本人の意思で成立したこと"
+        ],
+        [
+          "内容の真偽",
+          "この推定の対象外"
+        ]
+      ]
     }
   ]
 }

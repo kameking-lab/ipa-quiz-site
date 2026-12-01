@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。キューピーエスケーです。",
+      "say": "正解は5番。四種類の位相で二ビットを送るのはキューピーエスケーです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2ビットで4通りの値を表します。",
+      "say": "位相は波の山や谷の位置で、シンボルは一回に送る信号の形です。条件は、一回に二ビットです。ゼロか一を二つ並べると、四通りできます。五番のキューピーエスケーは、波の位置を四通りに変えて、それぞれの組に対応させます。四番のビーピーエスケーは二通りなので、一ビットです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "4種類の搬送波位相に情報を割り当てる方式がキューピーエスケーです。",
+      "say": "二ビットに必要な四つの組を、四種類の位相に割り当てます。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＢＰＳＫ",
       "error_span": "ＢＰＳＫ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -227,6 +227,33 @@
       "literal": "QPSK",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "キューピーエスケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "1シンボルで送るビット数",
+      "rows": [
+        [
+          "BPSK",
+          "2種類の位相 → 1 bit"
+        ],
+        [
+          "QPSK",
+          "2² ＝ 4種類の位相 → 2 bit"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "情報量",
+          "2 bit/シンボル"
+        ],
+        [
+          "変更するもの",
+          "搬送波の位相"
+        ]
+      ]
     }
   ]
 }

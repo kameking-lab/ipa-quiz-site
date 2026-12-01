@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エスディーエヌです。",
+      "say": "正解は5番。転送と制御を分け、ソフトウェアで設定するのはエスディーエヌです。",
       "transform_codes": [
         "format",
         "label"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "転送処理とネットワークの制御を分け、ソフトウェアで制御するのがエスディーエヌです。",
+      "say": "ネットワークには、データを実際に送る働きと、どこへ送るかを決める働きがあります。五番のエスディーエヌは、二つを分け、制御の設定をソフトウェアで変えやすくする技術です。二番のブイランは、機器を論理的なグループに分ける技術です。三番のブイピーエヌは、共有の回線上に専用のような通信経路を作ります。",
       "transform_codes": [
         "format",
         "label"
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ネットワークの仮想化の答えは、エスディーエヌです。",
+      "say": "機器ごとに直接設定する代わりに、ソフトウェアで網全体の制御を変えられるのがエスディーエヌです。",
       "transform_codes": [
         "format",
         "label"
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＶＬＡＮ",
       "error_span": "ＶＬＡＮ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＶＰＮ",
       "error_span": "ＶＰＮ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -248,6 +248,23 @@
       "literal": "SDN",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エスディーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "SDNで分ける働き",
+      "rows": [
+        [
+          "データプレーン",
+          "決められた通りにデータを送る"
+        ],
+        [
+          "コントロールプレーン",
+          "転送の方針や設定を決める"
+        ]
+      ]
     }
   ]
 }

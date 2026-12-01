@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。総務大臣が事業計画書を徴することができるという記述です。",
+      "say": "正解は5番。設備の設置者から事業計画書を取り寄せる、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "有線電気通信法第6条で徴することができるのは、設置した設備に関する報告です。5番は、これを事業計画書に置き換えています。",
+      "say": "検査の制度は、設置した通信設備が法令に合うかを確かめるためです。五番は、事業計画書を取り寄せられるとしました。対象は、設備についての報告です。一番の法の目的は公共の福祉の増進です。二番と三番は有線通信の方法と、それに使う設備の定義です。四番は国境を越える設備の設置を制限し、事業用や大臣の許可などの例外を定める記述です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "設備に関する報告の徴収と、立入先での設備や帳簿書類の検査は別の措置です。",
+      "say": "設備の検査で求められるのは、事業全体の計画でなく、対象設備の報告です。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "verdict": "correct",
       "judgement_span": "有線電気通信法は、有線電気通信設備の設置及び使用を規律し、有線電気通信に関する秩序を確立することによって、公共の福祉の増進に寄与することを目的とする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "有線電気通信とは、送信の場所と受信の場所との間の線条その他の導体を利用して、電磁的方式により、符号、音響又は影像を送り、伝え、又は受けることをいう。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "有線電気通信設備とは、有線電気通信を行うための機械、器具、線路その他の電気的設備(無線通信用の有線連絡線を含む。)をいう。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "本邦内の場所と本邦外の場所との間の有線電気通信設備は、電気通信事業者がその事業の用に供する設備として設置する場合を除き、設置してはならない。ただし、特別の事由がある場合において、総務大臣の許可を受けたときは、この限りでない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -198,8 +198,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "総務大臣は、有線電気通信法の施行に必要な限度において、有線電気通信設備を設置した者からその事業計画書を徴し、又はその職員に、その事務所、営業所、工場若しくは事業場に立ち入り、その設備若しくは帳簿書類を検査させることができる。",
-      "error_span": "その事業計画書を徴し",
+      "judgement_span": "事業計画書",
+      "error_span": "事業計画書",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -217,6 +217,23 @@
     {
       "claim": "徴収の対象は設置した設備に関する報告。",
       "source": "https://laws.e-gov.go.jp/law/328AC0000000096#Mp-At_6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "有線設備の検査",
+      "rows": [
+        [
+          "徴するもの",
+          "設置した設備に関する報告"
+        ],
+        [
+          "設問の置換",
+          "事業計画書"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シスログです。",
+      "say": "正解は1番。ユニックス系から別の機器へログを送るのはシスログです。",
       "transform_codes": [
         "format",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ユニックス系でログメッセージを遠隔ホストへ送る用途には、シスログが使われます。",
+      "say": "ログは、機器で何が起きたかを時刻などとともに残す記録です。一番のシスログは、この記録を別の機器へ送るためにも使えます。故障などが起きたときに複数の機器の記録を集めて見られます。二番のエムアイビーは機器を管理する情報の集まりで、ログの送信方法ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "遠隔ホストへのログ転送の答えは、シスログです。",
+      "say": "シスログを使うと、起きたことの記録を、調べるための別の機器に集められます。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＭＩＢ",
       "error_span": "ＭＩＢ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -236,6 +236,23 @@
       "literal": "SNMP",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エスエヌエムピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "syslogでログを集める",
+      "rows": [
+        [
+          "機器",
+          "出来事や時刻を記録"
+        ],
+        [
+          "遠隔の機器",
+          "ログを受信して調査に使う"
+        ]
+      ]
     }
   ]
 }

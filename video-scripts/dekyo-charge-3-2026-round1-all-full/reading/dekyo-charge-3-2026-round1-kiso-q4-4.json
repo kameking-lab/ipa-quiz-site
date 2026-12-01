@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。相対レベルです。",
+      "say": "正解は4番。回線上の基準点に対する値は相対レベルです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "信号電力を特定の基準点の電力と比較した比なので、相対レベルです。絶対レベルではなく、基準点を指定した比をデシベルアールで示しています。",
+      "say": "相対は、何かを基準に比べることです。四番の相対レベルは、ある箇所の信号の電力を、基準とする箇所の電力と比べた値です。その比をデシベルアールで表します。一番の絶対レベルは、基準点でなく、一定の電力の値を基準にします。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "信号の比較対象は基準点の電力で、単位はデシベルアールです。",
+      "say": "電力を回線上の別の点と比べるのか、決まった電力と比べるのかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "絶対レベル",
       "error_span": "絶対レベル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -213,6 +213,23 @@
       "literal": "dBr",
       "meaning": "略称または名称",
       "reading": "デシベルアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "信号電力を比べる基準",
+      "rows": [
+        [
+          "相対レベル",
+          "回線上の基準点"
+        ],
+        [
+          "絶対レベル",
+          "決まった基準の電力"
+        ]
+      ]
     }
   ]
 }

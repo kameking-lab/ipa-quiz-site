@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。15ボルトです。",
+      "say": "正解は3番。エーからシーまでの電圧は十五ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直列につないだ二つの並列合成容量は18マイクロファラドと9マイクロファラドです。",
+      "say": "条件は、エーとビーの間に十四と四、ビーとシーの間に五と四マイクロファラドです。後半にたまる電荷は九十マイクロクーロンです。並列では蓄える容量を足せるので、前半は十八、後半は九です。二つのまとまりは直列で、蓄える電荷は同じです。九十を十八で割ると五ボルト、九で割ると十ボルトです。前後を足して三番の十五ボルトです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "両区間に共通する電荷90マイクロクーロンをそれぞれで割ると5ボルトと10ボルトになり、加える電圧は15ボルトです。",
+      "say": "並列の容量を先にまとめ、直列の各部分の電圧を足します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -248,5 +248,44 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "直列につないだ2組のコンデンサ",
+      "rows": [
+        [
+          "容量をまとめる",
+          "14 ＋ 4 ＝ 18 μF、5 ＋ 4 ＝ 9 μF"
+        ],
+        [
+          "電圧を計算",
+          "90 ÷ 18 ＝ 5 V、90 ÷ 9 ＝ 10 V"
+        ],
+        [
+          "全体",
+          "5 ＋ 10 ＝ 15 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A–B間",
+          "14 μF・4 μF"
+        ],
+        [
+          "B–C間",
+          "5 μF・4 μF"
+        ],
+        [
+          "蓄えられた電荷",
+          "90 μC"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/dekyo-charge-3/2026-round1/kiso-q1-1.webp"
   ]
 }

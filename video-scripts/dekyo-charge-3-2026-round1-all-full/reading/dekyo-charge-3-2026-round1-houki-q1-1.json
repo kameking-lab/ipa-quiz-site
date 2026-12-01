@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄には使用を制限が入ります。",
+      "say": "正解は2番。基準に合わない設備の使用を制限できます。",
       "transform_codes": [
         "format",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "技術基準に適合させるための修理や改造と並ぶ措置は、設備の使用を制限することです。",
+      "say": "技術基準は、通信設備を安全に使うための条件です。二番は、条件を満たさない設備の使用を制限するという措置でした。総務大臣は設備を修理、改造させるか、その設備の使用を制限できます。四番のように事業全体を止めるという記述とは、措置の対象が違います。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設備を技術基準に適合させる措置として、修理、改造、使用制限が挙がります。",
+      "say": "この規定で制限するのは、基準に合わない設備の使用です。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "業務を停止",
       "error_span": "業務を停止",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -212,6 +212,23 @@
       "literal": "(ア)",
       "meaning": "対象の空欄",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "技術基準に合わない設備",
+      "rows": [
+        [
+          "直して使えるようにする",
+          "修理・改造の命令"
+        ],
+        [
+          "使い方を限る",
+          "設備の使用制限"
+        ]
+      ]
     }
   ]
 }

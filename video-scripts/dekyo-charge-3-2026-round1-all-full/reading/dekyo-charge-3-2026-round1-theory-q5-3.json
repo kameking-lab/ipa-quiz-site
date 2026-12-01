@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。分岐点をクロスコネクト接続として使ってもよいとした記述です。",
+      "say": "正解は2番。分岐点をクロスコネクトに使えるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "分岐点はクロスコネクトとして使えないため、その使用を認める2番が誤りです。",
+      "say": "ここでいう分岐点は、フロア配線盤から座席近くの接続口までの途中に設ける接続点です。二番は、つなぐ相手を差し替えるクロスコネクトに使ってよいとしました。規格ではこの分岐点にその用途は認めていません。一番の途中に置ける数は一つです。三番は作業場所のグループを受け持つ配置、四番は十二の作業場所までとする目安、五番は近づきやすさです。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "汎用情報配線の分岐点では、2番の記述が誤りです。",
+      "say": "配線の途中に置く接続点と、相手を自由に差し替える接続は用途が違います。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "verdict": "correct",
       "judgement_span": "フロア配線盤と任意の通信アウトレットとの間に、一つの分岐点を設けてもよい。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -168,7 +168,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "分岐点は、クロスコネクト接続として使ってもよいが、受動的な接続器具だけで構成しなければならない。",
+      "judgement_span": "クロスコネクト接続として使ってもよい",
       "error_span": "クロスコネクト接続として使ってもよい",
       "reason_mode": "detailed",
       "covered_by": [
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "分岐点は、各ワークエリアグループが少なくとも一つの分岐点によって提供されるように配置しなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "分岐点は、最大で１２のワークエリアに対する対応に制限することが望ましい。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -200,7 +200,7 @@
       "verdict": "correct",
       "judgement_span": "分岐点は、アクセスしやすい場所に配置することが望ましい。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -221,6 +221,27 @@
       "literal": "②",
       "meaning": "番号",
       "reading": "2番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "オフィス配線での分岐点",
+      "rows": [
+        [
+          "設置",
+          "配線盤と各アウトレットの間に1つまで"
+        ],
+        [
+          "作業エリア",
+          "12か所までが望ましい"
+        ],
+        [
+          "用途",
+          "クロスコネクトには使用不可"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。出力特性です。",
+      "say": "正解は5番。コレクタ側の電圧と電流の関係は出力特性です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ベース電流を固定してコレクタ側の電圧と電流を比較するため、出力特性です。",
+      "say": "トランジスタは、入力の小さな変化で、出力側の電流を調整する部品です。五番の出力特性は、入力側のベース電流を同じにして、コレクタ側の電圧を変えたときの電流を調べるものです。四番の入力特性なら、入力側の電圧や電流の関係を調べます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "トランジスタの静特性の答えは、出力です。",
+      "say": "ベース電流を固定し、コレクタ側の電圧と電流を比べるので、出力特性です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "入力",
       "error_span": "入力",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -217,6 +217,23 @@
       "literal": "I_C",
       "meaning": "特性を表す電圧または電流",
       "reading": "アイの添字シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "特性を調べる側",
+      "rows": [
+        [
+          "入力側",
+          "ベース"
+        ],
+        [
+          "出力側",
+          "コレクタ"
+        ]
+      ]
     }
   ]
 }

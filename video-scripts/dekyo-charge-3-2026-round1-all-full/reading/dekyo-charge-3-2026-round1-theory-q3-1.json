@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。スリーウェイハンドシェイクです。",
+      "say": "正解は4番。ティーシーピーの接続を始めるのはスリーウェイハンドシェイクです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ティーシーピーで通信を始めるとき、接続の確立に使う手順の名称はスリーウェイハンドシェイクです。",
+      "say": "ティーシーピーは、相手と接続を確認してからデータを送る通信方式です。四番のスリーウェイハンドシェイクは、接続の要求、相手からの応答、こちらからの確認という三つの通信です。設問は、この正規の接続確認手順の名前を聞いています。一番のパスワード認証のように、利用する人の身元を確かめる手順ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ティーシーピーの接続確立の答えは、スリーウェイハンドシェイクです。",
+      "say": "ティーシーピーの接続は、両側が応答できることを三つのメッセージで確かめます。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "パスワード認証",
       "error_span": "パスワード認証",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -230,6 +230,27 @@
       "literal": "SYN",
       "meaning": "英字の記号、略号またはラベル",
       "reading": "エスワイエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "TCP接続を始める3つの通信",
+      "rows": [
+        [
+          "送信側",
+          "接続を求める"
+        ],
+        [
+          "相手側",
+          "要求を確認して応答"
+        ],
+        [
+          "送信側",
+          "応答を確認"
+        ]
+      ]
     }
   ]
 }

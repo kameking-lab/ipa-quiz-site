@@ -124,7 +124,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。残留リスクを完全に排除しなければならないという記述です。",
+      "say": "正解は4番。残留リスクを完全に排除しなければならないという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "リスク対応後にも残り得るリスクを評価し、許容できるかを判断します。",
+      "say": "リスクとは、情報が漏れるなどの困ったことが起きるおそれです。四番は、対策後のリスクをすべてなくすとしました。対策をしても残る危険は、影響と起きやすさを調べ、追加対策するか受け入れられるか判断します。一番は文書を三層に分ける説明です。二番は守るべき基準、三番は具体的な作業の手順を定めます。五番の定期的な見直しは、変化に合わせるためです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "全リスクの完全排除を前提にしません。",
+      "say": "対策した後も残る危険を見える形にして、扱いを決めます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -155,7 +155,7 @@
       "verdict": "correct",
       "judgement_span": "情報セキュリティポリシー文書の体系は、一般に、基本方針、対策基準及び実施手順の３階層で構成される。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "対策基準は、基本方針に準拠して何を実施しなければならないかを明確にした基準であり、実際に守るべき規定を具体的に記述し、適用範囲や対象者を明確にするものである。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "実施手順は、対策基準で定めた管理策を実施する際の詳細な手順を記述するものであり、操作マニュアル、業務手順書などが該当し、何をどの程度詳細に作成するかは、組織の実状などに合わせて適切に判断する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -195,7 +195,7 @@
       "verdict": "correct",
       "judgement_span": "情報セキュリティポリシー文書は、見直しを定期的に行い、必要に応じて変更する。また、変更した場合にはその変更内容の妥当性を確認する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,6 +206,23 @@
       "literal": "(オ)",
       "meaning": "対象の空欄",
       "reading": "空欄オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "対策をした後の残留リスク",
+      "rows": [
+        [
+          "残る危険",
+          "起きやすさと影響を確認"
+        ],
+        [
+          "判断",
+          "追加対策するか、受け入れられるか"
+        ]
+      ]
     }
   ]
 }
