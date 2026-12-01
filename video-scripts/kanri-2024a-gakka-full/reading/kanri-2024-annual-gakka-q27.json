@@ -1,0 +1,289 @@
+{
+  "question_id": "kanri-2024-annual-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "マンションの共用部分に関する次の記述のうち、区分所有法によれば、不適切なものはいくつあるか。",
+    "conditions": [
+      "ただし、規約に別段の定めはないものとする。\nア マンションの専有部分を集会室とするために、規約でこれを共用部分とすることができる。\nイ 一部共用部分の管理は、区分所有者全員の利害に関係するものであっても、これを共用すべき区分所有者のみで行う。\nウ 管理者が選任されている場合、共用部分の保存行為は、管理者を通じて行わなければならない。\nエ 共用部分につき損害保険契約をすることは、共用部分の管理に関する事項とみなされる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "四つ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "区分所有法によれば、不適切なものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。マンションの共用部分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの共用部分に関する次の記述のうち、区分所有法によれば、不適切なものはいくつあるか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、規約に別段の定めはないものとする。記述ア、マンションの専有部分を集会室とするために、規約でこれを共用部分とすることができる。記述イ、一部共用部分の管理は、区分所有者全員の利害に関係するものであっても、これを共用すべき区分所有者のみで行う。記述ウ、管理者が選任されている場合、共用部分の保存行為は、管理者を通じて行わなければならない。記述エ、共用部分につき損害保険契約をすることは、共用部分の管理に関する事項とみなされる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、一つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、二つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、三つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、四つ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "区分所有法によれば、不適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。二つです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "区分所有とは、建物の一部を部屋ごとに持つことです。共用部分とは、廊下など複数の所有者が使う部分です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「二つ」という内容でした。記述イは一部共用部分でも全員の利害に関わる場合を見落とし、ウは各区分所有者も保存行為を行える点を見落としています。不適切なのは二つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「一つ」という内容でした。一つではありません。区分所有者全員の利害に関わる一部共用部分を一部の者だけで管理するとするイと、保存行為を管理者に限定するウの二つが不適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「三つ」という内容でした。三つではありません。記述アの規約共用部分化、エの損害保険契約を管理事項とみなす扱いは適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「四つ」という内容でした。四つではありません。不適切なのはイ・ウだけで、ア・エは区分所有法に沿っています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "不適切なのは二つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "二つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "四つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ア、"
+    },
+    {
+      "literal": "イ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述イ、"
+    },
+    {
+      "literal": "ウ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ウ、"
+    },
+    {
+      "literal": "エ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述エ、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "マンションの共用部分",
+      "rows": [
+        [
+          "2番",
+          "不適切なのは2つです"
+        ],
+        [
+          "1番",
+          "1つではありません"
+        ],
+        [
+          "3番",
+          "3つではありません"
+        ],
+        [
+          "4番",
+          "4つではありません"
+        ]
+      ],
+      "active": {
+        "reason-11": 0,
+        "reason-12": 1,
+        "reason-13": 2,
+        "reason-14": 3
+      }
+    }
+  ]
+}

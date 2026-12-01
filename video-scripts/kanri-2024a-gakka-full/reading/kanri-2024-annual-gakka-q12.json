@@ -1,0 +1,240 @@
+{
+  "question_id": "kanri-2024-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "甲管理組合における以下の活動に関し、令和6年3月分の仕訳として、最も適切なものはどれか。",
+    "conditions": [
+      "ただし、会計処理は毎月次において発生主義の原則によって処理されているものとする。\n（甲管理組合の会計年度：毎年4月1日から翌年3月31日まで）\n活動\n令和6年3月31日に、組合員から管理費等合計3,000,000円を徴収し、甲管理組合の普通預金口座に入金をした。入金の内訳は以下のとおりである。\n① 令和6年2月以前分\n管理費収入 60,000円、修繕積立金収入 30,000円（計90,000円）\n② 令和6年3月分\n管理費収入 120,000円、修繕積立金収入 60,000円（計180,000円）\n③ 令和6年4月以降分\n管理費収入 1,820,000円、修繕積立金収入 910,000円（計2,730,000円）\n合計 3,000,000円"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（借方）普通預金 3,000,000 （貸方）管理費収入 2,000,000、修繕積立金収入 1,000,000"
+      },
+      {
+        "label_official": "2",
+        "text": "（借方）普通預金 3,000,000 （貸方）未収入金 90,000、管理費収入 1,940,000、修繕積立金収入 970,000"
+      },
+      {
+        "label_official": "3",
+        "text": "（借方）普通預金 3,000,000 （貸方）未収入金 90,000、管理費収入 120,000、修繕積立金収入 60,000、前受金 2,730,000"
+      },
+      {
+        "label_official": "4",
+        "text": "（借方）普通預金 3,000,000 （貸方）管理費収入 180,000、修繕積立金収入 90,000、前受金 2,730,000"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "甲管理組合における以下の活動に関し、令和6年3月分の仕訳として、最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。管理組合の会計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "甲管理組合における以下の活動に関し、令和6年3月分の仕訳として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、会計処理は毎月次において発生主義の原則によって処理されているものとする。甲管理組合の会計年度、毎年4月1日から翌年3月31日まで。活動。令和6年3月31日に、組合員から管理費等合計3000000円を徴収し、甲管理組合の普通預金口座に入金をした。入金の内訳は以下のとおりである。1番令和6年2月以前分。管理費収入60000円、修繕積立金収入30000円、計90000円。2番令和6年3月分。管理費収入120000円、修繕積立金収入60000円、計180000円。3番令和6年4月以降分。管理費収入1820000円、修繕積立金収入910000円、計2730000円。合計3000000円。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、借方、普通預金3000000、貸方、管理費収入2000000、修繕積立金収入1000000。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、借方、普通預金3000000、貸方、未収入金90000、管理費収入1940000、修繕積立金収入970000。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、借方、普通預金3000000、貸方、未収入金90000、管理費収入120000、修繕積立金収入60000、前受金2730000。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、借方、普通預金3000000、貸方、管理費収入180000、修繕積立金収入90000、前受金2730000。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "甲管理組合における以下の活動に関し、令和6年3月分の仕訳として、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。借方、普通預金3000000、貸方、未収入金90000、管理費収入120000という内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「借方、普通預金3000000、貸方、未収入金90000、管理費収入120000」という内容でした。2月以前分を未収入金、3月分を当月の収入、4月以降分を前受金として、発生主義の原則に従い正しく仕訳処理しているため適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「借方、普通預金3000000、貸方、管理費収入2000000、修繕積立金収入1000000」という内容でした。入金された全額を当月の収入として処理しており、過去分の未収入金回収や次期分の前受処理がなされていないため不適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「借方、普通預金3000000、貸方、未収入金90000、管理費収入1940000」という内容でした。次期以降の入金分、4月以降分、もすべて当月の収入として計上しており、前受金として適切に処理していないため不適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「借方、普通預金3000000、貸方、管理費収入180000、修繕積立金収入90000」という内容でした。2月以前分の未収入金回収の処理が漏れており、誤って当月、3月分、の収入に合算してしまっているため不適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "2月以前分を未収入金、3月分を当月の収入、4月以降分を前受金として、発生主義の原則に従い正しく仕訳処理しているため適切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（借方）普通預金 3,000,000 （貸方）管理費収入 2,000,000、修繕積立金収入 1,000,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（借方）普通預金 3,000,000 （貸方）未収入金 90,000、管理費収入 1,940,000、修繕積立金収入 970,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "（借方）普通預金 3,000,000 （貸方）未収入金 90,000、管理費収入 120,000、修繕積立金収入 60,000、前受金 2,730,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（借方）普通預金 3,000,000 （貸方）管理費収入 180,000、修繕積立金収入 90,000、前受金 2,730,000",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "原文の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "原文の番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "原文の番号",
+      "reading": "3番"
+    }
+  ]
+}

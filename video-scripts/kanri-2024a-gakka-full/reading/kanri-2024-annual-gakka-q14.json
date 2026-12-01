@@ -1,0 +1,223 @@
+{
+  "question_id": "kanri-2024-annual-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r06.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法において、建築物の容積率の算定に当たり、その全部又は一部の床面積を算入しないこととされている次の建築物の部分のうち、共同住宅及び老人ホーム等においてのみ適用されるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エレベーターの昇降路の部分"
+      },
+      {
+        "label_official": "2",
+        "text": "共用の廊下又は階段の用に供する部分"
+      },
+      {
+        "label_official": "3",
+        "text": "専ら防災のために設ける備蓄倉庫の用途に供する部分"
+      },
+      {
+        "label_official": "4",
+        "text": "宅配ボックスを設ける部分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法によれば、共同住宅及び老人ホーム等においてのみ適用されるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。建築基準法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法において、建築物の容積率の算定に当たり、その全部又は一部の床面積を算入しないこととされている次の建築物の部分のうち、共同住宅及び老人ホーム等においてのみ適用されるものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エレベーターの昇降路の部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、共用の廊下又は階段の用に供する部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、専ら防災のために設ける備蓄倉庫の用途に供する部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、宅配ボックスを設ける部分。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法によれば、共同住宅及び老人ホーム等においてのみ適用されるものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。共用の廊下又は階段の用に供する部分という内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「共用の廊下又は階段の用に供する部分」という内容でした。共用の廊下又は階段の用に供する部分は、建築基準法第52条第6項に基づき、共同住宅及び老人ホーム等においてのみ不算入とされています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エレベーターの昇降路の部分」という内容でした。エレベーターの昇降路の部分は、共同住宅等に限らず、すべての建築物において容積率算定の基礎となる床面積に算入されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「専ら防災のために設ける備蓄倉庫の用途に供する部分」という内容でした。専ら防災のために設ける備蓄倉庫の部分は、すべての建築物において一定の割合、延べ面積の50分の1、まで不算入となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「宅配ボックスを設ける部分」という内容でした。宅配ボックスを設ける部分は、すべての建築物において一定の割合、延べ面積の100分の1、まで不算入となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "共用の廊下又は階段の用に供する部分は、建築基準法第52条第6項に基づき、共同住宅及び老人ホーム等においてのみ不算入とされています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "エレベーターの昇降路の部分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "共用の廊下又は階段の用に供する部分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "専ら防災のために設ける備蓄倉庫の用途に供する部分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "宅配ボックスを設ける部分",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/50",
+      "meaning": "分数",
+      "reading": "50分の1"
+    },
+    {
+      "literal": "1/100",
+      "meaning": "分数",
+      "reading": "100分の1"
+    }
+  ]
+}

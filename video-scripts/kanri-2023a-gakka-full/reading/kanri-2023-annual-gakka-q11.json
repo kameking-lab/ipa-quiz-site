@@ -1,0 +1,284 @@
+{
+  "question_id": "kanri-2023-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r05.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r05.pdf#page=40",
+    "law_reference_date": "2023-04-01"
+  },
+  "original": {
+    "prompt": "以下の表アは、甲管理組合の令和5年3月末日の決算において作成された一般（管理費）会計に係る未完成の貸借対照表（勘定式）である。表アを完成させるために、表ア中の（A）及び（B）に入る科目と金額の組合せとして最も適切なものは、表イの1〜4のうちどれか。\n\n表ア　一般（管理費）会計貸借対照表（令和5年3月31日現在・円）\n\n| 資産の部・科目 | 金額 | 負債・繰越金の部・科目 | 金額 |\n| --- | --- | --- | --- |\n| 現金預金 | 300,000 | 未払金 | 200,000 |\n| 未収入金 | 100,000 | （B） | |\n| （A） | | | |\n| 什器及び備品 | 400,000 | 次期繰越金 | 500,000 |\n| 資産の部合計 | 1,000,000 | 負債・繰越金の部合計 | 1,000,000 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 前受金 200,000円／B 前払金 300,000円"
+      },
+      {
+        "label_official": "2",
+        "text": "A 前払金 200,000円／B 前受金 300,000円"
+      },
+      {
+        "label_official": "3",
+        "text": "A 前受金 300,000円／B 前払金 200,000円"
+      },
+      {
+        "label_official": "4",
+        "text": "A 前払金 300,000円／B 前受金 200,000円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最も適切なものの組合せはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。貸借対照表の空欄。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の表アは、甲管理組合の令和5年3月末日の決算において作成された一般、管理費、会計に係る未完成の貸借対照表、勘定式、である。表アを完成させるために、表ア中の、単位はアンペア、及び空欄ビーに入る科目と金額の組合せとして最も適切なものは、表イの1から4のうちどれか。表ア一般、管理費、会計貸借対照表、令和5年3月31日現在・円。資産の部・科目、金額、負債・繰越金の部・科目、金額。現金預金、300000、未払金、200000。未収入金、100000、空欄ビー、空欄。単位はアンペア、空欄、空欄、空欄。什器及び備品、400000、次期繰越金、500000。資産の部合計、1000000、負債・繰越金の部合計、1000000。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、記述エー、前受金200000円、ビー前払金300000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、記述エー、前払金200000円、ビー前受金300000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、記述エー、前受金300000円、ビー前払金200000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、記述エー、前払金300000円、ビー前受金200000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も適切なものの組合せはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。記述エー、前払金200000円、ビー前受金300000円という内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "貸借対照表の左右に示された合計は、どちらも100万円です。空欄以外の額を足して、合計から引きます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「記述エー、前払金200000円、ビー前受金300000円」という内容でした。資産側は30万円、10万円、40万円の合計80万円です。空欄エーの額は20万円です。負債と繰越金側は20万円と50万円で70万円です。空欄ビーは30万円です。先に払った前払金を資産、先に受け取った前受金を負債側に置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「記述エー、前受金200000円、ビー前払金300000円」という内容でした。金額は表の差額に合うが、前払と前受の所属が逆。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「記述エー、前受金300000円、ビー前払金200000円」という内容でした。前受金と前払金の配置が逆で、資産20万円・負債側30万円の差額とも合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「記述エー、前払金300000円、ビー前受金200000円」という内容でした。勘定科目の配置は合うが、資産側と負債・繰越金側の額が逆。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "資産の空欄は20万円の前払金で、負債側の空欄は30万円の前受金です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 前受金 200,000円／B 前払金 300,000円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A 前払金 200,000円／B 前受金 300,000円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 前受金 300,000円／B 前払金 200,000円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 前払金 300,000円／B 前受金 200,000円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1〜4",
+      "meaning": "数値の範囲",
+      "reading": "1から4"
+    },
+    {
+      "literal": "(A)",
+      "meaning": "括弧内の単位",
+      "reading": "、単位はアンペア、"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "空欄の記号",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "A ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述A、"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "アルファベットの記号",
+      "reading": "ビー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "貸借対照表の空欄の判定根拠",
+      "source": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r05.pdf"
+    },
+    {
+      "claim": "貸借対照表の空欄の判定根拠",
+      "source": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r05.pdf#page=40"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "貸借対照表の空欄",
+      "rows": [
+        [
+          "資産A",
+          "100万円 − (30万円 ＋ 10万円 ＋ 40万円) ＝ 20万円"
+        ],
+        [
+          "負債B",
+          "100万円 − (20万円 ＋ 50万円) ＝ 30万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "双方の合計 100万円",
+        "既知の資産 80万円",
+        "既知の負債と繰越金 70万円"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
+    }
+  ]
+}

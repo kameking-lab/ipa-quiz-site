@@ -1,0 +1,265 @@
+{
+  "question_id": "kanri-2022-annual-gakka-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf",
+    "answer_url": "https://www.kanrikyo.or.jp/kanri/mondaiseikai/pdf/r04.pdf#page=39",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法第2 条及び同法施行令第1 条の用語の定義に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「建築物」とは、土地に定着する工作物のうち、屋根及び柱若しくは壁を有するもの（これに類する構造のものを含む。）などをいい、建築設備を含まない。"
+      },
+      {
+        "label_official": "2",
+        "text": "「敷地」とは、一の建築物又は用途上不可分の関係にある二以上の建築物のある一団の土地をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "「主要構造部」とは、壁、柱、床、はり、屋根又は階段をいい、建築物の構造上重要でない部分を除く。"
+      },
+      {
+        "label_official": "4",
+        "text": "「大規模の修繕」とは、建築物の主要構造部の一種以上について行う過半の修繕をいう。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法によれば、最も不適切なものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。建築物。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法第2条及び同法施行令第1条の用語の定義に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、「建築物」とは、土地に定着する工作物のうち、屋根及び柱若しくは壁を有するもの、これに類する構造のものを含む。などをいい、建築設備を含まない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、「敷地」とは、一の建築物又は用途上不可分の関係にある二以上の建築物のある一団の土地をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、「主要構造部」とは、壁、柱、床、はり、屋根又は階段をいい、建築物の構造上重要でない部分を除く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、「大規模の修繕」とは、建築物の主要構造部の一種以上について行う過半の修繕をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法によれば、最も不適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。「建築物」とは、土地に定着する工作物のうち、屋根及び柱若しくは壁を有するものという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "施行とは、法律などの効力が生じることです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「「建築物」とは、土地に定着する工作物のうち、屋根及び柱若しくは壁を有するもの」という内容でした。建築基準法2条1号の建築物には建築設備を含むと明記されている。これを除くとした箇所が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「「敷地」とは、一の建築物又は用途上不可分の関係にある二以上の建築物のある一団の土地をいう」という内容でした。用途上不可分な二以上の建築物がある場合を含めた、施行令1条1号の敷地の定義に合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「「主要構造部」とは、壁、柱、床、はり、屋根又は階段をいい」という内容でした。壁や柱から階段までが対象となるが、構造上重要でない部分を除くという建築基準法2条5号の定義に沿う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「「大規模の修繕」とは、建築物の主要構造部の一種以上について行う過半の修繕をいう」という内容でした。建築基準法2条14号は主要構造部の一種以上についてする過半の修繕を大規模の修繕と定義する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "これを除くとした箇所が誤り。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "「建築物」とは、土地に定着する工作物のうち、屋根及び柱若しくは壁を有するもの（これに類する構造のものを含む。）などをいい、建築設備を含まない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「敷地」とは、一の建築物又は用途上不可分の関係にある二以上の建築物のある一団の土地をいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「主要構造部」とは、壁、柱、床、はり、屋根又は階段をいい、建築物の構造上重要でない部分を除く。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「大規模の修繕」とは、建築物の主要構造部の一種以上について行う過半の修繕をいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-13"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築物の判定根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20211101_503AC0000000031"
+    },
+    {
+      "claim": "建築物の判定根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20211101_503CO0000000296"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "建築物",
+      "rows": [
+        [
+          "1番",
+          "建築基準法2条1号の建築物には建築設備を含むと明記されている"
+        ],
+        [
+          "2番",
+          "用途上不可分な二以上の建築物がある場合を含めた、施行令1条1号の敷地の定義に合う"
+        ],
+        [
+          "3番",
+          "壁や柱から階段までが対象となるが、構造上重要でない部分を除くという建築基準法2条5号の定義に沿う"
+        ],
+        [
+          "4番",
+          "建築基準法2条14号は主要構造部の一種以上についてする過半の修繕を大規模の修繕と定義する"
+        ]
+      ],
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-13": 3
+      }
+    }
+  ]
+}

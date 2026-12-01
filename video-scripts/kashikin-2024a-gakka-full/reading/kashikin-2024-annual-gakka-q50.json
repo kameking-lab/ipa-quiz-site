@@ -1,0 +1,264 @@
+{
+  "question_id": "kashikin-2024-annual-gakka-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/exam_paper_19th.pdf",
+    "answer_url": "https://www.j-fsa.or.jp/chief/doc/qualifying_exam/exam_example/19th_answer.pdf",
+    "law_reference_date": "2024-11-17"
+  },
+  "original": {
+    "prompt": "会社計算規則に規定する貸借対照表等(注)に関する次の①～④の記述のうち、その内容が適切でないものを１つだけ選び、解答欄にその番号をマークしなさい。\n\n(注)　貸借対照表等とは、貸借対照表及び連結貸借対照表をいう。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "資産の部は、流動資産、固定資産及び投資その他の資産の項目に区分しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "現金及び預金（１年以内に期限の到来しない預金を除く。）は、流動資産に属するものとする。"
+      },
+      {
+        "label_official": "3",
+        "text": "社債は、固定負債に属するものとする。"
+      },
+      {
+        "label_official": "4",
+        "text": "純資産の部は、株式会社の貸借対照表にあっては、株主資本、評価・換算差額等、株式引受権及び新株予約権の項目に区分しなければならない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "会社計算規則によれば、適切でないものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。会社計算規則に規定する貸借対照表等。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社計算規則に規定する貸借対照表等、注、に関する次の1番から4番の記述のうち、その内容が適切でないものを1つだけ選び、解答欄にその番号をマークしなさい。注、貸借対照表等とは、貸借対照表及び連結貸借対照表をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、資産の部は、流動資産、固定資産及び投資その他の資産の項目に区分しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、現金及び預金、1年以内に期限の到来しない預金を除く、は、流動資産に属するものとする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、社債は、固定負債に属するものとする。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、純資産の部は、株式会社の貸借対照表にあっては、株主資本、評価・換算差額等、株式引受権及び新株予約権の項目に区分しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会社計算規則によれば、適切でないものはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。資産の部は、流動資産、固定資産及び投資その他の資産の項目に区分しなければならないという内容です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「資産の部は、流動資産、固定資産及び投資その他の資産の項目に区分しなければならない」という内容でした。資産の部は、流動資産・固定資産・繰延資産の項目に区分しなければなりません、会社計算規則74条1項。「投資その他の資産」は、有形固定資産・無形固定資産と並ぶ固定資産の内訳です、同条2項。資産の部の区分として繰延資産の代わりに投資その他の資産を挙げている点が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「現金及び預金、1年以内に期限の到来しない預金を除く、は、流動資産に属するものとする」という内容でした。現金及び預金は流動資産に属します、会社計算規則74条3項1号。ただし、1年以内に期限が到来しない預金は除かれ、固定資産、投資その他の資産、に属します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「社債は、固定負債に属するものとする」という内容でした。社債は固定負債に属します、会社計算規則75条2項。ただし、1年以内に償還期限が到来する社債は流動負債に区分されます、ワン・イヤー・ルール。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「純資産の部は、株式会社の貸借対照表にあっては、株主資本、評価・換算差額等」という内容でした。株式会社の貸借対照表では、純資産の部を株主資本、評価・換算差額等、株式引受権、新株予約権の項目に区分しなければなりません、会社計算規則76条1項1号。「株式引受権」は、取締役の報酬として株式を無償で交付する制度の導入にあわせ、2021年3月施行の改正で追加された項目で、試験日時点では施行済みです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "資産の部の区分として繰延資産の代わりに投資その他の資産を挙げている点が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "資産の部は、流動資産、固定資産及び投資その他の資産の項目に区分しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "現金及び預金（１年以内に期限の到来しない預金を除く。）は、流動資産に属するものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "社債は、固定負債に属するものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "純資産の部は、株式会社の貸借対照表にあっては、株主資本、評価・換算差額等、株式引受権及び新株予約権の項目に区分しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "原文の番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "④",
+      "meaning": "原文の番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "会社計算規則に規定する貸借対照表等の判定根拠",
+      "source": "https://www.j-fsa.or.jp/chief/qualifying_exam/exam_example/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "会社計算規則に規定する貸借対照表等",
+      "rows": [
+        [
+          "1番",
+          "資産の部の区分として繰延資産の代わりに投資その他の資産を挙げている点が誤りです"
+        ],
+        [
+          "2番",
+          "現金及び預金は流動資産に属します（会社計算規則74条3項1号）"
+        ],
+        [
+          "3番",
+          "社債は固定負債に属します（会社計算規則75条2項）"
+        ]
+      ],
+      "active": {
+        "reason-9": 0,
+        "reason-10": 1,
+        "reason-11": 2
+      }
+    }
+  ]
+}
