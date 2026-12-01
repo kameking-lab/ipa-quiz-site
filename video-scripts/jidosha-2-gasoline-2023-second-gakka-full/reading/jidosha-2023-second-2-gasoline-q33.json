@@ -1,0 +1,341 @@
+{
+  "question_id": "jidosha-2023-second-2-gasoline-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路において、次の文章の（　）に当てはまるものとして、適切なものはどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+    "conditions": [
+      "ランプを12 Vの電源に接続したときの電気抵抗が6 Ωである場合、この状態で30分間使用したときの電力量は（　）である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12 Wh"
+      },
+      {
+        "label_official": "2",
+        "text": "36 Wh"
+      },
+      {
+        "label_official": "3",
+        "text": "48 Wh"
+      },
+      {
+        "label_official": "4",
+        "text": "108 Wh"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ランプの電力量について。当てはまるものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。ランプの電力量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で説明する電気回路において、次の文章の空欄に当てはまるものとして、適切なものはどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ランプを12Vの電源に接続したときの電気抵抗が6オームである場合、この状態で30分間使用したときの電力量は空欄である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "12ボルトの電池と1個のランプで閉じた回路を作っています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、12ワット時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、36ワット時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、48ワット時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、108ワット時。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ランプの電力量について。当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q33.11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。12ワット時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "条件は、電圧12ボルト、抵抗6オーム、時間30分です。電流は電圧を抵抗で割った2アンペアです。電力は電圧と電流を掛けた24ワットです。30分は0.5時間です。24ワットに0.5時間を掛け、電力量は12ワット時です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、12ワット時、という内容でした。電流は12ボルト割る6オームイコール2Aで、消費電力は12ボルト掛ける2アンペアイコール24Wとなる。30分は0.5時間なので電力量は12ワット時です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、36ワット時、という内容でした。この回路の消費電力は24Wで、36ワット時に達するまでには1.5時間を要する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、48ワット時、という内容でした。24Wのランプが48ワット時を消費するには2時間が必要です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、108ワット時、という内容でした。30分で108ワット時を消費するには216Wが要るが、このランプの消費電力は24Wです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.17",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "30分は0.5時間なので電力量は12ワット時です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "12 Wh",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "36 Wh",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "48 Wh",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q33.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "108 Wh",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.16"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "Wh",
+      "meaning": "原文の表記「Wh」",
+      "reading": "ワット時"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/questions/jidosha-2-gasoline/2023-second-q33.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/jidosha-2-gasoline/2023-second-q33.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.12",
+        "q33.13"
+      ],
+      "kind": "calc",
+      "title": "ランプの電力量",
+      "rows": [
+        [
+          "電流",
+          "12 ÷ 6 ＝ 2 A"
+        ],
+        [
+          "消費電力",
+          "12 × 2 ＝ 24 W"
+        ],
+        [
+          "電力量",
+          "24 × 0.5 ＝ 12 Wh"
+        ]
+      ],
+      "pinned_numbers": [
+        "電圧12 V",
+        "抵抗6 Ω",
+        "時間30分"
+      ],
+      "progressive": true
+    }
+  ]
+}

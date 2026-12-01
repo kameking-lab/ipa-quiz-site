@@ -1,0 +1,253 @@
+{
+  "question_id": "jidosha-2023-second-2-gasoline-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf"
+  },
+  "original": {
+    "prompt": "ホイール及びタイヤに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "タイヤの走行音のうちスキール音は、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "マグネシウム・ホイールは、アルミ・ホイールに比べて更に軽量、かつ、寸法安定性に優れているが、耐食性、設計自由度に劣る。"
+      },
+      {
+        "label_official": "3",
+        "text": "アルミ・ホイールの2ピース構造は、絞り又はプレス加工したインナ・リムとアウタ・リムに、鋳造又は鍛造されたディスクをボルト・ナットで締め付け、更に溶接したものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "タイヤの偏平率を小さくすると、タイヤの横剛性が高くなり車両の旋回性能が向上する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ホイール及びタイヤについて。不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ホイール及びタイヤ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホイール及びタイヤに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、タイヤの走行音のうちスキール音は、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、マグネシウム、ホイールは、アルミ、ホイールに比べて更に軽量、かつ、寸法安定性に優れているが、耐食性、設計自由度に劣る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、アルミ、ホイールの2ピース構造は、絞り又はプレス加工したインナ、リムとアウタ、リムに、鋳造又は鍛造されたディスクをボルト、ナットで締め付け、更に溶接したものである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、タイヤの偏平率を小さくすると、タイヤの横剛性が高くなり車両の旋回性能が向上する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホイール及びタイヤについて。不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。鋳造又は鍛造されたディスクをボルト、ナットで締め付け。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、鋳造又は鍛造されたディスクをボルト、ナットで締め付け、という内容でした。2ピース構造は一体のリムとディスクから成る。インナ、リム、アウタ、リム、ディスクを別々の部品で構成するのは3ピース構造です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する、という内容でした。スキール音は、トレッドが路面との間で滑り、局部的な振動が発生するときに聞こえる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、寸法安定性に優れているが、という内容でした。マグネシウム合金はアルミニウム合金より軽い。ホイールに使う場合は耐食性の確保や製造上の制約に注意が必要です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、タイヤの偏平率を小さくすると、タイヤの横剛性が高くなり車両の旋回性能が向上する、という内容でした。同程度の幅で偏平率を下げると側面が低くなり、横力を受けたときの変形が小さくなる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "インナ、リム、アウタ、リム、ディスクを別々の部品で構成するのは3ピース構造です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤのトレッド部が路面に対してスリップして局部的に振動を起こすことによって発生する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "寸法安定性に優れているが",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "鋳造又は鍛造されたディスクをボルト・ナットで締め付け",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤの偏平率を小さくすると、タイヤの横剛性が高くなり車両の旋回性能が向上する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.09",
+        "q25.10",
+        "q25.11",
+        "q25.12"
+      ],
+      "kind": "compare",
+      "title": "ホイール及びタイヤ",
+      "rows": [
+        [
+          "3",
+          "2ピース構造は一体のリムとディスクから成る"
+        ],
+        [
+          "1",
+          "スキール音は、トレッドが路面との間で滑り、局部的な振動が発生するときに聞こえる"
+        ],
+        [
+          "2",
+          "マグネシウム合金はアルミニウム合金より軽い"
+        ],
+        [
+          "4",
+          "同程度の幅で偏平率を下げると側面が低くなり、横力を受けたときの変形が小さくなる"
+        ]
+      ],
+      "active": {
+        "q25.09": 0,
+        "q25.10": 1,
+        "q25.11": 2,
+        "q25.12": 3
+      }
+    }
+  ]
+}
