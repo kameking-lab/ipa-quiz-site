@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=5",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "生活習慣病に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "生活習慣病には、がん、結核、糖尿病がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "生活習慣病の予防には、食生活、運動、喫煙、飲酒などの生活習慣の見直しが有効である。"
+      },
+      {
+        "label_official": "3",
+        "text": "メタボリックシンドローム(内臓脂肪症候群)の診断に用いられている項目の一つに、腹囲がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "高血圧は、脳血管疾患、心疾患等の大きな要因になる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "生活習慣病について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。生活習慣病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生活習慣病に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。生活習慣病には、がん、結核、糖尿病がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。生活習慣病の予防には、食生活、運動、喫煙、飲酒などの生活習慣の見直しが有効である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。メタボリックシンドローム、内臓脂肪症候群、の診断に用いられている項目の一つに、腹囲がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高血圧は、脳血管疾患、心疾患等の大きな要因になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生活習慣病について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。生活習慣病には、がん、結核、糖尿病がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、生活習慣病には、がん、結核、糖尿病がある、という内容でした。結核は結核菌による感染症であり、生活習慣病には分類されない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、生活習慣病の予防には、食生活、運動、喫煙、飲酒などの生活習慣の見直しが有効である、という内容でした。適切な食事や運動、禁煙、節酒は生活習慣病の予防につながります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、メタボリックシンドローム、内臓脂肪症候群、の診断に用いられている項目の一つに、腹囲がある、という内容でした。内臓脂肪とは、お腹の内臓の周りにつく脂肪です。内臓脂肪の蓄積を推定するため、診断基準には腹囲が組み込まれている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、高血圧は、脳血管疾患、心疾患等の大きな要因になる、という内容でした。高血圧が続くと血管への負荷が増し、脳卒中や心疾患のリスクが高まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "結核は結核菌による感染症であり、生活習慣病には分類されない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "生活習慣病には、がん、結核、糖尿病がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "生活習慣病の予防には、食生活、運動、喫煙、飲酒などの生活習慣の見直しが有効である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "メタボリックシンドローム(内臓脂肪症候群)の診断に用いられている項目の一つに、腹囲がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧は、脳血管疾患、心疾患等の大きな要因になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問8。生活習慣病。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "生活習慣病",
+      "rows": [
+        [
+          "1番",
+          "結核は結核菌による感染症であり、生活習慣病には分類されない"
+        ],
+        [
+          "2番",
+          "適切な食事や運動、禁煙、節酒は生活習慣病の予防につながる"
+        ],
+        [
+          "3番",
+          "内臓脂肪の蓄積を推定するため、診断基準には腹囲が組み込まれている"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "生活習慣病"
+    }
+  ]
+}

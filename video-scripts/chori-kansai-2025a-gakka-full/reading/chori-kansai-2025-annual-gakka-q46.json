@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=21",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "豆類の調理に関する記述として、正しいものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大豆は、洗ったらすぐに火にかけて、初めから緩やかに加熱して表皮を柔らかくする。"
+      },
+      {
+        "label_official": "2",
+        "text": "煮豆を作るときは、調理中に調味料を一度に加え直ちに煮ると、しわが寄りにくい。"
+      },
+      {
+        "label_official": "3",
+        "text": "煮豆を作るときにみょうばんを加えると、柔らかく、しわのない状態に仕上がる。"
+      },
+      {
+        "label_official": "4",
+        "text": "黒豆を煮るとき、古釘を入れると鮮やかになる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "豆類の調理について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。豆類の調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "豆類の調理に関する記述として、正しいものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大豆は、洗ったらすぐに火にかけて、初めから緩やかに加熱して表皮を柔らかくする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。煮豆を作るときは、調理中に調味料を一度に加え直ちに煮ると、しわが寄りにくい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。煮豆を作るときにみょうばんを加えると、柔らかく、しわのない状態に仕上がる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。黒豆を煮るとき、古釘を入れると鮮やかになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "豆類の調理について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。黒豆を煮るとき、古釘を入れると鮮やかになる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、黒豆を煮るとき、古釘を入れると鮮やかになる、という内容でした。黒豆の色素に鉄が結びつくことで、色が濃く安定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、大豆は、洗ったらすぐに火にかけて、初めから緩やかに加熱して表皮を柔らかくする、という内容でした。乾燥した大豆は、一般に水に浸して十分に吸水させてから加熱します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、煮豆を作るときは、調理中に調味料を一度に加え直ちに煮ると、しわが寄りにくい、という内容でした。砂糖などは豆が柔らかくなってから分けて加えると、皮にしわが寄りにくい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、煮豆を作るときにみょうばんを加えると、柔らかく、しわのない状態に仕上がる、という内容でした。みょうばんは組織を引き締める作用があり、豆を柔らかくする目的には適しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "黒豆の色素に鉄が結びつくことで、色が濃く安定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大豆は、洗ったらすぐに火にかけて、初めから緩やかに加熱して表皮を柔らかくする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "煮豆を作るときは、調理中に調味料を一度に加え直ちに煮ると、しわが寄りにくい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "煮豆を作るときにみょうばんを加えると、柔らかく、しわのない状態に仕上がる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "黒豆を煮るとき、古釘を入れると鮮やかになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問46。豆類の調理。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "豆類の調理",
+      "rows": [
+        [
+          "4番",
+          "黒豆の色素に鉄が結びつくことで、色が濃く安定する"
+        ],
+        [
+          "1番",
+          "乾燥した大豆は、一般に水に浸して十分に吸水させてから加熱する"
+        ],
+        [
+          "2番",
+          "砂糖などは豆が柔らかくなってから分けて加えると、皮にしわが寄りにくい"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "豆類の調理"
+    }
+  ]
+}

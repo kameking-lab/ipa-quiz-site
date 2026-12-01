@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-kansai-2025-annual-gakka-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=15",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/chorishikenmondai7.pdf#page=28",
+    "law_reference_date": "2025-07-13"
+  },
+  "original": {
+    "prompt": "食品中の異物に関する記述について、誤っているものを一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "異物の混入により人の健康を損なうおそれがある食品を製造することは、食品衛生法において禁止されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "動物性異物とは、昆虫の破片、ねずみのふん、寄生虫の卵などをいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "植物性異物とは、紙片、糸くず、人毛などをいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "鉱物性異物とは、土砂、ガラス片、金属片などをいう。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品中の異物について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。食品中の異物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品中の異物に関する記述について、誤っているものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。異物の混入により人の健康を損なうおそれがある食品を製造することは、食品衛生法において禁止されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。動物性異物とは、昆虫の破片、ねずみのふん、寄生虫の卵などをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。植物性異物とは、紙片、糸くず、人毛などをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉱物性異物とは、土砂、ガラス片、金属片などをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品中の異物について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。植物性異物とは、紙片、糸くず、人毛などをいう。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、植物性異物とは、紙片、糸くず、人毛などをいう、という内容でした。人毛は植物に由来せず、動物性異物に分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、異物の混入により人の健康を損なうおそれがある食品を製造することは、食品衛生法において禁止されている、という内容でした。異物などで健康を損なうおそれがある食品の製造や販売などは食品衛生法で禁止されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、動物性異物とは、昆虫の破片、ねずみのふん、寄生虫の卵などをいう、という内容でした。寄生虫とは、他の生き物に取りついて栄養を得る生き物です。昆虫やねずみに由来するものや寄生虫卵は、動物性異物です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、鉱物性異物とは、土砂、ガラス片、金属片などをいう、という内容でした。砂やガラス、金属などは無機物由来の鉱物性異物に分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人毛は植物に由来せず、動物性異物に分類します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "異物の混入により人の健康を損なうおそれがある食品を製造することは、食品衛生法において禁止されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "動物性異物とは、昆虫の破片、ねずみのふん、寄生虫の卵などをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "植物性異物とは、紙片、糸くず、人毛などをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉱物性異物とは、土砂、ガラス片、金属片などをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問33。食品中の異物。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品中の異物",
+      "rows": [
+        [
+          "3番",
+          "人毛は植物に由来せず、動物性異物に分類する"
+        ],
+        [
+          "1番",
+          "異物などで健康を損なうおそれがある食品の製造や販売などは食品衛生法で禁止される"
+        ],
+        [
+          "2番",
+          "昆虫やねずみに由来するものや寄生虫卵は、動物性異物である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品中の異物"
+    }
+  ]
+}
