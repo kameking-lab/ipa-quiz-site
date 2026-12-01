@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は2番。ビーの、腎臓でナトリウムを再吸収する働きを促す、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。中枢神経を刺激し、一時的に眠気や倦怠感を抑える。ビー。カフェインはナトリウムの再吸収を抑制し、利尿を促す。シー。胃液分泌を促進するため胃酸過多や胃潰瘍がある場合は服用を避ける。",
+      "say": "エーのカフェインは脳を刺激し、一時的に眠気やだるさを抑えます。ビーの腎臓ではナトリウムの再吸収を抑え、尿が増える作用につながります。シーの胃液の分泌も促すので、胃酸過多や胃潰瘍がある人は注意します。ディーのように、血液中の濃度が半分になるまでの時間は成人と乳児で違います。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "乳児では代謝が遅く、血中濃度の半減に要する時間は成人より長い。",
+      "say": "カフェインは脳だけでなく、腎臓や胃にも働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -220,24 +220,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 中枢神経を刺激し、一時的に眠気や倦怠感を抑える。\nｂ カフェインはナトリウムの再吸収を抑制し、利尿を促す。\nｃ 胃液分泌を促進するため胃酸過多や胃潰瘍がある場合は服用を避ける。\nｄ 乳児では代謝が遅く、血中濃度の半減に要する時間は成人より長い。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "カフェインが働く場所",
+      "rows": [
+        [
+          "脳",
+          "一時的に眠気を抑える"
+        ],
+        [
+          "腎臓",
+          "ナトリウムの再吸収を抑える"
+        ],
+        [
+          "胃",
+          "胃液分泌を促す"
+        ]
+      ],
+      "caption": "カフェインが働く場所"
     }
   ]
 }

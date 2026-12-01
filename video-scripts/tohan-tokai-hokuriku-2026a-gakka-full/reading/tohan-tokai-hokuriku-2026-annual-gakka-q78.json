@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。胃や十二指腸、肺、心臓、腎臓に現れる副作用の説明は、4つとも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。消化性潰瘍では粘膜の欠損が粘膜筋板を越え、薬剤が原因となることもある。ビー。間質性肺炎ではガス交換が妨げられ、低酸素による息苦しさや空咳などが現れる。シー。うっ血性心不全を疑う症状として息切れ、足のむくみ、急な体重増加などがある。",
+      "say": "エーの消化性潰瘍は、胃や十二指腸の粘膜が深く傷ついた状態です。ビーの間質性肺炎では肺で酸素を取り込みにくくなり、息苦しさや空せきが出ます。シーの心不全では、足のむくみや急な体重増加なども手がかりです。ディーの腎障害では、尿が減る場合と、一時的に増える場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "薬剤性腎障害では尿量が減るほか、一時的に増える場合もある。",
+      "say": "薬を使ってから息苦しさ、むくみ、尿の変化などが出た場合は、記録して早めに相談します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -278,6 +278,32 @@
     {
       "claim": "ａ 消化性潰瘍では粘膜の欠損が粘膜筋板を越え、薬剤が原因となることもある。\nｂ 間質性肺炎ではガス交換が妨げられ、低酸素による息苦しさや空咳などが現れる。\nｃ うっ血性心不全を疑う症状として息切れ、足のむくみ、急な体重増加などがある。\nｄ 薬剤性腎障害では尿量が減るほか、一時的に増える場合もある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬の副作用が出る場所と兆候",
+      "rows": [
+        [
+          "胃・十二指腸",
+          "粘膜が深く傷つく"
+        ],
+        [
+          "肺",
+          "空せき・息苦しさなど"
+        ],
+        [
+          "心臓",
+          "足のむくみ、急な体重増加など"
+        ],
+        [
+          "腎臓",
+          "尿の量が変化する"
+        ]
+      ],
+      "caption": "薬の副作用が出る場所と兆候"
     }
   ]
 }

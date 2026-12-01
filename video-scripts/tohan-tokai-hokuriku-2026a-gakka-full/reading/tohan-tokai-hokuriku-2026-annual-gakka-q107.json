@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は2番。ビーの疑われる健康被害と、シーの安全対策上必要な誤用の報告が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。全項目を埋められなくても、把握できた情報をできるだけ速やかに報告する。ビー。因果関係が確定していなくても、医薬品が疑われる生活に支障を来す程度の健康被害は報告対象となり得る。シー。再発防止など安全対策上必要であれば、誤用による健康被害も報告する。",
+      "say": "エーの報告書は、全ての欄を埋められなくても、得られた情報で報告します。ビーのように、薬が原因と疑われる生活に支障を来す被害も対象です。シーの誤った使い方による被害も、安全対策に必要なら報告します。ディーは電子的な方法だけとしていますが、郵送やファクシミリも使えます。",
       "transform_codes": [
         "label",
         "format"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "電子的な方法に加えて郵送やファクシミリでも報告できる。",
+      "say": "薬の副作用が疑われた場合は、全項目がそろうのを待たず、把握した情報を伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,8 +207,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -223,24 +223,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -281,6 +281,32 @@
     {
       "claim": "ａ 全項目を埋められなくても、把握できた情報をできるだけ速やかに報告する。\nｂ 因果関係が確定していなくても、医薬品が疑われる生活に支障を来す程度の健康被害は報告対象となり得る。\nｃ 再発防止など安全対策上必要であれば、誤用による健康被害も報告する。\nｄ 電子的な方法に加えて郵送やファクシミリでも報告できる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "副作用等の報告",
+      "rows": [
+        [
+          "記入欄",
+          "把握できた情報で提出"
+        ],
+        [
+          "原因が未確定",
+          "薬が疑われる場合も対象"
+        ],
+        [
+          "誤用",
+          "安全対策上必要なら報告"
+        ],
+        [
+          "提出方法",
+          "電子報告・郵送・ファクス"
+        ]
+      ],
+      "caption": "副作用等の報告"
     }
   ]
 }

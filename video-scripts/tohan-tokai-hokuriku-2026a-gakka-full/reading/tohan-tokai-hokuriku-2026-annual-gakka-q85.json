@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。ディーの、第3類なら副作用による不調が起きない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。第一類医薬品は一般用医薬品のうち保健衛生上のリスクが特に高い区分である。ビー。市販後に副作用のおそれが判明すると、第三類から他の区分へ変更されることがある。シー。第二類のうち特別な注意が必要なものを厚生労働大臣が指定する。",
+      "say": "エーの第1類は、安全性に特に注意が必要な一般用医薬品です。ビーのとおり、第3類も新しい副作用の情報で分類が変わる場合があります。シーは第2類のうち特別に注意を要する指定第2類の説明です。ディーはリスクが比較的低いことを、危険がないことと取り違えています。",
       "transform_codes": [
         "label",
         "format"
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第三類でも副作用による身体の変調・不調が起こるおそれはある。",
+      "say": "リスク区分は注意の必要性を表します。第3類でも副作用に注意して使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,32 +217,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ正",
-      "error_span": "ｄ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -283,6 +283,28 @@
     {
       "claim": "ａ 第一類医薬品は一般用医薬品のうち保健衛生上のリスクが特に高い区分である。\nｂ 市販後に副作用のおそれが判明すると、第三類から他の区分へ変更されることがある。\nｃ 第二類のうち特別な注意が必要なものを厚生労働大臣が指定する。\nｄ 第三類でも副作用による身体の変調・不調が起こるおそれはある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "一般用医薬品のリスク区分",
+      "rows": [
+        [
+          "第1類",
+          "特に注意が必要な一般用医薬品"
+        ],
+        [
+          "指定第2類",
+          "第2類のうち特別な注意が必要なもの"
+        ],
+        [
+          "第3類",
+          "副作用は起こり得る。分類が変わる場合もある"
+        ]
+      ],
+      "caption": "一般用医薬品のリスク区分"
     }
   ]
 }

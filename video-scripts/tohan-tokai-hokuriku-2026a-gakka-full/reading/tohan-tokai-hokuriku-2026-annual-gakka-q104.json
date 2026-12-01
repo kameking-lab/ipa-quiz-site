@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。手指・皮膚に用いる殺菌消毒剤です。",
+      "say": "正解は4番。手指や皮膚に用いる殺菌消毒剤が、救済制度の対象です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "手指・皮膚に用いる殺菌消毒剤は、人体に直接使用する殺菌消毒剤として対象外から除かれる。1番ワセリンは人体に直接使用しても救済制度の対象除外医薬品とされている。2番通常は人体に直接使用しない燻蒸用の殺虫剤は制度の対象外である。3番一般用検査薬は通常人体に直接使用しないため制度の対象外である。",
+      "say": "殺菌消毒剤のうち、人体に直接使うものは救済制度の対象になり得ます。手や皮膚に使う消毒剤は、その条件に当てはまります。個別の給付には、薬を適切に使ったことなど、別の要件もあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,10 +142,50 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "ワセリンは人体に直接使う場合も、制度上の対象除外医薬品です。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "燻蒸用の殺虫剤は通常人体に直接使わないため、救済制度の対象外です。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "一般用検査薬は、この救済制度の対象外です。"
+    },
+    {
+      "id": "rev22-reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "say": "個人輸入で入手した薬は、救済制度の対象になりません。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "5番個人輸入で入手した医薬品による健康被害は給付対象に含まれない。",
+      "say": "人体に直接使う殺菌消毒剤と、器具や空間などに使う製品の扱いを区別します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -159,25 +199,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ワセリン",
-      "error_span": "ワセリン",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "燻蒸処理で用いるダニなどの衛生害虫の防除を目的とする殺虫剤",
-      "error_span": "燻蒸処理で用いるダニなどの衛生害虫の防除を目的とする殺虫剤",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "一般用検査薬",
-      "error_span": "一般用検査薬",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
@@ -191,9 +231,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "個人輸入により入手した医薬品",
-      "error_span": "個人輸入により入手した医薬品",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-5"
     }
   ],
   "symbols": [
@@ -222,6 +262,28 @@
     {
       "claim": "手指・皮膚に用いる殺菌消毒剤は、人体に直接使用する殺菌消毒剤として対象外から除かれる。 （1）ワセリンは人体に直接使用しても救済制度の対象除外医薬品とされている。 （2）通常は人体に直接使用しない燻蒸用の殺虫剤は制度の対象外である。 （3）一般用検査薬は通常人体に直接使用しないため制度の対象外である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "救済制度の対象を確認",
+      "rows": [
+        [
+          "対象の例",
+          "手指・皮膚に使う医薬品の殺菌消毒剤"
+        ],
+        [
+          "対象外の例",
+          "一般用検査薬・人体に直接使わない殺虫剤"
+        ],
+        [
+          "給付の要件",
+          "薬を適正に使用したかなどを確認"
+        ]
+      ],
+      "caption": "救済制度の対象を確認"
     }
   ]
 }

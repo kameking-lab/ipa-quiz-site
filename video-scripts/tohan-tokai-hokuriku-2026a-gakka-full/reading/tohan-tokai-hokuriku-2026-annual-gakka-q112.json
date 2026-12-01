@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は2番。ビーの厚生労働省による情報提供と、シーの掲載内容が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。イエローレターは緊急安全性情報の呼称であり、通常の注意改訂より迅速な注意喚起にはブルーレターもある。ビー。厚生労働省が重要な副作用情報等をまとめて医薬関係者へ提供する。シー。安全性の解説、注意事項の改訂内容、対象品目や参考文献などが収載される。",
+      "say": "エーのイエローレターは緊急安全性情報の呼び名です。ビーの医薬品・医療機器等安全性情報は、厚生労働省が関係者向けにまとめています。シーのように、安全性の解説や使用上の注意の改訂などが載ります。ディーのピーエムディーエーのウェブサイトでも読むことができます。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ピーエムディーエーのウェブサイトでは添付文書情報とともに医薬品・医療機器等安全性情報も閲覧できる。",
+      "say": "定期的にまとめる安全性情報と、重大な情報を急いで知らせるイエローレターを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -220,24 +220,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -283,6 +283,28 @@
     {
       "claim": "ａ イエローレターは緊急安全性情報の呼称であり、通常の注意改訂より迅速な注意喚起にはブルーレターもある。\nｂ 厚生労働省が重要な副作用情報等をまとめて医薬関係者へ提供する。\nｃ 安全性の解説、注意事項の改訂内容、対象品目や参考文献などが収載される。\nｄ PMDAのウェブサイトでは添付文書情報とともに医薬品・医療機器等安全性情報も閲覧できる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品・医療機器等安全性情報",
+      "rows": [
+        [
+          "発行",
+          "厚生労働省"
+        ],
+        [
+          "内容",
+          "解説・注意の改訂・対象品目・参考文献など"
+        ],
+        [
+          "公開先の例",
+          "PMDAのウェブサイト"
+        ]
+      ],
+      "caption": "医薬品・医療機器等安全性情報"
     }
   ]
 }

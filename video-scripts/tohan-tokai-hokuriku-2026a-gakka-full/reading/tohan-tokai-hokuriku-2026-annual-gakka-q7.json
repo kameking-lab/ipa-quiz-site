@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは、予防、ビーは、正常化する、シーは、通常用いられる、という記述です。",
+      "say": "正解は5番。エーは予防、ビーは正常化する、シーは通常用いられる、です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。疾患に対する目的として定義に含まれるのは予防、診断、治療である。ビー。身体機能については正常化を目的として使用する場合を指す。",
+      "say": "世界保健機関の定義では、病気の予防、診断、治療や、体の機能を正常な状態へ戻すために使う薬が対象です。通常の使用量で起こる有害で、想定した目的と異なる反応を指します。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +159,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ダブリューエイチオーの定義では通常用いられる量で生じる有害かつ意図しない反応を指す。",
+      "say": "予防のための薬も含まれ、通常の量でも副作用は起こり得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：検査　ｂ：向上させる　ｃ：通常用いられる",
-      "error_span": "ａ：検査　ｂ：向上させる　ｃ：通常用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：検査　ｂ：向上させる　ｃ：用いられる最大",
-      "error_span": "ａ：検査　ｂ：向上させる　ｃ：用いられる最大",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -187,7 +187,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：検査　ｂ：正常化する　ｃ：通常用いられる",
-      "error_span": "ａ：検査　ｂ：正常化する　ｃ：通常用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -195,7 +195,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：予防　ｂ：正常化する　ｃ：用いられる最大",
-      "error_span": "ａ：予防　ｂ：正常化する　ｃ：用いられる最大",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -254,6 +254,28 @@
     {
       "claim": "ａ 疾患に対する目的として定義に含まれるのは予防、診断、治療である。\nｂ 身体機能については正常化を目的として使用する場合を指す。\nｃ WHOの定義では通常用いられる量で生じる有害かつ意図しない反応を指す。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "世界保健機関の副作用の定義",
+      "rows": [
+        [
+          "使う目的",
+          "予防・診断・治療・体の機能の正常化"
+        ],
+        [
+          "薬の量",
+          "通常用いられる量"
+        ],
+        [
+          "反応",
+          "有害で、意図しない反応"
+        ]
+      ],
+      "caption": "世界保健機関の副作用の定義"
     }
   ]
 }

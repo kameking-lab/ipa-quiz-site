@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は2番。エーの妊娠初期の説明と、ディーの妊娠以外でも陽性になることがあるという説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。妊娠初期は胎児の器官が形成され、母体が摂取する物質などの影響を受けやすい。ビー。一般的な製品は妊娠成立後4週目前後の尿中エイチシージー濃度を検出感度としている。シー。抗体や酵素を使う検出反応は温度の影響を受ける。",
+      "say": "エーの妊娠初期は、胎児のさまざまな器官が作られる時期です。ビーの検出感度は、手引きでは妊娠の成立から4週目前後が目安です。シーの抗体などを使った反応は温度の影響を受けます。ディーのように、妊娠以外でホルモンが分泌されても陽性が出ることがあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "絨毛細胞の腫瘍化などでは妊娠していなくてもエイチシージーが分泌され、陽性になる場合がある。",
+      "say": "検査できる時期は製品の説明書で確認します。検査の結果だけで妊娠を確定することはできません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,8 +207,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -223,24 +223,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -286,6 +286,28 @@
     {
       "claim": "ａ 妊娠初期は胎児の器官が形成され、母体が摂取する物質などの影響を受けやすい。\nｂ 一般的な製品は妊娠成立後4週目前後の尿中hCG濃度を検出感度としている。\nｃ 抗体や酵素を使う検出反応は温度の影響を受ける。\nｄ 絨毛細胞の腫瘍化などでは妊娠していなくてもhCGが分泌され、陽性になる場合がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "妊娠検査薬が調べるもの",
+      "rows": [
+        [
+          "検体",
+          "尿"
+        ],
+        [
+          "検出するホルモン",
+          "hCG"
+        ],
+        [
+          "注意",
+          "温度に影響され、妊娠以外で陽性になる場合もある"
+        ]
+      ],
+      "caption": "妊娠検査薬が調べるもの"
     }
   ]
 }

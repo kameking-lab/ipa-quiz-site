@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは誤りです。",
+      "say": "正解は3番。エーの唾液と、シーのすい液についての説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。唾液中のアミラーゼはデンプンを分解し、唾液は味覚にも関わる。ビー。胃酸によってペプシノーゲンがペプシンに変わり、タンパク質の消化に働く。シー。膵液はトリプシノーゲンに加え、アミラーゼやリパーゼなどを含む。",
+      "say": "エーの唾液にはデンプンを分解する酵素があり、味を感じるのにも役立ちます。ビーは名が逆です。ペプシノーゲンが胃酸の作用でペプシンに変わります。シーのすい液には、アミラーゼやリパーゼなどが含まれます。ディーの胆汁酸塩は脂質の消化と、油に溶けるビタミンの吸収を助けます。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "胆汁酸塩は脂質の消化を助け、脂溶性ビタミンの吸収を助ける。",
+      "say": "唾液、胃液、すい液、胆汁が、どの栄養素を消化するのに役立つかを整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,16 +228,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ正",
-      "error_span": "ｄ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,32 @@
     {
       "claim": "ａ 唾液中のアミラーゼはデンプンを分解し、唾液は味覚にも関わる。\nｂ 胃酸によってペプシノーゲンがペプシンに変わり、タンパク質の消化に働く。\nｃ 膵液はトリプシノーゲンに加え、アミラーゼやリパーゼなどを含む。\nｄ 胆汁酸塩は脂質の消化を助け、脂溶性ビタミンの吸収を助ける。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "消化に関わる液体の働き",
+      "rows": [
+        [
+          "唾液",
+          "デンプンの分解を始める"
+        ],
+        [
+          "胃液",
+          "ペプシンがタンパク質を分解"
+        ],
+        [
+          "すい液",
+          "さまざまな消化酵素を含む"
+        ],
+        [
+          "胆汁",
+          "脂質の消化や脂溶性ビタミンの吸収を助ける"
+        ]
+      ],
+      "caption": "消化に関わる液体の働き"
     }
   ]
 }

@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは誤りです。",
+      "say": "正解は3番。エーの医療費の対象と、シーの不適正な使用は対象外という説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。医療費の給付には原則として入院治療を必要とする程度の疾病であることが必要である。ビー。医療費の請求期限は、対象費用を支払ったときから5年以内である。シー。適正な使用による健康被害であることが給付の前提である。",
+      "say": "エーの医療費は、入院治療が必要な程度の病気が対象です。ビーの5年は、被害が起きた日からではなく、対象の費用を支払ったときから数えます。シーの給付は、薬を適切に使った場合が前提です。ディーの障害児養育年金の対象となる子どもの年齢は18歳未満です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "障害児養育年金は一定の障害のある18歳未満の人を養育する人に対する給付である。",
+      "say": "医療費の請求期限は支払日から数え、養育年金では対象の年齢を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,16 +231,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ正",
-      "error_span": "ｄ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -281,6 +281,32 @@
     {
       "claim": "ａ 医療費の給付には原則として入院治療を必要とする程度の疾病であることが必要である。\nｂ 医療費の請求期限は、対象費用を支払ったときから5年以内である。\nｃ 適正な使用による健康被害であることが給付の前提である。\nｄ 障害児養育年金は一定の障害のある18歳未満の人を養育する人に対する給付である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "救済給付の条件",
+      "rows": [
+        [
+          "医療費の対象",
+          "入院治療が必要な程度の疾病"
+        ],
+        [
+          "医療費の請求期限",
+          "対象の費用を支払ってから5年以内"
+        ],
+        [
+          "副作用被害",
+          "薬を適正に使ったことが条件"
+        ],
+        [
+          "障害児養育年金",
+          "対象の障害がある18歳未満の人を養育する人へ"
+        ]
+      ],
+      "caption": "救済給付の条件"
     }
   ]
 }

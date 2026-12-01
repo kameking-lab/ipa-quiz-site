@@ -176,7 +176,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは誤りです。",
+      "say": "正解は3番。エーの虚偽報告に対する罰則と、シーの配置員の業務停止が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。監視指導に対する虚偽報告には50万円以下の罰金が規定されている。ビー。構造設備の改善命令の相手方は店舗管理者ではなく店舗販売業者である。シー。違反した配置員による配置販売業務について、配置販売業者に期間を定めて停止を命じることができる。",
+      "say": "エーの監視指導への虚偽報告には、50万円以下の罰金があります。ビーの構造設備の改善は、店舗の管理者ではなく店舗販売業者に命じます。シーの違反した配置員の業務は、知事が業者に対して期間を定めて停止を命じられます。ディーでは、従業員以外でも関係者なら質問できます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "薬事監視員は従業員だけでなく、その他の関係者にも質問できる。",
+      "say": "行政が質問できる相手と、改善や業務停止の命令を出す相手を、それぞれ確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,16 +209,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -233,16 +233,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｄ正",
-      "error_span": "ｄ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -283,6 +283,32 @@
     {
       "claim": "ａ 監視指導に対する虚偽報告には50万円以下の罰金が規定されている。\nｂ 構造設備の改善命令の相手方は店舗管理者ではなく店舗販売業者である。\nｃ 違反した配置員による配置販売業務について、配置販売業者に期間を定めて停止を命じることができる。\nｄ 薬事監視員は従業員だけでなく、その他の関係者にも質問できる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品販売の監視指導",
+      "rows": [
+        [
+          "虚偽の報告",
+          "50万円以下の罰金"
+        ],
+        [
+          "構造設備の改善命令",
+          "店舗販売業者に命じる"
+        ],
+        [
+          "配置員の業務停止",
+          "配置販売業者に期間を定めて命じる"
+        ],
+        [
+          "立入時の質問",
+          "従業員を含む関係者"
+        ]
+      ],
+      "caption": "医薬品販売の監視指導"
     }
   ]
 }

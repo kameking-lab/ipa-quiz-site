@@ -231,7 +231,7 @@
       "id": "reveal-18",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。甲状腺機能障害、授乳、運転、排尿困難について、4つの注意がいずれも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -241,7 +241,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。ジプロフィリンには中枢や心臓を刺激する作用があるため、甲状腺機能障害がある人は事前に相談する。ビー。ジフェンヒドラミンは乳汁中への移行を考慮し、服用を避けるか授乳を避ける。シー。ジフェンヒドラミンで眠気が出ることがあるため、服用後は運転操作をしない。",
+      "say": "エーは、表のジプロフィリンを含むため、甲状腺機能障害の人は服用前に相談するという注意です。ビーはジフェンヒドラミンが母乳に移る可能性があるため、服用するか授乳するかを確認します。シーは眠気が出る場合があるので、服用後の運転を避けるという説明です。ディーは排尿しづらい人が使う前に相談するという注意です。",
       "transform_codes": [
         "label",
         "format"
@@ -252,7 +252,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ジフェンヒドラミンの抗コリン作用で排尿困難が悪化し得るため事前に相談する。",
+      "say": "乗物酔いの薬でも、持病や授乳中の注意と、服用後の行動の注意を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -263,32 +263,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-19"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-19"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-19"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-19"
     },
@@ -342,6 +342,28 @@
     {
       "claim": "ａ ジプロフィリンには中枢や心臓を刺激する作用があるため、甲状腺機能障害がある人は事前に相談する。\nｂ ジフェンヒドラミンは乳汁中への移行を考慮し、服用を避けるか授乳を避ける。\nｃ ジフェンヒドラミンで眠気が出ることがあるため、服用後は運転操作をしない。\nｄ ジフェンヒドラミンの抗コリン作用で排尿困難が悪化し得るため事前に相談する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-19",
+      "kind": "table",
+      "title": "この乗物酔い防止薬の注意",
+      "rows": [
+        [
+          "甲状腺機能障害・排尿困難",
+          "服用前に相談"
+        ],
+        [
+          "授乳中",
+          "服用しないか、服用する場合は授乳を避ける"
+        ],
+        [
+          "服用後",
+          "乗物や機械類の運転操作をしない"
+        ]
+      ],
+      "caption": "この乗物酔い防止薬の注意"
     }
   ]
 }

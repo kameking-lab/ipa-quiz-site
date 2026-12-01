@@ -157,7 +157,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。エーの医薬関係者の協力と、シーの販売証明書についての説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。医薬関係者は制度の案内や必要書類の作成などで救済に関わる。ビー。本人や家族等は救済給付をピーエムディーエーに請求する。シー。一般用・要指導医薬品では販売業者等が作成した販売証明書等が必要となる。",
+      "say": "エーの医薬関係者は、制度を案内したり書類の作成に協力したりします。ビーの請求はピーエムディーエーに出します。シーの要指導や一般用の薬に関する請求では、販売した薬局や販売業者の証明書などが必要です。ディーの給付費には、製造販売業者の拠出金が充てられます。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "給付費は製造販売業者の拠出金で賄われ、国庫補助は事務費の一部に充てられる。",
+      "say": "給付では、請求する先、誰が書類を作るか、給付費の負担を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -205,16 +205,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -250,6 +250,32 @@
     {
       "claim": "ａ 医薬関係者は制度の案内や必要書類の作成などで救済に関わる。\nｂ 本人や家族等は救済給付をPMDAに請求する。\nｃ 一般用・要指導医薬品では販売業者等が作成した販売証明書等が必要となる。\nｄ 給付費は製造販売業者の拠出金で賄われ、国庫補助は事務費の一部に充てられる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "副作用被害救済制度の請求",
+      "rows": [
+        [
+          "請求先",
+          "PMDA"
+        ],
+        [
+          "要指導・一般用の薬",
+          "販売証明書等が必要"
+        ],
+        [
+          "医薬関係者",
+          "制度の案内、書類作成への協力"
+        ],
+        [
+          "給付費",
+          "製造販売業者の拠出金"
+        ]
+      ],
+      "caption": "副作用被害救済制度の請求"
     }
   ]
 }

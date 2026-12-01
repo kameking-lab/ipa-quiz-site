@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは正しい、シーは誤り、ディーは誤りです。",
+      "say": "正解は3番。エーの購入前の相談と、ビーの容器や包装に書かれた保管の注意が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。副作用のリスクが高い人や治療中で自己判断による使用が適さない人に、事前の相談を求める事項がある。ビー。開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。シー。使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。",
+      "say": "エーは副作用の危険が高い人などに、専門家へ先に相談するよう求める注意です。ビーでは、開封前でも保管の注意が分かるよう、容器や包装に書きます。シーの使用期限の法定表示では、製造から3年を超えて安定するかが基準です。ディーの滋養強壮を目的とする内服液剤は、1回分に0.1ミリリットルを超えるアルコールを含む場合に表示します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アルコールの含有と分量を表示する基準は、対象内服液剤の1回量に0.1ミリリットルを超えて含まれる場合である。",
+      "say": "表示で問われる数値は、使用期限が3年、内服液剤のアルコールが1回分で0.1ミリリットルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,16 +231,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -286,6 +286,32 @@
     {
       "claim": "ａ 副作用のリスクが高い人や治療中で自己判断による使用が適さない人に、事前の相談を求める事項がある。\nｂ 開封前でも適切に保管できるよう、容器や包装にも保管上の注意が記載される。\nｃ 使用期限の法定表示の例外の目安は、適切な保存条件で製造後3年を超えて品質が安定する場合である。\nｄ アルコールの含有と分量を表示する基準は、対象内服液剤の1回量に0.1mLを超えて含まれる場合である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "製品に表示される情報",
+      "rows": [
+        [
+          "事前の相談",
+          "体質・年齢・治療の状況などで必要"
+        ],
+        [
+          "保管の注意",
+          "容器や包装にも表示"
+        ],
+        [
+          "使用期限の表示の基準",
+          "製造後3年を超えて品質が安定するか"
+        ],
+        [
+          "滋養強壮用の内服液剤",
+          "1回分のアルコールが0.1 mLを超えれば表示"
+        ]
+      ],
+      "caption": "製品に表示される情報"
     }
   ]
 }

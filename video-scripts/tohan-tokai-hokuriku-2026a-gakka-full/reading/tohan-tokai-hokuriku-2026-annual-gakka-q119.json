@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは、アルジオキサ、ビーは、アルミニウム、シーは、アルミニウムです。",
+      "say": "正解は3番。エーはアルジオキサで、ビーとシーにはアルミニウムが入ります。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。アルジオキサはアルミニウムを含む胃粘膜保護成分であり、透析中は使用しない。ビー。アルミニウムの蓄積によりアルミニウム脳症が起こるおそれがある。",
+      "say": "胃の粘膜を守る成分のアルジオキサにはアルミニウムが含まれます。透析を受けている人が長く使ってアルミニウムがたまると、脳や骨に影響が出た報告があります。そのため、透析療法を受けている人はこの成分を含む胃腸薬を使いません。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +159,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アルミニウムの蓄積によりアルミニウム骨症が起こるおそれがある。",
+      "say": "透析を受けている人は、市販の胃腸薬を選ぶ前に、添付文書の使えない人の欄を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：酸化マグネシウム　ｂ：マグネシウム　ｃ：マグネシウム",
-      "error_span": "ａ：酸化マグネシウム　ｂ：マグネシウム　ｃ：マグネシウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -179,7 +179,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：酸化マグネシウム　ｂ：カルシウム　ｃ：マグネシウム",
-      "error_span": "ａ：酸化マグネシウム　ｂ：カルシウム　ｃ：マグネシウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -195,7 +195,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：アルジオキサ　ｂ：マグネシウム　ｃ：カルシウム",
-      "error_span": "ａ：アルジオキサ　ｂ：マグネシウム　ｃ：カルシウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ａ：タンニン酸アルブミン　ｂ：アルミニウム　ｃ：カルシウム",
-      "error_span": "ａ：タンニン酸アルブミン　ｂ：アルミニウム　ｃ：カルシウム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -249,6 +249,28 @@
     {
       "claim": "ａ アルジオキサはアルミニウムを含む胃粘膜保護成分であり、透析中は使用しない。\nｂ アルミニウムの蓄積によりアルミニウム脳症が起こるおそれがある。\nｃ アルミニウムの蓄積によりアルミニウム骨症が起こるおそれがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "透析を受けている人と胃腸薬",
+      "rows": [
+        [
+          "胃の粘膜を守る成分",
+          "アルジオキサ"
+        ],
+        [
+          "含まれるもの",
+          "アルミニウム"
+        ],
+        [
+          "使用しない人",
+          "透析療法を受けている人"
+        ]
+      ],
+      "caption": "透析を受けている人と胃腸薬"
     }
   ]
 }

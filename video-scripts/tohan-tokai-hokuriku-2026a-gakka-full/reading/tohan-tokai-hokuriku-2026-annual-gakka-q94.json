@@ -162,7 +162,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シー、ディーです。",
+      "say": "正解は3番。シーの書面での説明と、ディーのお薬手帳への記録が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。要指導医薬品では購入者が説明不要と申し出ても必要な情報を提供する。ビー。第一類医薬品を配置する際の書面による情報提供は薬剤師が行う。シー。指定濫用防止医薬品に該当する第二類医薬品では、薬剤師または登録販売者による書面での情報提供が必要である。",
+      "say": "エーの要指導医薬品は、購入者が説明をいらないと言っても必要な情報を伝えます。ビーで第1類の配置時に情報を伝えるのは薬剤師です。シーの指定濫用防止医薬品である第2類では、薬剤師か登録販売者が書面で説明します。ディーのように、処方薬だけでなく市販の薬もお薬手帳に記録すると、飲み合わせの確認に役立ちます。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "お薬手帳には一般用・要指導医薬品も記録し、使用歴を一元管理する。",
+      "say": "薬の区分ごとに、誰が説明するか、書面が必要かを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,16 +194,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -218,8 +218,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -250,6 +250,32 @@
     {
       "claim": "ａ 要指導医薬品では購入者が説明不要と申し出ても必要な情報を提供する。\nｂ 第一類医薬品を配置する際の書面による情報提供は薬剤師が行う。\nｃ 指定濫用防止医薬品に該当する第二類医薬品では、薬剤師または登録販売者による書面での情報提供が必要である。\nｄ お薬手帳には一般用・要指導医薬品も記録し、使用歴を一元管理する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "販売時の情報提供と記録",
+      "rows": [
+        [
+          "要指導医薬品",
+          "購入者が不要と伝えても説明が必要"
+        ],
+        [
+          "配置販売の第1類",
+          "薬剤師が情報提供"
+        ],
+        [
+          "指定濫用防止医薬品の第2類",
+          "薬剤師・登録販売者が書面で情報提供"
+        ],
+        [
+          "お薬手帳",
+          "市販の薬も記録"
+        ]
+      ],
+      "caption": "販売時の情報提供と記録"
     }
   ]
 }

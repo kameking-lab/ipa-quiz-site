@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは正しい、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は4番。エー、ビー、シーは正しく、少量なら害が出ないとしたディーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。効果とリスクは投与量と作用の強さの関係から評価する。ビー。治療量の上限を超えると有害反応が強く現れ、中毒量を経て致死量に至る。シー。ジーピーエスピーは製造販売後の調査・試験、ジーブイピーは製造販売後安全管理の基準である。",
+      "say": "エーは、薬の量と作用の強さを比べる、効果と危険性の評価です。ビーのように決められた量を超えると、有害な反応が強くなるおそれがあります。シーの発売後の調査や試験はジーピーエスピー、安全管理はジーブイピーです。ディーのように少量なら一律に安全とは言えず、使う期間なども影響します。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "少量でも長期間投与すれば、発がん性などの慢性毒性が現れることがある。",
+      "say": "薬のリスクは、使う量や期間を考えて評価し、発売後にも追跡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,24 +204,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -236,8 +236,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -298,6 +298,32 @@
     {
       "claim": "ａ 効果とリスクは投与量と作用の強さの関係から評価する。\nｂ 治療量の上限を超えると有害反応が強く現れ、中毒量を経て致死量に至る。\nｃ GPSPは製造販売後の調査・試験、GVPは製造販売後安全管理の基準である。\nｄ 少量でも長期間投与すれば、発がん性などの慢性毒性が現れることがある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品のリスク評価",
+      "rows": [
+        [
+          "用量と反応",
+          "量で効き目や害の出方が変わる"
+        ],
+        [
+          "GPSP",
+          "発売後の調査・試験"
+        ],
+        [
+          "GVP",
+          "発売後の安全管理"
+        ],
+        [
+          "少量の使用",
+          "期間や使う人の状態にも注意"
+        ]
+      ],
+      "caption": "医薬品のリスク評価"
     }
   ]
 }

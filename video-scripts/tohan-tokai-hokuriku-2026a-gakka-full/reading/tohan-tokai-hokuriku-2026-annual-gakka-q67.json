@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。眼瞼は、皮下組織が多く厚くできており、むくみ、浮腫、等、全身的な体調不良、薬の副作用を含む。の症状が現れにくい部位である、という記述です。",
+      "say": "正解は4番。まぶたが厚く、むくみが現れにくい、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。1番虹彩は瞳孔の大きさを変えて取り込む光量を調節する。2番網膜の視細胞が受容した光の情報は、神経線維が束になった視神経で伝わる。",
+      "say": "眼瞼とは、まぶたのことです。まぶたには皮下組織が少なく、薄いため、薬の副作用などで生じるむくみが現れやすい部位です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -126,10 +126,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "虹彩は瞳孔を大きくしたり小さくしたりして、入る光の量を変えます。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "網膜で受け取った光の情報は、神経線維が集まった視神経を通ります。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "房水は眼圧を保ち、血管のない角膜や水晶体に栄養や酸素を届けます。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番角膜や水晶体には血管が通っておらず、房水が酸素や栄養を供給する。",
+      "say": "目の周りのむくみは、全身の体調の変化や薬の副作用の手がかりになる場合があります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,32 +172,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "水晶体の前には虹彩があり、瞳孔を散大・縮小させて眼球内に入る光の量を調節している",
-      "error_span": "水晶体の前には虹彩があり、瞳孔を散大・縮小させて眼球内に入る光の量を調節している",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "水晶体の前には虹彩があり、瞳孔を散大・縮小させて眼球内に入る光の量を調節している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "網膜には光を受容する細胞（視細胞）が密集していて、視細胞が受容した光の情報は網膜内の神経細胞を介して神経線維に伝えられる。網膜の神経線維は眼球の後方で束になり、視神経となる",
-      "error_span": "網膜には光を受容する細胞（視細胞）が密集していて、視細胞が受容した光の情報は網膜内の神経細胞を介して神経線維に伝えられる。網膜の神経線維は眼球の後方で束になり、視神経となる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "網膜には光を受容する細胞（視細胞）が密集していて、視細胞が受容した光の情報は網膜内の神経細胞を介して神経線維に伝えられる。網膜の神経線維は眼球の後方で束になり、視神経となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "角膜と水晶体の間は、組織液（房水）で満たされ、眼内に一定の圧（眼圧）を生じさせている。透明な角膜や水晶体には血管が通っておらず、房水によって栄養分や酸素が供給される",
-      "error_span": "角膜と水晶体の間は、組織液（房水）で満たされ、眼内に一定の圧（眼圧）を生じさせている。透明な角膜や水晶体には血管が通っておらず、房水によって栄養分や酸素が供給される",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "角膜と水晶体の間は、組織液（房水）で満たされ、眼内に一定の圧（眼圧）を生じさせている。透明な角膜や水晶体には血管が通っておらず、房水によって栄養分や酸素が供給される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "眼瞼は、皮下組織が多く厚くできており、むくみ（浮腫）等、全身的な体調不良（薬の副作用を含む。）の症状が現れにくい部位である",
-      "error_span": null,
+      "judgement_span": "皮下組織が多く厚くできており、むくみ（浮腫）等、全身的な体調不良（薬の副作用を含む。）の症状が現れにくい",
+      "error_span": "皮下組織が多く厚くできており、むくみ（浮腫）等、全身的な体調不良（薬の副作用を含む。）の症状が現れにくい",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -193,6 +223,32 @@
     {
       "claim": "眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。 （1）虹彩は瞳孔の大きさを変えて取り込む光量を調節する。 （2）網膜の視細胞が受容した光の情報は、神経線維が束になった視神経で伝わる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "目の構造と働き",
+      "rows": [
+        [
+          "虹彩",
+          "瞳孔の大きさを変える"
+        ],
+        [
+          "網膜",
+          "光の情報を受け取る"
+        ],
+        [
+          "房水",
+          "角膜と水晶体の間を満たす"
+        ],
+        [
+          "まぶた",
+          "薄く、むくみが目立ちやすい"
+        ]
+      ],
+      "caption": "目の構造と働き"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。ビーの、外用の痔の薬なら全身に影響しない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。直腸粘膜に生じる内痔核では、知覚神経の分布の違いから痛みなどを自覚しにくい。ビー。局所に使用する薬でも吸収されて血中に移行し、全身に影響する場合がある。シー。肛門部への負担やストレスなどが発症の要因となる。",
+      "say": "エーの内痔核は、直腸の粘膜にできるので痛みなどに気づきにくいことがあります。ビーの外用薬でも、成分が血液に入り全身に影響する場合があります。シーの肛門部への負担やストレスは痔に関係します。ディーのステロイドが入った坐薬や注入軟膏は、長く続けて使いません。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ステロイド配合の坐剤や注入軟膏は、含有量にかかわらず長期連用を避ける。",
+      "say": "外用薬でも、全身への影響や続けて使える期間を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 直腸粘膜に生じる内痔核では、知覚神経の分布の違いから痛みなどを自覚しにくい。\nｂ 局所に使用する薬でも吸収されて血中に移行し、全身に影響する場合がある。\nｃ 肛門部への負担やストレスなどが発症の要因となる。\nｄ ステロイド配合の坐剤や注入軟膏は、含有量にかかわらず長期連用を避ける。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "痔と痔の薬",
+      "rows": [
+        [
+          "内痔核",
+          "自覚症状が少ない場合がある"
+        ],
+        [
+          "外用の痔の薬",
+          "成分が血液に入り、全身に影響する場合がある"
+        ],
+        [
+          "ステロイドを含む坐薬・注入軟膏",
+          "長期連用を避ける"
+        ]
+      ],
+      "caption": "痔と痔の薬"
     }
   ]
 }

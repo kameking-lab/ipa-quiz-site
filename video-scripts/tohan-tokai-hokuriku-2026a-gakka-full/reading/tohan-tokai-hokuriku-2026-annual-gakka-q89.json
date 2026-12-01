@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。第1類医薬品は、必ず鍵をかけて陳列しなければならない、という記述です。",
+      "say": "正解は4番。第一類の薬は必ず施錠して陳列する、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第一類医薬品には購入者が直接触れられない区画に陳列する方法も認められる。1番同じ店舗で他の物品を販売する場合は医薬品と区別して貯蔵・陳列する。2番開店中であっても医薬品を販売等しない時間帯には通常の陳列・交付場所を閉鎖する。",
+      "say": "第一類の薬は、決められた専用区画の陳列設備、鍵をかけた設備、購入する人が直接触れられない設備などに陳列します。施錠は条件を満たす方法の一つです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -127,10 +127,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "医薬品と食品、医薬部外品、化粧品などは、分けて保管や陳列を行います。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "開店中でも、薬の販売や譲渡をしない時間は、通常陳列する場所や渡す場所を閉鎖します。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "配置販売でも、一般用医薬品は第1類、第2類、第3類が混ざらないように配置します。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番配置販売でも各リスク区分の医薬品を混在させず配置する。",
+      "say": "第一類医薬品の陳列は、購入者が触れられないようにするため、設備や区画の条件が定められています。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -143,32 +173,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "医薬品を販売する店舗と同一店舗で併せて、食品（保健機能食品を含む。）、医薬部外品、化粧品等の販売が行われる場合には、医薬品と他の物品を区別して貯蔵又は陳列しなければならない",
-      "error_span": "医薬品を販売する店舗と同一店舗で併せて、食品（保健機能食品を含む。）、医薬部外品、化粧品等の販売が行われる場合には、医薬品と他の物品を区別して貯蔵又は陳列しなければならない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "医薬品を販売する店舗と同一店舗で併せて、食品（保健機能食品を含む。）、医薬部外品、化粧品等の販売が行われる場合には、医薬品と他の物品を区別して貯蔵又は陳列しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "店舗販売業者は、開店時間のうち要指導医薬品又は一般用医薬品を販売し、又は授与しない時間は、要指導医薬品又は一般用医薬品を通常陳列し、又は交付する場所を閉鎖しなければならない",
-      "error_span": "店舗販売業者は、開店時間のうち要指導医薬品又は一般用医薬品を販売し、又は授与しない時間は、要指導医薬品又は一般用医薬品を通常陳列し、又は交付する場所を閉鎖しなければならない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "店舗販売業者は、開店時間のうち要指導医薬品又は一般用医薬品を販売し、又は授与しない時間は、要指導医薬品又は一般用医薬品を通常陳列し、又は交付する場所を閉鎖しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "配置販売業者は、第１類医薬品、第２類医薬品及び第３類医薬品を混在させないように配置しなければならない",
-      "error_span": "配置販売業者は、第１類医薬品、第２類医薬品及び第３類医薬品を混在させないように配置しなければならない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "配置販売業者は、第１類医薬品、第２類医薬品及び第３類医薬品を混在させないように配置しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "第１類医薬品は、必ず鍵をかけて陳列しなければならない",
-      "error_span": null,
+      "judgement_span": "必ず鍵をかけて",
+      "error_span": "必ず鍵をかけて",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -194,6 +224,28 @@
     {
       "claim": "第一類医薬品には購入者が直接触れられない区画に陳列する方法も認められる。 （1）同じ店舗で他の物品を販売する場合は医薬品と区別して貯蔵・陳列する。 （2）開店中であっても医薬品を販売等しない時間帯には通常の陳列・交付場所を閉鎖する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "第1類医薬品の陳列方法の例",
+      "rows": [
+        [
+          "専用区画",
+          "第1類医薬品の陳列設備"
+        ],
+        [
+          "施錠",
+          "鍵をかけた陳列設備"
+        ],
+        [
+          "その他",
+          "購入者が直接触れられない陳列設備"
+        ]
+      ],
+      "caption": "第1類医薬品の陳列方法の例"
     }
   ]
 }

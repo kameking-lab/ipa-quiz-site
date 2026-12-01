@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。ビーの抑肝散と、シーの一時的な不眠についての説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。ブロモバレリル尿素は現在も一部の一般用医薬品に配合されている。ビー。抑肝散は体力中等度を目安に、神経の高ぶりを伴う不眠や小児夜泣きなどに用いる。シー。基礎疾患がない人の一時的な不眠や寝つきの悪さが一般用睡眠改善薬の対象である。",
+      "say": "エーの鎮静成分は、市販薬の成分として扱われるものもあり、決められた使い方を守ります。ビーの抑肝散は、神経の高ぶりやいらいらを伴う不眠などが対象です。シーの抗ヒスタミン成分を使う睡眠改善薬は、一時的な寝つきの悪さなどに使います。ディーの妊娠中の睡眠の変化は、その睡眠改善薬の対象から外れます。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "妊娠に伴うホルモン変化による睡眠障害は一般用睡眠改善薬の適用対象外である。",
+      "say": "睡眠の悩みでは、一時的なものか、妊娠や持病などに関係していないかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ ブロモバレリル尿素は現在も一部の一般用医薬品に配合されている。\nｂ 抑肝散は体力中等度を目安に、神経の高ぶりを伴う不眠や小児夜泣きなどに用いる。\nｃ 基礎疾患がない人の一時的な不眠や寝つきの悪さが一般用睡眠改善薬の対象である。\nｄ 妊娠に伴うホルモン変化による睡眠障害は一般用睡眠改善薬の適用対象外である。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "睡眠改善薬と漢方",
+      "rows": [
+        [
+          "市販の睡眠改善薬",
+          "一時的な不眠が対象"
+        ],
+        [
+          "妊娠中の睡眠障害",
+          "抗ヒスタミン成分の睡眠改善薬の対象外"
+        ],
+        [
+          "抑肝散",
+          "神経の高ぶりや、いらいらを伴う場合など"
+        ]
+      ],
+      "caption": "睡眠改善薬と漢方"
     }
   ]
 }

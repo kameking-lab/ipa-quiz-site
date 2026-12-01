@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は1番。ビーの成分を絞る考え方と、シーのアルコールに関する注意が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。吸収・分布・代謝に加えて排泄の過程でも相互作用が起こり得る。ビー。必要な成分に絞ると相互作用による副作用のリスクを減らせる。シー。主に肝臓で代謝されるアルコールは医薬品の代謝に影響し得る。",
+      "say": "エーの相互作用は、薬が吸収されたり分解されたりする途中に加え、体の外へ出る途中でも起こります。ビーのように、症状が明らかなら必要な成分に絞ります。シーのアルコールは主に肝臓で処理され、薬の分解に影響する場合があります。ディーは、食品と薬で成分が重なって、摂り過ぎになる場合を見落としています。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "同じ成分を含む薬と食品を併用すると、カフェインなどの過剰摂取が起こり得る。",
+      "say": "飲み合わせは薬どうしに限られず、食品や飲酒の影響も確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 吸収・分布・代謝に加えて排泄の過程でも相互作用が起こり得る。\nｂ 必要な成分に絞ると相互作用による副作用のリスクを減らせる。\nｃ 主に肝臓で代謝されるアルコールは医薬品の代謝に影響し得る。\nｄ 同じ成分を含む薬と食品を併用すると、カフェインなどの過剰摂取が起こり得る。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "相互作用と重複を避けるために",
+      "rows": [
+        [
+          "起こる過程",
+          "吸収・分布・代謝・排泄など"
+        ],
+        [
+          "症状が明らか",
+          "必要な成分に絞る"
+        ],
+        [
+          "薬以外も確認",
+          "飲酒・食品・健康食品"
+        ]
+      ],
+      "caption": "相互作用と重複を避けるために"
     }
   ]
 }

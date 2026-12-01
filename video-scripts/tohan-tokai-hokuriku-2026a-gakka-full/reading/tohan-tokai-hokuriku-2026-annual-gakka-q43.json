@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。漢方処方製剤である温経湯は、構成生薬としてカンゾウを含まない、という記述です。",
+      "say": "正解は4番。温経湯にカンゾウが含まれない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "温経湯の構成生薬にはカンゾウが含まれる。1番エチニルエストラジオールの連用には血栓症などの懸念があり、継続するなら受診を勧める。2番内服婦人薬は作用が比較的穏やかで、ある程度続けて使うことで効果が得られるものがある。",
+      "say": "温経湯にはカンゾウが含まれます。カンゾウが入る薬を重ねて使う場合は、成分が重複しないかを確かめます。むくみや手足の脱力などの副作用にも注意が必要です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -123,10 +123,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "女性ホルモン成分を含む薬を継続して使う場合は、血栓などの危険を踏まえ、医療機関で相談します。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "内服の婦人薬は比較的穏やかに作用し、一定の期間使って効果をみるものがあります。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "妊娠中や妊娠の可能性がある人は、胎児への影響に注意し、この種の成分を含む薬の使用を避けます。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番女性ホルモン成分は胎児への影響を避けるため、妊婦や妊娠の可能性がある人は使用を避ける。",
+      "say": "漢方薬は、処方の名前だけでなく、添付文書で構成生薬も確認します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -139,32 +169,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "人工的に合成された女性ホルモンの一種であるエチニルエストラジオールは長期連用により血栓症を生じるおそれがあり、また、乳癌や脳卒中などの発生確率が高まる可能性もあるため、継続して使用する場合には、医療機関を受診するよう促すべきである",
-      "error_span": "人工的に合成された女性ホルモンの一種であるエチニルエストラジオールは長期連用により血栓症を生じるおそれがあり、また、乳癌や脳卒中などの発生確率が高まる可能性もあるため、継続して使用する場合には、医療機関を受診するよう促すべきである",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "人工的に合成された女性ホルモンの一種であるエチニルエストラジオールは長期連用により血栓症を生じるおそれがあり、また、乳癌や脳卒中などの発生確率が高まる可能性もあるため、継続して使用する場合には、医療機関を受診するよう促すべきである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "内服で用いられる婦人薬は、比較的作用が穏やかで、ある程度長期間使用することによって効果が得られるとされる",
-      "error_span": "内服で用いられる婦人薬は、比較的作用が穏やかで、ある程度長期間使用することによって効果が得られるとされる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "内服で用いられる婦人薬は、比較的作用が穏やかで、ある程度長期間使用することによって効果が得られるとされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "妊娠中の女性ホルモン成分の摂取によって胎児の先天性異常の発生が報告されており、妊婦又は妊娠していると思われる女性では使用を避ける必要がある",
-      "error_span": "妊娠中の女性ホルモン成分の摂取によって胎児の先天性異常の発生が報告されており、妊婦又は妊娠していると思われる女性では使用を避ける必要がある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "妊娠中の女性ホルモン成分の摂取によって胎児の先天性異常の発生が報告されており、妊婦又は妊娠していると思われる女性では使用を避ける必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "漢方処方製剤である温経湯は、構成生薬としてカンゾウを含まない",
-      "error_span": null,
+      "judgement_span": "カンゾウを含まない",
+      "error_span": "カンゾウを含まない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }

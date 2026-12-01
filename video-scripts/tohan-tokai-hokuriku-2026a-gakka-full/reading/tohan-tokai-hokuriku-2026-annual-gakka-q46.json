@@ -174,7 +174,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは正しい、シーは誤り、ディーは誤りです。",
+      "say": "正解は3番。エーのコンタクトレンズと、ビーの容器の先端についての説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。防腐剤を含まない使い切り製品にはソフトコンタクトレンズ装着中に使えるものがある。ビー。容器の先端がまぶたやまつげに触れると薬液の汚染につながる。シー。結膜嚢に入る量は薬液1滴程度であり、多く点眼してもあふれて効果は増さない。",
+      "say": "エーの防腐剤が入らない使い切りタイプには、ソフトコンタクトレンズをしたまま使える製品があります。ビーの容器の先は、まぶたやまつげにつけると汚染の原因になります。シーの目薬を受ける場所は容量が小さく、何滴も入れるとはみ出します。ディーの共用も、汚染を広げるおそれがあるため避けます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "感染や薬液汚染を防ぐため、製造時に無菌であっても他人と共用しない。",
+      "say": "目薬は説明書の滴数を守り、容器の先を清潔にして人と共用しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,16 +207,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -231,16 +231,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｃ正",
-      "error_span": "ｃ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -291,6 +291,32 @@
     {
       "claim": "ａ 防腐剤を含まない使い切り製品にはソフトコンタクトレンズ装着中に使えるものがある。\nｂ 容器の先端がまぶたやまつげに触れると薬液の汚染につながる。\nｃ 結膜嚢に入る量は薬液1滴程度であり、多く点眼してもあふれて効果は増さない。\nｄ 感染や薬液汚染を防ぐため、製造時に無菌であっても他人と共用しない。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "点眼薬を清潔に使う",
+      "rows": [
+        [
+          "コンタクトレンズ装着中",
+          "使用できる製品か確認"
+        ],
+        [
+          "容器の先端",
+          "まぶたやまつげに触れさせない"
+        ],
+        [
+          "滴数",
+          "説明書の指示を守る"
+        ],
+        [
+          "共用",
+          "避ける"
+        ]
+      ],
+      "caption": "点眼薬を清潔に使う"
     }
   ]
 }

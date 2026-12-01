@@ -240,7 +240,7 @@
       "id": "reveal-19",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、シーです。",
+      "say": "正解は1番。エーの甲状腺機能障害と、シーの高血圧が、この製品を服用しない人に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -250,7 +250,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。プソイドエフェドリンは甲状腺機能障害を悪化させるおそれがあるため、診断を受けた人は使用しない。ビー。てんかんは一部の成分で使用前の相談が必要だが、この製剤の設問上の服用禁忌には当たらない。シー。プソイドエフェドリンによる血管収縮で血圧が上がるおそれがあるため、高血圧の人は使用しない。",
+      "say": "この成分表で注目するのはプソイドエフェドリンです。甲状腺機能の障害や高血圧の症状を悪化させるおそれがあります。ビーのてんかんと、ディーの透析療法は、この問題で問われる服用禁止の項目に該当しません。",
       "transform_codes": [
         "label",
         "format"
@@ -261,7 +261,7 @@
       "id": "summary-21",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "透析療法を受けている人の使用禁忌はアルミニウム含有胃腸薬などに関するもので、この製剤には該当しない。",
+      "say": "持病がある人に市販の鼻炎薬を案内する場合は、使用禁止と事前相談の項目を分けて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -280,24 +280,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-20"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-20"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-20"
     }
@@ -338,6 +338,28 @@
     {
       "claim": "ａ プソイドエフェドリンは甲状腺機能障害を悪化させるおそれがあるため、診断を受けた人は使用しない。\nｂ てんかんは一部の成分で使用前の相談が必要だが、この製剤の設問上の服用禁忌には当たらない。\nｃ プソイドエフェドリンによる血管収縮で血圧が上がるおそれがあるため、高血圧の人は使用しない。\nｄ 透析療法を受けている人の使用禁忌はアルミニウム含有胃腸薬などに関するもので、この製剤には該当しない。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-20",
+      "kind": "table",
+      "title": "この鼻炎用内服薬の添付文書",
+      "rows": [
+        [
+          "確認する成分",
+          "プソイドエフェドリン塩酸塩"
+        ],
+        [
+          "服用しない人",
+          "甲状腺機能障害の人・高血圧の人"
+        ],
+        [
+          "確認する欄",
+          "してはいけないこと"
+        ]
+      ],
+      "caption": "この鼻炎用内服薬の添付文書"
     }
   ]
 }

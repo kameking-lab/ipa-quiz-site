@@ -158,7 +158,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、シーです。",
+      "say": "正解は1番。エーの先に使って後で支払う形と、シーの従事前の届出が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。先に薬を預け、使用後に代金を請求する先用後利が配置販売の方式である。ビー。身分証明書を発行するのは配置区域の知事ではなく本人の住所地の都道府県知事である。シー。配置販売に従事する前に、氏名・住所や区域・期間などを配置区域の知事へ届け出る。",
+      "say": "エーの配置販売では、薬を家庭などに預け、使った分の代金を後で請求します。ビーの身分証明書は、配置員などの住所地の知事から交付を受けます。シーの従事前の届出は、実際に配置販売する区域の知事に出します。ディーの薬局開設者や店舗販売業者にも、配置販売をするなら別の許可が必要です。",
       "transform_codes": [
         "label",
         "format"
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "薬局や店舗で販売する許可とは別に、配置販売業の許可を受ける必要がある。",
+      "say": "配置販売では、身分証明書を出す知事と、配置販売の前に届出を受ける知事が別の基準で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,24 +198,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -246,6 +246,32 @@
     {
       "claim": "ａ 先に薬を預け、使用後に代金を請求する先用後利が配置販売の方式である。\nｂ 身分証明書を発行するのは配置区域の知事ではなく本人の住所地の都道府県知事である。\nｃ 配置販売に従事する前に、氏名・住所や区域・期間などを配置区域の知事へ届け出る。\nｄ 薬局や店舗で販売する許可とは別に、配置販売業の許可を受ける必要がある。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "配置販売の許可と手続",
+      "rows": [
+        [
+          "販売形態",
+          "薬を預け、使った分だけ後払い"
+        ],
+        [
+          "身分証明書",
+          "配置員などの住所地の知事が発行"
+        ],
+        [
+          "従事前の届出",
+          "配置販売をする区域の知事へ"
+        ],
+        [
+          "必要な許可",
+          "配置販売業の許可"
+        ]
+      ],
+      "caption": "配置販売の許可と手続"
     }
   ]
 }

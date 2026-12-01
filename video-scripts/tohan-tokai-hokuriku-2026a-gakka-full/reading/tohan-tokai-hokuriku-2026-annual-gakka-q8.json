@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは正しい、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は3番。ビーの、重大な副作用を避けることより使い続けることを優先する、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エー。眠気から生活に支障を来す重大なものまで、いずれの副作用も避けることが望ましい。ビー。一般用医薬品では、漫然と使い続けるより重大な副作用の回避を優先する。シー。自覚症状がはっきりせず、容易に気づかない副作用もある。",
+      "say": "エーの眠気のような比較的多い副作用も、起こらないことが望まれます。ビーのように重大な副作用が疑われる場合は、市販薬の使用を中止して相談します。シーの血液や内臓の異常は、自分では気づかないことがあります。ディーの販売者は経過を聞き取り、状況に応じて速やかに受診を勧めます。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "副作用の経過を聞き取り、次の薬の選択に役立つ情報を伝え、状況に応じて速やかな受診を勧める。",
+      "say": "副作用の相談では、いつ、どの薬を使い、どのように症状が変わったかを聞き取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -228,16 +228,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,28 @@
     {
       "claim": "ａ 眠気から生活に支障を来す重大なものまで、いずれの副作用も避けることが望ましい。\nｂ 一般用医薬品では、漫然と使い続けるより重大な副作用の回避を優先する。\nｃ 自覚症状がはっきりせず、容易に気づかない副作用もある。\nｄ 副作用の経過を聞き取り、次の薬の選択に役立つ情報を伝え、状況に応じて速やかな受診を勧める。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "副作用が疑われるとき",
+      "rows": [
+        [
+          "現れ方",
+          "眠気や、自分では分からない異常など"
+        ],
+        [
+          "重大な副作用の疑い",
+          "市販薬は使用を中止して相談"
+        ],
+        [
+          "登録販売者",
+          "経過を確認し、必要に応じ受診を案内"
+        ]
+      ],
+      "caption": "副作用が疑われるとき"
     }
   ]
 }

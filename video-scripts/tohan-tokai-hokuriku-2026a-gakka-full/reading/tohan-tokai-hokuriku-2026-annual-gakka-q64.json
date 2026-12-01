@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なくという記述です。",
+      "say": "正解は4番。リンパ液が組織液に由来し、リンパ球を含む、という説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "リンパ液は組織液に由来し、血漿よりタンパク質が少なくリンパ球を含む。1番心臓では上部の心房に血液が集まり、下部の心室から拍出される。2番動脈は比較的高い圧力を受けるため、静脈より壁が厚い。",
+      "say": "血液の液体成分である血漿の一部が、毛細血管から出て組織液になります。その一部がリンパ管に入ったものがリンパ液です。血漿よりタンパク質が少なく、免疫に関わるリンパ球を含みます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -124,10 +124,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "心臓の上が心房、下が心室です。心房で血液を受け、心室が血液を送り出します。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "動脈は高い圧力を受けるため、静脈より血管の壁が厚くできています。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "リンパ管が最後につながるのは動脈ではなく、鎖骨の下にある静脈です。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番リンパ管は最終的に鎖骨の下にある静脈につながる。",
+      "say": "組織にしみ出た液の一部はリンパ管に入り、最後は静脈に戻ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -140,31 +170,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する",
-      "error_span": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "心臓の内部は上部左右の心室、下部左右の心房の４つの空洞に分かれている。心室で血液を集めて心房に送り、心房から血液を拍出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い",
-      "error_span": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "動脈にかかる圧力は比較的低いため、血管壁は静脈よりも薄い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる",
-      "error_span": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "リンパ管は互いに合流して次第に太くなり、最終的に鎖骨の下にある動脈につながる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なく、リンパ球を含む",
+      "judgement_span": "リンパ液は、血漿の一部が毛細血管から組織の中へ滲み出て組織液となったもので、血漿とほとんど同じ成分からなるが、タンパク質が少なく、リンパ球を含む。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -191,6 +221,28 @@
     {
       "claim": "リンパ液は組織液に由来し、血漿よりタンパク質が少なくリンパ球を含む。 （1）心臓では上部の心房に血液が集まり、下部の心室から拍出される。 （2）動脈は比較的高い圧力を受けるため、静脈より壁が厚い。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "組織液とリンパ液の流れ",
+      "rows": [
+        [
+          "毛細血管から外へ",
+          "血漿の一部が組織液に"
+        ],
+        [
+          "リンパ管に入る",
+          "リンパ液と呼ぶ"
+        ],
+        [
+          "合流先",
+          "鎖骨の下の静脈"
+        ]
+      ],
+      "caption": "組織液とリンパ液の流れ"
     }
   ]
 }

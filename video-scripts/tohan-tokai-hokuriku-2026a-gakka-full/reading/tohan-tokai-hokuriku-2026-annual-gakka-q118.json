@@ -159,7 +159,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、ディーです。",
+      "say": "正解は4番。エーのサリチル酸ナトリウムと、ディーのアスピリンです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エー。サリチル酸ナトリウムはサリチル酸系成分で、添付文書では15歳未満の服用を禁止する。ビー。アミノ安息香酸エチルにはメトヘモグロビン血症に関する小児への注意がある。シー。ロペラミドの年齢制限は腸管への作用などを考慮したもので、ライ症候群によるものではない。",
+      "say": "エーとディーのサリチル酸系の成分は、子どもに起きる重い病気のライ症候群との関係が指摘されています。このため15歳未満には使いません。ビーのアミノ安息香酸エチルと、シーのロペラミドにも年齢に関する注意がありますが、ここで問われた理由とは異なります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -181,7 +181,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "アスピリンは小児でのライ症候群との関連が指摘され、一般用では15歳未満の服用を禁止する。",
+      "say": "子どもに使えない成分を調べるときは、年齢の範囲とその理由を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,24 +192,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｃ",
-      "error_span": "ｃ",
+      "judgement_span": "ａ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ",
-      "error_span": "ｂ",
+      "judgement_span": "ｂ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -248,6 +248,28 @@
     {
       "claim": "ａ サリチル酸ナトリウムはサリチル酸系成分で、添付文書では15歳未満の服用を禁止する。\nｂ アミノ安息香酸エチルにはメトヘモグロビン血症に関する小児への注意がある。\nｃ ロペラミドの年齢制限は腸管への作用などを考慮したもので、ライ症候群によるものではない。\nｄ アスピリンは小児でのライ症候群との関連が指摘され、一般用では15歳未満の服用を禁止する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "ライ症候群との関係から使用を避ける成分",
+      "rows": [
+        [
+          "成分1",
+          "サリチル酸ナトリウム"
+        ],
+        [
+          "成分2",
+          "アスピリン"
+        ],
+        [
+          "使用しない人",
+          "15歳未満の小児"
+        ]
+      ],
+      "caption": "ライ症候群との関係から使用を避ける成分"
     }
   ]
 }

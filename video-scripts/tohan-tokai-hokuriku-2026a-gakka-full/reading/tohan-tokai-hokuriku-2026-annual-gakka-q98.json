@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。厚生労働大臣が医薬品、医療機器等の名称、製造方法、効能、効果又は性能に関する虚偽・誇大な広告を行った者に対してという記述です。",
+      "say": "正解は2番。虚偽や誇大な広告を行った者に課徴金の納付を命じられる、という説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "虚偽・誇大な広告に対し厚生労働大臣が課徴金納付を命じる制度がある。1番販売を促す店頭のピーオーピー広告も医薬品の広告規制の対象に含まれる。3番依頼主だけでなく、虚偽・誇大な広告を行った者全般が規制の対象となる。",
+      "say": "薬などの名称、効能や効果について、事実と異なる内容や大げさな内容の広告には規制があります。違反した場合には、厚生労働大臣が課徴金という金銭の納付を命じる制度があります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -126,10 +126,40 @@
       "choice_label": "2"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "店頭で商品を宣伝するポップ広告も、条件を満たせば規制の対象です。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "広告の規制は、依頼した人だけに限られません。"
+    },
+    {
+      "id": "rev22-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "誘引の意図、特定の商品名の表示、一般の人が知り得る状態の3つをすべて満たすと広告に当たります。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "4番広告への該当性は、誘引の意図、商品名の特定、一般人の認知可能性のすべてを満たすことで判断される。",
+      "say": "医薬品の広告は、店頭の販促表示も含め、事実に基づいた内容にする必要があります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,15 +172,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "医薬品医療機器等法の規制の対象となる一般用医薬品の販売広告としては、販売促進のために用いられるチラシやダイレクトメールは含まれるが、ＰＯＰ広告は含まれない",
-      "error_span": "医薬品医療機器等法の規制の対象となる一般用医薬品の販売広告としては、販売促進のために用いられるチラシやダイレクトメールは含まれるが、ＰＯＰ広告は含まれない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "医薬品医療機器等法の規制の対象となる一般用医薬品の販売広告としては、販売促進のために用いられるチラシやダイレクトメールは含まれるが、ＰＯＰ広告は含まれない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "厚生労働大臣が医薬品、医療機器等の名称、製造方法、効能、効果又は性能に関する虚偽・誇大な広告を行った者に対して、課徴金を納付させる命令を行う課徴金制度がある",
+      "judgement_span": "厚生労働大臣が医薬品、医療機器等の名称、製造方法、効能、効果又は性能に関する虚偽・誇大な広告を行った者に対して、課徴金を納付させる命令を行う課徴金制度がある。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -158,18 +188,18 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "医薬品医療機器等法の広告規制の対象は、広告等の依頼主に限られる",
-      "error_span": "医薬品医療機器等法の広告規制の対象は、広告等の依頼主に限られる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "医薬品医療機器等法の広告規制の対象は、広告等の依頼主に限られる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "医薬品の広告に該当するか否かについては、顧客を誘引する意図が明確であること、特定の医薬品の商品名が明らかにされていること、一般人が認知できる状態であることのいずれかの要件に１つでも当てはまる場合には、広告に該当するものと判断される",
-      "error_span": "医薬品の広告に該当するか否かについては、顧客を誘引する意図が明確であること、特定の医薬品の商品名が明らかにされていること、一般人が認知できる状態であることのいずれかの要件に１つでも当てはまる場合には、広告に該当するものと判断される",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "医薬品の広告に該当するか否かについては、顧客を誘引する意図が明確であること、特定の医薬品の商品名が明らかにされていること、一般人が認知できる状態であることのいずれかの要件に１つでも当てはまる場合には、広告に該当するものと判断される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-4"
     }
   ],
   "symbols": [
@@ -198,6 +228,28 @@
     {
       "claim": "虚偽・誇大な広告に対し厚生労働大臣が課徴金納付を命じる制度がある。 （1）販売を促す店頭のPOP広告も医薬品の広告規制の対象に含まれる。 （3）依頼主だけでなく、虚偽・誇大な広告を行った者全般が規制の対象となる。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "医薬品広告の規制",
+      "rows": [
+        [
+          "対象の例",
+          "チラシ、ダイレクトメール、店頭POP"
+        ],
+        [
+          "虚偽・誇大な広告",
+          "課徴金の対象になる場合がある"
+        ],
+        [
+          "広告に当たるか",
+          "誘引・商品名・一般人が知り得る状態の全てを確認"
+        ]
+      ],
+      "caption": "医薬品広告の規制"
     }
   ]
 }

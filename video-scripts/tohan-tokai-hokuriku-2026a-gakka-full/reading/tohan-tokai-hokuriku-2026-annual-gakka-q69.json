@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。汗腺には、腋窩などの毛根部に分布するエクリン腺と、手のひらなど毛根がないところも含め全身に分布するアポクリン腺の2種類があるです。",
+      "say": "正解は4番。エクリン腺とアポクリン腺がある場所を入れ替えた説明が、公式の正解です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エクリン腺は手のひらも含む全身、アポクリン腺は腋窩など一部の毛根周辺に分布する。1番外皮系には皮膚のほか、汗腺や皮脂腺、爪、毛なども含まれる。2番角質細胞とセラミドを主成分とする細胞間脂質が皮膚のバリア機能を担う。",
+      "say": "エクリン腺は全身に分布し、毛がない手のひらにもあります。アポクリン腺は、脇の下などの毛の根元付近にあります。選択肢では、この分布が逆です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -126,10 +126,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "外皮系は、皮膚と皮膚の腺、爪や毛などをまとめた呼び名です。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "角質層では、ケラチンを含む細胞と、セラミドなどの脂質が、皮膚のバリアに役立ちます。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "真皮のコラーゲンやエラスチンなどの線維は、皮膚の強さや弾力を支えます。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番真皮にはコラーゲンなどの線維性タンパク質があり、皮膚の強さや弾力を保つ。",
+      "say": "手のひらにもあるのがエクリン腺、脇の下などで毛の根元にあるのがアポクリン腺です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,32 +172,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "身体を覆う皮膚と、汗腺、皮脂腺、乳腺等の皮膚腺、爪や毛等の角質を総称して外皮系という",
-      "error_span": "身体を覆う皮膚と、汗腺、皮脂腺、乳腺等の皮膚腺、爪や毛等の角質を総称して外皮系という",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "身体を覆う皮膚と、汗腺、皮脂腺、乳腺等の皮膚腺、爪や毛等の角質を総称して外皮系という。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "角質層は、細胞膜が丈夫な線維性のタンパク質（ケラチン）でできた板状の角質細胞と、セラミド（リン脂質の一種）を主成分とする細胞間脂質で構成されており、皮膚のバリア機能を担っている",
-      "error_span": "角質層は、細胞膜が丈夫な線維性のタンパク質（ケラチン）でできた板状の角質細胞と、セラミド（リン脂質の一種）を主成分とする細胞間脂質で構成されており、皮膚のバリア機能を担っている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "角質層は、細胞膜が丈夫な線維性のタンパク質（ケラチン）でできた板状の角質細胞と、セラミド（リン脂質の一種）を主成分とする細胞間脂質で構成されており、皮膚のバリア機能を担っている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "真皮は、線維芽細胞とその細胞で産生された線維性のタンパク質（コラーゲン、フィブリリン、エラスチン等）からなる結合組織の層で、皮膚の弾力と強さを与えている",
-      "error_span": "真皮は、線維芽細胞とその細胞で産生された線維性のタンパク質（コラーゲン、フィブリリン、エラスチン等）からなる結合組織の層で、皮膚の弾力と強さを与えている",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "真皮は、線維芽細胞とその細胞で産生された線維性のタンパク質（コラーゲン、フィブリリン、エラスチン等）からなる結合組織の層で、皮膚の弾力と強さを与えている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "汗腺には、腋窩などの毛根部に分布するエクリン腺と、手のひらなど毛根がないところも含め全身に分布するアポクリン腺の２種類がある",
-      "error_span": null,
+      "judgement_span": "腋窩などの毛根部に分布するエクリン腺と、手のひらなど毛根がないところも含め全身に分布するアポクリン腺",
+      "error_span": "腋窩などの毛根部に分布するエクリン腺と、手のひらなど毛根がないところも含め全身に分布するアポクリン腺",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -193,6 +223,24 @@
     {
       "claim": "エクリン腺は手のひらも含む全身、アポクリン腺は腋窩など一部の毛根周辺に分布する。 （1）外皮系には皮膚のほか、汗腺や皮脂腺、爪、毛なども含まれる。 （2）角質細胞とセラミドを主成分とする細胞間脂質が皮膚のバリア機能を担う。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "2種類の汗腺の分布",
+      "rows": [
+        [
+          "エクリン腺",
+          "全身。手のひらにもある"
+        ],
+        [
+          "アポクリン腺",
+          "脇の下などの毛の根元付近"
+        ]
+      ],
+      "caption": "2種類の汗腺の分布"
     }
   ]
 }

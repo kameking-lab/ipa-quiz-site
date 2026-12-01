@@ -173,7 +173,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは正しい、ビーは誤り、シーは誤り、ディーは正しいです。",
+      "say": "正解は2番。エーの相手の連絡先の確認と、ディーの貯蔵設備に立ち入る人の特定が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。所在地や連絡先などが確認できない業者とは医薬品を取り引きしない。ビー。常時取引先から購入する場合でも取引年月日は記録する。シー。許可を受けた自社の異なる店舗間であっても医薬品の移転は記録する。",
+      "say": "エーのように、取引相手の所在地や連絡先が確認できなければ、薬の受渡しを行いません。ビーのいつも取引する相手からの購入でも、日付の記録は必要です。シーは同じ販売業者の店舗間でも、移転を記録します。ディーの貯蔵設備を置く区域は、立ち入れる人を決めておきます。",
       "transform_codes": [
         "label",
         "format"
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "医薬品の貯蔵設備の区域に入れる者はあらかじめ特定する。",
+      "say": "薬を入手した日と、別の店へ移した記録を残し、保管する場所に立ち入れる人を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,8 +205,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -221,24 +221,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -279,6 +279,32 @@
     {
       "claim": "ａ 所在地や連絡先などが確認できない業者とは医薬品を取り引きしない。\nｂ 常時取引先から購入する場合でも取引年月日は記録する。\nｃ 許可を受けた自社の異なる店舗間であっても医薬品の移転は記録する。\nｄ 医薬品の貯蔵設備の区域に入れる者はあらかじめ特定する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の取引・保管の管理",
+      "rows": [
+        [
+          "取引前",
+          "相手の住所や連絡先を確認"
+        ],
+        [
+          "取引日",
+          "常時取引する相手でも記録"
+        ],
+        [
+          "店舗間の移転",
+          "同一事業者でも記録"
+        ],
+        [
+          "貯蔵設備の区域",
+          "立ち入れる人を特定"
+        ]
+      ],
+      "caption": "医薬品の取引・保管の管理"
     }
   ]
 }

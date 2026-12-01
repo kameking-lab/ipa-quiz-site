@@ -157,7 +157,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビー、シーです。",
+      "say": "正解は2番。ビーの胃腸の動きの調整と、シーの有害な物質を吸着する説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー。ロペラミドは食べ過ぎや寝冷えなどの下痢を対象とし、食あたりや水あたりには用いない。ビー。トリメブチンは消化管平滑筋に直接作用し、過剰な運動を抑え、低下した運動を促す。シー。炭酸カルシウムは腸内で生じる有害な物質の吸着を目的に配合される場合がある。",
+      "say": "エーのロペラミドは、食あたりや水あたりの下痢には使いません。寝冷えによる下痢は対象です。ビーのトリメブチンは胃腸の筋肉に直接働き、動きを調整します。シーの炭酸カルシウムは腸の中の有害な物質を表面に付着させます。ディーの木クレオソートは腸の動きを調整し、水分などの分泌を抑えます。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "木クレオソートは過剰な腸管運動を整え、水分・電解質の分泌を抑える。",
+      "say": "下痢の薬には腸の動きや水分に働く成分があり、下痢の原因によって使える薬が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -205,16 +205,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｄ",
-      "error_span": "ｄ",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ",
-      "error_span": "ａ",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -245,6 +245,32 @@
     {
       "claim": "ａ ロペラミドは食べ過ぎや寝冷えなどの下痢を対象とし、食あたりや水あたりには用いない。\nｂ トリメブチンは消化管平滑筋に直接作用し、過剰な運動を抑え、低下した運動を促す。\nｃ 炭酸カルシウムは腸内で生じる有害な物質の吸着を目的に配合される場合がある。\nｄ 木クレオソートは過剰な腸管運動を整え、水分・電解質の分泌を抑える。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "腸の薬の働き",
+      "rows": [
+        [
+          "ロペラミド",
+          "食あたりや水あたりには使わない"
+        ],
+        [
+          "トリメブチン",
+          "胃腸の動きを調整"
+        ],
+        [
+          "炭酸カルシウム",
+          "腸の中で有害な物質を吸着"
+        ],
+        [
+          "木クレオソート",
+          "水分や電解質の分泌を抑える"
+        ]
+      ],
+      "caption": "腸の薬の働き"
     }
   ]
 }

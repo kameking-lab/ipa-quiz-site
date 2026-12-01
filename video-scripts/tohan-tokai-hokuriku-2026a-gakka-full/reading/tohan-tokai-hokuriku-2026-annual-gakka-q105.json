@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは誤り、ビーは誤り、シーは正しい、ディーは正しいです。",
+      "say": "正解は1番。シーの感染症情報の報告と、ディーの生物由来製品の定期報告が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー。販売業者には情報収集への協力が求められるが、その協力を都道府県知事に報告する義務はない。ビー。一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。シー。医薬品との関連が否定できない感染症の症例や研究情報は国への報告対象となる。",
+      "say": "エーの販売業者は企業の情報収集に協力しますが、協力したことを知事へ報告する義務はありません。ビーの市販薬も承認後の調査を求められる場合があります。シーの製造販売業者は、製品との関係が疑われる感染症の情報などを国に報告します。ディーでは生物由来製品の安全性を評価し、定期的に国へ報告します。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "生物由来製品では原料等に関する知見も踏まえて安全性を評価し、定期報告を行う。",
+      "say": "販売する人の情報提供への協力と、製造販売業者が国へ行う報告を分けて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,32 +212,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ誤　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ正",
-      "error_span": "ａ正",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ｂ正",
-      "error_span": "ｂ正",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -278,6 +278,32 @@
     {
       "claim": "ａ 販売業者には情報収集への協力が求められるが、その協力を都道府県知事に報告する義務はない。\nｂ 一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。\nｃ 医薬品との関連が否定できない感染症の症例や研究情報は国への報告対象となる。\nｄ 生物由来製品では原料等に関する知見も踏まえて安全性を評価し、定期報告を行う。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "販売後の安全性を確かめる仕組み",
+      "rows": [
+        [
+          "販売業者",
+          "製造販売業者の情報収集に協力"
+        ],
+        [
+          "承認後の調査",
+          "一般用医薬品も対象になる"
+        ],
+        [
+          "感染症が疑われる場合",
+          "製造販売業者が必要な情報を国へ報告"
+        ],
+        [
+          "生物由来製品",
+          "安全性を定期的に報告"
+        ]
+      ],
+      "caption": "販売後の安全性を確かめる仕組み"
     }
   ]
 }

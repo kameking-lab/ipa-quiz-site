@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エーは正しい、ビーは正しい、シーは正しい、ディーは正しいです。",
+      "say": "正解は5番。薬の代謝と排泄、肝臓や腎臓の働きについて、4つとも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エー。代謝によって活性化、不活性化、または排泄されやすい水溶性物質への変換が起こる。ビー。肝機能が低下すると代謝が遅れ、作用や副作用が強く現れ得る。シー。腎機能が低下すると尿への排泄が遅れ、作用が強まったり長引いたりすることがある。",
+      "say": "エーの代謝は薬の成分が体内で別の形に変わることで、効き方が変わったり排出されやすくなったりします。ビーの肝機能低下は薬の代謝を、シーの腎機能低下は尿への排出を遅らせることがあります。ディーの血液中でタンパク質と結びついた成分は、腎臓でこし出されにくく、体内に長く残ることがあります。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "血漿タンパク質と結合した成分は腎臓で濾過されにくく、作用の持続に関係する。",
+      "say": "肝臓は薬の成分を変える働き、腎臓は尿に出す働きが主です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ｄ誤",
-      "error_span": "ｄ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ正　ｄ誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ｃ誤",
-      "error_span": "ｃ誤",
+      "judgement_span": "ａ正　ｂ正　ｃ誤　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ｂ誤",
-      "error_span": "ｂ誤",
+      "judgement_span": "ａ正　ｂ誤　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ａ誤",
-      "error_span": "ａ誤",
+      "judgement_span": "ａ誤　ｂ正　ｃ正　ｄ正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -278,6 +278,32 @@
     {
       "claim": "ａ 代謝によって活性化、不活性化、または排泄されやすい水溶性物質への変換が起こる。\nｂ 肝機能が低下すると代謝が遅れ、作用や副作用が強く現れ得る。\nｃ 腎機能が低下すると尿への排泄が遅れ、作用が強まったり長引いたりすることがある。\nｄ 血漿タンパク質と結合した成分は腎臓で濾過されにくく、作用の持続に関係する。",
       "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬の代謝と排泄",
+      "rows": [
+        [
+          "代謝",
+          "成分が別の形に変化する"
+        ],
+        [
+          "肝機能の低下",
+          "代謝が遅れる場合がある"
+        ],
+        [
+          "腎機能の低下",
+          "尿への排泄が遅れる場合がある"
+        ],
+        [
+          "血漿タンパク質と結合",
+          "腎臓でこし出されにくい"
+        ]
+      ],
+      "caption": "薬の代謝と排泄"
     }
   ]
 }
