@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。メモリセル構成が単純なので、ビット当たりの単価が安くなるという選択肢です。",
+      "say": "正解はウ。ディーラムは記憶の回路が単純で、同じ量を記録する費用を抑えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ディー アールエー エム、Dynamic アールエー エム、のメモリセルは、エスアールエー エム、Static アールエー エム、と比較して構成が単純であり、一般的に1つのトランジスタと1つのキャパシタで構成されます。このため、集積度が高く、ビットあたりの製造コストが安いため、大容量のメモリに適しています。",
+      "say": "ウは、1ビットを記録する小さな回路に着目しました。ディーラムは、電気をためる小さな部品を使って、単純な構造で記録します。狭い場所にたくさん並べやすいので、一ビット分の費用を抑えやすくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "セルが単純だと集積度を上げやすく、ビット単価を下げられます。",
+      "say": "ディーラムは回路が単純で大容量に向きますが、電気が逃げるため記録を定期的に補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "メモリセル構成が単純なので、ビット当たりの単価が安くなる。",
+      "judgement_span": "メモリセル構成が単純",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -201,6 +201,24 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "DRAMとSRAM",
+      "rows": [
+        [
+          "DRAM",
+          "回路が単純・記録の定期補充が必要"
+        ],
+        [
+          "SRAM",
+          "セルが比較的複雑・キャッシュなどに利用"
+        ]
+      ],
+      "caption": "記憶の回路と使い道"
     }
   ]
 }

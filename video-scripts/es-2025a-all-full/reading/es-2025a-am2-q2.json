@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。投機実行です。",
+      "say": "正解はウ。分岐する先を予想して、先に命令を動かす投機実行です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "投機実行、Speculative Execution、は、分岐命令の結果が確定する前に、予測された分岐先の命令を事前に実行する技法です。これにより、分岐によるパイプラインの停止時間を削減し、プロセッサの性能を向上させます。",
+      "say": "ウの投機実行は、次にどちらの道へ進むか決まる前に、その先の処理を始める方法です。予想が当たれば待ち時間を減らせます。外れた場合は、その予想で先に進めた結果を捨てます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "分岐結果を待たずに、予測した先の命令を実行する方式があります。",
+      "say": "投機実行は、条件の結果が確定する前に、予想した先で処理を始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,6 +185,28 @@
       "literal": ")",
       "meaning": "括りまたは引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "timeline",
+      "title": "投機実行の流れ",
+      "rows": [
+        [
+          "予測",
+          "進みそうな分岐を選ぶ"
+        ],
+        [
+          "先行実行",
+          "選んだ命令を処理"
+        ],
+        [
+          "結果の確定",
+          "予測と合うか確認"
+        ]
+      ],
+      "caption": "分岐の結果が出る前に着手"
     }
   ]
 }

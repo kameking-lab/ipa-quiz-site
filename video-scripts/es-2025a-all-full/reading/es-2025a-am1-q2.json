@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実際に間違いであるデータに対し、誤って正しいと予測したデータの割合という選択肢です。",
+      "say": "正解はイ。実際は間違いのデータを集め、その中で正しいと予測された割合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "偽陽性率は、実際には陰性のデータのうち、誤って陽性と判定したデータの割合です。この問では陰性が間違いのデータ、陽性が正しいとの予測に当たります。",
+      "say": "イは、実際は間違いなのに正しいと判定したものを数えます。ここでは正しいことを陽性、間違いを陰性と呼びます。偽陽性率では、実際に陰性だった全体の中で、誤って陽性と呼んだ割合を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "正しいと予測したものを分母に取ると、実際に陰性だったもの全体に対する割合とは変わります。",
+      "say": "アは、間違いと予測したものが分母です。偽陽性率では、予測より、実際は間違いだったものを集めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "実際に陰性だったもののうち正しく陰性と予測した割合なので、真陰性率です。",
+      "say": "ウは、本当は間違いの中で、正しく間違いと判断した割合です。これは真陰性率です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "全データを分母に取る割合は、実際に陰性だったデータだけを分母に取る偽陽性率と異なります。",
+      "say": "エは、すべてを分母にして予測の誤りを数えます。偽陽性率では、実際に陰性のものだけを分母にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "偽陽性率は、実際に陰性だったものだけを分母に取ります。",
+      "say": "偽陽性率は、本当に陰性だったもののうち、誤って陽性とした割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,15 +176,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "“間違い”と予測したデータのうち、実際は“正しい”データの割合",
-      "error_span": "“間違い”と予測したデータのうち、実際は“正しい”データの割合",
+      "judgement_span": "“間違い”と予測したデータのうち",
+      "error_span": "“間違い”と予測したデータのうち",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "実際に“間違い”であるデータに対し、誤って“正しい”と予測したデータの割合",
+      "judgement_span": "実際に“間違い”であるデータ",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -192,16 +192,16 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合",
-      "error_span": "実際に“間違い”であるデータに対し、正しく“間違い”と予測したデータの割合",
+      "judgement_span": "正しく“間違い”と予測",
+      "error_span": "正しく“間違い”と予測",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "全データのうち、実際に正しく予測できなかったデータの割合",
-      "error_span": "全データのうち、実際に正しく予測できなかったデータの割合",
+      "judgement_span": "全データのうち",
+      "error_span": "全データのうち",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -226,6 +226,29 @@
       "literal": "“",
       "meaning": "原文の区切りまたは記号",
       "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "偽陽性率の分母と分子",
+      "rows": [
+        [
+          "分母",
+          "実際に陰性だった全件数"
+        ],
+        [
+          "分子",
+          "その中で誤って陽性と予測した件数"
+        ]
+      ],
+      "caption": "分母は予測でなく実際の分類"
     }
   ]
 }

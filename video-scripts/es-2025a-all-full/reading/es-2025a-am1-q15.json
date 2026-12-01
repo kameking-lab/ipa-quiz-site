@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ディー ケー アイエムです。",
+      "say": "正解はア。送信側が付けた署名を受信側で検証する、ディーキムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ディーケーアイエムでは、送信側がメッセージにドメインの署名を付け、受信側がディーエヌエスで公開されている鍵で検証します。署名対象の範囲の変更を検知できます。",
+      "say": "アのディーキムは、メールの送信元ドメインに関わる署名です。受信するサーバは、ドメインが公開した確認用の鍵を使います。メールのうち署名された内容が途中で変わっていないか調べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オー ピー25ビー、Outbound Port 25 Blocking、は、アイエスピーが動的アイピーアドレスの利用者から外部への25番ポート宛の通信を遮断する対策です。迷惑メールの直接送信を防ぐためのもので、デジタル署名の付与や検証は行いません。",
+      "say": "イは、利用者の回線から外へ直接メールを送る通信を制限して、迷惑メールを減らす対策です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エススラッシュエムアイエムイーは、利用者のメールクライアントが送信者個人の証明書を使い、メール本文の署名や暗号化を行う方式です。署名するのは送信者個人であり、送信側メールサーバがヘッダーに署名を付けてドメイン単位で検証する仕組みではありません。",
+      "say": "ウのエス・マイムは、利用者のメールソフトなどで、メールに署名したり暗号化したりする仕組みです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エスピー エフ、Sender Policy Framework、では、送信ドメインがディー エヌエスのティー エックスティーレコードで送信を許可するサーバのアイピーアドレスを公開します。受信側は接続元アイピーアドレスがそこに含まれるかを照合するだけなので、デジタル署名は使わず、本文の改ざんも検知できません。",
+      "say": "エのエスピーエフは、送信に使ったサーバが、ドメインから許可されているかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "送信ドメインの署名を、公開されている鍵で検証する仕組みがあります。",
+      "say": "メールを受け取る側がドメインの署名を検証するのが、ディーキムの目印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "OP25B",
       "error_span": "OP25B",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "S/MIME",
       "error_span": "S/MIME",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "SPF",
       "error_span": "SPF",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -278,6 +278,37 @@
     {
       "claim": "電子メールにドメインの署名を付け、公開鍵で検証する仕様",
       "source": "https://www.rfc-editor.org/rfc/rfc6376"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "メールの送信と受信を守る仕組み",
+      "rows": [
+        [
+          "DKIM",
+          "ドメインの署名を検証"
+        ],
+        [
+          "OP25B",
+          "外部への直接送信を制限"
+        ],
+        [
+          "S/MIME",
+          "メールを署名・暗号化"
+        ],
+        [
+          "SPF",
+          "送信サーバの許可を確認"
+        ]
+      ],
+      "caption": "署名と送信元の確認方法を区別"
     }
   ]
 }

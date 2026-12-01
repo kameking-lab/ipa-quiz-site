@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。オブジェクト図です。",
+      "say": "正解はイ。具体的な対象どうしのつながりを表すオブジェクト図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ユー エムエルのオブジェクト図は、システムのある特定の時点における具体的なオブジェクト、インスタンス、とその間のリンク、関係、を表現する構造ダイアグラムです。クラス図がクラス間の汎用的な関係を示すのに対し、オブジェクト図は、実際に存在するオブジェクトとその値、そしてそれらがどのように関連しているかのスナップショットを提供します。したがって、インスタンス間の関係を表現する、という記述に最も合致するのはオブジェクト図です。",
+      "say": "イのオブジェクト図は、実際にある対象と、そのつながりを示します。例えば注文の型だけを表す代わりに、ある注文が具体的にどの顧客のものかを、ある時点で示せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アクティビティ図は、処理の開始から終了までのアクションの流れ、分岐、合流、並行処理を表す振る舞い図です。業務やアルゴリズムの手順を表すもので、ある時点のインスタンス同士のリンクを表現するものではありません。",
+      "say": "アは、処理の順番や分かれ道など、仕事の流れを描く図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "コンポーネント図は、ソフトウェアを構成する部品、コンポーネント、と、そのインタフェースや依存関係を表す構造図です。表すのはシステムの物理的、論理的な構成単位の関係で、個々のインスタンス間の関係ではありません。",
+      "say": "ウは、ソフトウェアを構成する部品の依存関係などを描きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ユースケース図は、アクター、利用者や外部システム、とシステムが提供するユースケース、機能、の関係を表し、システムの境界と外部から見た要求を示します。オブジェクトのインスタンス間の関係は表現しません。",
+      "say": "エは、利用する人と、システムに何をしてもらうかの関係を扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "インスタンスの関係は、ある時点に存在する具体的なオブジェクト同士のつながりです。",
+      "say": "オブジェクト図の目印は、ある時点の具体的な対象と、その間のつながりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "アクティビティ図",
       "error_span": "アクティビティ図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンポーネント図",
       "error_span": "コンポーネント図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "ユースケース図",
       "error_span": "ユースケース図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -235,6 +235,37 @@
       "literal": "・",
       "meaning": "原文の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "term_list",
+      "title": "UMLの図と表す内容",
+      "rows": [
+        [
+          "オブジェクト図",
+          "具体的な対象と関係"
+        ],
+        [
+          "アクティビティ図",
+          "処理の流れ"
+        ],
+        [
+          "コンポーネント図",
+          "部品どうしの関係"
+        ],
+        [
+          "ユースケース図",
+          "利用者とシステムの使い方"
+        ]
+      ],
+      "caption": "図に何を描くかで区別"
     }
   ]
 }

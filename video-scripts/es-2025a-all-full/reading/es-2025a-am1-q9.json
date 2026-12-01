@@ -113,7 +113,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ビューの列名は、基の表の列名と異なる名称で定義することができるという選択肢です。",
+      "say": "正解はア。ビューでは、元の表の列と異なる名前を使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ビューを定義するときは、表示に使う列に名前を付けられます。元の表の列に付いた名前はそのままでも、ビューでは問いに合わせた別名で参照できます。",
+      "say": "アは、元の表とは別の列名を表示する話です。ビューは、表から必要なデータを読み出す方法に名前を付け、表のように扱う仕組みです。例えば元の列がプライスでも、見せるときは価格という名前にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ビューの列に、元の表と異なる名前を付けることができます。",
+      "say": "ビューは元のデータから必要な形の表を作る定義なので、見せる列に別名を付けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "ビューの列名は、基の表の列名と異なる名称で定義することができる。",
+      "judgement_span": "基の表の列名と異なる名称",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
@@ -173,6 +173,24 @@
       "error_span": "和両立な二つの表に対し、和集合演算を用いてビューを定義することはできない。",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "元の表とビューの列名",
+      "rows": [
+        [
+          "基の表の列",
+          "price"
+        ],
+        [
+          "ビューで表示する名前",
+          "価格"
+        ]
+      ],
+      "caption": "ビュー側で分かりやすい別名を指定"
     }
   ]
 }
