@@ -171,7 +171,7 @@
       "id": "12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。六百七十六点一八四メートルです。",
+      "say": "正解は4番。補正後は六百七十六点一八四メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同じ器械と反射鏡を使うので、三つの距離に同じ補正量を足します。エーからビーの距離とビーからシーの距離を足すと、エーからシーの距離になります。補正前の二区間の合計は九百六十六点七〇四メートルです。直接測った九百六十六点七四四メートルとの差、〇点〇四〇メートルが補正量です。これを六百七十六点一四四メートルに足します。",
+      "say": "4番の六百七十六点一八四メートルが、補正後のビーシーです。条件は、エービーが二百九十点五六ゼロ、エーシーが九百六十六点七四四、ビーシーが六百七十六点一四四メートルです。同じ機械と反射鏡を使ったので、どの測定にも同じ補正を足します。短い二つの区間を足すと補正が二回、長い区間には一回入ります。だから、長い区間の測定値と短い二区間の合計の差、ゼロ点ゼロ四メートルが、補正一回分です。それをビーシーの測定値に足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -193,7 +193,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ測定系の補正量は、二区間の和と直接測った区間との差から求められます。",
+      "say": "同じ補正が二回入る二区間と、一回入る通しの区間を比べると、補正一回分が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "676.104 m",
-      "error_span": "676.104 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "676.154 m",
-      "error_span": "676.154 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "676.164 m",
-      "error_span": "676.164 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "676.224 m",
-      "error_span": "676.224 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     }
@@ -315,5 +315,36 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3区間の測定値から補正量を求める",
+      "rows": [
+        [
+          "2区間の合計",
+          "290.560 ＋ 676.144 ＝ 966.704 m"
+        ],
+        [
+          "補正量",
+          "966.744 − 966.704 ＝ 0.040 m"
+        ],
+        [
+          "補正後のBC",
+          "676.144 ＋ 0.040 ＝ 676.184 m"
+        ]
+      ],
+      "caption": "長い区間と短い2区間を比べる",
+      "progressive": true,
+      "after_segment": "13",
+      "pinned_numbers": [
+        "AB 290.560 m",
+        "AC 966.744 m",
+        "BC 676.144 m"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/survey-assistant/cc83ff206200-2026-question-p09.png"
   ]
 }

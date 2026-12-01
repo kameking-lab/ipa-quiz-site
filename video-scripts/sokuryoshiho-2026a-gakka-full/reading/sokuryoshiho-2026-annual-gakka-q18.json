@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。空中三角測量におけるパスポイントとは、隣接コースの数値写真間を連結する点のことをいうです。",
+      "say": "正解は5番。パスポイントを、隣の撮影コース同士を結ぶ点とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "明らかに間違っているのは五。空中三角測量では、同一コース内で隣り合う写真を結ぶ点をパスポイント、隣接するコースの写真どうしを結ぶ点をタイポイントといいます。一から四はユーエーブイ写真測量の準則に沿った記述です。",
+      "say": "5番は、隣の撮影コース同士を結ぶ点をパスポイントとする説明でした。撮影コースは、写真を順に撮る飛行の経路です。同じコースで前後の写真をつなぐ点をパスポイントと呼びます。横に並ぶ別のコースをつなぐのがタイポイントです。1番は、規定された性能を満たせば市販カメラを使える、という記述でした。2番は、決めた焦点距離を最後まで固定する、という記述でした。写り方の条件をそろえます。3番は、明るさや風などに合わせて計画を見直せる、という記述でした。4番は、写真で見分けやすい構造物を標定点や対空標識として扱える、という記述でした。写真を現地の座標に合わせる目印になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "同じ飛行コースの写真はパスポイント、コース間の写真はタイポイントで結びます。",
+      "say": "写真をつなぐ点は、同じコースの前後を結ぶか、別のコースの間を結ぶかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "UAV写真測量に使用するデジタルカメラは，当該測量に適用する作業規程に規定されている性能及び機能を有していれば，市販されているデジタルカメラを使用してもよい。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "レンズの特性や地形などの状況によって決定したデジタルカメラの焦点距離は，撮影終了まで固定するものとする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "撮影計画は，撮影時の明るさや風速，風向，地形，地物の経年変化などの現場状況により，見直すことも可能である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10"
     },
     {
@@ -194,14 +194,14 @@
       "verdict": "incorrect",
       "judgement_span": "数値写真上で周辺地物との色調差が明瞭な構造物が測定できる場合は，その構造物を標定点及び対空標識として扱うことができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "空中三角測量におけるパスポイントとは，隣接コースの数値写真間を連結する点のことをいう。",
-      "error_span": "空中三角測量におけるパスポイントとは，隣接コースの数値写真間を連結する点のことをいう。",
+      "judgement_span": "隣接コースの数値写真間を連結する点",
+      "error_span": "隣接コースの数値写真間を連結する点",
       "reason_mode": "detailed",
       "covered_by": "10"
     }
@@ -247,6 +247,24 @@
     {
       "claim": "解説で用いた測量法または作業規程の準則の規定。",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41000.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "パスポイントとタイポイント",
+      "rows": [
+        [
+          "パスポイント",
+          "同じコース内の前後の写真"
+        ],
+        [
+          "タイポイント",
+          "隣り合うコースの写真"
+        ]
+      ],
+      "caption": "結ぶ写真の位置関係が違う",
+      "after_segment": "10"
     }
   ]
 }

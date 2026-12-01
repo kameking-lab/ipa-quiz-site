@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。レベルを後視方向に四メートル移動し整置させ、前視標尺をレベルの方向に六メートル近づけ整置させるです。",
+      "say": "正解は5番。レベルを後視側へ四メートル、前視標尺をレベル側へ六メートル動かします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二級水準測量では、視準距離を六十メートル以下とし、前視と後視の距離をなるべくそろえます。レベルを後視側へ四メートルずらすと、後視は六十三から四を引いて五十九メートルになります。前視は六十一に四を足し、前視標尺を六メートル近づけて、同じ五十九メートルです。",
+      "say": "5番は、レベルを後ろへ四メートル、前の標尺を六メートル近づける案でした。条件は、前が六十一メートル、後ろが六十三メートルで、後ろの標尺は動かせません。二級の視準距離は六十メートル以下です。レベルを後ろへ動かすと、後ろは六十三引く四で五十九メートルになります。前は六十一に四を足して六十五メートルになり、標尺を六メートル近づけると五十九メートルです。両方が同じ距離になり、上限も満たします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "視準距離は、上限と前後視のつり合いの両方を満たすようにします。",
+      "say": "レベルを動かすと、近づく側と遠ざかる側があるので、両方の距離を計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "そのまま観測を続ける。",
-      "error_span": "そのまま観測を続ける。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "レベルを後視方向に1 m移動し整置させる。",
-      "error_span": "レベルを後視方向に1 m移動し整置させる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "レベルを前視方向に2 m移動し整置させ，前視標尺をレベルの方向と逆方向に6 m遠ざけ整置させる。",
-      "error_span": "レベルを前視方向に2 m移動し整置させ，前視標尺をレベルの方向と逆方向に6 m遠ざけ整置させる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "レベルを後視方向に2 m移動し整置させ，前視標尺をレベルの方向に2 m近づけ整置させる。",
-      "error_span": "レベルを後視方向に2 m移動し整置させ，前視標尺をレベルの方向に2 m近づけ整置させる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -247,6 +247,39 @@
     {
       "claim": "解説で用いた測量法または作業規程の準則の規定。",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41000.html"
+    },
+    {
+      "claim": "2級水準測量の視準距離の上限。",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "前視と後視を同じ距離にする",
+      "rows": [
+        [
+          "後視",
+          "63 − 4 ＝ 59 m"
+        ],
+        [
+          "前視",
+          "61 ＋ 4 − 6 ＝ 59 m"
+        ],
+        [
+          "確認",
+          "前後が同じで上限以下"
+        ]
+      ],
+      "caption": "どちらも60 m以下にする",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "前視 61 m",
+        "後視 63 m",
+        "後視標尺は固定",
+        "2級の上限 60 m"
+      ]
     }
   ]
 }

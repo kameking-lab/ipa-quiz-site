@@ -149,7 +149,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。五百四十七点七二三メートルです。",
+      "say": "正解は3番。エーからシーの斜距離は約五百四十七点七二三メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーからシーへのベクトルは、エーからビーへの成分から、シーからビーへの成分を引いたものです。エックス、ワイ、ゼット方向は順に、百、マイナス二百、マイナス五百メートルです。それぞれを二乗して足すと三十万になります。その平方根は約五百四十七点七二三メートルです。",
+      "say": "3番は五百四十七点七二三メートルでした。条件は、エーからビーに、エックスに三百、ワイに百、ゼットにマイナス百メートルです。シーからビーには、二百、三百、四百メートルです。エーからビーに進み、そこからシーへ戻るので、後者の数を向きごとに引きます。エックスは百、ワイはマイナス二百、ゼットはマイナス五百です。三つをそれぞれ二乗して足すと三十万。その平方根が距離です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "斜距離は、三方向の成分を二乗して足し、その平方根を取ります。",
+      "say": "出発点から終点への向きをそろえて成分を求め、その二乗の和の平方根を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "316.228 m",
-      "error_span": "316.228 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "447.214 m",
-      "error_span": "447.214 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "632.456 m",
-      "error_span": "632.456 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -215,7 +215,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "707.107 m",
-      "error_span": "707.107 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     }
@@ -305,6 +305,33 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3方向の成分から斜距離を求める",
+      "rows": [
+        [
+          "A→Cの成分",
+          "(300 − 200, 100 − 300, −100 − 400) m"
+        ],
+        [
+          "二乗の和",
+          "100² ＋ (−200)² ＋ (−500)² ＝ 300,000 m²"
+        ],
+        [
+          "斜距離",
+          "√300,000 ≈ 547.723 m"
+        ]
+      ],
+      "caption": "CからBの向きを反転して足す",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "A→B (300, 100, −100) m",
+        "C→B (200, 300, 400) m"
+      ]
     }
   ]
 }

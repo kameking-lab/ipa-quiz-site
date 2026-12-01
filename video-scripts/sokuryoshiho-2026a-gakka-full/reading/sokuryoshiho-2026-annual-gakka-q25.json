@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。仮ビーエム設置測量を、平地で四級水準測量、山地で簡易水準測量により行うとした箇所です。",
+      "say": "正解は3番。仮の水準点を、平地では四級、山地では簡易水準測量で設置する、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "作業規程の準則では、仮ビーエム設置測量を平地では三級水準測量、山地では四級水準測量により行います。三番は、どちらも設問の級や方法が準則と異なります。",
+      "say": "3番は、仮ビーエムを平地では四級、山地では簡易水準測量で設置する、という内容でした。仮ビーエムは、高さを測るため現地に置く仮の基準点です。準則では平地が三級、山地が四級です。1番は、主要点と中心点の座標から、路線の形を示すファイルを作る、という記述でした。2番は、地形図と主要点などの座標を使う、という記述でした。地形に路線がどう重なるかが分かります。4番は、路線を横切った断面を、観測結果や三次元の点の集まりから作る、という記述でした。5番は、土地の幅を示す杭に、測点番号や中心からの距離を書く、という記述でした。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "仮水準点を設ける水準測量の級は、平地と山地で異なります。",
+      "say": "仮の水準点を置く測量は、平地が三級、山地が四級です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "線形図データファイルは，計算などにより求めた主要点及び中心点の座標値を用いて作成する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "線形地形図データファイルは，地形図データに加え，主要点及び中心点の座標値を用いて作成する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "横断面図データファイルは，横断測量の結果又は三次元点群データにより作成するものとする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "設置した標杭には，測点番号，中心杭などからの距離などを表示する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "10"
     }
   ],
@@ -247,6 +247,28 @@
     {
       "claim": "解説で用いた測量法または作業規程の準則の規定。",
       "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41000.html"
+    },
+    {
+      "claim": "路線測量における仮BM設置測量の区分。",
+      "source": "https://www.gsi.go.jp/gijyutukanri/gijyutukanri41018.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "仮BM設置測量の区分",
+      "rows": [
+        [
+          "平地",
+          "3級水準測量"
+        ],
+        [
+          "山地",
+          "4級水準測量"
+        ]
+      ],
+      "caption": "仮の高さの基準点を設置",
+      "after_segment": "10"
     }
   ]
 }

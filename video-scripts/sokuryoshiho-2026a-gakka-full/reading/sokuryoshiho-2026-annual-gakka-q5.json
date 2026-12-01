@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。鉛直軸誤差は、ティーエスの鉛直軸に対し、ティーエスの水平軸が直交しないために水平角に生じる誤差であるという記述です。",
+      "say": "正解は2番。水平軸との直交のずれを鉛直軸誤差と呼ぶ記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "明らかに間違っているのは二。ティーエスの器械誤差は原因となる軸の関係で区別する。鉛直軸と水平軸が直交しないのは水平軸誤差、鉛直軸が鉛直線から傾いているのが鉛直軸誤差です。視準軸誤差、水平軸誤差、偏心誤差、外心誤差は正反観測の平均で消去できるが、鉛直軸誤差は消去できません。",
+      "say": "2番は、鉛直軸と水平軸が直角でないと鉛直軸誤差になる、という記述でした。これは水平軸誤差です。鉛直軸誤差は、機械の回転軸が真上と真下を結ぶ方向から傾くことです。1番は、望遠鏡で狙う線と視準軸のずれです。これが視準軸誤差です。3番は、鉛直軸が水平目盛の中心を通らない場合でした。中心のずれが偏心誤差です。4番は、望遠鏡で狙う線が鉛直軸と交わらない場合でした。これが外心誤差です。5番は、目盛の間隔が不均一で生じる誤差でした。目盛誤差は、読む目盛そのものに原因があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "水平軸誤差と鉛直軸誤差は、どの軸が何に対して傾くかで見分けます。",
+      "say": "鉛直軸誤差では、もう一方の軸との角度より、鉛直軸自体の傾きを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,14 +170,14 @@
       "verdict": "incorrect",
       "judgement_span": "視準軸誤差は，望遠鏡の視準線に対し，視準軸が一致しないために観測角に生じる誤差である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "鉛直軸誤差は，TSの鉛直軸に対し，TSの水平軸が直交しないために水平角に生じる誤差である。",
-      "error_span": "鉛直軸誤差は，TSの鉛直軸に対し，TSの水平軸が直交しないために水平角に生じる誤差である。",
+      "judgement_span": "TSの鉛直軸に対し，TSの水平軸が直交しない",
+      "error_span": "TSの鉛直軸に対し，TSの水平軸が直交しない",
       "reason_mode": "detailed",
       "covered_by": "10"
     },
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "偏心誤差は，TSの鉛直軸がTSの水平目盛盤の中心を通っていないために生じる誤差である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "外心誤差は，望遠鏡の視準線がTSの鉛直軸と交わらない場合に生じる誤差である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "目盛誤差は，目盛盤の目盛間隔が均等でないために生じる誤差である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10"
     }
   ],
@@ -241,6 +241,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "鉛直軸誤差と水平軸誤差",
+      "rows": [
+        [
+          "鉛直軸誤差",
+          "鉛直軸が鉛直線と合わない"
+        ],
+        [
+          "水平軸誤差",
+          "水平軸と鉛直軸が直交しない"
+        ]
+      ],
+      "caption": "どこが傾くかを確かめる",
+      "after_segment": "10"
     }
   ]
 }

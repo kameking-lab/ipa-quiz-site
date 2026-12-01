@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄ア、四十度、空欄イ、四十九点五平方メートルです。",
+      "say": "正解は1番。角度は約四十度、面積は約四十九点五平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "頂点ビーの角度は、余弦定理で求めます。コサインは、十一の二乗と十四の二乗を足し、九の二乗を引いた値を、二掛ける十一掛ける十四で割ります。三百八分の二百三十六は約〇点七六六で、角度は約四十度です。面積は二分の一に、十一、十四、サイン四十度を順に掛けて、約四十九点五平方メートルです。",
+      "say": "1番は四十度と四十九点五平方メートルでした。条件は、エービーが十一メートル、ビーシーが十四メートル、向かいのシーエーが九メートルです。三辺が分かると、余弦定理で角度を求められます。十一の二乗と十四の二乗を足し、向かいの九の二乗を引きます。その二百三十六を、二掛ける十一掛ける十四の三百八で割ります。コサインは約ゼロ点七六六なので角度は約四十度です。面積は、十一掛ける十四掛けるサイン四十度を二で割り、約四十九点五です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "三辺の長さから、余弦定理で角度を求め、その角度から面積を求められます。",
+      "say": "三辺で角度を求め、その角度を挟む二辺で面積を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア 40°，イ 50.5 m²",
-      "error_span": "ア 40°，イ 50.5 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア 41°，イ 49.5 m²",
-      "error_span": "ア 41°，イ 49.5 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア 41°，イ 50.5 m²",
-      "error_span": "ア 41°，イ 50.5 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア 41°，イ 51.5 m²",
-      "error_span": "ア 41°，イ 51.5 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -316,5 +316,36 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "三辺から角度と面積を求める",
+      "rows": [
+        [
+          "cos B",
+          "(11² ＋ 14² − 9²) ÷ (2 × 11 × 14)"
+        ],
+        [
+          "角度B",
+          "236 ÷ 308 ≈ 0.766 → 約40°"
+        ],
+        [
+          "面積",
+          "11 × 14 × sin 40° ÷ 2 ≈ 49.5 m²"
+        ]
+      ],
+      "caption": "Bの向かい側の辺はCA",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "AB 11 m",
+        "BC 14 m",
+        "CA 9 m"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/survey-assistant/41cdb045665d-2026-question-p05.png"
   ]
 }

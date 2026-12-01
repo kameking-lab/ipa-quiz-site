@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。五パーセントです。",
+      "say": "正解は2番。欠測率は五パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "格子は十列七行で、全部で七十個です。水部の十個を除くと、対象は六十個になります。そのうち点を一つも得ていない格子は三個です。三を六十で割り、百を掛けると五パーセントです。",
+      "say": "2番は五パーセントでした。条件は、一メートルの格子に八十六点を取得したことです。欠測は、地上の点を得られなかった格子の数で数えます。格子は十列かける七行で七十個、水部の十個を除くと六十個が対象です。対象のうち点が一つもない格子は三個です。三を六十で割って百を掛けると、五パーセントです。点の総数八十六は分母にしません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "欠測率を計算するときは、水部の格子を分母から外します。",
+      "say": "欠測率は、水部を除いた格子に占める、測れなかった格子の割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4%",
-      "error_span": "4%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "12%",
-      "error_span": "12%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "14%",
-      "error_span": "14%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "19%",
-      "error_span": "19%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -276,5 +276,37 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "点のない格子の割合",
+      "rows": [
+        [
+          "対象の格子",
+          "10 × 7 − 10 ＝ 60個"
+        ],
+        [
+          "点のない格子",
+          "3個"
+        ],
+        [
+          "欠測率",
+          "3 ÷ 60 × 100 ＝ 5%"
+        ]
+      ],
+      "caption": "格子を数えて水部を除く",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "格子間隔 1 m",
+        "10列×7行",
+        "水部10格子",
+        "欠測3格子"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/survey-assistant/c661af690337-2026-question-p22.png"
   ]
 }

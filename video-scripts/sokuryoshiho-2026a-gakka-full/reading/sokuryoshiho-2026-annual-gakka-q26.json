@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。六百三十四メートルです。",
+      "say": "正解は4番。最も近いのは六百三十四メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "新旧の道路は起点と交点が共通なので、起点から交点までの接線長が同じです。現道路の接線長は、半径三百五十メートルにタンジェント四十五度を掛けた三百五十メートルです。新道路の半径は、これをタンジェント三十度で割った約六百六点二二メートルです。六十度をラジアンに直して半径に掛けると約六百三十四点五メートルで、選択肢では六百三十四メートルが最も近くなります。",
+      "say": "4番は六百三十四メートルでした。条件は、元の半径が三百五十メートル、元の交角が九十度、新しい交角が六十度です。曲線の起点と二本の直線の交点は共通です。起点から交点までの直線の長さは、半径に交角の半分のタンジェントを掛けると出ます。初めは三百五十にタンジェント四十五度を掛け、三百五十メートルです。新しい半径は、同じ三百五十をタンジェント三十度で割り、約六百六メートルです。六十度は円一周の六分の一です。円周率を三点一四として、新しい円周の六分の一を求めると約六百三十四点五メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ接線長から新しい半径を求め、中心角を使って円弧の長さを出します。",
+      "say": "道路の起点と交点の距離を共通の条件にして、新しい半径と曲線の長さを順に出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "518 m",
-      "error_span": "518 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "550 m",
-      "error_span": "550 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "606 m",
-      "error_span": "606 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "672 m",
-      "error_span": "672 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -331,5 +331,37 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "接線長から新しい曲線の長さを求める",
+      "rows": [
+        [
+          "接線長",
+          "350 × tan 45° ＝ 350 m"
+        ],
+        [
+          "新しい曲線の半径",
+          "350 ÷ tan 30° ≈ 606.22 m"
+        ],
+        [
+          "曲線の長さ",
+          "2 × 3.14 × 606.22 ÷ 6 ≈ 634.5 m"
+        ]
+      ],
+      "caption": "交点までの接線長は新旧で同じ",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "旧半径 350 m",
+        "旧交角 90°",
+        "新交角 60°",
+        "π ＝ 3.14"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/survey-assistant/9ad4c1762ad3-2026-question-p28.png"
   ]
 }

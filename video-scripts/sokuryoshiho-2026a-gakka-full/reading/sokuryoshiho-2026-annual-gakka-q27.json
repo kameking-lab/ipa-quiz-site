@@ -172,7 +172,7 @@
       "id": "12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。三百二十八平方メートルです。",
+      "say": "正解は1番。拡幅後の面積は三百二十八平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "旧境界のワイ座標はマイナス五です。三メートル拡幅すると、新境界のワイ座標はマイナス二です。ピーのエックスはマイナス二十五、キューのエックスは一です。ピー、キュー、シー、ディーを順にたどり、隣り合う座標の交差した積の差を足すと、五十二、マイナス二十二、百一、五百二十五の合計で六百五十六です。その半分が面積、三百二十八平方メートルです。",
+      "say": "1番は三百二十八平方メートルでした。条件は、エーとビーのワイ座標がマイナス五、拡幅が三メートルです。新しい境界のワイ座標はマイナス二です。ピーは、エーとディーの辺でエックスがマイナス二十五です。ビーからシーへは、ワイが二十五増える間にエックスが二十五減ります。ワイが三増えるキューでは、ビーのエックスの四から三を引いて一です。四つの頂点を順に一周し、隣り合う座標の交差した積の差を足します。五十二、マイナス二十二、百一、五百二十五を合計すると六百五十六。これを二で割れば三百二十八です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -194,7 +194,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "新しい境界点の座標を先に決めてから、土地の面積を計算します。",
+      "say": "平行にずらした境界の両端を求め、四角形の頂点の座標から面積を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "352 m²",
-      "error_span": "352 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "386 m²",
-      "error_span": "386 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -230,7 +230,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "411 m²",
-      "error_span": "411 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "432 m²",
-      "error_span": "432 m²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "13"
     }
@@ -331,5 +331,41 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "拡幅後の境界と面積を求める",
+      "rows": [
+        [
+          "新しい境界",
+          "Y ＝ −5 ＋ 3 ＝ −2 m"
+        ],
+        [
+          "左右の端",
+          "P (−25, −2)、Q (1, −2)"
+        ],
+        [
+          "交差した積の差の合計",
+          "52 − 22 ＋ 101 ＋ 525 ＝ 656 m²"
+        ],
+        [
+          "面積",
+          "656 ÷ 2 ＝ 328 m²"
+        ]
+      ],
+      "caption": "新しい境界の端PとQを求め直す",
+      "progressive": true,
+      "after_segment": "13",
+      "pinned_numbers": [
+        "旧境界 Y＝−5 m",
+        "拡幅幅 3 m",
+        "C (−21, 20) m",
+        "D (−25, 19) m"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/survey-assistant/091f34cf24ad-2026-question-p29.png"
   ]
 }

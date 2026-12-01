@@ -136,7 +136,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。九百メートルです。",
+      "say": "正解は1番。撮影基線長は九百メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "撮影基線に平行なのは短辺です。短辺の一万五千画素に一画素の地上寸法〇点一五メートルを掛けると、一枚の撮影範囲は二千二百五十メートルです。重複しない四十パーセントを掛けると、撮影基線長は九百メートルです。",
+      "say": "1番は九百メートルでした。条件は、撮影方向と平行な短辺が一万五千画素、地上で一画素が十五センチ、写真の重なりが六十パーセントです。短辺の画素数にゼロ点一五メートルを掛けて、一枚で写る長さは二千二百五十メートルです。次の写真は六割が重なります。撮影位置が進む距離は、重ならない残り四割です。二千二百五十にゼロ点四を掛けると、九百メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "撮影基線長は、撮影範囲のうち次の写真と重ならない地上の長さです。",
+      "say": "撮影する位置の間隔は、進行方向に写る長さに、重ならない割合を掛けて求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1,350 m",
-      "error_span": "1,350 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1,440 m",
-      "error_span": "1,440 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2,160 m",
-      "error_span": "2,160 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2,250 m",
-      "error_span": "2,250 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -257,6 +257,34 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "写真の重なりから撮影間隔を求める",
+      "rows": [
+        [
+          "短辺の撮影範囲",
+          "15,000 × 0.15 ＝ 2,250 m"
+        ],
+        [
+          "重複しない割合",
+          "100% − 60% ＝ 40%"
+        ],
+        [
+          "撮影基線長",
+          "2,250 × 0.40 ＝ 900 m"
+        ]
+      ],
+      "caption": "重ならない40%だけ進む",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "短辺 15,000画素",
+        "画素寸法 15 cm",
+        "重複 60%"
+      ]
     }
   ]
 }
