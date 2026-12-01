@@ -1,0 +1,249 @@
+{
+  "question_id": "cfp-souzoku-2026-round1-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP06_q.pdf#page=10",
+    "answer_url": "https://www.jafp.or.jp/aim/cfp/cfp_exam/files/2026_01_CFP06_a.pdf"
+  },
+  "original": {
+    "prompt": "（ 設問Ａ）千田さんの死亡により、生命保険契約に基づき、相続人等は以下の死亡保険金を一時金で受け取った。妻が受け取った死亡保険金のうち、妻の相続税の課税価格に算入される金額（生命保険金の非課税金額控除後の金額）として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２２,５００千円"
+      },
+      {
+        "label_official": "2",
+        "text": "２６,２５０千円"
+      },
+      {
+        "label_official": "3",
+        "text": "３０,０００千円"
+      },
+      {
+        "label_official": "4",
+        "text": "３３,０００千円"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。相続税の課税財産。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問A、千田さんの死亡により、生命保険契約に基づき、相続人等は以下の死亡保険金を一時金で受け取った。妻が受け取った死亡保険金のうち、妻の相続税の課税価格に算入される金額、生命保険金の非課税金額控除後の金額、として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。22500千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。26250千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30000千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。33000千円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。2番は、26250千円。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の要点は、「26250千円」です。保険契約では、お金を払う契約者、保障の対象となる人、保険金を受け取る人を分けて考えます。法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25000千円です。ただし放棄した二女と相続人ではない長男の妻には非課税枠を配分しません。対象となる相続人の受取額は60000千円で、妻への非課税額は25000かける60000分の45000イコール18750千円。妻の算入額は45000から18750イコール26250千円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の要点は、「22500千円」です。この値は過小です。法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25000千円です。設例に従う計算結果は26250千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の要点は、「30000千円」です。この値は過大です。法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25000千円です。設例に従う計算結果は26250千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の要点は、「33000千円」です。この値は過大です。法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25000千円です。設例に従う計算結果は26250千円となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.c13",
+      "role": "summary",
+      "source_ref": null,
+      "say": "法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25000千円です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２２,５００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "２６,２５０千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "３０,０００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "３３,０００千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.c12"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/cfp-souzoku/2026-01/case4-p9.webp",
+    "https://www.kakomon-ai.jp/questions/cfp-souzoku/2026-01/q14-material-p10.webp"
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "相続税の課税財産の計算",
+      "pinned_numbers": [
+        "5人",
+        "25,000千円",
+        "60,000千円",
+        "18,750千円",
+        "26,250千円",
+        "000/60"
+      ],
+      "rows": [
+        [
+          "手順1",
+          "法定相続人は放棄がないものとして妻・長女・二女・孫A・孫Bの5人なので、保険金の非課税枠は25,000千円です"
+        ],
+        [
+          "手順2",
+          "対象となる相続人の受取額は60,000千円で、妻への非課税額は25,000×45,000/60,000=18,750千円"
+        ],
+        [
+          "手順3",
+          "妻の算入額は45,000-18,750=26,250千円です"
+        ]
+      ],
+      "caption": "条件と途中式",
+      "after_segment": "q14.c09"
+    }
+  ]
+}
