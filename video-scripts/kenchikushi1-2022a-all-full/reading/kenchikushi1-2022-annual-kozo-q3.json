@@ -1,0 +1,300 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図のような鉛直方向に等分布荷重wと水平方向に集中荷重Pが作用する骨組において、固定端A点に曲げモーメントが生じない場合の荷重wlと荷重Pの比として、正しいものは、次のうちどれか。ただし、全ての部材は弾性部材とし、自重は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "wl：P＝1：1"
+      },
+      {
+        "label_official": "2",
+        "text": "wl：P＝1：2"
+      },
+      {
+        "label_official": "3",
+        "text": "wl：P＝2：1"
+      },
+      {
+        "label_official": "4",
+        "text": "wl：P＝3：1"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "固定端の曲げモーメントについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。固定端の曲げモーメント。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q3.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q3.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような鉛直方向に等分布荷重ダブリューと水平方向に集中荷重ピーが作用する骨組において、固定端エー点に曲げモーメントが生じない場合の荷重ダブリューエルと荷重ピーの比として、正しいものは、次のうちどれか。ただし、全ての部材は弾性部材とし、自重は無視する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q3.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左で地面に固定された柱が真上に立ち、上端から梁が右へエルだけ伸びます。梁の全長に下向きの等分布荷重ダブリュー。梁の右端からエルの半分だけ下がった先に、左向きの集中荷重ピーがあります。ピーの高さは固定点エーの上エルです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダブリューエル。ピーイコール1。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ダブリューエル。ピーイコール1。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q3.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダブリューエル。ピーイコール2。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q3.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ダブリューエル。ピーイコール3。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q3.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "固定端の曲げモーメントについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q3.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ダブリューエル。ピーイコール2。1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ダブリューエル。ピーイコール2。1」という内容でした。梁に等しくかかる荷重をまとめると、ダブリューエルの力が梁の中央、固定点から横にエルの半分離れたところにかかります。横のピーは固定点から高さエルで、逆向きの曲げを作ります。曲げを打ち消すには、ダブリューエル掛けるエルの半分と、ピー掛けるエルが等しい必要があります。したがって比は2対1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ダブリューエル。ピーイコール1。1」という内容でした。同じ大きさの荷重でも分布荷重の腕が半分なので、つり合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q3.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ダブリューエル。ピーイコール1。2」という内容でした。ピーをダブリューエルの2倍にすると、ピーによるモーメントが分布荷重の4倍になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q3.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ダブリューエル。ピーイコール3。1」という内容でした。ダブリューエルをピーの3倍とすると、分布荷重によるモーメントがピーの1.5倍になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q3.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分布荷重を1か所にまとめ、2つの力が反対向きに回す作用をつり合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "wl：P＝1：1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q3.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "wl：P＝1：2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q3.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "wl：P＝2：1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q3.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "wl：P＝3：1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q3.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "w",
+      "meaning": "英字・略号",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "wl",
+      "meaning": "英字・略号",
+      "reading": "ダブリューエル"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左で地面に固定された柱が真上に立ち、上端から梁が右へエルだけ伸びます。梁の全長に下向きの等分布荷重ダブリュー。梁の右端からエルの半分だけ下がった先に、左向きの集中荷重ピーがあります。ピーの高さは固定点エーの上エルです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2022-iv-v/iv-q03-official.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q3.c11",
+      "kind": "calc",
+      "title": "固定端の曲げモーメント",
+      "rows": [
+        [
+          "分布荷重の合力",
+          "wℓ"
+        ],
+        [
+          "作用点まで",
+          "水平方向ℓ/2"
+        ],
+        [
+          "集中荷重Pの腕",
+          "鉛直方向ℓ"
+        ],
+        [
+          "つり合い",
+          "wℓ：P＝2：1"
+        ]
+      ],
+      "pinned_numbers": [
+        "分布荷重w",
+        "集中荷重P",
+        "距離ℓ/2とℓ"
+      ],
+      "progressive": true
+    }
+  ]
+}

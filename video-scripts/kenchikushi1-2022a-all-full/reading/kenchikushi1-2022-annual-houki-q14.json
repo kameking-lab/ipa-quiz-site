@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "都市計画区域及び準都市計画区域内の道路等に関する次の記述のうち、建築基準法上、 誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "その敷地が、河川管理者が管理する幅員6 mの公共の用に供する道で建築基準法上の道路に該当しないもののみに2 m以上接する、延べ面積100 m²の一戸建て住宅は、特定行政庁の認定を受けることにより建築することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "特定行政庁の許可を受けて道路の上空に渡り廊下を設ける場合においては、その側面には、床面からの高さが1.5 m以上の壁を設け、その壁の床面からの高さが1.5 m以下の部分に開口部を設けるときは、これにはめごろし戸を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "道路内にある建築物については、高架の道路の路面下に設けるものを除き、道路高さ制限は適用されない。"
+      },
+      {
+        "label_official": "4",
+        "text": "特定行政庁から位置の指定を受けた幅員6 mの私道を廃止する場合は、特定行政庁の許可が必要である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、接道と道路内の建築について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。接道と道路内の建築。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市計画区域及び準都市計画区域内の道路等に関する次の記述のうち、建築基準法上、 誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。その敷地が、河川管理者が管理する幅員6メートルの公共の用に供する道で建築基準法上の道路に該当しないもののみに2メートル以上接する、延べ面積100平方メートルの一戸建て住宅は、特定行政庁の認定を受けることにより建築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特定行政庁の許可を受けて道路の上空に渡り廊下を設ける場合においては、その側面には、床面からの高さが1.5メートル以上の壁を設け、その壁の床面からの高さが1.5メートル以下の部分に開口部を設けるときは、これにはめごろし戸を設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。道路内にある建築物については、高架の道路の路面下に設けるものを除き、道路高さ制限は適用されない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特定行政庁から位置の指定を受けた幅員6メートルの私道を廃止する場合は、特定行政庁の許可が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、接道と道路内の建築について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。特定行政庁から位置の指定を受けた幅員6メートルの私道を廃止する場合は、特定行政庁の許可が必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「特定行政庁から位置の指定を受けた幅員6メートルの私道を廃止する場合は、特定行政庁の許可が必要である」という内容でした。建築基準法第45条は、廃止で他の敷地が接道などの規定に抵触するときに禁止、制限できるとしています。指定私道の廃止のすべてに許可を求める規定ではありません。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「その敷地が、河川管理者が管理する幅員6メートルの公共の用に供する道で建築基準法上の道路に該当しないもののみに2メートル以上接する、延べ面積100平方メートルの一戸建て住宅は、特定行政庁の認定を受けることにより建築することができる」という内容でした。所定の幅員の公共の用に供する道に2メートル以上接する小規模な一戸建て住宅には、建築基準法第43条第2項第一号の認定を適用できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「特定行政庁の許可を受けて道路の上空に渡り廊下を設ける場合においては、その側面には、床面からの高さが1.5メートル以上の壁を設け、その壁の床面からの高さが1.5メートル以下の部分に開口部を設けるときは、これにはめごろし戸を設けなければならない」という内容でした。施行令第145条は道路上空の渡り廊下の側面に高さ1.5メートル以上の壁を求め、その下部に開口部を設ける場合は、はめごろし戸を求めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「道路内にある建築物については、高架の道路の路面下に設けるものを除き、道路高さ制限は適用されない」という内容でした。建築基準法第57条の特例により、高架道路の路面下に設ける建築物を除き、道路内の建築物には道路高さ制限が適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q14.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築基準法第45条は、廃止で他の敷地が接道などの規定に抵触するときに禁止、制限できるとしています。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "その敷地が、河川管理者が管理する幅員6 mの公共の用に供する道で建築基準法上の道路に該当しないもののみに2 m以上接する、延べ面積100 m²の一戸建て住宅は、特定行政庁の認定を受けることにより建築することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特定行政庁の許可を受けて道路の上空に渡り廊下を設ける場合においては、その側面には、床面からの高さが1.5 m以上の壁を設け、その壁の床面からの高さが1.5 m以下の部分に開口部を設けるときは、これにはめごろし戸を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "道路内にある建築物については、高架の道路の路面下に設けるものを除き、道路高さ制限は適用されない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q14.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "特定行政庁から位置の指定を受けた幅員6 mの私道を廃止する場合は、特定行政庁の許可が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q14.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q14.c09",
+        "houki.q14.c13"
+      ],
+      "kind": "table",
+      "title": "接道と道路内の建築",
+      "rows": [
+        [
+          "判断のポイント",
+          "建築基準法第45条は、廃止で他の敷地が接道などの規定に抵触するときに禁止・制限できるとしています"
+        ],
+        [
+          "適用条件",
+          "指定私道の廃止のすべてに許可を求める規定ではありません"
+        ]
+      ]
+    }
+  ]
+}

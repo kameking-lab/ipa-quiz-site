@@ -1,0 +1,320 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図のようなラーメン架構A、B及びCの水平方向の固有周期をそれぞれT_A、T_B及びT_Cとしたとき、それらの大小関係として、正しいものは、次のうちどれか。ただし、柱の曲げ剛性は図中に示すEIあるいは2EIとし、梁は剛体とする。また、柱の質量は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "T_A＜T_B＝T_C"
+      },
+      {
+        "label_official": "2",
+        "text": "T_B＜T_A＜T_C"
+      },
+      {
+        "label_official": "3",
+        "text": "T_B＝T_C＜T_A"
+      },
+      {
+        "label_official": "4",
+        "text": "T_C＜T_A＜T_B"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "架構の固有周期について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。架構の固有周期。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q7.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q7.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のようなラーメン架構エー、ビー及びシーの水平方向の固有周期をそれぞれティーの添え字エー、ティーの添え字ビー及びティーの添え字シーとしたとき、それらの大小関係として、正しいものは、次のうちどれか。ただし、柱の曲げ剛性は図中に示すイーアイあるいは2イーアイとし、梁は剛体とする。また、柱の質量は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q7.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つの架構はいずれも脚が固定され、上の黒い梁は剛体です。エーは柱2本で各高さエイチ、剛性イーアイ、スパンエル、質量2エムです。ビーは等しい柱3本で2スパン、各エル、質量6エムです。シーは2本の柱で高さ2エイチ、剛性2イーアイ、スパンエル、質量エムです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q7.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの周期は、等しいビーとシーより短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q7.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー、エー、シーの順に周期が短いものから並ぶ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q7.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシーは等しく、エーより短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q7.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、エー、ビーの順に周期が短いものから並ぶ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q7.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "架構の固有周期について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q7.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーの周期は、等しいビーとシーより短い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q7.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーの周期は、等しいビーとシーより短い」という内容でした。柱は上下の回転を止められるので、横に動きにくい度合いは、曲げ剛性に比例し、高さの3乗に反比例します。柱を足した剛性でそれぞれの質量を割ります。ビーとシーの値は等しく、エーの2倍です。周期はこの比の平方根に比例するので、エーが最も短くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q7.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビー、エー、シーの順に周期が短いものから並ぶ」という内容でした。ビーは剛性がエーより大きいものの質量も大きく、エム、ケーはエーより大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q7.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとシーは等しく、エーより短い」という内容でした。ビーとシーの周期が等しい点は合う。エーの周期はその二つより短い。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q7.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シー、エー、ビーの順に周期が短いものから並ぶ」という内容でした。シーは質量が小さいが柱が長く、剛性も小さい。エム、ケーを比べるとシーとビーが等しく、エーより大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q7.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "固有周期を比べるには、各架構の質量と水平剛性の比を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "T_A＜T_B＝T_C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q7.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "T_B＜T_A＜T_C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q7.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "T_B＝T_C＜T_A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q7.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "T_C＜T_A＜T_B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q7.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_A",
+      "meaning": "添え字",
+      "reading": "の添え字エー"
+    },
+    {
+      "literal": "_B",
+      "meaning": "添え字",
+      "reading": "の添え字ビー"
+    },
+    {
+      "literal": "_C",
+      "meaning": "添え字",
+      "reading": "の添え字シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "EI",
+      "meaning": "英字・略号",
+      "reading": "イーアイ"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "k",
+      "meaning": "英字・略号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つの架構はいずれも脚が固定され、上の黒い梁は剛体です。エーは柱2本で各高さエイチ、剛性イーアイ、スパンエル、質量2エムです。ビーは等しい柱3本で2スパン、各エル、質量6エムです。シーは2本の柱で高さ2エイチ、剛性2イーアイ、スパンエル、質量エムです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2022-iv-v/iv-q07-official.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q7.c11",
+      "kind": "calc",
+      "title": "架構の固有周期",
+      "rows": [
+        [
+          "柱の水平剛性",
+          "12EI/L³"
+        ],
+        [
+          "質量/水平剛性",
+          "BとCは等しく、Aの2倍"
+        ],
+        [
+          "固有周期",
+          "T_A＜T_B＝T_C"
+        ]
+      ],
+      "pinned_numbers": [
+        "質量2M、6M、M",
+        "柱の高さh、h、2h"
+      ],
+      "progressive": true
+    }
+  ]
+}

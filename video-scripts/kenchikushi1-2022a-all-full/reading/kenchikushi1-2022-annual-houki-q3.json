@@ -1,0 +1,236 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "防火地域内における次の行為のうち、建築基準法上、確認済証の交付を受ける必要がないものはどれか。ただし、建築物の建築等に関する確認済証の交付を受ける必要がない区域の指定はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨造、延べ面積100 m²、平家建ての事務所における床面積10 m²の増築"
+      },
+      {
+        "label_official": "2",
+        "text": "ゴルフ練習場に設ける工作物で、ネットを支える高さ20 mの鉄柱の築造"
+      },
+      {
+        "label_official": "3",
+        "text": "共同住宅の新築工事を施工するために現場に設ける延べ面積50 m²、平家建ての工事管理事務所の新築"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄筋コンクリート造、延べ面積800 m²、地上3 階建てのホテルから共同住宅への用途の変更 （大規模の修繕又は大規模の模様替を伴わないもの）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、確認を要する行為について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。確認を要する行為。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防火地域内における次の行為のうち、建築基準法上、確認済証の交付を受ける必要がないものはどれか。ただし、建築物の建築等に関する確認済証の交付を受ける必要がない区域の指定はないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨造、延べ面積100平方メートル、平家建ての事務所における床面積10平方メートルの増築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゴルフ練習場に設ける工作物で、ネットを支える高さ20メートルの鉄柱の築造。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。共同住宅の新築工事を施工するために現場に設ける延べ面積50平方メートル、平家建ての工事管理事務所の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄筋コンクリート造、延べ面積800平方メートル、地上3階建てのホテルから共同住宅への用途の変更 、大規模の修繕又は大規模の模様替を伴わないもの。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、確認を要する行為について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q3.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。共同住宅の新築工事を施工するために現場に設ける延べ面積50平方メートル、平家建ての工事管理事務所の新築。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「共同住宅の新築工事を施工するために現場に設ける延べ面積50平方メートル、平家建ての工事管理事務所の新築」という内容でした。工事のため現場に設ける仮設事務所には、建築基準法第85条第2項により確認の規定が適用されません。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄骨造、延べ面積100平方メートル、平家建ての事務所における床面積10平方メートルの増築」という内容でした。10平方メートル以内の増築に対する確認の免除は、防火地域及び準防火地域の外で適用されます。設問は防火地域内です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ゴルフ練習場に設ける工作物で、ネットを支える高さ20メートルの鉄柱の築造」という内容でした。高さ20メートルの鉄柱は、施行令第138条の15メートルを超える工作物です。建築基準法第88条により確認の規定が準用されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「鉄筋コンクリート造、延べ面積800平方メートル、地上3階建てのホテルから共同住宅への用途の変更 、大規模の修繕又は大規模の模様替を伴わないもの」という内容でした。ホテルから共同住宅への変更は施行令第137条の18に定める類似用途間の変更に当たりません。200平方メートルを超える特殊建築物への変更は確認が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q3.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工事のため現場に設ける仮設事務所には、建築基準法第85条第2項により確認の規定が適用されません。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造、延べ面積100 m²、平家建ての事務所における床面積10 m²の増築",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ゴルフ練習場に設ける工作物で、ネットを支える高さ20 mの鉄柱の築造",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "共同住宅の新築工事を施工するために現場に設ける延べ面積50 m²、平家建ての工事管理事務所の新築",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q3.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造、延べ面積800 m²、地上3 階建てのホテルから共同住宅への用途の変更 （大規模の修繕又は大規模の模様替を伴わないもの）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q3.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q3.c09",
+        "houki.q3.c13"
+      ],
+      "kind": "table",
+      "title": "確認を要する行為",
+      "rows": [
+        [
+          "判断のポイント",
+          "工事のため現場に設ける仮設事務所には、建築基準法第85条第2項により確認の規定が適用されません"
+        ]
+      ]
+    }
+  ]
+}

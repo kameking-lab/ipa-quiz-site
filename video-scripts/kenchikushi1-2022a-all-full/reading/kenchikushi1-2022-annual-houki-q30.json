@@ -1,0 +1,215 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、関係法令上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「住宅の品質確保の促進等に関する法律」に基づき、住宅新築請負契約又は新築住宅の売買契約においては、住宅の構造耐力上主要な部分等について、引き渡した時から10 年間の瑕疵担保責任を義務付けており、これに反する特約で注文者又は買主に不利なものは無効とされる。"
+      },
+      {
+        "label_official": "2",
+        "text": "「建設業法」に基づき、建設業者は、発注者から請負代金の額が3,500 万円の診療所の建築一式工事を請け負った場合、当該工事を施工するときは、当該工事現場に置く主任技術者を専任の者としなくてよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "「長期優良住宅の普及の促進に関する法律」に基づき、住宅の建築をしてその構造及び設備を長期使用構造等とし、自らその建築後の住宅の維持保全を行おうとする者は、長期優良住宅建築等計画を作成し、所管行政庁の認定を申請することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "「都市の低炭素化の促進に関する法律」に基づき、低炭素建築物新築等計画の認定の申請をしようとする場合には、あらかじめ、建築基準法に基づく確認済証の交付を受けなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "住宅、建設業、低炭素化について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q30.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。住宅、建設業、低炭素化。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q30.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、関係法令上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q30.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「住宅の品質確保の促進等に関する法律」に基づき、住宅新築請負契約又は新築住宅の売買契約においては、住宅の構造耐力上主要な部分等について、引き渡した時から10年間の瑕疵担保責任を義務付けており、これに反する特約で注文者又は買主に不利なものは無効とされる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q30.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「建設業法」に基づき、建設業者は、発注者から請負代金の額が3500万円の診療所の建築一式工事を請け負った場合、当該工事を施工するときは、当該工事現場に置く主任技術者を専任の者としなくてよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q30.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「長期優良住宅の普及の促進に関する法律」に基づき、住宅の建築をしてその構造及び設備を長期使用構造等とし、自らその建築後の住宅の維持保全を行おうとする者は、長期優良住宅建築等計画を作成し、所管行政庁の認定を申請することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q30.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「都市の低炭素化の促進に関する法律」に基づき、低炭素建築物新築等計画の認定の申請をしようとする場合には、あらかじめ、建築基準法に基づく確認済証の交付を受けなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q30.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅、建設業、低炭素化について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q30.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「都市の低炭素化の促進に関する法律」に基づき、低炭素建築物新築等計画の認定の申請をしようとする場合には、あらかじめ、建築基準法に基づく確認済証の交付を受けなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q30.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「「都市の低炭素化の促進に関する法律」に基づき、低炭素建築物新築等計画の認定の申請をしようとする場合には、あらかじめ、建築基準法に基づく確認済証の交付を受けなければならない」という内容でした。都市の低炭素化の促進に関する法律第54条により、認定申請と同時に建築確認の審査を申し出ることができます。申請前の確認済証の交付は必須ではありません。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q30.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「「住宅の品質確保の促進等に関する法律」に基づき、住宅新築請負契約又は新築住宅の売買契約においては、住宅の構造耐力上主要な部分等について、引き渡した時から10年間の瑕疵担保責任を義務付けており、これに反する特約で注文者又は買主に不利なものは無効とされる」という内容でした。住宅品質確保法第94条、第95条は、構造耐力上主要な部分等について引渡しから10年間の責任を求め、注文者や買主に不利な特約を無効とします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q30.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「「建設業法」に基づき、建設業者は、発注者から請負代金の額が3500万円の診療所の建築一式工事を請け負った場合、当該工事を施工するときは、当該工事現場に置く主任技術者を専任の者としなくてよい」という内容でした。試験時点の建設業法施行令第27条の建築一式工事の専任要件は7000万円以上です。3500万円は建築一式工事以外の基準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q30.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「「長期優良住宅の普及の促進に関する法律」に基づき、住宅の建築をしてその構造及び設備を長期使用構造等とし、自らその建築後の住宅の維持保全を行おうとする者は、長期優良住宅建築等計画を作成し、所管行政庁の認定を申請することができる」という内容でした。長期優良住宅法第5条は、建築後に自ら維持保全を行う者が長期優良住宅建築等計画を作成し、認定を申請できると定めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q30.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "都市の低炭素化の促進に関する法律第54条により、認定申請と同時に建築確認の審査を申し出ることができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「住宅の品質確保の促進等に関する法律」に基づき、住宅新築請負契約又は新築住宅の売買契約においては、住宅の構造耐力上主要な部分等について、引き渡した時から10 年間の瑕疵担保責任を義務付けており、これに反する特約で注文者又は買主に不利なものは無効とされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q30.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「建設業法」に基づき、建設業者は、発注者から請負代金の額が3,500 万円の診療所の建築一式工事を請け負った場合、当該工事を施工するときは、当該工事現場に置く主任技術者を専任の者としなくてよい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q30.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「長期優良住宅の普及の促進に関する法律」に基づき、住宅の建築をしてその構造及び設備を長期使用構造等とし、自らその建築後の住宅の維持保全を行おうとする者は、長期優良住宅建築等計画を作成し、所管行政庁の認定を申請することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q30.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "「都市の低炭素化の促進に関する法律」に基づき、低炭素建築物新築等計画の認定の申請をしようとする場合には、あらかじめ、建築基準法に基づく確認済証の交付を受けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q30.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ]
+}

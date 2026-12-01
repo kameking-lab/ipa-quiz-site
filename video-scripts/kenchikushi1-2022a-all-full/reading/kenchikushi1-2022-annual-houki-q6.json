@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。ただし、自動式のスプリンクラー設備等は設けられていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非耐力壁である防火構造の外壁に必要とされる防火性能は、建築物の周囲において発生する通常の火災による火熱が加えられた場合に、加熱開始後30 分間屋内面の温度が可燃物燃焼温度以上に上昇しないものでなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "共同住宅（天井は強化天井でないもの）の各戸の界壁は、準耐火構造とし、小屋裏又は天井裏に達せしめなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "地上15 階建ての事務所の12 階部分で、執務室の壁及び天井の室内に面する部分の仕上げを難燃材料でし、かつ、その下地を難燃材料で造ったものは、床面積の合計200 m²以内ごとに防火区画しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "1 階及び2 階を集会場（当該用途に供する部分の各階の客席部分の床面積の合計が1,000 m²） とし、3 階以上の階を事務所とする地上10 階建ての建築物においては、原則として、当該集会場部分と事務所部分とを防火区画しなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、防火構造と防火区画について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。防火構造と防火区画。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。ただし、自動式のスプリンクラー設備等は設けられていないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q6.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非耐力壁である防火構造の外壁に必要とされる防火性能は、建築物の周囲において発生する通常の火災による火熱が加えられた場合に、加熱開始後30分間屋内面の温度が可燃物燃焼温度以上に上昇しないものでなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q6.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。共同住宅、天井は強化天井でないもの、の各戸の界壁は、準耐火構造とし、小屋裏又は天井裏に達せしめなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地上15階建ての事務所の12階部分で、執務室の壁及び天井の室内に面する部分の仕上げを難燃材料でし、かつ、その下地を難燃材料で造ったものは、床面積の合計200平方メートル以内ごとに防火区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1階及び2階を集会場、当該用途に供する部分の各階の客席部分の床面積の合計が1000平方メートル、 とし、3階以上の階を事務所とする地上10階建ての建築物においては、原則として、当該集会場部分と事務所部分とを防火区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q6.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火構造と防火区画について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q6.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。地上15階建ての事務所の12階部分で、執務室の壁及び天井の室内に面する部分の仕上げを難燃材料でし、かつ、その下地を難燃材料で造ったものは、床面積の合計200平方メートル以内ごとに防火区画しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q6.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「地上15階建ての事務所の12階部分で、執務室の壁及び天井の室内に面する部分の仕上げを難燃材料でし、かつ、その下地を難燃材料で造ったものは、床面積の合計200平方メートル以内ごとに防火区画しなければならない」という内容でした。施行令第112条では11階以上を原則100平方メートル以内ごとに区画します。200平方メートルの緩和には仕上げ、下地に準不燃材料が必要で、難燃材料では条件を満たしません。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q6.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「非耐力壁である防火構造の外壁に必要とされる防火性能は、建築物の周囲において発生する通常の火災による火熱が加えられた場合に、加熱開始後30分間屋内面の温度が可燃物燃焼温度以上に上昇しないものでなければならない」という内容でした。施行令第108条は防火構造の外壁の遮熱性能を定めています。屋外からの加熱開始後30分間、屋内面が可燃物燃焼温度に達しないことが必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「共同住宅、天井は強化天井でないもの、の各戸の界壁は、準耐火構造とし、小屋裏又は天井裏に達せしめなければならない」という内容でした。施行令第114条では共同住宅の界壁を準耐火構造とし、設問のように強化天井がない場合は原則として小屋裏又は天井裏まで達せしめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1階及び2階を集会場、当該用途に供する部分の各階の客席部分の床面積の合計が1000平方メートル、 とし、3階以上の階を事務所とする地上10階建ての建築物においては、原則として、当該集会場部分と事務所部分とを防火区画しなければならない」という内容でした。集会場の用途部分は建築基準法第27条の対象です。施行令第112条の異種用途区画により、原則として事務所部分から区画します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q6.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "施行令第112条では11階以上を原則100平方メートル以内ごとに区画します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非耐力壁である防火構造の外壁に必要とされる防火性能は、建築物の周囲において発生する通常の火災による火熱が加えられた場合に、加熱開始後30 分間屋内面の温度が可燃物燃焼温度以上に上昇しないものでなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q6.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅（天井は強化天井でないもの）の各戸の界壁は、準耐火構造とし、小屋裏又は天井裏に達せしめなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q6.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "地上15 階建ての事務所の12 階部分で、執務室の壁及び天井の室内に面する部分の仕上げを難燃材料でし、かつ、その下地を難燃材料で造ったものは、床面積の合計200 m²以内ごとに防火区画しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q6.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1 階及び2 階を集会場（当該用途に供する部分の各階の客席部分の床面積の合計が1,000 m²） とし、3 階以上の階を事務所とする地上10 階建ての建築物においては、原則として、当該集会場部分と事務所部分とを防火区画しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q6.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q6.c09",
+        "houki.q6.c13"
+      ],
+      "kind": "table",
+      "title": "防火構造と防火区画",
+      "rows": [
+        [
+          "判断のポイント",
+          "施行令第112条では11階以上を原則100 m²以内ごとに区画します"
+        ],
+        [
+          "適用条件",
+          "200 m²の緩和には仕上げ・下地に準不燃材料が必要で、難燃材料では条件を満たしません"
+        ]
+      ]
+    }
+  ]
+}

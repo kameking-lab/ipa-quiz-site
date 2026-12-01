@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2022-annual-keikaku-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図書館（所在地、建設年）に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "国際子ども図書館（東京都、2002 年）は、敷地の余剰容積を他の敷地に移転できる制度を活用して、大正時代に竣工した鉄骨レンガ造の歴史的建造物を再生・利活用している。"
+      },
+      {
+        "label_official": "2",
+        "text": "まちとしょテラソ［小布施町立図書館］ （長野県、2009 年）は、間仕切りを必要最小限に抑えることで大空間を実現させ、三角形平面プランの中央に開架書庫を配置し、3 つの辺に沿って緩やかに分けられたスペースがつくられている。"
+      },
+      {
+        "label_official": "3",
+        "text": "フランス国立図書館（パリ、1995 年）は、緑豊かな中庭をもつロの字型の基壇部と、その四隅に配置されたＬ字型の高層棟により構成されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "デンマーク王立図書館（コペンハーゲン、1999 年）は、既存の王立図書館（旧館）に対し、道路を挟んだ運河側に黒色のガラス張りの新館が増築され、メインエントランスは新館に設けられている。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "図書館について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。図書館。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図書館、所在地、建設年、に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q17.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。国際子ども図書館、東京都、2002年、は、敷地の余剰容積を他の敷地に移転できる制度を活用して、大正時代に竣工した鉄骨レンガ造の歴史的建造物を再生、利活用している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q17.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。まちとしょテラソ、小布施町立図書館、 、長野県、2009年、は、間仕切りを必要最小限に抑えることで大空間を実現させ、三角形平面プランの中央に開架書庫を配置し、3つの辺に沿って緩やかに分けられたスペースがつくられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q17.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フランス国立図書館、パリ、1995年、は、緑豊かな中庭をもつロの字型の基壇部と、その四隅に配置されたエル字型の高層棟により構成されている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q17.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デンマーク王立図書館、コペンハーゲン、1999年、は、既存の王立図書館、旧館、に対し、道路を挟んだ運河側に黒色のガラス張りの新館が増築され、メインエントランスは新館に設けられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q17.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図書館について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q17.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。国際子ども図書館、東京都、2002年、は、敷地の余剰容積を他の敷地に移転できる制度を活用して、大正時代に竣工した鉄骨レンガ造の歴史的建造物を再生、利活用している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q17.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「国際子ども図書館、東京都、2002年、は、敷地の余剰容積を他の敷地に移転できる制度を活用して、大正時代に竣工した鉄骨レンガ造の歴史的建造物を再生、利活用している」という内容でした。国際子ども図書館は旧帝国図書館の建物を保存、再生して活用した施設である。余剰容積を他の敷地に移転して保存を実現した事例として対応させるのは不適当である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q17.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「まちとしょテラソ、小布施町立図書館、 、長野県、2009年、は、間仕切りを必要最小限に抑えることで大空間を実現させ、三角形平面プランの中央に開架書庫を配置し、3つの辺に沿って緩やかに分けられたスペースがつくられている」という内容でした。三角形の平面で開架書庫と諸活動の場所を連続させ、間仕切りを抑えた構成である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q17.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「フランス国立図書館、パリ、1995年、は、緑豊かな中庭をもつロの字型の基壇部と、その四隅に配置されたエル字型の高層棟により構成されている」という内容でした。中央の庭を囲う基壇と四隅の高層棟で構成され、高層棟は開いた本を思わせるエル字形である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q17.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「デンマーク王立図書館、コペンハーゲン、1999年、は、既存の王立図書館、旧館、に対し、道路を挟んだ運河側に黒色のガラス張りの新館が増築され、メインエントランスは新館に設けられている」という内容でした。運河側の増築部は黒色ガラスの外観をもち、既存館とつながっている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q17.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "国際子ども図書館は旧帝国図書館の建物を保存、再生して活用した施設です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "国際子ども図書館（東京都、2002 年）は、敷地の余剰容積を他の敷地に移転できる制度を活用して、大正時代に竣工した鉄骨レンガ造の歴史的建造物を再生・利活用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q17.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "まちとしょテラソ［小布施町立図書館］ （長野県、2009 年）は、間仕切りを必要最小限に抑えることで大空間を実現させ、三角形平面プランの中央に開架書庫を配置し、3 つの辺に沿って緩やかに分けられたスペースがつくられている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q17.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フランス国立図書館（パリ、1995 年）は、緑豊かな中庭をもつロの字型の基壇部と、その四隅に配置されたＬ字型の高層棟により構成されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q17.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "デンマーク王立図書館（コペンハーゲン、1999 年）は、既存の王立図書館（旧館）に対し、道路を挟んだ運河側に黒色のガラス張りの新館が増築され、メインエントランスは新館に設けられている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q17.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "Ｌ",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q17.c09",
+        "keikaku.q17.c13"
+      ],
+      "kind": "table",
+      "title": "図書館",
+      "rows": [
+        [
+          "判断のポイント",
+          "国際子ども図書館は旧帝国図書館の建物を保存・再生して活用した施設である"
+        ],
+        [
+          "適用条件",
+          "余剰容積を他の敷地に移転して保存を実現した事例として対応させるのは不適当である"
+        ]
+      ]
+    }
+  ]
+}

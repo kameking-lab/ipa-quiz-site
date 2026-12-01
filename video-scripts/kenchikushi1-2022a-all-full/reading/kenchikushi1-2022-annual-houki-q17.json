@@ -1,0 +1,306 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図のような敷地において、建築基準法上、新築することができる建築物の容積率（同法第52 条に規定する容積率）の最高限度は、次のうちどれか。ただし、図に記載されているものを除き、 地域、地区等及び特定行政庁の指定、許可等は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30/10"
+      },
+      {
+        "label_official": "2",
+        "text": "40/10"
+      },
+      {
+        "label_official": "3",
+        "text": "45/10"
+      },
+      {
+        "label_official": "4",
+        "text": "53/10"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、前面道路と容積率について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。前面道路と容積率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q17.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q17.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような敷地において、建築基準法上、新築することができる建築物の容積率、同法第52条に規定する容積率、の最高限度は、次のうちどれか。ただし、図に記載されているものを除き、 地域、地区等及び特定行政庁の指定、許可等は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q17.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "敷地は東西20メートル、南北25メートルです。西半分10メートルが準住居地域、指定容積率400パーセントです。東半分10メートルが商業地域、指定800パーセントです。西側の道路は幅8メートル、南の道路は幅6メートルです。南の道路は敷地から東へ35メートルで、幅15メートルの道路につながります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q17.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10分の30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q17.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10分の40。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q17.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10分の45。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q17.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。10分の53。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q17.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、前面道路と容積率について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q17.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。10分の45。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q17.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「10分の45」という内容でした。幅6メートルの道は幅15メートルの特定道路に接続し、敷地から35メートルです。12と6の差に、70から35を引いた値を70で割った割合を掛けます。加算は3メートルで幅は9メートルです。西の道路の8メートルより大きい値を使います。準住居は9掛ける0.4で360パーセント、商業は9掛ける0.6で540パーセントです。敷地は半分ずつなので平均450パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q17.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「10分の30」という内容でした。10分の30は特定道路の緩和を反映していません。幅6メートルの道路は特定道路から35メートルのため、施行令第135条の18により3メートルを加算できます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q17.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「10分の40」という内容でした。10分の40は準住居地域側の都市計画で定めた値です。道路幅員による各地域の限度を個別に算定し、敷地面積で加重平均します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q17.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「10分の53」という内容でした。商業地域の指定容積率は10分の80ですが、幅員制限により10分の54までです。両地域の限度をそれぞれ適用してから平均します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q17.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "道路の実際の幅を補正してから、用途地域ごとに上限を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30/10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q17.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "40/10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q17.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "45/10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q17.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "53/10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q17.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "30/10",
+      "meaning": "数値の分数",
+      "reading": "10分の30"
+    },
+    {
+      "literal": "40/10",
+      "meaning": "数値の分数",
+      "reading": "10分の40"
+    },
+    {
+      "literal": "45/10",
+      "meaning": "数値の分数",
+      "reading": "10分の45"
+    },
+    {
+      "literal": "53/10",
+      "meaning": "数値の分数",
+      "reading": "10分の53"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "80/10",
+      "meaning": "数値の分数",
+      "reading": "10分の80"
+    },
+    {
+      "literal": "54/10",
+      "meaning": "数値の分数",
+      "reading": "10分の54"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "敷地は東西20メートル、南北25メートルです。西半分10メートルが準住居地域、指定容積率400パーセントです。東半分10メートルが商業地域、指定800パーセントです。西側の道路は幅8メートル、南の道路は幅6メートルです。南の道路は敷地から東へ35メートルで、幅15メートルの道路につながります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi1/2022-houki/q17.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "houki.q17.c11",
+      "kind": "calc",
+      "title": "前面道路と容積率",
+      "rows": [
+        [
+          "加算",
+          "(12−6)×(70−35)/70＝3 m"
+        ],
+        [
+          "有効幅員",
+          "6＋3＝9 m"
+        ],
+        [
+          "用途別",
+          "360 %と540 %"
+        ],
+        [
+          "面積平均",
+          "450 %"
+        ]
+      ],
+      "pinned_numbers": [
+        "6 m",
+        "8 m",
+        "特定道路15 m",
+        "35 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

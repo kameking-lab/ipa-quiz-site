@@ -1,0 +1,326 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図－1のような水平荷重Pを受ける山形ラーメンにおいて、Pを増大させたとき、その山形ラーメンは、図－2のような梁端部に塑性ヒンジを生じる崩壊機構を示した。山形ラーメンの崩壊荷重がP_uであるとき、最も不適当なものは、次のうちどれか。ただし、梁の全塑性モーメントはM_pとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水平荷重P_uは2M_p/lである。"
+      },
+      {
+        "label_official": "2",
+        "text": "柱ABの軸力はM_p/lの引張力である。"
+      },
+      {
+        "label_official": "3",
+        "text": "C点の曲げモーメントは0である。"
+      },
+      {
+        "label_official": "4",
+        "text": "E点の鉛直反力V_EはM_p/lである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "山形ラーメンの崩壊について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。山形ラーメンの崩壊。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q4.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図マイナス1のような水平荷重ピーを受ける山形ラーメンにおいて、ピーを増大させたとき、その山形ラーメンは、図マイナス2のような梁端部に塑性ヒンジを生じる崩壊機構を示した。山形ラーメンの崩壊荷重がピーの添え字ユーであるとき、最も不適当なものは、次のうちどれか。ただし、梁の全塑性モーメントはエムの添え字ピーとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q4.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "正面の山形架構です。左脚エーから柱を高さエル上がるとビー、屋根の頂点はシー、右の軒はディー、その下の右脚はイーです。左右の幅は2エル、軒から頂点までの高さはエルの4分の3です。水平荷重はビーで右向きです。崩壊時は左右の梁の端ビー、ディーが曲がる節になり、イーに上向きの反力があります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水平荷重ピーの添え字ユーは、2エムピーをエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。柱エービーの軸力は、エムピーをエルで割った値の引張力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q4.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー点の曲げモーメントは0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イー点の鉛直反力は、エムピーをエルで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q4.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "山形ラーメンの崩壊について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q4.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。シー点の曲げモーメントは0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「シー点の曲げモーメントは0」という内容でした。仮想仕事では、横の力が柱を動かす仕事と、2つの塑性ヒンジが抵抗する仕事を等しくします。横の力は2エムピーをエルで割った値です。左の脚まわりの回転をつり合わせると、右の脚の鉛直反力はエムピーをエルで割った値です。頂点シーで切ると、右脚の水平と鉛直の反力は、回転の腕の長さが違います。曲げの差が残るので、シーの曲げは0になりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「水平荷重ピーの添え字ユーは、2エムピーをエルで割った値」という内容でした。左右の梁端の塑性ヒンジの内部仕事を足し、ピーの添え字ユーの外部仕事と等置すると2エムの添え字ピー、エルになる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q4.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「柱エービーの軸力は、エムピーをエルで割った値の引張力」という内容でした。エーにはエムの添え字ピー、エルの下向きの鉛直反力が作用するので、柱エービーは引張となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q4.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「イー点の鉛直反力は、エムピーをエルで割った値」という内容でした。エーまわりで2エルブイの添え字イーイコールエルピーの添え字ユーとなるので、ブイの添え字イーイコールエムの添え字ピー、エルである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q4.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "崩壊時の力のつり合いを求めた後、頂点で切り出して曲げを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水平荷重P_uは2M_p/lである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "柱ABの軸力はM_p/lの引張力である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "C点の曲げモーメントは0である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q4.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "E点の鉛直反力V_EはM_p/lである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q4.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_u",
+      "meaning": "添え字",
+      "reading": "の添え字ユー"
+    },
+    {
+      "literal": "_p",
+      "meaning": "添え字",
+      "reading": "の添え字ピー"
+    },
+    {
+      "literal": "−",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "M",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "l",
+      "meaning": "英字・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "AB",
+      "meaning": "英字・略号",
+      "reading": "エービー"
+    },
+    {
+      "literal": "_E",
+      "meaning": "添え字",
+      "reading": "の添え字イー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "正面の山形架構です。左脚エーから柱を高さエル上がるとビー、屋根の頂点はシー、右の軒はディー、その下の右脚はイーです。左右の幅は2エル、軒から頂点までの高さはエルの4分の3です。水平荷重はビーで右向きです。崩壊時は左右の梁の端ビー、ディーが曲がる節になり、イーに上向きの反力があります。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2022-iv-v/iv-q04-official.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q4.c11",
+      "kind": "calc",
+      "title": "山形ラーメンの崩壊",
+      "rows": [
+        [
+          "崩壊時の水平荷重",
+          "2Mₚ/ℓ"
+        ],
+        [
+          "右脚の鉛直反力",
+          "Mₚ/ℓ"
+        ],
+        [
+          "Cでの曲げの大きさ",
+          "3Mₚ/4"
+        ]
+      ],
+      "pinned_numbers": [
+        "柱高ℓ",
+        "屋根の高さ3ℓ/4",
+        "全塑性モーメントMₚ"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図のような建築物における延べ面積、建築物の高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、図及び【建築物の条件】に記載されていないことについては考慮しないものとする。",
+    "conditions": [
+      "【建築物の条件】",
+      "・建築面積：600 m²",
+      "・昇降機塔の屋上部分の水平投影面積：30 m²",
+      "・最下階の防災センター（中央管理室）の水平投影面積：75 m²",
+      "・エレベーターの昇降路の各階の床面積の合計：40 m²"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "容積率の算定の基礎となる延べ面積は、2,435 m²である。"
+      },
+      {
+        "label_official": "2",
+        "text": "避雷設備の設置の必要性を検討するに当たっての建築物の高さは、15 mである。"
+      },
+      {
+        "label_official": "3",
+        "text": "地階を除く階数は、3 である。"
+      },
+      {
+        "label_official": "4",
+        "text": "階数は、5 である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法上、面積、高さ、階数について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。面積、高さ、階数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q1.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような建築物における延べ面積、建築物の高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。ただし、図及び、建築物の条件、に記載されていないことについては考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q1.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "建築物の条件。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q1.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "建築面積。600平方メートル。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q1.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "昇降機塔の屋上部分の水平投影面積。30平方メートル。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q1.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "最下階の防災センター、中央管理室、の水平投影面積。75平方メートル。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q1.c08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エレベーターの昇降路の各階の床面積の合計。40平方メートル。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "houki.q1.c09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "道路は右側にあり幅8メートルです。断面では事務所が各600平方メートルの4層、上に昇降機塔30平方メートル、下に防災センター75平方メートルです。事務所の床面間は各3メートルで、最上層の屋根のパラペットは塔の頂部より3メートル低く、塔の床面より1.5メートル高い線で示されます。防災センターの床は道路側の地面から3メートル下です。建物と地面が接する線は左上から右下への破線です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q1.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。容積率の算定の基礎となる延べ面積は、2435平方メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q1.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。避雷設備の設置の必要性を検討するに当たっての建築物の高さは、15メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q1.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地階を除く階数は、3である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q1.c13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。階数は、5である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q1.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、面積、高さ、階数について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q1.c15",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。容積率の算定の基礎となる延べ面積は、2435平方メートルである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q1.c16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「容積率の算定の基礎となる延べ面積は、2435平方メートルである」という内容でした。容積率算定には昇降機塔30平方メートルと防災センター75平方メートルの床面積も含め、昇降路40平方メートルを除きます。600掛ける4足す30足す75引く40イコール2465平方メートルです。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q1.c17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「避雷設備の設置の必要性を検討するに当たっての建築物の高さは、15メートルである」という内容でした。避雷設備の判定では小規模な屋上部分も高さに含めます。右側地面から16.5メートルの塔頂は、平均地盤面からは15メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q1.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「地階を除く階数は、3である」という内容でした。下から2階分は床から地盤面までの高さが各階の天井高さの3分の1以上です。地階を除くと3階になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q1.c19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「階数は、5である」という内容でした。防災センターも階に含めます。昇降機塔は水平投影面積30平方メートルが建築面積の8分の1の75平方メートル以下なので、階数は5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q1.c20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "容積率の算定では、床面積の合計から法令上除外する部分を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "容積率の算定の基礎となる延べ面積は、2,435 m²である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q1.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "避雷設備の設置の必要性を検討するに当たっての建築物の高さは、15 mである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地階を除く階数は、3 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "階数は、5 である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q1.c19"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "道路は右側にあり幅8メートルです。断面では事務所が各600平方メートルの4層、上に昇降機塔30平方メートル、下に防災センター75平方メートルです。事務所の床面間は各3メートルで、最上層の屋根のパラペットは塔の頂部より3メートル低く、塔の床面より1.5メートル高い線で示されます。防災センターの床は道路側の地面から3メートル下です。建物と地面が接する線は左上から右下への破線です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi1/2022-houki/q01.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "houki.q1.c16",
+      "kind": "calc",
+      "title": "面積・高さ・階数",
+      "rows": [
+        [
+          "4層の事務所",
+          "600×4＝2400 m²"
+        ],
+        [
+          "加える",
+          "昇降機塔30 m²、防災センター75 m²"
+        ],
+        [
+          "引く",
+          "昇降路40 m²"
+        ],
+        [
+          "容積率算定用",
+          "2465 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "600 m²×4",
+        "30 m²",
+        "75 m²",
+        "40 m²"
+      ],
+      "progressive": true
+    }
+  ]
+}

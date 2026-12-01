@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kankyo-setsubi-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築物とその空調負荷の一般的な特徴との組合せとして、最も不適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "劇場 — ピーク負荷が小さく、予冷・予熱の時間が短い傾向にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "百貨店 — 休日と平日、一日の午前と夕方の時間帯等によって負荷が大きく異なる傾向にある。"
+      },
+      {
+        "label_official": "3",
+        "text": "ビジネスホテル — ピーク負荷が夕方から夜間にかけて発生する傾向にある。"
+      },
+      {
+        "label_official": "4",
+        "text": "データセンター — 外皮負荷や外気負荷より室内で発生する顕熱負荷のほうが大きい傾向にある。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空調負荷について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kankyo-setsubi.q11.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。空調負荷。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q11.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物とその空調負荷の一般的な特徴との組合せとして、最も不適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q11.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。劇場 、 ピーク負荷が小さく、予冷、予熱の時間が短い傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。百貨店 、 休日と平日、一日の午前と夕方の時間帯等によって負荷が大きく異なる傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビジネスホテル 、 ピーク負荷が夕方から夜間にかけて発生する傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。データセンター 、 外皮負荷や外気負荷より室内で発生する顕熱負荷のほうが大きい傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空調負荷について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q11.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。劇場 、 ピーク負荷が小さく、予冷、予熱の時間が短い傾向にある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「劇場 、 ピーク負荷が小さく、予冷、予熱の時間が短い傾向にある」という内容でした。劇場は公演開始に合わせて空調し、大人数が同時に入る。人体や照明からの熱が集中するため、ピーク負荷が小さく予冷、予熱も短いとはいえない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「百貨店 、 休日と平日、一日の午前と夕方の時間帯等によって負荷が大きく異なる傾向にある」という内容でした。来店者数や照明などにより、曜日や時刻で大きく負荷が変わりやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビジネスホテル 、 ピーク負荷が夕方から夜間にかけて発生する傾向にある」という内容でした。宿泊客の帰館が集中する夕方以降は、客室などの空調が同時に使われやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「データセンター 、 外皮負荷や外気負荷より室内で発生する顕熱負荷のほうが大きい傾向にある」という内容でした。サーバーなどからの発熱は顕熱で、外気や外皮の影響より支配的になりやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q11.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "劇場は公演開始に合わせて空調し、大人数が同時に入る。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "劇場 — ピーク負荷が小さく、予冷・予熱の時間が短い傾向にある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kankyo-setsubi.q11.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "百貨店 — 休日と平日、一日の午前と夕方の時間帯等によって負荷が大きく異なる傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q11.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビジネスホテル — ピーク負荷が夕方から夜間にかけて発生する傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q11.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "データセンター — 外皮負荷や外気負荷より室内で発生する顕熱負荷のほうが大きい傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q11.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "—",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kankyo-setsubi.q11.c09",
+        "kankyo-setsubi.q11.c13"
+      ],
+      "kind": "table",
+      "title": "空調負荷",
+      "rows": [
+        [
+          "判断のポイント",
+          "劇場は公演開始に合わせて空調し、大人数が同時に入る"
+        ],
+        [
+          "適用条件",
+          "人体や照明からの熱が集中するため、ピーク負荷が小さく予冷・予熱も短いとはいえない"
+        ]
+      ]
+    }
+  ]
+}

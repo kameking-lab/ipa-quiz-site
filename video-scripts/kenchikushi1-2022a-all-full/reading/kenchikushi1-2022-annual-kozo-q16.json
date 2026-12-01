@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "柱の限界細長比は、基準強度F が大きいほど小さくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "振動障害の検討に用いる、床の鉛直方向の固有振動数は、梁の水平軸まわりの断面二次モーメントを小さくするほど高くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "圧縮材の許容圧縮応力度は、鋼材及び部材の座屈長さが同じ場合、座屈軸まわりの断面二次半径が小さいほど小さくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "弱軸まわりに曲げを受けるＨ形鋼の許容曲げ応力度は、幅厚比の制限に従う場合、許容引張応力度と同じ値とすることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "床の固有振動数について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。床の固有振動数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄骨構造の設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q16.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。柱の限界細長比は、基準強度エフが大きいほど小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q16.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。振動障害の検討に用いる、床の鉛直方向の固有振動数は、梁の水平軸まわりの断面二次モーメントを小さくするほど高くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q16.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。圧縮材の許容圧縮応力度は、鋼材及び部材の座屈長さが同じ場合、座屈軸まわりの断面二次半径が小さいほど小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q16.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。弱軸まわりに曲げを受けるエイチ形鋼の許容曲げ応力度は、幅厚比の制限に従う場合、許容引張応力度と同じ値とすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q16.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "床の固有振動数について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q16.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。振動障害の検討に用いる、床の鉛直方向の固有振動数は、梁の水平軸まわりの断面二次モーメントを小さくするほど高くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q16.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「振動障害の検討に用いる、床の鉛直方向の固有振動数は、梁の水平軸まわりの断面二次モーメントを小さくするほど高くなる」という内容でした。床の振動を簡単な振動系とみると、固有振動数は剛性を質量で割った値の平方根に比例する。梁の水平軸まわりの断面二次モーメントが小さくなると曲げ剛性が下がり、固有振動数も下がる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q16.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「柱の限界細長比は、基準強度エフが大きいほど小さくなる」という内容でした。限界細長比の式では、同じヤング係数なら基準強度エフの平方根が分母にあるため、エフが大きいほど値は小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q16.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「圧縮材の許容圧縮応力度は、鋼材及び部材の座屈長さが同じ場合、座屈軸まわりの断面二次半径が小さいほど小さくなる」という内容でした。座屈長さが同じで断面二次半径が小さいと細長比が大きくなり、許容圧縮応力度が下がる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q16.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「弱軸まわりに曲げを受けるエイチ形鋼の許容曲げ応力度は、幅厚比の制限に従う場合、許容引張応力度と同じ値とすることができる」という内容でした。所定の幅厚比を満たすエイチ形鋼の弱軸曲げでは、許容曲げ応力度を同じ鋼材の許容引張応力度と同値とする扱いがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q16.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "床の振動を簡単な振動系とみると、固有振動数は剛性を質量で割った値の平方根に比例します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "柱の限界細長比は、基準強度F が大きいほど小さくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q16.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "振動障害の検討に用いる、床の鉛直方向の固有振動数は、梁の水平軸まわりの断面二次モーメントを小さくするほど高くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q16.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "圧縮材の許容圧縮応力度は、鋼材及び部材の座屈長さが同じ場合、座屈軸まわりの断面二次半径が小さいほど小さくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q16.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "弱軸まわりに曲げを受けるＨ形鋼の許容曲げ応力度は、幅厚比の制限に従う場合、許容引張応力度と同じ値とすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q16.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "F",
+      "meaning": "英字・略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "Ｈ",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q16.c09",
+        "kozo.q16.c13"
+      ],
+      "kind": "table",
+      "title": "床の固有振動数",
+      "rows": [
+        [
+          "判断のポイント",
+          "床の振動を簡単な振動系とみると、固有振動数は剛性を質量で割った値の平方根に比例する"
+        ],
+        [
+          "適用条件",
+          "梁の水平軸まわりの断面二次モーメントが小さくなると曲げ剛性が下がり、固有振動数も下がる"
+        ]
+      ]
+    }
+  ]
+}

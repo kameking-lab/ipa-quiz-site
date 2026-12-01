@@ -1,0 +1,285 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "図－1のような構造物に鉛直荷重Pが作用したときのせん断力図として、正しいものは、次のうちどれか。ただし、全ての部材は弾性部材とし、自重は無視する。また、せん断力の符号は図－2に示した向きを「＋」とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "左区間は正、右区間は正。左右の大きさは等しい。"
+      },
+      {
+        "label_official": "2",
+        "text": "左区間は正、右区間は正。左の大きさは右の半分。"
+      },
+      {
+        "label_official": "3",
+        "text": "左区間は負、右区間は正。左右の大きさは等しい。"
+      },
+      {
+        "label_official": "4",
+        "text": "左区間は負、右区間は正。左の大きさは右の半分。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "梁のせん断力図について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。梁のせん断力図。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q6.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図マイナス1のような構造物に鉛直荷重ピーが作用したときのせん断力図として、正しいものは、次のうちどれか。ただし、全ての部材は弾性部材とし、自重は無視する。また、せん断力の符号は図マイナス2に示した向きを「プラス」とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q6.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左に上下2つの支点があり、高さの差は2エーです。下の支点から水平の梁が3エー伸び、梁の右端には下向きの荷重ピーです。上の支点からの斜材は、左端から2エーの位置で梁につながります。せん断力の正の向きは、切り口の左で上向き、右で下向きです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kozo.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。左区間は正、右区間は正。左右の大きさは等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左区間は正、右区間は正。左の大きさは右の半分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q6.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左区間は負、右区間は正。左右の大きさは等しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q6.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左区間は負、右区間は正。左の大きさは右の半分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q6.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "梁のせん断力図について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q6.c10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。左区間は負、右区間は正。左の大きさは右の半分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「左区間は負、右区間は正。左の大きさは右の半分」という内容でした。左の下の支点まわりで、先端のピーが3エーの腕で回します。斜材との接点は2エー離れるので、鉛直に上向きの力は2分の3ピーです。上下の力をつり合わせると、左支点の反力は下向きにピーの半分です。せん断力の符号に直すと左区間がマイナスの半ピー、右はプラスのピーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「左区間は正、右区間は正。左右の大きさは等しい」という内容でした。左支点反力が下向きなので、左区間の符号は負になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q6.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「左区間は正、右区間は正。左の大きさは右の半分」という内容でした。左右の絶対値の比は合うが、左区間は図の規約で負である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q6.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「左区間は負、右区間は正。左右の大きさは等しい」という内容でした。符号は合うが、左側はピー、2、右側はピーであり、左右は同じ大きさにならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q6.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "せん断力は、荷重や斜材がつながる位置で変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "左区間は正、右区間は正。左右の大きさは等しい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左区間は正、右区間は正。左の大きさは右の半分。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "左区間は負、右区間は正。左右の大きさは等しい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q6.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "左区間は負、右区間は正。左の大きさは右の半分。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q6.c11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "−",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左に上下2つの支点があり、高さの差は2エーです。下の支点から水平の梁が3エー伸び、梁の右端には下向きの荷重ピーです。上の支点からの斜材は、左端から2エーの位置で梁につながります。せん断力の正の向きは、切り口の左で上向き、右で下向きです。"
+    }
+  ],
+  "imageUrls": [
+    "/images/kenchikushi1/2022-iv-v/iv-q06-official.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kozo.q6.c11",
+      "kind": "calc",
+      "title": "梁のせん断力図",
+      "rows": [
+        [
+          "斜材の鉛直成分",
+          "3P/2"
+        ],
+        [
+          "左支点反力",
+          "−P/2"
+        ],
+        [
+          "せん断力",
+          "左−P/2、右＋P"
+        ]
+      ],
+      "pinned_numbers": [
+        "荷重P",
+        "水平距離3aと2a"
+      ],
+      "progressive": true
+    }
+  ]
+}

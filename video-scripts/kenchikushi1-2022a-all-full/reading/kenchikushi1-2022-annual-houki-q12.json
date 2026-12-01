@@ -1,0 +1,276 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "構造強度に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "設計基準強度が21 N/mm²のコンクリートの場合、短期に生ずる力に対する引張りの許容応力度は、長期に生ずる力に対する圧縮の許容応力度の1/3 の値である。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、百貨店の屋上広場で、 柱のささえる床の数が4 のときは、床の積載荷重として採用する数値を2,040 N/m²とすることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "高さ3 mの鉄筋コンクリート造の塀に使用するコンクリート（軽量骨材は使用しないものとする。）の四週圧縮強度は、12 N/mm²以上とする必要はない。"
+      },
+      {
+        "label_official": "4",
+        "text": "異形鉄筋をせん断補強以外に用いる場合の引張りに対する材料強度は、異形鉄筋の圧縮に対する材料強度と同じ値である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法上、材料強度と積載荷重について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。材料強度と積載荷重。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "構造強度に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。設計基準強度が21ニュートン毎平方ミリメートルのコンクリートの場合、短期に生ずる力に対する引張りの許容応力度は、長期に生ずる力に対する圧縮の許容応力度の3分の1の値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、百貨店の屋上広場で、 柱のささえる床の数が4のときは、床の積載荷重として採用する数値を2040ニュートン毎平方メートルとすることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高さ3メートルの鉄筋コンクリート造の塀に使用するコンクリート、軽量骨材は使用しないものとする。の四週圧縮強度は、12ニュートン毎平方ミリメートル以上とする必要はない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。異形鉄筋をせん断補強以外に用いる場合の引張りに対する材料強度は、異形鉄筋の圧縮に対する材料強度と同じ値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、材料強度と積載荷重について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。設計基準強度が21ニュートン毎平方ミリメートルのコンクリートの場合、短期に生ずる力に対する引張りの許容応力度は、長期に生ずる力に対する圧縮の許容応力度の3分の1の値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「設計基準強度が21ニュートン毎平方ミリメートルのコンクリートの場合、短期に生ずる力に対する引張りの許容応力度は、長期に生ずる力に対する圧縮の許容応力度の3分の1の値である」という内容でした。施行令第91条より短期引張りは2掛ける30分の21イコール1.4ニュートン毎平方ミリメートル、長期圧縮は3分の21イコール7ニュートン毎平方ミリメートルです。比は5分の1であり、3分の1ではありません。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、百貨店の屋上広場で、 柱のささえる床の数が4のときは、床の積載荷重として採用する数値を2040ニュートン毎平方メートルとすることができる」という内容でした。施行令第85条により、百貨店の屋上広場には売場と同じ柱用積載荷重2400ニュートン毎平方メートルを用います。支える床が4の場合は0.85を掛け、2040ニュートン毎平方メートルまで減らせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「高さ3メートルの鉄筋コンクリート造の塀に使用するコンクリート、軽量骨材は使用しないものとする。の四週圧縮強度は、12ニュートン毎平方ミリメートル以上とする必要はない」という内容でした。施行令第71条第2項による、高さ3メートル以下の塀への限定適用に、第74条の四週圧縮強度の規定は含まれていません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「異形鉄筋をせん断補強以外に用いる場合の引張りに対する材料強度は、異形鉄筋の圧縮に対する材料強度と同じ値である」という内容でした。施行令第96条の鉄筋の材料強度では、せん断補強以外に用いる異形鉄筋の引張り、圧縮に同じ数値を用います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "施行令第91条より短期引張りは2掛ける30分の21イコール1.4ニュートン毎平方ミリメートル、長期圧縮は3分の21イコール7ニュートン毎平方ミリメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "設計基準強度が21 N/mm²のコンクリートの場合、短期に生ずる力に対する引張りの許容応力度は、長期に生ずる力に対する圧縮の許容応力度の1/3 の値である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q12.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の実況によらないで、柱の垂直荷重による圧縮力を計算する場合、百貨店の屋上広場で、 柱のささえる床の数が4 のときは、床の積載荷重として採用する数値を2,040 N/m²とすることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q12.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "高さ3 mの鉄筋コンクリート造の塀に使用するコンクリート（軽量骨材は使用しないものとする。）の四週圧縮強度は、12 N/mm²以上とする必要はない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q12.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "異形鉄筋をせん断補強以外に用いる場合の引張りに対する材料強度は、異形鉄筋の圧縮に対する材料強度と同じ値である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q12.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N/mm²",
+      "meaning": "数値の単位",
+      "reading": "ニュートン毎平方ミリメートル"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "数値の分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "N/m²",
+      "meaning": "数値の単位",
+      "reading": "ニュートン毎平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "21/30",
+      "meaning": "数値の分数",
+      "reading": "30分の21"
+    },
+    {
+      "literal": "21/3",
+      "meaning": "数値の分数",
+      "reading": "3分の21"
+    },
+    {
+      "literal": "1/5",
+      "meaning": "数値の分数",
+      "reading": "5分の1"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki.q12.c09",
+        "houki.q12.c13"
+      ],
+      "kind": "table",
+      "title": "材料強度と積載荷重",
+      "rows": [
+        [
+          "判断のポイント",
+          "比は1/5であり、1/3ではありません"
+        ]
+      ]
+    }
+  ]
+}

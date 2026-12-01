@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2022-annual-keikaku-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築士は、他人の求めに応じ報酬を得て、建築物の建築に関する法令に基づく手続きの代理を行う場合、建築士事務所に所属する必要がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築士は、設計契約を結んだ委任者に対し、法律に定められていない内容であっても、建築士として一般的に要求されるだけの注意を尽くす義務がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築基準法は、国民の生命、健康及び財産の保護を図り、公共の福祉の増進に資することを目的として、建築物の敷地、構造、設備及び用途に関する平均的な基準を定めている。"
+      },
+      {
+        "label_official": "4",
+        "text": "我が国において2050 年までのカーボンニュートラルの実現のために、建築物においては、省エネルギー性能の確保や向上への取り組み、また、再生可能エネルギーの導入拡大等が求められている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築士の業務と建築基準法について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建築士の業務と建築基準法。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築士は、他人の求めに応じ報酬を得て、建築物の建築に関する法令に基づく手続きの代理を行う場合、建築士事務所に所属する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築士は、設計契約を結んだ委任者に対し、法律に定められていない内容であっても、建築士として一般的に要求されるだけの注意を尽くす義務がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築基準法は、国民の生命、健康及び財産の保護を図り、公共の福祉の増進に資することを目的として、建築物の敷地、構造、設備及び用途に関する平均的な基準を定めている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。我が国において2050年までのカーボンニュートラルの実現のために、建築物においては、省エネルギー性能の確保や向上への取り組み、また、再生可能エネルギーの導入拡大等が求められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士の業務と建築基準法について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。建築基準法は、国民の生命、健康及び財産の保護を図り、公共の福祉の増進に資することを目的として、建築物の敷地、構造、設備及び用途に関する平均的な基準を定めている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q1.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「建築基準法は、国民の生命、健康及び財産の保護を図り、公共の福祉の増進に資することを目的として、建築物の敷地、構造、設備及び用途に関する平均的な基準を定めている」という内容でした。建築基準法第1条が定めるのは、生命、健康、財産の保護に必要な最低の基準である。「平均的な基準」とした肢が不適当である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築士は、他人の求めに応じ報酬を得て、建築物の建築に関する法令に基づく手続きの代理を行う場合、建築士事務所に所属する必要がある」という内容でした。法令に基づく手続代理を報酬を得て業として行う場合、建築士事務所の登録制度が適用される。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築士は、設計契約を結んだ委任者に対し、法律に定められていない内容であっても、建築士として一般的に要求されるだけの注意を尽くす義務がある」という内容でした。設計契約では、委任された専門家として通常求められる注意を尽くす必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「我が国において2050年までのカーボンニュートラルの実現のために、建築物においては、省エネルギー性能の確保や向上への取り組み、また、再生可能エネルギーの導入拡大等が求められている」という内容でした。建築物のエネルギー需要を減らし、再生可能エネルギーを活用することは脱炭素化につながる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築基準法第1条が定めるのは、生命、健康、財産の保護に必要な最低の基準です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築士は、他人の求めに応じ報酬を得て、建築物の建築に関する法令に基づく手続きの代理を行う場合、建築士事務所に所属する必要がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q1.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築士は、設計契約を結んだ委任者に対し、法律に定められていない内容であっても、建築士として一般的に要求されるだけの注意を尽くす義務がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q1.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築基準法は、国民の生命、健康及び財産の保護を図り、公共の福祉の増進に資することを目的として、建築物の敷地、構造、設備及び用途に関する平均的な基準を定めている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q1.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "我が国において2050 年までのカーボンニュートラルの実現のために、建築物においては、省エネルギー性能の確保や向上への取り組み、また、再生可能エネルギーの導入拡大等が求められている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q1.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q1.c09",
+        "keikaku.q1.c13"
+      ],
+      "kind": "table",
+      "title": "建築士の業務と建築基準法",
+      "rows": [
+        [
+          "判断のポイント",
+          "建築基準法第1条が定めるのは、生命・健康・財産の保護に必要な最低の基準である"
+        ],
+        [
+          "適用条件",
+          "「平均的な基準」とした肢が不適当である"
+        ]
+      ]
+    }
+  ]
+}

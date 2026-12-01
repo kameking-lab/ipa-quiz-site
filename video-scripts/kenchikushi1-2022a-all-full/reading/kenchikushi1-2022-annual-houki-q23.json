@@ -1,0 +1,264 @@
+{
+  "question_id": "kenchikushi1-2022-annual-houki-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka3.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "A欄に掲げる「建築士等に義務付けられる行為等」とB欄に掲げる「義務付けの対象等」の組合せのうち、B欄において、建築士法による義務付けの対象等とされていないものを含むものは、 次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築士免許証（免許証明書を含む。）の提示：設計等の委託者から請求があったとき／建築主に対して、契約内容などの重要事項の説明をするとき"
+      },
+      {
+        "label_official": "2",
+        "text": "定期講習の受講：全ての一級建築士／全ての二級建築士／全ての木造建築士／全ての構造設計一級建築士／全ての設備設計一級建築士"
+      },
+      {
+        "label_official": "3",
+        "text": "設計図書その他の書面への記名：一級建築士、二級建築士又は木造建築士が、設計を行ったとき／構造設計一級建築士が、構造関係規定の法適合確認を行ったとき／設備設計一級建築士が、設備関係規定の法適合確認を行ったとき"
+      },
+      {
+        "label_official": "4",
+        "text": "建築士事務所に閲覧のために備え置く書類：建築士事務所の業務の実績を記載した書類／建築士事務所に属する建築士の氏名及び業務の実績を記載した書類／損害賠償に必要な金額を担保するための措置の内容を記載した書類／建築士事務所の業務及び財務に関する書類"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築士法の提示、講習、記名について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "houki.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。建築士法の提示、講習、記名。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "houki.q23.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q23.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー欄に掲げる「建築士等に義務付けられる行為等」とビー欄に掲げる「義務付けの対象等」の組合せのうち、ビー欄において、建築士法による義務付けの対象等とされていないものを含むものは、 次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "houki.q23.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表の左は建築士に義務付けられる行為、右は義務の対象です。免許証の提示、定期講習、設計図書などへの記名、閲覧用に備えておく書類の順に、各行の内容を読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "houki.q23.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築士免許証、免許証明書を含む。の提示。設計等の委託者から請求があったとき、建築主に対して、契約内容などの重要事項の説明をするとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q23.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。定期講習の受講。全ての一級建築士、全ての二級建築士、全ての木造建築士、全ての構造設計一級建築士、全ての設備設計一級建築士。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q23.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。設計図書その他の書面への記名。一級建築士、二級建築士又は木造建築士が、設計を行ったとき、構造設計一級建築士が、構造関係規定の法適合確認を行ったとき、設備設計一級建築士が、設備関係規定の法適合確認を行ったとき。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q23.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築士事務所に閲覧のために備え置く書類。建築士事務所の業務の実績を記載した書類、建築士事務所に属する建築士の氏名及び業務の実績を記載した書類、損害賠償に必要な金額を担保するための措置の内容を記載した書類、建築士事務所の業務及び財務に関する書類。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q23.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築士法の提示、講習、記名について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "houki.q23.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。定期講習の受講。全ての一級建築士、全ての二級建築士、全ての木造建築士、全ての構造設計一級建築士、全ての設備設計一級建築士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q23.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「定期講習の受講。全ての一級建築士、全ての二級建築士、全ての木造建築士、全ての構造設計一級建築士、全ての設備設計一級建築士」という内容でした。建築士法第22条の2で一級、二級、木造建築士に課される定期講習は、建築士事務所に所属する者が対象です。構造設計、設備設計一級建築士には別に定期講習があります。\n法令は出題時点の令和4年1月1日現在の施行規定に基づきます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "houki.q23.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築士免許証、免許証明書を含む。の提示。設計等の委託者から請求があったとき、建築主に対して、契約内容などの重要事項の説明をするとき」という内容でした。建築士法第19条の2は委託者から請求されたとき、第24条の7は重要事項を説明するときの免許証等の提示を定めています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "houki.q23.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「設計図書その他の書面への記名。一級建築士、二級建築士又は木造建築士が、設計を行ったとき、構造設計一級建築士が、構造関係規定の法適合確認を行ったとき、設備設計一級建築士が、設備関係規定の法適合確認を行ったとき」という内容でした。設計図書の記名は第20条、構造関係規定と設備関係規定の適合確認の表示、記名は第20条の2と第20条の3に定められています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "houki.q23.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「建築士事務所に閲覧のために備え置く書類。建築士事務所の業務の実績を記載した書類、建築士事務所に属する建築士の氏名及び業務の実績を記載した書類、損害賠償に必要な金額を担保するための措置の内容を記載した書類、建築士事務所の業務及び財務に関する書類」という内容でした。建築士法第24条の6は業務の実績、所属建築士、賠償資力を担保する措置の内容、所定の業務、財務関係書類を閲覧書類としています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "houki.q23.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築士法第22条の2で一級、二級、木造建築士に課される定期講習は、建築士事務所に所属する者が対象です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築士免許証（免許証明書を含む。）の提示：設計等の委託者から請求があったとき／建築主に対して、契約内容などの重要事項の説明をするとき",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "定期講習の受講：全ての一級建築士／全ての二級建築士／全ての木造建築士／全ての構造設計一級建築士／全ての設備設計一級建築士",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "houki.q23.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "設計図書その他の書面への記名：一級建築士、二級建築士又は木造建築士が、設計を行ったとき／構造設計一級建築士が、構造関係規定の法適合確認を行ったとき／設備設計一級建築士が、設備関係規定の法適合確認を行ったとき",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築士事務所に閲覧のために備え置く書類：建築士事務所の業務の実績を記載した書類／建築士事務所に属する建築士の氏名及び業務の実績を記載した書類／損害賠償に必要な金額を担保するための措置の内容を記載した書類／建築士事務所の業務及び財務に関する書類",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "houki.q23.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": ":",
+      "meaning": "式または区切りの記号",
+      "reading": "。"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の左は建築士に義務付けられる行為、右は義務の対象です。免許証の提示、定期講習、設計図書などへの記名、閲覧用に備えておく書類の順に、各行の内容を読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi1/2022-houki/q23.webp"
+  ]
+}

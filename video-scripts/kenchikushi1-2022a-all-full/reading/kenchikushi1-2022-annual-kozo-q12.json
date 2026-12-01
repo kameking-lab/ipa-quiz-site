@@ -1,0 +1,228 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "鉄筋コンクリート構造に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "曲げ降伏する梁部材の靱性を高めるために、梁せい及び引張側の鉄筋量を変えることなく、梁幅を大きくした。"
+      },
+      {
+        "label_official": "2",
+        "text": "梁部材のクリープによるたわみを減らすために、引張側の鉄筋量を変えることなく、圧縮側の鉄筋量を減らした。"
+      },
+      {
+        "label_official": "3",
+        "text": "耐力壁は、一般に、付着割裂破壊が発生しにくいことから、付着割裂破壊の検討を省略した。"
+      },
+      {
+        "label_official": "4",
+        "text": "下階の柱抜けによりフィーレンディール架構が形成されるので、剛床仮定を設けず、上下弦材となる梁では軸方向力を考慮した断面算定を行った。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "梁の長期たわみについて、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。梁の長期たわみ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリート構造に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。曲げ降伏する梁部材の靱性を高めるために、梁せい及び引張側の鉄筋量を変えることなく、梁幅を大きくした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。梁部材のクリープによるたわみを減らすために、引張側の鉄筋量を変えることなく、圧縮側の鉄筋量を減らした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。耐力壁は、一般に、付着割裂破壊が発生しにくいことから、付着割裂破壊の検討を省略した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。下階の柱抜けによりフィーレンディール架構が形成されるので、剛床仮定を設けず、上下弦材となる梁では軸方向力を考慮した断面算定を行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "梁の長期たわみについて、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。梁部材のクリープによるたわみを減らすために、引張側の鉄筋量を変えることなく、圧縮側の鉄筋量を減らした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「梁部材のクリープによるたわみを減らすために、引張側の鉄筋量を変えることなく、圧縮側の鉄筋量を減らした」という内容でした。持続荷重で圧縮側コンクリートのクリープが進むと、梁の長期たわみが増える。圧縮鉄筋はその圧縮変形を拘束するため、鉄筋量を減らすとたわみを抑える効果が弱くなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「曲げ降伏する梁部材の靱性を高めるために、梁せい及び引張側の鉄筋量を変えることなく、梁幅を大きくした」という内容でした。梁幅を広げると同じ引張鉄筋量に対して圧縮側コンクリートの幅が広がり、曲げ降伏後の変形能力の確保に有利となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「耐力壁は、一般に、付着割裂破壊が発生しにくいことから、付着割裂破壊の検討を省略した」という内容でした。耐力壁は梁などに比べ主筋が分散されるため、一般にこの形式の付着割裂が支配しにくい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「下階の柱抜けによりフィーレンディール架構が形成されるので、剛床仮定を設けず、上下弦材となる梁では軸方向力を考慮した断面算定を行った」という内容でした。柱を抜いた上下の梁はフィーレンディール架構の弦材として力を伝えるため、軸力の影響も評価する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "持続荷重で圧縮側コンクリートのクリープが進むと、梁の長期たわみが増える。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "曲げ降伏する梁部材の靱性を高めるために、梁せい及び引張側の鉄筋量を変えることなく、梁幅を大きくした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q12.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "梁部材のクリープによるたわみを減らすために、引張側の鉄筋量を変えることなく、圧縮側の鉄筋量を減らした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q12.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "耐力壁は、一般に、付着割裂破壊が発生しにくいことから、付着割裂破壊の検討を省略した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q12.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "下階の柱抜けによりフィーレンディール架構が形成されるので、剛床仮定を設けず、上下弦材となる梁では軸方向力を考慮した断面算定を行った。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q12.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q12.c09",
+        "kozo.q12.c13"
+      ],
+      "kind": "table",
+      "title": "梁の長期たわみ",
+      "rows": [
+        [
+          "判断のポイント",
+          "持続荷重で圧縮側コンクリートのクリープが進むと、梁の長期たわみが増える"
+        ],
+        [
+          "適用条件",
+          "圧縮鉄筋はその圧縮変形を拘束するため、鉄筋量を減らすとたわみを抑える効果が弱くなる"
+        ]
+      ]
+    }
+  ]
+}

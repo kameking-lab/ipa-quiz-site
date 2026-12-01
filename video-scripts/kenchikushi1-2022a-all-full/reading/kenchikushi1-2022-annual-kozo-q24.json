@@ -1,0 +1,240 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "免震構造、制振構造及び耐震改修に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "免震構造において、積層ゴムアイソレータの座屈応力度は一次形状係数S1（ゴム1 層の側面積に対するゴムの受圧面積の比）が大きいほど大きくなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "制振構造による耐震改修は、制振装置を既存建築物に設置し、建築物の固有周期を長くすることにより、建築物に作用する地震力を低減し、耐震性の向上を図るものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "制振ダンパーによるエネルギー吸収機構を適用した建築物のモデル化においては、制振ダンパーの取付け部周辺の変形を適切に評価しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "耐震改修には強度補強、靱性補強、損傷集中の回避等のほかに、減築等により建築物に作用する地震力を低減する方法がある。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "免震、制振、耐震改修について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。免震、制振、耐震改修。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "免震構造、制振構造及び耐震改修に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q24.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。免震構造において、積層ゴムアイソレータの座屈応力度は一次形状係数エス1、ゴム1層の側面積に対するゴムの受圧面積の比、が大きいほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q24.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。制振構造による耐震改修は、制振装置を既存建築物に設置し、建築物の固有周期を長くすることにより、建築物に作用する地震力を低減し、耐震性の向上を図るものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q24.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。制振ダンパーによるエネルギー吸収機構を適用した建築物のモデル化においては、制振ダンパーの取付け部周辺の変形を適切に評価しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q24.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。耐震改修には強度補強、靱性補強、損傷集中の回避等のほかに、減築等により建築物に作用する地震力を低減する方法がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q24.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "免震、制振、耐震改修について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q24.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。制振構造による耐震改修は、制振装置を既存建築物に設置し、建築物の固有周期を長くすることにより、建築物に作用する地震力を低減し、耐震性の向上を図るものである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q24.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「制振構造による耐震改修は、制振装置を既存建築物に設置し、建築物の固有周期を長くすることにより、建築物に作用する地震力を低減し、耐震性の向上を図るものである」という内容でした。免震は建物の周期を長くして地震時の応答を小さくすることを主な仕組みとする。制振改修ではダンパーなどに変形を生じさせ、振動エネルギーを吸収させる点に着目する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q24.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「免震構造において、積層ゴムアイソレータの座屈応力度は一次形状係数エス1、ゴム1層の側面積に対するゴムの受圧面積の比、が大きいほど大きくなる」という内容でした。一次形状係数が大きいゴム層は側方に膨らみにくく、積層ゴムの座屈抵抗を確保しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q24.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「制振ダンパーによるエネルギー吸収機構を適用した建築物のモデル化においては、制振ダンパーの取付け部周辺の変形を適切に評価しなければならない」という内容でした。ダンパー周辺が変形するとダンパーに伝わる変形が変わり、吸収できるエネルギーにも影響する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q24.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「耐震改修には強度補強、靱性補強、損傷集中の回避等のほかに、減築等により建築物に作用する地震力を低減する方法がある」という内容でした。減築は建物の重量を減らし、地震時に生じる慣性力を低減する手段となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q24.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "免震は建物の周期を長くして地震時の応答を小さくすることを主な仕組みとする。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "免震構造において、積層ゴムアイソレータの座屈応力度は一次形状係数S1（ゴム1 層の側面積に対するゴムの受圧面積の比）が大きいほど大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q24.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "制振構造による耐震改修は、制振装置を既存建築物に設置し、建築物の固有周期を長くすることにより、建築物に作用する地震力を低減し、耐震性の向上を図るものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q24.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "制振ダンパーによるエネルギー吸収機構を適用した建築物のモデル化においては、制振ダンパーの取付け部周辺の変形を適切に評価しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q24.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "耐震改修には強度補強、靱性補強、損傷集中の回避等のほかに、減築等により建築物に作用する地震力を低減する方法がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q24.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字・略号",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kozo.q24.c09",
+        "kozo.q24.c13"
+      ],
+      "kind": "table",
+      "title": "免震・制振・耐震改修",
+      "rows": [
+        [
+          "判断のポイント",
+          "免震は建物の周期を長くして地震時の応答を小さくすることを主な仕組みとする"
+        ],
+        [
+          "適用条件",
+          "制振改修ではダンパーなどに変形を生じさせ、振動エネルギーを吸収させる点に着目する"
+        ]
+      ]
+    }
+  ]
+}

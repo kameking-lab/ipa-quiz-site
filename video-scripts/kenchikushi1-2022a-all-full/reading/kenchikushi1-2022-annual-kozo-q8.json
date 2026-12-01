@@ -1,0 +1,215 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kozo-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka4_5.pdf#page=9",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築基準法における建築物に作用する積雪荷重に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "屋根面における積雪量が不均等となるおそれのある場合においては、その影響を考慮して積雪荷重を計算しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "垂直積雪量が1 mを超える場合、雪下ろしの実況に応じて垂直積雪量を1 mまで減らして積雪荷重を計算した建築物については、その出入口、主要な居室又はその他の見やすい場所に、その軽減の実況その他必要な事項を表示しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "多雪区域以外の区域における大スパン等の一定の条件を満たす緩勾配屋根を有する建築物では、屋根版の構造種別によっては、構造計算において用いる積雪荷重に積雪後の降雨を考慮した割増係数を乗じることが求められる場合がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "多雪区域を指定する基準において、積雪の初終間日数の平年値が30 日以上の区域であっても、垂直積雪量が1 m未満の場合は、多雪区域とはならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、積雪荷重について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kozo.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。積雪荷重。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kozo.q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法における建築物に作用する積雪荷重に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kozo.q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。屋根面における積雪量が不均等となるおそれのある場合においては、その影響を考慮して積雪荷重を計算しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。垂直積雪量が1メートルを超える場合、雪下ろしの実況に応じて垂直積雪量を1メートルまで減らして積雪荷重を計算した建築物については、その出入口、主要な居室又はその他の見やすい場所に、その軽減の実況その他必要な事項を表示しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。多雪区域以外の区域における大スパン等の一定の条件を満たす緩勾配屋根を有する建築物では、屋根版の構造種別によっては、構造計算において用いる積雪荷重に積雪後の降雨を考慮した割増係数を乗じることが求められる場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。多雪区域を指定する基準において、積雪の初終間日数の平年値が30日以上の区域であっても、垂直積雪量が1メートル未満の場合は、多雪区域とはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、積雪荷重について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kozo.q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。多雪区域を指定する基準において、積雪の初終間日数の平年値が30日以上の区域であっても、垂直積雪量が1メートル未満の場合は、多雪区域とはならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q8.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「多雪区域を指定する基準において、積雪の初終間日数の平年値が30日以上の区域であっても、垂直積雪量が1メートル未満の場合は、多雪区域とはならない」という内容でした。多雪区域の指定基準には、垂直積雪量1メートル以上という基準と、積雪の初終間日数の平年値30日以上という基準がある。どちらかに該当すれば指定の基準を満たし得る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kozo.q8.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「屋根面における積雪量が不均等となるおそれのある場合においては、その影響を考慮して積雪荷重を計算しなければならない」という内容でした。吹きだまりなどで雪が偏る屋根では、均等に積もる場合だけでなく不均等な荷重も考える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kozo.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「垂直積雪量が1メートルを超える場合、雪下ろしの実況に応じて垂直積雪量を1メートルまで減らして積雪荷重を計算した建築物については、その出入口、主要な居室又はその他の見やすい場所に、その軽減の実況その他必要な事項を表示しなければならない」という内容でした。雪下ろしを前提に荷重を軽減した場合は、建物の利用者が見られる場所に軽減の条件を表示する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kozo.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「多雪区域以外の区域における大スパン等の一定の条件を満たす緩勾配屋根を有する建築物では、屋根版の構造種別によっては、構造計算において用いる積雪荷重に積雪後の降雨を考慮した割増係数を乗じることが求められる場合がある」という内容でした。多雪区域外でも、大スパンの緩勾配屋根など一定の条件下では、雪に雨が加わることによる荷重増を考慮する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kozo.q8.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "多雪区域の指定基準には、垂直積雪量1メートル以上という基準と、積雪の初終間日数の平年値30日以上という基準がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "屋根面における積雪量が不均等となるおそれのある場合においては、その影響を考慮して積雪荷重を計算しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q8.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "垂直積雪量が1 mを超える場合、雪下ろしの実況に応じて垂直積雪量を1 mまで減らして積雪荷重を計算した建築物については、その出入口、主要な居室又はその他の見やすい場所に、その軽減の実況その他必要な事項を表示しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q8.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "多雪区域以外の区域における大スパン等の一定の条件を満たす緩勾配屋根を有する建築物では、屋根版の構造種別によっては、構造計算において用いる積雪荷重に積雪後の降雨を考慮した割増係数を乗じることが求められる場合がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kozo.q8.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "多雪区域を指定する基準において、積雪の初終間日数の平年値が30 日以上の区域であっても、垂直積雪量が1 m未満の場合は、多雪区域とはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kozo.q8.c09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    }
+  ]
+}

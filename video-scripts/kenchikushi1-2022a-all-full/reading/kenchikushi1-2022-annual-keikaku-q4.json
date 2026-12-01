@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2022-annual-keikaku-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "特定の用途に供する建築物に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "博物館の計画に当たり、一般収蔵庫のほかに、収蔵品の適正な保護のために低湿収蔵庫と高湿収蔵庫を設け、それぞれに前室としてならし室を設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "図書館の計画に当たり、来館者が静かに本を閲覧・検索するためのブラウジングコーナーやレファレンスコーナーを閉架式書庫内に設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "小学校の計画に当たり、細菌の繁殖や水はねによる汚染を防止するために、給食室の床を乾燥した状態に保つドライシステムを導入した。"
+      },
+      {
+        "label_official": "4",
+        "text": "危険物貯蔵庫の計画に当たり、貯蔵物が爆発した際の周囲に対する安全性に考慮し、天井は設けずに軽量な不燃材料で屋根を葺いた。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "用途別の計画について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。用途別の計画。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "特定の用途に供する建築物に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。博物館の計画に当たり、一般収蔵庫のほかに、収蔵品の適正な保護のために低湿収蔵庫と高湿収蔵庫を設け、それぞれに前室としてならし室を設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図書館の計画に当たり、来館者が静かに本を閲覧、検索するためのブラウジングコーナーやレファレンスコーナーを閉架式書庫内に設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。小学校の計画に当たり、細菌の繁殖や水はねによる汚染を防止するために、給食室の床を乾燥した状態に保つドライシステムを導入した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。危険物貯蔵庫の計画に当たり、貯蔵物が爆発した際の周囲に対する安全性に考慮し、天井は設けずに軽量な不燃材料で屋根を葺いた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "用途別の計画について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。図書館の計画に当たり、来館者が静かに本を閲覧、検索するためのブラウジングコーナーやレファレンスコーナーを閉架式書庫内に設けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q4.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「図書館の計画に当たり、来館者が静かに本を閲覧、検索するためのブラウジングコーナーやレファレンスコーナーを閉架式書庫内に設けた」という内容でした。閉架式書庫は資料を保管し、職員が資料を出納する区域である。利用者が本を見比べたり、司書に調べものを相談したりする場所は、利用者が入れる区域に計画する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q4.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「博物館の計画に当たり、一般収蔵庫のほかに、収蔵品の適正な保護のために低湿収蔵庫と高湿収蔵庫を設け、それぞれに前室としてならし室を設けた」という内容でした。収蔵品に応じて湿度条件の異なる収蔵庫を分け、前室で急激な環境変化を抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「小学校の計画に当たり、細菌の繁殖や水はねによる汚染を防止するために、給食室の床を乾燥した状態に保つドライシステムを導入した」という内容でした。床を乾燥させて使うことで水はねによる汚染や細菌の増殖を抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「危険物貯蔵庫の計画に当たり、貯蔵物が爆発した際の周囲に対する安全性に考慮し、天井は設けずに軽量な不燃材料で屋根を葺いた」という内容でした。軽量な屋根とし、天井を省く考え方は、爆発圧力を上方へ逃がすためである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "閉架式書庫は資料を保管し、職員が資料を出納する区域です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "博物館の計画に当たり、一般収蔵庫のほかに、収蔵品の適正な保護のために低湿収蔵庫と高湿収蔵庫を設け、それぞれに前室としてならし室を設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図書館の計画に当たり、来館者が静かに本を閲覧・検索するためのブラウジングコーナーやレファレンスコーナーを閉架式書庫内に設けた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q4.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "小学校の計画に当たり、細菌の繁殖や水はねによる汚染を防止するために、給食室の床を乾燥した状態に保つドライシステムを導入した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "危険物貯蔵庫の計画に当たり、貯蔵物が爆発した際の周囲に対する安全性に考慮し、天井は設けずに軽量な不燃材料で屋根を葺いた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q4.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q4.c09",
+        "keikaku.q4.c13"
+      ],
+      "kind": "table",
+      "title": "用途別の計画",
+      "rows": [
+        [
+          "判断のポイント",
+          "閉架式書庫は資料を保管し、職員が資料を出納する区域である"
+        ],
+        [
+          "適用条件",
+          "利用者が本を見比べたり、司書に調べものを相談したりする場所は、利用者が入れる区域に計画する"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "question_id": "kenchikushi1-2022-annual-keikaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築積算に関する次の記述のうち、建築工事建築数量積算研究会「建築数量積算基準・同解説」に照らして、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄骨材料の所要数量において、アンカーボルトについては設計数量に対する割増しは行わない。"
+      },
+      {
+        "label_official": "2",
+        "text": "石材の主仕上げの所要数量において、1か所当たりの面積が0.1 m²以下の開口部による石材の欠除については、原則として、ないものとして計測・計算する。"
+      },
+      {
+        "label_official": "3",
+        "text": "防水層等の所要数量において、シート防水のシートの重ね代は、計測数量に5 ％の割増しをすることを標準とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "純工事費は、直接工事費と共通仮設費を合わせたものである。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築積算について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築積算。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築積算に関する次の記述のうち、建築工事建築数量積算研究会「建築数量積算基準、同解説」に照らして、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄骨材料の所要数量において、アンカーボルトについては設計数量に対する割増しは行わない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q19.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。石材の主仕上げの所要数量において、1か所当たりの面積が0.1平方メートル以下の開口部による石材の欠除については、原則として、ないものとして計測、計算する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。防水層等の所要数量において、シート防水のシートの重ね代は、計測数量に5パーセントの割増しをすることを標準とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。純工事費は、直接工事費と共通仮設費を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q19.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築積算について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q19.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。防水層等の所要数量において、シート防水のシートの重ね代は、計測数量に5パーセントの割増しをすることを標準とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q19.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「防水層等の所要数量において、シート防水のシートの重ね代は、計測数量に5パーセントの割増しをすることを標準とする」という内容でした。シート防水の重ね代を、計測数量に一律5パーセント加算するという規定はない。 防水層の計測と、材料や工事単価に含める施工上の重ねを区別する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q19.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄骨材料の所要数量において、アンカーボルトについては設計数量に対する割増しは行わない」という内容でした。アンカーボルトは個別の設計数量に基づき、鋼材の所要数量の割増しを適用しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q19.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「石材の主仕上げの所要数量において、1か所当たりの面積が0.1平方メートル以下の開口部による石材の欠除については、原則として、ないものとして計測、計算する」という内容でした。小さい開口部による仕上げの欠如は、一定面積以下なら原則として控除しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q19.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「純工事費は、直接工事費と共通仮設費を合わせたものである」という内容でした。純工事費は直接工事費と共通仮設費の合計。現場管理費などを加える前の金額である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q19.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シート防水の重ね代を、計測数量に一律5パーセント加算するという規定はない。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨材料の所要数量において、アンカーボルトについては設計数量に対する割増しは行わない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "石材の主仕上げの所要数量において、1か所当たりの面積が0.1 m²以下の開口部による石材の欠除については、原則として、ないものとして計測・計算する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "防水層等の所要数量において、シート防水のシートの重ね代は、計測数量に5 ％の割増しをすることを標準とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q19.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "純工事費は、直接工事費と共通仮設費を合わせたものである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q19.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q19.c09",
+        "keikaku.q19.c13"
+      ],
+      "kind": "table",
+      "title": "建築積算",
+      "rows": [
+        [
+          "判断のポイント",
+          "シート防水の重ね代を、計測数量に一律5%加算するという規定はない"
+        ],
+        [
+          "適用条件",
+          "防水層の計測と、材料や工事単価に含める施工上の重ねを区別する"
+        ]
+      ]
+    }
+  ]
+}

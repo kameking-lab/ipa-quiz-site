@@ -1,0 +1,267 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kankyo-setsubi-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "室容積200 m³の居室に25人の在室者がおり、換気回数4回で換気がなされているとき、定常状態におけるこの室内の二酸化炭素濃度として最も適当な値は、次のうちどれか。ただし、一人当たりの二酸化炭素発生量は0.016 m³/（h・人）とし、在室者から発生した二酸化炭素は直ちに室全体に一様に拡散するものとする。また、外気の二酸化炭素濃度は400 ppmとし、隙間風は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "700 ppm"
+      },
+      {
+        "label_official": "2",
+        "text": "800 ppm"
+      },
+      {
+        "label_official": "3",
+        "text": "900 ppm"
+      },
+      {
+        "label_official": "4",
+        "text": "1,000 ppm"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "換気量と二酸化炭素濃度について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kankyo-setsubi.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。換気量と二酸化炭素濃度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "室容積200立方メートルの居室に25人の在室者がおり、換気回数4回で換気がなされているとき、定常状態におけるこの室内の二酸化炭素濃度として最も適当な値は、次のうちどれか。ただし、一人当たりの二酸化炭素発生量は0.016立方メートル毎時、人、とし、在室者から発生した二酸化炭素は直ちに室全体に一様に拡散するものとする。また、外気の二酸化炭素濃度は400ピーピーエムとし、隙間風は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。700ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。800ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。900ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1000ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "換気量と二酸化炭素濃度について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q3.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。900ピーピーエム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「900ピーピーエム」という内容でした。部屋の体積200立方メートルを1時間に4回入れ替えるので、換気量は毎時800立方メートルです。25人が1人当たり毎時0.016立方メートルの二酸化炭素を出すので、合計0.40です。0.40を800で割ると、外気より0.0005、つまり500ピーピーエム増えます。外気は400なので、室内は900ピーピーエムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「700ピーピーエム」という内容でした。外気400ピーピーエムに300ピーピーエムを加えた値。人数と換気量から求まる増分は500ピーピーエムである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「800ピーピーエム」という内容でした。増分を400ピーピーエムとした値であり、発生量0.40立方メートル毎時と換気量800立方メートル毎時の比に合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1000ピーピーエム」という内容でした。増分を600ピーピーエムとした値。設問の条件で生じる増分より100ピーピーエム大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q3.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "換気量と二酸化炭素の発生量から外気に加わる分を求め、外気濃度に足します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "700 ppm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q3.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "800 ppm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q3.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "900 ppm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kankyo-setsubi.q3.c09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1,000 ppm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q3.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "数値の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "m³/(h",
+      "meaning": "数値の単位",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "数値の単位",
+      "reading": "ピーピーエム"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "数値の単位",
+      "reading": "立方メートル毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kankyo-setsubi.q3.c09",
+      "kind": "calc",
+      "title": "換気量と二酸化炭素濃度",
+      "rows": [
+        [
+          "換気量",
+          "200×4＝800 m³/h"
+        ],
+        [
+          "CO₂発生量",
+          "25×0.016＝0.40 m³/h"
+        ],
+        [
+          "外気からの増分",
+          "0.40/800＝500 ppm"
+        ],
+        [
+          "室内濃度",
+          "400＋500＝900 ppm"
+        ]
+      ],
+      "pinned_numbers": [
+        "200 m³",
+        "25人",
+        "4回/h",
+        "外気400 ppm"
+      ],
+      "progressive": true
+    }
+  ]
+}

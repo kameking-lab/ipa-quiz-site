@@ -1,0 +1,251 @@
+{
+  "question_id": "kenchikushi1-2022-annual-keikaku-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "建築物の各部の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "総合病院の改修計画において、一般病床の床面積が内法15 m²の2床室を、小児専用の4床室とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "市民ホールに設ける300 席の小ホールの計画において、車椅子使用者用を含めて客席配置の自由度を高めるため、平土間形式とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "小学校の計画において、低学年の普通教室（35 人）の平面形状は、情報端末や教科書等の教材の使用に配慮した机等のサイズ拡大を考慮し、流し台を含めて9 m  ×  9 mとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "ホテルの計画において、車椅子使用者用客室の出入口には、有効幅員が80 cmの引戸を採用し、取っ手側に幅45 cmの接近できるスペースを設けた。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築物の各部について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "keikaku.q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。建築物の各部。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の各部の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。総合病院の改修計画において、一般病床の床面積が内法15平方メートルの2床室を、小児専用の4床室とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。市民ホールに設ける300席の小ホールの計画において、車椅子使用者用を含めて客席配置の自由度を高めるため、平土間形式とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q8.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。小学校の計画において、低学年の普通教室、35人、の平面形状は、情報端末や教科書等の教材の使用に配慮した机等のサイズ拡大を考慮し、流し台を含めて9メートル掛ける9メートルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q8.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ホテルの計画において、車椅子使用者用客室の出入口には、有効幅員が80センチメートルの引戸を採用し、取っ手側に幅45センチメートルの接近できるスペースを設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q8.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の各部について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "keikaku.q8.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。総合病院の改修計画において、一般病床の床面積が内法15平方メートルの2床室を、小児専用の4床室とした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「総合病院の改修計画において、一般病床の床面積が内法15平方メートルの2床室を、小児専用の4床室とした」という内容でした。病室15平方メートルを4床で使うと1床当たり3.75平方メートルである。医療法施行規則第16条の一般病室6.4平方メートルの基準を、小児専用病室の特例で3分の2にしても約4.27平方メートルが必要となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "keikaku.q8.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「市民ホールに設ける300席の小ホールの計画において、車椅子使用者用を含めて客席配置の自由度を高めるため、平土間形式とした」という内容でした。床の段差がない計画にすると客席と車椅子使用者用の位置を用途に合わせて構成しやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "keikaku.q8.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「小学校の計画において、低学年の普通教室、35人、の平面形状は、情報端末や教科書等の教材の使用に配慮した机等のサイズ拡大を考慮し、流し台を含めて9メートル掛ける9メートルとした」という内容でした。机だけでなく教材や機器を使う領域と、流し台を含めた教室全体の使い方を見込んでいる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "keikaku.q8.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ホテルの計画において、車椅子使用者用客室の出入口には、有効幅員が80センチメートルの引戸を採用し、取っ手側に幅45センチメートルの接近できるスペースを設けた」という内容でした。引戸と接近スペースにより、車椅子のまま取っ手に近づき、戸を開けやすくする。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "keikaku.q8.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "病室15平方メートルを4床で使うと1床当たり3.75平方メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "総合病院の改修計画において、一般病床の床面積が内法15 m²の2床室を、小児専用の4床室とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "keikaku.q8.c09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "市民ホールに設ける300 席の小ホールの計画において、車椅子使用者用を含めて客席配置の自由度を高めるため、平土間形式とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "小学校の計画において、低学年の普通教室（35 人）の平面形状は、情報端末や教科書等の教材の使用に配慮した机等のサイズ拡大を考慮し、流し台を含めて9 m  ×  9 mとした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ホテルの計画において、車椅子使用者用客室の出入口には、有効幅員が80 cmの引戸を採用し、取っ手側に幅45 cmの接近できるスペースを設けた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "keikaku.q8.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "2/3",
+      "meaning": "数値の分数",
+      "reading": "3分の2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "keikaku.q8.c09",
+        "keikaku.q8.c13"
+      ],
+      "kind": "table",
+      "title": "建築物の各部",
+      "rows": [
+        [
+          "判断のポイント",
+          "病室15 m²を4床で使うと1床当たり3.75 m²である"
+        ]
+      ]
+    }
+  ]
+}

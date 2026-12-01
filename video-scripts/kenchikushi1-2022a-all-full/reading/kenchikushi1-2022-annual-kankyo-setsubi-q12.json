@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchikushi1-2022-annual-kankyo-setsubi-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2022-1st-gokakukijun.pdf",
+    "law_reference_date": "2022-01-01"
+  },
+  "original": {
+    "prompt": "空気調和設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水蓄熱式空調システムは、熱源機器の容量を小さくできるとともに、電力需要の平準化を図ることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "送風機のエネルギー消費量は、同じ風量であれば、接続する長方形ダクトのアスペクト比（ダクト断面の短辺に対する長辺の比）を小さくするほど大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "変風量単一ダクト方式は、VAVユニットを部屋ごと又はゾーンごとに設けることによって、個別の温度制御を行うことができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "空調機に再熱コイルを設置する場合は、冷房時の部分負荷時において、設定室温での室内の湿度上昇を防ぐことはできるが、エネルギー消費量は多くなる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "空気調和設備について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kankyo-setsubi.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。空気調和設備。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空気調和設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水蓄熱式空調システムは、熱源機器の容量を小さくできるとともに、電力需要の平準化を図ることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。送風機のエネルギー消費量は、同じ風量であれば、接続する長方形ダクトのアスペクト比、ダクト断面の短辺に対する長辺の比、を小さくするほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。変風量単一ダクト方式は、ブイエーブイユニットを部屋ごと又はゾーンごとに設けることによって、個別の温度制御を行うことができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空調機に再熱コイルを設置する場合は、冷房時の部分負荷時において、設定室温での室内の湿度上昇を防ぐことはできるが、エネルギー消費量は多くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空気調和設備について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kankyo-setsubi.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。送風機のエネルギー消費量は、同じ風量であれば、接続する長方形ダクトのアスペクト比、ダクト断面の短辺に対する長辺の比、を小さくするほど大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「送風機のエネルギー消費量は、同じ風量であれば、接続する長方形ダクトのアスペクト比、ダクト断面の短辺に対する長辺の比、を小さくするほど大きくなる」という内容でした。長方形ダクトを同じ断面積で比較すると、正方形に近づくほど断面の周長が短くなる。空気と壁面の摩擦損失が抑えられ、同じ風量で必要な送風動力は小さくなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「水蓄熱式空調システムは、熱源機器の容量を小さくできるとともに、電力需要の平準化を図ることができる」という内容でした。時間をずらして蓄えた熱をピーク時に使うと、熱源の瞬時能力と電力ピークを抑えられる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「変風量単一ダクト方式は、ブイエーブイユニットを部屋ごと又はゾーンごとに設けることによって、個別の温度制御を行うことができる」という内容でした。ブイエーブイユニットで各ゾーンへの給気量を変え、同じ系統から供給しても室温を個別に調整できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「空調機に再熱コイルを設置する場合は、冷房時の部分負荷時において、設定室温での室内の湿度上昇を防ぐことはできるが、エネルギー消費量は多くなる」という内容でした。冷却除湿した空気を再加熱すれば室温を保ちながら除湿できるが、加熱分のエネルギーが要る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kankyo-setsubi.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "長方形ダクトを同じ断面積で比較すると、正方形に近づくほど断面の周長が短くなる。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水蓄熱式空調システムは、熱源機器の容量を小さくできるとともに、電力需要の平準化を図ることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q12.c10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "送風機のエネルギー消費量は、同じ風量であれば、接続する長方形ダクトのアスペクト比（ダクト断面の短辺に対する長辺の比）を小さくするほど大きくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kankyo-setsubi.q12.c09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "変風量単一ダクト方式は、VAVユニットを部屋ごと又はゾーンごとに設けることによって、個別の温度制御を行うことができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q12.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "空調機に再熱コイルを設置する場合は、冷房時の部分負荷時において、設定室温での室内の湿度上昇を防ぐことはできるが、エネルギー消費量は多くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kankyo-setsubi.q12.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "VAV",
+      "meaning": "英字・略号",
+      "reading": "ブイエーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kankyo-setsubi.q12.c09",
+        "kankyo-setsubi.q12.c13"
+      ],
+      "kind": "table",
+      "title": "空気調和設備",
+      "rows": [
+        [
+          "判断のポイント",
+          "長方形ダクトを同じ断面積で比較すると、正方形に近づくほど断面の周長が短くなる"
+        ],
+        [
+          "適用条件",
+          "空気と壁面の摩擦損失が抑えられ、同じ風量で必要な送風動力は小さくなる"
+        ]
+      ]
+    }
+  ]
+}
