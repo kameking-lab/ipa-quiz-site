@@ -1,0 +1,327 @@
+{
+  "question_id": "db-2022a-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "チェックポイントを取得するDBMSにおいて、図のような時間経過でシステム障害が発生した。前進復帰(ロールフォワード)によって障害回復できるトランザクションだけを全て挙げたものはどれか。",
+    "conditions": [
+      "〔時間関係〕T1：チェックポイント前に開始・コミット。T2：チェックポイント前に開始し、障害時に未完了。T3：チェックポイント後に開始し、障害時に未完了。T4：チェックポイント前に開始し、チェックポイント後かつ障害前にコミット。T5：チェックポイント後に開始し、障害前にコミット。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "T1"
+      },
+      {
+        "label_official": "イ",
+        "text": "T2 と T3"
+      },
+      {
+        "label_official": "ウ",
+        "text": "T4と T5"
+      },
+      {
+        "label_official": "エ",
+        "text": "T5"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "前進復帰で障害回復できるトランザクションだけを全て挙げたものはどれですか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "am1-09-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。障害時のデータ復旧。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "チェックポイントを取得するディービーエムエスにおいて、これから読み上げる時間経過でシステム障害が発生した。前進復帰、かっこ、ロールフォワード、かっこ閉じ、によって障害回復できるトランザクションだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "時間関係。ティーいち、チェックポイント前に開始、コミット。ティーに、チェックポイント前に開始し、障害時に未完了。ティーさん、チェックポイント後に開始し、障害時に未完了。ティーよん、チェックポイント前に開始し、チェックポイント後かつ障害前にコミット。ティーご、チェックポイント後に開始し、障害前にコミット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-05-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "時間軸にチェックポイントと障害の発生時点があり、5つの処理について開始とコミットの時点を示します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ティーいち。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-09-07-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ティーにとティーさん。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-09-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ティーよんとティーご。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-09-09-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ティーご。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-09-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "前進復帰で障害回復できるトランザクションだけを全て挙げたものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「ティーよんとティーご」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-09-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "チェックポイントは、復旧のためにデータを区切って記録する時点です。コミットは、更新を確定させる合図です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ティーいち」という内容でした。ティー1の更新は、チェックポイントより前に確定しています。再適用の必要はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-09-14-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ティーにとティーさん」という内容でした。ティー2とティー3は障害時に確定していません。未確定の変更は取り消す対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-09-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ティーよんとティーご」という内容でした。確定の時点を見ます。ティー1はチェックポイント前に確定し、再反映は不要です。ティー2とティー3は、障害が起きた時点で終わっていません。ティー4とティー5はチェックポイント後、障害前にコミットしたので、更新後の値をログから反映し直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-09-16-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ティーご」という内容でした。ティー5に加え、開始は早くてもチェックポイント後に確定したティー4が対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-09-17-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "前進復帰では、チェックポイント後、障害前に確定した更新をログから反映し直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "T1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-09-13-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "T2 と T3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-09-14-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "T4と T5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-09-15-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "T5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-09-16-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディービーエムエス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q09.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-09-12-reason",
+        "am1-09-13-reason",
+        "am1-09-14-reason",
+        "am1-09-15-reason",
+        "am1-09-16-reason",
+        "am1-09-17-summary"
+      ],
+      "kind": "timeline",
+      "title": "障害時のデータ復旧",
+      "rows": [
+        [
+          "チェックポイント前に確定",
+          "T1、反映済み"
+        ],
+        [
+          "障害時に未確定",
+          "T2・T3、更新を取り消す"
+        ],
+        [
+          "チェックポイント後に確定",
+          "T4・T5、前進復帰"
+        ]
+      ]
+    }
+  ]
+}

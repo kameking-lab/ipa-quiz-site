@@ -1,0 +1,274 @@
+{
+  "question_id": "db-2022a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクションの ACID 特性のうち、原子性 (atomicity)の記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "データベースの内容が矛盾のない状態であること"
+      },
+      {
+        "label_official": "イ",
+        "text": "トランザクションが正常終了すると、障害が発生しても更新結果はデータベースから消失しないこと"
+      },
+      {
+        "label_official": "ウ",
+        "text": "トランザクションの処理が全て実行されるか、全く実行されないかのいずれかで終了すること"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のトランザクションを同時に実行した場合と、順番に実行した場合の処理結果が一致すること"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "エーシーアイディー特性の原子性を表す記述として、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-15-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。トランザクションの原子性。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクションのエーシーアイディー特性のうち、原子性、かっこ、アトミシティー、かっこ閉じ、の記述として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。データベースの内容が矛盾のない状態であること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。トランザクションが正常終了すると、障害が発生しても更新結果はデータベースから消失しないこと。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。トランザクションの処理が全て実行されるか、全く実行されないかのいずれかで終了すること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のトランザクションを同時に実行した場合と、順番に実行した場合の処理結果が一致すること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーシーアイディー特性の原子性を表す記述として、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「トランザクションの処理が全て実行されるか、全く実行されないかのいずれかで終了すること」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "データベースでは、例えば振り込みの引き落としと入金を、1つにまとめた処理として扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「データベースの内容が矛盾のない状態であること」という内容でした。誤りです。制約などに照らしてデータベースが矛盾のない状態に保たれるのは、一貫性の説明です。原子性は、一つのトランザクションの処理を一部だけ反映した状態にしないことを指します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「トランザクションが正常終了すると、障害が発生しても更新結果はデータベースから消失しないこと」という内容でした。誤りです。正常に確定した更新結果が障害後も失われない性質は耐久性です。原子性は障害の前後を問わず、トランザクションの変更を全体として実行するか、全体として取り消すかを扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「トランザクションの処理が全て実行されるか、全く実行されないかのいずれかで終了すること」という内容でした。正しいです。複数の操作からなるトランザクションを一つの不可分な処理として扱います。途中の操作だけを残さず、すべて反映するかすべて取り消すかのどちらかにする性質が原子性です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「複数のトランザクションを同時に実行した場合と、順番に実行した場合の処理結果が一致すること」という内容でした。誤りです。並行実行の結果をある逐次実行と等しくするのは、隔離性や直列化可能性に関する説明です。全操作をまとめて成功又は取消しにする原子性とは、扱う干渉の範囲が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "原子性は、一連の処理を全部実行するか、全部取り消すかのどちらかにする性質です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "データベースの内容が矛盾のない状態であること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "トランザクションが正常終了すると、障害が発生しても更新結果はデータベースから消失しないこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "トランザクションの処理が全て実行されるか、全く実行されないかのいずれかで終了すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "複数のトランザクションを同時に実行した場合と、順番に実行した場合の処理結果が一致すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "atomicity",
+      "meaning": "記号、単位または略称",
+      "reading": "アトミシティー"
+    },
+    {
+      "literal": "ACID",
+      "meaning": "記号、単位または略称",
+      "reading": "エーシーアイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-15-09-reason",
+        "am2-15-10-reason",
+        "am2-15-11-reason",
+        "am2-15-12-reason",
+        "am2-15-13-reason",
+        "am2-15-14-summary"
+      ],
+      "kind": "compare",
+      "title": "トランザクションの原子性",
+      "rows": [
+        [
+          "全体に成功",
+          "一連の更新を確定"
+        ],
+        [
+          "一部でも失敗",
+          "一連の更新を取り消す"
+        ]
+      ]
+    }
+  ]
+}

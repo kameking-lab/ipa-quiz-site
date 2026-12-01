@@ -1,0 +1,350 @@
+{
+  "question_id": "db-2022a-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるシステム導入プロジェクトで、調達候補のパッケージ製品を多基準意思決定分析の加重総和法を用いて評価する。製品 A~ 製品 Dのうち、総合評価が最も高い製品はどれか。ここで、評価点数の値が大きいほど、製品の評価は高い。",
+    "conditions": [
+      "〔各製品の評価〕列は重み、製品A、B、C、Dの順。",
+      "機能要件の充足度合い：5、7、8、9、9。",
+      "非機能要件の充足度合い：1、9、10、4、7。",
+      "導入費用の安さ：4、8、5、7、6。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "製品A"
+      },
+      {
+        "label_official": "イ",
+        "text": "製品B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "製品C"
+      },
+      {
+        "label_official": "エ",
+        "text": "製品D"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "加重総和法で総合評価が最も高い製品はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-19-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。パッケージ製品の評価点。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるシステム導入プロジェクトで、調達候補のパッケージ製品を多基準意思決定分析の加重総和法を用いて評価する。製品エーから製品ディーのうち、総合評価が最も高い製品はどれか。ここで、評価点数の値が大きいほど、製品の評価は高い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各製品の評価。列は重み、製品エー、ビー、シー、ディーの順。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "機能要件の充足度合い、5、7、8、9、9。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "非機能要件の充足度合い、1、9、10、4、7。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "導入費用の安さ、4、8、5、7、6。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-08-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4製品について、3項目の点数と重みを示す表です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-09-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。製品エー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-19-10-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。製品ビー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-19-11-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。製品シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-19-12-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。製品ディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-19-13-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加重総和法で総合評価が最も高い製品はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-14-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「製品シー」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-19-15-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は機能の重みが5、非機能が1、導入費用の安さが4です。それぞれの点数に重みを掛けてから合計します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-19-16-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「製品シー」という内容でした。製品シーは機能が9点で重みが5、非機能が4点で重みが1、費用が7点で重みが4です。45たす4たす28で77点です。製品エーは76点、ビーは70点、ディーは76点です。全てを同じ重みで扱った点数ではなく、それぞれの項目の重みを反映した点数で比べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-19-17-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "製品シーは機能、非機能、費用の加重点を足すと77点で、最も高くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "製品A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-19-16-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "製品B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-19-16-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "製品C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-19-16-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "製品D",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-19-16-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q19.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-19-15-reason",
+        "am1-19-16-reason",
+        "am1-19-17-summary"
+      ],
+      "kind": "calc",
+      "title": "パッケージ製品の評価点",
+      "rows": [
+        [
+          "A",
+          "7 × 5 + 9 × 1 + 8 × 4 = 76"
+        ],
+        [
+          "B",
+          "8 × 5 + 10 × 1 + 5 × 4 = 70"
+        ],
+        [
+          "C",
+          "9 × 5 + 4 × 1 + 7 × 4 = 77"
+        ],
+        [
+          "D",
+          "9 × 5 + 7 × 1 + 6 × 4 = 76"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "機能・非機能・費用の重み",
+          "5・1・4"
+        ]
+      ]
+    }
+  ]
+}
