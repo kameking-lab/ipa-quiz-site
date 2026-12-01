@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3.0です。",
+      "say": "正解は4番。理論空気量は、3.0立方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "メタンの完全燃焼式はシーエイチ、添字4プラス2オー、添字2、次に、シーオーツープラス2エイチ、添字オー。混合ガス1立方メートル中のメタン0.4立方メートルに必要な酸素は0.8立方メートル。同じ混合ガスに酸素0.2立方メートルが既に含まれるので、外部から必要な酸素は0.8マイナス0.2イコール0.6立方メートル。空気中の酸素体積比0.20で割り、理論空気量は0.6割る0.20イコール3.0立方メートル。",
+      "say": "3.0立方メートルという選択肢でした。条件は、混合ガス1立方メートルにメタン40パーセント、酸素20パーセントです。同じ温度と圧力なら、体積の比で反応を考えられます。メタン0.4立方メートルには、体積で2倍、0.8立方メートルの酸素が要ります。混合ガスに酸素が0.2あるので、外からは0.6立方メートルの酸素が必要です。空気のうち酸素は2割なので、0.6を0.20で割り、空気は3.0立方メートルです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "メタンの完全燃焼式はシーエイチ、添字4プラス2オー、添字2、次に、シーオーツープラス2エイチ、添字オー。",
+      "say": "燃料の混合物にすでにある酸素を引いてから、必要な空気の体積に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.6",
-      "error_span": "0.6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.8",
-      "error_span": "0.8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2.0",
-      "error_span": "2.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4.0",
-      "error_span": "4.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -282,6 +282,35 @@
       "literal": "C",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "完全燃焼に必要な理論空気量",
+      "caption": "混合ガスにも酸素が含まれている",
+      "rows": [
+        [
+          "使う酸素",
+          "0.4 × 2 ＝ 0.8 m³"
+        ],
+        [
+          "外から加える酸素",
+          "0.8 − 0.2 ＝ 0.6 m³"
+        ],
+        [
+          "必要な空気",
+          "0.6 ÷ 0.20 ＝ 3.0 m³"
+        ]
+      ],
+      "pinned_numbers": [
+        "1 m³（混合ガス）",
+        "40%（メタン）",
+        "20%（混合ガス中の酸素）",
+        "20%（空気中の酸素）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4です。",
+      "say": "正解は2番。直円管の圧力損失は、4パスカルです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "管摩擦による圧力損失は、管摩擦係数、管長さを内径で割った値、動圧の積です。10メートルを0.15メートルで割ると約66.67です。動圧は、密度1に流速2の二乗を掛けて2で割った2パスカルです。0.03と66.67と2を掛けると、圧力損失は4パスカルです。",
+      "say": "4パスカルという選択肢でした。条件は内径0.15メートル、管の長さ10メートル、流速毎秒2メートル、摩擦係数0.03、密度1です。長さを内径で割ると約66.67です。気体の動きに対応する圧力を動圧といい、密度に速さの2乗を掛け、2で割るので2パスカルです。摩擦係数0.03と66.67と動圧2を掛けると、圧力損失は4パスカルです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "圧力単位で直接求める式では、重力加速度を別に掛ける必要はありません。",
+      "say": "管が細く長いほど、流れる気体が壁から受ける摩擦の影響が大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -192,7 +192,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "32",
-      "error_span": "32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "130",
-      "error_span": "130",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -239,6 +239,36 @@
       "literal": "Pa",
       "meaning": "測定単位",
       "reading": "パスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "管の摩擦で失う圧力",
+      "caption": "圧力損失は管の長さと動圧に比例",
+      "rows": [
+        [
+          "長さと内径の比",
+          "10 ÷ 0.15 ≒ 66.67"
+        ],
+        [
+          "動圧",
+          "1 × 2² ÷ 2 ＝ 2 Pa"
+        ],
+        [
+          "圧力損失",
+          "0.03 × 66.67 × 2 ≒ 4 Pa"
+        ]
+      ],
+      "pinned_numbers": [
+        "150 mm（内径）",
+        "10 m（長さ）",
+        "2 m/s（平均流速）",
+        "0.03（管摩擦係数）",
+        "1 kg/m³（密度）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

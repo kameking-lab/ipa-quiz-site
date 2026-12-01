@@ -150,7 +150,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1.95キロパスカルです。",
+      "say": "正解は4番。シー点の圧力は、約1.95キロパスカルです。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "導管の圧力損失は同一口径で流量の二乗と長さに比例する。元の180立方メートル毎時、200メートルで0.1キロパスカル。延伸後はエービーに360立方メートル毎時が流れ0.4キロパスカル、ビーシーに180立方メートル毎時が流れ0.05キロパスカル低下する。シー点は2.4マイナス0.45イコール1.95キロパスカル。",
+      "say": "1.95キロパスカルという選択肢でした。延伸前は長さ200メートルのエーからビーに毎時180立方メートル流れ、圧力は2.4から2.3キロパスカルに下がりました。延伸するとビーとシーに180ずつ届くので、エービー区間は360になり、流量は2倍です。同じ口径で圧力損失は流量の2乗に比例するので、この区間は0.4キロパスカル下がります。ビーからシーは毎時180のまま、長さは100メートルで半分なので0.05下がります。2.4から合計0.45を引くと1.95です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "分岐より上流の区間は、下流で使うガスの流量を合計して計算します。",
+      "say": "分かれ道では、各区間が運ぶ合計流量を先に求めて、区間ごとの圧力低下を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2.25 kPa",
-      "error_span": "2.25 kPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2.15 kPa",
-      "error_span": "2.15 kPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2.05 kPa",
-      "error_span": "2.05 kPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -226,7 +226,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1.85 kPa",
-      "error_span": "1.85 kPa",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -311,6 +311,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "2区間の圧力損失を合計",
+      "caption": "高低差なし。両区間とも口径15 cm",
+      "rows": [
+        [
+          "延伸前の圧力損失",
+          "2.4 − 2.3 ＝ 0.10 kPa"
+        ],
+        [
+          "支流を加えたAB",
+          "0.10 × (360 ÷ 180)² ＝ 0.40 kPa"
+        ],
+        [
+          "BC",
+          "0.10 × (100 ÷ 200) ＝ 0.05 kPa"
+        ],
+        [
+          "C点の圧力",
+          "2.4 − 0.40 − 0.05 ＝ 1.95 kPa"
+        ]
+      ],
+      "pinned_numbers": [
+        "2.4 kPa・2.3 kPa（延伸前のA・Bの圧力）",
+        "180 m³/h（B・Cそれぞれの需要）",
+        "200 m・100 m（AB・BCの長さ）",
+        "15 cm（口径）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

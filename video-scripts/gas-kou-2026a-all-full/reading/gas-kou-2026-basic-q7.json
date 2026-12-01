@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。104です。",
+      "say": "正解は3番。排ガスに残る酸素は、約104キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ブタン58キログラムは1キロモルで、完全燃焼には酸素6.5キロモルが必要です。実際に供給される酸素は空気比1.5を掛けた9.75キロモルです。反応せずに残る3.25キロモルに、酸素のモル質量32キログラム毎キロモルを掛けると104キログラムです。",
+      "say": "104キログラムという選択肢でした。条件はブタン58キログラム、空気比1.5です。ブタン58キログラムは1キロモルです。炭素4と水素10の分が完全燃焼すると、ブタン1に対して酸素は6.5キロモル必要です。空気比1.5は、理論上必要な空気の1.5倍を送ることです。酸素も9.75キロモル入ります。燃焼に使った6.5を引くと、3.25キロモル余ります。酸素1キロモルの32キログラムを掛けて104キログラムです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "排ガス中の酸素は、供給した量から燃焼で消費した量を引けば求められます。",
+      "say": "完全燃焼に余る酸素をキロモルで求めてから、重さに直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "48",
-      "error_span": "48",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "52",
-      "error_span": "52",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -192,7 +192,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "208",
-      "error_span": "208",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "312",
-      "error_span": "312",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -219,6 +219,38 @@
       "literal": ":",
       "meaning": "比の区切り",
       "reading": "対"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "燃焼排ガスに残る酸素",
+      "caption": "空気比1.5は理論空気量の1.5倍",
+      "rows": [
+        [
+          "必要な酸素",
+          "ブタン1 kmolに対し6.5 kmol"
+        ],
+        [
+          "実際の酸素",
+          "6.5 × 1.5 ＝ 9.75 kmol"
+        ],
+        [
+          "余った酸素",
+          "9.75 − 6.5 ＝ 3.25 kmol"
+        ],
+        [
+          "酸素の質量",
+          "3.25 × 32 ＝ 104 kg"
+        ]
+      ],
+      "pinned_numbers": [
+        "58 kg（ブタン）",
+        "1.5（空気比）",
+        "32 kg/kmol（酸素のモル質量）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

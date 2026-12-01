@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。23000です。",
+      "say": "正解は3番。降伏点での引張力は、約2万3千ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "引張応力シグマイコールエフ割るエーなのでエフイコールシグマエー。直径12ミリメートルの断面積エーイコールパイディーの2乗割る4イコールパイかける12の2乗割る4イコール36パイエムエムの2乗約113.1平方ミリメートル。200メガパスカルイコール200ニュートン毎平方ミリメートルだからエフイコール200かける36パイイコール7200パイエヌ約22619ニュートン。最も近いのは23000ニュートン。",
+      "say": "約2万3千ニュートンという選択肢でした。条件は直径12ミリメートル、降伏点の応力200メガパスカルです。降伏点は、力を取っても変形が残り始める目安です。半径は6ミリメートルなので、断面積は6の2乗掛けるパイで、約113.1平方ミリメートルです。応力200メガパスカルは、1平方ミリメートルにつき200ニュートンです。これを断面積に掛けると、約2万2620ニュートンです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "引張応力シグマイコールエフ割るエーなのでエフイコールシグマエー。",
+      "say": "引張力は、断面1平方ミリメートルにかかる力に、断面積を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2400",
-      "error_span": "2400",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -175,7 +175,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "7200",
-      "error_span": "7200",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -195,7 +195,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "46000",
-      "error_span": "46000",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -205,7 +205,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "92000",
-      "error_span": "92000",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -297,6 +297,33 @@
       "literal": "N",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "試験片にかかる引張力",
+      "caption": "1 MPa ＝ 1 N/mm²",
+      "rows": [
+        [
+          "断面の半径",
+          "12 ÷ 2 ＝ 6 mm"
+        ],
+        [
+          "断面積",
+          "π × 6² ＝ 36π ≒ 113.1 mm²"
+        ],
+        [
+          "引張力",
+          "200 × 113.1 ≒ 22,620 N"
+        ]
+      ],
+      "pinned_numbers": [
+        "12 mm（試験片の直径）",
+        "200 MPa（降伏点での引張応力）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

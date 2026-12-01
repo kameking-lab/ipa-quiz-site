@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。31です。",
+      "say": "正解は2番。管1メートルあたり、約31ワットの熱損失です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "円筒形の保温材では、分子は2パイ、熱伝導率、管長、内外の温度差の積です。分母は、外半径を内半径で割った値の自然対数です。内半径50ミリメートル、外半径150ミリメートルなので、半径の比は3、自然対数は1.1です。2パイに0.05、1、110を掛け、1.1で割ると約31.4ワットです。",
+      "say": "31ワットという選択肢でした。条件は管の外径100ミリメートル、保温材の厚さ100ミリメートル、内側150度、外側40度です。保温材の内半径は50、外半径は150ミリメートルで、比は3です。丸い管では熱が外に進むほど熱の通る面が広がるので、半径の比の自然対数である1.1を使います。2パイに熱の伝わりやすさ0.05、長さ1、温度差110を掛け、1.1で割ると約31.4ワットです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "円筒では伝熱面積が半径によって変わるため、外半径と内半径の比の自然対数を使います。",
+      "say": "円筒の保温材では、内側と外側の面の広さが違うので、半径の比を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "16",
-      "error_span": "16",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "47",
-      "error_span": "47",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -192,7 +192,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "63",
-      "error_span": "63",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "94",
-      "error_span": "94",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -254,6 +254,36 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "円筒の保温材から逃げる熱",
+      "caption": "半径の比の自然対数を使う",
+      "rows": [
+        [
+          "半径の比",
+          "150 ÷ 50 ＝ 3。ln 3 ＝ 1.1"
+        ],
+        [
+          "内外の温度差",
+          "150 − 40 ＝ 110 K"
+        ],
+        [
+          "管1 mの熱損失",
+          "2π × 0.05 × 1 × 110 ÷ 1.1 ≒ 31.4 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 mm（管の外径）",
+        "100 mm（保温材の厚さ）",
+        "0.05 W/(m·K)（熱伝導率）",
+        "150 ℃・40 ℃（内外の温度）",
+        "1 m（管の長さ）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

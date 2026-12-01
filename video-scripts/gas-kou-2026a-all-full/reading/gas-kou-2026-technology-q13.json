@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。10ミリメートルです。",
+      "say": "正解は2番。設計変位量は、10ミリメートルに最も近いです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "設置時の30度を基準にすると、低温側は40度、高温側は20度の変化です。25メートルに、1度当たり10のマイナス5乗の線膨張係数と、40度の温度差を掛けると、変位量は10ミリメートルになります。高温側は5ミリメートルなので、大きい方の10ミリメートルを採ります。",
+      "say": "10ミリメートルという選択肢でした。条件は長さ25メートル、設置時は30度、最低はマイナス10度、最高は50度です。伸び縮みは、長さに1度あたりの線膨張係数と温度差を掛けます。冷える側の温度差は40度なので、25メートルに10のマイナス5乗と40を掛けて、0.010メートルです。暖まる側は20度の差で、同じ式で0.005メートルです。伸縮継手には両方への対応が必要なので、大きい10ミリメートルを選びます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "設置時の温度から、冷えたときと暖まったときの変位をそれぞれ求めます。",
+      "say": "熱で伸びる量と縮む量を、取り付けたときの温度を基準に比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5 mm",
-      "error_span": "5 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "15 mm",
-      "error_span": "15 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -192,7 +192,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "40 mm",
-      "error_span": "40 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "80 mm",
-      "error_span": "80 mm",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -259,6 +259,35 @@
       "literal": "×",
       "meaning": "乗算",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "鋼管の温度差と伸び縮み",
+      "caption": "設置時の30 ℃を基準にする",
+      "rows": [
+        [
+          "冬の縮み",
+          "25 × 1×10⁻⁵ × 40 ＝ 0.010 m"
+        ],
+        [
+          "夏の伸び",
+          "25 × 1×10⁻⁵ × 20 ＝ 0.005 m"
+        ],
+        [
+          "設計変位量",
+          "大きい方の10 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "25 m（鋼管の長さ）",
+        "30 ℃（設置時）",
+        "−10 ℃・50 ℃（最低・最高）",
+        "1 × 10⁻⁵/℃（線膨張係数）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

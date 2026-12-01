@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。6対1です。",
+      "say": "正解は4番。メタンとプロパンのモル比は、6対1に最も近いです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "絶対温度は300ケルビンです。250000パスカルに0.3立方メートルを掛け、気体定数8.3と絶対温度300の積で割ると、気体は約30.12モルです。600グラムをこの量で割ると、平均モル質量は約19.92グラム毎モルです。メタンの16とプロパンの44の間で、19.92になる割合を求めると、メタンが約86パーセント、プロパンが約14パーセントになります。したがってモル比は6対1に最も近いです。",
+      "say": "6対1という選択肢でした。条件は混合ガス600グラム、容器0.3立方メートル、温度27度、圧力250キロパスカルです。温度を300ケルビン、圧力を25万パスカルに直します。圧力と体積の積を、気体定数8.3と絶対温度の積で割ると、約30.12モルです。600グラムをその量で割ると、1モルは平均約19.92グラムです。メタンは16、プロパンは44グラム毎モルです。平均がメタンより3.92重く、プロパンとの差28の約14パーセントなので、残り約86パーセントがメタンです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "混合ガスの全体の質量と物質量から平均モル質量を出し、各成分の割合を求めます。",
+      "say": "まず混合物の1モルあたりの重さを求め、2種類の気体の重さから割合を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1：1",
-      "error_span": "1：1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2：1",
-      "error_span": "2：1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -184,7 +184,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4：1",
-      "error_span": "4：1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "9：1",
-      "error_span": "9：1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-10"
@@ -251,6 +251,40 @@
       "literal": ":",
       "meaning": "比の区切り",
       "reading": "対"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "混合ガスのモル比",
+      "caption": "平均モル質量から各気体の割合を求める",
+      "rows": [
+        [
+          "全量",
+          "250,000 × 0.3 ÷ (8.3 × 300) ≒ 30.12 mol"
+        ],
+        [
+          "平均モル質量",
+          "600 ÷ 30.12 ≒ 19.92 g/mol"
+        ],
+        [
+          "プロパンの割合",
+          "(19.92 − 16) ÷ (44 − 16) ≒ 14%"
+        ],
+        [
+          "メタンとプロパンの比",
+          "86：14 ≒ 6：1"
+        ]
+      ],
+      "pinned_numbers": [
+        "0.6 kg（混合ガス）",
+        "0.3 m³（体積）",
+        "27 ℃（約300 K）",
+        "250 kPa（圧力）",
+        "8.3 J/(mol·K)（気体定数）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }
