@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-hokkaido-2024-annual-gakka-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/8/_/R6%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/2/9/6/0/3/3/3/_/03%20R6%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2024-08-22"
+  },
+  "original": {
+    "prompt": "ノロウイルスに関する記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食中毒の発生時期は夏場が最も多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "人の鼻腔内や、特に化膿巣には濃厚に存在している。"
+      },
+      {
+        "label_official": "3",
+        "text": "HUS（溶血性尿毒症症候群）を引き起こす。"
+      },
+      {
+        "label_official": "4",
+        "text": "食品、河川水、海水中などで増殖することはない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ノロウイルスについて、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。ノロウイルス。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノロウイルスに関する記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食中毒の発生時期は夏場が最も多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。人の鼻腔内や、特に化膿巣には濃厚に存在している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エイチ、ユー、エス、溶血性尿毒症症候群、を引き起こす。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食品、河川水、海水中などで増殖することはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ノロウイルスについて、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。食品、河川水、海水中などで増殖することはない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食品、河川水、海水中などで増殖することはない、という内容でした。ノロウイルスとは、胃腸炎を起こすウイルスの一つです。ノロウイルスは人の体内で増殖し、食品や環境中の水では増殖しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食中毒の発生時期は夏場が最も多い、という内容でした。食中毒とは、飲食物が原因で健康を損なうことです。ノロウイルスによる食中毒は主に秋から冬にかけて多発します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、人の鼻腔内や、特に化膿巣には濃厚に存在している、という内容でした。鼻腔や化膿巣に存在し、食品汚染を起こすことがあるのは黄色ブドウ球菌です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エイチ、ユー、エス、溶血性尿毒症症候群、を引き起こす、という内容でした。エイチ、ユー、エスは腸管出血性大腸菌感染症の合併症の一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノロウイルスは人の体内で増殖し、食品や環境中の水では増殖しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食中毒の発生時期は夏場が最も多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "人の鼻腔内や、特に化膿巣には濃厚に存在している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "HUS（溶血性尿毒症症候群）を引き起こす。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "食品、河川水、海水中などで増殖することはない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問31。ノロウイルス。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ノロウイルス",
+      "rows": [
+        [
+          "4番",
+          "ノロウイルスは人の体内で増殖し、食品や環境中の水では増殖しない"
+        ],
+        [
+          "1番",
+          "ノロウイルスによる食中毒は主に秋から冬にかけて多発する"
+        ],
+        [
+          "2番",
+          "鼻腔や化膿巣に存在し、食品汚染を起こすことがあるのは黄色ブドウ球菌である"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ノロウイルス"
+    }
+  ]
+}
