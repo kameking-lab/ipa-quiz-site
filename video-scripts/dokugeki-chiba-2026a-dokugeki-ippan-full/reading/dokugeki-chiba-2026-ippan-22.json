@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.0mL",
       "error_span": "5.0mL",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -59,7 +59,7 @@
       "verdict": "incorrect",
       "judgement_span": "10.0mL",
       "error_span": "10.0mL",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -176,7 +176,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。7.5ミリリットルです。",
+      "say": "正解は二番。設問の濃度を使うと、七点五ミリリットルです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エイチ 2 エス オー 4プラスシー エー、オー エイチ、2となり、シー エー エス オー 4プラス2エイチ 2 オーより1、1。3.0かける0.0100イコール0.030モル、0.030割る4.0イコール0.0075リットルイコール7.5ミリリットルです。",
+      "say": "二番は七点五ミリリットルでした。条件は一リットル当たり三点零モルの硫酸が十ミリリットルで、水酸化カルシウムは一リットル当たり四点零モルと仮定します。硫酸は零点零一リットルなので、三を掛けて零点零三モルです。中和の反応比は一対一です。その量を四で割ると、零点零零七五リットル、つまり七点五ミリリットルです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -194,7 +194,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、硫酸と水酸化カルシウムは1、1で反応する。必要量0.030モルを4.0モル毎リットルで割るので5.0ミリリットルではありません。",
+      "say": "一番は五ミリリットルでした。その体積では、水酸化カルシウムが零点零二モルで不足します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -202,7 +202,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、10.0ミリリットルでは0.040モルのシー エー、オー エイチ、2となり、硫酸0.030モルに対して過剰となります。",
+      "say": "三番は十ミリリットルでした。酸と同じ体積にすると、濃度が高い分だけ過剰になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -210,7 +210,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、12.5ミリリットルは0.050モルに相当し、必要な0.030モルを超える。",
+      "say": "四番は十二点五ミリリットルでした。その量だと零点零五モルになり、必要な量を超えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -218,7 +218,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、両者とも2価なので係数比は1、1です。15.0ミリリットルとするための2倍係数は不要です。",
+      "say": "五番は十五ミリリットルでした。酸も塩基も一モル当たり二個分を受け渡すので、反応する物質の量を二倍する必要はありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "3.0かける0.0100イコール0.030モル、0.030割る4.0イコール0.0075リットルイコール7.5ミリリットルです。",
+      "say": "体積をリットルに直し、酸のモル数と同じモル数になる塩基の体積を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -301,6 +301,48 @@
       "literal": "→",
       "meaning": "原文の演算、範囲または記号",
       "reading": "となり、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "calc",
+      "title": "設問の仮定での中和計算",
+      "rows": [
+        [
+          "酸の物質量",
+          "3.0 × 0.0100 = 0.030 mol"
+        ],
+        [
+          "反応比",
+          "酸と塩基は1対1"
+        ],
+        [
+          "塩基の体積",
+          "0.030 ÷ 4.0 = 0.0075 L"
+        ],
+        [
+          "換算",
+          "7.5 mL"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "硫酸",
+          "3.0 mol/L、10.0 mL"
+        ],
+        [
+          "水酸化カルシウム",
+          "設問の仮定で4.0 mol/L"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

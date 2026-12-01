@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "明示  農業用  販売",
       "error_span": "明示  農業用  販売",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -60,7 +60,7 @@
       "verdict": "incorrect",
       "judgement_span": "着色  工業用  輸入",
       "error_span": "着色  工業用  輸入",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -190,7 +190,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ア、着色。イ、農業用。ウ、販売です。",
+      "say": "正解は三番。所定の方法で着色し、農業用として販売する場合の規定です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アは、着色。第十三条は所定の方法による着色を求める規定です。イは、農業用。この規定は農業用として販売、授与する場合に関する。ウは、販売。規制される行為は販売又は授与であり、輸入ではありません。",
+      "say": "三番は着色、農業用、販売でした。第十三条は、政令で定める物を農業用として売ったり無償で渡したりするときの決まりです。省令で決めた方法で色を付けておくことを求めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは、着色。、明示、ではありません。第十三条は所定の方法による着色を求める規定です。",
+      "say": "一番は明示でした。この条文の措置は、はっきり示すこと一般ではなく、着色です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -216,7 +216,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは、農業用。、工業用、ではありません。この規定は農業用として販売、授与する場合に関する。ウは、販売。、輸入、ではありません。規制される行為は販売又は授与であり、輸入ではありません。",
+      "say": "二番は工業用と輸入でした。条文で指定した用途は農業用で、行為は販売または授与です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -224,7 +224,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規制される行為は販売又は授与であり、輸入ではありません。",
+      "say": "所定の着色、農業用、販売または授与の三つを一緒に押さえます。",
       "transform_codes": [],
       "choice_label": null
     }

@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "覚醒  吸入  使用",
       "error_span": "覚醒  吸入  使用",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "興奮  濫用  使用",
       "error_span": "興奮  濫用  使用",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -190,7 +190,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、興奮。イ、吸入。ウ、所持です。",
+      "say": "正解は二番。興奮、吸入、所持を入れると条文になります。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アは、興奮。第三条の三は興奮、幻覚、麻酔の作用を有する指定物を対象とする。イは、吸入。禁止される行為にはみだりな摂取又は吸入が含まれる。ウは、所持。摂取、吸入目的の所持も禁止され、使用一般を空欄に入れる条文ではありません。",
+      "say": "二番は興奮、吸入、所持でした。第三条の三では、指定された物を理由もなく取り込むことなどを禁じます。列挙された作用は興奮、幻覚、麻酔です。摂取と吸入に加え、そのために持っていることも対象です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは、興奮。、覚醒、ではありません。第三条の三は興奮、幻覚、麻酔の作用を有する指定物を対象とする。ウは、所持。、使用、ではありません。摂取、吸入目的の所持も禁止され、使用一般を空欄に入れる条文ではありません。",
+      "say": "一番は覚醒と使用を入れました。作用は興奮、行為はその目的での所持という語です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは、吸入。、濫用、ではありません。禁止される行為にはみだりな摂取又は吸入が含まれる。ウは、所持。、使用、ではありません。摂取、吸入目的の所持も禁止され、使用一般を空欄に入れる条文ではありません。",
+      "say": "五番は濫用と使用でした。条文は吸入と、その目的がある所持を挙げます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "摂取、吸入目的の所持も禁止され、使用一般を空欄に入れる条文ではありません。",
+      "say": "作用の名称と、禁止される行為の用語を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }

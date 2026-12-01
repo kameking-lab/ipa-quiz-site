@@ -61,7 +61,7 @@
       "verdict": "incorrect",
       "judgement_span": "176g",
       "error_span": "176g",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -190,7 +190,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。396グラムです。",
+      "say": "正解は五番。プロパン三モルに含まれる炭素から、三百九十六グラムと求まります。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "シー 3 エイチ 8プラス5オー 2となり、3シー オー 2プラス4エイチ 2 オー。プロパン3モルからシー オー 2 9モルが生じ、9かける44イコール396グラムとなります。",
+      "say": "五番は三百九十六グラムでした。条件はプロパン三モル、炭素の原子量十二、酸素の原子量十六です。プロパン一分子には炭素が三つあり、完全燃焼では炭素一つから二酸化炭素一分子ができます。三モルを三倍して、二酸化炭素は九モルです。一モルは十二に十六の二倍を足した四十四グラムなので、九を掛けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、88グラムはシー オー 2 2モルに相当する。プロパン3モルではシー オー 2は9モル生じる。",
+      "say": "一番の八十八グラムは、二酸化炭素二モル分です。元の炭素は九モルあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -216,7 +216,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、132グラムはシー オー 2 3モルで、プロパン1モルの完全燃焼による量に相当する。",
+      "say": "二番の百三十二グラムは、プロパンが一モルのときの答えです。今回は三モルです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -224,7 +224,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、176グラムはシー オー 2 4モルであり、シー 3 エイチ 8 3モルに含まれる9モルの炭素を反映しない。",
+      "say": "三番の百七十六グラムは、二酸化炭素四モル分です。炭素の数を対応させると九モルになります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -232,7 +232,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、264グラムはシー オー 2 6モルで、プロパン3モルの炭素数を少なく数えている。",
+      "say": "四番の二百六十四グラムは、二酸化炭素六モル分です。プロパン一モルから二ではなく三モルできます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -240,7 +240,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プロパン3モルからシー オー 2 9モルが生じ、9かける44イコール396グラムとなります。",
+      "say": "最初に炭素の数から二酸化炭素のモル数を出し、その後グラムに直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -310,6 +310,44 @@
       "literal": "→",
       "meaning": "原文の演算、範囲または記号",
       "reading": "となり、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "完全燃焼の炭素の数え方",
+      "rows": [
+        [
+          "炭素の物質量",
+          "3 mol × 3 = 9 mol"
+        ],
+        [
+          "二酸化炭素1 mol",
+          "12 + 2 × 16 = 44 g"
+        ],
+        [
+          "質量",
+          "9 × 44 = 396 g"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "プロパン",
+          "3 mol"
+        ],
+        [
+          "原子量",
+          "C 12、O 16、H 1"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

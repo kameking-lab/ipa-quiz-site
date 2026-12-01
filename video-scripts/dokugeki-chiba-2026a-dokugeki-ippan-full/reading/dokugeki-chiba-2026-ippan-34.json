@@ -176,7 +176,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。273ケルビンです。",
+      "say": "正解は四番。摂氏零度に当たる二百七十三ケルビンです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "大気圧下の水の融点は0度イコール273.15ケルビンで、選択肢では273ケルビンです。",
+      "say": "四番は二百七十三ケルビンでした。条件は通常の大気圧で、水の融点は摂氏零度です。摂氏からケルビンに変えるには、二百七十三点一五を足します。答えの中では二百七十三ケルビンが該当します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -194,7 +194,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、絶対温度は負の値をとらず、マイナス196ケルビンを水の融点とすることはできない。",
+      "say": "一番はマイナス百九十六ケルビンでした。通常の温度の換算ではこのような負の値になりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -202,7 +202,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、マイナス78ケルビンも負の絶対温度なので、この状態変化の温度として誤りです。",
+      "say": "二番はマイナス七十八ケルビンでした。摂氏の負の温度をそのままケルビンと読めません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -210,7 +210,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、173ケルビンは約マイナス100度で、水の通常の融点0度ではありません。",
+      "say": "三番は百七十三ケルビンでした。摂氏にすると約マイナス百度です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -218,7 +218,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、373ケルビンは約100度で、水の融点ではなく通常の沸点に近い。",
+      "say": "五番は三百七十三ケルビンでした。摂氏百度に近く、通常の水の沸点に当たります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大気圧下の水の融点は0度イコール273.15ケルビンで、選択肢では273ケルビンです。",
+      "say": "摂氏零度に二百七十三点一五を足した値が、水の融点の絶対温度です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -256,6 +256,44 @@
       "literal": "−",
       "meaning": "原文の演算、範囲または記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-5"
+      ],
+      "kind": "calc",
+      "title": "水の融点をケルビンへ",
+      "rows": [
+        [
+          "換算",
+          "摂氏の温度 + 273.15"
+        ],
+        [
+          "融点",
+          "0 + 273.15 = 273.15 K"
+        ],
+        [
+          "選択肢",
+          "273 K"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "大気圧",
+          "1.01 × 10⁵ Pa"
+        ],
+        [
+          "水の融点",
+          "0 ℃"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

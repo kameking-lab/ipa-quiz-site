@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "ファラデーの法則",
       "error_span": "ファラデーの法則",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘンリーの法則",
       "error_span": "ヘンリーの法則",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -170,7 +170,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ボイル、シャルルの法則です。",
+      "say": "正解は二番。圧力と絶対温度に応じて気体の体積が変わる、ボイル・シャルルの法則です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "一定量の気体に対してピー ブイパーティーが一定となる関係がボイル、シャルルの法則です。",
+      "say": "二番はボイル・シャルルの法則でした。同じ量の気体は、外から強く押すと狭い場所に収まります。温度が絶対温度で二倍なら、圧力が同じ場合に体積も二倍です。この二つを合わせた関係です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -188,7 +188,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ファラデーの法則は電気分解で析出等する物質量と電気量の関係を表し、この気体の関係式ではありません。",
+      "say": "一番はファラデーの法則でした。電気分解に使う電気量と、できる物質の量との関係などを表します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アボガドロの法則は同温、同圧、同体積の気体の分子数が等しいことを述べる。",
+      "say": "三番はアボガドロの法則でした。同じ温度と圧力では、気体の体積は分子の数に比例します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -204,7 +204,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ヘスの法則は反応熱が反応経路によらないことを述べる。",
+      "say": "四番はヘスの法則でした。始めと終わりが同じなら、途中の経路が違っても反応の熱の合計は同じです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -212,7 +212,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ヘンリーの法則は一定温度での気体の溶解量と分圧の関係です。",
+      "say": "五番はヘンリーの法則でした。温度が一定なら、ある気体が液体に溶ける量と、その気体の分圧の関係を示します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -220,7 +220,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定量の気体に対してピー ブイパーティーが一定となる関係がボイル、シャルルの法則です。",
+      "say": "同じ量の気体では、体積は圧力に反比例し、絶対温度に比例します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -240,6 +240,29 @@
       "literal": "/",
       "meaning": "原文の演算、範囲または記号",
       "reading": "パー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "一定量の気体",
+      "rows": [
+        [
+          "温度が一定",
+          "圧力を2倍にすると体積は1/2"
+        ],
+        [
+          "圧力が一定",
+          "絶対温度を2倍にすると体積も2倍"
+        ]
+      ]
     }
   ]
 }

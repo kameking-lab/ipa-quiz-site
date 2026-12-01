@@ -43,7 +43,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.12L",
       "error_span": "1.12L",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -75,7 +75,7 @@
       "verdict": "incorrect",
       "judgement_span": "28.0L",
       "error_span": "28.0L",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -176,7 +176,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2.24リットルです。",
+      "say": "正解は二番。標準状態の窒素零点一モルは、二点二四リットルです。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "標準状態の気体1モルは約22.4リットルなので、0.1モルでは約2.24リットルとなります。",
+      "say": "二番は二点二四リットルでした。条件は窒素零点一モル、摂氏零度、約一気圧です。この条件では一モルの体積が約二十二点四リットルです。今回は一モルの十分の一なので、体積も十分の一です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -194,7 +194,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、標準状態で0.1モルは22.4かける0.1イコール2.24リットルであり、1.12リットルは0.05モルに相当する。",
+      "say": "一番は一点一二リットルでした。これは零点零五モル分で、今回の半分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -202,7 +202,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、11.2リットルは0.5モルの気体の体積で、設問の5倍です。",
+      "say": "三番は十一点二リットルでした。一モルの半分の体積です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -210,7 +210,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、22.4リットルは1モルの体積であり、0.1モルの体積ではありません。",
+      "say": "四番は二十二点四リットルでした。これは一モルの体積です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -218,7 +218,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、標準状態のモル体積22.4リットルパーエム オー エルを用いると2.24リットルとなり、28.0リットルではありません。",
+      "say": "五番は二十八リットルでした。窒素の一モル当たりの質量と、リットルで表す体積は別の量です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -226,7 +226,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標準状態の気体1モルは約22.4リットルなので、0.1モルでは約2.24リットルとなります。",
+      "say": "決められた温度と圧力での一モルの体積に、モル数を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -261,6 +261,40 @@
       "literal": "/",
       "meaning": "原文の演算、範囲または記号",
       "reading": "パー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "calc",
+      "title": "窒素の体積",
+      "rows": [
+        [
+          "基準",
+          "標準状態で約22.4 L/mol"
+        ],
+        [
+          "計算",
+          "22.4 × 0.1 = 2.24 L"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "窒素の量",
+          "0.1 mol"
+        ],
+        [
+          "温度と圧力",
+          "0 ℃、1.01 × 10⁵ Pa"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

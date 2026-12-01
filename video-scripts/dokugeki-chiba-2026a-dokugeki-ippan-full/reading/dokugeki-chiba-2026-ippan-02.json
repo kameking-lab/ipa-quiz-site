@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "貯蔵  輸送  広告",
       "error_span": "貯蔵  輸送  広告",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -84,7 +84,7 @@
       "verdict": "incorrect",
       "judgement_span": "保管  輸送  陳列",
       "error_span": "保管  輸送  陳列",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -190,7 +190,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ア、貯蔵。イ、運搬。ウ、陳列です。",
+      "say": "正解は三番。販売や授与の目的で行う貯蔵、運搬、陳列です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アは、貯蔵。第三条第三項で規制される行為には販売、授与目的の貯蔵が含まれる。イは、運搬。条文の語は運搬であって、輸送ではありません。ウは、陳列。販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではありません。",
+      "say": "三番は貯蔵、運搬、陳列でした。第三条は、売ったり渡したりする行為と、その目的で行う準備も規制します。ためておく貯蔵、運ぶ運搬、並べる陳列が登録の対象となる行為です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは、運搬。、輸送、ではありません。条文の語は運搬であって、輸送ではありません。ウは、陳列。、広告、ではありません。販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではありません。",
+      "say": "一番は輸送と広告を入れていました。条文で使う運搬と陳列の語に置き換えると合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -216,7 +216,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは、貯蔵。、保管、ではありません。第三条第三項で規制される行為には販売、授与目的の貯蔵が含まれる。イは、運搬。、輸送、ではありません。条文の語は運搬であって、輸送ではありません。",
+      "say": "五番は保管と輸送を入れていました。ここで問う第三条の用語は貯蔵と運搬です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではありません。",
+      "say": "条文は販売と授与に加え、その目的で行う貯蔵、運搬、陳列を挙げています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -233,6 +233,31 @@
     {
       "claim": "アは、貯蔵。第三条第三項で規制される行為には販売、授与目的の貯蔵が含まれる。イは、運搬。条文の語は運搬であって、輸送ではありません。ウは、陳列。販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではありません。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "販売業の登録と準備行為",
+      "rows": [
+        [
+          "貯蔵",
+          "ためておく"
+        ],
+        [
+          "運搬",
+          "運ぶ"
+        ],
+        [
+          "陳列",
+          "並べる"
+        ]
+      ]
     }
   ]
 }
