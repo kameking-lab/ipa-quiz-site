@@ -1,0 +1,230 @@
+{
+  "question_id": "iji-shuzen-2026-annual-gakka-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026mondai.pdf#page=5",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026seikai.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法第 12 条に規定する建築物の定期調査報告における調査項目、 調査方法及び結果の判定基準に関する次の記述のうち、適切なものはいくつあるか。\nア．バルコニーにおける避難器具の操作性の確保の状況は、目視及び作動により確認し、避難ハッチが開閉できないこと又は避難器具が使用できないことを判定基準とする。\nイ．免震装置の劣化及び損傷の状況は、目視及び三年以内に実施した点検記録があれば、当該記録により確認し、鋼材部分に著しい錆、腐食等があることを判定基準とする。\nウ．屋上面の劣化及び損傷の状況は、目視により確認し、歩行上危険なひび割れ若しくは反りがあること又は伸縮目地材が欠落し植物が繁茂していることを判定基準とする。\nエ．補強コンクリートブロック造の塀等の劣化及び損傷の状況は、目視、下げ振り等により確認し、著しいひび割れ、破損又は傾斜が生じていることを判定基準とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一つ"
+      },
+      {
+        "label_official": "2",
+        "text": "二つ"
+      },
+      {
+        "label_official": "3",
+        "text": "三つ"
+      },
+      {
+        "label_official": "4",
+        "text": "四つ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法第12条の定期調査報告で、調査項目、方法、判定基準が適切なものはいくつありますか。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。建築物の定期調査報告。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法第12条に規定する建築物の定期調査報告における調査項目、調査方法及び結果の判定基準に関する次の記述のうち、適切なものはいくつあるか。ア。バルコニーにおける避難器具の操作性の確保の状況は、目視及び作動により確認し、避難ハッチが開閉できないこと又は避難器具が使用できないことを判定基準とする。イ。免震装置の劣化及び損傷の状況は、目視及び三年以内に実施した点検記録があれば、当該記録により確認し、鋼材部分に著しい錆、腐食等があることを判定基準とする。ウ。屋上面の劣化及び損傷の状況は、目視により確認し、歩行上危険なひび割れ若しくは反りがあること又は伸縮目地材が欠落し植物が繁茂していることを判定基準とする。エ。補強コンクリートブロック造の塀等の劣化及び損傷の状況は、目視、下げ振り等により確認し、著しいひび割れ、破損又は傾斜が生じていることを判定基準とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。三つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。四つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法第12条の定期調査報告で、調査項目、方法、判定基準が適切なものはいくつありますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。四つです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "避難器具は作動などで使えるかを、免震装置は目視と所定の点検記録で劣化や損傷を確認します。屋上では危険なひび割れや反りなどを目視で確認し、ブロック塀は目視や下げ振りなどで破損や傾斜を確認します。いずれも調査方法と要是正の基準の組合せが適切です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。アの避難器具以外に、イの免震装置、ウの屋上面、エのブロック塀も定期調査の項目に合っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。開閉や作動の確認が必要な避難器具だけでなく、3年以内の記録を利用できる免震装置の確認も適切です。他の2件も各部位の基準に該当します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。屋上面の歩行上危険な劣化や、ブロック塀の重大な損傷、傾斜も判定の対象なので、適切なものを3件に限定できません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "定期調査では、対象ごとに調査方法と判定基準を対にして確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一つ",
+      "error_span": "一つ",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二つ",
+      "error_span": "二つ",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "三つ",
+      "error_span": "三つ",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "四つ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ア。"
+    },
+    {
+      "literal": "イ．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "ウ．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "ウ。"
+    },
+    {
+      "literal": "エ．",
+      "meaning": "問題文中の記述ラベル",
+      "reading": "エ。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法第12条は定期報告制度の根拠。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

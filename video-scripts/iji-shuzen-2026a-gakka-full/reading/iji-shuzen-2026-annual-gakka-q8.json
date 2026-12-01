@@ -1,0 +1,201 @@
+{
+  "question_id": "iji-shuzen-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026mondai.pdf#page=7",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R08/2026seikai.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "マンションの大規模修繕工事に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "防犯対策として、足場の 1 階出入口に施錠を行い、住戸へ補助錠を貸し出してバルコニーからの侵入を防止し、足場によって死角ができる場所にセンサーライトを設置する。"
+      },
+      {
+        "label_official": "2",
+        "text": "安全対策として、危険な箇所に工事用フェンスを設置し、立ち入り禁止エリアを設け、建物の出入り口や通路側には朝顔養生を設置する。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図・詳細図等を交付し指導する。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事の監理者は、施工会社が作成する工事記録・工事完了届・保証書等の各種書類を確認し、工事監理報告書とともに、管理組合に提出し承認を受ける。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "マンションの大規模修繕工事に関する次の記述のうち、最も不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。大規模修繕工事の監理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの大規模修繕工事に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。防犯対策として、足場の1階出入口に施錠を行い、住戸へ補助錠を貸し出してバルコニーからの侵入を防止し、足場によって死角ができる場所にセンサーライトを設置する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。安全対策として、危険な箇所に工事用フェンスを設置し、立ち入り禁止エリアを設け、建物の出入り口や通路側には朝顔養生を設置する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図、詳細図等を交付し指導する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事の監理者は、施工会社が作成する工事記録、工事完了届、保証書等の各種書類を確認し、工事監理報告書とともに、管理組合に提出し承認を受ける。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マンションの大規模修繕工事に関する次の記述のうち、最も不適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図、詳細図等を交付し指導する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "工事監理者は設計図書と施工の整合を確認します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。足場の出入口の施錠や補助錠、照明は、大規模修繕中の防犯対策として用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。フェンスで危険箇所への立入りを防ぎ、朝顔養生で動線周辺への落下物を防ぐ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。工事監理者は施工者の提出書類を確認し、監理の結果を報告書とともに管理組合へ提出します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "施工図は施工会社が作成して監理者の確認を受けるため、監理者が施工図を交付するとする説明が不適切です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "防犯対策として、足場の 1 階出入口に施錠を行い、住戸へ補助錠を貸し出してバルコニーからの侵入を防止し、足場によって死角ができる場所にセンサーライトを設置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "安全対策として、危険な箇所に工事用フェンスを設置し、立ち入り禁止エリアを設け、建物の出入り口や通路側には朝顔養生を設置する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "工事の監理者は、設計意図を施工会社に正確に伝えるために、施工会社と打ち合わせて、必要に応じて施工図・詳細図等を交付し指導する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事の監理者は、施工会社が作成する工事記録・工事完了届・保証書等の各種書類を確認し、工事監理報告書とともに、管理組合に提出し承認を受ける。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ]
+}
