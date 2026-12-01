@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。パレート図を製造工程の安定性を示すグラフとする記述です。",
+      "say": "正解はニ。工程が安定しているかを見るグラフをパレート図とする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "パレート図は項目を件数などの大きい順に並べ、重点的に改善する項目を探す図です。",
+      "say": "ニは「パレート図で製造工程の安定を調べる」でした。パレート図は、問題の種類を件数などの大きい順に並べます。どの問題から先に改善するかを決めるのに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。管理図はデータの時間的な変化から工程の異常を見つけるために使います。",
+      "say": "イは「管理図で工程の異常を調べる」でした。測定結果を時間順に並べれば、いつ通常の範囲から外れたかを確認できます。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。特性要因図は結果とその原因候補を枝分かれで整理します。",
+      "say": "ロは「特性要因図で結果と要因を整理する」でした。調べたい結果に向けて、原因の候補を枝分かれで書きます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ヒストグラムは値の分布やばらつきを度数で示します。",
+      "say": "ハは「ヒストグラムは値の範囲ごとに出現回数を棒で示す」でした。どの値が多いかや、ばらつきが分かります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工程異常の監視、原因の整理、値の分布、重点項目の選定には、それぞれ別の図を用います。",
+      "say": "時間の変化を見る図と、件数の多い問題を見つける図は目的が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "管理図は、工程の異常を調べるために使用される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "特性要因図は、特定の結果(特性)と要因との関係を系統的に表した図である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -182,16 +182,46 @@
       "verdict": "incorrect",
       "judgement_span": "ヒストグラムは、測定値をいくつかに区分して、その区分に属する測定値の出現度数を棒状に表したグラフである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "パレート図は、主に工程の調整に使用され、製造工程が安定しているかどうかを示すグラフである。",
-      "error_span": "パレート図は、主に工程の調整に使用され、製造工程が安定しているかどうかを示すグラフである。",
+      "judgement_span": "製造工程が安定しているかどうかを示す",
+      "error_span": "製造工程が安定しているかどうかを示す",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "品質管理の図で知りたいこと",
+      "rows": [
+        [
+          "パレート図",
+          "件数が多く優先して直す項目"
+        ],
+        [
+          "管理図",
+          "時間順の変化と工程の異常"
+        ],
+        [
+          "特性要因図",
+          "結果と原因候補の関係"
+        ],
+        [
+          "ヒストグラム",
+          "数値の分布とばらつき"
+        ]
+      ]
     }
   ]
 }

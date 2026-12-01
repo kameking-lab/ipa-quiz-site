@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。毎分七百五十回転です。",
+      "say": "正解はロ。すべりを考えないときの回転速度は、毎分750回転です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "すべりを考慮しないので、回転速度は同期速度と同じです。周波数五十ヘルツに百二十を掛けて、極の数の八で割ると、毎分七百五十回転になります。",
+      "say": "ロの「毎分750回転」が当てはまります。周波数は50ヘルツ、極は8つで、すべりは無視します。すべりは回る磁界と回転子の速さの差です。磁界が1周するには、極が2つで1組なので、交流の変化が4周期必要です。1秒の50周期を4で割り、60秒分にすると毎分750回転です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すべりを考慮しない条件では、周波数と極数で同期速度が決まります。",
+      "say": "1回転に必要な周期は極数の半分で、毎分の値にするときは60を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,6 +177,33 @@
       "literal": "Hz",
       "meaning": "数量の単位",
       "reading": "ヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "周波数と極数から回転速度を求める",
+      "rows": [
+        [
+          "1回転に必要な交流の周期",
+          "8極 ÷ 2 ＝ 4周期"
+        ],
+        [
+          "1秒当たり",
+          "50 ÷ 4 ＝ 12.5回転"
+        ],
+        [
+          "1分当たり",
+          "12.5 × 60 ＝ 750 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "50 Hz",
+        "8極",
+        "すべりなし"
+      ],
+      "progressive": true
     }
   ]
 }

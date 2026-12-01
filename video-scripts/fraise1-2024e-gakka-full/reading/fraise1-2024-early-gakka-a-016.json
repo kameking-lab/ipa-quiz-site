@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。必要な主軸回転速度は、毎分約382回転です。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "直径百ミリメートルをメートルに直すとゼロ点一メートルです。これに円周率を掛けると、一回転で刃先が進む距離が出ます。毎分百二十メートルをこの円周で割ると、毎分約三百八十二回転になるため、毎分百八十回転ではありません。",
+      "say": "毎分180回転にすれば切削速度が毎分120メートルになる、という記述でした。工具の直径は100ミリメートル、つまり0.1メートルです。直径に円周率を掛けると、1回転で刃が進むのは約0.314メートルです。毎分120メートルをその距離で割ると、毎分約382回転です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切削速度は、工具の円周と一分当たりの回転数で決まります。",
+      "say": "1回転の距離を円周で求め、必要な1分の距離をその値で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,15 +109,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "主軸回転速度を180 min⁻¹にする",
-      "error_span": "主軸回転速度を180 min⁻¹にする",
+      "judgement_span": "180 min⁻¹",
+      "error_span": "180 min⁻¹",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "外径100 mmの正面フライスにおいて、切削速度を120 m/minで切削するためには、主軸回転速度を180 min⁻¹にする。",
+      "judgement_span": "180 min⁻¹",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -128,6 +128,32 @@
       "literal": "mm",
       "meaning": "数量の単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "切削速度から毎分の回転数を求める",
+      "rows": [
+        [
+          "直径",
+          "100 mm ＝ 0.1 m"
+        ],
+        [
+          "1回転の距離",
+          "0.1 m × π ≈ 0.314 m"
+        ],
+        [
+          "回転速度",
+          "120 m/min ÷ 0.314 m ≈ 382 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "外径100 mm",
+        "切削速度120 m/min"
+      ],
+      "progressive": true
     }
   ]
 }

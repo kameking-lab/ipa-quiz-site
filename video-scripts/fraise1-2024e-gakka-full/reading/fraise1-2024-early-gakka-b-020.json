@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。パラメータがビー、加工方法がシーの組合せです。",
+      "say": "正解はニ。表面の測定項目は線の下のビー、加工方法は線の上のシーです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "表面性状パラメータは水平線の下、ビーの位置です。加工方法は水平線の上、シーの位置です。この上下の組合せが合うのはニです。",
+      "say": "ニは「表面性状パラメータがビー、加工方法がシー」でした。表面性状パラメータは、表面の細かな凹凸などをどの値で表すかです。水平に伸びる線の下に書きます。表面をどんな方法で加工するかは、その線の上に書きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "表面性状の指示は、書く内容と記号のまわりの位置を一組で覚えます。",
+      "say": "水平の線を基準に、上が加工方法、下が表面を表す値です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "「表面性状パラメータ」の指示位置：b／「加工方法」の指示位置：c",
+      "judgement_span": "指示位置：b",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -229,6 +229,23 @@
       "literal": "／",
       "meaning": "並んだ項目の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "表面性状の指示を置く位置",
+      "rows": [
+        [
+          "水平線の上 c",
+          "加工方法"
+        ],
+        [
+          "水平線の下 b",
+          "表面性状パラメータ"
+        ]
+      ]
     }
   ]
 }

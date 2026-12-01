@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。作動油の温度で速度が変化しないという記述です。",
+      "say": "正解はニ。作動油の温度で速さは変わらない、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "油温で粘度や内部漏れが変わるため、速度が変化することがあります。",
+      "say": "ニは「油温が変わっても速度は同じ」でした。油が温まると、粘度、つまり流れにくさが変わります。すき間を通る油の量も変わるため、動く速さが変わることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。流量を調整することで速度を連続的に変えられます。",
+      "say": "イは「無段階で変速できる」でした。流す油の量を少しずつ調整すれば、速さも連続的に変えられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。油圧は高い圧力を利用し、比較的小さな装置で大きな力を得られます。",
+      "say": "ロは「小さな装置で大きな出力を得る」でした。油に高い圧力をかけると、小さな面でも大きな力を受けます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。作動油には摺動部を潤滑する役割もあります。",
+      "say": "ハは「油に潤滑性があり機器が長持ちする」でした。油の膜が動く面のこすれを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油圧を使う装置では、流量だけでなく油の状態も速度に影響します。",
+      "say": "油は力を伝えると同時に潤滑し、温度によって流れ方も変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "無段階の変速が可能である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "小さな装置で大きな出力が得られる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -187,10 +187,36 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "作動油の温度によって速度が変化しない。",
-      "error_span": "作動油の温度によって速度が変化しない。",
+      "judgement_span": "作動油の温度によって速度が変化しない",
+      "error_span": "作動油の温度によって速度が変化しない",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "油温が速度に影響する流れ",
+      "rows": [
+        [
+          "油温",
+          "油の流れにくさが変わる"
+        ],
+        [
+          "すき間",
+          "内部を漏れる油量が変わり得る"
+        ],
+        [
+          "機器",
+          "動く速度が変わる場合がある"
+        ]
+      ]
     }
   ]
 }

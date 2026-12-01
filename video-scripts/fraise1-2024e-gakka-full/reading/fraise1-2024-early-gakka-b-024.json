@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。六点ゼロアンペアです。",
+      "say": "正解はニ。スイッチを閉じると、電流計は6.0アンペアを示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "スイッチを閉じると、スイッチと並列の三オームには電圧が掛かりません。残るのは、六オームの枝と三オームの枝の並列です。合成抵抗は、六かける三を、六たす三で割って二オームです。十二ボルトを二オームで割ると、電流計は六点ゼロアンペアを示します。",
+      "say": "ニの「6.0アンペア」が当てはまります。条件は12ボルトで、枝の片方に3オームが直列で2本、別の枝に3オームが1本です。スイッチを閉じると、横にある3オームは電圧がかからず計算に入りません。残る6オームと3オームの枝は並列です。6と3の積を足し算の9で割ると2オームです。12を2で割って6アンペアです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。二点ゼロアンペアは、六オームの枝だけに流れる電流です。電流計では二つの枝を合わせた電流を測ります。",
+      "say": "イは「2.0アンペア」でした。これは12ボルトを6オームで割った、片方の枝だけの電流です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。四点ゼロアンペアは、三オームの枝だけに流れる電流です。電流計では別の枝に流れる二点ゼロアンペアも足します。",
+      "say": "ハは「4.0アンペア」でした。これは12ボルトを3オームで割った、もう一方の枝の電流です。電流計では両方を合わせます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スイッチを閉じた後の電流は、電流が通る経路を整理してから求めます。",
+      "say": "スイッチを閉じた後の経路を確認し、電流計がどの枝を合わせて測るかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.0 A",
       "error_span": "2.0 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -244,6 +244,37 @@
       "literal": "A",
       "meaning": "数量の単位",
       "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "スイッチを閉じた回路の電流",
+      "rows": [
+        [
+          "残る2枝",
+          "6 Ωと3 Ωの並列"
+        ],
+        [
+          "合成抵抗",
+          "(6 × 3) ÷ (6 ＋ 3) ＝ 2 Ω"
+        ],
+        [
+          "電流計",
+          "12 V ÷ 2 Ω ＝ 6.0 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源12 V",
+        "抵抗は各3 Ω",
+        "スイッチは閉"
+      ],
+      "progressive": true
     }
   ]
 }

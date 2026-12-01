@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エーが正面図、ビーが平面図、シーが左側面図、ディーが下面図の組合せです。",
+      "say": "正解はロ。エーが正面、ビーが平面、シーが左側面、ディーが下面です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "第三角法では正面図エーの上に平面図ビー、左に左側面図シー、下に下面図ディーを配置します。",
+      "say": "ロは「正面、平面、左側面、下面」の組合せでした。第3角法では、正面を基準に見た方向へ別の図を配置します。上から見た平面図を上に、左から見た図を左に、下から見た図を下に置きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第三角法では、見る方向と正面図の周りの置き場所を対応させます。",
+      "say": "第3角法では、正面に対する図の位置が、物を見た方向に対応します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "A：正面図／B：平面図／C：左側面図／D：下面図",
+      "judgement_span": "A：正面図",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -227,6 +227,31 @@
       "literal": "／",
       "meaning": "並んだ項目の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "第3角法の配置",
+      "rows": [
+        [
+          "A 中央",
+          "正面図"
+        ],
+        [
+          "B 上",
+          "平面図"
+        ],
+        [
+          "C 左",
+          "左側面図"
+        ],
+        [
+          "D 下",
+          "下面図"
+        ]
+      ]
     }
   ]
 }

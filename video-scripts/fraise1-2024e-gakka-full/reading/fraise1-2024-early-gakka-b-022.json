@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。二百ワットです。",
+      "say": "正解はニ。この電気器具の消費電力は200ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "消費電力は、電流の二乗に抵抗を掛けた値です。電流二アンペアの二乗は四なので、これに五十オームを掛けて二百ワットです。",
+      "say": "ニの「200ワット」が当てはまります。抵抗は50オーム、電流は2アンペアです。抵抗で使う電力は、電流の2乗に抵抗を掛けます。2を2乗した4に50を掛けて、200ワットです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。電流二アンペアと抵抗五十オームの積で求まるのは百ボルトという電圧です。電力にするには、さらに電流二アンペアを掛けます。",
+      "say": "ハは「100ワット」でした。2に50を掛けた100は、電圧をボルトで表した値です。電力にするには、その電圧に電流の2をもう一度掛けます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抵抗値と電流が分かるときは、電流を二乗してから抵抗値を掛けます。",
+      "say": "電流と抵抗の積は電圧で、電力はさらに電流を掛けた値です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -203,6 +203,31 @@
       "literal": "V",
       "meaning": "数量の単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "抵抗と電流から電力を求める",
+      "rows": [
+        [
+          "電流の2乗",
+          "2² ＝ 4"
+        ],
+        [
+          "消費電力",
+          "4 × 50 ＝ 200 W"
+        ]
+      ],
+      "pinned_numbers": [
+        "抵抗50 Ω",
+        "電流2 A"
+      ],
+      "progressive": true
     }
   ]
 }

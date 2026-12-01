@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。工作機械では、右手直交座標系を使います。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "工作機械の座標系は右手直交座標系を基本にします。エックス、ワイ、ゼット軸に対する回転軸を、それぞれエー、ビー、シーとします。",
+      "say": "直進軸と回転軸を左手直交座標系で表す、という記述でした。直交とは、軸どうしが直角に交わることです。右手の3本の指でエックス、ワイ、ゼットの向きを対応させます。それぞれの軸の回りの回転を、エー、ビー、シーと呼びます。",
       "transform_codes": [
         "format",
         "label",
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三つの直進軸と、それぞれの軸の回りの回転を対応させます。",
+      "say": "直進軸の向きは右手で決め、その軸の回りに回る動きには別の文字を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -117,7 +117,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "工作機械の座標系は、X、Y、Zの三つの直進軸、及び、それぞれの軸回りのA、B、Cの三つの回転軸をもつ左手直交座標系とする。",
+      "judgement_span": "左手直交座標系",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -158,6 +158,27 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "工作機械の軸の名前",
+      "rows": [
+        [
+          "X軸",
+          "軸の周りの回転はA"
+        ],
+        [
+          "Y軸",
+          "軸の周りの回転はB"
+        ],
+        [
+          "Z軸",
+          "軸の周りの回転はC"
+        ]
+      ]
     }
   ]
 }

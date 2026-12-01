@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。エスエヌシーエムです。",
+      "say": "正解はハ。ニッケルクロムモリブデン鋼の記号は、エスエヌシーエムです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ニッケル、クロム、モリブデンを添加した鋼の記号です。",
+      "say": "ハの「エスエヌシーエム」が当てはまります。エヌが入るので、クロムとモリブデンだけでなく、ニッケルを含む種類だと区別できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。クロムモリブデン鋼の記号です。",
+      "say": "イは「エスシーエム」でした。ニッケルに対応するエヌがなく、クロムモリブデン鋼に使います。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ステンレス鋼の記号です。",
+      "say": "ロは「エスユーエス」でした。さびにくい鋼の種類であるステンレス鋼を表します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。高炭素クロム軸受鋼の記号です。",
+      "say": "ニは「エスユージェー」でした。軸を支える部品などに使う高炭素クロム軸受鋼の記号です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鋼材の記号は、合金元素や用途と結び付けて読みます。",
+      "say": "材料記号は、鋼の種類と、加えた成分の組合せに対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "SCM",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "SUS",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "SUJ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -227,6 +227,36 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "鋼材の材料記号",
+      "rows": [
+        [
+          "SNCM",
+          "ニッケルクロムモリブデン鋼"
+        ],
+        [
+          "SCM",
+          "クロムモリブデン鋼"
+        ],
+        [
+          "SUS",
+          "ステンレス鋼"
+        ],
+        [
+          "SUJ",
+          "高炭素クロム軸受鋼"
+        ]
+      ]
     }
   ]
 }

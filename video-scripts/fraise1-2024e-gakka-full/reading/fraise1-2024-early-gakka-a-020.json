@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。モーターやポンプなどからの振動で生じるのが、強制びびりです。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "駆動装置やポンプなどから外的な周期力が加わることで生じるのが強制びびりです。切削過程自体で増幅する自励びびりと区別します。",
+      "say": "機械の駆動装置や油剤を送るポンプの振動が原因、という記述でした。びびりとは、加工中に刃や材料が振動することです。別の装置から繰り返し力を受けて起きるものを、強制びびりといいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "振動源が装置の周期的な力か、切削過程そのものかを区別します。",
+      "say": "振動のきっかけが切削の外から来るかどうかで、強制びびりを見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "強制びびり振動とは、工作機械内部の駆動装置や切削油剤供給ポンプなどの振動が原因となる、びびり振動である。",
+      "judgement_span": "切削油剤供給ポンプなどの振動",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -113,10 +113,27 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "強制びびり振動とは、工作機械内部の駆動装置や切削油剤供給ポンプなどの振動が原因となる、びびり振動である。",
+      "judgement_span": "切削油剤供給ポンプなどの振動",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "びびりを起こす振動",
+      "rows": [
+        [
+          "強制びびり",
+          "駆動装置やポンプなどから振動を受ける"
+        ],
+        [
+          "自励びびり",
+          "切削の過程で振動が増幅する"
+        ]
+      ]
     }
   ]
 }

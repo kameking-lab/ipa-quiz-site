@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。五点ゼロミリメートルです。",
+      "say": "正解はニ。このねじのリードは5.0ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ねじのリードは、一回転で軸方向に進む距離です。二条ねじではピッチの二倍なので、二点五ミリメートルに二を掛けて五点ゼロミリメートルになります。",
+      "say": "ニの「5.0ミリメートル」が当てはまります。条件は、隣り合う山の間隔が2.5ミリメートルで、らせんが2本です。リードはねじが1回転で進む距離です。2条ならピッチ2つぶん進むので、2.5に2を掛けて5.0ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ピッチを条数で割った値で、リードではありません。",
+      "say": "イは「1.25ミリメートル」でした。これは2.5を2で割った値です。2本のらせんに対応して進む距離を求めるので、割らずに掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。条数が一の場合のリードです。",
+      "say": "ロは「2.5ミリメートル」でした。これは隣の山との間隔です。らせんが1本なら1回転の進みと一致します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "多条ねじでは、隣の山までの間隔と一回転で進む距離が違います。",
+      "say": "リードは、ねじ山の間隔にらせんの本数を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,6 +198,32 @@
       "literal": "mm",
       "meaning": "数量の単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "2条ねじの1回転の進み",
+      "rows": [
+        [
+          "ピッチ",
+          "隣り合う山の間隔2.5 mm"
+        ],
+        [
+          "リード",
+          "2.5 mm × 2 ＝ 5.0 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "ピッチ2.5 mm",
+        "条数2"
+      ],
+      "progressive": true
     }
   ]
 }

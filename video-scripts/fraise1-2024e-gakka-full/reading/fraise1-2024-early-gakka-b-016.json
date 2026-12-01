@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。サブゼロ処理です。",
+      "say": "正解はニ。表面硬化処理に当たらないのは、サブゼロ処理です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "低温に冷却して残留オーステナイトの変態などを促す処理で、表面だけを硬化する処理ではありません。",
+      "say": "ニは「サブゼロ処理」でした。焼入れした鋼を低温に冷やし、まだ変化していない内部の組織を変える処理です。表面の層だけを硬くするのが目的ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。表面に炭素を浸透させ、焼入れで表面を硬くします。",
+      "say": "イは「浸炭焼入れ」でした。炭素を表面から入れ、その後に焼入れをして外側を硬くします。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。表面に窒素を拡散させ、硬い窒化物の層などを作ります。",
+      "say": "ロは「窒化」でした。表面に窒素を入れ、硬い層を作ります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。高周波で表面を加熱して焼き入れる表面硬化法です。",
+      "say": "ハは「高周波焼入れ」でした。電気を使って表面付近を加熱し、急冷して硬くします。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料全体に作用する処理と、表面に硬化層を作る処理を区別します。",
+      "say": "外側に硬い層を作る処理か、低温で内部の組織も変える処理かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸炭焼入れ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "窒化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "高周波焼入れ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -203,6 +203,36 @@
       "literal": "JIS",
       "meaning": "原文の英字表記",
       "reading": "ジェイアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "鋼の表面を硬くする処理と低温処理",
+      "rows": [
+        [
+          "サブゼロ",
+          "低温で残った組織の変化を進める"
+        ],
+        [
+          "浸炭焼入れ",
+          "表面に炭素を入れて焼入れ"
+        ],
+        [
+          "窒化",
+          "表面に窒素を入れて硬い層を作る"
+        ],
+        [
+          "高周波焼入れ",
+          "表面を電気で加熱して急冷"
+        ]
+      ]
     }
   ]
 }

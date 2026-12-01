@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。スロッティングアタッチメントは、往復する刃で溝などを削ります。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "主軸を傾けて加工するのは自在に角度を設定できるヘッドです。スロッティングアタッチメントは往復運動を利用して溝などを加工します。",
+      "say": "主軸を自由な角度に傾ける装置だ、という記述でした。スロッティングとは、溝を作る加工です。この装置は、刃を行き来させて少しずつ削ります。軸を傾けて削る装置とは、刃の動かし方が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "取り付ける装置によって、工具を傾けたり往復させたりできます。",
+      "say": "工具が往復するか、軸を傾けて回すかが装置を見分ける手がかりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,18 +105,35 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "任意の角度だけ傾けることのできる主軸を持った装置を、スロッティングアタッチメントという。",
-      "error_span": "任意の角度だけ傾けることのできる主軸を持った装置を、スロッティングアタッチメントという。",
+      "judgement_span": "任意の角度だけ傾ける",
+      "error_span": "任意の角度だけ傾ける",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "任意の角度だけ傾けることのできる主軸を持った装置を、スロッティングアタッチメントという。",
+      "judgement_span": "任意の角度だけ傾ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "加工用の装置と刃の動き",
+      "rows": [
+        [
+          "スロッティング",
+          "刃が往復する"
+        ],
+        [
+          "角度を変えるヘッド",
+          "主軸を傾けて使う"
+        ]
+      ]
     }
   ]
 }

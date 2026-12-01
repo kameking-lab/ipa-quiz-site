@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。24分の7テーパの方が、太さの変わり方が急です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "二十四分の七テーパは勾配が大きく、主軸から工具を着脱しやすい形です。モールステーパは勾配が小さく、摩擦による保持に適しています。",
+      "say": "24分の7テーパの方が、モールステーパよりテーパ比が大きいという記述でした。テーパ比は、長さに対して直径がどれだけ変わるかです。勾配が急な24分の7は工具を外しやすく、ゆるいモールス形は摩擦で保持しやすくなります。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テーパ比は軸に沿った長さに対して、直径がどれだけ変わるかを表します。",
+      "say": "同じ長さなら、テーパ比の大きい方が直径の差も大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,7 +108,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "7/24テーパは、モールステーパよりもテーパ比が大きい。",
+      "judgement_span": "7/24テーパは、モールステーパよりもテーパ比が大きい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -116,7 +116,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "7/24テーパは、モールステーパよりもテーパ比が大きい。",
+      "judgement_span": "7/24テーパは、モールステーパよりもテーパ比が大きい",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -127,6 +127,23 @@
       "literal": "7/24",
       "meaning": "分数",
       "reading": "二十四分の七"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "工具を取り付けるテーパ",
+      "rows": [
+        [
+          "7/24",
+          "勾配が急で着脱しやすい"
+        ],
+        [
+          "モールス",
+          "勾配がゆるく摩擦で保持しやすい"
+        ]
+      ]
     }
   ]
 }

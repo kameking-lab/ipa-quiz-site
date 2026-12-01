@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一点八メートルです。",
+      "say": "正解はロ。屋内通路では、床面から高さ1.8メートル以内を空けます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "労働安全衛生規則第五百四十二条では、通路面から高さ一点八メートル以内に障害物を置かないことを求めています。測る起点は通路の床面です。",
+      "say": "ロの「1.8メートル」が入ります。通路を歩く人が物に当たらないよう、労働安全衛生規則第542条は障害物を置かない範囲を定めます。高さは足元の通路面から上へ測ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屋内通路では、床面から頭上にかけての高さも確保します。",
+      "say": "1.8メートルは通路の幅ではなく、床からの高さです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,6 +199,23 @@
     {
       "claim": "屋内通路の高さ1.8メートル以内に障害物を置かない。労働安全衛生規則第542条第3号。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "屋内通路の障害物を置かない範囲",
+      "rows": [
+        [
+          "測り始め",
+          "通路の床面"
+        ],
+        [
+          "高さ",
+          "1.8 m以内"
+        ]
+      ]
     }
   ]
 }
