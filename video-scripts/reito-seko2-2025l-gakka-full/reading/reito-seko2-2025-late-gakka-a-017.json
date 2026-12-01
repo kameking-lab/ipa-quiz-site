@@ -1,0 +1,162 @@
+{
+  "question_id": "reito-seko2-2025-late-gakka-a-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B25-%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B25-%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%EF%BC%88%E5%86%B7%E5%87%8D%E7%A9%BA%E6%B0%97%E8%AA%BF%E5%92%8C%E6%A9%9F%E5%99%A8%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "フルオロカーボン冷媒の吐出ガス配管の流速は、横走管では3.5m/s以上、立上がり管では6m/s以上で25m/s以下とし、圧力降下は20kPaを超えないことが望ましい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "A群 17"
+  },
+  "ask": {
+    "text": "吐出ガス配管の流速について、記述は正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。吐出ガス配管の流速。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フルオロカーボン冷媒の吐出ガス配管の流速は、横走管では3.5メートル毎秒以上、立上がり管では6メートル毎秒以上で25メートル毎秒以下とし、圧力降下は20キロパスカルを超えないことが望ましい。",
+      "transform_codes": [
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "正しいなら、まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "誤りなら、ばつ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "吐出ガス配管の流速について、記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "油を戻すための流速を確保すると同時に、流速過大による圧力損失と騒音を抑えます。設問は吐出ガス配管についての設計上の目安を示しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "吐出配管では、油を戻すための流速と圧力降下の両方を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "フルオロカーボン冷媒の吐出ガス配管の流速は、横走管では3.5m/s以上、立上がり管では6m/s以上で25m/s以下とし、圧力降下は20kPaを超えないことが望ましい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "フルオロカーボン冷媒の吐出ガス配管の流速は、横走管では3.5m/s以上、立上がり管では6m/s以上で25m/s以下とし、圧力降下は20kPaを超えないことが望ましい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい記述のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤った記述のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "速さの単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "圧力の単位",
+      "reading": "キロパスカル"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "question_id": "sequence3-2025-early-gakka-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D18-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D18-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図の回路を流れる電流Iは、1[A]である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "24"
+  },
+  "ask": {
+    "text": "直並列回路の電流について、記述は正しいですか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。直並列回路の電流。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100ボルトの直流電源につないだ回路図です。アール1は52オームで、その先で、120オームのアール2と80オームのアール3が並列につながります。アイは電源から分岐へ向かう全電流です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "52オームの抵抗と並列部分をつないだ回路を流れる電流アイは、1アンペアである。",
+      "transform_codes": [
+        "oral_reference",
+        "number_unit",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "正しいなら、まる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "誤りなら、ばつ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直並列回路の電流について、記述は正しいですか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "並列部分の抵抗は、120と80の積を、120と80の和で割って48オームです。直列の52オームを加えると全体で100オームになります。電源は100ボルトなので、100を100で割って、電流は1アンペアです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列部分を一つの抵抗にまとめ、直列抵抗を足すと、回路全体の電流を求められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "下図の回路を流れる電流Iは、1[A]である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "下図の回路を流れる電流Iは、1[A]である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい記述のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤った記述のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "I",
+      "meaning": "回路全体の電流",
+      "reading": "アイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "電流の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "R1",
+      "meaning": "直列側の抵抗",
+      "reading": "アール1"
+    },
+    {
+      "literal": "R2",
+      "meaning": "並列側の一方の抵抗",
+      "reading": "アール2"
+    },
+    {
+      "literal": "R3",
+      "meaning": "並列側のもう一方の抵抗",
+      "reading": "アール3"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "抵抗の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "電圧の単位",
+      "reading": "ボルト"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "asset_path": "/images/questions/sequence3/sequence3-2025-early-024.png"
+    }
+  ]
+}
