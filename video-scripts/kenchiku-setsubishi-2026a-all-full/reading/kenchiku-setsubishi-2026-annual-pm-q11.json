@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。電子マイナス空気式自動制御機器は、操作部を電子式とし、検出部と調節部を空気式としたものである、という選択肢です。",
+      "say": "正解は4番。電子・空気式では、検出と調節を電子で行い、空気で動かします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "最も不適当なのはエ。電子、空気式では検出、調節を電子式とし、電空変換器を経て操作部を空気圧で駆動する。",
+      "say": "検出と調節に空気を使い、弁などを電子で動かすとした文です。実際は、センサーが電子信号で温度などを伝え、電子の調節器が指示を出します。その指示を空気圧へ変えて、弁などを動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、空気圧の制御信号をピストンやダイヤフラムの変位に変え、弁、ダンパを動かすのが空気式操作器。",
+      "say": "空気式の操作器は、空気圧の信号を受け、ピストンなどを実際に動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、デジタル式調節器はアナログ計測値をデジタル化して演算し、接点等の制御出力へ変換できます。",
+      "say": "デジタル式調節器は測定信号を数字に直して処理し、接点の開閉などの制御信号として出力します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、電気式機器は温度、圧力等による検出部の変化を電気信号として伝え、操作部を動かす。",
+      "say": "電気式では変化による機械部品の位置のずれを電気信号にして、操作部を動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "記述は電子式と空気式の担当を逆にしている。",
+      "say": "電子で指示を決め、空気圧に変え、最後の部品を動かします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,6 +221,28 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "steps",
+      "title": "電子・空気式制御で信号が通る順",
+      "rows": [
+        [
+          "検出と調節",
+          "電子信号を使う"
+        ],
+        [
+          "変換",
+          "電子信号を空気圧に変える"
+        ],
+        [
+          "操作",
+          "空気圧で弁などを動かす"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

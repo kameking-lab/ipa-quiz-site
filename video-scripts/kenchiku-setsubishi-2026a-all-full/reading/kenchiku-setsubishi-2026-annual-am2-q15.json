@@ -122,7 +122,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。平屋建て、延べ面積1000平方メートル、天井の高さ10メートルのラック式倉庫です。",
+      "say": "正解は2番。天井高がちょうど10メートルのラック式倉庫です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ラック式倉庫は天井高さが「10メートルを超え」、かつ延べ面積700平方メートル以上の場合が基準。1000平方メートルでも高さがちょうど10メートルなので対象外。",
+      "say": "棚を組んで荷物を保管する倉庫で、面積1000平方メートル、天井10メートルです。この設置規定では、面積700平方メートル以上に加え、高さが10メートルを超えることが必要です。ちょうど10は、超えるという条件に入りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、消防法施行令12条の地下街の基準は延べ面積1000平方メートル以上であり、ちょうど1000平方メートルの本件は設置対象となります。",
+      "say": "延べ1000平方メートルの地下街は、設置の基準面積に達します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、物品販売店舗の3階は床面積が1000平方メートル以上で設置対象となり、1100平方メートルはこれを超える。",
+      "say": "各階1100平方メートルの3階建て店舗では、設問の3階部分は設置対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ホテルは延べ面積6000平方メートル以上で設置対象。各階1500平方メートルかける4階イコール6000平方メートルなので、2階にも設置を要する。",
+      "say": "各階1500平方メートルの4階建てホテルでは、設問の2階部分にも設置が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "1000平方メートルでも高さがちょうど10メートルなので対象外。",
+      "say": "面積の条件に達しても、10メートルを超えるという条件がそろわなければ対象外です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "延べ面積1,000 m２の地下街",
       "error_span": "延べ面積1,000 m２の地下街",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "4階建て、各階の床面積1,500 m２のホテルの２階部分",
       "error_span": "4階建て、各階の床面積1,500 m２のホテルの２階部分",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -250,6 +250,27 @@
     {
       "claim": "1,000 m²でも高さがちょうど10 mなので対象外。",
       "source": "https://laws.e-gov.go.jp/law/336CO0000000037?occasion_date=20260101"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ラック式倉庫のスプリンクラー",
+      "rows": [
+        [
+          "面積の条件",
+          "延べ700 m²以上"
+        ],
+        [
+          "高さの条件",
+          "天井高が10 mを超える"
+        ],
+        [
+          "設問",
+          "1000 m²だが、10 mちょうど"
+        ]
+      ]
     }
   ]
 }

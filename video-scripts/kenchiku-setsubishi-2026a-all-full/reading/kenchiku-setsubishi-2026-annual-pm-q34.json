@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。連続使用する照明用分岐回路の負荷容量は、その分岐回路を保護する過電流遮断器の定格電流を超えないようにした、という選択肢です。",
+      "say": "正解は4番。連続して使う分岐回路の負荷は、遮断器の定格の80パーセント以下とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "最も不適当なのはエ。内線規程では連続負荷を有する分岐回路の負荷容量は保護する過電流遮断器の定格電流の80パーセントを超えない。",
+      "say": "遮断器の定格電流まで使ってよいとした肢です。照明などを連続して使うと、電流で機器や線が暖まります。内線規程では連続使用を考え、負荷を遮断器の定格の80パーセント以下にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ジスの推奨照度750ルクスには許容される照度範囲があり、500ルクスはその範囲内に入る。",
+      "say": "推奨照度750ルクスの事務室で、推奨照度の範囲に入る500ルクスで設計する案です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、みなし低圧連系の要件を満たす高圧連系の太陽光発電では、所定の地絡過電圧継電器の省略が認められる。",
+      "say": "高圧の系統につなぐ太陽光設備でも、みなし低圧連系に当たる条件では、地絡の過電圧を検知する継電器を省略できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、危険物の指定数量に対する比率は軽油と重油で異なり、少量危険物の範囲で重油の方が多く備蓄できます。",
+      "say": "非常用発電機の燃料に重油を選ぶと、少量危険物として貯められる範囲で、軽油より多く備蓄できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "定格100パーセントまで認める記述では連続負荷の余裕が不足する。",
+      "say": "遮断器が許容する定格と、連続負荷に使う上限を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,6 +242,23 @@
     {
       "claim": "定格100％まで認める記述では連続負荷の余裕が不足する。",
       "source": "https://www.iwasaki.co.jp/lighting/support/tech-data/document/wiring/07.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "照明分岐回路の連続負荷",
+      "rows": [
+        [
+          "基準",
+          "過電流遮断器の定格電流"
+        ],
+        [
+          "連続負荷の上限",
+          "定格電流の80%"
+        ]
+      ]
     }
   ]
 }

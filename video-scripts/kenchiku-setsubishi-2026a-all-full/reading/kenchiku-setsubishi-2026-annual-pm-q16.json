@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ゲージ圧は、絶対真空を基準とした絶対圧に大気圧を加えた大きさをいう、という選択肢です。",
+      "say": "正解は1番。ゲージ圧は、絶対圧から大気圧を引いた値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最も不適当なのはア。絶対圧イコールゲージ圧プラス大気圧であり、ゲージ圧は絶対圧から大気圧を引く。",
+      "say": "真空を基準にした絶対圧に、大気圧を足すとした文です。ゲージ圧では周囲の大気の圧力をゼロとします。たとえば大気圧と同じ圧力なら、絶対圧は大気圧ですが、ゲージ圧はゼロです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エヌピーエスエイチはインペラ入口基準の絶対全圧が液体の飽和蒸気圧をどれだけ上回るかを水頭で表し、キャビテーション判定に使う。",
+      "say": "有効吸込みヘッドは、羽根直前の絶対全圧から、その温度で液が蒸気になり始める圧力を引き、水柱の高さに換算した値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ムーディ線図はレイノルズ数と相対粗度から管摩擦係数を求め、管内圧力損失に用いる。",
+      "say": "ムーディ線図では、流れの状態を表すレイノルズ数と管の内側の粗さから、管摩擦係数を読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、マニング式は重力流の流速、流量を勾配、粗度、水力半径から算出し、排水横管の許容流量評価に使える。",
+      "say": "横向きの排水管が流せる水の量は、管の勾配や粗さを使うマニングの式で求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "記述は加減を逆にしている。",
+      "say": "圧力の数字を比べる前に、真空と大気のどちらをゼロにしたか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "有効吸込みヘッド(NPSH)は、ポンプのインペラの羽根直前の基準面上で、液体がもつ絶対全圧とその液体のその温度における飽和蒸気圧との差を水頭で表したものをいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -241,6 +241,27 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "圧力や水の流れを表す量",
+      "rows": [
+        [
+          "絶対圧",
+          "真空を0とする圧力"
+        ],
+        [
+          "ゲージ圧",
+          "絶対圧 − 大気圧"
+        ],
+        [
+          "有効吸込みヘッド",
+          "吸込みの絶対全圧 − 飽和蒸気圧を水頭に換算"
+        ]
+      ]
     }
   ]
 }

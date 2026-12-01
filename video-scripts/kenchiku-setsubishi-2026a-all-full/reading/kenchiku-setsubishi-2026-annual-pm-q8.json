@@ -145,7 +145,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。25パスカルです。",
+      "say": "正解は1番。全圧の損失は25パスカルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最も適当なのはア。全圧イコール静圧プラス動圧、動圧イコールローブイの二乗割る2。エーは200プラス1点2かける10の二乗割る2イコール260パスカル、ビーは220プラス1点2かける5の二乗割る2イコール235パスカル。",
+      "say": "静圧はエーが200、ビーが220パスカルです。風速は10と5、密度は1.2です。壁などにかかる静圧に、流れの速さが作る動圧を足すと全圧です。動圧は密度掛ける風速の2乗の半分です。エーは全圧260、ビーは235です。先から後を引きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、45パスカルは動圧差60マイナス15パスカルだけを損失とした値で、静圧が20パスカル回復することを反映していない。",
+      "say": "45パスカルです。動圧の減少分ですが、静圧が20パスカル上がるので、全圧の減少は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、55パスカルは全圧差ではありません。静圧が200パスカルから220パスカルに増す一方、動圧が60パスカルから15パスカルに減る。",
+      "say": "55パスカルです。静圧の変化と動圧の変化は符号が違うため、両方を同じ向きに足しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、70パスカルは静圧と動圧の増減を同方向に足した値で、損失は上流全圧から下流全圧を引く。",
+      "say": "70パスカルです。各断面で静圧と動圧を合計して、260と235を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エーからビーへの全圧損失は25パスカル。",
+      "say": "ダクトが広がって静圧が上がっても、動圧が下がるので全圧は失われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "55 Pa",
       "error_span": "55 Pa",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -364,6 +364,42 @@
       "literal": "－",
       "meaning": "演算・比較または範囲",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "ダクトの全圧損失",
+      "rows": [
+        [
+          "断面Aの全圧",
+          "200 ＋ 1.2 × 10²/2 ＝ 260 Pa"
+        ],
+        [
+          "断面Bの全圧",
+          "220 ＋ 1.2 × 5²/2 ＝ 235 Pa"
+        ],
+        [
+          "全圧損失",
+          "260 − 235 ＝ 25 Pa"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "静圧A・B",
+          "200・220 Pa"
+        ],
+        [
+          "風速A・B",
+          "10・5 m/s"
+        ],
+        [
+          "空気密度",
+          "1.2 kg/m³"
+        ]
+      ]
     }
   ]
 }
