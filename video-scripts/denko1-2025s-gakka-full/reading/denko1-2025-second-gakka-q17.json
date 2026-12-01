@@ -31,7 +31,7 @@
     "answer_official_label": "イ"
   },
   "ask": {
-    "text": "全揚程Hについて、条件に合うものを1つ選んでください。",
+    "text": "揚水ポンプの電動機に必要な入力電力を表す式はどれですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "q17.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問17。全揚程エイチ。",
+      "say": "問17。揚水ポンプの入力電力。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -50,7 +50,7 @@
       "id": "q17.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "全揚程エイチ、単位はメートル、揚水量キュー、単位は立方メートル毎秒、の揚水ポンプの電動機入力、単位はキロワット、を示す式は。ただし電動機効率をηエム、ポンプ効率をηピーとする。",
+      "say": "全揚程エイチ、単位はメートル、揚水量キュー、単位は立方メートル毎秒、の揚水ポンプの電動機入力、単位はキロワット、を示す式はどれか。ただし、電動機効率をイータエム、ポンプ効率をイータピーとする。",
       "transform_codes": [
         "format",
         "formula"
@@ -61,7 +61,7 @@
       "id": "q17.choice1",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ。9.8キューエイチ割る、ηピーηエム。",
+      "say": "イ。分子は9.8かけるキューかけるエイチ、分母はイータピーかけるイータエム。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -73,7 +73,7 @@
       "id": "q17.choice2",
       "role": "choice",
       "source_ref": "choices[ロ]",
-      "say": "ロ。9.8ηピーηエム割る、キューエイチ。",
+      "say": "ロ。分子は9.8かけるイータピーかけるイータエム、分母はキューかけるエイチ。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -85,7 +85,7 @@
       "id": "q17.choice3",
       "role": "choice",
       "source_ref": "choices[ハ]",
-      "say": "ハ。9.8ヘンリーηピーηエム割るキュー。",
+      "say": "ハ。分子は9.8かけるエイチかけるイータピーかけるイータエム、分母はキュー。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -97,7 +97,7 @@
       "id": "q17.choice4",
       "role": "choice",
       "source_ref": "choices[ニ]",
-      "say": "ニ。9.8キューエイチηピーηエム。",
+      "say": "ニ。9.8かけるキューかけるエイチかけるイータピーかけるイータエム。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -109,7 +109,7 @@
       "id": "q17.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "全揚程エイチについて、条件に合うものを1つ選んでください。",
+      "say": "揚水ポンプの電動機に必要な入力電力を表す式はどれですか。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -121,7 +121,7 @@
       "id": "q17.reveal1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。9.8キューエイチ割る、ηピーηエム。",
+      "say": "正解はイ。9.8かけるキューかけるエイチを、2つの効率の積で割る式です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -133,7 +133,7 @@
       "id": "q17.reason1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、9.8キューエイチ割る、ηピーηエム、という内容でした。",
+      "say": "イは、9.8かけるキューかけるエイチを、ポンプ効率と電動機効率の積で割る式でした。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "q17.reason2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "9.8キューエイチ割る、ηピーηエム、は水動力を二段の効率で割る式で、入力電力に一致する。",
+      "say": "キューは1秒に運ぶ水の量で、エイチはポンプが水に加えるエネルギーを高さで表した値です。水に必要な出力は、9.8かけるキューかけるエイチです。ポンプでは出力が入力より小さくなります。必要な入力に戻るには、出力をポンプ効率で割ります。電動機でも損失が出るので、さらに電動機効率で割ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -157,7 +157,7 @@
       "id": "q17.reason3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、9.8ηピーηエム割る、キューエイチ、という内容でした。",
+      "say": "ロは、分子に9.8と2つの効率の積、分母にキューとエイチの積を置く式でした。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "q17.reason4",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "9.8ηピーηエム割る、キューエイチ、は揚水量と揚程が大きいほど入力が小さくなる逆数で、物理的にも単位上も合わない。",
+      "say": "運ぶ水の量や加える高さが増えると、必要な入力は大きくなります。キューとエイチを分母に置くとその逆になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -181,7 +181,7 @@
       "id": "q17.reason5",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、9.8ヘンリーηピーηエム割るキュー、という内容でした。",
+      "say": "ハは、分子に9.8、エイチ、2つの効率の積を置き、分母にキューを置く式でした。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -193,7 +193,7 @@
       "id": "q17.reason6",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "9.8ヘンリーηピーηエム割るキュー、はキューを分母に置き、キューが増すほど必要入力が下がるため不適切。",
+      "say": "運ぶ水の量が増えれば入力も増えるため、キューは分子に入ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -205,7 +205,7 @@
       "id": "q17.reason7",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、9.8キューエイチηピーηエム、という内容でした。",
+      "say": "ニは、9.8かけるキューかけるエイチに、2つの効率を掛ける式でした。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "q17.reason8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "9.8キューエイチηピーηエム、は効率を掛けて入力を小さく見積もる。必要な電動機入力は水動力を効率で割る。",
+      "say": "1より小さい効率を掛けると、入力を水への出力より小さく見積もってしまいます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -229,7 +229,7 @@
       "id": "q17.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式ピーディーエフ7ページの分数式を画像で照合した。",
+      "say": "水を持ち上げる出力から、ポンプと電動機の2つの効率で順に割って、電動機への入力を求めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -309,14 +309,14 @@
       "reading": "割る"
     },
     {
-      "literal": "QH",
-      "meaning": "英字・記号",
-      "reading": "キューエイチ"
+      "literal": "ηm",
+      "meaning": "電動機効率",
+      "reading": "イータエム"
     },
     {
-      "literal": "PDF7",
-      "meaning": "英字・記号",
-      "reading": "ピーディーエフ7"
+      "literal": "ηp",
+      "meaning": "ポンプ効率",
+      "reading": "イータピー"
     }
   ],
   "visuals": [
@@ -325,21 +325,29 @@
         "q17.reason2",
         "q17.summary1"
       ],
-      "kind": "steps",
-      "title": "全揚程Hの式",
+      "kind": "calc",
+      "title": "ポンプを回すための入力電力",
+      "pinned_numbers": [
+        "全揚程 H [m]",
+        "揚水量 Q [m³/s]",
+        "ポンプ効率 ηp・電動機効率 ηm"
+      ],
       "rows": [
         [
           "水を持ち上げる出力",
           "9.8 × Q × H [kW]"
         ],
         [
-          "電動機への入力",
-          "9.8 × Q × H ÷ (ηm × ηp) [kW]"
+          "ポンプに必要な入力",
+          "9.8 × Q × H ÷ ηp [kW]"
+        ],
+        [
+          "電動機に必要な入力",
+          "9.8 × Q × H ÷ (ηp × ηm) [kW]"
         ]
       ],
-      "progressive": true,
-      "caption": "記号と単位に対応する量"
+      "progressive": true
     }
   ],
-  "display_title": "問17。全揚程H。"
+  "display_title": "問17。揚水ポンプの入力電力。"
 }

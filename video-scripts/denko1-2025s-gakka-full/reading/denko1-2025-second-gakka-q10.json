@@ -128,7 +128,7 @@
       "id": "q10.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算で使う数を確認します。22キロワット、60ヘルツ、5パーセントです。",
+      "say": "周波数は60ヘルツで、磁極の数は4つ、滑りは5パーセントです。",
       "transform_codes": [
         "format",
         "formula",
@@ -151,7 +151,7 @@
       "id": "q10.reason3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、1710、という内容でした。",
+      "say": "ロは、毎分1710回転という内容でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "q10.reason4",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "1710分のマイナス1は同期速度1800の95パーセント。",
+      "say": "同期速度とは、電動機の中で磁界が回る速さです。120かける60を4で割り、毎分1800回転です。滑りは、回転子が磁界よりどれだけ遅いかを表します。5パーセント遅いので、1800の95パーセント、毎分1710回転です。",
       "transform_codes": [
         "format",
         "formula",
@@ -208,7 +208,7 @@
       "id": "q10.reason8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "1800分のマイナス1はすべり0パーセントの同期速度で、設問の5パーセントを反映しない。",
+      "say": "毎分1800回転は磁界の回転数で、5パーセントの滑りを反映していません。",
       "transform_codes": [
         "format",
         "formula",
@@ -231,7 +231,7 @@
       "id": "q10.reason10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "1890分のマイナス1は同期速度を超え、5パーセントすべりの誘導電動機にはならない。",
+      "say": "毎分1890回転は磁界より速く、5パーセント遅いという条件と逆です。",
       "transform_codes": [
         "format",
         "formula",
@@ -243,7 +243,7 @@
       "id": "q10.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "すべり5パーセントの回転速度は1800かける、かっこ、1引く0.05、かっことじ、イコール1710分のマイナス1。",
+      "say": "極数と周波数から磁界の回転数を出し、滑りの分だけ減らします。",
       "transform_codes": [
         "format",
         "formula",
@@ -340,28 +340,28 @@
         "q10.summary1"
       ],
       "kind": "calc",
-      "title": "定格出力22kWの条件と式",
+      "title": "誘導電動機の回転速度",
       "rows": [
         [
-          "与えられた値",
-          "22 kW、60 Hz、5 %"
+          "磁界の回転速度",
+          "120 × 60 ÷ 4 = 1,800 rpm"
         ],
         [
-          "求める量",
-          "定格出力22kW"
+          "回転子の比率",
+          "1 − 0.05 = 0.95"
         ],
         [
-          "答え",
-          "1710"
+          "回転子の速度",
+          "1,800 × 0.95 = 1,710 rpm"
         ]
       ],
       "progressive": true,
       "pinned_numbers": [
-        "22 kW",
-        "60 Hz",
-        "5 %"
+        "周波数 60 Hz",
+        "極数 4",
+        "滑り 5%"
       ],
-      "caption": "与えられた値と求める量"
+      "caption": ""
     }
   ],
   "display_title": "問10。定格出力22kW。"

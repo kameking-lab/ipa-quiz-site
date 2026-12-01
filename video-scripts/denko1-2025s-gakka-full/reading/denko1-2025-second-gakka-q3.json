@@ -31,7 +31,7 @@
     "answer_official_label": "ハ"
   },
   "ask": {
-    "text": "図のようにについて、条件に合うものを1つ選んでください。",
+    "text": "直列回路に流れる電流は、何アンペアですか。",
     "direction": "other",
     "selection": "one"
   },
@@ -40,7 +40,7 @@
       "id": "q3.title1",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問3。図のように。",
+      "say": "問3。抵抗とコイルの直列回路。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "q3.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "図のようにについて、条件に合うものを1つ選んでください。",
+      "say": "直列回路に流れる電流は、何アンペアですか。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "q3.reveal1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。20。",
+      "say": "正解はハ。20アンペアです。",
       "transform_codes": [
         "format",
         "label"
@@ -149,7 +149,7 @@
       "id": "q3.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算で使う数を確認します。500ラジアン毎秒、100ボルト、3オーム、8ミリヘンリーです。",
+      "say": "電源の電圧は100ボルト、角周波数は毎秒500ラジアンです。抵抗は3オーム、コイルのインダクタンスは8ミリヘンリーです。",
       "transform_codes": [
         "format",
         "formula",
@@ -161,7 +161,7 @@
       "id": "q3.reason2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、20、という内容でした。",
+      "say": "ハは、20アンペアという内容でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "q3.reason3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "20アンペアは100ボルト割る5オーム。",
+      "say": "コイルの交流に対する流れにくさは、500に0.008ヘンリーを掛けて4オームです。抵抗とコイルの働きは位相が90度ずれるので、3と4を直角三角形の2辺と考えます。斜めの辺は5オームです。100ボルトを5オームで割ると20アンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -253,7 +253,7 @@
       "id": "q3.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列インピーダンスの大きさルート、かっこ、3の2乗足す4の2乗、かっことじ、イコール5オーム、アイイコール5分の100イコール20アンペア。",
+      "say": "抵抗とコイルの流れにくさを直角三角形で合わせてから、電圧を割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -426,22 +426,30 @@
         "q3.summary1"
       ],
       "kind": "calc",
-      "title": "図のようにの条件と式",
+      "title": "抵抗とコイルの直列回路",
       "rows": [
         [
-          "式 1",
-          "20 Aは100 V÷5 Ω"
+          "コイルのリアクタンス",
+          "500 × 0.008 = 4 Ω"
+        ],
+        [
+          "回路のインピーダンス",
+          "√(3² + 4²) = 5 Ω"
+        ],
+        [
+          "電流",
+          "100 V ÷ 5 Ω = 20 A"
         ]
       ],
       "progressive": true,
       "pinned_numbers": [
-        "500 rad/s",
-        "100 V",
-        "3 Ω",
-        "8 mH"
+        "角周波数 500 rad/s",
+        "電源 100 V",
+        "抵抗 3 Ω",
+        "インダクタンス 8 mH"
       ],
-      "caption": "与えられた値と求める量"
+      "caption": ""
     }
   ],
-  "display_title": "問3。図のように。"
+  "display_title": "問3。抵抗とコイルの直列回路。"
 }
