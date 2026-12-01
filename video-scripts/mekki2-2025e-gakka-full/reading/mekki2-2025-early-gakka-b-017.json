@@ -1,0 +1,227 @@
+{
+  "question_id": "mekki2-2025-early-gakka-b-017",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "帯状3mm×25mmのひっかけ材料の電流容量(同一断面積当たりに流せる電流)を大きいものから並べたものの比較として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "銅＞鉄"
+      },
+      {
+        "label_official": "ロ",
+        "text": "アルミニウム＞銅"
+      },
+      {
+        "label_official": "ハ",
+        "text": "銅＞真ちゅう"
+      },
+      {
+        "label_official": "ニ",
+        "text": "りん青銅＞鉄"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "同じ断面積のひっかけ材料の電流容量の比較で、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。ひっかけ材料の電流容量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "帯状3ミリメートルかける25ミリメートルのひっかけ材料の電流容量、同一断面積当たりに流せる電流、を大きいものから並べたものの比較として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、銅の電流容量は鉄より大きい。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、アルミニウムの電流容量は銅より大きい。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、銅の電流容量は真ちゅうより大きい。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、りん青銅の電流容量は鉄より大きい。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同じ断面積のひっかけ材料の電流容量の比較で、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解は記号ロ。アルミニウムの電流容量は銅より大きいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "同じ断面積では、アルミニウムの電流容量が銅より大きいとした大小関係が誤りです。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。銅の方が鉄より大きいという比較は正しく、この設問の誤った比較には当たりません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "記号ニ。りん青銅を鉄より大きいとした比較は、この設問では正しいものとして扱います。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "材料どうしの比較では、設問のように断面積をそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "銅＞鉄",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "アルミニウム＞銅",
+      "error_span": "アルミニウム＞銅",
+      "reason_mode": "brief",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "銅＞真ちゅう",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "りん青銅＞鉄",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算または寸法の組合せ",
+      "reading": "かける"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値に付く単位・変数",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "（…）",
+      "meaning": "補足、または式のまとまり",
+      "reading": "、同一断面積当たりに流せる電流、"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    }
+  ]
+}

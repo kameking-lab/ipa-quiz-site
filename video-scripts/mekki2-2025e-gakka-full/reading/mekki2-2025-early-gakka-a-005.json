@@ -1,0 +1,167 @@
+{
+  "question_id": "mekki2-2025-early-gakka-a-005",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B28-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)では、標準時間について、「その仕事に適性をもち、習熟した作業者が、所定の作業条件の下で、必要な余裕をもち、正常な作業ペースによって仕事を遂行するために必要とされる時間」と規定している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "日本産業規格、ジス、によれば、作業の標準時間について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。作業の標準時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、では、標準時間について、その仕事に適性をもち、習熟した作業者が、所定の作業条件の下で、必要な余裕をもち、正常な作業ペースによって仕事を遂行するために必要とされる時間、と規定している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、作業の標準時間について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "標準時間は、習熟した作業者が所定の条件と正常なペースで作業し、必要な余裕も含めた時間です。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最速の作業時間だけを指すものではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格(JIS)では、標準時間について、「その仕事に適性をもち、習熟した作業者が、所定の作業条件の下で、必要な余裕をもち、正常な作業ペースによって仕事を遂行するために必要とされる時間」と規定している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格(JIS)では、標準時間について、「その仕事に適性をもち、習熟した作業者が、所定の作業条件の下で、必要な余裕をもち、正常な作業ペースによって仕事を遂行するために必要とされる時間」と規定している。",
+      "error_span": "日本産業規格(JIS)では、標準時間について、「その仕事に適性をもち、習熟した作業者が、所定の作業条件の下で、必要な余裕をもち、正常な作業ペースによって仕事を遂行するために必要とされる時間」と規定している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "ジス"
+    },
+    {
+      "literal": "（…）",
+      "meaning": "補足、または式のまとまり",
+      "reading": "、ジス、"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "（○）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ]
+}
