@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-center-2022-annual-gakka-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425080.pdf#page=16",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425081.pdf#page=1",
+    "law_reference_date": "2022-10-29"
+  },
+  "original": {
+    "prompt": "もち米の調理特性に関する記述について、正しいものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 時間後の吸水率は、うるち米より低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "強飯を蒸し器で蒸す場合には、振り水などで水分補給をする。"
+      },
+      {
+        "label_official": "3",
+        "text": "強飯を炊飯器で炊く場合には、吸水後容量の 1.5 倍の水を加えて炊く。"
+      },
+      {
+        "label_official": "4",
+        "text": "赤飯の場合には、乾燥あずき豆を米の上に直接加えて蒸す。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "もち米の調理特性について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。もち米の調理特性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "もち米の調理特性に関する記述について、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1時間後の吸水率は、うるち米より低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。強飯を蒸し器で蒸す場合には、振り水などで水分補給をする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。強飯を炊飯器で炊く場合には、吸水後容量の1.5倍の水を加えて炊く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。赤飯の場合には、乾燥あずき豆を米の上に直接加えて蒸す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "もち米の調理特性について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。強飯を蒸し器で蒸す場合には、振り水などで水分補給をする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、強飯を蒸し器で蒸す場合には、振り水などで水分補給をする、という内容でした。もち米は蒸している間に水分が不足しやすいため、振り水で補う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1時間後の吸水率は、うるち米より低い、という内容でした。もち米はうるち米より吸水が速く、浸水開始から1時間での吸水率は一般に高い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、強飯を炊飯器で炊く場合には、吸水後容量の1.5倍の水を加えて炊く、という内容でした。もち米を炊飯器で炊く場合は一般にうるち米より水を少なくし、吸水後容量の1.5倍を目安としません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、赤飯の場合には、乾燥あずき豆を米の上に直接加えて蒸す、という内容でした。赤飯ではあずきはあらかじめゆでてから、もち米に混ぜるなどして加熱します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "もち米は蒸している間に水分が不足しやすいため、振り水で補う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 時間後の吸水率は、うるち米より低い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "強飯を蒸し器で蒸す場合には、振り水などで水分補給をする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "強飯を炊飯器で炊く場合には、吸水後容量の 1.5 倍の水を加えて炊く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "赤飯の場合には、乾燥あずき豆を米の上に直接加えて蒸す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問54。もち米の調理特性。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "もち米の調理特性",
+      "rows": [
+        [
+          "2番",
+          "もち米は蒸している間に水分が不足しやすいため、振り水で補う"
+        ],
+        [
+          "1番",
+          "もち米はうるち米より吸水が速く、浸水開始から1時間での吸水率は一般に高い"
+        ],
+        [
+          "3番",
+          "吸水後容量の1.5倍を目安としない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "もち米の調理特性"
+    }
+  ]
+}

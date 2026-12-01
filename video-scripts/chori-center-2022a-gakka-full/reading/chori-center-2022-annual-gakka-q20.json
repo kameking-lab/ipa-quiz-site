@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-center-2022-annual-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425080.pdf#page=7",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425081.pdf#page=1",
+    "law_reference_date": "2022-10-29"
+  },
+  "original": {
+    "prompt": "ビタミンとその欠乏症の組み合わせとして、正しいものを一つ選びなさい。《ビタミン》 《欠乏症》",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミン B1 ─── 脚気"
+      },
+      {
+        "label_official": "2",
+        "text": "ビタミン B2 ─── ペラグラ"
+      },
+      {
+        "label_official": "3",
+        "text": "ビタミン B6 ─── 壊血病"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミン B12 ─── 夜盲症"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ビタミンとその欠乏症について、正しい組み合わせを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ビタミンとその欠乏症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビタミンとその欠乏症の組み合わせとして、正しいものを一つ選びなさい。ビタミン。欠乏症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミン、ビー1、組み合わせは、脚気。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミン、ビー2、組み合わせは、ペラグラ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビタミン、ビー6、組み合わせは、壊血病。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミン、ビー12、組み合わせは、夜盲症。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンとその欠乏症について、正しい組み合わせを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ビタミン、ビー1、組み合わせは、脚気。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビタミン、ビー1、組み合わせは、脚気、という内容でした。ビタミンビー1が不足すると、神経や心臓の障害を伴う脚気が起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビタミン、ビー2、組み合わせは、ペラグラ、という内容でした。ペラグラはナイアシンの欠乏で起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ビタミン、ビー6、組み合わせは、壊血病、という内容でした。壊血病はビタミンシーの欠乏で起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ビタミン、ビー12、組み合わせは、夜盲症、という内容でした。夜盲症はビタミンエー不足の代表的な症状です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビタミンビー1が不足すると、神経や心臓の障害を伴う脚気が起こる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ビタミン B1 ─── 脚気",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン B2 ─── ペラグラ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン B6 ─── 壊血病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミン B12 ─── 夜盲症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問20。ビタミンとその欠乏症。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "ビタミンとその欠乏症",
+      "rows": [
+        [
+          "1番",
+          "ビタミンB1が不足すると、神経や心臓の障害を伴う脚気が起こる"
+        ],
+        [
+          "2番",
+          "ペラグラはナイアシンの欠乏で起こる"
+        ],
+        [
+          "3番",
+          "壊血病はビタミンCの欠乏で起こる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "ビタミンとその欠乏症"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    }
+  ]
+}

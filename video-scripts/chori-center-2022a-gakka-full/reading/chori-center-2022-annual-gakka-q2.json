@@ -1,0 +1,269 @@
+{
+  "question_id": "chori-center-2022-annual-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425080.pdf#page=2",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/425081.pdf#page=1",
+    "law_reference_date": "2022-10-29"
+  },
+  "original": {
+    "prompt": "メタボリックシンドローム（内臓脂肪症候群）の診断に用いられている項目として、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "腹囲"
+      },
+      {
+        "label_official": "2",
+        "text": "BMI（体格指数）"
+      },
+      {
+        "label_official": "3",
+        "text": "血糖値"
+      },
+      {
+        "label_official": "4",
+        "text": "血圧"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "項目について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。項目。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メタボリックシンドローム、内臓脂肪症候群、の診断に用いられている項目として、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。腹囲。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーエムアイ、体格指数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。血糖値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。血圧。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "項目について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ビーエムアイ、体格指数。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーエムアイ、体格指数、という内容でした。ビーエムアイは身長と体重から算出する肥満度の指標で、この診断基準は腹囲を用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、腹囲、という内容でした。内臓脂肪とは、お腹の内臓の周りにつく脂肪です。腹囲は内臓脂肪蓄積の指標であり、日本の診断基準に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、血糖値、という内容でした。空腹時血糖は、腹囲の基準に加えて評価する三項目の一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血圧、という内容でした。血圧は、腹囲に加えて評価する血糖、脂質などの項目に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーエムアイは身長と体重から算出する肥満度の指標で、この診断基準は腹囲を用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "BMI（体格指数）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血糖値",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "血圧",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問2。項目。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "項目",
+      "rows": [
+        [
+          "2番",
+          "BMIは身長と体重から算出する肥満度の指標で、この診断基準は腹囲を用いる"
+        ],
+        [
+          "1番",
+          "腹囲は内臓脂肪蓄積の指標であり、日本の診断基準に含まれる"
+        ],
+        [
+          "3番",
+          "空腹時血糖は、腹囲の基準に加えて評価する3項目の1つである"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "項目"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BMI",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビーエムアイ"
+    }
+  ]
+}
