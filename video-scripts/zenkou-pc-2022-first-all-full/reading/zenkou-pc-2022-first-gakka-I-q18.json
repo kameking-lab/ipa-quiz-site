@@ -1,0 +1,153 @@
+{
+  "question_id": "zenkou-pc-2022-first-gakka-I-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=48"
+  },
+  "original": {
+    "prompt": "図の稼働時間と修理時間から、システムの稼働率Pを小数点第2位まで求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "0.75"
+  },
+  "ask": {
+    "text": "問題の条件で求めた値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。システムの稼働率。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の稼働時間と修理時間から、システムの稼働率ピーを小数点第2位まで求めなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "図は、稼働40時間、修理30時間、稼働60時間、修理20時間、稼働80時間、修理10時間の順です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の条件で求めた値を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、0.75です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "3回の稼働時間は40、60、80時間で、合計180時間です。修理は30、20、10時間で、60時間です。全体240時間のうち180時間が稼働で、180を240で割ると0.75です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=48"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.c07"
+      ],
+      "kind": "calc",
+      "title": "稼働時間と修理時間",
+      "rows": [
+        [
+          "稼働時間",
+          "40＋60＋80＝180時間"
+        ],
+        [
+          "修理時間",
+          "30＋20＋10＝60時間"
+        ],
+        [
+          "稼働率",
+          "180÷240＝0.75"
+        ]
+      ],
+      "pinned_numbers": [
+        "稼働40・60・80時間",
+        "修理30・20・10時間"
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図は、稼働40時間、修理30時間、稼働60時間、修理20時間、稼働80時間、修理10時間の順です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/43-1-written-18.webp"
+  ]
+}

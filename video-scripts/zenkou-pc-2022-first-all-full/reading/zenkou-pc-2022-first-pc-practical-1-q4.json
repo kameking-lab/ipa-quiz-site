@@ -1,0 +1,142 @@
+{
+  "question_id": "zenkou-pc-2022-first-pc-practical-1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+  },
+  "original": {
+    "prompt": "すべての選択科目の平均点をave_allとして表示するSQLを書きなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "SELECT AVG( tokuten ) AS ave_all\nFROM sentaku;"
+  },
+  "ask": {
+    "text": "指定された作業の手順と結果を考えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。実技のSQL。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "すべての選択科目の平均点をエー・ブイ・イーアンダースコアエー・エル・エルとして表示するエス・キュー・エルを書きなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された作業の手順と結果を考えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、セレクト、エー・ブイ・ジー、 ティー・オー・ケー・ユー・ティー・イー・エヌ 、 エー・エス、エー・ブイ・イーアンダースコアエー・エル・エル。フロム、エス・イー・エヌ・ティー・エー・ケー・ユー、です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "エス・イー・エヌ・ティー・エー・ケー・ユーの全行のティー・オー・ケー・ユー・ティー・イー・エヌをエー・ブイ・ジーに渡し、結果列をエー・ブイ・イーアンダースコアエー・エル・エルとします。科目ごとに平均してから再度平均すると科目別件数が異なる場合に値が変わる。公式データの全20行の得点は合計1393で、平均は69.65。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c07"
+      ],
+      "kind": "steps",
+      "title": "実技のSQL",
+      "rows": [
+        [
+          "判断の出発点",
+          "sentakuの全行のtokutenをAVGに渡し、結果列をave_allとする"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/43-1-practical-question-4.webp",
+    "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ]
+}

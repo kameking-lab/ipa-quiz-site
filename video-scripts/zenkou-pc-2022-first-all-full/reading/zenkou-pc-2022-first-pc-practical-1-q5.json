@@ -1,0 +1,142 @@
+{
+  "question_id": "zenkou-pc-2022-first-pc-practical-1-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+  },
+  "original": {
+    "prompt": "科目ID、科目名、科目ごとの平均点ave_kamokuを、平均点が高い順に表示するSQLを書きなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "SELECT sentaku.kamoku_id, kamoku.kamokumei, AVG( sentaku.tokuten ) AS ave_kamoku\nFROM sentaku, kamoku\nWHERE sentaku.kamoku_id = kamoku.kamoku_id\nGROUP BY sentaku.kamoku_id, kamoku.kamokumei\nORDER BY AVG( sentaku.tokuten ) DESC;"
+  },
+  "ask": {
+    "text": "指定された作業の手順と結果を考えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。実技のSQL。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "科目アイ・ディー、科目名、科目ごとの平均点エー・ブイ・イーアンダースコアケー・エー・エム・オー・ケー・ユーを、平均点が高い順に表示するエス・キュー・エルを書きなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された作業の手順と結果を考えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、セレクト、エス・イー・エヌ・ティー・エー・ケー・ユー.ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディー、 ケー・エー・エム・オー・ケー・ユー.ケー・エー・エム・オー・ケー・ユー・エム・イー・アイ、 エー・ブイ・ジー、 エス・イー・エヌ・ティー・エー・ケー・ユー.ティー・オー・ケー・ユー・ティー・イー・エヌ 、 エー・エス、エー・ブイ・イーアンダースコアケー・エー・エム・オー・ケー・ユー。フロム、エス・イー・エヌ・ティー・エー・ケー・ユー、 ケー・エー・エム・オー・ケー・ユー。ウェア、エス・イー・エヌ・ティー・エー・ケー・ユー.ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディー イコール、ケー・エー・エム・オー・ケー・ユー.ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディー。グループ・バイ、エス・イー・エヌ・ティー・エー・ケー・ユー.ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディー、 ケー・エー・エム・オー・ケー・ユー.ケー・エー・エム・オー・ケー・ユー・エム・イー・アイ。オーダー・バイ、エー・ブイ・ジー、 エス・イー・エヌ・ティー・エー・ケー・ユー.ティー・オー・ケー・ユー・ティー・イー・エヌ 、 ディセンド、です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ケー・エー・エム・オー・ケー・ユーアンダースコアアイ・ディーで科目名を結び、アイ・ディーと名前でグループ化すると、科目単位でエー・ブイ・ジーを計算できます。ディー・イー・エス・シーは計算後の平均点に掛かる。原本の実行結果では先頭が数学アイ・アイで75、次がハードウェアで72。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.c07"
+      ],
+      "kind": "steps",
+      "title": "実技のSQL",
+      "rows": [
+        [
+          "判断の出発点",
+          "kamoku_idで科目名を結び、IDと名前でグループ化すると、科目単位でAVGを計算できる"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/43-1-practical-question-5.webp",
+    "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ]
+}

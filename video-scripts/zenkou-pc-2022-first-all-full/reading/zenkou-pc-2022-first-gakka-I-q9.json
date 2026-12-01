@@ -1,0 +1,114 @@
+{
+  "question_id": "zenkou-pc-2022-first-gakka-I-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=48"
+  },
+  "original": {
+    "prompt": "バス幅64ビット、メモリクロック200 MHz、4ビットプリフェッチのSDRAMを2チャネルで使ったとき、転送速度をGB/sで求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "12.8 GB/s"
+  },
+  "ask": {
+    "text": "問題の条件で求めた値を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。データの転送速度。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バス幅64ビット、メモリクロック200メガヘルツ、4ビットプリフェッチのエス・ディー・ラムを2チャネルで使ったとき、転送速度をギガバイト毎秒で求めなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題の条件で求めた値を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、12.8ギガバイト毎秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件はバス幅64ビット、クロック200メガヘルツ、1クロックで4回分、2チャネルです。64ビットは8バイト。8に1秒2億回、4、2を掛けます。1秒128億バイト、12.8ギガバイトです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=48"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.c05"
+      ],
+      "kind": "calc",
+      "title": "データの転送速度",
+      "rows": [
+        [
+          "1回に転送",
+          "64ビット ＝ 8 B"
+        ],
+        [
+          "転送速度",
+          "8 × 200 MHz × 4 × 2 ＝ 12.8 GB/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "64ビット",
+        "200 MHz",
+        "4ビットプリフェッチ",
+        "2チャネル"
+      ],
+      "progressive": true
+    }
+  ]
+}

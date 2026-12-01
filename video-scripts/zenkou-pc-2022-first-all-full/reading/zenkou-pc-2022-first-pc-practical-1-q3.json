@@ -1,0 +1,142 @@
+{
+  "question_id": "zenkou-pc-2022-first-pc-practical-1-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=27",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+  },
+  "original": {
+    "prompt": "seito_id、seitomei、tokutenを、得点の高い順に表示するSQLを書きなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "SELECT meibo.seito_id, meibo.seitomei, sentaku.tokuten\nFROM meibo, sentaku\nWHERE meibo.seito_id = sentaku.id\nORDER BY sentaku.tokuten DESC;"
+  },
+  "ask": {
+    "text": "指定された作業の手順と結果を考えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。実技のSQL。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エス・イー・アイ・ティー・オーアンダースコアアイ・ディー、エス・イー・アイ・ティー・オー・エム・イー・アイ、ティー・オー・ケー・ユー・ティー・イー・エヌを、得点の高い順に表示するエス・キュー・エルを書きなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された作業の手順と結果を考えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、セレクト、エム・イー・アイ・ビー・オー.エス・イー・アイ・ティー・オーアンダースコアアイ・ディー、 エム・イー・アイ・ビー・オー.エス・イー・アイ・ティー・オー・エム・イー・アイ、 エス・イー・エヌ・ティー・エー・ケー・ユー.ティー・オー・ケー・ユー・ティー・イー・エヌ。フロム、エム・イー・アイ・ビー・オー、 エス・イー・エヌ・ティー・エー・ケー・ユー。ウェア、エム・イー・アイ・ビー・オー.エス・イー・アイ・ティー・オーアンダースコアアイ・ディー イコール、エス・イー・エヌ・ティー・エー・ケー・ユー.アイ・ディー。オーダー・バイ、エス・イー・エヌ・ティー・エー・ケー・ユー.ティー・オー・ケー・ユー・ティー・イー・エヌ、ディセンド、です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "生徒アイ・ディーを一致させて名簿と選択の行を結ぶ。名簿の生徒アイ・ディー・氏名と選択の得点を取り出し、高い得点が先になるようディー・イー・エス・シーを指定する。同点行の順序は設問で指定されていない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/43pc_kekka.pdf#page=49"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c07"
+      ],
+      "kind": "steps",
+      "title": "実技のSQL",
+      "rows": [
+        [
+          "判断の出発点",
+          "生徒IDを一致させて名簿と選択の行を結ぶ"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "高校で選択科目の成績を管理します。名簿テーブルには生徒を識別する項目、学年、組、番号、生徒名があります。選択テーブルには生徒に対応する項目、科目番号、得点があります。科目のテーブルには科目番号と科目名があります。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-pc/43-1-practical-question-3.webp",
+    "/question-assets/zenkou-pc/43-1-practical-schema.webp"
+  ]
+}
