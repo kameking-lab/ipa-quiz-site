@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。個人番号カードで本人を確かめる場合と、元金と利息の払渡しです。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "供託金払渡しでは本人確認と代理権証明を区別する。",
+      "say": "供託所に預けたお金や物を受け取るには、受け取る人が本人か、代理する権限があるかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。供託規則の本人確認の特則により個人番号カードの提示と写しの添付で所定の印鑑証明を省略できる。",
+      "say": "アは、個人が払渡しを請求し、個人番号カードを示す場合です。カードで本人と確認でき、写しも付ければ、請求書に印鑑証明書を付けなくてよい扱いがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。弁済供託金の利息は元金の払渡しと結び付いて扱われ、元金に先行して利息だけを請求できない。",
+      "say": "オは、供託金の元金と、そこに付いた利息です。利息の払渡しは元金と結び付いているので、元金の払渡しより前に利息だけを受け取れません。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。供託不受諾による取戻しでは受諾していないことの証明書面を添付する必要はなく、不存在の証明を一般的には要求しない。",
+      "say": "イは、相手が供託を受け入れていないため、供託した人が取り戻す場合です。相手が受け入れていないことを証明する書面は、添付する必要がありません。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。登記された支配人の権限は所定の会社法人等番号等による確認で代替でき、別途の権限証明書面が常に必要なわけではない。",
+      "say": "ウは、登記された支配人が代理して、払渡しを請求する場合です。会社法人等番号などで代理の権限を確認できれば、別に権限を示す書面は必要ありません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。電子払渡請求には請求者の意思を確認するため所定の電子署名を要する。",
+      "say": "エは、電子手続で供託金を受け取る請求です。請求者の意思を確認するため、申請の情報に所定の電子署名をします。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "取戻原因の種類によって要求書面が異なり、元金前の利息払渡しは認められない。",
+      "say": "本人を確かめる方法と、代理権を確かめる方法を分けます。利息は元金より先に受け取れません。",
       "transform_codes": [
         "format",
         "label",
@@ -337,13 +337,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -355,37 +352,28 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -393,14 +381,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     }
   ],
@@ -539,5 +524,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "供託金の払渡請求",
+      "rows": [
+        [
+          "個人の本人確認",
+          "個人番号カードを提示し写しを添付すれば、印鑑証明書を省略できる"
+        ],
+        [
+          "登記された支配人",
+          "会社法人等番号などで代理権を確認できる場合がある"
+        ],
+        [
+          "利息",
+          "元金に先立って請求できない"
+        ]
+      ]
+    }
+  ]
 }

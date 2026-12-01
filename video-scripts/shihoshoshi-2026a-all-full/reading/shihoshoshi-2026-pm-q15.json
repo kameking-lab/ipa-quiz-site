@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、ウと、記述、エの組合せです。",
+      "say": "正解は四番。組合せは記述、ウと記述、エです。書類を渡すだけの和解で申請できるかと、売買の日付が不明な場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "判決による単独申請には登記手続を命ずる内容を要する。",
+      "say": "一緒に登記を申請する相手が手続をしないとき、登記の手続をするよう命じた確定判決などを使い、一人で申請できる場合があります。書面に何が書いてあるかが大切です。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。単に必要書類を交付するとの和解では登記申請意思表示を命ずるものといえず、単独申請の根拠にならない。",
+      "say": "ウは、建物を移転するために必要な書類を、エーがビーに渡すという和解です。書類の交付だけでは、エーが登記の申請に必要な意思表示をすることまで定めていません。この和解調書だけで、ビーは一人で移転登記を申請できません。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。判決で登記原因日は確定できないが売買原因は確認できる場合は、年月日不詳売買として申請できる。",
+      "say": "エは、売買による移転登記を命じる判決はあるものの、判決に売買の日付が書かれていない場合です。売買が登記の原因だと分かるため、年月日不詳売買として申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。所有権を確認できる確定判決があれば保存登記を申請でき、その確認は理由中の判断でも足りる。",
+      "say": "アは、最初の登記がない国有地について、判決の理由にエーが現在の所有者だと書かれている場合です。確定判決で所有権が確認できれば、理由に書かれた判断でも、所有権の保存登記を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。承継執行文だけでビーへの所有権移転を飛ばしてエーから転得者シーへ直接移転することはできない。",
+      "say": "イは、エーからビーへの移転登記を命じる判決の後で、登記をする前にビーがシーに贈与した場合です。承継を証明する執行文があっても、ビーへの移転を飛ばし、直接エーからシーに移すことはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。権利者、義務者のいずれにも判決による単独申請を認め、売主側の登記引取請求判決でも申請できる。",
+      "say": "オは、買主ビーが書類や手続に協力せず、売主エーが登記手続を命じる確定判決を得た場合です。手続を引き取るよう命じる判決でも、売主は一人で移転登記を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "単なる書類交付の和解や、転得者による中間省略とは区別する。",
+      "say": "書類を渡す約束、所有権を確認する判決、登記手続を命じる判決では、できる申請が変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,27 +337,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-オ"
       ]
     },
@@ -365,14 +359,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -383,23 +374,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
         "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-オ"
       ]
     }
@@ -565,5 +550,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ウ",
+        "reason-statement-エ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "判決・和解調書で申請できること",
+      "rows": [
+        [
+          "必要書類の交付だけを定める和解",
+          "移転登記の単独申請の根拠にはならない"
+        ],
+        [
+          "売買による移転登記を命じる判決",
+          "日付が分からなくても、年月日不詳売買で申請可"
+        ],
+        [
+          "所有権を確認できる確定判決",
+          "理由中の判断でも保存登記の根拠にできる"
+        ]
+      ]
+    }
+  ]
 }

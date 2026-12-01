@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は五番。記述、エと、記述、オの組合せです。",
+      "say": "正解は五番。組合せは記述、エと記述、オです。賃借権や遺言の効力を裁判で確かめる意味が、別に残っているかを考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "確認の利益は紛争の抜本的解決に必要かで判断する。",
+      "say": "確認の訴えは、ある権利があるかなどを裁判で確かめる手続です。その確認を行うことが、今ある争いを解決するために役立つかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。土地引渡しの給付判決の理由では賃借権の存否は既判力で確定せず、賃借権自体の確認利益は残る。",
+      "say": "エは、土地を渡すよう求める訴えがすでにあり、賃借権があるかも争われている場合です。土地を渡せという判決が出ても、その理由に書かれた賃借権の判断までは確定しません。賃借権を別に確認する意味が残ります。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。遺言無効確認は遺言から生じる現在の法律関係を確定する機能があり、過去の行為というだけで確認利益は否定されない。",
+      "say": "オは、遺言を作ったことが過去の出来事なので、無効を確認しても意味がないという内容です。遺言が有効かで、今誰がどの財産を受け継いだかが変わります。現在の関係を確認するために役立ちます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。裁判外の取下合意は訴訟を当然終了させないが、判例上、原告が訴えを維持する権利保護の利益を失わせる。",
+      "say": "アは、裁判の外で、原告が訴えを取り下げると被告と約束した場合です。約束だけで裁判が当然に終わることはありませんが、原告がその訴えを続ける利益は失います。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。将来給付の必要があり、引渡不能時の代償請求をあらかじめ併合できる。",
+      "say": "イは、品物を引き渡すよう求める場合です。後で引渡しを実現できないときに備え、代わりに損害賠償を求める請求も一緒に出せます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。全額の給付反訴で債権の存否を確定できるため、同一債権の不存在確認本訴に別の確認利益は残らない。",
+      "say": "ウは、債務がないと確認するよう訴えた相手から、同じ債務の全額を払うよう反訴された場合です。反訴で債務があるかを確定できるので、もとの訴えで別に確認する意味は残りません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "給付訴訟があっても、その前提権利自体を確認する利益が残る場合がある。",
+      "say": "他の請求で権利の有無まで確定できるかを確かめます。判決の理由に書かれるだけの判断なら、別に確認する意味が残ることがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,13 +337,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ"
       ]
     },
@@ -351,26 +348,20 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
         "reason-statement-ウ"
       ]
@@ -379,14 +370,11 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -397,10 +385,7 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-オ"
       ]
     }
   ],
@@ -523,5 +508,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-エ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-ウ"
+      ],
+      "kind": "compare",
+      "title": "確認の訴えを別に起こす意味",
+      "rows": [
+        [
+          "引渡し請求で賃借権が争われる",
+          "賃借権自体の確認には利益が残る"
+        ],
+        [
+          "遺言の無効を確認する",
+          "今の相続関係を解決するために役立つ"
+        ],
+        [
+          "同じ債務全額の支払を求める反訴がある",
+          "反訴で債務の有無が確定する"
+        ]
+      ]
+    }
+  ]
 }

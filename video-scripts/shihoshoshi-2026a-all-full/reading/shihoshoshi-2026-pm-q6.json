@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、イの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、イです。仮差押えを出す前に債務者を呼ぶかと、金銭を預けて仮処分の執行を止められる場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "保全の密行性と、保全異議、取消しの対審保障を分ける。",
+      "say": "裁判の結論が出る前に、財産や権利を一時的に守るのが民事保全です。発令に必要な手続と、命令が出た後の争い方を考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。仮差押えでは財産隠匿を防ぐ必要があり、債務者が立ち会える審尋は発令の必須条件ではない。",
+      "say": "アは、仮差押えの命令を出す前に、債務者が参加して意見を述べられる日を必ず設けるという内容です。財産を先に守る必要があるため、裁判所はその手続を経ずに仮差押えの命令を出せます。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。金銭支払で目的達成できる等の場合に仮処分解放金の額を定めることを認める。",
+      "say": "イは、守ろうとする権利の目的をお金の支払で果たせる場合です。裁判所は、仮処分の執行を止めるために債務者が供託する額を、命令の中で定めることができます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。不動産仮差押えを登記又は強制管理の方法によって行えるとする。",
+      "say": "ウは、土地を仮差押えし、その収入などを裁判所の手続で管理する場合です。この強制管理の方法でも、土地の仮差押えを執行できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。保全異議の取下げには債権者の同意を要しない。",
+      "say": "エは、仮の命令について出した保全異議を、申し立てた人が取り下げる場合です。債権者の同意は必要ありません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。判例上、本案第一審敗訴が上級審で覆るおそれがないと判断できれば、確定前でも事情変更による取消しを認め得る。",
+      "say": "オは、仮処分を受けた債権者が、本案の第一審で負けた場合です。その判決が上級審でも覆るおそれがないと裁判所が判断すれば、事情が変わったとして、判決の確定前でも仮処分を取り消せます。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "仮処分にも金銭供託による執行停止を認める例外がある。",
+      "say": "一時的に守る必要があるかを最初に確認します。その後、供託で執行を止められるか、本案の結果によって必要がなくなったかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -341,23 +341,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -365,40 +359,31 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -523,5 +508,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "仮差押え・仮処分の手続",
+      "rows": [
+        [
+          "仮差押命令",
+          "債務者が参加できる審尋を経ることは必須でない"
+        ],
+        [
+          "仮処分の解放金",
+          "金銭で目的を達成できる場合などに額を定められる"
+        ],
+        [
+          "本案の第一審で敗訴",
+          "判断が覆るおそれがなければ、確定前でも保全の取消しが可能"
+        ]
+      ]
+    }
+  ]
 }

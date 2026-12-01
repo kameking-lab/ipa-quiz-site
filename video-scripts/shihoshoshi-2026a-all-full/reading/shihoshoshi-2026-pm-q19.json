@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、エの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、エです。賃料を減額したときに影響を受ける人と、算式で定めた賃料です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "賃借権の賃料等の登記事項と、定期借地契約の成立要件を区別する。",
+      "say": "借りる権利を登記するときは、賃料など、後で別の人が権利を得たときにも知る必要がある内容を記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。優先同意をした抵当権者は賃料減額によって担保物件の収益価値への影響を受けるため、登記上の利害関係人となる。",
+      "say": "アは、先に抵当権を登記していた人が賃借権の優先に同意し、その後で家賃が下がった場合です。家賃が下がると、不動産から得られる収入や担保の価値に影響します。そのため、抵当権者は変更登記の利害関係人です。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。賃料は一定額でなくても客観的に算定できる算式による定めを登記できる。",
+      "say": "エは、家賃の月額を、固定資産税評価額に千分の三を掛ける形で決めた場合です。円で額が固定されていなくても、誰でも同じ数字を使って計算できるので、その算式を登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。賃料の前払の特約も登記事項とする。",
+      "say": "イは、賃料を決められた時期に前払いするという約束です。この特約も登記に記録できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。借地借家法二十三条の公正証書要件は事業用定期借地権の設定契約についてであり、既存賃借権の譲渡契約には当然には及ばない。",
+      "say": "ウは、すでに設定された事業用定期借地権を譲り受ける場合です。公正証書が必要なのは、新しくその借地権を設定する契約です。譲渡の契約についても同じ書類が必要だとはいえません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。敷金がある場合にはその旨を登記事項としている。",
+      "say": "オは、建物を借りる契約で敷金を決めた場合です。敷金を定めた旨も、登記する内容に入ります。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "賃借権譲渡まで公正証書を要するわけではない。",
+      "say": "賃料を計算する約束、前払い、敷金などは、登記にどのように記録するかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -341,23 +341,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     },
@@ -365,27 +359,21 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     },
@@ -393,14 +381,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     }
   ],
@@ -539,5 +524,36 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "賃借権の賃料と登記事項",
+      "rows": [
+        [
+          "賃料を減額",
+          "優先に同意した抵当権者は利害関係人"
+        ],
+        [
+          "算式で賃料を設定",
+          "例として、固定資産税評価額 × 1,000分の3を記録できる"
+        ],
+        [
+          "賃料の前払・敷金の定め",
+          "いずれも登記事項"
+        ]
+      ],
+      "pinned_numbers": [
+        "月額賃料は固定資産税評価額の1,000分の3"
+      ]
+    }
+  ]
 }

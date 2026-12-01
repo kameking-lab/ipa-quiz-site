@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。生きている間の遺言と、別々の売買予約で仮登記ができるかが問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "仮登記には現存する権利又は条件付き、将来の請求権の基礎が必要である。",
+      "say": "仮登記は、将来、本登記をしたときの順位を保つための登記です。今ある権利や、将来その権利を請求できる具体的な根拠が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。遺言は死亡時まで撤回可能で、受遺者は生前の移転請求権を持たないため、遺贈を原因とする請求権保全仮登記はできない。",
+      "say": "アは、エーが生きている間に、遺言で土地を受け取ることになったビーが仮登記をしたい場合です。遺言は亡くなるまで撤回できます。ビーはその時点で移転を請求できる権利を持たないので、仮登記はできません。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。別個の売買予約による請求権は別に成立し得るため、先の仮登記があるだけで後の請求権保全仮登記は排除されない。",
+      "say": "オは、エーとビーが最初の売買予約を仮登記した後、別の売買予約をした場合です。別の予約で新しく移転請求権が生じ得るので、前の仮登記があっても、後の請求権についても仮登記を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。停止条件付き所有権移転の仮登記を認め、代金完済を条件とする特約も対象となる。",
+      "say": "イは、代金を払い終わったときに所有権が移ると約束した売買です。まだ全部は払っていなくても、完済を条件とする所有権移転を仮登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。将来の所有権取得を条件とする根抵当権設定の基礎があるため、条件付きの根抵当権設定仮登記を申請できる。",
+      "say": "ウは、農地を買うための許可を待っているビーが、取得できたらシーに根抵当権を設定すると約束した場合です。許可による所有権移転を条件として、決めた根抵当権の設定を仮登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。譲渡担保設定によって既に担保目的の移転が生じており、賃貸借の不払解除特約を別の所有権移転条件とする請求権は生じない。",
+      "say": "エは、エーが土地を譲渡担保に出し、その土地をビーから借りた場合です。担保としての移転はすでに起きています。賃料を払わず契約が解除されることを条件に、別の移転を請求する権利が生じるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "撤回可能な遺言は生前の請求権を発生させない。",
+      "say": "まだ条件が実現していなくても、権利を設定する契約などがあるかを見ます。撤回できる遺言だけでは、生前に移転の請求権は生じません。",
       "transform_codes": [
         "format",
         "label",
@@ -337,14 +337,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -355,37 +352,28 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -393,14 +381,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -550,5 +535,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "仮登記の根拠",
+      "rows": [
+        [
+          "生前の遺贈の遺言",
+          "生前の移転請求権がないので仮登記できない"
+        ],
+        [
+          "別の売買予約",
+          "新しく生じる請求権を仮登記できる"
+        ],
+        [
+          "代金完済を条件とする売買",
+          "条件付きの所有権移転を仮登記できる"
+        ]
+      ]
+    }
+  ]
 }

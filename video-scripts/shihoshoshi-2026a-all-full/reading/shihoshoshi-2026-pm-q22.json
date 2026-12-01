@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、エの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、エです。複数の別々の債権を担保にする場合と、抵当権を持つ人が亡くなった後の登記です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "抵当権は特定債権を担保する。",
+      "say": "通常の抵当権は、どの債権を回収するための担保かが決まっています。その債権や抵当権が誰に移ったかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。債権者を異にする別個の債権を一つにまとめて一個の通常抵当権とすることはできず、債権ごとの担保設定を要する。",
+      "say": "アは、貸し手の異なる複数の債権を、契約一つで抵当権一つにまとめたい場合です。債権者が異なる別々の債権は、通常の抵当権一つにはまとめられません。それぞれの債権について担保を設定します。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。死亡後の弁済で消滅したなら相続で抵当権が移転した事実が先行するため、原則として相続移転登記を経て抹消する。",
+      "say": "エは、抵当権者エーが亡くなった後に、担保されていた借金を払った場合です。先に相続によって抵当権が移り、その後に消えています。したがって、相続による移転の登記を先にし、その後に抹消を申請します。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。共同抵当の設定契約があっても各不動産の登記は独立して申請でき、片方だけを先に登記することを妨げない。",
+      "say": "イは、一つの借金について二つの土地を一緒に担保にする契約です。それぞれの土地の登記は別に申請できるので、片方だけを先に登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。別の貸付債権の追加は既存の特定被担保債権の増額ではなく、新たな抵当権設定で処理する。",
+      "say": "ウは、最初の貸付けに抵当権があり、貸主が同じ借主に別の貸付けをした場合です。別の債権なので、元の抵当権の債権額を増やす変更では扱えません。新しい抵当権の設定が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。混同による抹消でも抵当権者の登記申請意思を確認するため抵当権設定時の登記識別情報を提供する。",
+      "say": "オは、抵当権を持つ人が土地の所有権も得たため、抵当権を混同で消す場合です。申請する意思を確かめるため、抵当権設定のときに通知された登記識別情報を出します。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "相続後に消滅した抵当権の登記は、権利変動の順序を反映させてから抹消する。",
+      "say": "抵当権は、担保する債権を確認します。相続、弁済、抹消があるときは、実際に起きた順に登記します。",
       "transform_codes": [
         "format",
         "label",
@@ -337,14 +337,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
@@ -355,36 +352,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-イ",
         "reason-statement-ウ",
         "reason-statement-オ"
       ]
@@ -393,13 +381,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-エ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     }
@@ -545,5 +530,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "抵当権の設定・変更と抹消",
+      "rows": [
+        [
+          "別の貸付債権",
+          "既存の抵当権の額を増やす変更では扱えない"
+        ],
+        [
+          "抵当権者の死亡後に弁済",
+          "相続による抵当権移転の登記をしてから抹消"
+        ],
+        [
+          "混同による抵当権の抹消",
+          "抵当権設定時の登記識別情報を提供"
+        ]
+      ]
+    }
+  ]
 }

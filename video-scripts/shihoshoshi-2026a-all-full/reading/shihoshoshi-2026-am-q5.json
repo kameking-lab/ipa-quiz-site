@@ -287,7 +287,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。仮装した売買を追認した場合と、強迫による売買を取り消した場合が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -300,7 +300,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "無効行為の追認と取消可能行為の追認は異なる。",
+      "say": "契約が初めから無効な場合と、いったん成立してから取り消せる場合があります。また、別の買主がいるときは、その買主を保護する条件を考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -313,7 +313,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。無効を知った追認は新たな行為とみなされるにとどまり、仮装売買が初めから有効になるわけではない。",
+      "say": "アは、エーとビーが土地を売ったふりをして、一か月後に無効と知って認め直した場合です。無効だと知った上で追認したなら、その時点で新しく売買したものとみなします。最初の売買が初めから有効になるとはいえません。",
       "transform_codes": [
         "format",
         "label",
@@ -326,7 +326,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。善意無過失の第三者保護は詐欺取消しについてであり、強迫取消しの前に取得した第三者エフには取消しを対抗できる。",
+      "say": "オは、エーが強迫で売り、登記まで得たエフが事情を知らなかった場合です。強迫で契約した人を守るため、エーは、取り消す前に買ったエフに対しても、取消しの効力を主張できます。",
       "transform_codes": [
         "format",
         "label",
@@ -339,7 +339,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。善意の第三者は、虚偽表示の当事者に対して登記なく保護を主張できる。",
+      "say": "イは、売買を装ったことを知らないシーが、土地を買った場合です。シーは、土地の登記をまだ移していなくても、最初の契約が無効だとエーから主張されないよう保護されます。",
       "transform_codes": [
         "format",
         "label",
@@ -352,7 +352,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。表意者が錯誤を認め取消意思を欠く場合は、その意思の尊重を害さず、債権保全のためによる代位行使を認め得る。",
+      "say": "ウは、エーが思い違いで意思表示をしたことを認めたものの、自分では取り消すつもりがない場合です。エーの意思を不当に害さないので、債権者ディーは、債権を守るためにエーに代わって取り消せます。",
       "transform_codes": [
         "format",
         "label",
@@ -365,7 +365,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。民法九十六条二項では第三者詐欺を相手方が知り又は知ることができた場合に取消しを認める。",
+      "say": "エは、相手ではないイーにだまされて、エーがビーに売ると伝えた場合です。ビーも、注意すれば詐欺に気づけたときは、エーが意思表示を取り消せます。",
       "transform_codes": [
         "format",
         "label",
@@ -378,7 +378,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "第三者保護も虚偽表示、詐欺と強迫では要件が異なる。",
+      "say": "仮装した売買は無効です。詐欺や強迫による売買では、取消しができるかと、第三者にその効力を主張できるかを別に確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -393,14 +393,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
@@ -411,36 +408,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -449,14 +437,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -619,5 +604,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "売買の無効と取消し",
+      "rows": [
+        [
+          "無効と知って仮装売買を追認",
+          "その時点で新しい行為をしたと扱う"
+        ],
+        [
+          "仮装売買の事情を知らず購入",
+          "登記なしでも仮装売買の当事者に対して保護"
+        ],
+        [
+          "強迫で売った人",
+          "事前に登記を得た第三者にも取消しを主張できる"
+        ]
+      ]
+    }
+  ]
 }

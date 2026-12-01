@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。約束の代わりに損害賠償をする場合と、支払と引換えに受取証書をもらう場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "同時履行関係は代償的損害賠償や解除後の原状回復にも及ぶ。",
+      "say": "同時履行の抗弁は、相手が約束を果たす用意をするまで、自分も約束を果たさないと言える権利です。どの約束が引換えになるのかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。民法五百三十三条括弧書により本来の債務に代わる損害賠償債務にも同時履行の抗弁が及ぶ。",
+      "say": "アは、期限が来た後、相手の責任で元の約束を果たせなくなった場合です。元の約束に代わる損害賠償も、引換えになります。相手がその賠償をする用意を示すまで、自分の支払などを拒めます。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。弁済者は弁済と引換えに受取証書の交付を請求できる。",
+      "say": "ウは、品物を買った人が代金を払う時です。支払ったことをはっきりさせるため、代金と引換えに受取証書を渡すよう求められます。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。売主の所有権移転登記義務も代金支払義務と対価関係にあり、引渡しだけでは買主の同時履行の抗弁は消滅しない。",
+      "say": "イは、不動産を受け取ったものの、所有権を移す登記がまだ済んでいない場合です。売主の登記に協力する義務も、代金の支払と引換えです。引渡しが済んだだけでは、買主はその抗弁を失いません。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。解除後の原状回復義務にも、同時履行が認められます。",
+      "say": "エは、互いに義務を負う契約を解除して、受け取った物やお金を返す場合です。この場合も、相手が返す用意をするまで、自分は返さないと言えます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。民法六百二十二条の二第一項により敷金返還は賃貸借終了かつ目的物返還後であり、賃借人の明渡しが先履行となる。",
+      "say": "オは、賃貸借が終わり、敷金が戻るまで建物を明け渡さないという内容です。敷金を返す義務が生じるのは、契約が終わって建物を明け渡した後です。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "敷金返還は明渡しの後であり同時履行にはならない。",
+      "say": "物やお金を引換えにする決まりがあるかを確認します。敷金は、借りていた建物を先に返すことが必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -369,51 +369,39 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -421,13 +409,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "引換えにできるか",
+      "rows": [
+        [
+          "本来の債務に代わる損害賠償",
+          "同時履行の抗弁を使える"
+        ],
+        [
+          "代金の支払",
+          "受取証書と引換えにできる"
+        ],
+        [
+          "敷金の返還",
+          "先に借りた物を返す"
+        ]
+      ]
+    }
+  ]
 }

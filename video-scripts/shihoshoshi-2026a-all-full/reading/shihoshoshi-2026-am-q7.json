@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。物を預かる人と、土地の所有権と抵当権を同じ人が持つ場合が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "登記、引渡しを要する第三者は、対抗要件の欠缺を主張する正当な利益を持つ者である。",
+      "say": "土地や物の権利が移ったとき、登記や引渡しがないことを誰が理由にできるかを考えます。担保と所有権が同じ人に移った場合は、担保を残す意味があるかも見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。寄託の受寄者エーは自己のために物の権利を主張する者ではなく、対抗要件欠缺を主張できる第三者ではない。",
+      "say": "アは、ビーの物を預かっているエーに対し、買主シーが権利を主張する場合です。エーは他人の物を保管するだけなので、自分のために引渡しがないことを主張できる第三者には当たりません。シーはエーに所有権を主張できます。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。所有権と抵当権がシーに帰属して混同する。先順位抵当権の存在だけでは第二順位抵当権の存続利益は認められない。",
+      "say": "オは、土地の第二順位の抵当権を持つシーが、その土地を買った場合です。同じ人が所有権と抵当権を得ることを混同といいます。後順位の抵当権がなく、第二順位を残すべき利益がないので、その権利は混同で消えます。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。動産の無断転借人も独立の占有上の利益を有し、判例上、譲受人ディーは引渡しなく所有権取得を対抗できない。",
+      "say": "イは、ビーの物を無断で又借りしたシーが、現に占有している場合です。シーにはその占有を守る利益があります。新しい買主ディーは、引渡しを受けないままでは、シーに所有権を主張できません。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。他の共有者ビーは第三者に当たり、持分取得者シーは登記なく持分取得を対抗できない。",
+      "say": "ウは、エーの土地の持分を贈られたシーが、もう一人の共有者ビーに取得を主張する場合です。ビーは、登記があることを求められる第三者なので、シーには登記が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。時効完成前の第三者シーは時効取得者にとって当事者同様の地位にあり、エーは登記なく時効取得を主張できる。",
+      "say": "エは、エーの取得時効が完成する前に、シーが土地を買って登記した場合です。完成前の買主シーには、時効が完成すると、エーは登記をしなくても時効取得を主張できます。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "混同には担保権存続の利益も考慮する。",
+      "say": "登記や引渡しが必要かは、相手がその欠けていることを主張できる立場かで変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -365,14 +365,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -383,37 +380,28 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -421,14 +409,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -596,5 +581,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "権利の取得を誰に主張するか",
+      "rows": [
+        [
+          "単に預かる人",
+          "買主の引渡しがないことを主張できない"
+        ],
+        [
+          "無断転貸で現に占有する人",
+          "新しい買主が所有権を主張するには引渡しが必要"
+        ],
+        [
+          "他の共有者",
+          "贈与で得た土地持分を主張するには登記が必要"
+        ]
+      ]
+    }
+  ]
 }

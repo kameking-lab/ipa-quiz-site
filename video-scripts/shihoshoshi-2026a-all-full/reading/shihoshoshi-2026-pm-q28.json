@@ -245,7 +245,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。職務執行者の印鑑を保証する場合と、登記所に印鑑がない会社で代表取締役が辞任する場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -258,7 +258,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "印鑑提出、役員就任、代表者辞任では本人確認の方法が異なる。",
+      "say": "会社の手続で印鑑を使うときは、誰の印鑑かを証明します。登記所に届けている印鑑を使えるかどうかで、添える書類が変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -271,7 +271,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。ロにより、法人代表者が登記所に印鑑を提出していない場合は職務執行者の印鑑を保証する書面と、その保証書に押印した代表者の印鑑の市町村長証明書を要する。",
+      "say": "アは、合同会社を代表する社員が法人で、その法人の代表者ではない職務執行者が印鑑を提出する場合です。法人の代表者が登記所へ印鑑を出していないなら、職務執行者の印鑑だと代表者が保証する書面を使います。その書面に押した代表者の印鑑について、市町村長の証明が要ります。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。登記所届出印がない代表者の辞任では辞任書の真正を確認するため市町村長の印鑑証明を要する。",
+      "say": "ウは、取締役会のある会社で、登記所に印鑑を提出した人がおらず、代表取締役が辞任する場合です。辞任を示す書面に本人が押した印鑑について、市町村長の証明を添えます。",
       "transform_codes": [
         "format",
         "label",
@@ -297,7 +297,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。職務執行者の就任は法人社員による選任によって証明し、通常の取締役就任承諾書と同じ市町村長印鑑証明の添付を一律には要しない。",
+      "say": "イは、合同会社を代表する法人が職務執行者を選び、その就任を登記する場合です。就任は法人社員の選任を証する書類で示し、通常の取締役の就任のように、一律に市町村長の印鑑証明を添えるものではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -310,7 +310,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。組織変更による設立登記には通常設立における取締役就任承諾書の市町村長印鑑証明添付の規定をそのまま適用しない。",
+      "say": "エは、合同会社が株式会社に組織変更し、設立の登記をする場合です。新しく会社を作る場合の取締役の就任承諾に関する、印鑑証明書の添付の決まりは、そのまま適用されません。",
       "transform_codes": [
         "format",
         "label",
@@ -323,7 +323,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。商業登記の電子証明書発行の書面請求は登記所届出印等で確認する制度で、市町村長の証明を一律に添付するものではない。",
+      "say": "オは、商業登記の電子証明書の発行を書面で頼む場合です。届出済みの印鑑などで確認するので、すべての書面に市町村長の印鑑証明を付けるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -336,7 +336,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "組織変更と通常設立の添付書面も混同しない。",
+      "say": "届出済みの印鑑があるかと、どの意思や権限を確認するための書類かを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -355,51 +355,39 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -407,13 +395,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -545,5 +530,29 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "商業登記で印鑑を証明する場合",
+      "rows": [
+        [
+          "職務執行者の印鑑を提出",
+          "代表者の届出印がなければ、保証書に押した代表者の印鑑を市町村長が証明"
+        ],
+        [
+          "代表取締役の辞任",
+          "印鑑提出者がいない場合は、辞任を証する書面の印鑑について市町村長の証明を添付"
+        ]
+      ]
+    }
+  ]
 }

@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。持分を引き継ぐときの定款と、株式交換で親会社になれる会社が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "持分会社には法人社員や社債発行が認められる。",
+      "say": "持分会社には、合同会社、合名会社、合資会社があります。ここでいう社員は、働く従業員一般ではなく、その会社の持分を持つ人や法人です。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。定款に基づく相続承継時に相続人に係る定款変更があったものとみなされる。",
+      "say": "アは、社員の死亡時に相続人が持分を引き継ぐと、定款で決めていた場合です。引き継いだ時に、相続人について定款が変更されたものと扱います。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。株式交換の完全親会社は株式会社又は合同会社であり、合名会社はなれない。",
+      "say": "オは、株式交換の結果、相手の株を全部持つ完全親会社に、合名会社がなれるかです。なれるのは株式会社か合同会社なので、合名会社は入っていません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。法人が業務執行社員となる場合の職務執行者を定めており、法人社員を禁止していない。",
+      "say": "イは、法人が持分会社の業務を行う社員になる場合です。法人も社員になれます。法人が業務を執行するなら、実際の職務を行う人を選びます。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。退社登記前に生じた会社債務について無限責任社員は責任を免れない。",
+      "say": "ウは、合資会社で無限責任を負う社員が退社し、退社の登記が済むまでの間に債務が生じた場合です。登記する前に生じた会社の債務については、退社した人も責任を負います。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。社債発行主体は会社であり、合名会社も含まれる。",
+      "say": "エは、合名会社には社債を発行できないという内容です。会社が資金を借りるための社債は、合名会社も発行できます。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "死亡持分の承継、退社登記、株式交換親会社の資格には個別の規律がある。",
+      "say": "会社の種類を確かめます。社員の持分や責任と、会社としてできる取引は、別の規定に従います。",
       "transform_codes": [
         "format",
         "label",
@@ -365,14 +365,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
@@ -383,36 +380,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -421,14 +409,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "持分会社の社員と会社の権限",
+      "rows": [
+        [
+          "社員の死亡",
+          "定款に承継の定めがあれば、相続人が持分を承継"
+        ],
+        [
+          "法人の業務執行社員",
+          "就任できる。実際に職務を行う人を選ぶ"
+        ],
+        [
+          "株式交換の完全親会社",
+          "株式会社または合同会社"
+        ]
+      ]
+    }
+  ]
 }

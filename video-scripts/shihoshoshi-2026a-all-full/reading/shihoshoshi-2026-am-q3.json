@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。空欄アが総議員、空欄エが天皇です。",
+      "say": "正解は二番。空欄アが総議員、空欄エが天皇となる組合せです。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "憲法九十六条では各議院の総議員の三分の二以上で発議し、国民投票等の過半数で承認する。",
+      "say": "憲法改正は、まず国会が案を出し、その次に国民が賛否を示します。最後に、国民が承認した改正を公に知らせます。この順序に沿って語句を選びます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-rule",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "空欄アは総議員、空欄イは三分の二以上、空欄ウは過半数、空欄エは天皇、空欄オは国民です。憲法第九十六条は、国会による発議と国民による承認を分けています。",
+      "say": "二番のアは総議員です。衆議院と参議院のそれぞれで、総議員の三分の二以上が賛成すると、国会が発議できます。一番は、出席した議員だけを基準にするので誤りです。イに入るのは三分の二以上です。四番の過半数は、国会で案を出すときの条件ではありません。ウは、国民投票などで承認するための過半数です。五番は、そこに三分の二以上を入れています。エは、国民の名で改正を公布する天皇です。三番のように内閣が公布するとは書いてありません。オは、改正を承認した国民です。ここに天皇を入れる五番は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "発議は各議院の総議員の三分の二以上、承認は国民投票等の過半数と区別しましょう。",
+      "say": "国会の発議には各議院の総議員の三分の二以上、国民の承認には投票の過半数が必要です。承認後は天皇が国民の名で公布します。",
       "transform_codes": [
         "format",
         "label",
@@ -285,8 +285,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア 出席議員\nウ 過半数",
-      "error_span": "ア 出席議員\nウ 過半数",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア 出席議員",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-rule"
       ]
@@ -305,8 +305,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ 3分の2以上\nエ 内閣",
-      "error_span": "イ 3分の2以上\nエ 内閣",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ 内閣",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-rule"
       ]
@@ -315,8 +315,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ 過半数\nオ 国民",
-      "error_span": "イ 過半数\nオ 国民",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ 過半数",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-rule"
       ]
@@ -325,8 +325,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ 3分の2以上\nオ 天皇",
-      "error_span": "ウ 3分の2以上\nオ 天皇",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ 3分の2以上",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-rule"
       ]
@@ -414,5 +414,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-rule"
+      ],
+      "kind": "steps",
+      "title": "憲法改正の順序",
+      "rows": [
+        [
+          "国会の発議",
+          "各議院の総議員の3分の2以上が賛成"
+        ],
+        [
+          "国民の承認",
+          "国民投票などで過半数の賛成"
+        ],
+        [
+          "公布",
+          "天皇が国民の名で公布"
+        ]
+      ],
+      "pinned_numbers": [
+        "発議は各議院の総議員の3分の2以上",
+        "国民の承認は投票の過半数"
+      ]
+    }
+  ]
 }

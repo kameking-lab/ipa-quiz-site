@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。文書を証拠として調べる必要と、刑事の記録の提出を命じる条件が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "文書提出義務があっても証拠調べの必要性は別に審査する。",
+      "say": "裁判所は、必要な文書を持つ人に提出を命じることができます。提出の義務があるかと、裁判でその文書を証拠として調べる必要があるかは、別々に判断します。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。証拠調べの必要性がなければ文書提出義務のある文書でも申立てを却下できる。",
+      "say": "アは、文書を見せてもらう権利があっても、裁判で証拠として調べる必要がない場合です。このときは、裁判所は提出を求める申立てを却下できます。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。法律関係文書について、保管者の拒否が裁量逸脱、濫用であれば刑事記録でも提出命令を認め得る。",
+      "say": "ウは、刑事裁判の記録のうち、出してほしい人と保管者の法律関係について作られた書類です。保管者が提出を拒む判断が、認められた裁量を逸脱したり濫用したりするものなら、裁判所は提出を命じられます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。内部利用目的だけでは自己利用文書の例外とならず、開示により看過し難い不利益が生じるかも判断する。",
+      "say": "イは、文書が組織の中だけで使われ、外に出す予定がない場合です。内部向けという点だけでは、提出を免れません。開示で見過ごせない不利益があるかも調べます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。提出命令を受けた第三者は即時抗告できる。",
+      "say": "エは、訴訟当事者ではない第三者が文書提出命令を受けた場合です。その第三者は、すぐに裁判所の判断に不服を申し立てる即時抗告ができます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。相手方主張を真実と認めることができるとする裁量規定であり、必ず認めなければならないものではない。",
+      "say": "オは、相手が使えないように、提出義務がある文書を壊した場合です。裁判所はその文書に関する相手の主張を真実と認めることができますが、必ず認める義務はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "自己利用文書の該当性や刑事記録の提出拒絶にも限界がある。",
+      "say": "提出を命じる前に、提出義務と証拠としての必要性を見ます。命令を受けた第三者は、即時抗告で争えます。",
       "transform_codes": [
         "format",
         "label",
@@ -341,23 +341,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -365,40 +359,31 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -523,5 +508,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "steps",
+      "title": "文書提出命令の判断",
+      "rows": [
+        [
+          "証拠としての必要性",
+          "必要がなければ、提出義務のある文書でも申立てを却下できる"
+        ],
+        [
+          "刑事裁判の文書",
+          "法律関係について作られ、拒否が裁量の逸脱・濫用なら提出を命じ得る"
+        ],
+        [
+          "提出命令を受けた第三者",
+          "即時抗告ができる"
+        ]
+      ]
+    }
+  ]
 }

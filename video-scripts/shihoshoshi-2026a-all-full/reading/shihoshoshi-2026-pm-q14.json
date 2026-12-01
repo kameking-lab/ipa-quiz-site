@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、ウの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、ウです。配偶者居住権の抹消と、抵当権の順位を入れ替える手続です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "相続人への遺贈や死亡による配偶者居住権抹消には単独申請の特則がある。",
+      "say": "権利の登記は、権利を得る側と失う側が一緒に申請するのが原則です。死亡や収用など、法律に基づいて一人でできる場合があります。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。配偶者居住権は配偶者の死亡で消滅する。趣旨による取扱いで、消滅を証する情報を提供して所有者が単独で抹消申請できる。",
+      "say": "イは、建物に住む権利を登記していた配偶者ビーが亡くなった場合です。配偶者居住権は死亡で消えます。その死亡による消滅を証明する情報を出せば、建物の所有者エーが一人で抹消を申請できます。相続人シーとの共同申請は不要です。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。順位をエー、ビー、シーからシー、ビー、エーへ変える場合は中間順位ビーを含む順位変更合意と共同申請を要する。",
+      "say": "ウは、抵当権がエー、ビー、シーの順で並び、シーを最初、エーを最後にする場合です。ビーは真ん中ですが、ビーとの前後関係も変わります。三人が合意し、共同で順位の変更を申請します。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。相続人に対する遺贈の所有権移転は受遺者が単独申請でき、執行者指定があっても妨げない。",
+      "say": "アは、エーが相続人の子ビーに土地を遺贈し、別に遺言執行者を指定していた場合です。相続人への遺贈なので、ビーは一人で所有権を移す登記を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。民法三百九十八条の十四第一項ただし書の優先の定めは根抵当権共有者間の関係を定めるため、ビー、シーだけで登記申請できる。",
+      "say": "エは、同じ根抵当権を持つビーとシーが、先にビーに支払うと決めた場合です。共有する二人の間の順番の定めなので、二人だけで登記を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。収用による所有権移転は起業者が単独申請でき、民間会社であることは妨げない。",
+      "say": "オは、事業に必要な土地の収用で、株式会社ビーが所有権を取得した場合です。収用を行う起業者として、一人で移転登記を申請できます。株式会社であることは妨げになりません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "順位変更は中間順位者の関与も含めて判断する。",
+      "say": "誰の権利が消え、誰の順位が変わるかを確かめてから、単独で申請できる特例があるかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,27 +337,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -369,36 +363,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -565,5 +550,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "登記を申請する人",
+      "rows": [
+        [
+          "配偶者居住権が死亡で消滅",
+          "死亡による消滅を証する情報を出し、所有者が単独で抹消申請"
+        ],
+        [
+          "抵当権A・B・CをC・B・Aに変更",
+          "Bを含む全員が合意して共同申請"
+        ],
+        [
+          "相続人への遺贈",
+          "受遺者が単独で所有権移転を申請"
+        ]
+      ]
+    }
+  ]
 }

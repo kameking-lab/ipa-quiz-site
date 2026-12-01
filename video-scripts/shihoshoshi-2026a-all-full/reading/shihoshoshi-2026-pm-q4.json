@@ -245,7 +245,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、ウと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、ウと記述、オです。不当に得た判決で強制執行をした場合と、賃料の判決がどの時点を確定するかが問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -258,7 +258,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "既判力の基準時より前に行使できた取消権による蒸し返しは制限される。",
+      "say": "既判力は、確定判決が判断したことを、後の裁判で反対の結論にできなくする効力です。いつの時点の、何についての判断かを先に確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -271,7 +271,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。訴訟関与を妨げて不当判決を得た等の特別の事情があれば、判例上、その判決を利用した執行につき不法行為の損害賠償を請求できる。",
+      "say": "ウは、相手の参加を妨げて、不当な確定判決を得た人が、その判決を使って強制執行した場合です。そうした特別な事情で損害が出たなら、不法行為を理由に、執行した人へ賠償を求められます。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。特別な期間指定がなければ賃料増減確認判決の既判力は増減請求の効果発生時の賃料額に及び、その後の全期間を固定するものではない。",
+      "say": "オは、賃料を上げたり下げたりする請求を受け、変更後の賃料がいくらかを確認した判決です。特定の期間の賃料を求めたなどの事情がなければ、増減の効力が生じた時点の額が確定します。あと何年も同じ額に固定する効力まではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -297,7 +297,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。詐欺取消原因は前訴口頭弁論終結前に存在しており、後の取消権行使によって前訴の所有権判断を覆すことは既判力により遮断される。",
+      "say": "アは、売主が、最初の訴訟の弁論が終わる前に詐欺を理由に取り消せたのに、後の裁判で取り消す場合です。前の判決の基準時に使えた理由なので、後から使って、確定した所有権の判断を覆せません。",
       "transform_codes": [
         "format",
         "label",
@@ -310,7 +310,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。訴え却下判決にも、基準時にその訴訟要件を欠いたという訴訟判断について既判力が認められる。",
+      "say": "イは、裁判を行う条件を欠いて訴えを却下した判決です。請求の中身までは判断しませんが、基準時にその条件が欠けていたことには既判力があります。",
       "transform_codes": [
         "format",
         "label",
@@ -323,7 +323,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。判例は建物買取請求権を口頭弁論終結後に行使し、その形成効果を請求異議事由とすることを認める。",
+      "say": "エは、建物を取り除いて土地を明け渡す判決の後に、借主が建物買取請求権を使った場合です。判例は、弁論が終わった後のこの買取請求を理由に、強制執行に異議を述べることを認めています。",
       "transform_codes": [
         "format",
         "label",
@@ -336,7 +336,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "例外的な詐取判決の不法行為責任や、形成権の後行使は個別に判断する。",
+      "say": "判決が固めた関係を、どの時点についての判断かと合わせて確認します。判決を利用した執行が不法な場合は、賠償が別に問題になります。",
       "transform_codes": [
         "format",
         "label",
@@ -351,27 +351,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-エ"
       ]
     },
@@ -379,14 +373,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -397,24 +388,18 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -537,5 +522,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ウ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "確定判決が及ぶ範囲",
+      "rows": [
+        [
+          "賃料の確認",
+          "原則、増減の効力が生じた時点の額"
+        ],
+        [
+          "訴えの却下",
+          "基準時に訴訟要件を欠いていたという判断"
+        ],
+        [
+          "不当に得た判決で執行",
+          "特別の事情があれば不法行為の賠償を請求可"
+        ]
+      ]
+    }
+  ]
 }

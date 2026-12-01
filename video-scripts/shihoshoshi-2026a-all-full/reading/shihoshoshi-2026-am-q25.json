@@ -315,7 +315,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、オです。文書を見た人が、誰の権限で作られたと受け取るかを考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -328,7 +328,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "文書偽造では文書から理解される作成名義人と実際の作成者の人格の同一性を判断する。",
+      "say": "文書偽造では、文書に内容のうそがあるかだけで判断しません。その文書を誰が作ったとして示しているかと、実際の作成者を比べます。",
       "transform_codes": [
         "format",
         "label",
@@ -341,7 +341,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。公文書偽造は、公務所が架空でも実在する公務所の権限内の文書と誤信させる外観があれば成立する。",
+      "say": "イは、存在しない公務所の名前で文書が作られた場合です。一般の人が、実在する公務所が権限の範囲で作ったと誤解し得る外観なら、公文書偽造罪が成立します。",
       "transform_codes": [
         "format",
         "label",
@@ -354,7 +354,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。代理権のない者による代理名義の文書作成は本人シーを作成者とする名義の偽りとなり、交付による行使罪も成立する。",
+      "say": "オは、代理権のない人が、他人の代理人として売買契約書を作り、相手に渡した場合です。契約書はシーの権限で作られたように見えます。権限を偽って作ったことと、その文書を渡して使ったことの両方が罪に当たります。",
       "transform_codes": [
         "format",
         "label",
@@ -367,7 +367,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。在留資格を審査する申請書では適法在留者ビー本人の同一性が重要であり、ビー名が通称として定着しても人格の偽りを解消しない。",
+      "say": "アは、他人の名前を長く使っていた人が、その名義で在留に関わる申請をした場合です。申請書では、在留資格を持つ本人かどうかが重要です。その名前が実際の作成者の通称として知られていても、本人と同一にはなりません。",
       "transform_codes": [
         "format",
         "label",
@@ -380,7 +380,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。文書は資格を有する同姓同名の弁護士による請求と理解されるため、無資格のエーとは人格の同一性を欠く。",
+      "say": "ウは、同姓同名の弁護士のように振る舞い、弁護士の名義で請求書を作った場合です。その文書は弁護士資格を持つ人が作ったと理解され、実際の作成者と一致しないため、私文書偽造罪が成立します。",
       "transform_codes": [
         "format",
         "label",
@@ -393,7 +393,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。履歴書の氏名等は人格の同一性を示す重要事項であり、自分の写真や責任を負う意思があっても名義の偽りはなくならない。",
+      "say": "エは、履歴書に事実と異なる氏名や生年月日などを書き、自分の写真を貼った場合です。写真が本人でも、履歴書の氏名などから分かる本人が偽られていれば、私文書偽造罪が成立します。",
       "transform_codes": [
         "format",
         "label",
@@ -406,7 +406,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "通称や写真があるだけで同一性が保障されるわけではない。",
+      "say": "文書の目的を先に確かめ、どの名前や資格が作成者を示すのかを確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -421,13 +421,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -435,28 +432,22 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -467,22 +458,16 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -647,5 +632,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "誰の文書と受け取られるか",
+      "rows": [
+        [
+          "公務所の文書",
+          "実在する公務所が権限内で作ったと誤信させる外観か"
+        ],
+        [
+          "代理人名義の契約書",
+          "本人のために作る代理権があるか"
+        ],
+        [
+          "申請書・請求書・履歴書",
+          "書類の目的に照らし、作成名義人の本人性を判断"
+        ]
+      ]
+    }
+  ]
 }

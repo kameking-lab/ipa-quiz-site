@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、オです。時効になった債権を使える場合と、差押禁止の債権を相殺できない場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "相殺には無条件の意思表示を要する。",
+      "say": "相殺は、二人がお互いにお金などを払う義務を持つとき、同額分を差し引いて精算する仕組みです。使う債権の状態と、相手の債権の性質を見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。時効消滅前に相殺適状にあった債権であれば、時効消滅後も相殺できる。",
+      "say": "イは、受け取る権利が時効で消えた後に、それを相殺に使う場合です。消える前に両方の債権がすでに相殺できる状態だったなら、時効が完成した後も相殺できます。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。差押禁止債権を受働債権とする相殺を禁じ、差押禁止の目的を保護する。",
+      "say": "オは、相殺によって支払を免れようとする相手の債権が、差押禁止の場合です。その支払を守るため、債務者は、相殺したと主張できません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。相殺の意思表示に条件又は期限を付することはできない。",
+      "say": "アは、相殺の意思表示に、効力が出る日を付ける場合です。相殺をする意思表示に、条件や期限を付けることはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。他の連帯債務者に負担部分の履行拒絶を認めるが、他人の債権による相殺の援用までは認めない。",
+      "say": "ウは、連帯債務者の一人が貸主への債権を持ち、相殺していない場合です。他の連帯債務者は、その人の負担分について支払を拒めます。しかし、他の人の債権を使って代わりに相殺することはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。履行地が異なる債務間の相殺を認め、それにより相手方に生じた損害の賠償を要求する。",
+      "say": "エは、双方の債務の支払場所が異なる場合です。場所が違っていても相殺できます。相手がそのために損をすれば、賠償します。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "時効消滅前の相殺期待は保護されるが、差押禁止債権の生活保障を害する相殺は許されない。",
+      "say": "時効になる前に相殺できたか、相手の債権が差押禁止かを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -365,13 +365,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -379,28 +376,22 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -411,22 +402,16 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "相殺ができる条件",
+      "rows": [
+        [
+          "時効で消えた債権",
+          "消える前に相殺できる状態なら、その後も相殺できる"
+        ],
+        [
+          "相手の債権が差押禁止",
+          "相殺の効力を主張できない"
+        ],
+        [
+          "履行地が違う",
+          "相殺できる。相手の損害は賠償"
+        ]
+      ]
+    }
+  ]
 }

@@ -269,7 +269,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、オです。地上権の抹消で影響を受ける銀行と、会社分割で根抵当権を引き継ぐ場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -282,7 +282,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "土地根抵当権と地上権上抵当権は担保対象が異なる。",
+      "say": "エーが持つ土地には、ビー銀行の根抵当権が付いています。その土地を使うシーの地上権には、別にディー銀行の抵当権が付いています。どちらの権利に付いた担保かを先に確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -295,7 +295,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。地上権上の抵当権登記を失うディー銀行は抹消の登記上の利害関係人であり、承諾又は対抗できる裁判を要する。",
+      "say": "イは、シーの地上権が五十年の期間を終え、登記を消す場合です。地上権を担保としているディー銀行は、その担保の登記も失うことになります。消すには、ディー銀行の承諾か、ディー銀行に効力を主張できる裁判の情報が要ります。",
       "transform_codes": [
         "format",
         "label",
@@ -308,7 +308,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。会社分割で確定前根抵当権が当然に共有化する場合は設定者エーの承諾を要しない。",
+      "say": "オは、土地に付いているビー銀行の根抵当権について、元本が確定する前にビー銀行が会社分割をした場合です。この場合は法律により根抵当権が共有となるので、一部移転を登記するときに、土地所有者エーの承諾は要りません。",
       "transform_codes": [
         "format",
         "label",
@@ -321,7 +321,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。後順位地上権者シーは先順位根抵当権の極度額増額について利害関係人とはならず、その承諾は不要である。",
+      "say": "アは、先に登記されているビー銀行の根抵当権の極度額を、五千万円から七千万円へ上げる場合です。後から地上権を登記したシーは、この変更の登記で承諾を求める利害関係人には当たりません。",
       "transform_codes": [
         "format",
         "label",
@@ -334,7 +334,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。存続期間短縮は地上権抵当権者ディーを害するため、承諾なくその効力を及ぼす付記登記はできない。",
+      "say": "ウは、地上権の期間を五十年から四十年へ短くする場合です。地上権を担保に取ったディー銀行が不利益を受けるので、承諾などがなければ、元の登記への付記で変更の効力を及ぼすことはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -347,7 +347,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。地上権を準共有とすることは可能であり、持分の一部移転登記も認められる。",
+      "say": "エは、シーが地上権の持分の一部を売った場合です。地上権を複数の人で持つことはできるので、一部移転の登記もできます。",
       "transform_codes": [
         "format",
         "label",
@@ -360,7 +360,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "期間変更や権利抹消によって担保が害されるかを登記記録に即して判断する。",
+      "say": "土地に直接付く担保と、地上権に付く担保を区別します。登記の変更で直接影響を受ける人の承諾が必要かを確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -375,13 +375,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -389,28 +386,22 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -421,22 +412,16 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -632,5 +617,81 @@
       "gist_note": "登記記録表の全行・受付番号・年月日・原因・金額・当事者・期間はpromptのcondition発話で全文を読む。",
       "image_url": "/images/questions/shihoshoshi/2026-pm-q20-register.png"
     }
-  ]
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "土地と地上権に付く担保",
+      "rows": [
+        [
+          "乙区1番 土地の根抵当権",
+          "根抵当権者はB銀行。極度額5,000万円"
+        ],
+        [
+          "乙区2番 地上権",
+          "地上権者はC株式会社。存続期間50年"
+        ],
+        [
+          "乙区2番付記1号 地上権の抵当権",
+          "抵当権者はD銀行。地上権の抹消にはD銀行の承諾等が必要"
+        ]
+      ],
+      "pinned_numbers": [
+        "土地の根抵当権の極度額5,000万円",
+        "地上権の存続期間50年",
+        "地上権の抵当権の債権額3,000万円"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/shihoshoshi/2026-pm-q20-register.png"
+  ],
+  "figure_min_font_px": 16,
+  "figure_regions": [
+    [
+      0.0734,
+      0.00937,
+      0.9883,
+      0.25156
+    ],
+    [
+      0.0734,
+      0.45,
+      0.9883,
+      0.63281
+    ],
+    [
+      0.0734,
+      0.62656,
+      0.9883,
+      0.775
+    ],
+    [
+      0.0734,
+      0.76875,
+      0.9883,
+      0.99062
+    ],
+    [
+      0.61489,
+      0.625,
+      0.9883,
+      0.99062
+    ]
+  ],
+  "figure_segment_focus": {
+    "reason-statement-イ": 4,
+    "reason-statement-オ": 1,
+    "reason-statement-ア": 1,
+    "reason-statement-ウ": 4,
+    "reason-statement-エ": 2
+  }
 }

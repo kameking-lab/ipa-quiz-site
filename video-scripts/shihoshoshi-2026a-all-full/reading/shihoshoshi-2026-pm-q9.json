@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、エの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、エです。相手の給付と引換えに払う場合と、期限前の家賃を受け取ってもらえない場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "弁済供託は供託時に債務消滅の効果を生じる。",
+      "say": "供託では、相手が支払を拒む場合などに、お金や物を供託所に預けます。誰のために、どんな条件で預けられるかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。反対給付を条件とする弁済ではその内容を付して供託でき、債権者は反対給付をしなければ還付を受けられない。",
+      "say": "イは、債権者が物を渡すなどの反対給付をしてから、債務者が払う約束の場合です。相手がまだ給付していなくても、その内容を供託書に書いて預けられます。相手は反対給付をしてから、預けた物やお金を受け取ります。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。末日までという期限は債務者利益のためと推定され、期限の利益を放棄した有効な提供が拒絶されれば受領拒絶供託ができる。",
+      "say": "エは、毎月末までに払う家賃を、六月十五日に払おうとして断られた場合です。この期限は、借主が月末まで支払を待ってもらえるためと推定されます。借主がその利益を手放し、有効に支払を申し出て拒まれたなら、供託できます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。有効な供託をした時に債権は消滅し、還付時まで存続するものではない。",
+      "say": "アは、債権者が受け取れないため、代わりに供託した場合です。有効に預けた時点で債権は消えます。債権者が後で受け取るまで、債権が残るわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。供託によって質権又は抵当権が消滅した場合の取戻しを禁じ、担保消滅の効果を覆さない。",
+      "say": "ウは、供託によって担保となる質権が消えた後、供託した物を取り戻す場合です。このときは、相手が供託を受け入れていなくても、取り戻すことはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。民法四百六十六条の二第二項により債務者は譲渡人及び譲受人に遅滞なく供託通知をしなければならない。",
+      "say": "オは、譲渡を制限する約束のある金銭債権が譲られ、債務者が全額を供託した場合です。債務者は、譲った人と受け取った人の両方に、遅滞なく知らせます。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "反対給付の条件を付ける供託と、担保消滅後の取戻し禁止を区別する。",
+      "say": "供託が有効なら、預けた時に債権が消えます。預けた後の取戻しや通知には、それぞれ条件があります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,27 +337,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     },
@@ -365,14 +359,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -383,22 +374,16 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-オ"
       ]
@@ -539,5 +524,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "弁済供託の時点と条件",
+      "rows": [
+        [
+          "相手の給付と引換え",
+          "供託書に反対給付の内容を記載"
+        ],
+        [
+          "家賃を期限前に提供して拒まれた",
+          "期限の利益を放棄した有効な提供なら供託できる"
+        ],
+        [
+          "債権が消える時点",
+          "有効に供託した時"
+        ]
+      ]
+    }
+  ]
 }

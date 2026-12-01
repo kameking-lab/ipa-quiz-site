@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、エの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、エです。転売代金に担保を及ぼす場合と、賃借人が相殺を主張する場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "物上代位は払渡し前の差押えを要する。",
+      "say": "物上代位は、担保にした物そのものに代わって、転売代金や賃料などから回収する仕組みです。回収したいお金が払われる前に差し押さえることが必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。転売代金債権は動産売買先取特権の代位対象となり、払渡し前に差し押さえて行使できる。",
+      "say": "イは、売買代金が未払いの動産を、買った人がさらに第三者に売った場合です。最初の売主は、法律が認める先取特権を使い、払い渡される前の転売代金債権を差し押さえられます。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。抵当権設定登記前に取得した自働債権による相殺への期待は、登記後に発生する物上代位との関係でも保護される。",
+      "say": "エは、賃借人が、抵当権の登記をする前から、貸主への貸金債権を持つ場合です。賃料が後で差し押さえられても、登記前に取得した債権で相殺できるという期待は守られます。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。転付命令確定により目的債権が移転して弁済の効力が生じた後は、払渡し前の差押えという要件を満たせない。",
+      "say": "アは、転付命令が確定し、代わりに受け取るはずの債権が別の債権者に移った後です。この時点で支払の効力が生じるので、後から差し押さえて回収することはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。登記で公示された抵当権では、目的債権の譲渡の対抗要件具備後にも払渡し前の差押えによる物上代位が認められる。",
+      "say": "ウは、抵当権の登記後に、回収したい金銭債権が他の人へ譲られた場合です。譲り受けた人が第三者に権利を主張できる条件を備えても、譲渡だけで支払済みにはなりません。抵当権者は、払われる前に差し押さえられます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。抵当権設定登記後に取得した債権による将来賃料との相殺合意は、後の差押え以後の賃料について抵当権者に対抗できない。",
+      "say": "オは、賃借人が抵当権の登記より後に貸金債権を得て、その相殺を貸主と先に約束した場合です。抵当権者が差し押さえた後の賃料について、その約束を抵当権者に主張できません。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "抵当権と動産売買先取特権の公示の違い、転付命令と債権譲渡の違いに注意する。",
+      "say": "代金などがまだ払われていないかを確かめます。賃料を相殺するときは、抵当権の登記と、相殺に使う債権を得た時期を比べます。",
       "transform_codes": [
         "format",
         "label",
@@ -365,28 +365,22 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -397,23 +391,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     },
@@ -421,12 +409,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-オ"
       ]
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "差押えと相殺の時点",
+      "rows": [
+        [
+          "転売代金",
+          "払渡し前に差し押さえて物上代位"
+        ],
+        [
+          "抵当権の登記前に得た貸金債権",
+          "賃料との相殺を抵当権者に主張できる"
+        ],
+        [
+          "抵当権の登記後に得た貸金債権",
+          "差押え後の賃料について相殺の合意を主張できない"
+        ]
+      ]
+    }
+  ]
 }

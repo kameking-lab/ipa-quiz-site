@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、ウの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、ウです。どちらも、この問題では債権の全額を供託する場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "執行供託の義務は差押競合と仮差押競合で異なる。",
+      "say": "全ての例で、エーがビーから受け取る権利は百万円です。ビーは、差押えが重なった順序と、それぞれの金額を確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。本差押え六十万円と仮差押え五十万円が債権額百万円上で競合するため、全額供託を要する。",
+      "say": "イは、最初に六十万円を本差押えされ、取立ての訴状が届く前に、さらに五十万円を仮差押えされた場合です。六十万円に五十万円を足すと百十万円となり、もとの百万円を超えます。差押えが競合するので、ビーは債権の全額である百万円を供託します。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。滞納処分と強制執行等との手続の調整に関する法律三十六条の六第一項は、本差押え後、取立訴訟の訴状送達前に滞納処分の差押えが競合するときに、債権全額の供託を義務付ける。",
+      "say": "ウは、最初に六十万円の本差押えを受けた後、訴状が届く前に、税務署から五十万円を差し押さえられた場合です。強制執行と滞納処分の差押えが競合するので、ここでも債権の全額、百万円を供託します。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。差押合計九十万円は債権額百万円を超えず、競合による全額供託義務は生じない。",
+      "say": "アは、六十万円と三十万円の本差押えです。足しても九十万円で、債権の百万円を超えません。競合を理由に全額を供託する義務は生じません。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。仮差押え同士の競合では供託可能性はあるが、本差押競合と同じ義務供託にはならない。",
+      "say": "エは、六十万円と五十万円が、どちらも仮差押えの場合です。供託できる場合はありますが、この組合せでは義務になりません。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。手続調整法三十六条の十二が準用する二十条の六は、仮差押え後の滞納処分競合では供託できるとする任意供託の規定であり、全額供託を義務付ける三十六条の六は準用しない。",
+      "say": "オは、先に仮差押えを受け、後で滞納処分の差押えを受けた場合です。この場合の規定では、全額の供託は選べますが、義務ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "滞納処分との競合には滞納処分と強制執行等との手続調整法の規律がある。",
+      "say": "合計が債権額を超えるかに加え、先に本差押えか仮差押えか、次にどの手続が来たかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,28 +337,22 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -369,23 +363,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -393,12 +381,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -564,5 +549,39 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-ア"
+      ],
+      "kind": "calc",
+      "title": "100万円の債権に差押えが重なった場合",
+      "rows": [
+        [
+          "本差押え60万円 ＋ 本差押え30万円",
+          "90万円。競合による全額供託義務なし"
+        ],
+        [
+          "本差押え60万円 ＋ 仮差押え50万円",
+          "110万円。競合し、100万円を供託"
+        ],
+        [
+          "本差押え60万円 ＋ 滞納処分50万円",
+          "競合し、100万円を供託"
+        ],
+        [
+          "先に仮差押え",
+          "仮差押えや滞納処分が重なる場合は任意供託"
+        ]
+      ],
+      "pinned_numbers": [
+        "請求債権額100万円",
+        "最初の差押額または仮差押額60万円",
+        "後の手続は30万円または50万円"
+      ]
+    }
+  ]
 }

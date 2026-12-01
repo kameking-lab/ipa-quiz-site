@@ -357,7 +357,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、イの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、イです。催告の繰り返しで時効を延ばせるかと、担保を出した人が時効を使えるかが問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -370,7 +370,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "催告の反復では完成猶予を延長できない。",
+      "say": "支払の時効が完成すると、支払を拒むためにその時効を使えることがあります。この売買の支払期限は令和二年十月一日で、代金を請求できると知ってからの時効は原則として五年です。時効を待たせる手続がいつ行われたかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -383,7 +383,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。催告による猶予中の再催告は猶予を延長しない。最初の催告から六か月経過後の提訴では既に完成した時効を妨げない。",
+      "say": "アは、令和七年九月一日に支払を求め、翌年二月一日にもう一度求め、五月一日に訴えた場合です。最初の催告で時効の完成を待つのは六か月です。その間の再催告では延びません。五月一日の提訴前に時効が完成しているので、ビーは七月一日に時効を使えます。",
       "transform_codes": [
         "format",
         "label",
@@ -396,7 +396,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。物上保証人も時効援用権者とし、五年経過後のシーは被担保債権の時効を援用できる。",
+      "say": "イは、自分が借りたのでなくても、シーが自分の土地を代金の担保として差し出した場合です。債権の時効が完成すれば、シーの土地も担保から解放されます。そのため、シーも五年経過後に時効を使えます。",
       "transform_codes": [
         "format",
         "label",
@@ -409,7 +409,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。財産開示手続の終了では時効が更新され、期日不出頭だけを理由に更新が否定されるものではない。",
+      "say": "ウは、財産を明らかにする手続でビーが出頭せず、裁判所がその日に手続を終えた場合です。不出頭でも、手続の終了で時効は更新され、改めて期間を数え始めます。翌年七月一日には完成していません。",
       "transform_codes": [
         "format",
         "label",
@@ -422,7 +422,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。判例上、時効完成後の債務承認者は完成を知らなくても原則として信義則によりその後の時効援用が許されない。",
+      "say": "エは、時効が完成したと知らずに、ビーが六月一日に債務を認めた場合です。支払う債務があると認めた以上、相手は時効では争わないと考えます。このため、後で時効を使うことは原則として許されません。",
       "transform_codes": [
         "format",
         "label",
@@ -435,7 +435,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。取下げによる手続終了から六か月間は完成が猶予され、二月十日から七月一日ではまだ経過していない。",
+      "say": "オは、令和八年二月十日に訴えを取り下げ、七月一日に時効を使おうとする場合です。取下げから六か月が過ぎるまでは時効が完成しません。七月一日はその六か月以内です。",
       "transform_codes": [
         "format",
         "label",
@@ -448,7 +448,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "一方、財産開示手続は終了時から時効が新たに進行し、訴えの取下げ後にも六か月の猶予がある。",
+      "say": "催告は完成を待たせます。財産開示手続の終了で更新すると、新しい時効期間を数えます。",
       "transform_codes": [
         "format",
         "label",
@@ -467,23 +467,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -491,41 +485,32 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -674,5 +659,41 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "timeline",
+      "title": "売買代金の時効と手続",
+      "rows": [
+        [
+          "支払期限",
+          "令和2年10月1日。原則の期間は5年"
+        ],
+        [
+          "ア 催告",
+          "令和7年9月1日から6か月の猶予。途中で催告しても延びない"
+        ],
+        [
+          "ウ 財産開示手続",
+          "終了時から時効を新たに数える"
+        ],
+        [
+          "オ 取下げ",
+          "令和8年2月10日から6か月間は完成しない"
+        ]
+      ],
+      "pinned_numbers": [
+        "令和2年10月1日が支払期限",
+        "原則5年、催告や訴えの取下げによる完成猶予は6か月"
+      ]
+    }
+  ]
 }

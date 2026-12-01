@@ -245,7 +245,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、エの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、エです。継続の登記で清算人の記録を消す人と、一般財団法人が継続できる理由です。",
       "transform_codes": [
         "format",
         "label",
@@ -258,7 +258,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "継続登記は解散の経過を前提とする。",
+      "say": "継続は、いったん解散した会社や法人が、法律で認められる場合に活動を再開する手続です。何を理由に解散したかを確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -271,7 +271,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。継続による清算人、代表清算人登記の終了処理は登記官が職権で行い、別途の抹消申請を要しない。",
+      "say": "イは、株主総会で解散を決めた会社が、後で継続を申請する場合です。清算人と代表清算人の登記の処理は、登記官が職権で行います。会社は改めて抹消を申請する必要はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。一般財団法人の継続は純資産額不足による解散等の法定範囲に限られ、定款所定の解散事由なら常に継続できるわけではない。",
+      "say": "エは、一般財団法人が定款に書いた理由で解散した場合です。一般財団法人が継続できるのは、純資産額が基準を下回った場合など、法律で定める範囲です。定款で定めた解散の理由が発生しただけでは、継続はできません。",
       "transform_codes": [
         "format",
         "label",
@@ -297,7 +297,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。解散の事実が生じた以上その登記を省略できず、解散、清算人登記を経て会社継続を登記する。",
+      "say": "アは、定款で決めた期間が満了し、会社が解散した直後に、株主総会が継続を決めた場合です。実際には一度解散しているので、解散と清算人を先に登記し、その後に継続を登記します。",
       "transform_codes": [
         "format",
         "label",
@@ -310,7 +310,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。みなし解散後三年以内の継続は社員総会の特別決議で行う。",
+      "say": "ウは、活動していない一般社団法人が、解散したとみなされてから三年以内に継続する場合です。社員の半数以上で、かつ議決権の三分の二以上が賛成した総会の議事録を添えます。",
       "transform_codes": [
         "format",
         "label",
@@ -323,7 +323,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。継続に同意しない社員は退社するため、当該社員の退社登記を要する。",
+      "say": "オは、期間満了で解散した合名会社を、社員の一部が同意して継続する場合です。同意しなかった社員は退社するため、その退社による変更の登記が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -336,7 +336,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "法人種類ごとの継続可能事由を区別し、清算人登記の終了は職権処理となる。",
+      "say": "法人の種類と解散の理由を見て、継続できるか確かめます。その上で、誰がどの登記をするかを確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -351,27 +351,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-オ"
       ]
     },
@@ -379,14 +373,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -397,22 +388,16 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-ア",
         "reason-statement-ウ",
         "reason-statement-オ"
       ]
@@ -549,5 +534,37 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-オ"
+      ],
+      "kind": "steps",
+      "title": "解散から継続までの登記",
+      "rows": [
+        [
+          "株式会社",
+          "解散・清算人の登記をしてから継続を申請"
+        ],
+        [
+          "株式会社の継続後",
+          "清算人・代表清算人の記録は登記官が職権で処理"
+        ],
+        [
+          "休眠一般社団法人",
+          "みなし解散後3年以内。所定の特別決議の議事録を添付"
+        ]
+      ],
+      "pinned_numbers": [
+        "一般社団法人はみなし解散から3年以内",
+        "社員の半数以上、総議決権の3分の2以上"
+      ]
+    }
+  ]
 }

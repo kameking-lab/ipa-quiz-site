@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、イの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、イです。家庭裁判所の許可が要るかと、特別養子の縁組を解消できる人が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "普通養子縁組では実方との親族関係が残る。",
+      "say": "養子縁組は法律上の親子関係を作ります。普通養子と特別養子では、元の家族との関係や、家庭裁判所の手続が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。民法七百九十八条ただし書は自己又は配偶者の直系卑属を養子とする場合を家庭裁判所の許可から除外する。",
+      "say": "アは、配偶者の子や孫である未成年者を養子にする場合です。未成年者を養子にするには原則として家庭裁判所の許可が要りますが、自分か配偶者の子や孫なら例外です。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。離縁請求権者は養子、実父母、検察官であり、養親は含まれない。",
+      "say": "イは、特別養子縁組をした養親が、縁組の解消を求める場合です。法律が請求できると定めるのは、養子、実の父母、検察官です。養親は含まれません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。親権停止中の父母も代諾についての同意を要する者に含める。",
+      "say": "ウは、十五歳未満の子に代わって法定代理人が縁組を承諾する場合です。子の父の親権が停止されていても、その父の同意が要ります。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。夫婦の一方が二十五歳以上であれば他方は二十歳以上で足りる。",
+      "say": "エは、夫婦で特別養子を迎える場合の年齢です。一方が二十五歳に達していれば、もう一方は二十歳に達していれば足ります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。普通養子縁組では実親子関係は終了せず、実親の相続人ともなる。",
+      "say": "オは、普通養子になった人の実の親が亡くなった場合です。普通養子では、実の親との親子関係も続いているため、実の親の相続人になります。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "特別養子では養親からの離縁請求は認められず、成立時の年齢要件も別に定められている。",
+      "say": "普通養子と特別養子を区別します。許可や同意を求める人、縁組を解消する請求をできる人も確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -369,23 +369,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -393,41 +387,32 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "養子縁組で確認する条件",
+      "rows": [
+        [
+          "配偶者の未成年の子・孫を養子にする",
+          "家庭裁判所の許可は不要"
+        ],
+        [
+          "特別養子縁組の解消を請求",
+          "養子・実の父母・検察官"
+        ],
+        [
+          "特別養子を迎える夫婦",
+          "一方が25歳以上なら、他方は20歳以上で足りる"
+        ]
+      ]
+    }
+  ]
 }

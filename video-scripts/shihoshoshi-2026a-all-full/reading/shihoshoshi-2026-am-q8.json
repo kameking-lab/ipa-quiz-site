@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。会社のために土地を持つ場合と、絵を貸して間接に占有する場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "法人代表者の所持は原則として法人の占有となる。",
+      "say": "占有は、物を実際に支配している状態です。自分の手元に置くほか、誰かに持ってもらい、自分のために支配する場合もあります。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。代表者としての所持は法人自身の占有を実現するもので、個人のために所持する特別の事情がなければビー個人の直接占有にはならない。",
+      "say": "アは、ビーが会社の代表者として土地を管理する場合です。ビーが個人のためにも土地を持っているという特別の事情がなければ、土地を占有するのは会社です。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。占有代理関係の基礎となる契約の終了だけでは本人の占有権は消滅しない。",
+      "say": "ウは、エーがビーに絵を貸し、ビーを通じて占有している場合です。貸した契約が終わったことだけで、エーの占有権が消えるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。必要費償還は悪意占有者にも認められ、台風損壊の修繕費は原則として必要費である。",
+      "say": "イは、権利がないと知って建物を占有したビーが、台風で壊れた部分を修理して返す場合です。建物を保つために必要だった修理費は、ビーが事情を知っていた場合でも、原則として所有者に返してもらえます。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。指図による占有移転では第三者シーの承諾が必要で、占有代理人ビーの承諾だけでは足りない。",
+      "say": "エは、エーが絵の借主ビーに、これからは買主シーのために持つよう命じた場合です。ビーが承諾しただけでは、買主に占有は移りません。この方法では、シーの承諾が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。占有侵奪者の特定承継人が侵奪を知らない場合には占有回収の訴えを提起できない。",
+      "say": "オは、盗まれた絵が、盗まれた事情を知らないシーに売られた場合です。盗んだ人から受け取った相手が事実を知らなければ、その相手に占有回収の訴えを起こすことはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "費用償還、代理占有、占有訴権はそれぞれの特則で判断する。",
+      "say": "物を手元に置く人が、誰のために持っているかを確かめます。占有を移すときは、新しく持つ権利を得る人の関わりも確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -369,51 +369,39 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -421,13 +409,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -581,5 +566,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "誰のために物を持っているか",
+      "rows": [
+        [
+          "会社の代表者として土地を管理",
+          "原則、会社が占有する"
+        ],
+        [
+          "借主に絵を預けている貸主",
+          "賃貸借の終了だけでは占有権は消えない"
+        ],
+        [
+          "指図で占有を移す",
+          "新しい取得者の承諾が必要"
+        ]
+      ]
+    }
+  ]
 }

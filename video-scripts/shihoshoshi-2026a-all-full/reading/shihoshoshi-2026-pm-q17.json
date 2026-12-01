@@ -287,7 +287,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、イと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、イと記述、オです。建物と切り離せない土地の権利と、建物だけの権利として記録する範囲が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -300,7 +300,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "敷地権化前に生じた権利と、敷地権の種類に応じた分離処分禁止の範囲を区別する。",
+      "say": "区分建物の敷地権は、部屋と一緒に扱う土地の権利です。土地の所有権を持つ場合も、地上権など、土地を使う権利を持つ場合もあります。",
       "transform_codes": [
         "format",
         "label",
@@ -313,7 +313,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。敷地権が地上権であるときは分離処分を禁じられるのは地上権であり、土地所有権の売買まで禁止されない。",
+      "say": "イは、地上権が敷地権となった土地で、その土地の所有者が土地だけを売る場合です。部屋と切り離して処分できないのは敷地権になった地上権です。土地の所有権を移す登記まで妨げられるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -326,7 +326,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。賃借権は建物のみの所有権、担保権の登記に含まれず、不動産登記規則百五十六条の建物のみに関する旨の付記の対象ではない。",
+      "say": "オは、敷地権付きの区分建物について、賃借権を登記した場合です。建物だけに関する旨を付け足すこの規定は、所有権や担保権についてのものです。賃借権の登記には、その付記をしません。",
       "transform_codes": [
         "format",
         "label",
@@ -339,7 +339,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。敷地権分離処分禁止の特則は敷地権発生前の原因による登記に例外を設け、建物のみの質権設定を認める。",
+      "say": "アは、敷地権が生じるより前に、建物だけに質権を付ける原因が生じていた場合です。この場合には例外として、建物だけについて質権を登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -352,7 +352,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。不動産登記令の申請情報の特則により一棟の建物の名称を提供した場合には構造、床面積を省略できる。",
+      "say": "ウは、区分建物の所有権を移す申請で、建物全体の名前を申請情報に入れた場合です。一棟全体の構造や床面積の情報は省けます。",
       "transform_codes": [
         "format",
         "label",
@@ -365,7 +365,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。表題部所有者による保存登記では通常の権利移転のような登記原因、日付を要しない。",
+      "say": "エは、表題部に所有者として記録されている人が、初めて所有権を登記する場合です。この保存登記では、所有権を移す場合のような登記原因とその日付を出す必要はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -378,7 +378,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "建物の賃貸借は土地利用権の直接処分と同じではない。",
+      "say": "土地について何の権利が敷地権になっているかを確認します。建物だけに関する登記が可能かは、その権利の種類と生じた時期も見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -393,27 +393,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -421,14 +415,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -439,24 +430,18 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -601,5 +586,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "敷地権付き区分建物の登記",
+      "rows": [
+        [
+          "地上権が敷地権",
+          "分離処分の制限は地上権。土地所有権の移転はできる"
+        ],
+        [
+          "敷地権が生じる前の質権設定原因",
+          "建物だけに質権設定を登記できる"
+        ],
+        [
+          "賃借権",
+          "建物のみに関する旨の付記の対象外"
+        ]
+      ]
+    }
+  ]
 }

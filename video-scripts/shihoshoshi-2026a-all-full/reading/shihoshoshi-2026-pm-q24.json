@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。受益者を決めていない場合の記録と、自分が持つ土地を自己信託に入れる場合です。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "信託登記は受益権の変動と不動産所有権の変動を分ける。",
+      "say": "信託では、財産を特定の目的に従って管理します。財産を管理する受託者、不動産の権利を登記する名義人、利益を受ける受益者の立場を確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。受益者の定めのない信託ではその旨を信託目録に記録すべき事項とする。",
+      "say": "アは、利益を受ける人を決めていない信託です。信託の内容を記す信託目録には、受益者の定めがないことも記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。自己信託による信託財産となった旨の権利変更は主登記によって公示し、信託目録の記録だけで済ませない。",
+      "say": "オは、自分が持つ土地を、自ら管理する信託の財産にする自己信託です。土地が信託財産になったという権利の変更を、主登記として記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。受益者変更は不動産の権利登記名義人を変更する登記ではなく、代位者シーに登記識別情報は通知されない。",
+      "say": "イは、受益権を買ったシーが、受託者に代わって受益者の変更を登記した場合です。利益を受ける人が変わるだけで、土地の所有権の登記名義は変わりません。シーに登記識別情報は通知されません。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。信託財産からの離脱による信託登記抹消は受託者の単独申請であり、委託者との共同申請ではない。",
+      "say": "ウは、受託者ビーが土地を売り、信託財産から外れた場合です。信託の登記を消す申請は、委託したエーと二人で行う必要はなく、受託者が一人でできます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。同一受託者の信託財産から固有財産への変更では名義人は変わらず、所定の単独申請で登記識別情報の提供を要しない。",
+      "say": "エは、信託財産になっていた土地を、受託者自身の通常の財産に戻す場合です。受託者の名義は変わらないため、この単独申請では登記識別情報の提供は不要です。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "受託者名義が変わらない自己信託でも権利の状態の変更を公示する。",
+      "say": "受益者だけが変わるのか、土地が信託財産から外れるのかを確かめて、必要な登記と申請する人を決めます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,14 +337,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
@@ -355,23 +352,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -379,12 +370,9 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
         "reason-statement-ウ",
         "reason-statement-エ"
       ]
@@ -393,14 +381,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     }
   ],
@@ -559,5 +544,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "信託登記で記録する変化",
+      "rows": [
+        [
+          "受益者の定めがない",
+          "信託目録にその旨を記録"
+        ],
+        [
+          "自己信託で土地が信託財産になる",
+          "権利の変更を主登記で記録"
+        ],
+        [
+          "売却で信託財産から外れる",
+          "受託者が単独で信託登記の抹消を申請"
+        ]
+      ]
+    }
+  ]
 }

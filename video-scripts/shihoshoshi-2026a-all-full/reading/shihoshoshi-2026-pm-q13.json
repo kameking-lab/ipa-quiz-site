@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、ウの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、ウです。印鑑を証明する書類でも、誰の何を確かめるかで、作成からの期限が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "印鑑証明の三か月制限はすべての添付証明に及ぶわけではない。",
+      "say": "登記の申請には、申請する人の意思を確かめるための印鑑証明などが必要です。添える印鑑証明すべてに、同じ期限があるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。裁判所書記官が作成した財産管理人の職務印の証明には、通常の市町村長の印鑑証明と同じ三か月制限はない。",
+      "say": "イは、不在者の財産を管理する人が届け出た職務上の印鑑について、裁判所書記官が証明した書類です。市町村長が作成する通常の印鑑証明と同じ、作成から三か月以内という制限はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。利害関係第三者の承諾書に添付する印鑑証明には、申請人の申請意思確認用の印鑑証明と同じ三か月制限はない。",
+      "say": "ウは、抵当権を抹消するため、影響を受ける転抵当権者が出した承諾書です。この承諾書に添える印鑑証明にも、作成後三か月以内という制限はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。本人確認情報作成資格者の職印証明は不動産登記規則の本人確認情報に関する規定により発行後三か月以内を要する。",
+      "say": "アは、登記識別情報を出せないため、司法書士が本人確認情報を作る場合です。それに添える司法書士会の職印証明は、発行後三か月以内のものを使います。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。権利に関する抹消登記でも登記義務者が識別情報を提供しない場合は原則として印鑑証明を要する。",
+      "say": "エは、地上権を抹消する書面申請で、登記義務者が登記識別情報を出せない場合です。登記義務者の申請の意思を確かめるため、印鑑証明書を添えます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。承諾等の真正を証する印鑑証明は不動産登記規則五十五条による原本還付の対象から除かれる。",
+      "say": "オは、利益が食い違う取引を取締役会が承認したことを示す、議事録に添えた印鑑証明書です。承認の真正を示すためのこの印鑑証明書は、原本の返却を求められません。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "裁判所作成の職務印証明と利害関係人の承諾書を区別する。",
+      "say": "印鑑証明を何のために添えるのかを先に確認し、作成からの期限や返却の可否を判断します。",
       "transform_codes": [
         "format",
         "label",
@@ -337,27 +337,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -369,36 +363,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -535,5 +520,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "発行・作成から3か月の制限",
+      "rows": [
+        [
+          "本人確認情報に添付する司法書士の職印証明",
+          "発行後3か月以内"
+        ],
+        [
+          "裁判所書記官の職務印の証明",
+          "作成後3か月以内という制限はない"
+        ],
+        [
+          "利害関係人の承諾書に添える印鑑証明",
+          "作成後3か月以内という制限はない"
+        ]
+      ]
+    }
+  ]
 }

@@ -273,7 +273,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は五番。記述、ウと、記述、オの組合せです。",
+      "say": "正解は五番。組合せは記述、ウと記述、オです。建物を留置する効力と、競売後のお金の扱いです。",
       "transform_codes": [
         "format",
         "label",
@@ -286,7 +286,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "留置権は債権全額の弁済まで目的物全部を留置できる。",
+      "say": "留置権は、物に関係して生じた代金などを払ってもらうまで、その物を返さず手元に置く権利です。",
       "transform_codes": [
         "format",
         "label",
@@ -299,7 +299,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。建物買取請求によって売買が成立し、建物代金債権による建物留置の反射的効果として敷地の引渡しも拒める。",
+      "say": "ウは、土地を借りて建てた建物を、地主に買い取るよう請求した場合です。請求により売買が成立します。代金を受けるまで建物を留置でき、その結果として、建物の敷地も渡さずにいられます。",
       "transform_codes": [
         "format",
         "label",
@@ -312,7 +312,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。競売は留置物を換価するもので、留置権者は換価金を留置できる。",
+      "say": "オは、留置していた物を競売にかけ、現金にした場合です。留置権者は、その現金を留置できます。",
       "transform_codes": [
         "format",
         "label",
@@ -325,7 +325,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。不可分性により一部を返還しても、未弁済債権のため残部を留置できる。",
+      "say": "アは、留置している物の一部を債務者に返した場合です。まだ代金が全部払われていないなら、残りを留置することができます。",
       "transform_codes": [
         "format",
         "label",
@@ -338,7 +338,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。権原欠缺を理由とする返還訴訟後の有益費支出では、無効の可能性を疑わないことに過失があれば趣旨から留置権は認められない。",
+      "say": "イは、土地の返還を求める訴えを起こされた後で、シーが土地の価値を上げる費用を払った場合です。自分の権利が無効かもしれないと疑わなかったことに落ち度があるなら、その費用で土地を留置することは認められません。",
       "transform_codes": [
         "format",
         "label",
@@ -351,7 +351,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。消滅請求は目的物の第三取得者にも認められ、取得後の善管注意義務違反について請求できる。",
+      "say": "エは、留置物を後で譲り受けた人が、留置権を消すよう求める場合です。譲り受けた後、留置権者がきちんと管理する義務に違反したなら、新しい所有者も消滅を請求できます。",
       "transform_codes": [
         "format",
         "label",
@@ -364,7 +364,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "占有の不法性や管理義務違反には限界があり、競売換価後も換価金の留置が認められる。",
+      "say": "留置できるものと、まだ払われていない債権の関係を確認し、留置する人の管理義務も考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -379,40 +379,31 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
         "reason-statement-エ"
       ]
@@ -421,13 +412,10 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウエ",
-      "error_span": "ウエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-エ"
       ]
     },
@@ -439,10 +427,7 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     }
   ],
@@ -585,5 +570,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ウ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "留置権が及ぶ範囲",
+      "rows": [
+        [
+          "建物買取請求",
+          "建物の代金を受けるまで建物を留置。敷地の引渡しも拒める"
+        ],
+        [
+          "留置物を競売",
+          "換価金を留置できる"
+        ],
+        [
+          "留置物の一部を返した",
+          "弁済を受けるまで残部を留置できる"
+        ]
+      ]
+    }
+  ]
 }

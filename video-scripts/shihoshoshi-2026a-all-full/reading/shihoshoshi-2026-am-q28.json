@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。株式を取得した日も名簿に記録し、競争関係だけを理由に閲覧を拒めません。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "株主名簿は取得日等も記録する。",
+      "say": "株主名簿は、会社が誰を株主として扱うかを確認するための記録です。名簿に記す情報と、その情報を誰が使えるかを考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。各株式の取得日を株主名簿の記載、記録事項とする。",
+      "say": "アは、株主が株を手に入れた日は、名簿に書かなくてよいという内容です。取得した日も、会社が記載するか、電子的に記録する必要があります。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。株主名簿の閲覧拒絶事由には、単なる競業関係は含まれません。会計帳簿の閲覧拒絶事由とは異なります。",
+      "say": "ウは、会社と競争する事業を営む株主が、株主名簿を見たいと言った場合です。事業が競争関係にあることだけでは、名簿の閲覧を拒めません。会計帳簿の閲覧には、別の決まりがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。株主名簿管理人を置いて事務を委託するには定款の定めを要する。",
+      "say": "イは、株主名簿の作成や保管を、株主名簿管理人に任せる場合です。管理人を置くことを、会社の基本ルールである定款で定めます。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。別の通知先の通知がなければ名簿上の住所に発信すれば足りる。",
+      "say": "エは、株主に通知を送る場合です。株主が別の連絡先を会社に知らせていなければ、名簿にある住所に向けて通知を出せば足ります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。基準日株主が行使できる権利を基準日から三か月以内に行使するものに限る。",
+      "say": "オは、ある日に名簿に載る株主に、権利を使わせる場合です。その基準日から三か月以内に使う権利について定めます。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "競業者であることだけでは名簿閲覧を拒めず、会計帳簿閲覧の拒絶事由とは区別する。",
+      "say": "株主名簿には取得日も記録します。閲覧を拒めるかは、株主名簿について定められた理由で判断します。",
       "transform_codes": [
         "format",
         "label",
@@ -369,51 +369,39 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -421,13 +409,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "株主名簿の記録と利用",
+      "rows": [
+        [
+          "記載する事項",
+          "株式を取得した日を含む"
+        ],
+        [
+          "閲覧請求",
+          "競争関係だけを理由には拒めない"
+        ],
+        [
+          "名簿にある住所",
+          "別の連絡先の通知がなければ、会社の通知を発信する先になる"
+        ]
+      ]
+    }
+  ]
 }

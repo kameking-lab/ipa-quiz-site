@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述、アと、記述、オの組合せです。",
+      "say": "正解は二番。組合せは記述、アと記述、オです。代理人の電子署名と、登記識別情報がない場合の通知です。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "電子申請では申請を代理する者が署名する。",
+      "say": "電子申請では、書面の印に代わる電子署名などで、申請する人を確かめます。申請を依頼した人と、申請する代理人の役割を分けます。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。不動産登記令十二条により代理人申請では代理人が申請情報に電子署名し、本人の電子署名を重ねて要求しない。",
+      "say": "アは、所有権を移す登記を、頼まれた司法書士が電子申請する場合です。申請情報に電子署名をするのは、手続を行う代理人です。依頼した本人が、それに加えて電子署名をする必要はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。登記識別情報不提供時の事前通知は本人の住所への所定の郵便送付等で行い、電子申請だから電子通知を必須とするものではない。",
+      "say": "オは、登記によって権利を失う側が、登記識別情報を出せない場合です。登記官からの事前通知は、本人の住所への所定の郵送などで行います。電子申請をした場合でも、電子的に知らせることが必須ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。識別情報を提供して電子申請する代理人には暗号化の委任を明示した代理権限証明情報が必要である。",
+      "say": "イは、委任された司法書士が登記識別情報を受け取って、電子申請する場合です。その情報の暗号化を任されたことが分かる、代理権限の証明情報を出します。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。所定の署名用電子証明書で住所を確認できるときは、電子証明書を住所証明情報として利用できる。",
+      "say": "ウは、個人である登記権利者が、自分の署名用電子証明書を出して署名する場合です。その証明書で現在の住所を確かめられるので、住所を示す別の書類の代わりにできます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。電子申請でも登録免許税を現金納付し、領収証書を貼った納付用紙を提出できる。",
+      "say": "エは、電子申請でも、登録免許税を現金で納める場合です。受け取った領収証書を決められた用紙に貼り、申請先の登記所に提出できます。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "登記識別情報の暗号化権限や事前通知の送付方法は別に確認する。",
+      "say": "手続が電子でも、電子署名をする人、住所の確認、事前通知、税の支払で、それぞれの決まりを使います。",
       "transform_codes": [
         "format",
         "label",
@@ -365,14 +365,11 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ウ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -383,37 +380,28 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
         "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-エ"
       ]
     },
@@ -421,14 +409,11 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-オ",
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -568,5 +553,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-オ",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-エ"
+      ],
+      "kind": "table",
+      "title": "不動産登記の電子申請",
+      "rows": [
+        [
+          "司法書士が代理申請",
+          "代理人が申請情報に電子署名"
+        ],
+        [
+          "登記識別情報を出せない",
+          "事前通知は所定の郵送など"
+        ],
+        [
+          "登録免許税",
+          "現金で納め、領収証書を貼った納付用紙を登記所に提出できる"
+        ]
+      ]
+    }
+  ]
 }

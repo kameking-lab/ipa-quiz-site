@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、ウと、記述、エの組合せです。",
+      "say": "正解は四番。組合せは記述、ウと記述、エです。反対した株主の買取請求と、合併で消滅する会社の株主などに渡せるものが問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "新設合併は設立会社の成立によって効力を生じ、吸収合併とは対価や効力発生日の扱いが異なる。",
+      "say": "新設合併では、いくつかの会社が消滅し、それらの権利や義務を新しい会社にまとめます。既存の会社にまとめる吸収合併とは、会社ができる時期や対価が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。反対株主として、議決権を持つ株主は原則として事前の反対通知と総会での反対を要する。",
+      "say": "ウは、消滅する会社で議決権を持つ株主が、合併に反対し、自分の株を買い取ってもらう場合です。総会の前に反対を通知し、総会でも反対することが必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。新設合併では株主、社員への対価は設立会社の株式、持分や社債等であり、金銭を合併対価として交付できない。",
+      "say": "エは、消滅する会社の株主や社員が、元の株式や持分の代わりに金銭を受け取る場合です。新設合併では、新しい会社の株式、持分、社債などが対価となり、この対価として金銭を交付できません。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。以下は新設合併設立持分会社も認め、消滅会社が株式会社だけでも持分会社を設立できる。",
+      "say": "アは、消滅する会社がすべて株式会社なら、新しい会社も株式会社でなければならないという内容です。会社法は、この場合に新しい会社を持分会社にすることも認めています。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。新設会社は設立登記で成立して合併の効力が生じるため、契約で効力発生日を定める吸収合併の規律とは異なる。",
+      "say": "イは、合併契約で、いつ効力が生じるかを決めておく場合です。新設合併は、新しい会社が設立登記で成立したときに効力が生じます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。合併無効判決は将来効であり、設立会社の過去の存在が遡って消えるわけではない。",
+      "say": "オは、新設合併が無効だという判決が確定した場合です。無効の効力は将来に向かいます。それまで新しい会社が存在したことも遡って消えるという記述は誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "無効判決にも遡及効はない。",
+      "say": "新設合併は、新しい会社の登記で効力が生じます。反対する株主は、通知と総会での反対を忘れずに行います。",
       "transform_codes": [
         "format",
         "label",
@@ -365,27 +365,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-オ"
       ]
     },
@@ -393,14 +387,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -411,23 +402,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
         "reason-statement-エ",
-        "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-オ"
       ]
     }
@@ -560,5 +545,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ウ",
+        "reason-statement-エ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-オ"
+      ],
+      "kind": "steps",
+      "title": "新設合併の手続と効力",
+      "rows": [
+        [
+          "買取請求をする議決権のある株主",
+          "総会前に反対を通知し、総会でも反対"
+        ],
+        [
+          "合併の効力",
+          "新しい会社が設立登記で成立したとき"
+        ],
+        [
+          "無効判決の効力",
+          "将来に向かう"
+        ]
+      ]
+    }
+  ]
 }

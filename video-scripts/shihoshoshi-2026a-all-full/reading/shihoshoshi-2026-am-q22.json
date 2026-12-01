@@ -371,7 +371,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。記述、ウと、記述、オの組合せです。",
+      "say": "正解は四番。組合せは記述、ウと記述、オです。親が相続できなくなったときの子の相続と、遺言による廃除の効力が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -384,7 +384,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "胎児の相続能力、欠格による代襲、遺言による廃除の遡及効を区別する。",
+      "say": "人が亡くなったとき、誰が相続するかを考えます。本来なら相続する人が資格を失ったり、亡くなっていたりする場合は、その子が代わりに相続できることがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -397,7 +397,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。シーは相続欠格となりますが、欠格は代襲原因です。そのため、イーが代襲相続します。",
+      "say": "ウは、シーが相続の利益を得るためエーを殺害し、刑に処せられた場合です。シーは相続の資格を失います。しかし、シーの子イーはシーの代わりに相続できます。これを代襲相続といいます。",
       "transform_codes": [
         "format",
         "label",
@@ -410,7 +410,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。遺言による推定相続人廃除の審判が確定した場合、後段により廃除の効力は被相続人エーの死亡時に遡る。そのため、シーはエーの相続人ではなかったことになる。",
+      "say": "オは、エーの遺言により、シーを相続人から外す審判が確定した場合です。民法では、遺言による廃除の効力はエーが亡くなった時までさかのぼります。シーはその時点から相続人ではなかったものと扱います。",
       "transform_codes": [
         "format",
         "label",
@@ -423,7 +423,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。相続について胎児は既に生まれたものとみなされ、出生したシーは相続人となる。",
+      "say": "アは、エーが亡くなったとき、シーが胎児だった場合です。相続に関してはすでに生まれたとみなすため、その後生きて生まれたシーは相続人になります。",
       "transform_codes": [
         "format",
         "label",
@@ -436,7 +436,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。代襲者は被相続人の子の子等であり、子の配偶者ディーは含まれない。",
+      "say": "イは、エーより先に亡くなったシーの配偶者が、シーの代わりにエーを相続するという内容です。ここで代わりに相続できるのは、シーの子などであり、配偶者は含まれません。",
       "transform_codes": [
         "format",
         "label",
@@ -449,7 +449,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。判例は遺言書破棄による欠格について相続上の不当な利益を目的とすることを要すると解する。",
+      "say": "エは、シーが遺言書を壊した場合です。最高裁は、壊したという事実だけでなく、不当に相続の利益を得る目的があったことを、資格を失う条件としています。",
       "transform_codes": [
         "format",
         "label",
@@ -462,7 +462,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "遺言書破棄による欠格には不当利益目的が必要である。",
+      "say": "相続の資格を失う理由、その子が代わりに相続できるか、資格を失う効力がいつからかを確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -477,27 +477,21 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-エ"
       ]
     },
@@ -505,14 +499,11 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-ウ"
       ]
     },
     {
@@ -523,24 +514,18 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ウ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-エ"
+        "reason-statement-エ",
+        "reason-statement-オ"
       ]
     }
   ],
@@ -713,5 +698,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ウ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-エ"
+      ],
+      "kind": "compare",
+      "title": "相続資格の喪失と代襲",
+      "rows": [
+        [
+          "相続欠格",
+          "欠格した人の子は代襲できる"
+        ],
+        [
+          "遺言による廃除",
+          "審判確定後、被相続人の死亡時にさかのぼる"
+        ],
+        [
+          "胎児",
+          "生きて生まれれば相続では既に生まれたと扱う"
+        ]
+      ]
+    }
+  ]
 }

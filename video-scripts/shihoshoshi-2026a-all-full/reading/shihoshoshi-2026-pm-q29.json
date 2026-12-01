@@ -245,7 +245,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は五番。記述、エと、記述、オの組合せです。",
+      "say": "正解は五番。組合せは記述、エと記述、オです。設立時取締役を選ぶ決議と、定款の認証を受ける前にした行為が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -258,7 +258,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "設立時取締役の選任は発起人の議決権の過半数による。",
+      "say": "会社を作る方法には、発起人だけが株式を引き受ける発起設立と、外からも引受人を募る募集設立があります。登記に添える書類は、どちらかによって変わります。",
       "transform_codes": [
         "format",
         "label",
@@ -271,7 +271,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。発起人の議決権の過半数を原則とし、全員の同意を要するものではない。",
+      "say": "エは、発起設立で、定款に設立時取締役の定めがない場合です。取締役を選ぶには、発起人の議決権の過半数が必要です。発起人全員が同意したことを示す書面までは必要ありません。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。認証前の引受けや選任の手続があることだけでその後の認証済定款による設立登記が当然に不可能になるものではない。",
+      "say": "オは、定款に公証人の認証を受ける前に株式を引き受け、取締役を選んだ場合です。その順序だけを理由に、その後に認証された定款を添えて設立を登記することが、当然にできなくなるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -297,7 +297,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。募集設立の創立総会は設立に関する事項を決議でき、本店の具体的所在場所の決定もその議事録で証明できる。",
+      "say": "アは、募集設立で、本店を置く具体的な場所を定款に書かなかった場合です。創立総会で場所を決め、その議事録を添えて設立を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -310,7 +310,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。変態設立事項の定めがなければ、発起設立の登記に調査報告書、附属書類の添付は要求されない。",
+      "say": "イは、発起設立で、現物出資などの特別な設立事項を定款に定めていない場合です。この場合は、設立時取締役の調査報告書などを登記に添える必要はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -323,7 +323,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。引受未了株式があっても払込み等が定款の最低出資額を満たせば、その範囲で設立を進めることができる。",
+      "say": "ウは、募集した株の一部に引受人がいない場合です。実際に入った金銭や財産の価額が、定款で定めた出資の最低額に届いていれば、もう一度募集しなくても、設立を申請できます。",
       "transform_codes": [
         "format",
         "label",
@@ -336,7 +336,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "定款認証と引受け、選任の先後だけで設立登記を拒むものではない。",
+      "say": "設立方法を先に確かめます。発起設立での取締役選任と、募集設立で必要な出資額は別の条件です。",
       "transform_codes": [
         "format",
         "label",
@@ -351,13 +351,10 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
         "reason-statement-ウ"
       ]
     },
@@ -365,26 +362,20 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
         "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-オ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
         "reason-statement-ウ"
       ]
@@ -393,14 +384,11 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
         "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -411,10 +399,7 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-エ",
-        "reason-statement-オ",
-        "reason-statement-ア",
-        "reason-statement-イ",
-        "reason-statement-ウ"
+        "reason-statement-オ"
       ]
     }
   ],
@@ -545,5 +530,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-エ",
+        "reason-statement-オ",
+        "reason-statement-ア",
+        "reason-statement-イ",
+        "reason-statement-ウ"
+      ],
+      "kind": "table",
+      "title": "株式会社の設立登記",
+      "rows": [
+        [
+          "発起設立での取締役選任",
+          "発起人の議決権の過半数"
+        ],
+        [
+          "募集設立で本店の詳細を定款に定めない",
+          "場所を決めた創立総会議事録を添付できる"
+        ],
+        [
+          "募集株式に引受けの残りがある",
+          "実際の出資が最低額に達していれば再募集不要"
+        ]
+      ]
+    }
+  ]
 }

@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。会社が持つ自社株には議決権や配当を受ける権利がなく、処分するときは募集の条件を決めます。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "自己株式には株主としての議決権、配当権がない。",
+      "say": "会社が自分で発行した株を取得して持っているものを、自己株式と呼びます。持っている間、手放すとき、株をなくすときの扱いが違います。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。自己株式について会社の議決権と剰余金配当を受ける権利は認められない。",
+      "say": "アは、会社が自分で持つ株で、議決権や配当を受けられるかです。会社が自分で株主の議決権を使ったり、自分に配当したりすることはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。募集株式には新株発行と自己株式処分がともに含まれ、その都度募集事項を決める。",
+      "say": "ウは、自己株式を受け取る人を募集して処分する場合です。すでに発行された自社株でも、募集するたびに募集事項を定めます。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。自己株式の無償取得では財産流出がなく、有償取得の決議手続を要しない。",
+      "say": "イは、会社が自社株を無料で受け取る場合です。会社の財産を支払うわけではないので、記述にある有償取得と同じ株主総会の決議手続は必要ありません。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。会社法は自己株式を継続保有することを認め、相当時期内の処分義務を設けていない。",
+      "say": "エは、自己株式を手に入れたら、一定の時期までに必ず処分するという内容です。会社法では、そのまま保有を続けられます。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。消却で減るのは発行済株式総数であり、定款上の発行可能株式総数は当然には減らない。",
+      "say": "オは、会社が自分の株を消却し、発行された株から取り除く場合です。減るのは実際に発行済みの株の数です。定款で定めた発行可能株式総数は、自動的には減りません。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "保有期間の制限はなく、消却は発行済株式数に作用する。",
+      "say": "自己株式で何をするのかを見ます。消却する場合は、実際に発行した株の数と、発行できる上限を区別します。",
       "transform_codes": [
         "format",
         "label",
@@ -369,23 +369,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アオ",
-      "error_span": "アオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -393,40 +387,31 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イウ",
-      "error_span": "イウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "自己株式を持つ・処分する・消却する",
+      "rows": [
+        [
+          "保有",
+          "議決権や配当を受ける権利なし"
+        ],
+        [
+          "引受人を募集して処分",
+          "その都度、募集事項を決める"
+        ],
+        [
+          "消却",
+          "発行済株式が減る。発行可能株式総数は自動では減らない"
+        ]
+      ]
+    }
+  ]
 }

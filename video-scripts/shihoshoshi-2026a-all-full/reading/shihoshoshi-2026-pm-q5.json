@@ -231,7 +231,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は一番。記述、アと、記述、ウの組合せです。",
+      "say": "正解は一番。組合せは記述、アと記述、ウです。控訴で上級審に移る範囲と、相手からも求める内容を広げられる場合が問われています。",
       "transform_codes": [
         "format",
         "label",
@@ -244,7 +244,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "控訴による移審範囲と控訴審の審判範囲は別である。",
+      "say": "第一審の判決に不服があれば控訴できます。事件のどの部分が上級の裁判所に移るかと、実際に判断する範囲を分けて考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -257,7 +257,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。上訴不可分により関連する判決全体が移審し、被告の不服申立範囲による審判の制限とは区別される。",
+      "say": "アは、売買代金と貸金返還の二つを請求し、貸金返還だけが認められ、被告だけが控訴した場合です。売買代金の部分も上級審に移ります。控訴された内容に応じて判断する範囲が限られることとは、別の話です。",
       "transform_codes": [
         "format",
         "label",
@@ -270,7 +270,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。附帯控訴は請求拡張のためにも利用でき、第一審で全部勝訴したことは妨げにならない。",
+      "say": "ウは、第一審で原告が全部勝った後、被告が控訴し、原告もさらに請求額などを広げたい場合です。相手の控訴に応じてする附帯控訴で、自分の請求を広げることができます。",
       "transform_codes": [
         "format",
         "label",
@@ -283,7 +283,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。訴え却下は本案についての勝訴判決と異なるため、被告には本案棄却を求めて控訴する利益が認められる。",
+      "say": "イは、請求に理由がないと判断してほしい被告が、第一審で訴え自体を却下された場合です。手続の条件で却下されることと、請求そのものが棄却されることは違います。被告にも棄却を求めて控訴する利益があります。",
       "transform_codes": [
         "format",
         "label",
@@ -296,7 +296,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。補正不能な不適法控訴を口頭弁論なく判決で却下できるとする。",
+      "say": "エは、控訴が手続の条件を満たさず、不備も直せない場合です。裁判所は、口頭弁論を開かずに、判決で控訴を却下することができます。",
       "transform_codes": [
         "format",
         "label",
@@ -309,7 +309,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。双方不出頭後の法定期間内に期日指定申立てがなければ控訴取下げを擬制する。",
+      "say": "オは、控訴審の期日に双方が来なかった場合です。決められた期間内に次の期日を指定するよう申し立てなければ、控訴を取り下げたと扱います。",
       "transform_codes": [
         "format",
         "label",
@@ -322,7 +322,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "全部勝訴した原告も請求拡張のため附帯控訴を利用できる。",
+      "say": "控訴では、事件が上級審に移る範囲と、どんな結論を求めて争うかを区別します。",
       "transform_codes": [
         "format",
         "label",
@@ -341,51 +341,39 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-ア",
-        "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イエ",
-      "error_span": "イエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "イ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
-        "reason-statement-ウ",
         "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -393,13 +381,10 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-ア",
         "reason-statement-ウ",
-        "reason-statement-イ",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     }
@@ -528,5 +513,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-ア",
+        "reason-statement-ウ",
+        "reason-statement-イ",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "控訴と附帯控訴",
+      "rows": [
+        [
+          "一部に不服を申し立てる",
+          "関連する判決全体が上級審に移る"
+        ],
+        [
+          "控訴審が実際に判断する範囲",
+          "不服を申し立てた範囲による制限がある"
+        ],
+        [
+          "相手が控訴した後",
+          "附帯控訴で自分の請求を広げられる場合がある"
+        ]
+      ]
+    }
+  ]
 }

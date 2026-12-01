@@ -245,7 +245,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、ウの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、ウです。監査役の本人確認と、取締役を解任した後に人数が足りない場合を考えます。",
       "transform_codes": [
         "format",
         "label",
@@ -258,7 +258,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "役員の変更原因に応じて添付と登記原因を決める。",
+      "say": "役員が代わる理由は、就任、辞任、解任など様々です。どんな理由で変わるかに応じて、登記に添える書類や記録する内容を決めます。",
       "transform_codes": [
         "format",
         "label",
@@ -271,7 +271,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは正しいです。本人確認証明書として、就任承諾書と氏名、住所が一致する住民票の写しを用いられる。",
+      "say": "イは、新しい監査役が就任する場合です。就任承諾書にある氏名と住所を本人確認書類で確かめます。同じ氏名と住所が記載された住民票の写しを添えられます。",
       "transform_codes": [
         "format",
         "label",
@@ -284,7 +284,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは正しいです。権利義務残存は任期満了、辞任の場合であり、解任された者は員数不足でも退任登記できる。",
+      "say": "ウは、取締役を一人解任すると、定款で決めた人数より少なくなる場合です。任期が終わった場合や辞任の場合と違い、解任された取締役にはそのまま職務を続ける権利や義務はありません。解任による変更を登記できます。",
       "transform_codes": [
         "format",
         "label",
@@ -297,7 +297,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは誤りです。取締役の氏の変更について、戸籍等の変更証明を一般的な法定添付書面として要求しない。",
+      "say": "アは、取締役が結婚して名字が変わった場合です。この変更の登記に、名字が変わったことを証する戸籍などの書面を添える必要はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -310,7 +310,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは誤りです。破産は会社法上の欠格ではなくによる委任終了を生じるため、登記原因は資格喪失ではなく退任となる。",
+      "say": "エは、取締役が裁判所から破産手続開始の決定を受けた場合です。会社法上の資格を失うのではなく、会社との委任関係が終わります。登記の原因には退任と記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -323,7 +323,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは誤りです。一時取締役の職務を行うべき者は通常の取締役の就任登記の対象ではなく、選任決定を添付してその就任登記をする制度ではない。",
+      "say": "オは、取締役が一人しかおらず、その人が亡くなったため、裁判所が職務を一時的に代わる人を選んだ場合です。選任決定を添えて、その人を通常の取締役として就任登記する仕組みではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -336,7 +336,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "解任は権利義務残存を生まず、一時役員は就任登記の対象とならない。",
+      "say": "役員が職を離れた原因を確認します。解任では人数が足りなくても登記でき、破産による委任の終了は退任として記録します。",
       "transform_codes": [
         "format",
         "label",
@@ -351,28 +351,22 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アウ",
-      "error_span": "アウ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -383,23 +377,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イオ",
-      "error_span": "イオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -407,12 +395,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -545,5 +530,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "table",
+      "title": "役員変更を登記する条件",
+      "rows": [
+        [
+          "監査役の就任",
+          "承諾書と氏名・住所が一致する住民票の写しを添付可"
+        ],
+        [
+          "取締役の解任",
+          "定款上の人数を下回っても変更を登記できる"
+        ],
+        [
+          "破産手続開始",
+          "委任関係の終了により、退任として登記する"
+        ]
+      ]
+    }
+  ]
 }

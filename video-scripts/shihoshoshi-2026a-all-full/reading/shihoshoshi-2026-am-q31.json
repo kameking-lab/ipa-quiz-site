@@ -259,7 +259,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。記述、イと、記述、ウの組合せです。",
+      "say": "正解は三番。組合せは記述、イと記述、ウです。取締役会の承認がある取引でも責任は問題になり、会社への責任をすべて免除するには厳しい条件があります。",
       "transform_codes": [
         "format",
         "label",
@@ -272,7 +272,7 @@
       "id": "reason-axis",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "競業では損害額が推定され、利益相反では任務懈怠が推定される。",
+      "say": "取締役が自分のために会社と取引すると、会社の利益と本人の利益が食い違うことがあります。会社に損害が出た場合に、どんな事実を推定するかを確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -285,7 +285,7 @@
       "id": "reason-statement-イ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、イは誤りです。任務懈怠推定は取締役会の承認があった利益相反取引にも及ぶ。",
+      "say": "イは、自分のために会社と取引した取締役が、事前に取締役会の承認を受けていた場合です。利益が食い違う取引で会社に損害が出たときは、承認があっても、その取締役は任務を怠ったと推定されます。",
       "transform_codes": [
         "format",
         "label",
@@ -298,7 +298,7 @@
       "id": "reason-statement-ウ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、ウは誤りです。責任全部の免除には原則として総株主の同意を要し、特別決議だけでは足りない。",
+      "say": "ウは、任務を怠った取締役の賠償責任を、株主総会の特別決議で全額免除する場合です。訴訟上の和解などを除き、責任の全部を免除するには総株主の同意が必要です。",
       "transform_codes": [
         "format",
         "label",
@@ -311,7 +311,7 @@
       "id": "reason-statement-ア",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、アは正しいです。無承認競業による取締役等の利益額を会社の損害額と推定する。",
+      "say": "アは、取締役が承認を得ず、自分のために会社の事業と同じ分野で取引した場合です。その取引で取締役が得た利益の額を、会社の損害額と推定します。",
       "transform_codes": [
         "format",
         "label",
@@ -324,7 +324,7 @@
       "id": "reason-statement-エ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、エは正しいです。責任限定契約の定款規定を提案するには各監査役の同意を要する。",
+      "say": "エは、業務を執行しない取締役などと、責任を一定の範囲に限る契約を結べるよう、定款を変える議案を出す場合です。株主総会に提出するには、各監査役の同意が要ります。",
       "transform_codes": [
         "format",
         "label",
@@ -337,7 +337,7 @@
       "id": "reason-statement-オ",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "記述、オは正しいです。監査報告の重要事項の虚偽記載につき、無過失を証明できない監査役に第三者への損害賠償責任を課す。",
+      "say": "オは、監査役が、監査報告の大事な事項についてうその記載をした場合です。十分な注意を払ったと証明できなければ、損害を受けた第三者に賠償します。",
       "transform_codes": [
         "format",
         "label",
@@ -350,7 +350,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "全額免除には原則総株主の同意が必要である。",
+      "say": "競業で推定されるのは会社の損害額です。利益相反で推定されるのは取締役が任務を怠ったことです。",
       "transform_codes": [
         "format",
         "label",
@@ -365,28 +365,22 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アイ",
-      "error_span": "アイ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-イ"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アエ",
-      "error_span": "アエ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "ア",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
         "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-エ"
       ]
     },
     {
@@ -397,23 +391,17 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
-        "reason-statement-オ"
+        "reason-statement-ウ"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウオ",
-      "error_span": "ウオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "オ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
         "reason-statement-ウ",
-        "reason-statement-ア",
-        "reason-statement-エ",
         "reason-statement-オ"
       ]
     },
@@ -421,12 +409,9 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エオ",
-      "error_span": "エオ",
-      "reason_mode": "omitted_trivial",
+      "error_span": "エ",
+      "reason_mode": "brief",
       "covered_by": [
-        "reason-statement-イ",
-        "reason-statement-ウ",
-        "reason-statement-ア",
         "reason-statement-エ",
         "reason-statement-オ"
       ]
@@ -556,5 +541,33 @@
     "revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
     "path": "data/questions/shihoshoshi/2026.json",
     "field": "explanation / choiceExplanations"
-  }
+  },
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-axis",
+        "reason-statement-イ",
+        "reason-statement-ウ",
+        "reason-statement-ア",
+        "reason-statement-エ",
+        "reason-statement-オ"
+      ],
+      "kind": "compare",
+      "title": "役員の責任に関する判断",
+      "rows": [
+        [
+          "承認のない競業",
+          "取締役の利益額を会社の損害額と推定"
+        ],
+        [
+          "損害を生じた利益相反の取引",
+          "承認があっても任務を怠ったと推定"
+        ],
+        [
+          "会社への賠償責任の全部免除",
+          "原則、総株主が同意"
+        ]
+      ]
+    }
+  ]
 }
