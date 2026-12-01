@@ -76,7 +76,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。この設問では、実際の利用金額を超えない範囲で領収書を分けて発行できます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "領収書を分割する場合でも、実際の利用金額を超えて発行してはならない。",
+      "say": "領収書を分ける場合、利用金額内で何枚に分けてもよい、という記述でした。分けるだけで代金が増えることはないので、合計が実際の利用金額を超えないようにします。",
       "transform_codes": [],
       "choice_label": "正"
     },
@@ -94,7 +94,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "枚数の多さより、合計金額が実際の支払いに対応し、二重発行になっていないかを確認することが重要です。",
+      "say": "枚数を分けるときも、発行した金額の合計を実際の利用額と照合します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "judgement_span": "領収書発行のポイントで、分割発行する場合、利用金額内であれば、何枚に分割してもよい。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s06"
+      "covered_by": "s07"
     },
     {
       "choice_label": "誤",
@@ -127,6 +127,23 @@
       "literal": "誤",
       "meaning": "記述の正誤を表す解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "領収書を分けて発行するとき",
+      "rows": [
+        [
+          "確かめる値",
+          "分割した金額の合計"
+        ],
+        [
+          "上限",
+          "実際の利用額"
+        ]
+      ]
     }
   ]
 }

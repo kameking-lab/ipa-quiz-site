@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。この設問の中廊下は、2メートルではなく1点6メートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "建築基準法施行令119条の該当する廊下では、片側に居室がある場合は1点2メートル、両側に居室がある場合は1点6メートルが基準となる。",
+      "say": "片廊下が1点2メートル以上、中廊下が2メートル以上、という記述でした。規定の対象の廊下で、片側に居室があれば1点2メートル、両側なら1点6メートルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "対象となる用途・床面積の条件を伴う規定で、設問の中廊下2点0メートルとは異なる。",
+      "say": "建築基準法施行令の該当する廊下では、部屋が片側にあるか両側にあるかで幅を考えます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -121,7 +121,7 @@
       "judgement_span": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
       "error_span": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
       "reason_mode": "detailed",
-      "covered_by": "s06"
+      "covered_by": "s07"
     }
   ],
   "evidence": [
@@ -150,6 +150,23 @@
       "literal": "誤",
       "meaning": "記述の正誤を表す解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "施行令での対象廊下の幅",
+      "rows": [
+        [
+          "片側に居室",
+          "1.2 m以上"
+        ],
+        [
+          "両側に居室",
+          "1.6 m以上"
+        ]
+      ]
     }
   ]
 }
