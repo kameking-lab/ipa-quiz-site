@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。一般細菌は検出されないこと。",
+      "say": "正解は1番。一般細菌が検出されないことです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "不検出が求められるのは大腸菌である。一般細菌は検水1ミリリットル当たりの集落数で管理する。",
+      "say": "1番は、水道水から一般細菌が検出されないことを求めるとしています。全く検出しないことを求めるのは大腸菌です。一般細菌は水の一定量に含まれる集落数で管理します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水道法では、水の外観がほとんど無色透明であることが求められる。",
+      "say": "2番。ほとんど無色透明であることは、水道水の外観に関する要件です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。消毒に由来する場合を除き、異常な臭味がないことが水道法で求められる。",
+      "say": "3番。消毒以外の異常なにおいや味がないことは、臭味に関する要件です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水は異常な酸性やアルカリ性を呈さないことが求められ、具体的にはピーエイチの基準があります。",
+      "say": "4番。異常な酸性やアルカリ性を示さないことは、ピーエイチの基準などで確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "不検出が求められるのは大腸菌です。",
+      "say": "一般細菌には数の基準があり、大腸菌は不検出が基準です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "一般細菌は検出されないこと。",
       "error_span": "一般細菌は検出されないこと。",
       "reason_mode": "detailed",
@@ -173,26 +173,26 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "外観は、ほとんど無色透明であること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "異常な臭味がないこと。ただし、消毒による臭味を除く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "異常な酸性またはアルカリ性を呈しないこと。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -206,6 +206,24 @@
       "literal": "pH",
       "meaning": "略号",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "水道水の微生物の基準",
+      "rows": [
+        [
+          "一般細菌",
+          "一定量当たりの集落数に上限"
+        ],
+        [
+          "大腸菌",
+          "検出されないこと"
+        ]
+      ],
+      "caption": "対象によって基準が異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

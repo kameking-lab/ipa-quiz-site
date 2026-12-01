@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。含有する大量のワックスにより腹痛、下痢症が起こる。",
+      "say": "正解は2番。大量のワックスで腹痛や下痢が起きるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "大量のワックスエステルで下痢などが起こる例はバラムツなどで、フグ毒の説明ではありません。",
+      "say": "2番は、フグが含む大量のワックスが腹痛や下痢を起こすとしています。この説明はバラムツなどに当てはまり、フグ毒はテトロドトキシンが代表です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。フグ毒の代表は神経に作用するテトロドトキシンです。",
+      "say": "1番。テトロドトキシンが毒成分という記述です。フグ毒を代表する成分です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。普通の煮沸などの調理ではフグ毒を無毒化できない。",
+      "say": "3番。煮沸しても無毒にならないという記述です。普通の加熱調理でフグ毒は取り除けません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。種類によって差があるが、肝臓や卵巣は有毒な部位として知られる。",
+      "say": "4番。肝臓や卵巣を有毒な部位として挙げています。部位ごとの毒の有無は種類によっても異なります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大量のワックスエステルで下痢などが起こる例はバラムツなどで、フグ毒の説明ではありません。",
+      "say": "フグ毒は、家庭での加熱などで無毒にはできません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "毒成分はテトロドトキシンである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "含有する大量のワックスにより腹痛、下痢症が起こる。",
       "error_span": "含有する大量のワックスにより腹痛、下痢症が起こる。",
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "熱に強く、煮沸しても無毒にならない。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "有毒部位には、肝臓や卵巣などがある。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

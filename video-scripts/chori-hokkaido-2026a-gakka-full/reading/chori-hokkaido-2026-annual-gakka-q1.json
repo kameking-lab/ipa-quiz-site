@@ -132,7 +132,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。略称は、アイエルオー。日本語名は、国際環境計画。",
+      "say": "正解は4番。アイエルオーと国際環境計画の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アイエルオーは国際労働機関である。国連環境計画の略称はユー、エヌ、イー、ピーです。",
+      "say": "4番は、アイエルオーを国際環境計画としています。アイエルオーは、各国の労働条件などを扱う国際労働機関です。環境を扱う国連環境計画は、ユーエヌイーピーです。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ダブリューエイチオーは各国の保健協力を進める世界保健機関です。",
+      "say": "1番。ダブリューエイチオーは、保健分野の国際協力を進める世界保健機関です。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ユニセフは子どもの保健や栄養、教育などを支援する国連児童基金です。",
+      "say": "2番。ユニセフは、子どもの健康や教育などを支援する国連児童基金です。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エフエーオーは食料や農業の分野を扱う国連食糧農業機関です。",
+      "say": "3番。エフエーオーは、食料や農業の問題に取り組む国連食糧農業機関です。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アイエルオーは国際労働機関です。",
+      "say": "アイエルオーの担当は労働です。",
       "transform_codes": [
         "format",
         "label"
@@ -198,31 +198,31 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "WHO ― 世界保健機関",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "UNICEF ― 国連児童基金",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "FAO ― 国連食糧農業機関",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ILO ― 国際環境計画",
       "error_span": "ILO ― 国際環境計画",
       "reason_mode": "detailed",
@@ -259,6 +259,32 @@
       "literal": "UNEP",
       "meaning": "英字・略号",
       "reading": "ユー、エヌ、イー、ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "国際機関と活動分野",
+      "rows": [
+        [
+          "WHO",
+          "世界保健機関、保健"
+        ],
+        [
+          "UNICEF",
+          "国連児童基金、子ども"
+        ],
+        [
+          "FAO",
+          "国連食糧農業機関、食料と農業"
+        ],
+        [
+          "ILO",
+          "国際労働機関、労働"
+        ]
+      ],
+      "caption": "略称と主な活動を対応",
+      "after_segment": "reason-main"
     }
   ]
 }

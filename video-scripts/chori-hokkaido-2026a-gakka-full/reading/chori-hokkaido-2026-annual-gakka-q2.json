@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本の100歳以上高齢者は約10万人で、約9割が女性である。",
+      "say": "正解は4番。百歳以上が約10万人で約9割が女性という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "厚生労働省の公表値では、当時の100歳以上の人数は10万人に近く、約9割が女性だった。",
+      "say": "4番は、日本の100歳以上の人が約10万人で、その約9割が女性という記述です。厚生労働省が公表した試験時点の人数は、おおむねその通りでした。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。一定時点の人口の特性を捉える説明は合うが、出生、死亡などの時間的な変化は人口動態統計が扱う。",
+      "say": "1番。ある時点の人口の特徴から時間の変化を示すという記述です。ある時点の姿を見るのが静態で、出生や死亡などによる変化を見るのが動態です。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。国勢調査は原則5年ごとに行われる。",
+      "say": "2番。国勢調査を3年ごとに行うとしています。原則は5年ごとです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。日本では65歳以上の人口が、15歳未満の人口を上回っている。",
+      "say": "3番。高齢人口が年少人口より少ないとしています。日本では65歳以上の人が、15歳未満の人より多くなっています。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚生労働省の公表値では、当時の100歳以上の人数は10万人に近く、約9割が女性だった。",
+      "say": "人口静態統計は、ある時点の人口の姿を切り取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "3年ごとに国勢調査を行って集計する。",
       "error_span": "3年ごとに国勢調査を行って集計する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -191,6 +191,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "人口を調べる2つの見方",
+      "rows": [
+        [
+          "静態統計",
+          "ある時点の年齢構成など"
+        ],
+        [
+          "動態統計",
+          "出生や死亡などによる変化"
+        ],
+        [
+          "国勢調査",
+          "原則5年ごと"
+        ]
+      ],
+      "caption": "人数の状態と動きを区別",
+      "after_segment": "reason-main"
     }
   ]
 }

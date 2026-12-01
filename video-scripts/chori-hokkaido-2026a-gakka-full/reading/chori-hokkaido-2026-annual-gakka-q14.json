@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。えん麦は、オートミールの原料となる。",
+      "say": "正解は4番。えん麦がオートミールの原料という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "オートミールは、えん麦を蒸したり押しつぶしたりして加工した食品です。",
+      "say": "4番は、えん麦をオートミールの原料としています。えん麦を蒸して平たく押すなど、食べやすい形に加工した食品がオートミールです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。餅粉の原料はもち米であり、うるち米から作る粉の代表例は上新粉です。",
+      "say": "1番。餅粉の原料をうるち米としています。餅粉はもち米が原料で、うるち米を使う代表的な粉には上新粉があります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。うどんは一般に中力粉に食塩水などを加えて作る。かん水は中華麺で使われる。",
+      "say": "2番。うどんに準強力粉とかん水を使うとしています。うどんには一般に中力粉と食塩水を使い、かん水は中華麺に使います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。たんぱく質の割合は一般に強力粉が多く、薄力粉で少ない。",
+      "say": "3番。薄力粉のたんぱく質が最も多いとしています。割合は一般に強力粉が多く、薄力粉が少なくなります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "かん水は中華麺で使われる。",
+      "say": "えん麦とオートミール、もち米と餅粉を結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,6 +190,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "穀類の加工品と原料",
+      "rows": [
+        [
+          "オートミール",
+          "えん麦"
+        ],
+        [
+          "餅粉",
+          "もち米"
+        ],
+        [
+          "上新粉",
+          "うるち米"
+        ],
+        [
+          "うどん",
+          "一般に中力粉と食塩水"
+        ]
+      ],
+      "caption": "原料の穀類に注目",
+      "after_segment": "reason-main"
     }
   ]
 }

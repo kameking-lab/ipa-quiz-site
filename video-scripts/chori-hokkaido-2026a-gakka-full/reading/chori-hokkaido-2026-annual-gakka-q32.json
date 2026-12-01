@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。有毒植物は、チョウセンアサガオ。有毒成分は、リナマリン。まちがえる食用植物は、じゃがいも。",
+      "say": "正解は4番。チョウセンアサガオとリナマリンの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "チョウセンアサガオはアトロピンなどを含む。リナマリンはキャッサバなどに含まれる。",
+      "say": "4番は、チョウセンアサガオの成分をリナマリンとしています。チョウセンアサガオの主な有毒成分にはアトロピンなどがあります。見た目が似た植物の区別がつかないときは、食用にしないことが大切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ニリンソウなどに見た目が似たトリカブトを誤食すると、アコニチン類による中毒を起こし得る。",
+      "say": "1番。トリカブト、アコニチン、ニリンソウの組合せです。ニリンソウと間違えてトリカブトを食べると、アコニチン類で中毒を起こします。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イヌサフランをギョウジャニンニクと見誤ると、コルヒチンによる中毒を起こす危険があります。",
+      "say": "2番。イヌサフラン、コルヒチン、ギョウジャニンニクの組合せです。葉などを見誤って食べると、コルヒチンによる中毒が起きます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。スイセンの葉はニラに似ており、誤食するとリコリンなどのアルカロイドによる中毒が起こり得る。",
+      "say": "3番。スイセン、アルカロイド、ニラの組合せです。葉が似ているため、ニラと間違えて食べるとリコリンなどで中毒が起きます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "チョウセンアサガオはアトロピンなどを含みます。",
+      "say": "植物を見誤ると、身近な野菜に似ていても中毒を起こします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "トリカブト － アコニチン － ニリンソウ",
       "error_span": null,
       "reason_mode": "detailed",
@@ -171,7 +171,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "イヌサフラン － コルヒチン － ギョウジャニンニク",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,7 +179,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "スイセン － アルカロイド － ニラ",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,11 +187,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "チョウセンアサガオ － リナマリン － じゃがいも",
       "error_span": "チョウセンアサガオ － リナマリン － じゃがいも",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "食べ間違いに注意する植物",
+      "rows": [
+        [
+          "トリカブト",
+          "ニリンソウに似ることがある"
+        ],
+        [
+          "イヌサフラン",
+          "ギョウジャニンニクと誤認される"
+        ],
+        [
+          "スイセン",
+          "ニラに似ることがある"
+        ],
+        [
+          "チョウセンアサガオ",
+          "有毒成分はアトロピンなど"
+        ]
+      ],
+      "caption": "見分けがつかない植物は食べない",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ノロウイルスの消毒には、消毒用アルコールのみが有効である。",
+      "say": "正解は1番。消毒用アルコールだけがノロウイルスに有効という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一般的なアルコールだけでは十分に不活化しにくい。器具などには適切な塩素系消毒や加熱を用います。",
+      "say": "1番は、ノロウイルスに消毒用アルコールだけが有効としています。一般的な消毒用アルコールだけでは十分に働かないため、器具などは汚れを除き、対象に合う塩素系消毒や加熱を使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。滅菌では芽胞なども含め、すべての微生物を死滅させるか除去する。",
+      "say": "2番。全ての微生物を除くのが滅菌という記述です。芽胞なども含め、死滅させるか取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。用途表示に従えば、中性洗剤を食品や調理器具の洗浄に使える。",
+      "say": "3番。中性洗剤を食品や器具の洗浄に使えるという記述です。用途の表示を確認して使います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。爪を短くすると汚れを落としやすくなり、手洗いによる汚染防止につながる。",
+      "say": "4番。爪を短くして手を洗うという記述です。爪の周りの汚れを落とし、食品への汚染を防ぐ助けになります。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般的なアルコールだけでは十分に不活化しにくい。",
+      "say": "手はよく洗い、調理器具は汚れを落としてから適切に消毒します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ノロウイルスの消毒には、消毒用アルコールのみが有効である。",
       "error_span": "ノロウイルスの消毒には、消毒用アルコールのみが有効である。",
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "滅菌は、すべての微生物を殺滅または除去することである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "中性洗剤は、食品や器具の洗浄に使用できる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "調理にあたっては、手指の爪を短く切り、適切な手洗いを実施することが大切である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
-  ]
+  ],
+  "visuals": []
 }

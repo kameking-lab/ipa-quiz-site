@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄アは、吸水。空欄イは、ペクチン。",
+      "say": "正解は4番。吸水とペクチンの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "生野菜が冷水で歯切れよくなるのは、水を吸って張りが戻るからです。加熱で野菜が軟らかくなるのは、細胞壁や細胞同士の間にあるペクチンが溶け出すためです。設問には細胞膜とありますが、ペクチンは細胞壁などに含まれます。",
+      "say": "4番は、生野菜が水を吸い、煮るとペクチンが溶けるという組合せです。吸水で組織に張りが出ます。煮ると、細胞をつなぐペクチンが溶け、組織がやわらかくなります。設問にある細胞膜という表現に対し、ペクチンがあるのは主に細胞壁や細胞同士の間です。1番。脱水とクロロフィルの組合せです。冷水で水が抜けるのではなく、水を吸います。クロロフィルは緑色の色素です。2番。脱水とペクチンの組合せです。ペクチンは合っていますが、冷水につけると吸水します。3番。吸水とクロロフィルの組合せです。吸水は合っていますが、煮てやわらかくなる変化に関わるのはペクチンです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "冷水での吸水と、加熱によるペクチンの変化は、どちらも野菜の食感を変えます。",
+      "say": "生野菜の張りは吸水、煮野菜のやわらかさはペクチンの変化が手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "verdict": "incorrect",
       "judgement_span": "脱水 － クロロフィル",
       "error_span": "脱水 － クロロフィル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -147,7 +147,7 @@
       "verdict": "incorrect",
       "judgement_span": "脱水 － ペクチン",
       "error_span": "脱水 － ペクチン",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -155,7 +155,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸水 － クロロフィル",
       "error_span": "吸水 － クロロフィル",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -182,6 +182,28 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "水と加熱で変わる野菜",
+      "rows": [
+        [
+          "冷水につける",
+          "吸水して張りが出る"
+        ],
+        [
+          "煮る",
+          "ペクチンが溶け組織が軟化"
+        ],
+        [
+          "ペクチンの位置",
+          "細胞壁や細胞同士の間"
+        ]
+      ],
+      "caption": "クロロフィルは緑色の色素",
+      "after_segment": "reason-main"
     }
   ]
 }

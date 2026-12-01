@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。微生物は、細菌。主な加工食品は、納豆。",
+      "say": "正解は2番。細菌と納豆の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "納豆は、細菌の一種である納豆菌によって大豆を発酵させて作る。",
+      "say": "2番は、納豆を細菌と組み合わせています。納豆菌は細菌の仲間で、煮た大豆を発酵させ、納豆の粘りや風味を生み出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。酢の製造で酸味の主成分となる酢酸を作るのは酢酸菌です。",
+      "say": "1番。酢を酵母と組み合わせています。酢の酸味のもとである酢酸を作るのは、主に酢酸菌です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。漬け物の代表的な発酵には、乳酸菌による乳酸発酵が関わる。",
+      "say": "3番。漬け物をカビと酵母に結び付けています。発酵する漬け物では、乳酸菌が代表的です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。清酒はこうじかびの酵素で米を糖化し、酵母でアルコール発酵させる。",
+      "say": "4番。清酒を細菌と酵母に結び付けています。米のでん粉を糖に変えるのにはこうじカビが、糖からアルコールを作るのには酵母が働きます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "納豆は、細菌の一種である納豆菌によって大豆を発酵させて作る。",
+      "say": "発酵食品ごとに、主に働く微生物を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,6 +192,32 @@
       "error_span": "細菌と酵母 － 清酒",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "発酵食品と主に働く微生物",
+      "rows": [
+        [
+          "酢",
+          "酢酸菌"
+        ],
+        [
+          "納豆",
+          "納豆菌"
+        ],
+        [
+          "発酵する漬け物",
+          "乳酸菌など"
+        ],
+        [
+          "清酒",
+          "こうじカビと酵母"
+        ]
+      ],
+      "caption": "微生物が果たす役割を区別",
+      "after_segment": "reason-main"
     }
   ]
 }
