@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アキシャル形プランジャモータは、プランジャが回転軸に対して直角方向に配列されている。",
+      "say": "正解は5番。アキシャル形でプランジャが軸に直角に並ぶ、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "アキシャル形のプランジャは軸方向に配列する。軸に直角な放射状の配列はラジアル形である。",
+      "say": "5番は、アキシャル形のプランジャを回転軸に直角に並べるとしています。プランジャは油圧で押されて動く部品です。アキシャルは軸に沿うという意味です。軸に直角に放射状に並べるのはラジアル形です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "軸方向と直角方向を取り違えています。",
+      "say": "アキシャルは軸に沿う方向、ラジアルは軸から外へ広がる方向です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "アキシャル形プランジャモータは、プランジャが回転軸に対して直角方向に配列されている。",
-      "error_span": "アキシャル形プランジャモータは、プランジャが回転軸に対して直角方向に配列されている。",
+      "judgement_span": "回転軸に対して直角方向に配列",
+      "error_span": "回転軸に対して直角方向に配列",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -216,6 +216,24 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "プランジャの並び方",
+      "rows": [
+        [
+          "アキシャル形",
+          "回転軸に沿う"
+        ],
+        [
+          "ラジアル形",
+          "回転軸に直角に放射状"
+        ]
+      ],
+      "caption": "名前は回転軸との位置関係"
     }
   ]
 }

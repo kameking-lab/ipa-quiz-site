@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。片振り荷重と衝撃荷重は、動荷重である。",
+      "say": "正解は1番。片振り荷重と衝撃荷重は、どちらも動荷重です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "時間とともに変化する荷重は動荷重である。片振り荷重も衝撃荷重もこの区分に入る。荷重の大きさが時間とともに変わるかが分類の基準です。",
+      "say": "1番は片振り荷重と衝撃荷重を動荷重に分類しています。動荷重は時間とともに変わる力です。片振り荷重では、向きが同じでも大きさが繰り返し変わります。衝撃荷重は短い時間に大きく変わります。5番の両振りでは、力の向きも行き来します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "片振りと衝撃を、一定の大きさのまま作用する静荷重と区別します。",
+      "say": "力の大きさや向きが時間とともに変わる場合は、動荷重として考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "片振り荷重と衝撃荷重は、動荷重である。",
+      "judgement_span": "片振り荷重と衝撃荷重は、動荷重",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -185,9 +185,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "両振り荷重は、向きは同じであるが、大きさが時間とともに変わる荷重である。",
-      "error_span": "両振り荷重は、向きは同じであるが、大きさが時間とともに変わる荷重である。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "両振り荷重は、向きは同じ",
+      "error_span": "両振り荷重は、向きは同じ",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
   ],
@@ -216,6 +216,28 @@
       "literal": "5",
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "時間で変わる荷重",
+      "rows": [
+        [
+          "片振り",
+          "向きは同じで大きさが変わる"
+        ],
+        [
+          "両振り",
+          "向きも交互に変わる"
+        ],
+        [
+          "衝撃",
+          "短時間に力が大きく変わる"
+        ]
+      ],
+      "caption": "どれも動荷重"
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。感電による危険を電流と時間の積によって評価する基準によれば、一般に、50アンペアの電流が人体を流れた場合、安全率を考慮して1秒以内の通電時間が安全限界とされている。",
+      "say": "正解は3番。人体に50アンペアが流れても1秒以内なら安全限界とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "人体への危険は微小な電流でも生じる。",
+      "say": "3番は、人体に50アンペアが1秒以内流れる場合を安全限界としています。アンペアは電流の大きさを表します。感電では、50アンペアよりはるかに小さな電流でも命に関わります。1番が述べるように、流れる時間や電流の種類などによって被害の大きさも変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "50アンペアを1秒間流してよいという安全限界は成立しない。",
+      "say": "感電の危険は電流の大きさだけで決まらず、短時間でも安全とは限りません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,9 +153,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "感電による人体への影響の程度は、電流の大きさ、通電時間、電流の種類、体質などの条件により異なる。",
+      "judgement_span": "電流の大きさ、通電時間、電流の種類、体質などの条件により異なる",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -169,8 +169,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "感電による危険を電流と時間の積によって評価する基準によれば、一般に、50Ａの電流が人体を流れた場合、安全率を考慮して１秒以内の通電時間が安全限界とされている。",
-      "error_span": "感電による危険を電流と時間の積によって評価する基準によれば、一般に、50Ａの電流が人体を流れた場合、安全率を考慮して１秒以内の通電時間が安全限界とされている。",
+      "judgement_span": "50Ａの電流が人体を流れた場合",
+      "error_span": "50Ａの電流が人体を流れた場合",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -222,5 +222,6 @@
       "meaning": "公式選択肢のラベル",
       "reading": "5番"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。使用再開検査における荷重試験は、定格荷重に相当する荷重の荷をつって、つり上げ、旋回、走行等の作動を定格速度により行うものとする。",
+      "say": "正解は5番。使用再開検査の荷重試験を、定格荷重と同じ荷重で行うという点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "使用再開検査の荷重試験は定格荷重の1点二五倍を基準とする。",
+      "say": "5番は、使用を再開するときの荷重試験を定格荷重で行うとしています。定格荷重は、その作業の条件でつれる荷物の重さです。再開時の荷重試験は、定格荷重の1点25倍の荷をつって動作を調べます。2番の1点27倍は、使用検査の安定度試験で用いる別の倍率です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "定格荷重そのものを用いる性能検査と区別する。",
+      "say": "使用再開検査の荷重試験と、使用検査の安定度試験は、倍率と目的が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,9 +161,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "使用検査における安定度試験は、定格荷重の1.27倍に相当する荷重の荷をつって、安定に関し最も不利な条件で地切りすることにより行うものとする。",
+      "judgement_span": "安定度試験は、定格荷重の1.27倍",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -185,8 +185,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "使用再開検査における荷重試験は、定格荷重に相当する荷重の荷をつって、つり上げ、旋回、走行等の作動を定格速度により行うものとする。",
-      "error_span": "使用再開検査における荷重試験は、定格荷重に相当する荷重の荷をつって、つり上げ、旋回、走行等の作動を定格速度により行うものとする。",
+      "judgement_span": "定格荷重に相当する荷重の荷をつって",
+      "error_span": "定格荷重に相当する荷重の荷をつって",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     }
@@ -232,6 +232,28 @@
     {
       "claim": "使用再開検査の荷重試験は定格荷重の1.25倍を基準とする。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    },
+    {
+      "claim": "試験で問われる移動式クレーンの法令上の規定",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "検査でつる荷重の倍率",
+      "rows": [
+        [
+          "使用再開検査の荷重試験",
+          "定格荷重 × 1.25"
+        ],
+        [
+          "使用検査の安定度試験",
+          "定格荷重 × 1.27"
+        ]
+      ],
+      "caption": "荷重試験と安定度試験を区別"
     }
   ]
 }

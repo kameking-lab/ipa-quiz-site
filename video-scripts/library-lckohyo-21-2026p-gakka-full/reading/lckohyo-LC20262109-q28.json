@@ -126,7 +126,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。1か月以内ごとに1回行う定期自主検査においては、ブレーキの異常の有無について検査を行わなければならない。",
+      "say": "正解は5番。1か月以内ごとの自主検査で、ブレーキに異常がないかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "月次の自主検査ではブレーキ等の異常を調べる。",
+      "say": "5番は、1か月以内ごとの点検でブレーキを調べるという記述です。ブレーキは運転中の動きや荷を止めるための装置です。異常があると停止を確保できません。4番が述べる次回までの先送りは誤りで、異常があればすぐに補修します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "年次検査及び作業開始前点検とは項目と周期を区別する。",
+      "say": "定期自主検査でブレーキなどの異常を見つけたら、次の検査を待たず補修します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,15 +177,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "１か月以内ごとに１回行う定期自主検査を行った場合において、異常を認めたときは、次回の定期自主検査までに補修しなければならない。",
-      "error_span": "１か月以内ごとに１回行う定期自主検査を行った場合において、異常を認めたときは、次回の定期自主検査までに補修しなければならない。",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "次回の定期自主検査までに補修",
+      "error_span": "次回の定期自主検査までに補修",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "１か月以内ごとに１回行う定期自主検査においては、ブレーキの異常の有無について検査を行わなければならない。",
+      "judgement_span": "ブレーキの異常の有無について検査",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -222,6 +222,11 @@
     {
       "claim": "月次の自主検査ではブレーキ等の異常を調べる。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    },
+    {
+      "claim": "試験で問われる移動式クレーンの法令上の規定",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000034"
     }
-  ]
+  ],
+  "visuals": []
 }
