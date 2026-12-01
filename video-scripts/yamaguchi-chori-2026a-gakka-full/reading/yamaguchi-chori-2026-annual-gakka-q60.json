@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番「郷土料理は、きりたんぽ。都道府県は、長野県」という選択肢です。",
+      "say": "正解は4番。きりたんぽは、長野県ではなく秋田県の郷土料理です。",
       "transform_codes": [
         "format",
         "label"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、きりたんぽは長野県ではなく秋田県の郷土料理です。",
+      "say": "4番は、きりたんぽを長野県と組み合わせました。つぶしたご飯を棒につけて焼く料理で、秋田県の郷土料理です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ふな寿司は滋賀県の郷土料理です。",
+      "say": "1番は、ふな寿司と滋賀県でした。琵琶湖に関わりの深い魚の発酵食品です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、うずみは広島県福山地方などの料理です。",
+      "say": "2番は、うずみと広島県でした。福山市などに伝わり、ご飯の下に具を入れる料理です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、からしれんこんは熊本県の料理です。",
+      "say": "3番は、からしれんこんと熊本県でした。れんこんの穴にからしを使ったみそを詰める料理です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ふな寿司、うずみ、からしれんこん、きりたんぽを、それぞれの土地と結び付けましょう。",
+      "say": "郷土料理は、名前だけでなく、土地の食材や料理の特徴も合わせて覚えます。",
       "transform_codes": []
     }
   ],
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "きりたんぽ － 長野県",
       "error_span": "きりたんぽ － 長野県",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
@@ -190,6 +190,36 @@
       "literal": "－",
       "meaning": "表の隣り合う項目の対応",
       "reading": "列の名前を添えて区切る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "郷土料理と地域",
+      "rows": [
+        [
+          "ふな寿司",
+          "滋賀県"
+        ],
+        [
+          "うずみ",
+          "広島県の福山地方など"
+        ],
+        [
+          "からしれんこん",
+          "熊本県"
+        ],
+        [
+          "きりたんぽ",
+          "秋田県"
+        ]
+      ]
     }
   ]
 }

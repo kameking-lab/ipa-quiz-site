@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、菓子、嗜好飲料です。",
+      "say": "正解は1番。菓子と嗜好飲料は、食事バランスガイドの5区分の外です。",
       "transform_codes": [
         "format",
         "label"
@@ -114,7 +114,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、菓子、嗜好飲料は5区分の外で適度に楽しむものとされる。",
+      "say": "1番は、菓子と嗜好飲料でした。嗜好飲料は、好みで楽しむ飲み物です。五つの料理区分には入らず、適度に楽しむものとして示されます。",
       "transform_codes": [
         "format"
       ],
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、主食は5区分の一つです。",
+      "say": "2番は主食です。ごはんやパンなど、主に活動のエネルギーをとる料理が入ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、副菜は5区分の一つです。",
+      "say": "3番は副菜です。野菜やきのこなどを使った料理が当たり、五区分に含まれます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、果物は5区分の一つです。",
+      "say": "4番は果物でした。りんごなどを食べる量も、食事バランスガイドで独立した区分です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "菓子や嗜好飲料は、食事バランスガイドの五つの料理区分と別に扱われます。",
+      "say": "食事バランスガイドはふだんの料理の組み合わせを示し、菓子や嗜好飲料は適度に楽しむものとします。",
       "transform_codes": []
     }
   ],
@@ -184,6 +184,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "食事バランスガイドの区分",
+      "rows": [
+        [
+          "5区分",
+          "主食・副菜・主菜・牛乳と乳製品・果物"
+        ],
+        [
+          "区分の外",
+          "菓子・嗜好飲料は適度に楽しむ"
+        ]
+      ]
     }
   ]
 }

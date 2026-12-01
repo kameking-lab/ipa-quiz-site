@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番「空欄エーは、精神的。空欄ビーは、社会的」という選択肢です。",
+      "say": "正解は1番。精神的、社会的です。",
       "transform_codes": [
         "format",
         "label"
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、精神的、社会的の両側面を含む健康の定義です。",
+      "say": "1番は、体に加えて心と社会での生活に目を向けた組み合わせです。病気がないことだけで健康を決めず、三つの面が満たされているかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、文化的という語はこの定義の該当箇所にはない。",
+      "say": "2番は、文化的に満たされることを挙げます。文化は生活に関わりますが、憲章の定義の言葉は社会的です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、経済的ではなく精神的です。",
+      "say": "3番は、経済的に満たされることを挙げます。お金に余裕があるかを示す語ではなく、心の状態を指す精神的が入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康の定義では、肉体的な側面だけでなく、精神的、社会的な側面も扱います。",
+      "say": "世界保健機関は、健康を体だけでなく、心と社会での生活も満たされている状態と捉えます。",
       "transform_codes": []
     }
   ],
@@ -153,7 +153,7 @@
       "verdict": "correct",
       "judgement_span": "精神的 － 社会的",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -206,6 +206,31 @@
       "literal": "－",
       "meaning": "表の隣り合う項目の対応",
       "reading": "列の名前を添えて区切る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "WHO憲章で見る健康の3つの面",
+      "rows": [
+        [
+          "肉体的",
+          "体の状態"
+        ],
+        [
+          "精神的",
+          "心の状態"
+        ],
+        [
+          "社会的",
+          "社会での生活の状態"
+        ]
+      ]
     }
   ]
 }

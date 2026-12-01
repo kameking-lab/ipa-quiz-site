@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番「味の種類は、酸味。呈味物質は、グルタミン酸ナトリウム」という選択肢です。",
+      "say": "正解は2番。グルタミン酸ナトリウムは、酸味ではなくうま味の成分です。",
       "transform_codes": [
         "format",
         "label"
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、グルタミン酸ナトリウムは酸味ではなくうま味を呈する。",
+      "say": "2番は、グルタミン酸ナトリウムを酸味に結びつけました。これは昆布のうま味に関わるグルタミン酸の仲間で、うま味を感じさせます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、グリチルリチンは甘味を呈する。",
+      "say": "1番は、グリチルリチンが甘いという組み合わせです。甘草という植物などに含まれる甘味成分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ククルビタシン類は苦味成分です。",
+      "say": "3番は、ククルビタシン類と苦味です。ウリ科の植物などが持つ、苦味を感じさせる成分です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イノシン酸はかつお節などのうま味成分です。",
+      "say": "4番は、イノシン酸とうま味です。かつお節などの、だしのうま味に関わります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呈味物質は名称と味の種類を対応させましょう。",
+      "say": "味を生む物質は、その物質が口の中で感じさせる味と結びつけます。",
       "transform_codes": []
     }
   ],
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "酸味 － グルタミン酸ナトリウム",
       "error_span": "酸味 － グルタミン酸ナトリウム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -190,6 +190,32 @@
       "literal": "－",
       "meaning": "表の隣り合う項目の対応",
       "reading": "列の名前を添えて区切る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "味と代表的な成分",
+      "rows": [
+        [
+          "甘味",
+          "グリチルリチン"
+        ],
+        [
+          "苦味",
+          "ククルビタシン類"
+        ],
+        [
+          "うま味",
+          "グルタミン酸ナトリウム、イノシン酸"
+        ]
+      ]
     }
   ]
 }

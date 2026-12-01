@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番「栄養素の吸収のほとんどは、胃で行われる」という選択肢です。",
+      "say": "正解は3番。栄養素の多くを胃で吸収するという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、栄養素吸収の主な部位は胃ではなく小腸です。",
+      "say": "3番は、栄養素の吸収はほとんど胃で行うという内容です。胃では主に食べ物を混ぜて消化し、分解された栄養素の多くは小腸で吸収します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、吸収可能な状態へ食物を分解することが消化です。",
+      "say": "1番は、食物を吸収できるまで分解するのが消化という説明です。大きな成分は、小さな分子に分かれると取り込みやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、消化酵素は加水分解を触媒する。",
+      "say": "2番は、消化酵素で加水分解する化学的消化です。加水分解とは、水を使って大きな成分を小さく分ける反応です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、中鎖脂肪酸は主に門脈経由で運ばれる。",
+      "say": "4番は、中鎖脂肪酸が門脈へ入るという説明でした。門脈は腸から肝臓へ向かう血管で、中鎖脂肪酸は主にこの道を通ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消化は吸収可能な形への分解、吸収の主な場所は小腸です。",
+      "say": "消化で食物を小さく分解し、栄養素の大部分は小腸の壁から取り込みます。",
       "transform_codes": []
     }
   ],
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "栄養素の吸収のほとんどは、胃で行われる。",
       "error_span": "栄養素の吸収のほとんどは、胃で行われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -185,6 +185,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "消化して吸収する順番",
+      "rows": [
+        [
+          "消化",
+          "食物を小さく分解"
+        ],
+        [
+          "吸収",
+          "栄養の大部分は小腸から取り込む"
+        ],
+        [
+          "運搬",
+          "中鎖脂肪酸は主に門脈で肝臓へ"
+        ]
+      ]
     }
   ]
 }
