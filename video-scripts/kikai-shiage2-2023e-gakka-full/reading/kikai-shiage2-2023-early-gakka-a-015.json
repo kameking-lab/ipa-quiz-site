@@ -1,0 +1,154 @@
+{
+  "question_id": "kikai-shiage2-2023-early-gakka-a-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ロックウェル硬さ試験機のCスケールの圧子には、鋼球を使用する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 15"
+  },
+  "ask": {
+    "text": "シーの尺度では圧子に鋼球を使う。正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ロックウェル硬さの尺度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ロックウェル硬さ試験機のシースケールの圧子には、鋼球を使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シーの尺度では圧子に鋼球を使う。正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q15.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "シーの尺度では圧子に鋼球を使うという記述でした。圧子は材料に押し込む部分です。ロックウェル硬さのシーでは、円すい形のダイヤモンドを使います。球形の圧子を使う尺度とは区別します。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q15.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ロックウェル硬さでは、尺度ごとに使用する圧子が決まります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q15.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "規格・形式・変数・図の識別記号",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.reason1",
+        "q15.summary1"
+      ],
+      "kind": "compare",
+      "title": "ロックウェル硬さの尺度",
+      "rows": [
+        [
+          "Cスケール",
+          "円すい形のダイヤモンド"
+        ],
+        [
+          "球形の圧子",
+          "別のスケールで使う"
+        ]
+      ],
+      "progressive": false,
+      "caption": "球形の圧子を確認"
+    }
+  ]
+}

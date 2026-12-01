@@ -1,0 +1,180 @@
+{
+  "question_id": "kikai-shiage1-2023-early-gakka-a-019",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "周波数50 Hzで回転速度が1500 min⁻¹(rpm)の4極誘導電動機は、周波数60 Hzで使用すると、回転速度は1250 min⁻¹(rpm)になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 19"
+  },
+  "ask": {
+    "text": "60 Hzにすると毎分1,250回転になる。正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。周波数と誘導電動機。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数50ヘルツで回転速度が毎分1500回転の4極誘導電動機は、周波数60ヘルツで使用すると、回転速度は毎分1250回転になる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q19.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "60ヘルツにすると毎分1,250回転になる。正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "4極の電動機を50ヘルツから60ヘルツにすると毎分1250回転になるという記述でした。条件は4極で、50ヘルツのとき毎分1500回転です。同じ極数なら、基準になる同期速度は周波数に比例します。1500に60を掛けて50で割ると毎分1800回転です。実機の回転は負荷などで同期速度を下回ります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q19.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "極数が同じなら、周波数が高いほど同期速度は速くなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q19.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1500 min⁻¹(rpm)",
+      "meaning": "毎分の回転数",
+      "reading": "毎分1500回転"
+    },
+    {
+      "literal": "1250 min⁻¹(rpm)",
+      "meaning": "毎分の回転数",
+      "reading": "毎分1250回転"
+    },
+    {
+      "literal": "50 Hz",
+      "meaning": "値と単位",
+      "reading": "50ヘルツ"
+    },
+    {
+      "literal": "60 Hz",
+      "meaning": "値と単位",
+      "reading": "60ヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.reason1",
+        "q19.summary1"
+      ],
+      "kind": "calc",
+      "title": "周波数と誘導電動機",
+      "rows": [
+        [
+          "極数",
+          "4極"
+        ],
+        [
+          "周波数の比",
+          "60 ÷ 50 ＝ 1.2"
+        ],
+        [
+          "同期速度",
+          "1,500 × 1.2 ＝ 1,800 rpm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同期速度を確認",
+      "pinned_numbers": [
+        "50 Hzで1,500 rpm",
+        "60 Hz",
+        "4極"
+      ]
+    }
+  ]
+}

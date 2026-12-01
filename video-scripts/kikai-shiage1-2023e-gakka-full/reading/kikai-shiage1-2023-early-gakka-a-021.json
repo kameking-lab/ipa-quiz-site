@@ -1,0 +1,162 @@
+{
+  "question_id": "kikai-shiage1-2023-early-gakka-a-021",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "機械組立てに用いる軸の偏心において、ダイヤルゲージの振れが0.08 mmであった場合、偏心は0.16 mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_official_label": "A群 21"
+  },
+  "ask": {
+    "text": "全振れ0.08ミリメートルなら偏心は0.16ミリメートルである。正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。軸の偏心と振れ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "機械組立てに用いる軸の偏心において、ダイヤルゲージの振れが0.08ミリメートルであった場合、偏心は0.16ミリメートルである。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q21.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全振れ0.08ミリメートルなら偏心は0.16ミリメートルである。正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "全振れ0.08ミリメートルなら偏心は0.16ミリメートルであるという記述でした。条件は、指針が示す最大と最小の差が0.08ミリメートルです。偏心は回転中心と軸の中心とのずれです。回すと左右にずれの分だけ動くため、全振れを2で割ります。結果は0.04ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q21.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "軸の偏心は、偏心による全振れの半分です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.reason1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0.08 mm",
+      "meaning": "値と単位",
+      "reading": "0.08ミリメートル"
+    },
+    {
+      "literal": "0.16 mm",
+      "meaning": "値と単位",
+      "reading": "0.16ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.reason1",
+        "q21.summary1"
+      ],
+      "kind": "calc",
+      "title": "軸の偏心と振れ",
+      "rows": [
+        [
+          "全振れ",
+          "0.08 mm"
+        ],
+        [
+          "偏心量",
+          "0.08 ÷ 2 ＝ 0.04 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "偏心量を確認",
+      "pinned_numbers": [
+        "0.08 mm（全振れ）"
+      ]
+    }
+  ]
+}

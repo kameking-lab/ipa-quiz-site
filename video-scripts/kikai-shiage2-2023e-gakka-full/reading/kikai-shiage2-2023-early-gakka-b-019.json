@@ -1,0 +1,282 @@
+{
+  "question_id": "kikai-shiage2-2023-early-gakka-b-019",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B31-%E4%BB%95%E4%B8%8A%E3%81%92%EF%BC%88%E6%A9%9F%E6%A2%B0%E7%B5%84%E7%AB%8B%E4%BB%95%E4%B8%8A%E3%81%92%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次の回路図の合成抵抗値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "8Ω"
+      },
+      {
+        "label_official": "ロ",
+        "text": "10Ω"
+      },
+      {
+        "label_official": "ハ",
+        "text": "12Ω"
+      },
+      {
+        "label_official": "ニ",
+        "text": "14Ω"
+      }
+    ],
+    "answer_official_label": "ロ",
+    "question_official_label": "B群 19"
+  },
+  "ask": {
+    "text": "6オームと12オームの並列部分に6オームを直列に加えた回路の合成抵抗値を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q44.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。直列と並列の合成抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.figure_notice1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に説明する回路の合成抵抗値はどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.figure_overview1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左の端子から出た線は2本に分かれます。上の枝に6オーム、下の枝に12オームがあり、合流した後に別の6オームを通って右端子に至ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。8オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q44.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。10オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q44.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。12オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q44.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。14オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q44.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "6オームと12オームの並列部分に6オームを直列に加えた回路の合成抵抗値を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。10オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q44.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は6オームと12オームの並列部分に、もう1つの6オームが直列です。並列の部分を1つの抵抗に置き換えてから、直列分を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「10オーム」という内容でした。並列部分の抵抗の逆数は、6分の1と12分の1の和で4分の1です。逆数を戻すと4オームです。直列の6オームを足して10オームです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q44.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「12オーム」という内容でした。12オームは並列の枝の1つの抵抗値です。並列の2本は、それぞれの逆数を足して合成します。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q44.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並列部分は4オームなので、直列の6オームを足して10オームです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "8Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q44.reason2"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "10Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "12Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "14Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q44.reason2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "8Ω",
+      "meaning": "値と単位",
+      "reading": "8オーム"
+    },
+    {
+      "literal": "10Ω",
+      "meaning": "値と単位",
+      "reading": "10オーム"
+    },
+    {
+      "literal": "12Ω",
+      "meaning": "値と単位",
+      "reading": "12オーム"
+    },
+    {
+      "literal": "14Ω",
+      "meaning": "値と単位",
+      "reading": "14オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/images/questions/kikai-shiage2/kikai-shiage2-2023-early-044.png"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-shiage2/kikai-shiage2-2023-early-044.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q44.reason1",
+        "q44.reason2"
+      ],
+      "kind": "calc",
+      "title": "直列と並列の合成抵抗",
+      "rows": [
+        [
+          "並列の逆数",
+          "1/6＋1/12＝1/4"
+        ],
+        [
+          "並列部分",
+          "4 Ω"
+        ],
+        [
+          "直列分を加算",
+          "4＋6＝10 Ω"
+        ]
+      ],
+      "progressive": true,
+      "caption": "直列分を加算を確認",
+      "pinned_numbers": [
+        "6 Ωと12 Ω（並列）",
+        "6 Ω（直列）"
+      ]
+    }
+  ]
+}
