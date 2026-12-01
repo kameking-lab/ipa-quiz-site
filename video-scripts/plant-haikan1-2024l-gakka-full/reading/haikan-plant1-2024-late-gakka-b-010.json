@@ -1,0 +1,257 @@
+{
+  "question_id": "haikan-plant1-2024-late-gakka-b-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（ ）内に当てはまる数値として、正しいものはどれか。\n消防法関係法令によれば、危険物を取り扱う配管は、その設置される条件及び使用される状況に照らして十分な強度を有するものとし、かつ、当該配管に係る最大常用圧力の（ ）倍以上の圧力で水圧試験（水以外の不燃性の液体又は不燃性の気体を用いて行う試験を含む。）を行ったときに漏えいその他の異常がないものであることと規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.1"
+      },
+      {
+        "label_official": "ロ",
+        "text": "1.25"
+      },
+      {
+        "label_official": "ハ",
+        "text": "1.5"
+      },
+      {
+        "label_official": "ニ",
+        "text": "2.0"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "文中の、 、内に当てはまる数値として、正しいものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。関係法令。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の、 、内に当てはまる数値として、正しいものはどれか。消防法関係法令によれば、危険物を取り扱う配管は、その設置される条件及び使用される状況に照らして十分な強度を有するものとし、かつ、当該配管に係る最大常用圧力の、 、倍以上の圧力で水圧試験、水以外の不燃性の液体又は不燃性の気体を用いて行う試験を含む。を行ったときに漏えいその他の異常がないものであることと規定されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。1.25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の、 、内に当てはまる数値として、正しいものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、ハ。1.5です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q35.09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、1.5という内容でした。公式正答は最大常用圧力の1.5倍です。圧力の基準となる最大常用圧力にも注意します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q35.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1.1という内容でした。本問で問う最大常用圧力に対する試験圧力の倍率には不足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q35.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、1.25という内容でした。本問で問う倍率には不足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q35.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、2.0という内容でした。本問で問う下限の倍率は2.0ではなく1.5です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q35.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公式正答は最大常用圧力の1.5倍です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "1.25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q35.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q35.09",
+        "q35.10",
+        "q35.11",
+        "q35.12"
+      ],
+      "kind": "compare",
+      "title": "関係法令",
+      "rows": [
+        [
+          "ハ",
+          "公式正答は最大常用圧力の1.5倍です"
+        ],
+        [
+          "イ",
+          "本問で問う最大常用圧力に対する試験圧力の倍率には不足します"
+        ],
+        [
+          "ロ",
+          "本問で問う倍率には不足します"
+        ],
+        [
+          "ニ",
+          "本問で問う下限の倍率は2.0ではなく1.5です"
+        ]
+      ],
+      "active": {
+        "q35.09": 0,
+        "q35.10": 1,
+        "q35.11": 2,
+        "q35.12": 3
+      }
+    }
+  ]
+}
