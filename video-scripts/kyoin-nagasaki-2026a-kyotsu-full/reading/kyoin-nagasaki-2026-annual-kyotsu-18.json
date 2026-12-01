@@ -189,7 +189,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。吉田松陰です。",
+      "say": "正解は5番。野山獄で学び合い、松下村塾で教えたのは、吉田松陰です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,17 +200,27 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "野山獄で共同学習を行い、出獄後に松下村塾で教えたのは吉田松陰です。",
+      "say": "5番の吉田松陰は、下田でペリーの船への渡航を試みました。その後の野山獄では、閉じ込められていた人同士で教えたり学んだりしました。出獄後は、長州の松下村塾で人を育てました。問題では渡航の試み、獄中の学び、私塾での教育を同じ人物に結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "5"
     },
     {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番の金子重之輔は渡航を試みた際の同行者です。野山獄で学び合い、出獄して松下村塾で教えたのは吉田松陰です。"
+    },
+    {
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "松下村塾の問題では、問いが求める条件を確かめましょう。",
+      "say": "ペリーの船への渡航の試みから、野山獄、松下村塾へとつながる人物が吉田松陰です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +232,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "木戸孝允",
-      "error_span": "木戸孝允",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,7 +240,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "元田永孚",
-      "error_span": "元田永孚",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -239,14 +249,14 @@
       "verdict": "incorrect",
       "judgement_span": "金子重之輔",
       "error_span": "金子重之輔",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "貝原益軒",
-      "error_span": "貝原益軒",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -262,7 +272,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "高山彦九郎",
-      "error_span": "高山彦九郎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -270,7 +280,7 @@
       "choice_label": "7",
       "verdict": "incorrect",
       "judgement_span": "毛利敬親",
-      "error_span": "毛利敬親",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -278,7 +288,7 @@
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "広瀬淡窓",
-      "error_span": "広瀬淡窓",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -286,9 +296,31 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "田中不二麿",
-      "error_span": "田中不二麿",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "吉田松陰と学びの場",
+      "rows": [
+        [
+          "下田",
+          "ペリーの船への渡航を試みる"
+        ],
+        [
+          "野山獄",
+          "他の人と学び合う"
+        ],
+        [
+          "松下村塾",
+          "出獄後に教える"
+        ]
+      ],
+      "caption": "ペリーの船への渡航の試みから、野山獄、松下村塾へとつながる人物が吉田松陰です。"
     }
   ]
 }

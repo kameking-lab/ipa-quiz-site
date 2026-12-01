@@ -189,7 +189,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[7]",
-      "say": "正解は7番。自発的回復です。",
+      "say": "正解は7番。時間を置くと条件反応が再び現れるのは、自発的回復です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,17 +200,27 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[7]",
-      "say": "消去後の休止を経て条件反応が再び生じることを自発的回復といいます。",
+      "say": "7番の自発的回復とは、弱まった反応が、時間を置いたあとに再び出ることです。例えば、先に音と食べ物を結び付けて、音で唾液が出るようにします。その後、音だけを繰り返すと反応が弱まります。これが消去です。そこで休みを置いて同じ音を聞かせたとき、反応が再び出る現象を自発的回復と言います。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "7"
     },
     {
+      "id": "rev22-reason-6",
+      "role": "reason",
+      "source_ref": "choices[6]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "6",
+      "say": "6番の般化は、もとの合図に似た別の刺激にも反応することです。この問題では時間を置いて同じ合図への反応が戻ります。"
+    },
+    {
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消去後の条件反応の問題では、問いが求める条件を確かめましょう。",
+      "say": "消去の後で時間を置き、以前の合図で反応が戻ることが自発的回復です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +232,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "無条件反応",
-      "error_span": "無条件反応",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,7 +240,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "洞察学習",
-      "error_span": "洞察学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -238,7 +248,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "観察学習",
-      "error_span": "観察学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -246,7 +256,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "古典的条件づけ",
-      "error_span": "古典的条件づけ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -254,7 +264,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "潜在学習",
-      "error_span": "潜在学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -263,8 +273,8 @@
       "verdict": "incorrect",
       "judgement_span": "般化",
       "error_span": "般化",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-6"
     },
     {
       "choice_label": "7",
@@ -278,7 +288,7 @@
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "オペラント行動",
-      "error_span": "オペラント行動",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -286,9 +296,31 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "拮抗条件づけ",
-      "error_span": "拮抗条件づけ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "自発的回復の順序",
+      "rows": [
+        [
+          "条件づけ",
+          "合図だけで反応するようになる"
+        ],
+        [
+          "消去",
+          "合図だけを繰り返し、反応が弱まる"
+        ],
+        [
+          "休止後",
+          "同じ合図で反応が戻る"
+        ]
+      ],
+      "caption": "消去の後で時間を置き、以前の合図で反応が戻ることが自発的回復です。"
     }
   ]
 }

@@ -247,7 +247,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。心身の健康です。",
+      "say": "正解は4番。保持増進を図るのは、心身の健康です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -258,17 +258,27 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第4条は、児童生徒等と職員の心身の健康を保ち、増進することを施設等の整備の目的としている。",
+      "say": "4番の心身の健康とは、心と体の両方の健康です。保持増進とは、健康な状態を保ち、さらに良くすることです。学校の設置者は、子どもだけでなく職員についても、施設や設備、管理の仕組みを整えて健康を支えるよう努めます。環境衛生は教室の空気など環境を整える話で、ここではその先にある人の健康が目的です。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番の環境衛生は空気や明るさなどの生活環境を清潔で健康的に保つことです。条文が保持増進する対象は人の健康です。"
+    },
+    {
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[10]",
-      "say": "10番は、上司が職務の遂行について行う適法な指示を指します。第4条は、児童生徒等と職員の心身の健康を保ち、増進することを施設等の整備の目的としている。",
+      "say": "10番の上司の職務上の命令は職員が従う指示です。施設などの整備によって保とうとするのは心身の健康です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -278,7 +288,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学校の保健と安全の問題では、問いが求める条件を確かめましょう。",
+      "say": "学校保健安全法第4条では、子どもと職員の心身の健康のため、設備や運営の仕組みを整えるよう求めています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,7 +300,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "創造性",
-      "error_span": "創造性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -298,7 +308,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "能率的な運営",
-      "error_span": "能率的な運営",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -307,8 +317,8 @@
       "verdict": "incorrect",
       "judgement_span": "環境衛生",
       "error_span": "環境衛生",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-18"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
@@ -322,7 +332,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "知見",
-      "error_span": "知見",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -330,7 +340,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "安全",
-      "error_span": "安全",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -338,7 +348,7 @@
       "choice_label": "7",
       "verdict": "incorrect",
       "judgement_span": "自立心",
-      "error_span": "自立心",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -346,7 +356,7 @@
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "成果",
-      "error_span": "成果",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -354,7 +364,7 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "勤務条件",
-      "error_span": "勤務条件",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -370,7 +380,7 @@
       "choice_label": "11",
       "verdict": "incorrect",
       "judgement_span": "役割",
-      "error_span": "役割",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -378,7 +388,7 @@
       "choice_label": "12",
       "verdict": "incorrect",
       "judgement_span": "豊かな情操",
-      "error_span": "豊かな情操",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     }
@@ -388,6 +398,30 @@
       "literal": "(　)",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-18",
+      "kind": "table",
+      "title": "学校の設置者が整えるもの",
+      "rows": [
+        [
+          "目的",
+          "児童生徒等と職員の心身の健康"
+        ],
+        [
+          "手段",
+          "施設・設備・管理運営体制の整備"
+        ]
+      ],
+      "caption": "学校保健安全法第4条では、子どもと職員の心身の健康のため、設備や運営の仕組みを整えるよう求めています。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "学校保健安全法第4条が示す学校の設置者の責務。",
+      "source": "https://laws.e-gov.go.jp/law/333AC0000000056"
     }
   ]
 }

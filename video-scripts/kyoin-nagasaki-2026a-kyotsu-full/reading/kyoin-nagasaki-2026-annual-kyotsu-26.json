@@ -247,7 +247,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。児童委員です。",
+      "say": "正解は4番。通告の仲介をする者として条文にあるのは、児童委員です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -258,17 +258,27 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "第6条第1項で市町村等への通告を仲介する者として示されるのは児童委員です。",
+      "say": "4番の児童委員は、子どもや子育て家庭を地域で見守り、必要な支援につなぐ人です。虐待を受けたと思われる子を見つけたときは、速やかに市町村や児童相談所などに通告します。この条文は、その機関に児童委員を通じて伝える道も示しています。確かに虐待があったと自分で証明してから知らせるという仕組みではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-7",
+      "role": "reason",
+      "source_ref": "choices[7]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "7",
+      "say": "7番の警察官は安全を守る仕事をしますが、この条文が関係機関への通告の仲介役として挙げるのは児童委員です。"
+    },
+    {
       "id": "summary-19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "児童虐待の通告の問題では、問いが求める条件を確かめましょう。",
+      "say": "虐待を受けたと思われる子を発見したら、速やかに関係機関へ、または児童委員を通じて通告します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -280,7 +290,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "早期",
-      "error_span": "早期",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -288,7 +298,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "最善の利益",
-      "error_span": "最善の利益",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -296,7 +306,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "協力",
-      "error_span": "協力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -312,7 +322,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "夢や希望",
-      "error_span": "夢や希望",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -320,7 +330,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "共生",
-      "error_span": "共生",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -329,14 +339,14 @@
       "verdict": "incorrect",
       "judgement_span": "警察官",
       "error_span": "警察官",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-18"
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-7"
     },
     {
       "choice_label": "8",
       "verdict": "incorrect",
       "judgement_span": "密接",
-      "error_span": "密接",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -344,7 +354,7 @@
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "公表",
-      "error_span": "公表",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -352,7 +362,7 @@
       "choice_label": "10",
       "verdict": "incorrect",
       "judgement_span": "弁護士",
-      "error_span": "弁護士",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -360,7 +370,7 @@
       "choice_label": "11",
       "verdict": "incorrect",
       "judgement_span": "経済的",
-      "error_span": "経済的",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -368,7 +378,7 @@
       "choice_label": "12",
       "verdict": "incorrect",
       "judgement_span": "現在及び将来",
-      "error_span": "現在及び将来",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     }
@@ -378,6 +388,30 @@
       "literal": "(　)",
       "meaning": "空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-18",
+      "kind": "table",
+      "title": "児童虐待が疑われる場合の通告",
+      "rows": [
+        [
+          "直接",
+          "市町村・福祉事務所・児童相談所"
+        ],
+        [
+          "仲介",
+          "児童委員を介して関係機関へ"
+        ]
+      ],
+      "caption": "虐待を受けたと思われる子を発見したら、速やかに関係機関へ、または児童委員を通じて通告します。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "児童虐待の防止等に関する法律第6条第1項の通告先及び仲介。",
+      "source": "https://laws.e-gov.go.jp/law/412AC1000000082"
     }
   ]
 }

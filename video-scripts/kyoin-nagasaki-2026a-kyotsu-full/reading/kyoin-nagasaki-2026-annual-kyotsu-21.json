@@ -189,7 +189,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。古典的条件づけです。",
+      "say": "正解は4番。別の刺激だけで同じ反応が出るようになるのは、古典的条件づけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,17 +200,37 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "別の刺激が対提示によって条件刺激となり、反応を引き起こす古典的条件づけの例です。",
+      "say": "4番の古典的条件づけは、きっかけ同士が結び付いて、後から新しい反応が出る仕組みです。例えば犬に食べ物を与えるたびに音を聞かせます。食べ物で自然に唾液が出ますが、繰り返すと音だけで唾液が出るようになります。もともと反応を起こさなかった音が、学習後に反応を起こす合図になります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番の無条件反応は、食べ物への唾液のように最初から起こる反応です。ここでは後から音でも起こるようになった過程を問います。"
+    },
+    {
+      "id": "rev22-reason-8",
+      "role": "reason",
+      "source_ref": "choices[8]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "8",
+      "say": "8番のオペラント行動では、自分から起こした行動が、その後の結果によって変わります。今回は二つの刺激が結び付く仕組みです。"
+    },
+    {
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刺激と反応の問題では、問いが求める条件を確かめましょう。",
+      "say": "古典的条件づけでは、もとは反応を起こさなかった刺激が、経験によって合図になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,14 +243,14 @@
       "verdict": "incorrect",
       "judgement_span": "無条件反応",
       "error_span": "無条件反応",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "洞察学習",
-      "error_span": "洞察学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -238,7 +258,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "観察学習",
-      "error_span": "観察学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -254,7 +274,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "潜在学習",
-      "error_span": "潜在学習",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -262,7 +282,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "般化",
-      "error_span": "般化",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -270,7 +290,7 @@
       "choice_label": "7",
       "verdict": "incorrect",
       "judgement_span": "自発的回復",
-      "error_span": "自発的回復",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -279,16 +299,38 @@
       "verdict": "incorrect",
       "judgement_span": "オペラント行動",
       "error_span": "オペラント行動",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-14"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-8"
     },
     {
       "choice_label": "9",
       "verdict": "incorrect",
       "judgement_span": "拮抗条件づけ",
-      "error_span": "拮抗条件づけ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "古典的条件づけの流れ",
+      "rows": [
+        [
+          "学習前",
+          "食べ物で唾液が出る"
+        ],
+        [
+          "くり返し",
+          "音と食べ物を組み合わせる"
+        ],
+        [
+          "学習後",
+          "音だけで唾液が出る"
+        ]
+      ],
+      "caption": "古典的条件づけでは、もとは反応を起こさなかった刺激が、経験によって合図になります。"
     }
   ]
 }

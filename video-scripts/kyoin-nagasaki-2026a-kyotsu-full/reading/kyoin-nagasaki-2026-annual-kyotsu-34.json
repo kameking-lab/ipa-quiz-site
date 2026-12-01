@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。スペシャルサポートルームです。",
+      "say": "正解は1番。校内教育支援センターの例は、スペシャルサポートルームです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "通知は校内教育支援センターの例として、スペシャルサポートルーム、を挙げている。",
+      "say": "1番のスペシャルサポートルームは、自分の学級に入りづらい子どもが校内で利用できる学びの場です。例えば空いている教室を使い、落ち着いて自分のペースで学べるようにします。校内に居場所を設けることで、その子に合った形で学びを続けられるようにします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,10 +178,20 @@
       "choice_label": "1"
     },
     {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番のフリースクールは、学校以外の学びの場として使われます。設問は学校の建物の中につくる場所です。"
+    },
+    {
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、学校運営協議会を置き、保護者や地域住民等が学校運営に参画する学校です。通知は校内教育支援センターの例として、スペシャルサポートルーム、を挙げている。",
+      "say": "3番のコミュニティ、スクールは、地域の人や保護者が協議会を通じて学校運営に関わる学校です。空き教室などを使う場の名前ではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -192,7 +202,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "学校内の不登校支援の問題では、問いが求める条件を確かめましょう。",
+      "say": "スペシャルサポートルームは、学級に入りづらい子どもが校内で学ぶための支援の場です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,8 +223,8 @@
       "verdict": "incorrect",
       "judgement_span": "フリースクール",
       "error_span": "フリースクール",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-12"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
@@ -228,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "適切な支援や配慮",
-      "error_span": "適切な支援や配慮",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -236,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "丁寧な相談",
-      "error_span": "丁寧な相談",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -244,7 +254,7 @@
       "choice_label": "6",
       "verdict": "incorrect",
       "judgement_span": "学習評価",
-      "error_span": "学習評価",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -279,6 +289,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "学びや学校運営を支える仕組み",
+      "rows": [
+        [
+          "スペシャルサポートルーム",
+          "校内教育支援センターの例"
+        ],
+        [
+          "フリースクール",
+          "学校外にある学びの場の例"
+        ],
+        [
+          "コミュニティ・スクール",
+          "学校運営に地域や保護者が参画"
+        ]
+      ],
+      "caption": "スペシャルサポートルームは、学級に入りづらい子どもが校内で学ぶための支援の場です。"
     }
   ]
 }
