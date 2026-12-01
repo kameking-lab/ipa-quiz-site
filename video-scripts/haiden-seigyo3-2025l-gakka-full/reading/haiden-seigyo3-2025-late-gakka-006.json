@@ -117,7 +117,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。アイ三は、アイ一とアイ二の和です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "キルヒホッフの第一法則では、接続点に入る電流の合計と出る電流の合計が等しくなります。",
+      "say": "「アイ三はアイ一とアイ二を足した値」という式は正しいです。アイ一とアイ二はエーへ入り、アイ三だけが外へ出ます。つなぎ目に電気がたまらないので、入る量と出る量が同じです。これがキルヒホッフの第一法則です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "エーにはアイ一とアイ二が入り、アイ三だけが出るため、アイ三はアイ一とアイ二の和です。",
+      "say": "電流の出入りを考える式では、接続点へ入る矢印と、出ていく矢印に分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,16 +150,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "図のような直流回路で、接続点Aに流入及び流出する電流の間には、キルヒホッフの第1法則によって次式が成立する。\nI₃＝I₁＋I₂",
+      "judgement_span": "I₃＝I₁＋I₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "図のような直流回路で、接続点Aに流入及び流出する電流の間には、キルヒホッフの第1法則によって次式が成立する。\nI₃＝I₁＋I₂",
-      "error_span": "図のような直流回路で、接続点Aに流入及び流出する電流の間には、キルヒホッフの第1法則によって次式が成立する。\nI₃＝I₁＋I₂",
+      "judgement_span": "I₃＝I₁＋I₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -170,6 +170,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "接続点Aに出入りする電流",
+      "caption": "入る電流の合計と出る電流の合計が等しい",
+      "rows": [
+        [
+          "Aに入る",
+          "I₁とI₂"
+        ],
+        [
+          "Aから出る",
+          "I₃"
+        ],
+        [
+          "式",
+          "I₃ ＝ I₁ ＋ I₂"
+        ]
+      ]
     }
   ]
 }

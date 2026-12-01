@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。寸法のアールは、直径ではなく半径を示します。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "アールは半径を表す補助記号です。",
+      "say": "「アールは円の直径を示す」という文は誤りです。アールは半径、中心から円の縁までの距離です。直径は円の中心を通って反対の縁まで測るので、半径の二倍です。製図で直径を示す記号はファイです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "直径を表す記号はファイであり、円の寸法を読む際は半径か直径かを取り違えない。",
+      "say": "円の寸法は、半径ならアール、直径ならファイを付けて区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,8 +118,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格（JIS）によれば、機械製図における寸法補助記号の「R」は、円の直径を示す。",
-      "error_span": "日本産業規格（JIS）によれば、機械製図における寸法補助記号の「R」は、円の直径を示す。",
+      "judgement_span": "円の直径を示す",
+      "error_span": "円の直径を示す",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -147,6 +147,24 @@
       "literal": "φ",
       "meaning": "原文の記号または技術表記",
       "reading": "ファイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "製図で半径と直径を見分ける",
+      "caption": "直径は半径の2倍",
+      "rows": [
+        [
+          "R 半径",
+          "中心から縁まで"
+        ],
+        [
+          "φ 直径",
+          "中心を通る縁から縁まで"
+        ]
+      ]
     }
   ]
 }

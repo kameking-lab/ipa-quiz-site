@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。同期速度に近いとき、すべりはゼロに近づきます。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "すべりは、同期速度と実際の回転速度との差を、同期速度で割った値です。",
+      "say": "「負荷が小さいとすべりも一に近い」という部分が誤りです。同期速度は、電動機の中で磁界が回る速さです。負荷が小さいと、実際の回転は磁界の速さに近づきます。すべりは、磁界と実際の回転の速さの差を、磁界の速さで割った値です。例えば、同期速度が毎分千五百回で、実際が毎分千四百九十回なら、差の十を千五百で割って、およそ〇点〇〇六七です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "負荷が小さく同期速度に近いとき、速度の差も小さいので、すべりは一ではなくゼロに近づきます。",
+      "say": "すべりは磁界に対する回転の遅れの割合なので、同じ速さに近づくほど小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,8 +118,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "三相誘導電動機は、負荷電流が小さいときは同期速度に近く、すべりも“1”に近い。",
-      "error_span": "三相誘導電動機は、負荷電流が小さいときは同期速度に近く、すべりも“1”に近い。",
+      "judgement_span": "すべりも“1”に近い",
+      "error_span": "すべりも“1”に近い",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -130,6 +130,29 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同期速度に近いときのすべり",
+      "caption": "速度差が小さいほどすべりは0に近い",
+      "pinned_numbers": [
+        "例として同期速度 1,500 rpm",
+        "回転速度 1,490 rpm"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "速度の差",
+          "1,500 − 1,490 ＝ 10 rpm"
+        ],
+        [
+          "すべり",
+          "10 ÷ 1,500 ≒ 0.0067"
+        ]
+      ]
     }
   ]
 }

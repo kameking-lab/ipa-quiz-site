@@ -96,7 +96,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。盤の高さを表すのは、ティーではなくエイチです。",
       "transform_codes": [
         "label"
       ],
@@ -106,7 +106,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "幅はダブリュー、奥行きはディーです。",
+      "say": "「幅はダブリュー、高さはティー、奥行きはディー」という組合せでした。幅と奥行きの記号は合っています。高さには、英語で高さを表す語の頭文字のエイチを使います。ティーとした部分が誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "高さはエイチなので、高さをティーとする箇所が誤りです。",
+      "say": "盤の外形を書くときは、幅がダブリュー、高さがエイチ、奥行きがディーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -129,8 +129,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本電機工業会規格（JEM）によれば、盤寸法の呼称基準に記載されている下記の関係は正しい。\n幅：W\n高さ：T\n奥行き：D",
-      "error_span": "日本電機工業会規格（JEM）によれば、盤寸法の呼称基準に記載されている下記の関係は正しい。\n幅：W\n高さ：T\n奥行き：D",
+      "judgement_span": "高さ：T",
+      "error_span": "高さ：T",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -141,6 +141,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "盤の寸法を表す記号",
+      "caption": "高さはH",
+      "rows": [
+        [
+          "幅",
+          "W"
+        ],
+        [
+          "高さ",
+          "H"
+        ],
+        [
+          "奥行き",
+          "D"
+        ]
+      ]
     }
   ]
 }

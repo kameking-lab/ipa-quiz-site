@@ -106,7 +106,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。エーとシーの間を流れる全電流は四アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "上の枝も下の枝も、エー側が4オーム、シー側が2オームです。",
+      "say": "「エーとシーの間は四アンペア」という文を確かめます。条件は電源が十二ボルト。上下の枝に四オームと二オームが一つずつ入り、途中の点同士を三オームで結んでいます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ビーとディーは同電位なので、中央の3オームには電流が流れません。",
+      "say": "上下の枝は、どちらも四対二の同じ割合で電圧を分けます。中間のビーとディーは同じ電圧です。つないだ三オームには電圧差がないので、電流は流れません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -140,7 +140,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "6オームの枝二つの並列で合成抵抗は3オームです。",
+      "say": "それぞれの枝は四足す二で六オーム。六オームを二本並列にすると、合成は三オームです。十二ボルトを三で割るので、全体の電流は四アンペアになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "12ボルトを3オームで割り、4アンペアと求めます。",
+      "say": "ブリッジ回路は、中央の枝の両端に電圧の差があるかを先に調べると、全体の抵抗を求めやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -165,16 +165,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "図の回路において、AC間に流れる電流は、4Aである。",
+      "judgement_span": "4A",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "reason-1"
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "図の回路において、AC間に流れる電流は、4Aである。",
-      "error_span": "図の回路において、AC間に流れる電流は、4Aである。",
+      "judgement_span": "4A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -185,6 +185,42 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "ブリッジ回路の全電流",
+      "caption": "電圧差がない枝には電流が流れない",
+      "pinned_numbers": [
+        "電源 12 V",
+        "上下の枝は各4 Ωと2 Ω",
+        "中央の枝 3 Ω"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "BとD",
+          "分圧の比が等しく同電位"
+        ],
+        [
+          "各枝の抵抗",
+          "4 ＋ 2 ＝ 6 Ω"
+        ],
+        [
+          "並列の合成抵抗",
+          "6 ÷ 2 ＝ 3 Ω"
+        ],
+        [
+          "全電流",
+          "12 ÷ 3 ＝ 4 A"
+        ]
+      ]
     }
   ]
 }

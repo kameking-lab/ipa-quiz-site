@@ -96,7 +96,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。左右に並べる場合、左が負極で右が正極です。",
       "transform_codes": [
         "label"
       ],
@@ -106,7 +106,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ジェム規格で定める左右の配置では、左から負極、正極の順です。",
+      "say": "「左から正極、負極」という順序が誤りです。正極はプラス、負極はマイナスに当たります。設問のジェム規格で左右に配置するときは、左から負極、正極です。問題の順番と左右が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "正極を左、負極を右とする記述は、この順序を逆にしています。",
+      "say": "直流の器具や導体を左右に並べるときは、ジェム規格の順序に沿って負極と正極を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -129,8 +129,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本電機工業会規格（JEM）によれば、配電盤・制御盤の直流の極性による器具及び導体の配置について、下記は正しい。\n「左右の場合、左から、正極（P）・負極（N）」の順に配置する。",
-      "error_span": "日本電機工業会規格（JEM）によれば、配電盤・制御盤の直流の極性による器具及び導体の配置について、下記は正しい。\n「左右の場合、左から、正極（P）・負極（N）」の順に配置する。",
+      "judgement_span": "正極（P）・負極（N）",
+      "error_span": "正極（P）・負極（N）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -141,6 +141,24 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "直流の左右の極性配置",
+      "caption": "横に並べるときの並び",
+      "rows": [
+        [
+          "左",
+          "負極 N"
+        ],
+        [
+          "右",
+          "正極 P"
+        ]
+      ]
     }
   ]
 }
