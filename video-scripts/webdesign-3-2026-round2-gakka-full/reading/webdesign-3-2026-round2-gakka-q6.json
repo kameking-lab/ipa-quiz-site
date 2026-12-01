@@ -1,0 +1,155 @@
+{
+  "question_id": "webdesign-3-2026-round2-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf#page=8"
+  },
+  "original": {
+    "prompt": "各設問において、正しいものは1を、間違っているものは2を選びなさい。\n\np 要素はフレージングコンテンツである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "間違っている"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ピー要素の分類について、正しいものと間違っているもののどちらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。段落要素の分類。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各設問において、正しいものは1を、間違っているものは2を選びなさい。ピー要素はフレージングコンテンツである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。間違っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピー要素の分類について、正しいものと間違っているもののどちらですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。間違っている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ピーは段落を表すフローコンテンツです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ピーの中に置ける内容がフレージングコンテンツであり、ピー自体の分類と混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "間違っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "p",
+      "meaning": "英字の名称",
+      "reading": "ピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "pは段落を表すフローコンテンツです。pの中に置ける内容がフレージングコンテンツであり、p自体の分類と混同しないようにします。",
+      "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ]
+}

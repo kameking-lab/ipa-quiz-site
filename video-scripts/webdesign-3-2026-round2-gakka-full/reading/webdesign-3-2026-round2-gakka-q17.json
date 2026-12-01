@@ -1,0 +1,220 @@
+{
+  "question_id": "webdesign-3-2026-round2-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf#page=8"
+  },
+  "original": {
+    "prompt": "上下左右のmargin が30px に設定されたp 要素が連続して2 つある。このとき、上のp 要素と下のp 要素の間のmargin は何ピクセルになるか。適切なものを以下より1 つ選択しなさい。ただし、これらのp 要素には、 margin 以外のCSS は特に指定されていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0px"
+      },
+      {
+        "label_official": "2",
+        "text": "30px"
+      },
+      {
+        "label_official": "3",
+        "text": "60px"
+      },
+      {
+        "label_official": "4",
+        "text": "75px"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "二つの段落の間のマージンは何ピクセルですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。段落間の余白。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "上下左右のマージンが30ピクセルに設定されたピー要素が連続して2つある。このとき、上のピー要素と下のピー要素の間のマージンは何ピクセルになるか。適切なものを以下より1つ選択しなさい。ただし、これらのピー要素には、マージン以外のシーエスエスは特に指定されていないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0ピクセル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。30ピクセル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。60ピクセル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。75ピクセル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二つの段落の間のマージンは何ピクセルですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。30ピクセル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "通常のブロック配置で隣接する上下のマージンは相殺されます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ともに30ピクセルなので、合計60ピクセルではなく大きい側と同じ30ピクセルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0px",
+      "error_span": "0px",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "30px",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "60px",
+      "error_span": "60px",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "75px",
+      "error_span": "75px",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "margin",
+      "meaning": "綴り・構文の読み",
+      "reading": "マージン"
+    },
+    {
+      "literal": "CSS",
+      "meaning": "綴り・構文の読み",
+      "reading": "シーエスエス"
+    },
+    {
+      "literal": "px",
+      "meaning": "単位",
+      "reading": "ピクセル"
+    },
+    {
+      "literal": "p",
+      "meaning": "英字の名称",
+      "reading": "ピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "通常のブロック配置で隣接する上下のマージンは相殺されます。ともに30pxなので、合計60pxではなく大きい側と同じ30pxになります。",
+      "source": "https://www.w3.org/TR/CSS/"
+    }
+  ]
+}
