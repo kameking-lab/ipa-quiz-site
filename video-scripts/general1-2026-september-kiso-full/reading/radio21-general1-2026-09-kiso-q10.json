@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。イ、ウ、逆方向です。",
+      "say": "正解は五番。記号はイ、電圧と電流の関係はウ、加える電圧は逆方向です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ツェナーダイオードの図記号はイです。理想化したウでは、逆方向で降伏電圧に達すると電圧が一定のまま逆電流が増えます。この性質を使うには逆方向の電圧を加えます。",
+      "say": "ツェナーダイオードは、逆方向でも一定以上の電圧で電流が流れる素子です。五番のイでは、図記号の負極側の線の両端が、互い違いに折れています。ウの特性では、逆方向で決まった電圧に達すると、電圧がほぼ同じまま電流が増えます。この変化が逆方向の降伏です。電圧を安定させる用途では、五番のように逆方向の電圧を加えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "逆方向で降伏した領域を使うと、電流が変わっても電圧の変化を小さくできます。",
+      "say": "ツェナーダイオードは、逆方向の電圧が一定に保たれやすい性質を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,16 +189,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア、ウ、順方向",
-      "error_span": "ア、ウ、順方向",
+      "judgement_span": "順方向",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ア、エ、逆方向",
-      "error_span": "ア、エ、逆方向",
+      "judgement_span": "エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -233,6 +233,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q10-source-p03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "ツェナーダイオードの特徴",
+      "rows": [
+        [
+          "図記号 イ",
+          "カソード線の両端が互い違いに折れる"
+        ],
+        [
+          "特性 ウ",
+          "逆方向は降伏電圧で電流が増える"
+        ],
+        [
+          "使用時",
+          "逆方向電圧を加える"
+        ]
+      ],
+      "caption": "逆方向の降伏を利用"
     }
   ]
 }

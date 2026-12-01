@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。キューを、二、パイ、イプシロンの添字ゼロ、アールの積で割った式です。",
+      "say": "正解は二番。キューを、二パイ、真空の誘電率、アールの積で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "中心軸をそろえた半径アール、長さエルの円筒面を考えます。端面には電束が通らず、側面積は二パイアールエルです。誘電率と側面積と電界の積を、面の内側の電荷、キューかけるエルに等しいと置くと、長さエルが消えて正解の式になります。単位はボルト毎メートルです。",
+      "say": "二番では、中心からの距離アールが分母に一つ入ります。電界は、電荷が別の電荷に力を及ぼす強さです。半径アール、長さエルの円筒を、元の円柱と同じ軸に置きます。電気の力の向きは外向きなので、端の円ではなく側面を通ります。側面積は二パイ、アール、エルの積です。面の中の電荷はキューかけるエルです。ガウスの法則で、内側の電荷を、誘電率と側面積の積で割ります。分子と分母のエルを消すと、二番の式になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無限長円柱の外では、中心軸からの距離に反比例します。",
+      "say": "円柱の外の電界は、円筒の側面積に応じて弱くなるので、中心軸からの距離に反比例します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "E=Q/(2πε₀r)〔V/m〕",
+      "judgement_span": "2πε₀r",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -204,8 +204,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "E=Q/(2πε₀r²)〔V/m〕",
-      "error_span": "E=Q/(2πε₀r²)〔V/m〕",
+      "judgement_span": "r²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -274,6 +274,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q01-source-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "円柱の外の電界",
+      "rows": [
+        [
+          "円筒の側面積",
+          "2πrL"
+        ],
+        [
+          "内部の電荷",
+          "QL"
+        ],
+        [
+          "側面の電界",
+          "QL ÷ (ε₀ · 2πrL) ＝ Q/(2πε₀r)"
+        ]
+      ],
+      "caption": "電束を数える面は半径 r の円筒"
     }
   ]
 }

@@ -240,7 +240,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、空欄アは六番のサイリスタ、空欄イは二番の図二の二、空欄ウは三番の全周期、空欄エは九番のティーの添字一、空欄オは十番のティーの添字二。",
+      "say": "空欄アは六番のサイリスタ、イは二番のローマ数字の二、ウは三番の全周期、エは九番の時刻ティー一、オは十番の時刻ティー二です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アノード、カソード、ゲートを持つ四層の素子はサイリスタです。図二の二が、カソード側の内側のピー形層からゲートを取り出す構造に当たります。ゲートが無信号なら全周期で電流は流れません。正の半周期にティーの添字一で点弧すると、主電流がゼロになるティーの添字二まで流れます。",
+      "say": "サイリスタは、きっかけの信号で電流を通し始める素子です。アのサイリスタは、イの候補二のように、ピー形とエヌ形が交互に四層並びます。制御端子のゲートは、負極のカソードに近い内側のピー形層につながります。ゲートに信号がなければ、ウの全周期にわたって主電流は流れません。正の半周期に、エのティー一でゲートに電圧を加えると導通します。主電流が保てなくなるオのティー二で、電流が止まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,7 +262,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゲートで導通を始めた後、電流が維持される条件に着目します。",
+      "say": "ゲートは導通を始めるきっかけで、いったん流れると主電流が保てる間は導通します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -330,8 +330,8 @@
     {
       "choice_label": "8",
       "verdict": "incorrect",
-      "judgement_span": "半周期の間のみ",
-      "error_span": "半周期の間のみ",
+      "judgement_span": "半周期",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-17"
     },
@@ -385,6 +385,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q23-source-p06.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-17",
+      "kind": "timeline",
+      "title": "サイリスタに電流が流れる期間",
+      "rows": [
+        [
+          "ゲート信号なし",
+          "全周期で主電流なし"
+        ],
+        [
+          "t₁",
+          "ゲート信号で導通開始"
+        ],
+        [
+          "t₂",
+          "主電流が保てなくなり停止"
+        ]
+      ],
+      "caption": "開始はゲート、停止は主電流で決まる"
     }
   ]
 }

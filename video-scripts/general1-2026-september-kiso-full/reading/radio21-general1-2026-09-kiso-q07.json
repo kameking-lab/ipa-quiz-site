@@ -165,7 +165,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ブイ割るアール、アール割るエル、ブイをルート二とアールの積で割る値の組合せです。",
+      "say": "正解は四番。点エーではブイ割るアール、点ビーの角周波数はアール割るエル、電流はブイをルート二とアールの積で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "角周波数ゼロの点エーではコイルのリアクタンスがゼロなので、電流はブイ割るアールです。点ビーで実部と虚部の大きさが等しいため、リアクタンス、オメガかけるエルはアールと等しくなります。合成インピーダンスの大きさはルート二かけるアールで、電流はブイをこの値で割ったものです。",
+      "say": "コイルのリアクタンスは、交流に対する流れにくさです。角周波数オメガとエルの積で表します。四番の最初は点エーの電流です。オメガがゼロのときコイルの流れにくさはゼロで、ブイ割るアールです。点ビーでは、電流を横と縦に分けたときに、大きさが等しくなります。抵抗アールとコイルのリアクタンスが等しいので、オメガはアール割るエルです。直角の二成分を合成した流れにくさはルート二かけるアールです。電圧をそれで割ると、点ビーの電流が求まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軌跡の最下点では、電流の実部と虚部の大きさが同じです。",
+      "say": "点ビーでは抵抗とコイルのリアクタンスが等しく、合成した流れにくさは抵抗のルート二倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,15 +215,15 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "V̇/R、R/(2L)、V̇/(√2 R)",
-      "error_span": "V̇/R、R/(2L)、V̇/(√2 R)",
+      "judgement_span": "R/(2L)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "V̇/R、R/L、V̇/(√2 R)",
+      "judgement_span": "R/L、V̇/(√2 R)",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -280,6 +280,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q07-source-p02.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "電流の軌跡の2点",
+      "rows": [
+        [
+          "点 a",
+          "ω ＝ 0 なので I ＝ V/R"
+        ],
+        [
+          "点 b の角周波数",
+          "ωL ＝ R → ω ＝ R/L"
+        ],
+        [
+          "点 b の電流の大きさ",
+          "V/√(R²＋R²) ＝ V/(√2 R)"
+        ]
+      ],
+      "caption": "コイルのリアクタンスは ωL"
     }
   ]
 }

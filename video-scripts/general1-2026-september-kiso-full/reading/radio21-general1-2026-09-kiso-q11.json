@@ -160,7 +160,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。内部構造が、中央をエヌ形、ソースとドレインをピー形にした図一に当たる、という記述です。",
+      "say": "正解は五番。中央がエヌ形、ソースとドレイン側がピー形の構造だとする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エヌチャネルでは、通常ピー形の基板にエヌ形のソースとドレインを設けます。図一はこのエヌ形とピー形の配置を逆にしています。エンハンスメント形ではゲートとソース間がゼロボルトのとき、チャネルは形成されません。",
+      "say": "チャネルとは、電気が通る細い道です。五番は、中央をエヌ形、電流の出入り口のソースとドレインをピー形としています。エヌチャネル形では、普通、ピー形を土台にし、二つの出入り口はエヌ形です。道を作るゲートに電圧をかけると、電子が通ります。四番のようにゲートとソースの電圧差がゼロなら、エンハンスメント形では道ができません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エヌチャネル素子ではゲートの電界で電子の通路を作ります。",
+      "say": "エヌチャネルの出入り口はエヌ形で、電流を運ぶのは主に電子です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "DとSの間に流れる電流のキャリアは、主に自由電子である。",
+      "judgement_span": "自由電子",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
@@ -218,7 +218,7 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "DとSの間に電圧を加え、GとSの間の電圧を0 Vにしたとき、Dに電流は流れない。",
+      "judgement_span": "0 V",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
@@ -226,8 +226,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "原理的な内部構造は図1である。",
-      "error_span": "原理的な内部構造は図1である。",
+      "judgement_span": "原理的な内部構造は図1",
+      "error_span": "原理的な内部構造は図1",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -270,6 +270,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q11-source-p03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "nチャネルFETの構造",
+      "rows": [
+        [
+          "基板",
+          "p形"
+        ],
+        [
+          "ソースとドレイン",
+          "n形"
+        ],
+        [
+          "ゲートとソースの電圧差が0 V",
+          "チャネルができない"
+        ]
+      ],
+      "caption": "エンハンスメント形はゲートの電圧で通路をつくる"
     }
   ]
 }

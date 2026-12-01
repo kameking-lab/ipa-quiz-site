@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。シーがゼロで出力はエー、シーが一で出力はビーになる組合せです。",
+      "say": "正解は三番。シーがゼロならエー、シーが一ならビーが出力されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シーがゼロなら反転信号は一なので、エー側だけが通ります。シーが一なら反転信号はゼロになり、ビー側だけが通ります。どちらの場合も片方のみが論理和回路に伝わります。",
+      "say": "アンド回路は、二つの入力が両方一のときだけ一を出します。三番のシーがゼロの場合、反転されたシーは一です。エー側のアンド回路はエーを通し、ビー側はゼロになります。シーが一の場合は反対です。ビー側がそのまま通り、エー側はゼロです。最後の論理和は、ゼロと組み合わせても残りの信号を変えないので、エーかビーの片方だけが出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各アンド回路でどちらの信号が通るかは、入力シーで決まります。",
+      "say": "この回路は、シーを切替信号にして、二つの入力から一つを選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "C=0でX=A、C=1でX=B。",
+      "judgement_span": "C=0でX=A、C=1でX=B",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -221,8 +221,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "C=0でX=B、C=1でX=A。",
-      "error_span": "C=0でX=B、C=1でX=A。",
+      "judgement_span": "C=0でX=B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -290,6 +290,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q16-source-p05.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "切替信号と出力",
+      "rows": [
+        [
+          "C ＝ 0",
+          "A側が通る → X ＝ A"
+        ],
+        [
+          "C ＝ 1",
+          "B側が通る → X ＝ B"
+        ]
+      ],
+      "caption": "通らない側は常に0"
     }
   ]
 }

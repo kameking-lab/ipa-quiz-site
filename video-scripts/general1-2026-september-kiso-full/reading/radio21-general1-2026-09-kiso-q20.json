@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。未知抵抗と未知インダクタンスが、どちらも既知の値にビーの抵抗をエーの抵抗で割った比をかける式です。",
+      "say": "正解は五番。抵抗と自己インダクタンスの両方に、アール・ビー割るアール・エーを掛ける式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "平衡時は検流計に電流が流れず、両方の分圧点の電位は等しくなります。したがって右上のインピーダンスは、左上のインピーダンスにアールの添字ビーをアールの添字エーで割った比をかけたものです。実部が抵抗、角周波数を含む虚部がインダクタンスに対応します。",
+      "say": "ブリッジは、二つの枝の中間点の電圧を比べる回路です。平衡すると検流計には電流が流れず、二点の電圧は等しくなります。五番では、右上の流れにくさを左上から求めます。それぞれの枝で分圧が同じになるには、右上と左上の比が、右下と左下の抵抗の比に等しくなります。抵抗に当たる成分も、コイルに当たる成分も、右下のアール・ビーを左下のアール・エーで割った値を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "複素数の平衡条件は、実部と虚部を分けると二つの未知量を求められます。",
+      "say": "平衡条件の同じ比を、交流の流れにくさの抵抗分とコイル分にそれぞれ適用します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,15 +212,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "R_X=R_S R_B/R_A、L_X=L_S R_A/R_B",
-      "error_span": "R_X=R_S R_B/R_A、L_X=L_S R_A/R_B",
+      "judgement_span": "L_X=L_S R_A/R_B",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "R_X=R_S R_B/R_A、L_X=L_S R_B/R_A",
+      "judgement_span": "L_X=L_S R_B/R_A",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
@@ -264,6 +264,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q20-source-p05.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "交流ブリッジで未知量を求める",
+      "rows": [
+        [
+          "平衡条件",
+          "Zₓ/Zₛ ＝ Rᵦ/Rₐ"
+        ],
+        [
+          "抵抗分",
+          "Rₓ ＝ Rₛ × (Rᵦ/Rₐ)"
+        ],
+        [
+          "コイル分",
+          "Lₓ ＝ Lₛ × (Rᵦ/Rₐ)"
+        ]
+      ],
+      "caption": "平衡時は検流計に電流が流れない"
     }
   ]
 }

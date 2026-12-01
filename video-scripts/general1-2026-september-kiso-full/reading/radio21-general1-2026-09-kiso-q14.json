@@ -156,7 +156,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。誘導性、誘導性、ハートレーです。",
+      "say": "正解は四番。水晶側も並列回路側も誘導性で、ハートレー形に相当します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "発振周波数で、水晶振動子エックスと、コイルと可変コンデンサの並列部分は、どちらも誘導性を示します。二つの誘導性の枝と、コレクタ、ベース間の固定コンデンサの配置はハートレー形に相当します。",
+      "say": "リアクタンスは、交流で電流の変化を妨げる量です。誘導性ならコイルのように、容量性ならコンデンサのように振る舞います。四番では、発振している周波数で水晶と、コイルと可変コンデンサの並列部分がともに誘導性です。この二つの誘導性の枝に、コレクタとベースを結ぶコンデンサが組み合わさる形なので、ハートレー形に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回路の形式を決めるのは、発振周波数で見た各枝のリアクタンスです。",
+      "say": "発振回路の形は部品の名前から決めず、発振周波数で、それぞれの枝が何のように働くかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,8 +191,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "容量性、誘導性、ハートレー",
-      "error_span": "容量性、誘導性、ハートレー",
+      "judgement_span": "容量性",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -207,8 +207,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "容量性、誘導性、コルピッツ",
-      "error_span": "容量性、誘導性、コルピッツ",
+      "judgement_span": "コルピッツ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -257,6 +257,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q14-source-p04.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "発振周波数での回路の働き",
+      "rows": [
+        [
+          "水晶振動子 X",
+          "誘導性"
+        ],
+        [
+          "L と Cᵥ の並列回路",
+          "誘導性"
+        ],
+        [
+          "発振回路の分類",
+          "ハートレー形"
+        ]
+      ],
+      "caption": "誘導性はコイルのような働き"
     }
   ]
 }

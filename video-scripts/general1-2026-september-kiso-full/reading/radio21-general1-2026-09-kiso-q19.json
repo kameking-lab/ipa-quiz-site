@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。百五十、キロオームです。",
+      "say": "正解は二番。未知抵抗は百五十キロオームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー側では百ボルトを五十キロオームで割った二ミリアンペアが流れ、三十キロオームに六十ボルトかかります。電源は百六十ボルトです。ビー側では四十ボルトを五十キロオームで割ったゼロ点八ミリアンペアが流れます。未知抵抗には百二十ボルトかかるので、抵抗は百五十キロオームです。",
+      "say": "二番の百五十キロオームを、電圧計に流れる電流で求めます。条件は、計器の内部抵抗が五十キロオーム、指示はエー側で百ボルト、ビー側で四十ボルトです。エー側では、百を五十キロオームで割って二ミリアンペアです。既知の三十キロオームで六十ボルト下がるので、電源は百六十ボルトです。ビー側では四十を五十キロオームで割り、ゼロ点八ミリアンペアです。未知抵抗にかかる百二十ボルトをこの電流で割ると、百五十キロオームです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧計の内部抵抗にも、直列に流れる電流に応じた電圧がかかります。",
+      "say": "先に既知の抵抗で電源電圧を割り出し、次に未知の抵抗にかかる電圧を電流で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "120 kΩ",
-      "error_span": "120 kΩ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -245,6 +245,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q19-source-p05.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "電圧計の値から未知抵抗を求める",
+      "rows": [
+        [
+          "a側の電流",
+          "100 V ÷ 50 kΩ ＝ 2 mA"
+        ],
+        [
+          "電源電圧",
+          "100 V ＋ 2 mA × 30 kΩ ＝ 160 V"
+        ],
+        [
+          "b側の電流",
+          "40 V ÷ 50 kΩ ＝ 0.8 mA"
+        ],
+        [
+          "未知抵抗",
+          "(160 − 40) V ÷ 0.8 mA ＝ 150 kΩ"
+        ]
+      ],
+      "caption": "電圧計も抵抗を持つ",
+      "pinned_numbers": [
+        "内部抵抗 50 kΩ",
+        "a側 100 V・30 kΩ",
+        "b側 40 V"
+      ],
+      "progressive": true
     }
   ]
 }

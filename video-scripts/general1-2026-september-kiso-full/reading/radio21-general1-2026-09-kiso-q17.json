@@ -133,7 +133,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。できない、できる、電力、高いです。",
+      "say": "正解は四番。交流電流の測定はできない、交流電圧の測定はできる、電力、高い電圧です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "可動コイル形では交流の半周期ごとにトルクが逆転するため、単体では交流電流を測れません。可動鉄片形は電流の向きが変わっても同じ向きに動くため、交流電圧も測れます。空心電流力計形は電圧と電流に応じた作用で電力を測り、静電形は高い電圧の測定に使います。",
+      "say": "指示計器は、電気を使って針を動かす計器です。四番の可動コイル形は、電流が逆転するたび針を押す向きも逆になるので、単体では交流を測れません。可動鉄片形は鉄片を引く向きが変わらず、交流電圧を測れます。空心電流力計形は、二つのコイルに流れる電流の作用で電力を測ります。静電形は、電圧の差で板が引き合う力を使い、高い電圧を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指示計器は、指針を動かす原理から測れる量を判断できます。",
+      "say": "針が動く理由を思い出すと、交流に使えるか、どの量を測るかを見分けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,8 +175,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "できる、できる、磁力、低い",
-      "error_span": "できる、できる、磁力、低い",
+      "judgement_span": "磁力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -199,10 +199,36 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "できない、できない、電力、低い",
-      "error_span": "できない、できない、電力、低い",
+      "judgement_span": "低い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "指示電気計器の使い分け",
+      "rows": [
+        [
+          "可動コイル形",
+          "交流電流は測れない"
+        ],
+        [
+          "可動鉄片形",
+          "交流電圧を測れる"
+        ],
+        [
+          "空心電流力計形",
+          "主に電力"
+        ],
+        [
+          "静電形",
+          "主に高い電圧"
+        ]
+      ],
+      "caption": "各計器を単体で使う場合"
     }
   ]
 }

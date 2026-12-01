@@ -170,7 +170,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。二十四ボルトです。",
+      "say": "正解は五番。直流電源の電圧は二十四ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "抵抗九と八の合計電流は二ミリアンペアです。抵抗五で八ボルト、抵抗九で八ボルト下がるので、二つの枝の端子間は十六ボルトです。上下の枝で合わせて四ミリアンペアが流れます。抵抗一と抵抗二、三の並列部は合わせて二キロオームなので、さらに八ボルトを加えて二十四ボルトです。",
+      "say": "五番は二十四ボルトです。条件は、八キロオームの抵抗九に一ミリアンペア、隣の抵抗八も八キロオーム、直列の抵抗五は四キロオームです。抵抗九の電圧は八ボルトです。抵抗八は同じ電圧と抵抗なので、一ミリアンペアです。合わせた二ミリアンペアが抵抗五を流れ、八ボルト下がります。よって枝全体で十六ボルトです。もう一つの枝も同じ抵抗なので、合計電流は四ミリアンペアです。枝の手前の合成抵抗は二キロオームで、八ボルト下がります。十六と八を足して二十四ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列部分を流れる電流を求めてから、直列各部の電圧降下を加えます。",
+      "say": "並列では電圧が同じことを使い、枝の電流から直列部分の電圧降下を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20 V",
-      "error_span": "20 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -267,6 +267,39 @@
       "kind": "table",
       "audio_mode": "full",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q05-source-p02.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "抵抗9の電流から電源電圧を求める",
+      "rows": [
+        [
+          "抵抗8と9",
+          "8 V、合計2 mA"
+        ],
+        [
+          "片方の枝",
+          "8 V ＋ 2 mA × 4 kΩ ＝ 16 V"
+        ],
+        [
+          "2枝の電流",
+          "2 mA ＋ 2 mA ＝ 4 mA"
+        ],
+        [
+          "電源電圧",
+          "16 V ＋ 4 mA × 2 kΩ ＝ 24 V"
+        ]
+      ],
+      "caption": "並列の各枝を求めて直列部分へ戻る",
+      "pinned_numbers": [
+        "I₉ 1 mA",
+        "R₈・R₉ 各8 kΩ",
+        "R₅ 4 kΩ",
+        "手前の合成 2 kΩ"
+      ],
+      "progressive": true
     }
   ]
 }

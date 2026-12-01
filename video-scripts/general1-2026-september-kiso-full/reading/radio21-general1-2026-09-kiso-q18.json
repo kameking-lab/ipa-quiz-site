@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。八点三、パーセントです。",
+      "say": "正解は一番。電流計の内部抵抗による誤差は、約八点三パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "二十オームの枝から電源側を見た等価抵抗は、六十と四十の並列で二十四オームです。測定前は合計四十四オーム、測定時は四十八オームなので、電流の比は四十八分の四十四です。減少率は四十八分の四で、約八点三パーセントになります。",
+      "say": "百分率誤差は、本来の値からずれた割合です。一番では、電流計自身の四オームが誤差を生みます。条件は測る枝が二十オームで、電源側の六十と四十オームを並列と見た抵抗が二十四オームです。したがって、測定前の合計は四十四オームです。計器を直列に足すと四十八オームです。同じ電圧で電流は抵抗に反比例するので、測定後は元の四十八分の四十四です。差は四十八分の四で、約八点三パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流計をつなぐとその内部抵抗が加わり、測ろうとした電流自体が変わります。",
+      "say": "電流計自身の抵抗で電流が小さくなるため、測る前と後で合成抵抗を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5.5 %",
-      "error_span": "5.5 %",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -250,6 +250,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q18-source-p05.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "電流計による測定誤差",
+      "rows": [
+        [
+          "電源側の等価抵抗",
+          "60 × 40 ÷ (60＋40) ＝ 24 Ω"
+        ],
+        [
+          "接続前",
+          "20＋24 ＝ 44 Ω"
+        ],
+        [
+          "接続後",
+          "44＋4 ＝ 48 Ω"
+        ],
+        [
+          "電流の減少割合",
+          "(1 − 44/48) × 100 ≈ 8.3％"
+        ]
+      ],
+      "caption": "測定時の電流は元の44/48",
+      "pinned_numbers": [
+        "測る枝 20 Ω",
+        "他の抵抗 60 Ω・40 Ω",
+        "計器 4 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

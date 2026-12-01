@@ -168,7 +168,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ソース抵抗とドレイン電流の積、負荷抵抗とソース抵抗の和、マイナスのソース電圧です。",
+      "say": "正解は三番。ソース電圧はソース抵抗と電流の積、二つの抵抗を足し、ゲートとソースの間はソース電圧にマイナスを付けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ゲート電流を無視するとドレイン電流はソース抵抗にも流れます。ソース電圧はソース抵抗と電流の積です。電源電圧から負荷抵抗とソース抵抗の両方の電圧降下を引くと、ドレインとソースの間の電圧になります。ゲートはゼロ電位なので、ゲートとソースの間の電圧はソース電圧にマイナスを付けた値です。",
+      "say": "ゲート電流を無視すると、上から入ったドレイン電流は下のソース抵抗も通ります。三番の最初の式は、その電流とソース抵抗を掛けて、ソースの電圧を出しています。ドレインとソースの間の電圧を知るには、電源から負荷抵抗とソース抵抗の両方の電圧降下を引きます。そのため、二つの抵抗は足します。ゲートの基準電位はゼロです。ゲートの電圧からソースの電圧を引くので、最後の値はマイナスのブイ・エスです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ゲート電流を無視できるとき、ゲートの電位は接地側の電位と同じです。",
+      "say": "接地されたゲートの電位をゼロとし、各抵抗が下げる電圧を順に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "R_S I_D、R_L+R_S、−V_S",
+      "judgement_span": "R_L+R_S",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
@@ -226,16 +226,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "R_S I_D、R_L−R_S、−V_S",
-      "error_span": "R_S I_D、R_L−R_S、−V_S",
+      "judgement_span": "R_L−R_S",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "R_S I_D、R_L+R_S、−(V_S+V_DS)",
-      "error_span": "R_S I_D、R_L+R_S、−(V_S+V_DS)",
+      "judgement_span": "−(V_S+V_DS)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -278,6 +278,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q13-source-p04.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "ゲート電流を無視したときの電圧",
+      "rows": [
+        [
+          "ソース端子",
+          "Vₛ ＝ RₛIᴅ"
+        ],
+        [
+          "ドレインとソースの間",
+          "Vᴅₛ ＝ V − (Rₗ＋Rₛ)Iᴅ"
+        ],
+        [
+          "ゲートとソースの間",
+          "Vɢₛ ＝ 0 − Vₛ"
+        ]
+      ],
+      "caption": "同じドレイン電流がソース抵抗も流れる"
     }
   ]
 }

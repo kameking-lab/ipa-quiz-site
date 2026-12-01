@@ -160,7 +160,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。百六十五ボルトです。",
+      "say": "正解は三番。三つを直列につないだときの耐電圧は百六十五ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直列では各コンデンサにたまる電荷は等しく、電圧は容量に反比例します。十マイクロファラドに百ボルトかかるとき、二十五には四十ボルト、四十には二十五ボルトがかかります。足し合わせると百六十五ボルトです。",
+      "say": "耐電圧は、壊れずにかけられる電圧の上限です。三番は全体で百六十五ボルトです。各耐電圧は百ボルトで、容量は十、二十五、四十マイクロファラドです。直列では各コンデンサに同じ電荷がたまります。電圧は電荷を容量で割るので、十マイクロファラドで最も高くなります。そこが百ボルトのとき、電荷は千マイクロクーロンです。それを二十五で割ると四十ボルト、四十で割ると二十五ボルトです。三つを足して百六十五ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列では容量が最も小さいコンデンサに、最も大きな電圧がかかります。",
+      "say": "直列の耐電圧は、同じ電荷をためたとき、容量が最小の部品が先に上限に達する条件で求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "100 V",
-      "error_span": "100 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -251,6 +251,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q04-source-p02.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "直列コンデンサの耐電圧",
+      "rows": [
+        [
+          "先に上限に達する部品",
+          "10 μF の端子間が100 V"
+        ],
+        [
+          "共通する電荷",
+          "10 μF × 100 V ＝ 1,000 μC"
+        ],
+        [
+          "残り2個の電圧",
+          "1,000/25 ＝ 40 V、1,000/40 ＝ 25 V"
+        ],
+        [
+          "全体の耐電圧",
+          "100 ＋ 40 ＋ 25 ＝ 165 V"
+        ]
+      ],
+      "caption": "同じ電荷を各容量で割る",
+      "pinned_numbers": [
+        "各定格 100 V",
+        "C₁ 10 μF",
+        "C₂ 25 μF",
+        "C₃ 40 μF"
+      ],
+      "progressive": true
     }
   ]
 }

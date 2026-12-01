@@ -177,7 +177,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。起磁力をエルで割り、磁束はミュー、エイチ、エスの積、磁気抵抗はエルをミューとエスの積で割る組合せです。",
+      "say": "正解は四番。磁界の強さは起磁力割る磁路長、磁束はミュー、エイチ、エスの積、磁気抵抗はエルをミューとエスの積で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "磁界の強さは起磁力を磁路長で割った値です。磁束は磁束密度ミューかけるエイチと、断面積エスとの積です。起磁力を磁束で割ると、磁気抵抗はエルをミューとエスの積で割った式になります。",
+      "say": "起磁力は、コイルが磁束を生む力に当たります。四番では、まず起磁力を磁路の長さエルで割り、単位長さ当たりの磁界を求めます。次に、磁界に磁気の通りやすさである透磁率ミューを掛けると、面積当たりの磁束が出ます。そこに断面積エスを掛けると、鉄心全体を通る磁束になります。最後に、起磁力を磁束で割ります。磁束の式を代入すると、磁気抵抗はエルをミューとエスの積で割った値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "磁気抵抗は磁路が長いほど大きく、透磁率や断面積が大きいほど小さくなります。",
+      "say": "磁路が長いほど通りにくく、鉄心の透磁率や断面積が大きいほど磁束は通りやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,15 +227,15 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Fₘ/l、μHS、lS/μ",
-      "error_span": "Fₘ/l、μHS、lS/μ",
+      "judgement_span": "lS/μ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "Fₘ/l、μHS、l/(μS)",
+      "judgement_span": "l/(μS)",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
@@ -297,6 +297,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q03-source-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "steps",
+      "title": "鉄心の磁気抵抗を求める",
+      "rows": [
+        [
+          "磁界の強さ",
+          "H ＝ Fₘ/l"
+        ],
+        [
+          "磁束",
+          "φ ＝ μHS"
+        ],
+        [
+          "磁気抵抗",
+          "Rₘ ＝ Fₘ/φ ＝ l/(μS)"
+        ]
+      ],
+      "caption": "磁気抵抗は起磁力を磁束で割った量"
     }
   ]
 }

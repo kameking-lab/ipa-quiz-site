@@ -159,7 +159,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。四ボルトです。",
+      "say": "正解は一番。コレクタとエミッタの間は四ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ベース電流は八からゼロ点六を引いた七点四ボルトを、七百四十キロオームで割った十マイクロアンペアです。二百倍したコレクタ電流は二ミリアンペア。二キロオームで四ボルト下がるので、コレクタとエミッタの間は四ボルトです。",
+      "say": "一番の四ボルトは、電源から抵抗で下がった分を引いた電圧です。条件は電源八ボルト、ベースとエミッタの間がゼロ点六ボルトです。ベース側の抵抗は七百四十キロオームです。八からゼロ点六を引いた七点四ボルトを抵抗で割ると、十マイクロアンペアになります。電流増幅率は二百なので、コレクタ電流は二ミリアンペアです。コレクタ側は二キロオームなので四ボルト下がり、八から四を引いて四ボルトが残ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベース電流からコレクタ電流を求め、コレクタ抵抗の電圧降下を引きます。",
+      "say": "入力側の電流を二百倍して出力側の電流を出し、電源から抵抗の電圧降下を引きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8 V",
-      "error_span": "8 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -245,6 +245,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q12-source-p04.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "トランジスタの端子間電圧",
+      "rows": [
+        [
+          "ベース電流",
+          "(8 − 0.6) V ÷ 740 kΩ ＝ 10 μA"
+        ],
+        [
+          "コレクタ電流",
+          "10 μA × 200 ＝ 2 mA"
+        ],
+        [
+          "コレクタ抵抗の電圧",
+          "2 mA × 2 kΩ ＝ 4 V"
+        ],
+        [
+          "端子間電圧",
+          "8 V − 4 V ＝ 4 V"
+        ]
+      ],
+      "caption": "ベース電流からコレクタ電流へ",
+      "pinned_numbers": [
+        "電源 8 V",
+        "VBE 0.6 V",
+        "RB 740 kΩ",
+        "RC 2 kΩ",
+        "hFE 200"
+      ],
+      "progressive": true
     }
   ]
 }

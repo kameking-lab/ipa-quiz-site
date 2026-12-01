@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。六十ヘルツ、百かけるルート二ボルト、四分のパイラジアンです。",
+      "say": "正解は一番。合成波は六十ヘルツ、実効値は百かけるルート二ボルト、位相差は四分のパイラジアンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "二つの位相ベクトルは大きさが同じで直交します。合成ベクトルは直角二等辺三角形の斜辺に当たるので、百かけるルート二ボルトで、元の波との位相差は四十五度、つまり四分のパイラジアンです。周波数は六十ヘルツです。",
+      "say": "一番では、周波数は六十ヘルツのままで、実効値と位相だけが変わります。二つの波はどちらも六十ヘルツ、実効値百ボルトです。元の位相差は二分のパイ、つまり九十度です。電圧を長さ百の矢印で表すと、二本は直角に並びます。合成の長さは、百の二乗を二つ足して平方根を取り、百かけるルート二です。二本が同じ長さなので、合成の向きは真ん中の四十五度、四分のパイラジアンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同一周波数の波の和も、元の波と同じ周波数になります。",
+      "say": "周波数は六十ヘルツのまま、合成電圧の大きさと向きは直角二等辺三角形で求まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "60、100√2、π/3",
-      "error_span": "60、100√2、π/3",
+      "judgement_span": "π/3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -202,8 +202,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "120、100√2、π/3",
-      "error_span": "120、100√2、π/3",
+      "judgement_span": "120",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -246,6 +246,34 @@
       "literal": "120、100、π/4",
       "meaning": "選択肢の式・単位",
       "reading": "百二十ヘルツ、百ボルト、四分のパイラジアン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "位相差のある交流電圧の合成",
+      "rows": [
+        [
+          "周波数",
+          "60 Hz のまま"
+        ],
+        [
+          "実効値",
+          "√(100²＋100²) ＝ 100√2 V"
+        ],
+        [
+          "位相差",
+          "90° ÷ 2 ＝ 45° ＝ π/4 rad"
+        ]
+      ],
+      "caption": "直角に並ぶ2本の矢印を足す",
+      "pinned_numbers": [
+        "各60 Hz",
+        "各100 V",
+        "位相差 π/2 rad"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。点エーと点ビーの間の電圧が電源電圧に等しい、という記述です。",
+      "say": "正解は四番。点エーと点ビーの間の電圧が、電源と同じになるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "共振では誘導リアクタンスと容量リアクタンスの大きさが等しく、コイルとコンデンサの電圧が逆位相になります。点エーと点ビーの間では両電圧を足すとゼロです。電源電圧は抵抗にかかり、電流は電源電圧を抵抗で割った値になります。",
+      "say": "交流では、各電圧の大きさに加えて位相、つまり波のずれを考えます。四番が問う二点間には、コイルとコンデンサがあります。共振時、この二つの電圧は大きさが同じで半周期ずれます。向きが逆の二本の矢印を足すのと同じで、合計はゼロです。抵抗には電源の電圧がかかるので、一番の電流は電源電圧を抵抗で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共振時に相殺するのは、コイルとコンデンサの電圧を位相込みで足した結果です。",
+      "say": "直列共振では、コイルとコンデンサの電圧が打ち消し合い、電源電圧は抵抗にかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "İ=V̇/R〔A〕。",
+      "judgement_span": "V̇/R",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
@@ -212,15 +212,15 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "V̇_ab=V̇〔V〕。",
-      "error_span": "V̇_ab=V̇〔V〕。",
+      "judgement_span": "V̇_ab=V̇",
+      "error_span": "V̇_ab=V̇",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "V̇_C と V̇_L の位相差は π〔rad〕。",
+      "judgement_span": "π",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
@@ -264,6 +264,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q08-source-p03.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "直列共振での電圧",
+      "rows": [
+        [
+          "コイルとコンデンサ",
+          "同じ大きさ、位相差 π rad"
+        ],
+        [
+          "2点間の合計電圧",
+          "0 V"
+        ],
+        [
+          "抵抗の電圧",
+          "電源電圧 V"
+        ]
+      ],
+      "caption": "大きさに加えて位相も計算する"
     }
   ]
 }

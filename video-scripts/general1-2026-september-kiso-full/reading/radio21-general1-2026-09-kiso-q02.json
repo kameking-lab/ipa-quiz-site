@@ -166,7 +166,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。イ、うず電流損、小さいです。",
+      "say": "正解は一番。向きはイ、熱損失はうず電流損、抵抗率が大きいと損失は小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "増える磁束を打ち消すように、金属板にはアの向きに誘導電流が流れます。この電流の発熱がうず電流損です。磁束の変化率が同じなら、抵抗率が大きいほど流れる電流は小さくなり、損失も小さくなります。",
+      "say": "磁束は、ある面を貫く磁界の量です。一番のイは、磁束の増加を打ち消すような磁界を作る向きです。磁束が出てくる側から板を見ると、磁束は手前向きです。それを打ち消す奥向きの磁界を作るには、電流が時計回りになります。これがレンツの法則です。金属板の中を輪のように流れる電流をうず電流と呼び、その発熱をうず電流損と呼びます。磁束の変化率が同じなら、電流を起こす電圧も同じです。抵抗率が大きいと電流が小さくなり、発熱による損失も小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘導電流の向きは磁束の変化を妨げる向きです。",
+      "say": "磁束の変化を妨げる向きにうず電流が流れ、抵抗率が大きいほど同じ変化での発熱は減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,32 +208,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、うず電流損、大きい",
-      "error_span": "イ、うず電流損、大きい",
+      "judgement_span": "大きい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ヒステリシス損、大きい",
-      "error_span": "イ、ヒステリシス損、大きい",
+      "judgement_span": "ヒステリシス損",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア、うず電流損、大きい",
-      "error_span": "ア、うず電流損、大きい",
+      "judgement_span": "ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ア、ヒステリシス損、小さい",
-      "error_span": "ア、ヒステリシス損、小さい",
+      "judgement_span": "ヒステリシス損",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -261,6 +261,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general1/2026/radio21-general1-2026-09-kiso-q02-source-p01.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "うず電流と熱損失",
+      "rows": [
+        [
+          "磁束が変化",
+          "金属板に電圧が生じる"
+        ],
+        [
+          "電圧が電流を流す",
+          "板の中をうず電流が回る"
+        ],
+        [
+          "抵抗率が大きい",
+          "同じ電圧では電流と損失が小さい"
+        ]
+      ],
+      "caption": "電流の向きは磁束の増加を妨げる側"
     }
   ]
 }
