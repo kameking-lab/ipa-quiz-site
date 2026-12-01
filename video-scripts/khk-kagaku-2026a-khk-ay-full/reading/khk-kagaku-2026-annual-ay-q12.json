@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イとニの記述です。",
+      "say": "正解は2番。廃ガスを吸収処理するイと、蒸気の幕を使うニです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イでは、亜硫酸ガスを適切な能力のアルカリ性吸収設備で処理します。ロは放出流速が大きいときの吹消えと、火炎が内部へ戻る逆火を混同しています。ハは、半導体式で不活性ガスを含むすべてのガスを検知できるとした点が誤りです。ニは、蒸気の幕で漏えいガスを火源から隔て、希釈や拡散を促す設備です。",
+      "say": "イは、亜硫酸ガスを含む排ガスをアルカリ性の液で処理する記述です。酸性のガスを液に取り込み、放出される量を抑えます。ニは、蒸気の幕で漏れたガスを火元から隔てる方法です。漏れたガスを薄めたり散らしたりする効果もあります。ロは、ガスが速く出すぎると逆火が起きると言っています。逆火は炎が装置の中へ戻ることです。ガスが速く出すぎると起きやすいのは、炎が吹き飛ばされて消える現象です。ハは、半導体式ですべてのガスを検知できるとしています。センサーが反応するガスの種類には限りがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "防災設備は、ガスの性質や設備の目的に応じて、除害、検知、火源との隔離などを行います。",
+      "say": "除害、検知、火元との隔離は、漏えい対策でそれぞれ違う役割を受け持ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,8 +196,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -213,23 +213,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -264,6 +264,33 @@
     {
       "claim": "イでは、亜硫酸ガスを適切な能力のアルカリ性吸収設備で処理します。ロは放出流速が大きいときの吹消えと、火炎が内部へ戻る逆火を混同しています。ハは、半導体式で不活性ガスを含むすべてのガスを検知できるとした点が誤りです。ニは、蒸気の幕で漏えいガスを火源から隔て、希釈や拡散を促す設備です。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "防災設備の役割と限界",
+      "rows": [
+        [
+          "イ ガス吸収",
+          "排ガスから対象成分を取り除く"
+        ],
+        [
+          "ニ 蒸気の幕",
+          "漏えいガスを火元から隔てる"
+        ],
+        [
+          "ロ フレアー",
+          "流速が過大なら吹消え側"
+        ],
+        [
+          "ハ 半導体センサー",
+          "すべてのガスには反応しない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "検知器は対象ガスに合うものを使う"
     }
   ]
 }

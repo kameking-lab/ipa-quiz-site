@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イとロとハの記述です。",
+      "say": "正解は4番。液の層が混ざるイ、検出器の多数決を使うロ、局所過熱のハです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イでは、液化天然ガスの二層が急に混ざり、多量の蒸発ガスを生じるロールオーバが起こることがあります。ロのように、三つの検出端のうち二つが異常を示すことを作動条件にすると、検出系を冗長化できます。ハでは、反応や加熱が局所に偏ってホットスポットが発生します。ニは名称が逆です。軽度の液漏れがウィーピングで、激しい液降下がダンピングです。",
+      "say": "イは、液化天然ガスが上下2層に分かれたときの話です。外から熱が入るなどして層の密度の差が小さくなると、急に混ざってガスが多く発生することがあります。これをロールオーバといいます。ロは、3個の温度検出器のうち2個が異常を示したら止める仕組みです。1個の信号だけで異常を決めずに済みます。ハは、反応や加熱が狭い場所に集中する記述です。この高温部分がホットスポットです。温度が上がると材料の強さが落ちることがあります。ニは、液漏れが激しいほうをウィーピングと呼んでいます。軽い液漏れがウィーピングで、激しい液落ちがダンピングです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "運転管理では、液の成層、検出端の異常、機器の局部過熱などを区別して監視します。",
+      "say": "液がどう動くか、計器が何を検知するか、熱がどこに集まるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,8 +196,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -205,15 +205,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -228,8 +228,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -269,6 +269,33 @@
     {
       "claim": "イでは、液化天然ガスの二層が急に混ざり、多量の蒸発ガスを生じるロールオーバが起こることがあります。ロのように、三つの検出端のうち二つが異常を示すことを作動条件にすると、検出系を冗長化できます。ハでは、反応や加熱が局所に偏ってホットスポットが発生します。ニは名称が逆です。軽度の液漏れがウィーピングで、激しい液降下がダンピングです。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "運転中に見分ける現象",
+      "rows": [
+        [
+          "ロールオーバ",
+          "分かれていた液の層が急に混ざる"
+        ],
+        [
+          "検出器の多数決",
+          "3個のうち2個で異常判定"
+        ],
+        [
+          "ホットスポット",
+          "局所的に温度が上がる"
+        ],
+        [
+          "トレイの液落ち",
+          "軽いとウィーピング、激しいとダンピング"
+        ]
+      ],
+      "progressive": true,
+      "caption": "現象の名前を起き方と結び付ける"
     }
   ]
 }

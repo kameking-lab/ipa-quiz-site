@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。イとロとハの記述です。",
+      "say": "正解は4番。流量計のイ、ガス分析のロ、安全側に設計するハです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イの計器は、流体の圧力と速度の関係を利用します。ロのガスクロマトグラフは、成分による通過時間の差を利用します。ハのフェールセーフは、異常が起きても安全側に移る設計です。ニは積分動作と微分動作の役割を入れ替えています。積分は偏差を積み上げてオフセットをなくし、微分は偏差の変化をとらえます。",
+      "say": "イは、流量計やピトー管がベルヌーイの定理を使うという記述です。流れの速さと圧力の関係を使うので、圧力の差から流れの速さなどを求められます。ロは、混合ガスの成分が細い管を通り抜ける速さの差を利用します。出てくる時刻が違うので、成分を分けて検出できます。ハは、故障しても安全な状態になるよう設計するフェールセーフです。ニは、積分と微分の役割を取り違えています。目標とのずれが残るときは、積分でずれを積み上げて修正します。微分がとらえるのは、ずれが変わる速さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "比例、積分、微分制御で、定常時の偏差をなくす役割を持つのは積分動作です。",
+      "say": "制御では、ずれが残っているのか、ずれが急に変わっているのかを分けて考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -197,8 +197,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -206,15 +206,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,8 +229,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -285,6 +285,33 @@
     {
       "claim": "イの計器は、流体の圧力と速度の関係を利用します。ロのガスクロマトグラフは、成分による通過時間の差を利用します。ハのフェールセーフは、異常が起きても安全側に移る設計です。ニは積分動作と微分動作の役割を入れ替えています。積分は偏差を積み上げてオフセットをなくし、微分は偏差の変化をとらえます。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "計装と制御の判断点",
+      "rows": [
+        [
+          "差圧を使う計器",
+          "圧力差から流れを調べる"
+        ],
+        [
+          "ガス分析計",
+          "通過する時間の違いで成分を分ける"
+        ],
+        [
+          "フェールセーフ",
+          "故障時に安全側へ移る設計"
+        ],
+        [
+          "PID制御",
+          "積分は残るずれ、微分はずれの変化"
+        ]
+      ],
+      "progressive": true,
+      "caption": "積分と微分はそれぞれ別の働き"
     }
   ]
 }

@@ -168,7 +168,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ロとハの記述です。",
+      "say": "正解は2番。伝熱速度のロと、温度を変えて吸着と脱着を行うハです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イは、操作温度を高くすれば物理吸収が進むとした点が誤りです。一般に温度を上げると気体の溶解度は低下します。ロは、熱交換器の三つの要素と伝熱速度の関係です。ハのティーエスエーでは温度を変えて吸着と脱着を行います。ニは、層流の管摩擦係数がレイノルズ数に比例するとした点が誤りで、実際は反比例します。",
+      "say": "ロは、熱交換器がどれだけ速く熱を渡すかを求める話です。二つの流体の平均的な温度差、熱を渡す面の広さ、熱の通りやすさを掛けます。ハは、吸着と脱着を温度で切り替える方法です。吸着は表面に物質をとどめること、脱着は表面から外すことです。この切り替えは、不純物が比較的少ないガスの精製などに使われます。イは、液体にガスを溶かすとき温度を上げればよいとしています。一般に、液の温度が高いほど気体は溶けにくくなります。ニは、整った流れで摩擦係数がレイノルズ数に比例するという記述です。この数は流れ方の目安で、層流では摩擦係数は逆に小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱交換器の伝熱速度は、対数平均温度差、伝熱面積、総括伝熱係数の積です。",
+      "say": "熱を渡す、液に溶かす、表面につけるという違いを押さえると式や装置を見分けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,8 +199,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -215,24 +215,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -272,6 +272,33 @@
     {
       "claim": "イは、操作温度を高くすれば物理吸収が進むとした点が誤りです。一般に温度を上げると気体の溶解度は低下します。ロは、熱交換器の三つの要素と伝熱速度の関係です。ハのティーエスエーでは温度を変えて吸着と脱着を行います。ニは、層流の管摩擦係数がレイノルズ数に比例するとした点が誤りで、実際は反比例します。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "熱移動と分離を見分ける",
+      "rows": [
+        [
+          "熱交換",
+          "温度差・面積・総括伝熱係数を掛ける"
+        ],
+        [
+          "TSA",
+          "温度で吸着と脱着を切り替える"
+        ],
+        [
+          "物理吸収",
+          "高温ほど気体は一般に溶けにくい"
+        ],
+        [
+          "層流",
+          "管摩擦係数はレイノルズ数に反比例"
+        ]
+      ],
+      "progressive": true,
+      "caption": "温度の働きは方式によって違う"
     }
   ]
 }

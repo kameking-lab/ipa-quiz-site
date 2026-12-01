@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。イとニの記述です。",
+      "say": "正解は1番。水素の性質を述べたイと、塩素の性質を述べたニです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "イの水素は密度が小さく、拡散速度と熱伝導度が大きいガスです。ロは、エチレンが水によく溶けるとした点が誤りです。ハについて、燃焼中のマグネシウムやナトリウムは二酸化炭素とも反応します。ニの通り、塩素は強い酸化作用を持ち、常温で乾燥していれば鉄への腐食性が小さくなります。",
+      "say": "イは、水素が軽く、空気中に速く広がり、熱を伝えやすいという記述です。ガスの密度は、同じ体積あたりの重さで比べます。水素はその重さが小さいガスです。ニは、塩素が燃焼を助ける性質を持ち、常温で乾燥していれば鉄をほとんど腐食させないという記述です。水分がある場合にも同じとは考えられません。ロは、エチレンが水によく溶けるので、水で吸収できるとしています。エチレンは水に溶けにくいため、この方法は適しません。ハは、二酸化炭素で金属の火を消せるとしています。燃焼中のマグネシウムやナトリウムは二酸化炭素とも反応しうるので、使えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスの物性によって漏えい時の処理や消火への適否が変わります。",
+      "say": "ガスの安全対策を考えるときは、相手の物質や水分の有無も確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,32 +204,32 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -264,6 +264,33 @@
     {
       "claim": "イの水素は密度が小さく、拡散速度と熱伝導度が大きいガスです。ロは、エチレンが水によく溶けるとした点が誤りです。ハについて、燃焼中のマグネシウムやナトリウムは二酸化炭素とも反応します。ニの通り、塩素は強い酸化作用を持ち、常温で乾燥していれば鉄への腐食性が小さくなります。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ガスの性質と判断点",
+      "rows": [
+        [
+          "水素",
+          "密度が小さく広がりやすい"
+        ],
+        [
+          "塩素",
+          "強い酸化力、乾燥時は鉄への腐食性が小さい"
+        ],
+        [
+          "エチレン",
+          "水に溶けにくい"
+        ],
+        [
+          "二酸化炭素",
+          "燃焼中の金属と反応する場合がある"
+        ]
+      ],
+      "progressive": true,
+      "caption": "水への溶け方と消火への適否は個別に確認"
     }
   ]
 }

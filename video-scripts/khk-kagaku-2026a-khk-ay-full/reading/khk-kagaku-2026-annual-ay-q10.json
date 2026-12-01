@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ロとハの記述です。",
+      "say": "正解は3番。避雷接地のロと、液体から電荷が抜けるハです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "イについて、導体の静電エネルギーは、電荷を二乗した値を静電容量の2倍で割った値です。静電容量には反比例します。ロの避雷接地では接地抵抗と周囲との電位差を小さくします。ハのように、導電率が高い液体では、接地された容器で電荷が早く減少します。ニは、保安接地の抵抗値を機器の外箱の大きさで決めるとした点が誤りです。",
+      "say": "ロは、雷に備えて接地抵抗と周囲の電位差を小さくする記述です。接地は電気を地面に逃がすつなぎ方です。建物と周りで電圧の差が小さければ、意図しない放電を防ぎやすくなります。ハは、電気を通しやすい液体ほど早く電荷を失うという記述です。接地した金属容器に電荷が移りやすいのが理由です。イは、電荷量が同じなら容量が大きいほど放電のエネルギーも大きいとしています。静電容量は電気をためやすい度合いです。同じ電荷量なら、容量が大きいほど電圧が下がるので、エネルギーは小さくなります。ニは、保安接地の抵抗値を外箱の大きさで決めるとしています。求める接地は電気設備の区分や使用条件で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "静電気対策では電荷を逃がす経路を設け、雷に対しては電位差を小さくします。",
+      "say": "接地では、電荷を逃がす道と、もの同士の電圧差の両方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,16 +196,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -220,16 +220,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -269,6 +269,33 @@
     {
       "claim": "イについて、導体の静電エネルギーは、電荷を二乗した値を静電容量の2倍で割った値です。静電容量には反比例します。ロの避雷接地では接地抵抗と周囲との電位差を小さくします。ハのように、導電率が高い液体では、接地された容器で電荷が早く減少します。ニは、保安接地の抵抗値を機器の外箱の大きさで決めるとした点が誤りです。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "静電気と接地の判断点",
+      "rows": [
+        [
+          "避雷接地",
+          "周囲との電位差を小さくする"
+        ],
+        [
+          "液体の電荷",
+          "導電率が高いほど減少が速い"
+        ],
+        [
+          "静電エネルギー",
+          "Q² ÷ (2C)"
+        ],
+        [
+          "保安接地",
+          "機器の区分や使用条件に従う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "Qは電荷量、Cは静電容量"
     }
   ]
 }

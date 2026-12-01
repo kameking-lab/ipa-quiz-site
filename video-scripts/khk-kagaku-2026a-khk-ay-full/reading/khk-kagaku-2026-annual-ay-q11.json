@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ロとハとニの記述です。",
+      "say": "正解は5番。検査用の弁を閉じるロ、破裂板を試験するハ、ばね式安全弁のニです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イは、貯槽と架台を別の基礎にすると、地震時に接続部が相対的な動きで損傷するおそれがあるため誤りです。ロは、検査用のバイパス弁は通常運転時に閉じるとしています。ハでは、ロット単位で破裂板の作動圧力を確認します。ニの安全弁では、流体圧力が下がるとばねの力で弁が閉じます。",
+      "say": "ロは、弁を検査するための抜け道を普段は閉じる記述です。この抜け道が開いていると、緊急時に本来の弁で流れを止めても別経路から流れます。ハは、同じまとまりで作った破裂板から所定の枚数を選んで試験するという記述です。破裂板は圧力が上がりすぎたときに裂けて、圧力を逃がします。ニは、圧力が下がるとばねで弁が閉じる話です。開く力と、閉じようとする力の釣り合いで動きます。イは、緊急遮断装置の台を貯槽と別の基礎に置いています。地震で別々に揺れると、両者のつなぎ目に力がかかって損傷するおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "緊急遮断装置、安全弁、破裂板は、試験方法や異常時に働く仕組みがそれぞれ異なります。",
+      "say": "緊急時に流れを止める装置と、圧力を逃がす装置は、受け持つ役割が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,16 +196,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -213,15 +213,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -264,6 +264,33 @@
     {
       "claim": "イは、貯槽と架台を別の基礎にすると、地震時に接続部が相対的な動きで損傷するおそれがあるため誤りです。ロは、検査用のバイパス弁は通常運転時に閉じるとしています。ハでは、ロット単位で破裂板の作動圧力を確認します。ニの安全弁では、流体圧力が下がるとばねの力で弁が閉じます。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "弁と破裂板の役割",
+      "rows": [
+        [
+          "ロ 検査用バイパス弁",
+          "通常は閉めておく"
+        ],
+        [
+          "ハ 破裂板",
+          "同じ製作ロットから抜き取って試験"
+        ],
+        [
+          "ニ ばね式安全弁",
+          "圧力が下がると閉じる"
+        ],
+        [
+          "イ 別々の基礎",
+          "揺れ方の違いが接続部に負担"
+        ]
+      ],
+      "progressive": true,
+      "caption": "異常時に働く仕組みまで確認"
     }
   ]
 }

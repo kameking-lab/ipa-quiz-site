@@ -168,7 +168,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ロとニの記述です。",
+      "say": "正解は2番。消炎距離を扱うロと、燃焼速度を比べたニです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イは、爆ごう範囲が爆発範囲より広いとした点が誤りです。ロの消炎距離は、火炎の熱が逃げて燃焼が続かなくなる限界の間隔です。ハは、液体のミストも燃焼や爆発を起こすことがあるため誤りです。ニの通り、設問の条件では、水素と空気の混合ガスの最大燃焼速度は、プロパンと空気の混合ガスより大きくなります。",
+      "say": "ロは、火が続かなくなるフランジの間隔の話です。フランジはここでは電極の周りに付く板です。板の間が狭いと火から熱が奪われ、炎が広がりにくくなります。その限界が消炎距離です。ニは、常温、大気圧で水素とプロパンの燃焼速度を比べています。この条件では水素と空気の混合ガスのほうが速く燃えます。イは爆ごう範囲のほうが広いという記述です。衝撃波を伴う爆ごうが起きる条件は、爆発の条件より限られます。ハは液滴が全部蒸発しないと爆発しないとしています。空気中の細かい液滴にも燃焼の危険があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消炎距離は火炎が伝わらなくなる限界を表し、最大燃焼速度は混合するガスによって異なります。",
+      "say": "炎が消える条件と、炎が伝わる速さは、別々に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,8 +199,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -215,24 +215,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -267,6 +267,33 @@
     {
       "claim": "イは、爆ごう範囲が爆発範囲より広いとした点が誤りです。ロの消炎距離は、火炎の熱が逃げて燃焼が続かなくなる限界の間隔です。ハは、液体のミストも燃焼や爆発を起こすことがあるため誤りです。ニの通り、設問の条件では、水素と空気の混合ガスの最大燃焼速度は、プロパンと空気の混合ガスより大きくなります。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "火炎の広がりと消える条件",
+      "rows": [
+        [
+          "ロ 消炎距離",
+          "間隔が狭いと熱が逃げて炎が続かない"
+        ],
+        [
+          "ニ 燃焼速度",
+          "同じ温度と圧力の条件で比較"
+        ],
+        [
+          "イ 爆ごう",
+          "爆発より発生条件が限られる"
+        ],
+        [
+          "ハ 液滴",
+          "霧の状態でも燃焼の危険がある"
+        ]
+      ],
+      "progressive": true,
+      "caption": "消炎距離と燃焼速度は別の指標"
     }
   ]
 }

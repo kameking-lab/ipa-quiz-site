@@ -168,7 +168,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イとハとニの記述です。",
+      "say": "正解は5番。配管のイ、浸透探傷のハ、材料から出る波を調べるニです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イでは、流れの差圧と放射線透過試験を、閉塞や弁の作動不良の診断に使います。ロは、渦電流探傷試験を熱交換器チューブの局部減肉の検出に使わないとした点が誤りです。ハの染色法と蛍光法には、浸透、余剰液の除去、現像、観察の工程があります。ニのアコースティック、エミッション試験は、欠陥などから出る弾性波をとらえる非破壊試験です。",
+      "say": "イは、配管の詰まりや弁の異常を調べる記述です。前後の圧力の違いは流れにくさを、放射線を通した像は内部の状態を知る手がかりにします。ハは、傷を見付ける浸透探傷を染色法と蛍光法に分けています。どちらも液を傷に染み込ませ、表面に余った液を除きます。その後、傷の中からにじみ出た液が見えるようにします。ニは、材料が変形するときに出る波をセンサーで拾う方法です。傷が広がるような変化を、材料を切り開かずに調べます。ロは、渦電流探傷が熱交換器の管の肉厚の減りに使われないとしています。電気を通す管では、肉厚が減ると誘導された電流が変わるので、検出に使えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査法は、閉塞、減肉、表面のきず、欠陥の進展など、何を検出したいかに応じて選びます。",
+      "say": "傷を探すときは、内部、表面、厚さの変化のどれを知りたいかで方法を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,16 +200,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -217,15 +217,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -268,6 +268,33 @@
     {
       "claim": "イでは、流れの差圧と放射線透過試験を、閉塞や弁の作動不良の診断に使います。ロは、渦電流探傷試験を熱交換器チューブの局部減肉の検出に使わないとした点が誤りです。ハの染色法と蛍光法には、浸透、余剰液の除去、現像、観察の工程があります。ニのアコースティック・エミッション試験は、欠陥などから出る弾性波をとらえる非破壊試験です。",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "調べる対象と検査法",
+      "rows": [
+        [
+          "詰まりや弁",
+          "差圧測定、放射線透過"
+        ],
+        [
+          "表面に開いた傷",
+          "浸透探傷"
+        ],
+        [
+          "広がる傷の変化",
+          "アコースティック・エミッション"
+        ],
+        [
+          "管の局部減肉",
+          "渦電流探傷"
+        ]
+      ],
+      "progressive": true,
+      "caption": "傷の場所や変化に合わせて選ぶ"
     }
   ]
 }
