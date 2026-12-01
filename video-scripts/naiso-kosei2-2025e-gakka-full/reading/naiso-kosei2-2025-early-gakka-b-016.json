@@ -1,0 +1,211 @@
+{
+  "question_id": "naiso-kosei2-2025-early-gakka-b-016",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる数値として、正しいものはどれか。\n日本産業規格(JIS)によれば、鋼製壁下地材の鋼製部材の組合せにおいて、区分記号90形におけるスタッドの長さは、( )m以下とされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "4.0"
+      },
+      {
+        "label_official": "ロ",
+        "text": "4.5"
+      },
+      {
+        "label_official": "ハ",
+        "text": "5.0"
+      },
+      {
+        "label_official": "ニ",
+        "text": "5.5"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "日本産業規格で、90形スタッドの長さは何メートル以下か。正しいものを一つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。壁下地のスタッドの長さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄アに当てはまる数値として、正しいものはどれか。日本産業規格によれば、鋼製壁下地材の鋼製部材の組合せにおいて、区分記号90形におけるスタッドの長さは、空欄アの数値のメートル以下とされている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。4.0メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。4.5メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。5.0メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。5.5メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格で、90形スタッドの長さは何メートル以下か。正しいものを一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。九十形のスタッドの長さは四点五メートル以下です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの四点五メートルは、鋼製壁下地の九十形で使うスタッドの長さの上限です。スタッドは、床から天井側へ立てる部材です。部材の区分によって上限が決まるため、九十形という条件を確認します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "スタッドの長さは、鋼製下地の区分記号と一緒に確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "4.0",
+      "error_span": "4.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "4.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "5.0",
+      "error_span": "5.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "5.5",
+      "error_span": "5.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋めの同一語句",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "空欄アm",
+      "meaning": "空欄の単位",
+      "reading": "空欄アの数値のメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "長さの単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "鋼製壁下地のスタッド",
+      "rows": [
+        [
+          "部材の区分",
+          "90形"
+        ],
+        [
+          "長さ",
+          "4.5 m以下"
+        ]
+      ]
+    }
+  ]
+}

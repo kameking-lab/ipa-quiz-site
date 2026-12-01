@@ -1,0 +1,214 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "場面に応じた紹介について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "上司を取引先に紹介するとき－「弊社の販売部長の山田です」"
+      },
+      {
+        "label_official": "イ",
+        "text": "役職がある取引先の相手を社内の人に紹介するとき－「全商商事の新井常務です」"
+      },
+      {
+        "label_official": "ウ",
+        "text": "同僚を取引先に紹介するとき－「第２営業部の鈴木です」"
+      },
+      {
+        "label_official": "エ",
+        "text": "年下の取引先の相手を上司に紹介するとき－「新宿商会の佐藤です」"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "場面に応じた紹介について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の11。社内外の人の紹介。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "場面に応じた紹介について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。上司を取引先に紹介するとき、弊社の販売部長の山田です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。役職がある取引先の相手を社内の人に紹介するとき、全商商事の新井常務です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。同僚を取引先に紹介するとき、第2営業部の鈴木です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。年下の取引先の相手を上司に紹介するとき、新宿商会の佐藤です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "場面に応じた紹介について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエ。他社の佐藤さんを敬称なしで自社の上司に紹介する例です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "エは、年下の取引先の人を、新宿商会の佐藤です、と紹介する例でした。他社の人には年下でも敬意を示します。例えば、新宿商会の佐藤様です、と紹介できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、自社の部長を、弊社の販売部長の山田です、と紹介する例でした。社外の人には、自社の人の名前に敬称を付けません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、取引先の人を、全商商事の新井常務です、と紹介する例でした。相手の役職を呼び名として添え、他社の人への敬意を示します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "紹介するときは、相手が年上か年下かより、自社の人か他社の人かに着目します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "上司を取引先に紹介するとき－「弊社の販売部長の山田です」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "役職がある取引先の相手を社内の人に紹介するとき－「全商商事の新井常務です」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "同僚を取引先に紹介するとき－「第２営業部の鈴木です」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "年下の取引先の相手を上司に紹介するとき－「新宿商会の佐藤です」",
+      "error_span": "年下の取引先の相手を上司に紹介するとき－「新宿商会の佐藤です」",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "－",
+      "meaning": "組合せや対話の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "社内外の人を紹介するとき",
+      "rows": [
+        [
+          "自社の部長を社外に紹介",
+          "販売部長の山田"
+        ],
+        [
+          "他社の人を自社に紹介",
+          "新井常務・佐藤様"
+        ]
+      ]
+    }
+  ]
+}

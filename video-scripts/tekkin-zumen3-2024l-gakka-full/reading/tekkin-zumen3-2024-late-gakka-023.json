@@ -1,0 +1,199 @@
+{
+  "question_id": "tekkin-zumen3-2024-late-gakka-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D19D20-3%E7%B4%9A%E3%80%80%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-D19-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)の建築製図通則によれば、次図は、片開きとびらを表す平面表示記号である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "日本産業規格の建築製図通則で、説明した平面表示記号は片開きとびらを表しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問二十三。建具の平面表示記号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "diagram-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "diagram-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "壁の開口を横に描いた平面記号です。開口の右側から一本の線が壁に直角に伸び、線の先端から開口の左側へ四分の一円の弧が描かれています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジスの建築製図通則によれば、説明した平面表示記号は、片開きとびらを表す平面表示記号である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格の建築製図通則で、説明した平面表示記号は片開きとびらを表しますか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この形式は片開き窓を表します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "片開きとびらの平面記号、という記述でした。片開きは、一方の端を軸にして開く形です。開く軌道は円の一部なので、記号では弧を使います。建築製図通則では、開口を横切る線に片開きの弧が添えられたこの形式は窓です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "弧で開き方を読み、開口の線を合わせて窓と判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "片開きとびらを表す平面表示記号",
+      "error_span": "片開きとびらを表す",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "片開きとびらを表す平面表示記号",
+      "error_span": "片開きとびらを表す",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "JIS A 0150付表1では設問の形を片開き窓として掲載している。",
+      "source": "https://kikakurui.com/a0/A0150-1999-01.html#page-12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "規格、方式、材料、試験または技術の略称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧で囲まれた語の開始",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧で囲まれた語の終了",
+      "reading": "音声上の区切り"
+    },
+    {
+      "literal": "正しい（○）",
+      "meaning": "真偽法の解答記号",
+      "reading": "まる、正しい。"
+    },
+    {
+      "literal": "誤り（×）",
+      "meaning": "真偽法の解答記号",
+      "reading": "ばつ、誤り。"
+    }
+  ]
+}

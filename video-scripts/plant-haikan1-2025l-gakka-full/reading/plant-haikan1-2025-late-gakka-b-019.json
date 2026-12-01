@@ -1,0 +1,245 @@
+{
+  "question_id": "plant-haikan1-2025-late-gakka-b-019",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B45-%E9%85%8D%E7%AE%A1%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)において、製造時の焼戻し温度が650℃以上とされているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "SUS304TP"
+      },
+      {
+        "label_official": "ロ",
+        "text": "STPT370"
+      },
+      {
+        "label_official": "ハ",
+        "text": "STPT480"
+      },
+      {
+        "label_official": "ニ",
+        "text": "STPA24"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "日本産業規格で、製造時の焼戻し温度が650度シー以上とされるものはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。鋼管の焼戻し温度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジスにおいて、製造時の焼戻し温度が650度シー以上とされているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エスユーエス304ティーピー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。エスティーピーティー370。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。エスティーピーティー480。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。エスティーピーエー24。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格で、製造時の焼戻し温度が650度シー以上とされるものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。六百五十度以上で焼戻しを行うのはエスティーピーエー二十四です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニのエスティーピーエー二十四は、合金鋼鋼管の種類を示す記号です。焼戻しは、硬くなった鋼を再び温め、粘りなどの性質を整える工程です。この管の製造時には、規格が六百五十度以上の条件を定めます。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのエスユーエス三百四ティーピーは、オーステナイト系のステンレス鋼管です。設問で指定された焼戻し条件の鋼種とは区分が違います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロのエスティーピーティー三百七十は、高温用でも炭素鋼鋼管の区分です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのエスティーピーティー四百八十も、高温配管用炭素鋼鋼管の別の種類です。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "焼戻し温度は、使うときの温度とは別に、鋼管を製造する条件として決まります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SUS304TP",
+      "error_span": "SUS304TP",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "STPT370",
+      "error_span": "STPT370",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "STPT480",
+      "error_span": "STPT480",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "STPA24",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "セルシウス温度",
+      "reading": "度シー"
+    },
+    {
+      "literal": "SUS",
+      "meaning": "原文の英字・型式・変数",
+      "reading": "エスユーエス"
+    },
+    {
+      "literal": "TP",
+      "meaning": "原文の英字・型式・変数",
+      "reading": "ティーピー"
+    },
+    {
+      "literal": "STPT",
+      "meaning": "原文の英字・型式・変数",
+      "reading": "エスティーピーティー"
+    },
+    {
+      "literal": "STPA",
+      "meaning": "原文の英字・型式・変数",
+      "reading": "エスティーピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "鋼管製造時の焼戻し",
+      "rows": [
+        [
+          "対象",
+          "STPA24"
+        ],
+        [
+          "温度",
+          "650℃以上"
+        ]
+      ]
+    }
+  ]
+}

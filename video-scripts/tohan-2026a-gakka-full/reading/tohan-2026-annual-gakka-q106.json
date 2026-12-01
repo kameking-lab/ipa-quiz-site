@@ -1,0 +1,333 @@
+{
+  "question_id": "tohan-2026-annual-gakka-q106",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-085920-723",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/2026-10-05-090008-312"
+  },
+  "original": {
+    "prompt": "一般用医薬品の添付文書等において、「次の人は使用（服用）しないこと」の項目中に「次の診断を受けた人」として記載することとされている次の基礎疾患等と医薬品成分等の組合せの正誤について、正しい組合せはどれか。基礎疾患等      医薬品成分等\n\nａ 甲状腺機能障害 ―― スクラルファートを含む胃腸薬\n\nｂ 心臓病 ―――――― 芍　薬甘草湯\n\nｃ 高血圧 ―――――― アルジオキサを含む胃腸薬\n\nｄ 糖尿病 ―――――― プソイドエフェドリン塩酸塩",
+    "conditions": [
+      "表の項目は、基礎疾患等と医薬品成分等。",
+      "a。甲状腺機能障害、スクラルファートを含む胃腸薬",
+      "b。心臓病、芍 薬甘草湯",
+      "c。高血圧、アルジオキサを含む胃腸薬",
+      "d。糖尿病、プソイドエフェドリン塩酸塩"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "a：誤　b：誤　c：正　d：正"
+      },
+      {
+        "label_official": "2",
+        "text": "a：誤　b：正　c：誤　d：正"
+      },
+      {
+        "label_official": "3",
+        "text": "a：正　b：誤　c：誤　d：誤"
+      },
+      {
+        "label_official": "4",
+        "text": "a：正　b：誤　c：正　d：正"
+      },
+      {
+        "label_official": "5",
+        "text": "a：誤　b：正　c：正　d：誤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "ask": {
+    "text": "使用しない人の基礎疾患と医薬品成分について、正誤の正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "a：誤　b：誤　c：正　d：正",
+      "error_span": "a：誤　b：誤　c：正　d：正",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "a：誤　b：正　c：誤　d：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "a：正　b：誤　c：誤　d：誤",
+      "error_span": "a：正　b：誤　c：誤　d：誤",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "a：正　b：誤　c：正　d：正",
+      "error_span": "a：正　b：誤　c：正　d：正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "a：誤　b：正　c：正　d：誤",
+      "error_span": "a：誤　b：正　c：正　d：誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問106。基礎疾患と使用制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一般用医薬品の添付文書等において、次の人は使用、服用、しないこと、の項目中に、次の診断を受けた人、として記載することとされている次の基礎疾患等と医薬品成分等の組合せの正誤について、正しい組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表の項目は、基礎疾患等と医薬品成分等。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エー。甲状腺機能障害、スクラルファートを含む胃腸薬。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ビー。心臓病、芍薬甘草湯。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "シー。高血圧、アルジオキサを含む胃腸薬。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ディー。糖尿病、プソイドエフェドリン塩酸塩。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、誤り。ビー、誤り。シー、正しい。ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、誤り。ビー、正しい。シー、誤り。ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、正しい。ビー、誤り。シー、誤り。ディー、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、正しい。ビー、誤り。シー、正しい。ディー、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー、誤り。ビー、正しい。シー、正しい。ディー、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "使用しない人の基礎疾患と医薬品成分について、正誤の正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。心臓病と芍薬甘草湯、糖尿病とプソイドエフェドリンの組合せが正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "二番はビーとディーが正しい組合せでした。芍薬甘草湯は心臓病と診断された人、プソイドエフェドリンは糖尿病と診断された人が使わないように記載される例です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番はビーを誤り、シーを正しいとしました。心臓病と芍薬甘草湯は正しい組合せです。アルジオキサを含む胃腸薬で問われる組合せは、透析を受けている人です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番はエーのスクラルファートを甲状腺機能障害と結びつけました。アルジオキサと同じようにアルミニウムを含む成分で、透析を受けている人の制限を確認します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "使わない人の条件は、どの成分と、どの診断や治療が対応するかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "原文の記号または英字",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の記号または英字",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の記号または英字",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の記号または英字",
+      "reading": "ディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "心臓病と芍薬甘草湯、糖尿病とプソイドエフェドリン塩酸塩の組合せが正しいです。スクラルファートとアルジオキサはアルミニウムを含むため、透析療法を受けている人への注意を、設問の甲状腺機能障害や高血圧と混同しないようにします。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000082537.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "成分と使用制限の目印",
+      "rows": [
+        [
+          "芍薬甘草湯",
+          "心臓病"
+        ],
+        [
+          "プソイドエフェドリン",
+          "糖尿病"
+        ],
+        [
+          "スクラルファート、アルジオキサ",
+          "透析療法"
+        ]
+      ]
+    }
+  ]
+}

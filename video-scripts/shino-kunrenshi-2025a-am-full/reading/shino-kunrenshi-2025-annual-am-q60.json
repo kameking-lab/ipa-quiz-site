@@ -1,0 +1,228 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-am-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "先天眼振で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非共同性である。"
+      },
+      {
+        "label_official": "2",
+        "text": "明室で抑制される。"
+      },
+      {
+        "label_official": "3",
+        "text": "水平眼振に垂直眼振を伴う。"
+      },
+      {
+        "label_official": "4",
+        "text": "急速相の方向を向くと振幅が大きくなる。"
+      },
+      {
+        "label_official": "5",
+        "text": "律動眼振で緩徐相と急速相の速度は一定である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "先天眼振で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非共同性である。",
+      "error_span": "非共同性である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "明室で抑制される。",
+      "error_span": "明室で抑制される。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "水平眼振に垂直眼振を伴う。",
+      "error_span": "水平眼振に垂直眼振を伴う。",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "急速相の方向を向くと振幅が大きくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "律動眼振で緩徐相と急速相の速度は一定である。",
+      "error_span": "律動眼振で緩徐相と急速相の速度は一定である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。先天眼振。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "先天眼振で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非共同性である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。明室で抑制される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水平眼振に垂直眼振を伴う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。急速相の方向を向くと振幅が大きくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。律動眼振で緩徐相と急速相の速度は一定である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "先天眼振で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。速く動く側へ視線を向けると、揺れの幅が大きくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "四番は急速相の向きで振幅が大きくなる、という内容でした。急速相は目が速く動く部分で、振幅は揺れの幅です。先天眼振が静かな位置から急速相の方へ視線を移すと、揺れの幅が大きくなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は非共同性でした。この眼振では、普通は左右の目がそろって揺れます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は明るい部屋で抑えられる、という内容でした。明るいかどうかで一律に抑えられる眼振ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は上下方向も揺れる、という内容でした。代表的には、上下を見ても横方向の揺れが続きます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は速い動きも遅い動きも速度が一定、という内容でした。ゆっくり動く部分でも、速度は途中で変わります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先天眼振は、視線をどちらへ向けると揺れが大きくなるかで見分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ]
+}

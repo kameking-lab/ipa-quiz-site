@@ -1,0 +1,163 @@
+{
+  "question_id": "building-cleaning2-2025-annual-gakka-a-22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=2",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=8"
+  },
+  "original": {
+    "prompt": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の３つがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問エー群22。感染経路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の3つがある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。重要な感染経路には、接触、飛沫、空気があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "接触、飛沫、空気の3つが重要な感染経路だという記述でした。接触は人や物に触れて広がることです。飛沫はせきなどのしぶきです。空気感染では小さな粒子が空気中を漂います。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "感染を防ぐ方法を考えるときは、触れた物、近くのしぶき、空気中の粒子のどれが関係するかを考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の３つがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "感染が発生する重要な感染経路として、接触感染、飛沫感染、空気感染の３つがある。",
+      "error_span": "誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "接触・飛沫・空気は、感染経路別の対策を考える際の重要な区分です。",
+      "source": "https://www.mhlw.go.jp/content/001301258.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "主な感染経路",
+      "rows": [
+        [
+          "接触",
+          "人や物に触れる"
+        ],
+        [
+          "飛沫",
+          "せきなどのしぶき"
+        ],
+        [
+          "空気",
+          "空気中を漂う小さな粒子"
+        ]
+      ]
+    }
+  ]
+}

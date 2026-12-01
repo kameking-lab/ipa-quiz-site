@@ -1,0 +1,202 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "議事録の作成について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "事前に把握している会議名・日時・場所・出席者・テーマなどは会議前に記入しておく。"
+      },
+      {
+        "label_official": "イ",
+        "text": "会議開始時に時刻と欠席者や代理出席者を記録し，開会の挨拶は要約して記録する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "発言者名は個人情報となるため記録しない。ただし，発言内容は詳細に記録する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "決定事項は，箇条書きで記録する。担当者やスケジュールも漏れのないように記録する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "議事録の作成について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の12。議事録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "議事録の作成について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。事前に把握している会議名・日時・場所・出席者・テーマなどは会議前に記入しておく。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。会議開始時に時刻と欠席者や代理出席者を記録し、開会の挨拶は要約して記録する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。発言者名は個人情報となるため記録しない。ただし、発言内容は詳細に記録する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。決定事項は、箇条書きで記録する。担当者やスケジュールも漏れのないように記録する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "議事録の作成について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。議事録で、発言した人の名前を記録しないという説明です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ウは、発言だけを詳しく記録し、発言者の名前は書かないという案でした。議事録は、会議で話し合ったことや決めたことの記録です。誰の発言か分かれば、あとで確認できます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、決定事項と担当者、日程を箇条書きにするという話でした。会議後に、誰がいつまでに何をするか確認できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "議事録は、何を話したかに加え、誰が発言し、誰がいつ実行するかを残します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "事前に把握している会議名・日時・場所・出席者・テーマなどは会議前に記入しておく。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "会議開始時に時刻と欠席者や代理出席者を記録し，開会の挨拶は要約して記録する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "発言者名は個人情報となるため記録しない",
+      "error_span": "発言者名は個人情報となるため記録しない",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "決定事項は，箇条書きで記録する。担当者やスケジュールも漏れのないように記録する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "議事録に残すこと",
+      "rows": [
+        [
+          "発言",
+          "誰が何を言ったか"
+        ],
+        [
+          "決定",
+          "何を決めたか"
+        ],
+        [
+          "実行",
+          "担当者と期限"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q54",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=4",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "スプリンクラーの散水ヘッドには、温度ヒューズが熱や煙を感知して放水する｢閉鎖型｣、開放弁を一斉に開けて放水する｢開放型｣、１０ｍを超える天井の建物に設置し、一斉に放水する｢放水型｣の３種類がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問54。スプリンクラーヘッド。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スプリンクラーの散水ヘッドには、温度ヒューズが熱や煙を感知して放水する閉鎖型、開放弁を一斉に開けて放水する開放型、10メートルを超える天井の建物に設置し、一斉に放水する放水型の3種類がある。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。公式正答は、閉鎖型、開放型、放水型を挙げた記述を正としています。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "閉鎖型、開放型、放水型の3種類を挙げた記述でした。ここでは公式の正判定を採ります。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ただし通常の閉鎖型ヘッドに付く感熱体は、煙ではなく熱を受けて作動します。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "通常の閉鎖型では、熱で散水口が開くことを覚えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "スプリンクラーの散水ヘッドには、温度ヒューズが熱や煙を感知して放水する｢閉鎖型｣、開放弁を一斉に開けて放水する｢開放型｣、１０ｍを超える天井の建物に設置し、一斉に放水する｢放水型｣の３種類がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "スプリンクラーの散水ヘッドには、温度ヒューズが熱や煙を感知して放水する｢閉鎖型｣、開放弁を一斉に開けて放水する｢開放型｣、１０ｍを超える天井の建物に設置し、一斉に放水する｢放水型｣の３種類がある。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の採点では、閉鎖型、開放型、放水型の三つを挙げた記述は正とされます。通常の閉鎖型ヘッドの感熱体は、熱で作動します。",
+      "source": "https://www.nohmi.co.jp/product/water_system/001.html"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "計量単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07",
+        "s08"
+      ],
+      "kind": "table",
+      "title": "公式判定と閉鎖型の作動",
+      "rows": [
+        [
+          "公式判定",
+          "設問の記述を正と採点"
+        ],
+        [
+          "通常の閉鎖型",
+          "感熱体が熱を受けると散水"
+        ]
+      ]
+    }
+  ]
+}

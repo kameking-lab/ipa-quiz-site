@@ -1,0 +1,157 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "食品衛生の目的は、「飲食に起因する衛生上の危害の発生を防止し、もって国民の健康の保護を図ること」が労働安全衛生法の根本趣旨である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問23。食品衛生の目的。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品衛生の目的は、飲食に起因する衛生上の危害の発生を防止し、もって国民の健康の保護を図ることが労働安全衛生法の根本趣旨である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。飲食が原因の危害を防ぐことは、食品衛生法の目的です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "飲食による衛生上の危害を防ぐ目的を、労働安全衛生法に当てた記述でした。その目的を定めるのは食品衛生法です。労働安全衛生法は職場で働く人の安全や健康を扱います。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "食べる人の健康を守る法律と、働く人の安全と健康を守る法律を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "食品衛生の目的は、「飲食に起因する衛生上の危害の発生を防止し、もって国民の健康の保護を図ること」が労働安全衛生法の根本趣旨である。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "食品衛生の目的は、「飲食に起因する衛生上の危害の発生を防止し、もって国民の健康の保護を図ること」が労働安全衛生法の根本趣旨である。",
+      "error_span": "食品衛生の目的は、「飲食に起因する衛生上の危害の発生を防止し、もって国民の健康の保護を図ること」が労働安全衛生法の根本趣旨である。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "飲食に起因する衛生上の危害を防止し、国民の健康の保護を図ることを目的とするのは食品衛生法です。",
+      "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "2つの法律が守るもの",
+      "rows": [
+        [
+          "食品衛生法",
+          "飲食による危害を防ぐ"
+        ],
+        [
+          "労働安全衛生法",
+          "働く人の安全・健康を守る"
+        ]
+      ]
+    }
+  ]
+}

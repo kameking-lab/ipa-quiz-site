@@ -1,0 +1,155 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "労働安全衛生法は、安全衛生関係法令に違反し、一定期間内に同様の重大な労働災害を複数の事業場で繰り返し発生させた企業に対し、改善計画の作成等の指示ができる仕組みを設けている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問16。重大な労働災害と改善計画。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法は、安全衛生関係法令に違反し、一定期間内に同様の重大な労働災害を複数の事業場で繰り返し発生させた企業に対し、改善計画の作成等の指示ができる仕組みを設けている。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。重大な労働災害を繰り返した企業に、改善計画を指示する仕組みがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "法令違反により重大な災害を複数の事業場で繰り返した企業へ、計画の作成を指示できる、という記述でした。労働安全衛生法には、特別安全衛生改善計画の制度があります。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "同じ種類の重大事故が複数の事業場で起きる場合、企業全体で対策を見直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "労働安全衛生法は、安全衛生関係法令に違反し、一定期間内に同様の重大な労働災害を複数の事業場で繰り返し発生させた企業に対し、改善計画の作成等の指示ができる仕組みを設けている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "労働安全衛生法は、安全衛生関係法令に違反し、一定期間内に同様の重大な労働災害を複数の事業場で繰り返し発生させた企業に対し、改善計画の作成等の指示ができる仕組みを設けている。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "労働安全衛生法には、重大な労働災害を繰り返す企業に対する特別安全衛生改善計画の制度がある。",
+      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "重大災害が繰り返された場合",
+      "rows": [
+        [
+          "対象",
+          "法令違反による同様の重大災害"
+        ],
+        [
+          "企業全体",
+          "改善計画の作成などを指示できる"
+        ]
+      ]
+    }
+  ]
+}

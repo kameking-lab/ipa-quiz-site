@@ -1,0 +1,172 @@
+{
+  "question_id": "tekkin3-2025-late-gakka-012",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D19D20-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D20-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "鉄筋の重ね継手及び定着長さは、コンクリートの設計基準強度、鉄筋の種類及びフックの有無によって異なる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "鉄筋の重ね継手及び定着長さは、設計基準強度、鉄筋の種類及びフックの有無によって異なりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問十二。重ね継手と定着長さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋の重ね継手及び定着長さは、コンクリートの設計基準強度、鉄筋の種類及びフックの有無によって異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉄筋の重ね継手及び定着長さは、設計基準強度、鉄筋の種類及びフックの有無によって異なりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。継手と定着の長さは材料と端部の条件で変わります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "重ね継手と定着の長さは三つの条件で変わる、という記述でした。重ね継手は二本の鉄筋を重ねて力を渡す部分です。定着は別の部材に鉄筋を埋め、抜けないようにする部分です。コンクリートの強さ、鉄筋の種類、端の曲がりが力の伝わり方に関わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "継手も定着も、鉄筋の力を伝えるのに必要な長さを確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "コンクリートの設計基準強度、鉄筋の種類及びフックの有無",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートの設計基準強度、鉄筋の種類及びフックの有無",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正しい（○）",
+      "meaning": "真偽法の解答記号",
+      "reading": "まる、正しい。"
+    },
+    {
+      "literal": "誤り（×）",
+      "meaning": "真偽法の解答記号",
+      "reading": "ばつ、誤り。"
+    },
+    {
+      "literal": "・",
+      "meaning": "並列または区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "継手と定着",
+      "rows": [
+        [
+          "重ね継手",
+          "鉄筋を重ねて力を渡す"
+        ],
+        [
+          "定着",
+          "相手の部材に鉄筋を埋め込む"
+        ],
+        [
+          "必要な長さ",
+          "強度・鉄筋の種類・フックで変わる"
+        ]
+      ]
+    }
+  ]
+}

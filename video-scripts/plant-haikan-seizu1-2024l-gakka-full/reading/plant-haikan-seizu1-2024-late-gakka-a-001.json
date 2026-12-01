@@ -1,0 +1,151 @@
+{
+  "question_id": "plant-haikan-seizu1-2024-late-gakka-a-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "製図の中心線と重心線について、記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。製図の中心線と重心線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製図の中心線と重心線について、記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。線が重なった場合は中心線が優先です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "中心線は、穴や円などの中心を通る線です。重心線は、重さがつり合う位置を示します。同じ所に重なる場合、製図では中心線を描く決まりです。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "中心線と重心線を一緒に描けないときは、中心線を残します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "error_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "製図で2種類の線が重なるとき",
+      "rows": [
+        [
+          "中心線",
+          "穴や円などの中心を通る線、優先"
+        ],
+        [
+          "重心線",
+          "重さがつり合う位置を示す線"
+        ]
+      ]
+    }
+  ]
+}

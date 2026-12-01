@@ -1,0 +1,252 @@
+{
+  "question_id": "naiso-kosei2-2025-early-gakka-b-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B76-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E9%8B%BC%E8%A3%BD%E4%B8%8B%E5%9C%B0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図の屋根形状の名称として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "切妻"
+      },
+      {
+        "label_official": "ロ",
+        "text": "方形"
+      },
+      {
+        "label_official": "ハ",
+        "text": "寄せ棟"
+      },
+      {
+        "label_official": "ニ",
+        "text": "入母屋"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "四つの屋根面が中央の一点に集まる屋根の名称として、適切なものはどれか。一つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。屋根の形状。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "平面が正方形の建物に載った屋根です。四隅から伸びる斜めの棟が中央の一点で合わさり、四つの三角形の屋根面ができます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "先ほど説明した図の屋根形状の名称として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。切妻。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。方形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。寄せ棟。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。入母屋。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "四つの屋根面が中央の一点に集まる屋根の名称として、適切なものはどれか。一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。四つの屋根面が一つの頂点に集まる形は方形です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの方形は、正方形の四隅から、中央の高い一点へ向けて屋根を立ち上げます。どの面もその頂点で出会うので、ピラミッドのように見えます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの切妻には傾いた屋根面が二つあり、両端が三角の壁です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの寄せ棟には四方に傾いた面があります。一般的な形では、高い所に横に長い棟があります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの入母屋は、上は両端に三角の壁があり、下は四方に屋根面が広がります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "方形屋根では、四つの面が長い棟ではなく一つの頂点で出会います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "切妻",
+      "error_span": "切妻",
+      "reason_mode": "brief",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "方形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "寄せ棟",
+      "error_span": "寄せ棟",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "入母屋",
+      "error_span": "入母屋",
+      "reason_mode": "brief",
+      "covered_by": "14-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "compare",
+      "title": "屋根の形を決める特徴",
+      "rows": [
+        [
+          "方形",
+          "4面が1点に集まる"
+        ],
+        [
+          "切妻",
+          "2面に傾斜"
+        ],
+        [
+          "寄せ棟",
+          "4方向に傾斜し、棟がある"
+        ],
+        [
+          "入母屋",
+          "上が切妻、下が寄せ棟"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/naiso-kosei2/2025-early/b04.png"
+  ]
+}

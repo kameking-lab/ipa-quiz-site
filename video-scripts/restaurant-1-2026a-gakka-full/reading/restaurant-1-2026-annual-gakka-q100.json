@@ -1,0 +1,138 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q100",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=8",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "えん麦は、加工されオートミールの原料となり消化もよく、たんぱく質、脂質は小麦と比較すると少ない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問100。えん麦の栄養。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "えん麦は、加工されオートミールの原料となり消化もよく、たんぱく質、脂質は小麦と比較すると少ない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。えん麦は、脂質が小麦より少ない穀物ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "えん麦はオートミールの原料で、たんぱく質や脂質が小麦より少ない、という記述でした。原料の点は合います。脂質は一般に小麦より多く、少ないとした点が誤りです。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "オートミールの原料と、原料に含まれる栄養の多い少ないを分けて判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "えん麦は、加工されオートミールの原料となり消化もよく、たんぱく質、脂質は小麦と比較すると少ない。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "えん麦は、加工されオートミールの原料となり消化もよく、たんぱく質、脂質は小麦と比較すると少ない。",
+      "error_span": "えん麦は、加工されオートミールの原料となり消化もよく、たんぱく質、脂質は小麦と比較すると少ない。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "オートミールの原料となるえん麦は、小麦に比べて脂質が少ない穀物ではありません。",
+      "source": "https://fooddb.mext.go.jp/details/details.pl?ITEM_NO=1_01004_7"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}

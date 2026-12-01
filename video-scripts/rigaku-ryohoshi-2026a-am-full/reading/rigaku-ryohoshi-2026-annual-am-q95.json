@@ -1,0 +1,300 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q95",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "認知症で最も頻度が高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Alzheimer 型認知症"
+      },
+      {
+        "label_official": "2",
+        "text": "Levy 小体型認知症"
+      },
+      {
+        "label_official": "3",
+        "text": "血管性認知症"
+      },
+      {
+        "label_official": "4",
+        "text": "正常圧水頭症"
+      },
+      {
+        "label_official": "5",
+        "text": "前頭側頭型認知症"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "認知症で最も頻度が高いのはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問95。認知症の頻度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "認知症で最も頻度が高いのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アルツハイマー型認知症。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。レビー小体型認知症。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。血管性認知症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。正常圧水頭症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。前頭側頭型認知症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "認知症で最も頻度が高いのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。認知症の原因として最も多いのは、アルツハイマー型です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "1番のアルツハイマー型は、認知症の原因で最も多いものです。早い時期から、最近の出来事を覚えにくくなることがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のレビー小体型では、幻視や動きにくさなどがみられることがあります。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "幻視は、実際にはないものが見える症状です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の血管性認知症は、脳梗塞など脳の血管の病気に関係します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の正常圧水頭症では、歩きにくさや尿の問題とともに認知機能の低下が出ることがあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "脳の中の液体の流れが関係する病気です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の前頭側頭型では、行動や言葉の変化が目立つことがあります。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "脳の前や側面の働きが低下します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "認知症は共通する症状のまとまりで、原因となる病気には複数の種類があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Alzheimer 型認知症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Levy 小体型認知症",
+      "error_span": "Levy 小体型認知症",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血管性認知症",
+      "error_span": "血管性認知症",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "正常圧水頭症",
+      "error_span": "正常圧水頭症",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "前頭側頭型認知症",
+      "error_span": "前頭側頭型認知症",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "認知症は原因疾患の総称で、その中で最も多いのがAlzheimer型認知症です。",
+      "source": "https://www.ncgg.go.jp/dementia/cause/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Alzheimer",
+      "meaning": "用語の読み",
+      "reading": "アルツハイマー"
+    },
+    {
+      "literal": "Levy",
+      "meaning": "用語の読み",
+      "reading": "レビー"
+    },
+    {
+      "literal": "Lewy",
+      "meaning": "用語の読み",
+      "reading": "レビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "認知機能が低下する原因の例",
+      "rows": [
+        [
+          "アルツハイマー型",
+          "認知症の原因で最も多い"
+        ],
+        [
+          "レビー小体型",
+          "幻視や動きにくさ"
+        ],
+        [
+          "血管性",
+          "脳の血管の病気に関係"
+        ],
+        [
+          "前頭側頭型",
+          "行動や言葉の変化"
+        ]
+      ]
+    }
+  ]
+}

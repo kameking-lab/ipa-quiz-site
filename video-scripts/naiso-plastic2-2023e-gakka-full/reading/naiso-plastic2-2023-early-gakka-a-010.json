@@ -1,0 +1,166 @@
+{
+  "question_id": "naiso-plastic2-2023-early-gakka-a-010",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B71-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E7%B3%BB%E5%BA%8A%E4%BB%95%E4%B8%8A%E3%81%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B71-%E5%86%85%E8%A3%85%E4%BB%95%E4%B8%8A%E3%81%92%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E7%B3%BB%E5%BA%8A%E4%BB%95%E4%B8%8A%E3%81%92%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "労働安全衛生法関係法令によれば、事業者は、足場(一側足場を除く)における高さ2m以上の作業場所には、作業床を設けなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令で、一側足場を除き、高さ2メートル以上では作業床を設けなければならないですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。足場の作業床。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、事業者は、足場、一側足場を除く、における高さ2メートル以上の作業場所には、作業床を設けなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令で、一側足場を除き、高さ2メートル以上では作業床を設けなければならないですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。一側足場を除く、高さ二メートル以上の作業場所には作業床が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "作業床とは、足場で作業する人が立つ面です。労働安全衛生規則は、一側足場を除いて、高さ二メートル以上の作業場所に作業床を求めます。二メートルちょうども含みます。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "作業床の規定では、足場の種類と作業場所の高さが条件です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "労働安全衛生法関係法令によれば、事業者は、足場(一側足場を除く)における高さ2m以上の作業場所には、作業床を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "労働安全衛生法関係法令によれば、事業者は、足場(一側足場を除く)における高さ2m以上の作業場所には、作業床を設けなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "労働安全衛生規則第五百六十三条の作業床の条件",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "長さ",
+      "reading": "メートル"
+    },
+    {
+      "literal": "○",
+      "meaning": "真の場合の選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "偽の場合の選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "足場の作業床",
+      "rows": [
+        [
+          "対象",
+          "1側足場を除く足場"
+        ],
+        [
+          "高さ",
+          "2 m以上の作業場所"
+        ]
+      ]
+    }
+  ]
+}

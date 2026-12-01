@@ -1,0 +1,386 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "大動脈瘤・大動脈解離診療ガイドライン2020 年改訂版（日本循環器学会）に基づ\nく、大動脈解離のリハビリテーション治療の開始基準において、患者のバイタルサ\nインと管理状態の組合せで基準範囲内にあるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "RASS  \n -1"
+      },
+      {
+        "label_official": "2",
+        "text": "体温  \n 38.8 ℃"
+      },
+      {
+        "label_official": "3",
+        "text": "呼吸数  \n 38 回/分"
+      },
+      {
+        "label_official": "4",
+        "text": "酸素飽和度〈SaO2〉  \n 85 %"
+      },
+      {
+        "label_official": "5",
+        "text": "吸入酸素濃度〈FiO2〉  \n 0.7"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "大動脈瘤・大動脈解離診療ガイドライン2020年改訂版の開始基準の範囲内にある組合せはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問41。大動脈解離の理学療法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大動脈瘤・大動脈解離診療ガイドライン2020年改訂版、日本循環器学会、に基づく、大動脈解離のリハビリテーション治療の開始基準において、患者のバイタルサインと管理状態の組合せで基準範囲内にあるのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ラス。マイナス1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。体温。38点8度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。呼吸数。毎分38回。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。酸素飽和度、エスエーオーツー、85パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。吸入酸素濃度、エフアイオーツー、0点7。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大動脈瘤・大動脈解離診療ガイドライン2020年改訂版の開始基準の範囲内にある組合せはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。ラスがマイナス1なら、指定された開始基準の範囲内です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "1番はラスがマイナス1でした。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ラスは、どのくらい目が覚めているかを見る尺度です。指定の基準ではマイナス2以上、1以下が範囲です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は体温38点8度でした。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "これは指定された体温の開始基準から外れます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は毎分38回の呼吸でした。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "この呼吸の速さは基準の範囲外です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は酸素飽和度が85パーセントでした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "血液中で酸素がどれほど運ばれているかの指標で、この値は基準を下回ります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は吸う酸素の濃度が0点7でした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "吸入酸素濃度の開始基準から外れます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s20",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "この設問の開始基準は、覚醒の状態と、発熱や呼吸の状態を別々に見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "RASS  \n -1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体温  \n 38.8 ℃",
+      "error_span": "体温  \n 38.8 ℃",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "呼吸数  \n 38 回/分",
+      "error_span": "呼吸数  \n 38 回/分",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "酸素飽和度〈SaO2〉  \n 85 %",
+      "error_span": "酸素飽和度〈SaO2〉  \n 85 %",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "吸入酸素濃度〈FiO2〉  \n 0.7",
+      "error_span": "吸入酸素濃度〈FiO2〉  \n 0.7",
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "指定された2020年改訂版ガイドラインの表62では、覚醒状態の開始基準は－2≦RASS≦1であり、－1は範囲内です。他の四つの選択肢は同表の呼吸または発熱の開始基準から外れる。",
+      "source": "https://www.j-circ.or.jp/cms/wp-content/uploads/2020/07/JCS2020_Ogino.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "RASS",
+      "meaning": "用語の読み",
+      "reading": "ラス"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "℃",
+      "meaning": "摂氏温度",
+      "reading": "度"
+    },
+    {
+      "literal": "38 回/分",
+      "meaning": "一分あたりの回数",
+      "reading": "毎分38回"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "SaO2",
+      "meaning": "用語の読み",
+      "reading": "エスエーオーツー"
+    },
+    {
+      "literal": "FiO2",
+      "meaning": "用語の読み",
+      "reading": "エフアイオーツー"
+    },
+    {
+      "literal": "－",
+      "meaning": "負号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "マイナス2≦RASS≦1",
+      "meaning": "覚醒状態の範囲",
+      "reading": "ラスがマイナス2以上、1以下"
+    },
+    {
+      "literal": "35回/分",
+      "meaning": "一分あたりの回数",
+      "reading": "毎分35回"
+    },
+    {
+      "literal": "38回/分",
+      "meaning": "一分あたりの回数",
+      "reading": "毎分38回"
+    },
+    {
+      "literal": "％",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "ガイドラインの覚醒基準",
+      "rows": [
+        [
+          "RASSの範囲",
+          "−2以上、1以下"
+        ],
+        [
+          "選択肢のRASS",
+          "−1で範囲内"
+        ]
+      ]
+    }
+  ]
+}

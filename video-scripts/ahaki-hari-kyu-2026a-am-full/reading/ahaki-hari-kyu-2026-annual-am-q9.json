@@ -1,0 +1,225 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-am-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html"
+  },
+  "original": {
+    "prompt": "小学校就学予定者に対する就学時健康診断を行うのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "学 校"
+      },
+      {
+        "label_official": "2",
+        "text": "保健所"
+      },
+      {
+        "label_official": "3",
+        "text": "都道府県医師会"
+      },
+      {
+        "label_official": "4",
+        "text": "市町村教育委員会"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "小学校就学予定者に対する就学時健康診断を行うのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "学 校",
+      "error_span": "学 校",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "保健所",
+      "error_span": "保健所",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "都道府県医師会",
+      "error_span": "都道府県医師会",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "市町村教育委員会",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。就学時健康診断。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小学校就学予定者に対する就学時健康診断を行うのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。学校。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。保健所。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。都道府県医師会。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。市町村教育委員会。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "小学校就学予定者に対する就学時健康診断を行うのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。入学予定の子の健康診断を行うのは市町村教育委員会です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "四番は市町村教育委員会でした。就学時健康診断は、小学校へ入る前に子どもの健康を確かめます。学校保健安全法では、住む市町村の教育委員会が行うことになっています。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は学校でした。学校は入学した後の児童の定期健康診断などを行います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番は保健所でした。地域の健康を支える機関で、この健診の実施主体には当たりません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は都道府県医師会でした。健診に医師が協力しても、制度上の実施主体は市町村教育委員会です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入学前の就学時健診と、在学中の学校の定期健診を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "学校保健安全法では、市町村の教育委員会が、翌学年から小学校に就学する予定の人に就学時健康診断を行います。",
+      "source": "https://laws.e-gov.go.jp/law/333AC0000000056"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "健診を行う主体",
+      "rows": [
+        [
+          "入学前の就学時健診",
+          "市町村教育委員会"
+        ],
+        [
+          "在学中の定期健康診断",
+          "学校"
+        ]
+      ]
+    }
+  ]
+}

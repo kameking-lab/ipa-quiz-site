@@ -1,0 +1,172 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=3",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問37。ホテルや飲食店の廊下幅。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、1点2メートル以上、中廊下は、2点0メートル以上と定められている。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。この設問の中廊下は、2メートルではなく1点6メートル以上です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "片廊下が1点2メートル以上、中廊下が2メートル以上、という記述でした。規定の対象の廊下で、片側に居室があれば1点2メートル、両側なら1点6メートルです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "建築基準法施行令の該当する廊下では、部屋が片側にあるか両側にあるかで幅を考えます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
+      "error_span": "室内通路設備でのホテル、レストラン等の片廊下の通路幅は、１．２ｍ以上、中廊下は、２．０ｍ以上と定められている。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法施行令119条の該当する廊下では、片側に居室がある場合は1.2m、両側に居室がある場合は1.6mが基準となる。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "m",
+      "meaning": "計量単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "施行令での対象廊下の幅",
+      "rows": [
+        [
+          "片側に居室",
+          "1.2 m以上"
+        ],
+        [
+          "両側に居室",
+          "1.6 m以上"
+        ]
+      ]
+    }
+  ]
+}

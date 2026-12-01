@@ -1,0 +1,230 @@
+{
+  "question_id": "shashutsu1-2025-early-gakka-b-002",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "GF-PET樹脂の成形及び品質に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "予備乾燥を十分に行わないと、強度が弱くなる。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "結晶化度を上げるには、型温は70℃以下がよい。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "表面光沢を良くするためには、型温を高くする。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "荷重たわみ温度は、約220℃（1.81MPa負荷）である。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "ジーエフピーイーティー樹脂の成形及び品質に関する記述として、誤っているものはどれか。一つ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。繊維入り樹脂の成形品質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジーエフピーイーティー樹脂の成形及び品質に関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。予備乾燥を十分に行わないと、強度が弱くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。結晶化度を上げるには、型温は70度以下がよい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。表面光沢を良くするためには、型温を高くする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。荷重たわみ温度は約220度である。負荷は1.81メガパスカル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジーエフピーイーティー樹脂の成形及び品質に関する記述として、誤っているものはどれか。一つ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。型温を七十度以下にして結晶化を進めるという説明が誤りです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、ガラス繊維入りのペット樹脂を、七十度以下の型で結晶化させるという説明です。結晶化するには、分子が動いて順序よく並べる時間が要ります。低い温度の型で急に冷やすと、分子が動きにくくなります。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの乾燥不足は、樹脂に水分が残った状態です。高温の成形時に水で分子の鎖が切れ、強さが落ちます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは金型を温めて表面の光沢を高める方法です。表面が早く固まり過ぎず、型の滑らかさを写しやすくなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニの荷重たわみ温度は、一定の力で樹脂が曲がる温度の目安です。この設問では、一点八一メガパスカルの負荷で約二百二十度です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "結晶化を進めたい場合は、樹脂の分子が動ける温度と時間を確保します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "予備乾燥を十分に行わないと、強度が弱くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "結晶化度を上げるには、型温は70℃以下がよい。",
+      "error_span": "結晶化度を上げるには、型温は70℃以下がよい。",
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "表面光沢を良くするためには、型温を高くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "荷重たわみ温度は、約220℃（1.81MPa負荷）である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GF-PET",
+      "meaning": "ガラス繊維入り樹脂の材料記号",
+      "reading": "ジーエフピーイーティー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "セルシウス温度の単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "ガラス繊維入りPETの成形",
+      "rows": [
+        [
+          "型温を高くする",
+          "分子が並ぶ時間を取りやすい"
+        ],
+        [
+          "乾燥不足",
+          "加水分解で強さが落ちる"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "question_id": "plant-haikan-seizu1-2024-late-gakka-a-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B61-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E9%85%8D%E7%AE%A1%E8%A3%BD%E5%9B%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "炭素鋼鋼管のうち、SGPは、鍛接又は電気抵抗溶接によって製造されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "炭素鋼鋼管のうち、エスジーピーは、鍛接又は電気抵抗溶接によって製造されている。正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。炭素鋼鋼管の製造方法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "炭素鋼鋼管のうち、エスジーピーは、鍛接又は電気抵抗溶接によって製造されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "炭素鋼鋼管のうち、エスジーピーは、鍛接又は電気抵抗溶接によって製造されている。正しいか、誤りか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。エスジーピーは、鍛接または電気抵抗溶接で作ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "エスジーピーは配管用炭素鋼鋼管です。丸めた鋼材の端を高温で押し付けてつなぐのが鍛接です。電気抵抗溶接は、電流が流れるときに出る熱で端を接合します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "どちらの方法でも、丸めた鋼材の継ぎ目をつないで管にします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "炭素鋼鋼管のうち、SGPは、鍛接又は電気抵抗溶接によって製造されている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "炭素鋼鋼管のうち、SGPは、鍛接又は電気抵抗溶接によって製造されている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SGP",
+      "meaning": "アルファベットの記号・略称",
+      "reading": "エスジーピー"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "SGPの接合方法",
+      "rows": [
+        [
+          "鍛接",
+          "高温にした端を押して接合"
+        ],
+        [
+          "電気抵抗溶接",
+          "電流で生じる熱を利用"
+        ]
+      ]
+    }
+  ]
+}

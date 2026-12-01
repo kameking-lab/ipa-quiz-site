@@ -1,0 +1,163 @@
+{
+  "question_id": "flower3-2025-early-gakka-a-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D27-%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%EF%BC%88%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D27-%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%EF%BC%88%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "現在、花の品種改良で最も行われている方法は、遺伝子組換えである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつかを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。花の品種改良。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "現在、花の品種改良で最も行われている方法は、遺伝子組換えである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつかを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。遺伝子組換えが最多という部分が誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "花の改良で遺伝子組換えが最も多い、という記述でした。品種改良は、色や形など、望む特徴を持つ植物を作ることです。主流は、性質の違う親を掛け合わせる交雑育種です。生まれた中から、望む性質を持つものを選びます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "品種改良の主流は、親を掛け合わせて子から選ぶ交雑育種です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "最も行われている方法は、遺伝子組換え",
+      "error_span": "正しい（○）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "最も行われている方法は、遺伝子組換え",
+      "error_span": "最も行われている方法は、遺伝子組換え",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "品種改良の主流は、性質の異なる品種を掛け合わせる交雑育種。",
+      "source": "https://www.affrc.maff.go.jp/docs/hinsyu/attach/pdf/hinsyu_kaihatu-5.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "交雑育種の流れ",
+      "rows": [
+        [
+          "親を選ぶ",
+          "性質の異なる品種"
+        ],
+        [
+          "掛け合わせる",
+          "両方の親から性質を受け継ぐ"
+        ],
+        [
+          "子から選ぶ",
+          "望む性質を持つ株"
+        ]
+      ]
+    }
+  ]
+}

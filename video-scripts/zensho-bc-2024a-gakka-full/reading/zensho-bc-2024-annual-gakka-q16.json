@@ -1,0 +1,207 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "電話の取り次ぎについて，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "担当者が目に見える場所にいたとしても，そのまま声をかけると相手に聞こえてしまうため，保留ボタンを押してから声をかける。"
+      },
+      {
+        "label_official": "イ",
+        "text": "聞き覚えのない会社からの電話があった場合は，一度担当者に確認をして，取り次ぐ必要がなければ丁寧に断るとよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "相手が話すことを聞きながらメモを取り，会社名や名前，用件などを復唱し，確認してから取り次ぐようにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "担当者が他の電話に対応している場合，かけ直しの手間を省くため，相手と雑談をしながらその場を取り持つようにする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "電話の取り次ぎについて、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の16。電話の取り次ぎ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電話の取り次ぎについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。担当者が目に見える場所にいたとしても、そのまま声をかけると相手に聞こえてしまうため、保留ボタンを押してから声をかける。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。聞き覚えのない会社からの電話があった場合は、一度担当者に確認をして、取り次ぐ必要がなければ丁寧に断るとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。相手が話すことを聞きながらメモを取り、会社名や名前、用件などを復唱し、確認してから取り次ぐようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。担当者が他の電話に対応している場合、かけ直しの手間を省くため、相手と雑談をしながらその場を取り持つようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電話の取り次ぎについて、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエ。担当者が通話中に、かけてきた相手と雑談を続ける例です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "エは、担当者が別の電話に出ている間、相手と雑談を続ける案でした。それでは相手がいつまで待つか分かりません。担当者が通話中と伝え、折り返しの連絡などを案内します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、担当者に声を掛ける前に電話を保留するという話でした。保留とは、電話を切らずに相手を待たせる機能です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "保留にすれば、担当者への声掛けや社内の会話が、電話の相手に聞こえません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "取り次げないときは、相手に状況を伝え、待つ時間や次の手段を選べるようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "担当者が目に見える場所にいたとしても，そのまま声をかけると相手に聞こえてしまうため，保留ボタンを押してから声をかける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "聞き覚えのない会社からの電話があった場合は，一度担当者に確認をして，取り次ぐ必要がなければ丁寧に断るとよい。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "相手が話すことを聞きながらメモを取り，会社名や名前，用件などを復唱し，確認してから取り次ぐようにする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "雑談をしながら",
+      "error_span": "雑談をしながら",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "担当者が通話中の場合",
+      "rows": [
+        [
+          "状況を伝える",
+          "担当者は別の電話に対応中"
+        ],
+        [
+          "次の手段を案内",
+          "折り返しや伝言"
+        ]
+      ]
+    }
+  ]
+}

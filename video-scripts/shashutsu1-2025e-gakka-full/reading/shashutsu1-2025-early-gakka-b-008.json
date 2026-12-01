@@ -1,0 +1,217 @@
+{
+  "question_id": "shashutsu1-2025-early-gakka-b-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B56-%E3%83%97%E3%83%A9%E3%82%B9%E3%83%81%E3%83%83%E3%82%AF%E6%88%90%E5%BD%A2%EF%BC%88%E5%B0%84%E5%87%BA%E6%88%90%E5%BD%A2%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "測定器に関する記述として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "外径に抜きテーパのあるケースの高さは、投影機で測定するとよい。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "段差のある穴のピッチは、三次元測定器で測定するとよい。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "エラストマーでできたリングの外径は、ノギスで測定するとよい。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "軸受けの内径は、ブロックゲージで測定するとよい。"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "測定器に関する記述として、正しいものはどれか。一つ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。形状と測定器の選択。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定器に関する記述として、正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。外径に抜きテーパのあるケースの高さは、投影機で測定するとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。段差のある穴のピッチは、三次元測定器で測定するとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。エラストマーでできたリングの外径は、ノギスで測定するとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。軸受けの内径は、ブロックゲージで測定するとよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測定器に関する記述として、正しいものはどれか。一つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。段差のある穴の間隔は、三次元測定器で調べられます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの穴のピッチは、隣り合う穴の中心どうしの間隔です。穴の位置に段差がある場合、三次元測定器なら各穴の中心を奥行きや高さも含めて測れます。その値から必要な中心間の距離を求められます。",
+      "transform_codes": [],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは抜きテーパのあるケースの高さを投影機で測るという説明です。投影機は拡大した輪郭を見るので、どの位置の高さを測るかに注意が要ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのエラストマーはゴムのように軟らかい材料です。リングをノギスで挟む力で外径が変わるおそれがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニのブロックゲージは、正しい長さを作るための基準です。軸受けの穴の直径を直接読む器具ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "形に段差がある場合は、奥行きや高さの異なる位置を測れる器具を考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "外径に抜きテーパのあるケースの高さは、投影機で測定するとよい。",
+      "error_span": "外径に抜きテーパのあるケースの高さは、投影機で測定するとよい。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "段差のある穴のピッチは、三次元測定器で測定するとよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "エラストマーでできたリングの外径は、ノギスで測定するとよい。",
+      "error_span": "エラストマーでできたリングの外径は、ノギスで測定するとよい。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "軸受けの内径は、ブロックゲージで測定するとよい。",
+      "error_span": "軸受けの内径は、ブロックゲージで測定するとよい。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "測定対象と注意点",
+      "rows": [
+        [
+          "段差のある穴の間隔",
+          "座標から距離を求める"
+        ],
+        [
+          "軟らかいリング",
+          "挟むと形が変わる"
+        ],
+        [
+          "ブロックゲージ",
+          "基準となる長さ"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "カナディアンウイスキーのラベルにライウイスキーと表示が許されるのは、原料として４５％以上のライ麦を使っていなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問25。カナダのウイスキー表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "カナディアンウイスキーのラベルにライウイスキーと表示が許されるのは、原料として45パーセント以上のライ麦を使っていなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。カナダの規則では、ライ麦45パーセント以上という表示の条件はありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "カナディアン・ライ・ウイスキーを名乗るには、ライ麦45パーセント以上が必要、という記述でした。カナダの規則に、その数値の条件はありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ウイスキーの表示は、名前だけから原料の割合を決めず、適用される国の規則を確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "カナディアンウイスキーのラベルにライウイスキーと表示が許されるのは、原料として４５％以上のライ麦を使っていなければならない。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "カナディアンウイスキーのラベルにライウイスキーと表示が許されるのは、原料として４５％以上のライ麦を使っていなければならない。",
+      "error_span": "カナディアンウイスキーのラベルにライウイスキーと表示が許されるのは、原料として４５％以上のライ麦を使っていなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "カナダの規則ではCanadian Whisky、Canadian Rye Whisky、Rye Whiskyが同じ条項に規定され、ライ麦45％以上という要件は置かれていない。",
+      "source": "https://laws-lois.justice.gc.ca/eng/regulations/C.R.C.,_c._870/section-B.02.020.html"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "割合の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "Canadian Rye Whisky",
+      "meaning": "用語の読み",
+      "reading": "カナディアン・ライ・ウイスキー"
+    },
+    {
+      "literal": "Canadian Whisky",
+      "meaning": "用語の読み",
+      "reading": "カナディアン・ウイスキー"
+    },
+    {
+      "literal": "Rye Whisky",
+      "meaning": "用語の読み",
+      "reading": "ライ・ウイスキー"
+    }
+  ]
+}

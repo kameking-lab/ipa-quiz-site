@@ -1,0 +1,142 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q45",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=4",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "国家の敬称の国名については、新聞紙上等で用いられる「略式名称」と、国家間の交流においての公式文書（国書、外交文書等）や国際会議や条約で用いられる「正式名称」と「一般名称」がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問45。国名の使い分け。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国家の敬称の国名については、新聞紙上等で用いられる略式名称と、国家間の交流においての公式文書、国書、外交文書等、や国際会議や条約で用いられる正式名称と一般名称がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。国名は、正式名称と日常で使う一般名称を区別します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "略式名称、正式名称、一般名称を別々に並べた記述でした。外交文書などで用いる正式名称と、報道などで用いる一般的な呼称や略称を区別します。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "国名は、日常の報道と、条約などの正式な文書で使い分けます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "国家の敬称の国名については、新聞紙上等で用いられる「略式名称」と、国家間の交流においての公式文書（国書、外交文書等）や国際会議や条約で用いられる「正式名称」と「一般名称」がある。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "国家の敬称の国名については、新聞紙上等で用いられる「略式名称」と、国家間の交流においての公式文書（国書、外交文書等）や国際会議や条約で用いられる「正式名称」と「一般名称」がある。",
+      "error_span": "国家の敬称の国名については、新聞紙上等で用いられる「略式名称」と、国家間の交流においての公式文書（国書、外交文書等）や国際会議や条約で用いられる「正式名称」と「一般名称」がある。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国名には、外交文書などで用いる正式名称と、日常的な呼称・略称がある。",
+      "source": "https://www.mofa.go.jp/mofaj/ms/po/page25_001892.html"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}

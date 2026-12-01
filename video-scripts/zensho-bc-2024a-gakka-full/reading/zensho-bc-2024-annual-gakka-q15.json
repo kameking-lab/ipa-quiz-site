@@ -1,0 +1,208 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "電話の応対例として，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受けた電話で質問をするとき，「いただいたお電話で恐れ入りますが」"
+      },
+      {
+        "label_official": "イ",
+        "text": "担当者が不在のとき，「もしよろしければ伝言を承りますが」"
+      },
+      {
+        "label_official": "ウ",
+        "text": "呼び出し音が鳴り，受話器をとったとき，「もしもし，全商商事株式会社の◯◯です」"
+      },
+      {
+        "label_official": "エ",
+        "text": "相手が名乗らなかったとき，「失礼ですが，どちら様でしょうか」"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "電話の応対例として、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の15。電話を受けるときの応対。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電話の応対例として、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。受けた電話で質問をするとき、いただいたお電話で恐れ入りますが。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。担当者が不在のとき、もしよろしければ伝言を承りますが。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。呼び出し音が鳴り、受話器をとったとき、もしもし、全商商事株式会社のまるまるです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。相手が名乗らなかったとき、失礼ですが、どちら様でしょうか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電話の応対例として、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。会社の電話に出るとき、もしもし、から始める例です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ウは、受話器を取って、もしもし、と言ってから名乗る例でした。会社の電話では、お電話ありがとうございます、などのあいさつをして、社名などを名乗ります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、担当者が不在なら、伝言を承るか相手に尋ねる例でした。相手が伝言を希望すれば、用件を預かって担当者に伝えます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "会社の電話では、最初のひと言で、どこにつながったかを相手に伝えます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受けた電話で質問をするとき，「いただいたお電話で恐れ入りますが」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "担当者が不在のとき，「もしよろしければ伝言を承りますが」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "もしもし",
+      "error_span": "もしもし",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "相手が名乗らなかったとき，「失礼ですが，どちら様でしょうか」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "◯◯",
+      "meaning": "例示の伏せ字",
+      "reading": "まるまる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "会社の電話を受ける",
+      "rows": [
+        [
+          "最初",
+          "あいさつと社名"
+        ],
+        [
+          "担当者が不在",
+          "伝言を預かるか確認"
+        ]
+      ]
+    }
+  ]
+}

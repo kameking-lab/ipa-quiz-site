@@ -1,0 +1,193 @@
+{
+  "question_id": "zensho-eco-77-2025-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/eco_40_business.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2026/eco_40_business.pdf#page=17"
+  },
+  "original": {
+    "prompt": "⑶　通信事業者の設備を借りて電波による情報通信サービスを提供する活動。",
+    "conditions": [
+      "次の⑴～⑸のうち，条件に当てはまるものにはＡを，それ以外にはＢを記入しなさい。ただし，すべてに同一の記号を記入した場合は５問全部を無効とします。",
+      "【条件】　物流活動の内容"
+    ],
+    "choices": [
+      {
+        "label_official": "Ａ",
+        "text": "条件に当てはまる"
+      },
+      {
+        "label_official": "Ｂ",
+        "text": "条件に当てはまらない"
+      }
+    ],
+    "answer_official_label": "Ｂ"
+  },
+  "ask": {
+    "text": "この活動が物流活動に当てはまるか、当てはまらないか、一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の3。情報通信と物流。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "次の小問1から小問5までのうち、条件に当てはまるものにはエーを、それ以外にはビーを記入しなさい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、すべてに同一の記号を記入した場合は5問全部を無効とします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "条件、物流活動の内容。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小問3。通信事業者の設備を借りて電波による情報通信サービスを提供する活動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[Ａ]",
+      "say": "エー。条件に当てはまる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "Ａ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[Ｂ]",
+      "say": "ビー。条件に当てはまらない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "Ｂ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この活動が物流活動に当てはまるか、当てはまらないか、一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はビー。電波で情報を届けるサービスは物流に当てはまりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "Ｂ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ビーは、通信設備を借りて電波で通信サービスを提供する活動が、物流に当てはまらないという判定です。ここで運ばれるのは情報です。商品を運んだり、倉庫で保管したりする仕事とは目的が違います。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "Ｂ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "物流かどうかは、品物そのものが動く仕事かで判断します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "Ａ",
+      "verdict": "incorrect",
+      "judgement_span": "条件に当てはまる",
+      "error_span": "条件に当てはまる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "Ｂ",
+      "verdict": "correct",
+      "judgement_span": "条件に当てはまらない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⑴～⑸",
+      "meaning": "小問の範囲",
+      "reading": "小問1から小問5まで"
+    },
+    {
+      "literal": "A",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略号または識別ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "⑶　",
+      "meaning": "小問番号",
+      "reading": "小問3。"
+    },
+    {
+      "literal": "Ａ",
+      "meaning": "公式の解答記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "Ｂ",
+      "meaning": "公式の解答記号",
+      "reading": "ビー"
+    }
+  ]
+}

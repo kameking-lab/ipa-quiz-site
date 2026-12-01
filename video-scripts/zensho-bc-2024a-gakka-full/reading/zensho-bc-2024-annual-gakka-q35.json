@@ -1,0 +1,210 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "苦情対応について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "相手が話している最中に話に割って入ったりすると，客は否定されていると感じて感情的になりやすい。まずは，聞くことに徹して事実を正確に把握する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "専門の担当者や上司に交代してもらったりすると，客はたらい回しにされていると感じてしまう。一貫して受けた者が一人で対応する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "客の理不尽な要求に対してあやふやな態度で接すると過大な期待を抱かせてしまう。「出来ること」と「出来ないこと」をはっきりと伝える。"
+      },
+      {
+        "label_official": "エ",
+        "text": "あたかも客の方が勘違いしているかのような態度を決してとってはならない。とにかく謝罪に徹して心を落ち着かせて穏やかに対応する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "苦情対応について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の10。苦情への対応。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "苦情対応について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。相手が話している最中に話に割って入ったりすると、客は否定されていると感じて感情的になりやすい。まずは、聞くことに徹して事実を正確に把握する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。専門の担当者や上司に交代してもらったりすると、客はたらい回しにされていると感じてしまう。一貫して受けた者が一人で対応する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。客の理不尽な要求に対してあやふやな態度で接すると過大な期待を抱かせてしまう。出来ることと出来ないことをはっきりと伝える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。あたかも客の方が勘違いしているかのような態度を決してとってはならない。とにかく謝罪に徹して心を落ち着かせて穏やかに対応する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "苦情対応について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。苦情を最初に受けた人が、いつも1人で対応するという説明です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "イは、たらい回しを避けるため、最初の担当者が1人で応対する案でした。自分では判断できないときは、経緯を専門の担当者や上司に伝えて引き継ぎます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、できることとできないことをはっきり伝えるという説明でした。曖昧に引き受けると、相手は実現できない対応も受けられると思ってしまいます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、話を遮らず、まず事実をつかむという話でした。順番に聞くと、何が起き、相手が何に困っているかが分かります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "苦情の対応を引き継ぐときは、客に同じ説明を繰り返させないよう経緯を共有します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "相手が話している最中に話に割って入ったりすると，客は否定されていると感じて感情的になりやすい。まずは，聞くことに徹して事実を正確に把握する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "一人で対応する",
+      "error_span": "一人で対応する",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "客の理不尽な要求に対してあやふやな態度で接すると過大な期待を抱かせてしまう。「出来ること」と「出来ないこと」をはっきりと伝える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "あたかも客の方が勘違いしているかのような態度を決してとってはならない。とにかく謝罪に徹して心を落ち着かせて穏やかに対応する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "苦情を受けたら",
+      "rows": [
+        [
+          "話を聞く",
+          "何が起きたか確かめる"
+        ],
+        [
+          "対応を判断",
+          "できることを明確にする"
+        ],
+        [
+          "引き継ぐ",
+          "必要なら経緯を共有"
+        ]
+      ]
+    }
+  ]
+}

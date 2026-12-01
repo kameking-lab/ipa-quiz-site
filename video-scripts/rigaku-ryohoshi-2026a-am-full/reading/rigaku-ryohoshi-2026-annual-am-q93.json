@@ -1,0 +1,280 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q93",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "悪性の骨軟部腫瘍が疑われる場合、診断確定に最も重要なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "PET-CT"
+      },
+      {
+        "label_official": "2",
+        "text": "生　検"
+      },
+      {
+        "label_official": "3",
+        "text": "血液検査"
+      },
+      {
+        "label_official": "4",
+        "text": "骨密度測定"
+      },
+      {
+        "label_official": "5",
+        "text": "超音波検査"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "悪性の骨軟部腫瘍が疑われる場合、診断確定に最も重要なのはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問93。骨軟部腫瘍の診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "悪性の骨軟部腫瘍が疑われる場合、診断確定に最も重要なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピー・イー・ティーのシー・ティー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。生検。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。血液検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。骨密度測定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。超音波検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "悪性の骨軟部腫瘍が疑われる場合、診断確定に最も重要なのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。採取した腫瘍の組織を調べる生検です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "2番の生検では、腫瘍の一部を採って調べます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "細胞や組織のつくりを顕微鏡などで見て、診断を確定します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のペットシーティーは、腫瘍の活動や広がりを画像で調べることがあります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の超音波検査では、しこりの位置や形を画像で調べられます。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の血液検査は体の状態などを知る材料ですが、組織の種類を直接調べません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の骨密度測定は、骨がどれだけ詰まっているかを調べる検査です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "腫瘍の場所や広がりを調べる検査と、どんな腫瘍なのか確定する検査を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "PET-CT",
+      "error_span": "PET-CT",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "生　検",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血液検査",
+      "error_span": "血液検査",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "骨密度測定",
+      "error_span": "骨密度測定",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "超音波検査",
+      "error_span": "超音波検査",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PET",
+      "meaning": "略号または識別ラベル",
+      "reading": "ピー・イー・ティー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "略号または識別ラベル",
+      "reading": "シー・ティー"
+    },
+    {
+      "literal": "-",
+      "meaning": "略号や型番の区切り",
+      "reading": "の"
+    },
+    {
+      "literal": "ALP",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・エル・ピー"
+    },
+    {
+      "literal": "LDH",
+      "meaning": "略号または識別ラベル",
+      "reading": "エル・ディー・エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "腫瘍の検査で分かること",
+      "rows": [
+        [
+          "画像検査",
+          "位置や広がりを調べる"
+        ],
+        [
+          "生検",
+          "組織を採って種類を確かめる"
+        ]
+      ]
+    }
+  ]
+}

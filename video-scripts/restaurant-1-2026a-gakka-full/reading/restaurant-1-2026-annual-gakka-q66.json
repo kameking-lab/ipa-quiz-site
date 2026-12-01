@@ -1,0 +1,164 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q66",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=5",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "ＨＡＣＣＰとは、Hazard Analysis and Critical Control Point の頭文字をとって並べられたもので「危害分析重要管理点」と訳される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問66。食品衛生管理の略称。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ハサップとは、ハザード・アナリシス・アンド・クリティカル・コントロール・ポイントの頭文字をとって並べられたもので危害分析重要管理点と訳される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。ハサップは、危害を分析し、食品の安全に重要な工程を管理する方法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "危害分析重要管理点がハサップの訳、という記述でした。危害とは食べる人の健康を損なう原因です。例えば、加熱が重要な工程なら、必要な加熱が行われたかを確かめます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ハサップでは、どんな危害が起きるかを考え、重要な工程を決めて確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "ＨＡＣＣＰとは、Hazard Analysis and Critical Control Point の頭文字をとって並べられたもので「危害分析重要管理点」と訳される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "ＨＡＣＣＰとは、Hazard Analysis and Critical Control Point の頭文字をとって並べられたもので「危害分析重要管理点」と訳される。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hazard Analysis and Critical Control Point",
+      "meaning": "用語の読み",
+      "reading": "ハザード・アナリシス・アンド・クリティカル・コントロール・ポイント"
+    },
+    {
+      "literal": "HACCP",
+      "meaning": "用語の読み",
+      "reading": "ハサップ"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "HACCPの考え方",
+      "rows": [
+        [
+          "危害分析",
+          "工程で起きる危害を考える"
+        ],
+        [
+          "重要管理点",
+          "防止に重要な工程を確認"
+        ]
+      ]
+    }
+  ]
+}

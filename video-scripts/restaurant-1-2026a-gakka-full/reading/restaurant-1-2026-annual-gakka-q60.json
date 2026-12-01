@@ -1,0 +1,155 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=5",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "宴会の準備において、メインテーブルの椅子の配置では、向かい合うゲスト側とホスト側の席数を等しくするとともに、主客と主人は正しく向かい合うようにする（宴会の趣旨によっては同列になることもある）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問60。宴会の主卓の配席。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "宴会の準備において、メインテーブルの椅子の配置では、向かい合うゲスト側とホスト側の席数を等しくするとともに、主客と主人は正しく向かい合うようにする、宴会の趣旨によっては同列になることもある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。主客と主人が向かい合う配置が基本で、会の趣旨により同じ列になる場合もあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "客側と主催側の席数を合わせ、主客と主人を向かい合わせる、という記述でした。主客は中心となる客、主人はもてなす側です。会の目的によっては、同じ列に座ることもあります。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "メインテーブルでは、席を並べる前に主客と主人の位置を決めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "宴会の準備において、メインテーブルの椅子の配置では、向かい合うゲスト側とホスト側の席数を等しくするとともに、主客と主人は正しく向かい合うようにする（宴会の趣旨によっては同列になることもある）。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "宴会の準備において、メインテーブルの椅子の配置では、向かい合うゲスト側とホスト側の席数を等しくするとともに、主客と主人は正しく向かい合うようにする（宴会の趣旨によっては同列になることもある）。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "メインテーブルの椅子",
+      "rows": [
+        [
+          "席数",
+          "客側と主催側をそろえる"
+        ],
+        [
+          "基本の位置",
+          "主客と主人が向かい合う"
+        ],
+        [
+          "会の趣旨による例外",
+          "同じ列になる場合"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "和食のマナーとして，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "わさびは醤油に溶かすと風味が失われてしまうので，刺し身の上に乗せ，その反対の面を醤油につけて食べる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "汁気を含むものを食べるときに，汁をこぼさないよう手のひらを添える手皿をしてはいけない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "箸の先がテーブルに触れてしまうと汚いので，箸を使わないときは，器や皿の上に置いておく。"
+      },
+      {
+        "label_official": "エ",
+        "text": "テーブルに殻入れがなければ貝殻は椀の中に残しておく。椀のフタの蒔絵などを傷つけてしまうおそれがあるので，フタに貝殻を出してはいけない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "和食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の21。和食での箸の扱い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "和食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。わさびは醤油に溶かすと風味が失われてしまうので、刺し身の上に乗せ、その反対の面を醤油につけて食べる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。汁気を含むものを食べるときに、汁をこぼさないよう手のひらを添える手皿をしてはいけない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。箸の先がテーブルに触れてしまうと汚いので、箸を使わないときは、器や皿の上に置いておく。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。テーブルに殻入れがなければ貝殻は椀の中に残しておく。椀のフタの蒔絵などを傷つけてしまうおそれがあるので、フタに貝殻を出してはいけない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "和食のマナーとして、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。箸を使わないとき、器や皿に渡して置くという例です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ウは、箸先を汚さないよう器や皿の上に箸を置くという話でした。器に渡す置き方は渡し箸と呼ばれます。食事の途中に箸を休めるときは箸置きを使います。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、汁がこぼれないよう自分の手を皿代わりにする、手皿を避ける話でした。受ける必要があるときは、小皿などを使います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "和食では、箸を休める場所と、汁を受ける物を正しく選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "わさびは醤油に溶かすと風味が失われてしまうので，刺し身の上に乗せ，その反対の面を醤油につけて食べる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "汁気を含むものを食べるときに，汁をこぼさないよう手のひらを添える手皿をしてはいけない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "器や皿の上に置いておく",
+      "error_span": "器や皿の上に置いておく",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "テーブルに殻入れがなければ貝殻は椀の中に残しておく。椀のフタの蒔絵などを傷つけてしまうおそれがあるので，フタに貝殻を出してはいけない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "食事の途中に使う物",
+      "rows": [
+        [
+          "箸を休める",
+          "箸置き"
+        ],
+        [
+          "汁などを受ける",
+          "小皿など"
+        ]
+      ]
+    }
+  ]
+}

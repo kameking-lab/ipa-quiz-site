@@ -1,0 +1,279 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "Parkinson 病の治療薬はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NSAIDs"
+      },
+      {
+        "label_official": "2",
+        "text": "L-dopa"
+      },
+      {
+        "label_official": "3",
+        "text": "コリン作動薬"
+      },
+      {
+        "label_official": "4",
+        "text": "カルシウム拮抗薬"
+      },
+      {
+        "label_official": "5",
+        "text": "セフェム系抗菌薬"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "パーキンソン病の治療薬はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問84。パーキンソン病の治療薬。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パーキンソン病の治療薬はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エヌセイズ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エルドパ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コリン作動薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。カルシウム拮抗薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。セフェム系抗菌薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パーキンソン病の治療薬はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。パーキンソン病の治療薬はエルドパです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "2番のエルドパは、脳に入ってドパミンに変わる薬です。パーキンソン病では動きの調整に使うドパミンが不足します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のエヌセイズは、痛みや炎症を抑える薬です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のコリン作動薬は、アセチルコリンの働きを強める薬です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "この病気で使う抗コリン薬とは働きが逆です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のカルシウム拮抗薬には、血管の筋を緩め、血圧を下げるものなどがあります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のセフェム系は、細菌の感染に使う抗菌薬です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "パーキンソン病の薬は、脳で不足するドパミンの働きをどう補うかで考えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "NSAIDs",
+      "error_span": "NSAIDs",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "L-dopa",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コリン作動薬",
+      "error_span": "コリン作動薬",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "カルシウム拮抗薬",
+      "error_span": "カルシウム拮抗薬",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "セフェム系抗菌薬",
+      "error_span": "セフェム系抗菌薬",
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Parkinson",
+      "meaning": "用語の読み",
+      "reading": "パーキンソン"
+    },
+    {
+      "literal": "NSAIDs",
+      "meaning": "用語の読み",
+      "reading": "エヌセイズ"
+    },
+    {
+      "literal": "L-dopa",
+      "meaning": "用語の読み",
+      "reading": "エルドパ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "L-ドパの働き",
+      "rows": [
+        [
+          "病気",
+          "脳のドパミンが不足"
+        ],
+        [
+          "薬",
+          "脳に入る"
+        ],
+        [
+          "変化",
+          "ドパミンに変わる"
+        ]
+      ]
+    }
+  ]
+}

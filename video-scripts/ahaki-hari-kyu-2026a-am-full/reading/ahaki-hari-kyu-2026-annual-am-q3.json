@@ -1,0 +1,220 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-am-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html"
+  },
+  "original": {
+    "prompt": "名称独占に加えて、業務独占を伴う医療従事者はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "理学療法士"
+      },
+      {
+        "label_official": "2",
+        "text": "作業療法士"
+      },
+      {
+        "label_official": "3",
+        "text": "保健師"
+      },
+      {
+        "label_official": "4",
+        "text": "看護師"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "名称独占に加えて、業務独占を伴う医療従事者はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "理学療法士",
+      "error_span": "理学療法士",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "作業療法士",
+      "error_span": "作業療法士",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "保健師",
+      "error_span": "保健師",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "看護師",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。医療職の名称独占と業務独占。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "名称独占に加えて、業務独占を伴う医療従事者はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。理学療法士。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。作業療法士。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。保健師。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。看護師。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "名称独占に加えて、業務独占を伴う医療従事者はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は四番。名称と、特定の業務の両方が法律で守られる看護師です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "四番は看護師でした。名称独占は、免許がない人はその職名を名乗れないという意味です。業務独占は、特定の仕事を業として行える者を限る決まりです。看護師には療養の世話や診療の補助について業務の規定もあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は理学療法士でした。理学療法士と、二番の作業療法士では、資格による名称の保護が判断の中心です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は保健師でした。保健指導を担う職種で、ここで比較している看護師の業務独占とは区別します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "職名を使えるかと、業務を行えるかを分けて読みます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "看護師は、療養上の世話や診療の補助を業として行うことに関する業務独占があり、名称も保護されています。ほかの選択肢の職種では、このような業務独占を伴いません。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000203"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "資格を保護する決まり",
+      "rows": [
+        [
+          "名称独占",
+          "名乗れる人を限定する"
+        ],
+        [
+          "業務独占",
+          "特定の仕事をできる人を限定する"
+        ],
+        [
+          "看護師",
+          "両方に該当"
+        ]
+      ]
+    }
+  ]
+}

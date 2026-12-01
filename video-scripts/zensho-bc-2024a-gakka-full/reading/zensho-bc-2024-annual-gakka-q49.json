@@ -1,0 +1,241 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "下図の封筒の書き方には誤りがある。誤りの直し方として，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "名前は住所，部署名よりも大きく書く。"
+      },
+      {
+        "label_official": "イ",
+        "text": "個人宛なので，「御中」ではなく，「様」と書く。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "裏面の住所・差出人の位置は，住所と差出人の間が封筒の中央になるか，もしくは住所・差出人とも左側になるように書く。"
+      },
+      {
+        "label_official": "エ",
+        "text": "親展の位置は切手の下ではなく，切手と郵便番号の間に書く。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "封筒の表面と裏面の書き方の誤りの直し方として、適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問4の4。封筒の宛名と差出人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "縦書きの封筒の表面と裏面です。表面は左上の切手のすぐ下に親展、右上に郵便番号があり、右側に宛先の住所、中央に会社名、その左に役職と個人名、個人名の下に御中と書いてあります。裏面では住所と差出人がともに中央より右にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読み上げた封筒の書き方には誤りがある。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "誤りの直し方として、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。名前は住所、部署名よりも大きく書く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。個人宛なので、御中ではなく、様と書く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。裏面の住所・差出人の位置は、住所と差出人の間が封筒の中央になるか、もしくは住所・差出人とも左側になるように書く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。親展の位置は切手の下ではなく、切手と郵便番号の間に書く。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "封筒の表面と裏面の書き方の誤りの直し方として、適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエ。親展を切手の下から郵便番号との間へ移す、という直し方です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "エは、親展を切手と郵便番号の間へ移す案でした。親展とは、宛名に書いた本人に開けてほしいという意味です。この縦書きの封筒では、切手の下に書く位置で合っています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、個人宛の御中を様に直すという案でした。部署までしか書かないなら御中を使います。その中の特定の人に送るなら様を使います。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "封筒では、誰に宛てるかで敬称を選び、受取人本人に開けてほしいときは親展と書きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "名前は住所，部署名よりも大きく書く。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "個人宛なので，「御中」ではなく，「様」と書く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "裏面の住所・差出人の位置は，住所と差出人の間が封筒の中央になるか，もしくは住所・差出人とも左側になるように書く。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "切手と郵便番号の間に書く",
+      "error_span": "切手と郵便番号の間に書く",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/questions/zensho-bc/2024-14-q49.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "封筒に書く言葉",
+      "rows": [
+        [
+          "会社や部署が宛先",
+          "御中"
+        ],
+        [
+          "個人が宛先",
+          "様"
+        ],
+        [
+          "本人だけに開封を頼む",
+          "親展"
+        ]
+      ]
+    }
+  ]
+}

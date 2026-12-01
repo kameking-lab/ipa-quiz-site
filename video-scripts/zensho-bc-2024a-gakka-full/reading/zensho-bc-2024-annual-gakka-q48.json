@@ -1,0 +1,215 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q48",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "数字 12 桁の個人番号が記載され，市町村に申請をして発行される顔写真付きの身分証明書を何というか。次のなかから最も適切なものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "トレーディングカード"
+      },
+      {
+        "label_official": "イ",
+        "text": "マイナンバーカード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ＳＤカード"
+      },
+      {
+        "label_official": "エ",
+        "text": "デビットカード"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "12桁の個人番号を記載し、市町村への申請で発行される顔写真付き身分証明書として最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問4の3。顔写真付きの身分証明書。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "数字12桁の個人番号が記載され、市町村に申請をして発行される顔写真付きの身分証明書を何というか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。トレーディングカード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。マイナンバーカード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エス・ディーカード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。デビットカード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "12桁の個人番号を記載し、市町村への申請で発行される顔写真付き身分証明書として最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。12桁の個人番号と顔写真が載るマイナンバーカードです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "イのマイナンバーカードは、公的な身分証明書です。個人番号は、住民に割り当てられた12桁の番号です。カードには顔写真もあり、本人かどうかを確かめるときに使えます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのデビットカードは、代金を支払うときに使うカードです。個人番号を示す証明書とは用途が違います。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "カードの用途を見ると、顔写真で本人を確かめるものと、支払いに使うものを分けられます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "トレーディングカード",
+      "error_span": "トレーディングカード",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "マイナンバーカード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ＳＤカード",
+      "error_span": "ＳＤカード",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "デビットカード",
+      "error_span": "デビットカード",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の12桁の個人番号と顔写真を載せた証明書は、マイナンバーカード。",
+      "source": "https://www.kojinbango-card.go.jp/card/"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SD",
+      "meaning": "略号または識別ラベル",
+      "reading": "エス・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "カードの主な用途",
+      "rows": [
+        [
+          "マイナンバーカード",
+          "本人の確認・12桁の個人番号"
+        ],
+        [
+          "デビットカード",
+          "買い物の支払い"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "question_id": "pan-seizo1-2025-late-gakka-b-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次の原料は、パンを製造するのに使用されるが、水分が多い順に並べた場合に適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "生乳、全卵、イースト（酵母）、小麦粉、砂糖（上白糖）、精製塩"
+      },
+      {
+        "label_official": "ロ",
+        "text": "生乳、全卵、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）"
+      },
+      {
+        "label_official": "ハ",
+        "text": "全卵、生乳、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）"
+      },
+      {
+        "label_official": "ニ",
+        "text": "全卵、生乳、イースト（酵母）、小麦粉、砂糖（上白糖）、精製塩"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "次の原料は、パンを製造するのに使用されるが、水分が多い順に並べた場合に適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。製パン原料の水分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビー群22番。次の原料は、パンを製造するのに使用されるが、水分が多い順に並べた場合に適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。生乳、全卵、イースト、酵母、小麦粉、砂糖、上白糖、精製塩。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。生乳、全卵、イースト、酵母、小麦粉、精製塩、砂糖、上白糖。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。全卵、生乳、イースト、酵母、小麦粉、精製塩、砂糖、上白糖。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。全卵、生乳、イースト、酵母、小麦粉、砂糖、上白糖、精製塩。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の原料は、パンを製造するのに使用されるが、水分が多い順に並べた場合に適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。水分の多い順は、生乳、全卵、酵母、小麦粉、上白糖、精製塩です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、生乳を先頭、精製塩を最後に並べる順番でした。生乳から全卵、酵母の順に水分が減ります。小麦粉には上白糖より水分が多く、精製塩はさらに少ないと考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "並べ替えは、生乳と全卵で始まり、上白糖、精製塩で終わることから確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "生乳、全卵、イースト（酵母）、小麦粉、砂糖（上白糖）、精製塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "生乳、全卵、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）",
+      "error_span": "生乳、全卵、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "全卵、生乳、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）",
+      "error_span": "全卵、生乳、イースト（酵母）、小麦粉、精製塩、砂糖（上白糖）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "全卵、生乳、イースト（酵母）、小麦粉、砂糖（上白糖）、精製塩",
+      "error_span": "全卵、生乳、イースト（酵母）、小麦粉、砂糖（上白糖）、精製塩",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B群 22",
+      "meaning": "公式問題用紙の群と問番号",
+      "reading": "ビー群22番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "原料の水分が多い順",
+      "rows": [
+        [
+          "最も多い",
+          "生乳"
+        ],
+        [
+          "続く原料",
+          "全卵 → 酵母"
+        ],
+        [
+          "粉から塩まで",
+          "小麦粉 → 上白糖 → 精製塩"
+        ]
+      ]
+    }
+  ]
+}

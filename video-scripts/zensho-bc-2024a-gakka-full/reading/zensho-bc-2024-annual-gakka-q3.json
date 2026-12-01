@@ -1,0 +1,182 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "身だしなみについて，次のなかから最も適切なものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "マニキュアをする際は，指先が目立つように濃いめの色を選ぶとよい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "疲れにくく活動しやすいようにするため，ヒールの高すぎない靴を選ぶとよい。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "職場でイヤリングやネックレスをつける際は，おしゃれに見えるように大きくて派手なものにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "机上には鏡と櫛（くし）を置いておき，仕事中であっても常に鏡を見て髪型を整えるようにする。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "身だしなみについて、次のなかから最も適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問1の3。職場で履く靴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "身だしなみについて、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。マニキュアをする際は、指先が目立つように濃いめの色を選ぶとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。疲れにくく活動しやすいようにするため、ヒールの高すぎない靴を選ぶとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。職場でイヤリングやネックレスをつける際は、おしゃれに見えるように大きくて派手なものにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。机上には鏡と櫛、くし、を置いておき、仕事中であっても常に鏡を見て髪型を整えるようにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "身だしなみについて、次のなかから最も適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はイ。仕事で動きやすいよう、ヒールが高すぎない靴を選びます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "イは、疲れにくいようにヒールが高すぎない靴を選ぶという話でした。ヒールは靴のかかとの部分です。立ち仕事や移動が続くときも、安定して動ける靴を選びます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、大きく派手な装飾品を付けるという話でした。職場で付けるなら、仕事の動きを妨げず、その場に合う物にします。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "仕事で身に着ける物は、立つ、歩く、作業する動きを妨げないかで選びます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "マニキュアをする際は，指先が目立つように濃いめの色を選ぶとよい。",
+      "error_span": "マニキュアをする際は，指先が目立つように濃いめの色を選ぶとよい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "疲れにくく活動しやすいようにするため，ヒールの高すぎない靴を選ぶとよい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "職場でイヤリングやネックレスをつける際は，おしゃれに見えるように大きくて派手なものにする。",
+      "error_span": "職場でイヤリングやネックレスをつける際は，おしゃれに見えるように大きくて派手なものにする。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "机上には鏡と櫛（くし）を置いておき，仕事中であっても常に鏡を見て髪型を整えるようにする。",
+      "error_span": "机上には鏡と櫛（くし）を置いておき，仕事中であっても常に鏡を見て髪型を整えるようにする。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ]
+}

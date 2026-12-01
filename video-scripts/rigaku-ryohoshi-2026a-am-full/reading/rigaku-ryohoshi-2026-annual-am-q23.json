@@ -1,0 +1,243 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "COPD のADL 動作で最も息切れが生じやすいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食　事"
+      },
+      {
+        "label_official": "2",
+        "text": "洗　髪"
+      },
+      {
+        "label_official": "3",
+        "text": "排　尿"
+      },
+      {
+        "label_official": "4",
+        "text": "歯磨き"
+      },
+      {
+        "label_official": "5",
+        "text": "ズボンの着脱"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "シー・オー・ピー・ディーのエー・ディー・エル動作で最も息切れが生じやすいのはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問23。呼吸器疾患の日常生活動作。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シー・オー・ピー・ディーのエー・ディー・エル動作で最も息切れが生じやすいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食事。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。洗髪。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排尿。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。歯磨き。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ズボンの着脱。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シー・オー・ピー・ディーのエー・ディー・エル動作で最も息切れが生じやすいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。両腕を上げて繰り返し動かす洗髪です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "2番の洗髪では、腕を肩より上へ挙げ、髪を洗い続けます。シーオーピーディーでは、腕を使うと、息を助ける肩まわりの筋の負担も重なります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のズボンの着脱には前かがみの動きがありますが、洗髪ほど腕を高く上げ続けません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の食事では手を使いますが、腕を頭の高さに保ち続けません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の排尿は、この中では腕を上げて動かす負担が小さい動作です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の歯磨きでは手を動かしますが、洗髪ほど両腕を高い位置で使いません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "息切れを比べるときは、腕を高く上げたまま動かす時間に注目します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食　事",
+      "error_span": "食　事",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "洗　髪",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排　尿",
+      "error_span": "排　尿",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "歯磨き",
+      "error_span": "歯磨き",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ズボンの着脱",
+      "error_span": "ズボンの着脱",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "COPD",
+      "meaning": "略号または識別ラベル",
+      "reading": "シー・オー・ピー・ディー"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・ディー・エル"
+    }
+  ]
+}

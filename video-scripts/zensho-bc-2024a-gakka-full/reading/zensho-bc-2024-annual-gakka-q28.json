@@ -1,0 +1,199 @@
+{
+  "question_id": "zensho-bc-2024-annual-gakka-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_exa.pdf",
+    "answer_url": "https://zensho.or.jp/puf/download/exam/pastexam/2024/bc_14_ans.pdf"
+  },
+  "original": {
+    "prompt": "スケジュール管理について，次のなかから適切でないものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ゆとりを持たせた計画だと時間に無駄ができ，仕事の効率が悪くなるため，仕事と仕事の間に空いた時間がないように計画を立てるとよい。"
+      },
+      {
+        "label_official": "イ",
+        "text": "グループウェアを用いると，スケジュールに変更があってもすぐに社内で情報を共有することができる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "スケジュール表を紙で配付して予定を共有する場合は，なるべく１枚でおさまるように作成する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "仕事の優先順位を決めるなど，段取りについてのひと工夫が忙しさを解消できる場合もある。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "スケジュール管理について、次のなかから適切でないものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問2の3。仕事の予定管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スケジュール管理について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ゆとりを持たせた計画だと時間に無駄ができ、仕事の効率が悪くなるため、仕事と仕事の間に空いた時間がないように計画を立てるとよい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。グループウェアを用いると、スケジュールに変更があってもすぐに社内で情報を共有することができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。スケジュール表を紙で配付して予定を共有する場合は、なるべく1枚でおさまるように作成する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。仕事の優先順位を決めるなど、段取りについてのひと工夫が忙しさを解消できる場合もある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スケジュール管理について、次のなかから適切でないものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はア。仕事の間に空き時間がないよう予定を立てるという案です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "アは、効率を上げるために仕事と仕事の間を空けないという話でした。予想より長くかかる仕事や、急な依頼が入ることもあります。予定に少し余裕を作ると、その時間で対応できます。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、グループウェアで予定の変更を共有する案でした。グループウェアは、職場で予定などを共同管理できる道具です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "空き時間を入れておくと、1件の遅れが後の予定すべてに広がるのを防げます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "空いた時間がないように",
+      "error_span": "空いた時間がないように",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "グループウェアを用いると，スケジュールに変更があってもすぐに社内で情報を共有することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "スケジュール表を紙で配付して予定を共有する場合は，なるべく１枚でおさまるように作成する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "仕事の優先順位を決めるなど，段取りについてのひと工夫が忙しさを解消できる場合もある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "予定の立て方",
+      "rows": [
+        [
+          "予定を詰める",
+          "遅れが次の仕事に響く"
+        ],
+        [
+          "余裕を入れる",
+          "遅れや急な依頼に対応できる"
+        ]
+      ]
+    }
+  ]
+}

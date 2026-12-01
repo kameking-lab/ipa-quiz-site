@@ -1,0 +1,135 @@
+{
+  "question_id": "futsu-senban1-2025-early-gakka-a-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B09-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B09-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "普通旋盤で外径のテーパを削るとき、バイトの刃先の高さを主軸センタよりも低く取り付けるとテーパの角度は大きくなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "外径テーパ削りで刃先を主軸センタより低くすると、テーパ角度は大きくなりますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。テーパ削りの刃先高さ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "普通旋盤で外径のテーパを削るとき、バイトの刃先の高さを主軸センタよりも低く取り付けるとテーパの角度は大きくなる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外径テーパ削りで刃先を主軸センタより低くすると、テーパ角度は大きくなりますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。刃先を主軸の中心より低くしても、テーパ角が大きくなるという説明は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "外径のテーパは、端へ向かって外側の径が変わる形です。刃を中心より下げると、刃が材料に触れる位置が変わります。所定の傾きを作るには、刃先を主軸の中心の高さに合わせます。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "外径のテーパを削るときは、刃先の高さを主軸の中心に合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "普通旋盤で外径のテーパを削るとき、バイトの刃先の高さを主軸センタよりも低く取り付けるとテーパの角度は大きくなる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "普通旋盤で外径のテーパを削るとき、バイトの刃先の高さを主軸センタよりも低く取り付けるとテーパの角度は大きくなる。",
+      "error_span": "普通旋盤で外径のテーパを削るとき、バイトの刃先の高さを主軸センタよりも低く取り付けるとテーパの角度は大きくなる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真の場合の選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "偽の場合の選択肢",
+      "reading": "ばつ"
+    }
+  ]
+}

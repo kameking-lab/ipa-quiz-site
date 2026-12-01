@@ -1,0 +1,213 @@
+{
+  "question_id": "building-cleaning2-2025-annual-gakka-b-02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=4",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=8"
+  },
+  "original": {
+    "prompt": "事務室清掃上の主な特徴として、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "作業はできるかぎり１人で行う"
+      },
+      {
+        "label_official": "イ",
+        "text": "ごみの誤廃棄対策を講じる"
+      },
+      {
+        "label_official": "ウ",
+        "text": "必要時以外は私物には触れない"
+      },
+      {
+        "label_official": "エ",
+        "text": "電気配線を使用する場合、事前に確認の上、使用する"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "事務室清掃上の主な特徴として、最も不適切なものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問ビー群2。事務室の清掃。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事務室清掃上の主な特徴として、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。作業はできるかぎり1人で行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ごみの誤廃棄対策を講じる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。必要時以外は私物には触れない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。電気配線を使用する場合、事前に確認の上、使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事務室清掃上の主な特徴として、最も不適切なものはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はア。事務室の清掃は、できるだけ1人で行うという説明です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "アは、作業をなるべく1人でするという説明でした。事務室で特に注意するのは、書類を捨てたり、仕事で使う電源に影響を与えたりしないことです。人数だけで安全にはなりません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ごみの誤廃棄を防ぐという説明でした。誤廃棄とは、必要な物を間違って捨てることです。書類が捨ててよい物か確かめます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、必要なとき以外は私物に触れないという説明でした。机の上の持ち物は、利用者のものなので、扱いを確認します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、電気配線を使う前に確認するという説明でした。仕事で使う機器に影響が出ないよう、使ってよい電源かを確かめます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "事務室では、書類、私物、仕事に使う設備に影響を与えないことを優先します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "作業はできるかぎり１人で行う",
+      "error_span": "作業はできるかぎり１人で行う",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ごみの誤廃棄対策を講じる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "必要時以外は私物には触れない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "電気配線を使用する場合、事前に確認の上、使用する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "事務室清掃で先に確認すること",
+      "rows": [
+        [
+          "書類",
+          "捨ててよい物か"
+        ],
+        [
+          "私物",
+          "触れてよい範囲か"
+        ],
+        [
+          "配線",
+          "使用してよい電源か"
+        ]
+      ]
+    }
+  ]
+}

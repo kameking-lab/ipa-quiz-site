@@ -1,0 +1,241 @@
+{
+  "question_id": "shino-kunrenshi-2025-annual-am-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "1.50 D の乱視を完全矯正する円柱レンズの軸を30° 傾けたとき、残余乱視の度\n数［D］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.50"
+      },
+      {
+        "label_official": "2",
+        "text": "0.75"
+      },
+      {
+        "label_official": "3",
+        "text": "1.00"
+      },
+      {
+        "label_official": "4",
+        "text": "1.25"
+      },
+      {
+        "label_official": "5",
+        "text": "1.50"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "円柱レンズの軸が30度ずれたときの、残余乱視の度数はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.50",
+      "error_span": "0.50",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.75",
+      "error_span": "0.75",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.00",
+      "error_span": "1.00",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.25",
+      "error_span": "1.25",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1.50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。円柱レンズと軸ずれ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1.50ジオプトリー の乱視を完全矯正する円柱レンズの軸を30度 傾けたとき、残余乱視の度数、単位はジオプトリー、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.50ジオプトリー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.75ジオプトリー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.00ジオプトリー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.25ジオプトリー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.50ジオプトリー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円柱レンズの軸が30度ずれたときの、残余乱視の度数はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。残る乱視は一点五零ジオプトリーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "五番は一点五零ジオプトリーでした。乱視を補う円柱レンズは、向きがずれると矯正しきれません。条件は、円柱の度数が一点五、軸のずれが三十度です。度数を二倍し、ずれ角のサインを掛けます。サイン三十度は零点五なので、三に掛けて一点五です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず円柱度数を二倍し、それからずれた角のサインを掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "数量の単位",
+      "reading": "ジオプトリー"
+    },
+    {
+      "literal": "°",
+      "meaning": "数量の単位",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "軸のずれで残る乱視",
+      "rows": [
+        [
+          "円柱度数を2倍",
+          "2 × 1.50 D = 3.00 D"
+        ],
+        [
+          "角度のサイン",
+          "sin 30° = 0.5"
+        ],
+        [
+          "残る乱視",
+          "3.00 D × 0.5 = 1.50 D"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "元の円柱度数",
+          "1.50 D"
+        ],
+        [
+          "軸のずれ",
+          "30°"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

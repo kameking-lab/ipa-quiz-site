@@ -1,0 +1,157 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q95",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=7",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "感染症予防対策の感受性者対策として最も重要なものは予防接種であるが、予防接種は人工的に、活動免疫（能動免疫）を与えようとするものであるため、感染症に対する予防接種は、食品衛生法によって定められている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問95。予防接種の根拠法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "感染症予防対策の感受性者対策として最も重要なものは予防接種であるが、予防接種は人工的に、活動免疫、能動免疫、を与えようとするものであるため、感染症に対する予防接種は、食品衛生法によって定められている。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。感染症に対する接種の制度を定めるのは予防接種法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "予防接種で免疫を得る制度を食品衛生法が定める、という記述でした。接種は、体に感染症への備えを作る手段です。その制度は予防接種法に基づきます。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "目的が感染症への備えであっても、どの法律が制度を定めるかを区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "感染症予防対策の感受性者対策として最も重要なものは予防接種であるが、予防接種は人工的に、活動免疫（能動免疫）を与えようとするものであるため、感染症に対する予防接種は、食品衛生法によって定められている。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "感染症予防対策の感受性者対策として最も重要なものは予防接種であるが、予防接種は人工的に、活動免疫（能動免疫）を与えようとするものであるため、感染症に対する予防接種は、食品衛生法によって定められている。",
+      "error_span": "感染症予防対策の感受性者対策として最も重要なものは予防接種であるが、予防接種は人工的に、活動免疫（能動免疫）を与えようとするものであるため、感染症に対する予防接種は、食品衛生法によって定められている。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "予防接種は感染症への免疫を得るための手段だが、予防接種の制度を定める法律は予防接種法です。",
+      "source": "https://laws.e-gov.go.jp/law/323AC0000000068"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "法律の目的",
+      "rows": [
+        [
+          "予防接種法",
+          "予防接種の制度"
+        ],
+        [
+          "食品衛生法",
+          "飲食による衛生上の危害を防止"
+        ]
+      ]
+    }
+  ]
+}

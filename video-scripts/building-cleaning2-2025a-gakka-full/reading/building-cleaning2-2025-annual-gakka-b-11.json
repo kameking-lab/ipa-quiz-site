@@ -1,0 +1,211 @@
+{
+  "question_id": "building-cleaning2-2025-annual-gakka-b-11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=5",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=8"
+  },
+  "original": {
+    "prompt": "真空掃除機の故障と原因の組み合わせとして、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "通電しない＝軸受けの摩耗"
+      },
+      {
+        "label_official": "イ",
+        "text": "ヒューズが切れる＝ごみが容器内に詰まっている"
+      },
+      {
+        "label_official": "ウ",
+        "text": "漏電する＝モーターの絶縁不良"
+      },
+      {
+        "label_official": "エ",
+        "text": "異常音がする＝プラグ、スイッチの接触不良"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "真空掃除機の故障と原因の組み合わせとして、最も適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問ビー群11。真空掃除機の故障。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真空掃除機の故障と原因の組み合わせとして、最も適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。通電しない、原因は、軸受けの摩耗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ヒューズが切れる、原因は、ごみが容器内に詰まっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。漏電する、原因は、モーターの絶縁不良。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。異常音がする、原因は、プラグ、スイッチの接触不良。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真空掃除機の故障と原因の組み合わせとして、最も適切なものはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はウ。掃除機の漏電と、モーターの絶縁不良の組み合わせです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ウは、漏電の原因をモーターの絶縁不良とする組み合わせでした。絶縁は、電気が通る場所の外に流れないようにすることです。絶縁が傷むと電気が外へ漏れるおそれがあります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、電気が通らない原因を軸受けの摩耗としました。軸受けは回転する軸を支える部品なので、すり減ると音などの異常につながります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ヒューズが切れることと、ごみ容器の詰まりを結び付けました。容器の詰まりから先に考えるのは、吸い込みの低下です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、異常音の原因をプラグやスイッチの接触不良としました。接触不良は、電気がうまく通らなくなる不具合です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "掃除機の故障は、電気、吸い込み、動く部品のどこに異常があるかを分けて考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "通電しない＝軸受けの摩耗",
+      "error_span": "通電しない＝軸受けの摩耗",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ヒューズが切れる＝ごみが容器内に詰まっている",
+      "error_span": "ヒューズが切れる＝ごみが容器内に詰まっている",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "漏電する＝モーターの絶縁不良",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "異常音がする＝プラグ、スイッチの接触不良",
+      "error_span": "異常音がする＝プラグ、スイッチの接触不良",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "故障と確かめる箇所",
+      "rows": [
+        [
+          "漏電",
+          "電気を閉じ込める絶縁"
+        ],
+        [
+          "吸い込み低下",
+          "ごみの詰まり"
+        ],
+        [
+          "異音",
+          "軸受けなど動く部品"
+        ]
+      ]
+    }
+  ]
+}

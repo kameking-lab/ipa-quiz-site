@@ -1,0 +1,419 @@
+{
+  "question_id": "rigaku-ryohoshi-2026-annual-am-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-08seitou.pdf"
+  },
+  "original": {
+    "prompt": "70 歳の男性。陳旧性心筋梗塞。独居生活をしていたが、定期検査のため内科病棟に1 週間入院したところ、入院前に比べて階段昇降ができなくなり、歩行距離も30 m 程度まで低下した。\nこの状態の説明で最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AE〈acute exacerbation〉"
+      },
+      {
+        "label_official": "2",
+        "text": "HAD〈Hospitalization Associated Disability〉"
+      },
+      {
+        "label_official": "3",
+        "text": "ICU-AW"
+      },
+      {
+        "label_official": "4",
+        "text": "NYHA 心機能分類 Ⅰ"
+      },
+      {
+        "label_official": "5",
+        "text": "PICS〈Post Intensive Care Syndrome〉"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "1週間の入院後に移動能力が低下した状態の説明で最も適切なのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問19。入院後の生活機能。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "70歳の男性。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "陳旧性心筋梗塞。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "独居生活をしていたが、定期検査のため内科病棟に1週間入院したところ、入院前に比べて階段昇降ができなくなり、歩行距離も30メートル程度まで低下した。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この状態の説明で最も適切なのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー・イー、アキュート・エグザサベーション。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチ・エー・ディー、ホスピタリゼーション・アソシエイテッド・ディスアビリティ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アイ・シー・ユーのエー・ダブリュー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ニューヨーク心臓協会心機能分類1。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ピー・アイ・シー・エス、ポスト・インテンシブ・ケア・シンドローム。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1週間の入院後に移動能力が低下した状態の説明で最も適切なのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。入院関連機能障害、エイチエーディーです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "2番の入院関連機能障害は、入院前より日常の動作が落ちることです。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "この人は1週間の入院後、階段を上り下りできず、歩ける距離も約30メートルに減っています。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の急性増悪は、もとの病気が急に悪くなることです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "この症例で注目するのは入院の前後で落ちた動作です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は集中治療中に生じる筋力低下です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "集中治療室で治療を受けた記載はありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のニューヨーク心臓協会の分類1は、身体活動の制限がない状態です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "これは心臓の症状による分類です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s21",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "入院による機能低下の名前ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s22",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は集中治療のあとに残る身体や心の障害などです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s23",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "この人は一般の内科病棟に入院しています。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s24",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "入院前と退院時の日常生活動作を比べると、入院に関連した機能の低下が分かります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "AE〈acute exacerbation〉",
+      "error_span": "AE〈acute exacerbation〉",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "HAD〈Hospitalization Associated Disability〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ICU-AW",
+      "error_span": "ICU-AW",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "NYHA 心機能分類 Ⅰ",
+      "error_span": "NYHA 心機能分類 Ⅰ",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "PICS〈Post Intensive Care Syndrome〉",
+      "error_span": "PICS〈Post Intensive Care Syndrome〉",
+      "reason_mode": "detailed",
+      "covered_by": "s22"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " m",
+      "meaning": "計量単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "acute exacerbation",
+      "meaning": "用語の読み",
+      "reading": "アキュート・エグザサベーション"
+    },
+    {
+      "literal": "AE",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・イー"
+    },
+    {
+      "literal": "Hospitalization Associated Disability",
+      "meaning": "用語の読み",
+      "reading": "ホスピタリゼーション・アソシエイテッド・ディスアビリティ"
+    },
+    {
+      "literal": "HAD",
+      "meaning": "略号または識別ラベル",
+      "reading": "エイチ・エー・ディー"
+    },
+    {
+      "literal": "ICU",
+      "meaning": "略号または識別ラベル",
+      "reading": "アイ・シー・ユー"
+    },
+    {
+      "literal": "AW",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・ダブリュー"
+    },
+    {
+      "literal": "-",
+      "meaning": "略号や型番の区切り",
+      "reading": "の"
+    },
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "1"
+    },
+    {
+      "literal": "NYHA",
+      "meaning": "用語の読み",
+      "reading": "ニューヨーク心臓協会"
+    },
+    {
+      "literal": "Post Intensive Care Syndrome",
+      "meaning": "用語の読み",
+      "reading": "ポスト・インテンシブ・ケア・シンドローム"
+    },
+    {
+      "literal": "PICS",
+      "meaning": "略号または識別ラベル",
+      "reading": "ピー・アイ・シー・エス"
+    },
+    {
+      "literal": "ADL",
+      "meaning": "略号または識別ラベル",
+      "reading": "エー・ディー・エル"
+    },
+    {
+      "literal": "COPD",
+      "meaning": "略号または識別ラベル",
+      "reading": "シー・オー・ピー・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "入院の前後でできることを比較",
+      "rows": [
+        [
+          "入院前",
+          "1人で生活"
+        ],
+        [
+          "1週間の入院後",
+          "階段昇降できない／歩行約30 m"
+        ],
+        [
+          "判定",
+          "入院関連機能障害"
+        ]
+      ]
+    }
+  ]
+}

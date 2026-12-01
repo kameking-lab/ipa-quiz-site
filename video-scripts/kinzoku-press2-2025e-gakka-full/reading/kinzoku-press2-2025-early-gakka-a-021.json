@@ -1,0 +1,157 @@
+{
+  "question_id": "kinzoku-press2-2025-early-gakka-a-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B21-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B21-%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E5%8A%A0%E5%B7%A5%EF%BC%88%E9%87%91%E5%B1%9E%E3%83%97%E3%83%AC%E3%82%B9%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ノギスのバーニヤ(副尺)が19 mmを20等分してあるものの最小読取値は、0.05 mmである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "ノギスの副尺が19ミリメートルを20等分しているとき、最小読取値は0.05ミリメートルか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ノギスの副尺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノギスのバーニヤ、別名副尺が19ミリメートルを20等分してあるものの最小読取値は、0.05ミリメートルである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ノギスの副尺が19ミリメートルを20等分しているとき、最小読取値は0.05ミリメートルか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。ノギスの最小読取値は零点零五ミリメートルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "条件は、副尺が十九ミリメートルを二十等分し、本尺の一目盛りが一ミリメートルです。十九を二十で割ると、副尺の一目盛りは零点九五です。本尺の一から引くと、読める最小の差は零点零五ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノギスが細かく読めるのは、本尺と副尺の目盛りの小さなずれを使うからです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ノギスのバーニヤ(副尺)が19 mmを20等分してあるものの最小読取値は、0.05 mmである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ノギスのバーニヤ(副尺)が19 mmを20等分してあるものの最小読取値は、0.05 mmである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "calc",
+      "title": "ノギスの最小読取値",
+      "rows": [
+        [
+          "副尺の1目盛り",
+          "19 mm ÷ 20 = 0.95 mm"
+        ],
+        [
+          "本尺との差",
+          "1 mm − 0.95 mm = 0.05 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "副尺の長さ 19 mm",
+        "副尺の分割数 20",
+        "本尺の1目盛り 1 mm"
+      ],
+      "progressive": true
+    }
+  ]
+}

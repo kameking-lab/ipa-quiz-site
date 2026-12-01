@@ -1,0 +1,161 @@
+{
+  "question_id": "restaurant-1-2026-annual-gakka-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=6",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a1.pdf#page=9"
+  },
+  "original": {
+    "prompt": "sauce bigarade とは、オレンジとレモンの汁と皮で香りと酸味をつけ、砂糖を加えて甘みを増し、仔牛の出し汁を加えたソースである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問84。ビガラードソース。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソース・ビガラードとは、オレンジとレモンの汁と皮で香りと酸味をつけ、砂糖を加えて甘みを増し、仔牛の出し汁を加えたソースである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はまる。ビガラードソースは、かんきつの香りと酸味に、甘みや仔牛の出汁を合わせます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "オレンジとレモンの汁と皮、砂糖、仔牛の出汁を使う、という記述でした。汁や皮は香りと酸味を、砂糖は甘みを加えます。出汁はソースの味の土台です。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "ビガラードソースでは、かんきつの酸味と砂糖の甘みが組み合わさります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "sauce bigarade とは、オレンジとレモンの汁と皮で香りと酸味をつけ、砂糖を加えて甘みを増し、仔牛の出し汁を加えたソースである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "sauce bigarade とは、オレンジとレモンの汁と皮で香りと酸味をつけ、砂糖を加えて甘みを増し、仔牛の出し汁を加えたソースである。",
+      "error_span": "誤り",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "sauce bigarade",
+      "meaning": "用語の読み",
+      "reading": "ソース・ビガラード"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "ビガラードソースの材料と役割",
+      "rows": [
+        [
+          "かんきつ",
+          "香りと酸味"
+        ],
+        [
+          "砂糖",
+          "甘み"
+        ],
+        [
+          "仔牛の出汁",
+          "味の土台"
+        ]
+      ]
+    }
+  ]
+}

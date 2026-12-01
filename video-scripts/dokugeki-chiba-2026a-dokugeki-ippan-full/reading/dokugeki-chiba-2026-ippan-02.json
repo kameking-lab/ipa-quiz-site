@@ -1,0 +1,263 @@
+{
+  "question_id": "dokugeki-chiba-2026-ippan-02",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8mondai1-ippan.pdf",
+    "answer_url": "https://www.pref.chiba.lg.jp/yakumu/dokugeki/documents/r8kaitou1-ippan.pdf"
+  },
+  "original": {
+    "prompt": "問１ 次の各設問に答えなさい。\n\nア     イ   ウ\n\n（２）次の文章は、毒物及び劇物取締法の条文である。文中の（  ）に当て\nはまる語句の組合せとして、正しいものを下欄から一つ選びなさい。\n（第三条第三項抜粋）\n 毒物又は劇物の販売業の登録を受けた者でなければ、毒物又は劇物を販売\nし、授与し、又は販売若しくは授与の目的で（ ア ）し、（ イ ）し、若\nしくは（ ウ ）してはならない。",
+    "conditions": [
+      "第三条第三項抜粋。\n\n 毒物又は劇物の販売業の登録を受けた者でなければ、毒物又は劇物を販売\nし、授与し、又は販売若しくは授与の目的で( ア )し、( イ )し、若\nしくは( ウ )してはならない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "貯蔵  輸送  広告"
+      },
+      {
+        "label_official": "2",
+        "text": "貯蔵  運搬  広告"
+      },
+      {
+        "label_official": "3",
+        "text": "貯蔵  運搬  陳列"
+      },
+      {
+        "label_official": "4",
+        "text": "保管  運搬  広告"
+      },
+      {
+        "label_official": "5",
+        "text": "保管  輸送  陳列"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "figures": [
+    {
+      "id": "table-choices",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "ask": {
+    "text": "毒物及び劇物取締法の条文に当てはまる語句の正しい組合せを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "貯蔵  輸送  広告",
+      "error_span": "貯蔵  輸送  広告",
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "貯蔵  運搬  広告",
+      "error_span": "貯蔵  運搬  広告",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "貯蔵  運搬  陳列",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "保管  運搬  広告",
+      "error_span": "保管  運搬  広告",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "保管  輸送  陳列",
+      "error_span": "保管  輸送  陳列",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。販売業の登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、毒物及び劇物取締法の条文である。文中の空欄に当てはまる語句の組合せとして、正しいものを一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "第三条第三項抜粋。毒物又は劇物の販売業の登録を受けた者でなければ、毒物又は劇物を販売し、授与し、又は販売若しくは授与の目的で空欄アし、空欄イし、若しくは空欄ウしてはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、貯蔵。イ、輸送。ウ、広告。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、貯蔵。イ、運搬。ウ、広告。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、貯蔵。イ、運搬。ウ、陳列。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、保管。イ、運搬。ウ、広告。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ア、保管。イ、輸送。ウ、陳列。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "毒物及び劇物取締法の条文に当てはまる語句の正しい組合せを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。販売や授与の目的で行う貯蔵、運搬、陳列です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "三番は貯蔵、運搬、陳列でした。第三条は、売ったり渡したりする行為と、その目的で行う準備も規制します。ためておく貯蔵、運ぶ運搬、並べる陳列が登録の対象となる行為です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は輸送と広告を入れていました。条文で使う運搬と陳列の語に置き換えると合います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "五番は保管と輸送を入れていました。ここで問う第三条の用語は貯蔵と運搬です。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条文は販売と授与に加え、その目的で行う貯蔵、運搬、陳列を挙げています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "アは、貯蔵。第三条第三項で規制される行為には販売、授与目的の貯蔵が含まれる。イは、運搬。条文の語は運搬であって、輸送ではありません。ウは、陳列。販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではありません。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "販売業の登録と準備行為",
+      "rows": [
+        [
+          "貯蔵",
+          "ためておく"
+        ],
+        [
+          "運搬",
+          "運ぶ"
+        ],
+        [
+          "陳列",
+          "並べる"
+        ]
+      ]
+    }
+  ]
+}
