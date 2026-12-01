@@ -80,7 +80,7 @@
       "id": "q90-06",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は42滴毎分です。",
+      "say": "正解は42滴毎分。総滴下数を、点滴にかける時間の分数で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -92,7 +92,7 @@
       "id": "q90-07",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "6時から18時までは12時間、720分です。総滴下数は1500ミリリットルに20滴を掛けて30000滴。これを720分で割ると約41点67滴毎分になり、小数点以下第1位を四捨五入して42滴毎分です。",
+      "say": "朝6時から18時までは12時間で、720分です。1ミリリットルが20滴なので、1500ミリリットルは20を掛けて3万滴です。3万滴を720分で割ると、1分当たり約41点67滴になります。指示どおり小数第1位を四捨五入すると42滴です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -103,7 +103,7 @@
       "id": "q90-08",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "総滴下数を総時間の分数で割り、指定どおりに丸めましょう。",
+      "say": "ミリリットルは滴に、時間は分に換算してから割り、最後に四捨五入します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -139,6 +139,38 @@
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kangoshi/2025-annual.json#kangoshi-2025-annual-am-q90/explanation,choiceExplanations",
       "reference_urls": [
         "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-03_04_05.html"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q90-07",
+      "kind": "calc",
+      "title": "1分間の滴下数",
+      "rows": [
+        [
+          "投与時間",
+          "12時間 × 60 ＝ 720分"
+        ],
+        [
+          "総滴下数",
+          "1,500 mL × 20滴/mL ＝ 30,000滴"
+        ],
+        [
+          "毎分の滴下数",
+          "30,000 ÷ 720 ≈ 41.67滴"
+        ],
+        [
+          "指定の丸め",
+          "42滴/分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "輸液量1,500 mL",
+        "6時から18時",
+        "20滴で1 mL",
+        "小数第1位を四捨五入"
       ]
     }
   ]

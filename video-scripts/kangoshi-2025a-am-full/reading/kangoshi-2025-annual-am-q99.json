@@ -255,7 +255,7 @@
       "id": "q99-19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。カリウムを含む食品の制限はない、という内容です。",
+      "say": "正解は2番。カリウムを含む食品の制限はない。この人の血中カリウムは高くなく、現時点で食品の制限は不要です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -267,7 +267,7 @@
       "id": "q99-20",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "腹膜透析ではカリウム摂取は原則として制限なしとされます。この事例のカリウム値は3点8ミリ当量毎リットルで高カリウム血症ではありません。ただし、無制限に摂取してよいという意味ではなく、高カリウム血症がある場合は制限します。",
+      "say": "2番のカリウム制限について、腹膜透析を続けているエーさんの血中カリウムは3点8で、現在は高くありません。したがってカリウムの多い食品の制限は不要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -278,7 +278,7 @@
       "id": "q99-21",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。蛋白質0点2グラム毎キログラム毎日は、腹膜透析の食事摂取基準0点9から1点2グラム毎キログラム毎日より少ない。",
+      "say": "1番のタンパク質を体重1キログラム当たり0点2グラムにする量は少なすぎます。腹膜透析では透析液へタンパク質が出るので、必要な量を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -290,7 +290,7 @@
       "id": "q99-22",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。水分の目安は腹膜透析の除水量と尿量の合計であり、本例では450、足す、900、イコール、1350ミリリットル毎日。除水量450ミリリットル毎日と同量ではない。",
+      "say": "3番の水分を透析で除いた量だけに合わせる計算では、尿として出る分が抜けています。450ミリリットルに尿の900ミリリットルを加えると、出た水分の目安は1350ミリリットルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -302,7 +302,7 @@
       "id": "q99-23",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。腹膜透析の総エネルギーの目安は標準体重あたり30から35キロカロリー毎キログラム毎日で、透析液由来の吸収分を含む。50キロカロリー毎キログラム毎日はこれより多い。",
+      "say": "4番の体重1キログラム当たり50キロカロリーは、この設問の目安より多い値です。総エネルギーには透析液から吸収する分も含めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -314,7 +314,7 @@
       "id": "q99-24",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "腹膜透析の食事指導は検査値と透析方法に合わせましょう。",
+      "say": "食事の指導は、血液検査と、透析と尿で出ていく水分の両方を見て決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -501,6 +501,36 @@
         "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05a_01.pdf",
         "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05seitou.pdf",
         "https://www.jstage.jst.go.jp/article/jsdt/50/11/50_725/_pdf"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q99-20",
+      "kind": "calc",
+      "title": "腹膜透析中のカリウムと水分",
+      "rows": [
+        [
+          "血中カリウム",
+          "3.8 mEq/Lで制限不要"
+        ],
+        [
+          "透析で除いた水分",
+          "450 mL/日"
+        ],
+        [
+          "尿量",
+          "900 mL/日"
+        ],
+        [
+          "出る水分の目安",
+          "450 ＋ 900 ＝ 1,350 mL/日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "平均除水量450 mL/日",
+        "平均尿量900 mL/日"
       ]
     }
   ]
