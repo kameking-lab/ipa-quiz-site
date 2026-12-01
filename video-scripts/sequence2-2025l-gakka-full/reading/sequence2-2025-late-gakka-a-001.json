@@ -81,7 +81,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。四桁の答えは、五・二・九・一です。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "左から四ビットずつ区切ると、れいいちれいいちは5、れいれいいちれいは2、いちれいれいいちは9、れいれいれいいちは1です。",
+      "say": "BCDでは、十進数の一桁を四ビットで表します。左から、れいいちれいいちが五、れいれいいちれいが二です。続く、いちれいれいいちが九、れいれいれいいちが一です。二桁目は四にはなりません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "十進数字を順に並べると、ご、に、きゅう、いち、です。",
+      "say": "四ビットごとに一桁へ戻し、元の並びのまま読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,8 +113,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "バイナリデータ “0101 0010 1001 0001” を、BCDで表すと “5491” になる。",
-      "error_span": "バイナリデータ “0101 0010 1001 0001” を、BCDで表すと “5491” になる。",
+      "judgement_span": "“5491”",
+      "error_span": "“5491”",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "バイナリデータ “0101 0010 1001 0001” を、BCDで表すと “5491” になる。",
+      "judgement_span": "“5491”",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -151,6 +151,35 @@
       "literal": "5491",
       "meaning": "設問中に示された四つの十進数字",
       "reading": "ご、よん、きゅう、いち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "BCDは4ビットずつ",
+      "rows": [
+        [
+          "左半分",
+          "0101 → 5、0010 → 2"
+        ],
+        [
+          "右半分",
+          "1001 → 9、0001 → 1"
+        ],
+        [
+          "結果",
+          "5291"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0101",
+        "0010",
+        "1001",
+        "0001",
+        "5291"
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。光ファイバーケーブルです。",
+      "say": "正解はハ。光ファイバーケーブルが、電気的なノイズを最も受けにくい方式です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "光信号で伝送するため、電気的ノイズの影響を受けにくい方式です。",
+      "say": "光ファイバーの中では、電圧の変化の代わりに光の点滅で情報を運びます。電気信号を運ぶケーブルでは、周りの電気や磁気の影響で信号が乱れる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、遮蔽はできますが電気信号を伝送します。",
+      "say": "イの同軸ケーブルは外側に遮蔽がありますが、中心の線を通るのは電気信号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、電気信号を伝えるためノイズ対策が必要です。",
+      "say": "ロのフラットケーブルは複数の導線を横に並べ、電気信号を伝えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、より合わせてノイズを抑えますが、電気信号の伝送である点は変わりません。",
+      "say": "ニのツイストペアは線をより合わせて妨害を減らしますが、信号は電気で伝えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ネットワークケーブルが、この問の要点です。",
+      "say": "ケーブルの形に加え、情報を光と電気のどちらで運ぶかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "同軸ケーブル",
-      "error_span": "同軸ケーブル",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "フラットケーブル",
-      "error_span": "フラットケーブル",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ツイストペアケーブル",
-      "error_span": "ツイストペアケーブル",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "信号を運ぶもの",
+      "rows": [
+        [
+          "光ファイバー",
+          "光"
+        ],
+        [
+          "同軸・フラット・ツイストペア",
+          "電気"
+        ]
       ]
     }
   ]

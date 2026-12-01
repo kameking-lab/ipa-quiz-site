@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ピッチです。",
+      "say": "正解はハ。隣り合う二つのねじ山の間隔は、ピッチです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "隣接するねじ山の対応点間の軸方向距離がピッチです。",
+      "say": "ねじ山の頂点から、次のねじ山の頂点までを軸と平行に測ります。一方、ねじを一回転させたときにどれだけ進むかはリードです。山の間隔と移動距離では、測り方が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、軸方向の直径変化を表す用語です。",
+      "say": "イのテーパは、軸に沿って直径が徐々に細くなったり太くなったりする形です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ねじのはめあいを考える基準の径です。",
+      "say": "ロの有効径は、ねじ山と溝の幅が等しくなる位置で考える直径です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、おねじの山頂を結ぶ径です。",
+      "say": "ニの外径は、おねじなら山の頂点を通る直径です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ねじ山の間隔が、この問の要点です。",
+      "say": "隣の山までを尋ねられたらピッチ、一回転で進む量ならリードです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "テーパ",
-      "error_span": "テーパ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -196,8 +196,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "有効径",
-      "error_span": "有効径",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -216,8 +216,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "外径",
-      "error_span": "外径",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -228,6 +228,23 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "ねじのピッチとリード",
+      "rows": [
+        [
+          "ピッチ",
+          "隣り合う山の間隔"
+        ],
+        [
+          "リード",
+          "1回転で進む距離"
+        ]
+      ]
     }
   ]
 }

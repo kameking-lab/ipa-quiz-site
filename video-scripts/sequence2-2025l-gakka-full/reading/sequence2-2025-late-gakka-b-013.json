@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。電源回路のヒューズが頻繁に切れる原因を、入出力ケーブルの断線とする組合せです。",
+      "say": "正解はイ。電源のヒューズが頻繁に切れる原因を、入出力ケーブルの断線とした組が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "断線は通常、電流を遮断する方向の故障です。ヒューズ溶断では短絡・過電流などを調べるため、この対応が誤りです。",
+      "say": "ヒューズは、流れる電流が大きすぎると切れます。断線した部分は通り道が途切れるため、そこに電流が流れなくなります。この症状なら、回路の短絡など過電流を起こす原因を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、出力モジュールの故障は出力不良の原因になります。",
+      "say": "ロは、PLCが出力を指示しても、その信号を出力モジュールの故障で外へ送れない場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、制御手順の誤りは仕様と異なる動作を招きます。",
+      "say": "ハは、ラダーの命令を間違え、実際の動作順が仕様とずれた場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、入力モジュールの故障はセンサ信号の取込み不良につながります。",
+      "say": "ニは、センサーが信号を出しても、入力モジュールがその信号を読み込めない場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ヒューズが切れる場合は、電流が過大になる故障を調べます。",
+      "say": "ヒューズが切れたときは、電流が多すぎた原因から考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "PLC電源回路のヒューズが頻繁に切れる：I/Oケーブルの断線",
-      "error_span": "PLC電源回路のヒューズが頻繁に切れる：I/Oケーブルの断線",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "運転中に出力がONしない：出力モジュールの故障",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "制御対象が仕様どおりに動作しない：ラダー図プログラムのミス",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -227,6 +227,23 @@
       "literal": "ON",
       "meaning": "英字による略称・規格・記号",
       "reading": "オン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "断線とヒューズ溶断",
+      "rows": [
+        [
+          "断線",
+          "電流の通り道が途切れる"
+        ],
+        [
+          "溶断",
+          "過電流でヒューズが切れる"
+        ]
+      ]
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。真と偽の二つを取る型がブール型です。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ブール型は真と偽の二つの状態を扱います。接点や条件の成立・不成立を表すのに用います。",
+      "say": "データ型とは、どんな値を入れられるかを決める約束です。例えばリミットスイッチが押されているかなら、真と偽の二つで表せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "整数を広い範囲で扱う型と区別します。",
+      "say": "条件の成立か不成立かを入れるときに、ブール型を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,18 +113,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "データ型のうち、真理値の(TRUE、FALSE)や(1、0)といった2値をとるものをブール型という。",
+      "judgement_span": "2値をとるものをブール型",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "データ型のうち、真理値の(TRUE、FALSE)や(1、0)といった2値をとるものをブール型という。",
+      "judgement_span": "2値をとるものをブール型",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -152,6 +151,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "ブール型の二つの値",
+      "rows": [
+        [
+          "成立",
+          "TRUE・1"
+        ],
+        [
+          "不成立",
+          "FALSE・0"
+        ]
+      ]
     }
   ]
 }

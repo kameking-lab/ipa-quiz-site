@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。フィードバック制御です。",
+      "say": "正解はニ。フィードバック制御は、問われている三つの要素から外れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フィードバック制御は出力を検出して目標値との差を修正する方式です。",
+      "say": "シーケンス制御は条件や時間を確かめて手順を進めます。フィードバック制御は、例えば室温を測り、設定した温度との差が小さくなるように暖房を調整する方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、条件の成立に応じた制御はシーケンス制御の要素です。",
+      "say": "イの条件制御では、センサーが反応するなど条件が成立してから次の動作に移ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、時間条件を用いる制御はシーケンス制御の要素です。",
+      "say": "ロの時限制御では、設定した時間が過ぎたことを動作のきっかけにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、定めた順序で処理を進める制御は基本要素です。",
+      "say": "ハの順序制御では、決めた順番を守って作業を進めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "本問のシーケンス制御の要素とは区別します。",
+      "say": "決めた手順を進めることと、測った値を目標に近づけることを分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "条件制御",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "時限制御",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "順序制御",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,11 +201,27 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "フィードバック制御",
-      "error_span": "フィードバック制御",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "シーケンス制御とフィードバック制御",
+      "rows": [
+        [
+          "シーケンス",
+          "条件・時間・順序で進める"
+        ],
+        [
+          "フィードバック",
+          "測った出力を目標値に近づける"
+        ]
       ]
     }
   ]

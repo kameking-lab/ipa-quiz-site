@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。挙げられた四つはいずれも基本データ型です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ユーイントは符号なし整数、リアルは実数を表します。タイムは時間、ディーワードはビット列を扱います。",
+      "say": "ユーイントは負の値を取らない整数です。リアルは小数を扱えます。タイムは時間の長さを表し、ディーワードは三十二ビットの並びを扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "整数、実数、時間、ビット列で、データ型を使い分けます。",
+      "say": "入れたい値の種類に応じて、型を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,7 +111,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)では、基本データ型として、UINT、REAL、TIME、DWORDなどを規定している。",
+      "judgement_span": "UINT、REAL、TIME、DWORD",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -121,7 +121,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)では、基本データ型として、UINT、REAL、TIME、DWORDなどを規定している。",
+      "judgement_span": "UINT、REAL、TIME、DWORD",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -164,6 +164,31 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "term_list",
+      "title": "JISの基本データ型",
+      "rows": [
+        [
+          "UINT",
+          "符号なし整数"
+        ],
+        [
+          "REAL",
+          "実数"
+        ],
+        [
+          "TIME",
+          "時間"
+        ],
+        [
+          "DWORD",
+          "32ビットのビット列"
+        ]
+      ]
     }
   ]
 }

@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。アールの記号は、保持を解除するコイルです。",
       "transform_codes": [
         "label"
       ],
@@ -111,7 +111,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "コイル内のアールはリセットを示します。保持された状態を解除するコイルの記号です。エスのセットコイルとの役割の違いを確認します。",
+      "say": "ラッチとは、入力が消えたあとも状態を保つ仕組みです。セットした出力がそのままオンなら、リセットの条件が成立したときにその保持を解除します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "セットで保持した状態を解除するのが、このコイルの役割です。",
+      "say": "保持を始めるエスと、解除するアールを対にして覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、次の記号はリセット(ラッチ解除)コイルを表す。",
+      "judgement_span": "リセット(ラッチ解除)コイル",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -143,7 +143,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)によれば、次の記号はリセット(ラッチ解除)コイルを表す。",
+      "judgement_span": "リセット(ラッチ解除)コイル",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -184,6 +184,23 @@
       "literal": "(R)",
       "meaning": "コイル記号の中央の文字",
       "reading": "かっこで囲まれたアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ラッチ用のコイル",
+      "rows": [
+        [
+          "R",
+          "リセット・保持解除"
+        ],
+        [
+          "S",
+          "セット・状態を保持"
+        ]
+      ]
     }
   ]
 }

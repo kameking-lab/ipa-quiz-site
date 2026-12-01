@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。インタロックです。",
+      "say": "正解はイ。正転と逆転が同時に入るのを防ぐ、インタロックです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "正転中は、逆転回路にある正転運転のビー接点が開き、逆転のコイルがオンになりません。逆転中も同様に、正転回路が遮断されます。",
+      "say": "正転が入ると、逆転側にある正転のビー接点が開きます。その間は逆転のコイルに電流が流れません。逆転が入っているときも、逆側に同じ働きをします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、並列の自己保持接点は運転中の保持に使いますが、停電後まで保持する機能ではありません。",
+      "say": "ロの停電保持なら、電源が切れたあとも状態を記憶する必要があります。運転中の自己保持接点は、電源が切れると開きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、データを順送りするシフト回路ではありません。",
+      "say": "ハのシフトでは、保存した値を隣の位置へ順に移します。この回路は正逆の同時動作を防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、入力回数を数えるカウンタはありません。",
+      "say": "ニの計数は信号が来た回数を記録する働きです。この回路にはそのためのカウンタがありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "インタロックにより、正転と逆転が同時に成立するのを防ぎます。",
+      "say": "一方が動くともう一方を止める仕組みが、インタロックです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "停電保持",
-      "error_span": "停電保持",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -215,8 +215,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "シフト",
-      "error_span": "シフト",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -225,8 +225,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "計数",
-      "error_span": "計数",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -238,6 +238,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "正逆転のインタロック",
+      "rows": [
+        [
+          "正転中",
+          "逆転回路の正転b接点が開く"
+        ],
+        [
+          "逆転中",
+          "正転回路の逆転b接点が開く"
+        ]
+      ]
     }
   ]
 }

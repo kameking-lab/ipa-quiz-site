@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。トライアック出力は交流の負荷に使います。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "トライアック出力は交流負荷に用います。直流用と交流用を逆にした記述です。使用する負荷の電源種類と出力素子の対応を確認します。",
+      "say": "交流では、電流が周期的にゼロを通ります。トライアックはこのときに電流を止められます。直流はそのままだと電流がゼロを通らないため、この出力には適しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "トライアック出力が、この問の要点です。",
+      "say": "出力を選ぶときは、負荷が交流なのか直流なのかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -111,8 +111,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "PLCで、トライアック出力は直流負荷に使用し、交流負荷には使用できない。",
-      "error_span": "PLCで、トライアック出力は直流負荷に使用し、交流負荷には使用できない。",
+      "judgement_span": "交流負荷には使用できない",
+      "error_span": "交流負荷には使用できない",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -121,7 +121,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "PLCで、トライアック出力は直流負荷に使用し、交流負荷には使用できない。",
+      "judgement_span": "交流負荷には使用できない",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -144,6 +144,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "PLC出力の負荷",
+      "rows": [
+        [
+          "トライアック",
+          "交流負荷用"
+        ],
+        [
+          "直流負荷",
+          "直流対応の出力を確認"
+        ]
+      ]
     }
   ]
 }

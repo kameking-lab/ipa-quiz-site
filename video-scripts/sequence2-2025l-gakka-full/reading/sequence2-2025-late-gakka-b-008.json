@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄エーがエス・ティー、空欄ビーがテキスト形式の組合せです。",
+      "say": "正解はハ。構造化テキストの略はエスティーで、形式はテキストです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "エス・ティーはストラクチャード・テキストの略で、文によって記述するテキスト形式です。",
+      "say": "エスはストラクチャード、ティーはテキストの頭文字です。値を代入したり、条件で分けたりする処理を文章に近い命令で書きます。図形同士をつなぐ形式とは用途や書き方が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、構造化テキストの略称はアイ・エルではなくエス・ティーです。",
+      "say": "イのテキスト形式は合いますが、アイエルは命令リストを指す略称です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、エス・ティーは図式ではなくテキスト形式です。",
+      "say": "ニのエスティーは合いますが、構造化テキストの命令は文字で記述します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "代入、分岐、繰返しを文で記述する言語です。",
+      "say": "名称のテキストが、略称にも書き方にも表れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,8 +176,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "A：IL、B：テキスト形式",
-      "error_span": "A：IL、B：テキスト形式",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -186,7 +186,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "A：IL、B：図式形式",
-      "error_span": "A：IL、B：図式形式",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -206,8 +206,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "A：ST、B：図式形式",
-      "error_span": "A：ST、B：図式形式",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -258,6 +258,27 @@
       "literal": "Structured Text",
       "meaning": "プログラミング言語の表記",
       "reading": "ストラクチャード・テキスト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "term_list",
+      "title": "構造化テキスト",
+      "rows": [
+        [
+          "略称",
+          "ST"
+        ],
+        [
+          "形式",
+          "テキスト"
+        ],
+        [
+          "記述",
+          "代入・選択・繰り返し"
+        ]
+      ]
     }
   ]
 }

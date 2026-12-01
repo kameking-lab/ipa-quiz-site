@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ダイヤルゲージです。",
+      "say": "正解はイ。ダイヤルゲージは、基準からどれだけ動いたかを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダイヤルゲージは基準位置からの微小変位を比較して測る計器です。",
+      "say": "ダイヤルゲージは、先端がわずかに動くと針が回ります。例えば平らな面をなぞり、基準からどれだけ高いか低いかを調べるのに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、測定面の間隔から寸法を直接読み取れます。",
+      "say": "ロのマイクロメータは、測定面で品物をはさみ、その間隔を寸法として読めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、基準面からの高さを直接読み取れます。",
+      "say": "ハのハイトゲージは、定盤を起点にして測る位置の高さを直接読めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、外径・内径・深さなどを直接読み取れます。",
+      "say": "ニのノギスは、あごを物に当てて外径や内径を、深さ棒で深さを読めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "長さを直接読む測定器とは区別します。",
+      "say": "目盛りが表すのが寸法そのものか、基準からの差かを見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,11 +171,10 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "ダイヤルゲージ",
-      "error_span": "ダイヤルゲージ",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
@@ -183,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "マイクロメータ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -193,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハイトゲージ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -203,9 +202,26 @@
       "verdict": "incorrect",
       "judgement_span": "ノギス",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "長さを測る計器",
+      "rows": [
+        [
+          "ダイヤルゲージ",
+          "基準からの変化量"
+        ],
+        [
+          "マイクロメータ・ハイトゲージ・ノギス",
+          "寸法を直接読む"
+        ]
       ]
     }
   ]

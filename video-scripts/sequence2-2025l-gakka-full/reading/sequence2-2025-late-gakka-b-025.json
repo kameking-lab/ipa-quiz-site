@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。旋盤です。",
+      "say": "正解はニ。工作物を回しながら刃物を直線に送るのは、旋盤です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "旋盤は工作物を回転させ、バイトを送り運動させて加工します。",
+      "say": "旋盤では、削られる材料をチャックでつかんで回します。バイトと呼ぶ刃物を、切り込む深さに合わせて材料の表面に当て、材料の軸に沿って送ると円筒の表面を削れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、工作物の往復運動を主運動とする工作機械です。",
+      "say": "イの平削り盤は、工作物を乗せた台を直線に往復させて平面を削ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、主にドリルを回転させて穴を加工します。",
+      "say": "ロのボール盤は、回るドリルを工作物に直線に押し込んで穴を開けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、多刃の工具を回転させて加工します。",
+      "say": "ハのフライス盤は、複数の刃を持つ工具を回転させて材料を削ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "工作機械の運動が、この問の要点です。",
+      "say": "旋盤は、刃物の代わりに工作物の方を回転させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "平削り盤",
-      "error_span": "平削り盤",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ボール盤",
-      "error_span": "ボール盤",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -191,8 +191,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "フライス盤",
-      "error_span": "フライス盤",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -205,6 +205,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "工作物と工具の動き",
+      "rows": [
+        [
+          "旋盤",
+          "工作物が回転・刃物が直進"
+        ],
+        [
+          "平削り盤",
+          "工作物が往復"
+        ],
+        [
+          "ボール盤・フライス盤",
+          "工具が回転"
+        ]
       ]
     }
   ]

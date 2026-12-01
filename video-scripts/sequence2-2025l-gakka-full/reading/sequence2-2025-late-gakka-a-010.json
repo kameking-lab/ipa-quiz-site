@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。二つの回路は、入力が同じならディーも同じ状態になります。",
       "transform_codes": [
         "label"
       ],
@@ -111,7 +111,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "左の回路では、エー、ビー、シーのいずれかがオフのとき、ディーがオンになります。右の回路では、三つが全てオンのときだけアンドがオンになり、その結果をノットで反転します。",
+      "say": "ラダーでは、エー、ビー、シーの常閉接点が並列です。どれかの入力が切れれば、その枝が通ります。もう一方は三つの入力をアンドでまとめ、ノットで反転します。全部がオンのときだけ、どちらもディーが切れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どちらも、三つが全てオンのときだけディーがオフになります。",
+      "say": "回路の描き方が違っても、同じ入力で出力がそろえば等価です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "次のLD回路とFBD図は、等価な回路である。",
+      "judgement_span": "等価な回路である",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -142,7 +142,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "次のLD回路とFBD図は、等価な回路である。",
+      "judgement_span": "等価な回路である",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -168,6 +168,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "Dがオンになる条件",
+      "rows": [
+        [
+          "A・B・Cが全てオン",
+          "Dはオフ"
+        ],
+        [
+          "少なくとも1つオフ",
+          "Dはオン"
+        ]
+      ]
     }
   ]
 }

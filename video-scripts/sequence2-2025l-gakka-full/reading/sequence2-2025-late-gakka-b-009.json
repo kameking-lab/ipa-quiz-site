@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ガントチャートです。",
+      "say": "正解はハ。ガントチャートは、工事や開発の日程を管理する図です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ガントチャートは主に作業日程・進捗を表す図です。ピー・エル・シーの制御動作を記述する図とは用途が異なります。",
+      "say": "ガントチャートでは、作業ごとの開始日と終了日を横棒で表します。PLCの制御では、信号が入った時刻や、次の段階へ移る条件などを記述する図を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、処理の流れや分岐を表せます。",
+      "say": "イのフローチャートは、条件に応じて処理がどの方向へ進むかを矢印で表せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、信号や動作の時間関係を表せます。",
+      "say": "ロのタイムチャートは、複数の信号がいつ入って、いつ切れるかを比べられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、エス・エフ・シーはステップと移行条件で制御の順序を表します。",
+      "say": "ニのシーケンシャルファンクションチャートは、制御の各段階と移行条件を書けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "制御動作の図式表現が、この問の要点です。",
+      "say": "作業期間の棒を並べるガントチャートは、工程管理で使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "フローチャート",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイムチャート",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -195,7 +195,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "ガントチャート",
-      "error_span": "ガントチャート",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "シーケンシャルファンクションチャート",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -222,6 +222,31 @@
       "literal": "SFC",
       "meaning": "英字による略称・規格・記号",
       "reading": "エス・エフ・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "制御と工程管理の図",
+      "rows": [
+        [
+          "フローチャート",
+          "処理の流れ"
+        ],
+        [
+          "タイムチャート",
+          "信号の時間関係"
+        ],
+        [
+          "SFC",
+          "段階と移行条件"
+        ],
+        [
+          "ガントチャート",
+          "日程と進捗"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。電力用コンデンサです。",
+      "say": "正解はハ。遅れ力率の改善に使うのは、電力用コンデンサです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "コンデンサの進み無効電力で遅れ無効電力を補償します。",
+      "say": "モーターなどのコイルを含む機器では、交流の電流の変化が電圧に遅れます。コンデンサでは逆に電流が進みます。その成分で遅れを打ち消すと、力率が改善します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、抵抗での消費を増やすことが力率改善の基本手段ではありません。",
+      "say": "イの抵抗器は電力を熱として使います。進みの成分を加える働きはありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、リアクトルは誘導性であり、遅れ無効電力の補償には選びません。",
+      "say": "ロの分路リアクトルはコイルの性質を持ち、電流を遅らせる側に働きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、変圧器は主に電圧を変換する機器です。",
+      "say": "ニの変圧器は、主に交流の電圧を上げ下げする機器です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "遅れ力率の改善が、この問の要点です。",
+      "say": "遅れを補うには、電流が進む性質を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "抵抗器",
-      "error_span": "抵抗器",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "分路リアクトル",
-      "error_span": "分路リアクトル",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "変圧器",
-      "error_span": "変圧器",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "遅れ力率の補償",
+      "rows": [
+        [
+          "モーターなど",
+          "電流が電圧に対して遅れる"
+        ],
+        [
+          "電力用コンデンサ",
+          "進む成分で遅れを補う"
+        ]
       ]
     }
   ]

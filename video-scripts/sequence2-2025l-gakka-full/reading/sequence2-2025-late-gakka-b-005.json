@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。16進数、0から15の数字で表記です。",
+      "say": "正解はニ。十六進数の一桁には、ゼロから九とエーからエフを使います。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "16進数では、0から9に加え、エーからエフまでの文字を使います。十進数の10から15を、一桁として書くためです。",
+      "say": "十進数の十を一桁で表すため、十六進数ではエーを使います。同じように、十進数の十五はエフです。十六進数で一・ゼロと書くと、十進数では十六になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、2進数の各桁は0、1です。",
+      "say": "イの二進数は、各桁がゼロまたは一です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、8進数の各桁は0から7です。",
+      "say": "ロの八進数は、七の次で桁が上がるので、一桁に使う数字はゼロから七です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、10進数の各桁は0から9です。",
+      "say": "ハの十進数は、九の次で桁が上がるので、ゼロから九を使います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "16進数の一桁には、十個の数字と六つの文字を使います。",
+      "say": "十六進数の十から十五に当たる六つの値は、英字一文字で表します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "2進数：0と1の数字で表記",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "8進数：0～7の数字で表記",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "10進数：0～9の数字で表記",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -214,7 +214,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "16進数：0～15の数字で表記",
-      "error_span": "16進数：0～15の数字で表記",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -226,6 +226,31 @@
       "literal": "～",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "進数ごとに使う1桁",
+      "rows": [
+        [
+          "2進数",
+          "0〜1"
+        ],
+        [
+          "8進数",
+          "0〜7"
+        ],
+        [
+          "10進数",
+          "0〜9"
+        ],
+        [
+          "16進数",
+          "0〜9とA〜F"
+        ]
+      ]
     }
   ]
 }

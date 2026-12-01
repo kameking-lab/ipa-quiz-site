@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。配線長を長くするという記述です。",
+      "say": "正解はニ。配線を長くするのは、ノイズを抑える方法として不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "不要に長い配線はノイズの影響を受ける区間を増やします。",
+      "say": "信号線が長くなると、他の機器から出る電気的な影響を受ける区間が増えます。余分な長さを減らすことで、ノイズが信号に入り込む機会を減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、動力線から信号線への誘導を抑えます。",
+      "say": "イのように動力線から離せば、大きな電流が作る影響が信号線に届きにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、シールドによってノイズの侵入・放射を抑えます。",
+      "say": "ロのシールドは、導線の周りを覆って外からの影響を抑えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、ループ面積を小さくすると誘導の影響を抑えられます。",
+      "say": "ハのように回路が囲む面積を小さくすると、磁界の変化による影響を抑えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "必要な長さに抑えます。",
+      "say": "ノイズ対策では、信号線を必要な長さで通します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "動力線と信号線の配線は分離する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "配線にシールド線を使用する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "配線のループを小さくする。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -201,11 +201,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "配線長を長くする。",
-      "error_span": "配線長を長くする。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ノイズを抑える配線",
+      "rows": [
+        [
+          "動力線と信号線",
+          "離す"
+        ],
+        [
+          "信号線",
+          "シールドで覆う"
+        ],
+        [
+          "ループと配線長",
+          "小さく・短く"
+        ]
       ]
     }
   ]

@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。温度に合う補正係数を定格電流に掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "電線の温度上昇は周囲温度の影響を受けます。",
+      "say": "電流が流れると電線は熱を持ちます。周囲が暑いと、電線の温度は上限に達しやすくなります。そのため基準の電流に温度に応じた係数を掛け、流せる電流を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "基準の電流値に温度条件の補正を加えて許容電流を判断します。",
+      "say": "同じ電線でも、設置場所の温度によって許容電流が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,18 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "電線の許容電流は、周囲環境の温度によって電線の定格電流に補正係数を乗じた値となる。",
+      "judgement_span": "補正係数を乗じた値",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "電線の許容電流は、周囲環境の温度によって電線の定格電流に補正係数を乗じた値となる。",
+      "judgement_span": "補正係数を乗じた値",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -138,6 +137,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "周囲温度と許容電流",
+      "rows": [
+        [
+          "基準",
+          "電線の定格電流"
+        ],
+        [
+          "温度",
+          "対応する補正係数"
+        ],
+        [
+          "結果",
+          "定格電流×補正係数"
+        ]
+      ]
     }
   ]
 }

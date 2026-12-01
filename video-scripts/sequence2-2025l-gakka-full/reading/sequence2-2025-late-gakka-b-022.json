@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。にてんごアンペアです。",
+      "say": "正解はイ。アイ二は、二点五アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "5オームと10オームの並列部は、5と10を掛け、和の15で割るので三分の10オームです。直列の10オームを足すと三分の40オームです。100ボルトをこの抵抗で割ると全電流はななてんごアンペアで、並列部の電圧は25ボルトです。これを10オームで割り、電流はにてんごアンペアです。",
+      "say": "五オームと十オームの並列は、掛けた五十を足した十五で割って、三分の十オームです。直列の十オームを足すと、全体で三分の四十オームです。百ボルトをこれで割ると、分かれる前の電流は七点五アンペアです。これを並列部分の三分の十オームに掛けると、両端は二十五ボルトです。アイ二は十オーム側なので、二十五を十で割ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ごてんれいアンペアは、25ボルトを5オームで割ったもう一つの枝の電流です。",
+      "say": "ロの五アンペアは、二十五ボルトを五オームで割った、もう一方の枝の電流です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、ななてんごアンペアは、分岐前の全電流です。",
+      "say": "ニの七点五アンペアは、二つに分かれる前に流れる全電流です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "枝の電流を求めるときは、電源電圧ではなく並列部の両端の電圧を使います。",
+      "say": "二つの枝にかかる電圧は同じです。アイ二の枝の十オームで割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "5.0A",
-      "error_span": "5.0A",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -215,7 +215,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "6.7A",
-      "error_span": "6.7A",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -225,8 +225,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "7.5A",
-      "error_span": "7.5A",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -280,6 +280,41 @@
       "literal": "I₂",
       "meaning": "分岐後の10オームの枝の電流",
       "reading": "アイの添字2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "10 Ω側の枝電流",
+      "rows": [
+        [
+          "並列",
+          "5×10÷(5＋10)＝10/3 Ω"
+        ],
+        [
+          "全抵抗",
+          "10＋10/3＝40/3 Ω"
+        ],
+        [
+          "全電流と枝の電圧",
+          "100÷(40/3)＝7.5 A、7.5×(10/3)＝25 V"
+        ],
+        [
+          "I₂",
+          "25÷10＝2.5 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "5",
+        "10",
+        "40/3",
+        "100",
+        "7.5",
+        "25",
+        "2.5"
+      ]
     }
   ]
 }

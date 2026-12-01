@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。実行する手順が増えると、一回の走査は長くなります。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "実行する処理が増えると1回の走査に必要な時間も増えます。",
+      "say": "PLCは、入力の確認から出力の更新までを繰り返します。この一回にかかる時間がスキャンタイムです。ほかの条件が同じなら、途中に実行する命令が増えた分だけ時間がかかります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実行ステップ数はスキャンタイムに影響します。",
+      "say": "スキャンタイムは、制御を一巡する時間です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,18 +112,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "PLCのスキャンタイムは、アプリケーションプログラムの実行ステップ数が多くなれば、長くなる。",
+      "judgement_span": "実行ステップ数が多くなれば、長くなる",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "PLCのスキャンタイムは、アプリケーションプログラムの実行ステップ数が多くなれば、長くなる。",
+      "judgement_span": "実行ステップ数が多くなれば、長くなる",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -146,6 +145,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "PLCの1回の走査",
+      "rows": [
+        [
+          "入力",
+          "信号を読み込む"
+        ],
+        [
+          "演算",
+          "プログラムを実行する"
+        ],
+        [
+          "出力",
+          "処理結果を反映する"
+        ]
+      ]
     }
   ]
 }
