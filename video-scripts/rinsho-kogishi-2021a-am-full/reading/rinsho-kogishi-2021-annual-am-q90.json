@@ -1,0 +1,293 @@
+{
+  "question_id": "rinsho-kogishi-2021-annual-am-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/35am.pdf#page=33",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/35ans.pdf"
+  },
+  "original": {
+    "prompt": "生体活性材料はどれか。\nａ．アルミナ\nｂ．ジルコニア\nｃ．リン酸三カルシウム\nｄ．バイオガラス\nｅ．パイロライトカーボン",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "生体活性材料はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q90.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。生体活性材料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生体活性材料はどれか。aは、アルミナ。bは、ジルコニア。cは、リン酸三カルシウム。dは、バイオガラス。eは、パイロライトカーボン。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、アルミナ。b、ジルコニア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、アルミナ。e、パイロライトカーボン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。b、ジルコニア。c、リン酸三カルシウム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。c、リン酸三カルシウム。d、バイオガラス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。d、バイオガラス。e、パイロライトカーボン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q90.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生体活性材料はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q90.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。c、リン酸三カルシウム。d、バイオガラスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、c、リン酸三カルシウム。d、バイオガラスという内容でした。cは、カルシウムリン酸系の生体活性材料。 ｄ、生体との反応を利用するガラス材料。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q90.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、a、アルミナ。b、ジルコニアという内容でした。aは、代表的な生体不活性セラミックス。 ｂ、化学的に安定な生体不活性材料として用いる。 この設問の条件に合うｃ・ｄが含まれていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q90.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、a、アルミナ。e、パイロライトカーボンという内容でした。aは、代表的な生体不活性セラミックス。 ｅ、血液適合性などのために用いる炭素材料で、この組合せの生体活性材料ではありません。 この設問の条件に合うｃ・ｄが含まれていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q90.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、b、ジルコニア。c、リン酸三カルシウムという内容でした。bは、化学的に安定な生体不活性材料として用いる。 ｃ、カルシウムリン酸系の生体活性材料。 この設問の条件に合うｄが含まれていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q90.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、d、バイオガラス。e、パイロライトカーボンという内容でした。dは、生体との反応を利用するガラス材料。 ｅ、血液適合性などのために用いる炭素材料で、この組合せの生体活性材料ではありません。 この設問の条件に合うｃが含まれていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q90.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ｄ、生体との反応を利用するガラス材料。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q90.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q90.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q90.10",
+        "q90.11",
+        "q90.12",
+        "q90.13"
+      ],
+      "kind": "compare",
+      "title": "生体活性材料",
+      "rows": [
+        [
+          "4番",
+          "cは、カルシウムリン酸系の生体活性材料"
+        ],
+        [
+          "1番",
+          "aは、代表的な生体不活性セラミックス"
+        ],
+        [
+          "2番",
+          "aは、代表的な生体不活性セラミックス"
+        ],
+        [
+          "3番",
+          "bは、化学的に安定な生体不活性材料として用いる"
+        ]
+      ],
+      "active": {
+        "q90.10": 0,
+        "q90.11": 1,
+        "q90.12": 2,
+        "q90.13": 3
+      }
+    }
+  ]
+}
