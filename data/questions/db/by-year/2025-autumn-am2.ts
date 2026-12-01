@@ -191,7 +191,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "a: 不定, b: 不定"
     },
     "answer": "ウ",
-    "explanation": "SQLの3値論理において、AND演算は片方の条件が偽であれば全体が偽となり、片方の条件が真で他方が不定の場合は全体が不定となります。したがって、「真AND 不定」は不定、「偽AND 不定」は偽となります。",
+    "explanation": "SQLでは、値が分からず条件を真とも偽とも決められない「不定」があります。ANDは両方の条件が真なら真です。「真AND不定」では後ろの条件が分からないので、全体も不定です。「偽AND不定」なら、後ろがどうであっても、前の条件が偽なので両方が真にはならず、全体は偽です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -422,7 +422,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直列化可能"
     },
     "answer": "エ",
-    "explanation": "複数のトランザクションを並行して実行した結果が、それらのトランザクションを何らかの直列的な順序で実行した場合と同じになる性質を直列化可能性と呼びます。これはDBMSの同時実行制御の主要な目標の一つです。",
+    "explanation": "トランザクションは、残高を変更する作業のように、一まとまりとして実行する処理です。T1とT2を途中で交互に動かしても、最初からT1→T2またはT2→T1の順に1件ずつ完了させたときと同じ結果になる場合があります。このように、並行した実行がどちらかの順番に並べた実行と等しい性質を直列化可能といいます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -472,7 +472,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "直前のトランザクションデータの正当性を検証するためのハッシュ値をもつ。"
     },
     "answer": "エ",
-    "explanation": "ブロックチェーンは、各ブロックがその直前のブロックのデータから計算されたハッシュ値を含んでいます。この連鎖構造により、過去のブロックの改ざんが困難になり、データの整合性と真正性が保証されます。",
+    "explanation": "ブロックチェーンでは、取引をまとめたブロックを順につなぎます。各ブロックには、直前のブロックから計算した短い値であるハッシュ値が入ります。過去の取引が書き換わると、直後のブロックに記録された値との照合が合わなくなります。このつながりで書換えを見つけやすくします。個々の取引の内容が事実かどうかまで、この値だけで分かるわけではありません。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -497,7 +497,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "中間者攻撃"
     },
     "answer": "イ",
-    "explanation": "サイドチャネル攻撃は、暗号化装置の消費電力、電磁波放出、処理時間などの物理的な副作用を測定・分析することで、暗号鍵などの秘密情報を推測する攻撃です。問題文の記述はまさにこの攻撃手法に該当します。",
+    "explanation": "機器は、出力データ以外にも、動いている間に電力の使い方などの特徴を外に示します。内部の処理によってその特徴が変わると、秘密情報を推測する手掛かりになり得ます。このように本来の入出力以外の情報を利用するのがサイドチャネル攻撃です。設問の、暗号装置の消費電力から秘密を推測する説明が当てはまります。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",
@@ -659,7 +659,7 @@ export const DB_QUESTIONS_2025_AUTUMN_AM2: Question[] = [
       "エ": "プログラミングは1人で行う。"
     },
     "answer": "ウ",
-    "explanation": "エクストリームプログラミング（XP）のプラクティスの一つに「継続的インテグレーション」があります。これは、開発者がコードを頻繁に統合し、自動テストを行うことで、結合に関する問題を早期に発見し解決するものです。",
+    "explanation": "XPは、小さな変更をこまめに試して進める開発の考え方です。単体テストでは一つの部品の動きを確かめます。そこで問題がなければ、他の部品を含む全体へ早めに組み込み、やり取りも試します。長期間ためてから結合するより、どの変更で問題が起きたかを見つけやすくなります。この習慣を継続的インテグレーションと呼びます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_2/2025h07a_db_am2_qs.pdf",

@@ -113,7 +113,7 @@ export const DB_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "レジスタリネーミング"
     },
     "answer": "ウ",
-    "explanation": "投機実行とは、分岐命令の条件が決定する前に、その結果を予測して分岐先の命令を先行して実行する技法です。これにより、分岐予測が成功した場合にはパイプラインのストールを減らし、性能を向上させることができます。",
+    "explanation": "分岐命令は、条件によって次に実行する場所を変える命令です。CPUが条件の答えを毎回待つと、次の命令が止まる時間ができます。投機実行では、進む先を予想し、その先の命令まで先に実行します。予想が当たれば結果をすぐに使え、外れればその結果を捨てて正しい道へ進みます。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_db_am1_qs.pdf",
     "license": "IPA-public",

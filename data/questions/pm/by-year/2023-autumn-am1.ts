@@ -833,7 +833,7 @@ export const PM_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "設計変更内容を、AIを用いて吟味して、製造現場に正確に伝達する。"
     },
     "answer": "イ",
-    "explanation": "AIを用いたマシンビジョンは、画像認識技術を活用して対象物を検査・分析するものです。これにより、従来人間の目視で行っていた検査を自動化し、品質管理の効率と精度を向上させることが主な目的となります。",
+    "explanation": "マシンビジョンは、カメラで撮った画像を装置が読み取り、物の状態を判定する技術です。例えば製品が通過するたびに撮影し、表面の傷や部品の付け忘れを見つけます。人が製品を一つずつ目で調べていた作業を、安定した速さで自動化するのが設問での目的です。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_pm_am1_qs.pdf",
     "license": "IPA-public",
@@ -863,7 +863,7 @@ export const PM_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "連関図"
     },
     "answer": "イ",
-    "explanation": "パレート図は、項目を大きい順に並べ、その累積構成比を併せて示すことで、問題の要因の中で特に影響度の大きいものを特定するのに適しています。故障発生件数で上位を占める主な要因を明確にするには、この図法が最適です。",
+    "explanation": "パレート図では、原因ごとの故障件数を大きい順に棒で並べます。さらに左から件数を足し、全体の何%になるかを折れ線で示します。例えば先頭の二つで全体の8割なら、その2要因を優先して調べる手掛かりになります。設問は件数の上位を知りたいので、この図が適しています。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_pm_am1_qs.pdf",
     "license": "IPA-public",

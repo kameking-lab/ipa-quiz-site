@@ -98,7 +98,7 @@ export const DB_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "X!"
     },
     "answer": "イ",
-    "explanation": "B+木インデックスの検索性能は、木の深さに依存し、データ総件数Xに対しておおよそlog Xのオーダーとなります。これにより、データ量が増加しても検索性能の劣化が緩やかであるという特徴を持ちます。",
+    "explanation": "B+木のインデックスは、表の行を探すための索引です。上のノードには値の範囲と次に進む先があり、1件を探すときは根から葉まで一つの道を進みます。仮に各段で100方向に枝分かれすると、段が一つ増えるごとに見られる件数が約100倍になります。件数Xに対して必要な段数はlog Xに比例するので、アクセス回数もlog Xです。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_db_am2_qs.pdf",
@@ -154,7 +154,7 @@ export const DB_QUESTIONS_2023_AUTUMN_AM2: Question[] = [
       "エ": "ボイス・コッド正規形から第4正規形への変換"
     },
     "answer": "ア",
-    "explanation": "第3正規形への変換（第3正規化）は、候補キー以外の属性間の推移的関数従属性を排除するプロセスです。この変換は、必ず情報無損失分解と関数従属性保存が両立するように行われるため、最も適切な選択肢です。",
+    "explanation": "表を分けても、元の行を結合で取り戻せることを情報無損失といいます。さらに、元の「ある値が決まると別の値も決まる」という規則を、分けた表でも保てることを関数従属性保存といいます。第3正規形へ整理するときは、元の規則を分けた表に残し、必要なら元の表のキーを含む表を加える方法があります。この方法で両方を満たす分け方を用意できます。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_db_am2_qs.pdf",

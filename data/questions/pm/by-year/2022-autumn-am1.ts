@@ -173,7 +173,7 @@ export const PM_QUESTIONS_2022_AUTUMN_AM1: Question[] = [
       "エ": "両方のタスクの優先度を同じにする。"
     },
     "answer": "イ",
-    "explanation": "デッドロックは、タスクが互いに相手が持つ資源を待ち合うことで発生する可能性があります。これを防ぐためには、全てのタスクが資源を獲得する順序を事前に統一し、循環待ちの状態が発生しないようにすることが有効です。",
+    "explanation": "デッドロックは、二つの処理が互いに相手の物を待ち、どちらも先へ進めなくなることです。例えば片方が資源Xを持ってYを待ち、もう片方がYを持ってXを待つと起こります。両方が必ずXから取る決まりなら、Xを取れていない処理が先にYを確保することはありません。互いに待ち合う輪を作れなくなります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_2/2022h04a_pm_am1_qs.pdf",
     "license": "IPA-public",

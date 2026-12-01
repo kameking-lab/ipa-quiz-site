@@ -347,7 +347,7 @@ export const SC_QUESTIONS_2011_AUTUMN_AM1: Question[] = [
       "エ": "発信者の秘密鍵"
     },
     "answer": "エ",
-    "explanation": "ディジタル署名を生成する際、発信者はメッセージのハッシュ値を自分の秘密鍵で暗号化します。これにより、受信者は発信者の公開鍵を使用して署名を検証し、メッセージが改ざんされていないことと、発信者が真正であることを確認できます。",
+    "explanation": "ディジタル署名は、発信者が書いた内容と受信した内容を照合するためのものです。発信者はメッセージを短い要約値であるハッシュ値に変え、自分だけが持つ秘密鍵で署名を作ります。読む側は発信者が公開した鍵で、署名がその発信者によるものか、メッセージが変わっていないかを確認します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2011h-7_2/2011h-7a_sc_am1_qs.pdf",
     "license": "IPA-public"

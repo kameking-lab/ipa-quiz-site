@@ -123,7 +123,7 @@ export const NW_QUESTIONS_2022_SPRING_AM2: Question[] = [
       "エ": "SOA レコード"
     },
     "answer": "ア",
-    "explanation": "MX (Mail Exchanger) レコードは、特定のドメイン宛ての電子メールを処理するメールサーバのホスト名と優先順位を指定するDNSリソースレコードです。電子メールの送信先を決定するために利用されます。",
+    "explanation": "DNSは、名前に対応する情報をレコードという項目に登録します。例えばある会社のメールアドレスに送信するとき、相手先のドメインのMXレコードを引き、そのメールを受け取るサーバの名前を調べます。受取用のサーバが複数ある場合は優先順位も分かります。Webサイトのアドレスを調べる項目とは役割が違います。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_1/2022h04h_nw_am2_qs.pdf",
@@ -323,7 +323,7 @@ export const NW_QUESTIONS_2022_SPRING_AM2: Question[] = [
       "エ": "マルチキャストパケットは、ネットワーク上の全てのホストによって受信され, IP よりも上位の層で、必要なデータか否かが判断される。"
     },
     "answer": "イ",
-    "explanation": "IPv4のマルチキャストでは、特定のグループに属するホストに対して同時にデータを送信するために、クラスDのアドレス範囲が使用されます。この範囲は224.0.0.0から239.255.255.255までです。",
+    "explanation": "マルチキャストは、同じ映像などを受け取りたいグループに、一つの宛先で配信する方法です。IPv4では、最初の数字が224〜239のアドレスがグループを表します。昔の分類ではこれをクラスDと呼びます。例えば参加者が同じ宛先を指定すれば、配信する側はそれぞれの機器の住所へ個別に送る必要がありません。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_1/2022h04h_nw_am2_qs.pdf",

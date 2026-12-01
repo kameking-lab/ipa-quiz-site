@@ -221,7 +221,7 @@ export const SC_QUESTIONS_2013_SPRING_AM2: Question[] = [
       "エ": "IaaS: 実施不可, PaaS: 実施不可, SaaS: 実施可"
     },
     "answer": "イ",
-    "explanation": "イが正解である根拠は、クラウドコンピューティングのサービスモデルにおける責任分界点の定義に基づいています。\n\nIaaS（Infrastructure as a Service）では、仮想サーバなどのインフラを提供し、利用企業はゲストOS、アプリケーション、データなどの管理責任を負います。そのため、仮想サーバのゲストOSに係る設定作業及びセキュリティパッチ管理作業は実施可能です。\n\nPaaS（Platform as a Service）では、OSやミドルウェアなどのプラットフォームが提供され、利用企業はアプリケーションやデータのみを管理します。OSの設定やパッチ管理はサービス提供者側で行われるため、利用企業は実施できません。\n\nSaaS（Software as a Service）では、アプリケーション自体がサービスとして提供され、利用企業はデータのみを管理します。OSやアプリケーションの設定、パッチ管理は全てサービス提供者側で行われるため、利用企業は実施できません。\n\nアはPaaSとSaaSにおいて「実施可」としているため誤りです。PaaSやSaaSでは、OSレベルの管理はサービス提供者の責任範囲です。\nウはIaaSにおいて「実施不可」としているため誤りです。IaaSは利用者側でOSの管理が可能なモデルです。\nエはIaaSにおいて「実施不可」、SaaSにおいて「実施可」としているため誤りです。IaaSではOS管理が可能であり、SaaSではOS管理は利用者側では行えません。",
+    "explanation": "ゲストOSは、提供された仮想サーバの中でアプリを動かす基本ソフトです。パッチはその不具合などを直すプログラムです。NISTの分類で、IaaSの利用者は仮想サーバを借り、その中のOSを設定して更新できます。PaaSはアプリを動かす土台ごと借り、SaaSは完成したアプリを使う形です。この2つでは土台のOSは提供側が管理します。",
     "hasImage": true,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2013h-5_1/2013h-5h_sc_am2_qs.pdf",
     "license": "IPA-public"

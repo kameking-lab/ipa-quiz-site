@@ -95,7 +95,7 @@ export const SC_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "レジスタリネーミング"
     },
     "answer": "ウ",
-    "explanation": "パイプラインの性能向上技法のうち、「分岐条件の結果が決定する前に、分岐先を予測して命令を実行する」ものは投機実行と呼ばれます。これは、分岐予測が成功すればパイプラインのストールを防ぎ、高速な処理を可能にします。",
+    "explanation": "分岐は、条件によって次に実行する命令を切り替えることです。条件の答えが出るまで待つ代わりに、CPUが進む先を予想して、その先の命令まで先に実行するのが投機実行です。予想が合えば実行結果をすぐに使えます。外れた場合は、その結果を取り消して正しい命令を実行します。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_sc_am1_qs.pdf",
     "license": "IPA-public"
@@ -599,7 +599,7 @@ export const SC_QUESTIONS_2023_AUTUMN_AM1: Question[] = [
       "エ": "他社からの製造委託を受けて、半導体製品の製造を行う。"
     },
     "answer": "エ",
-    "explanation": "ファウンドリーサービスとは、半導体メーカーが自社では半導体の設計や開発を行わず、他社（ファブレス企業など）からの製造委託を受けて、専門的に半導体製品の製造のみを行うビジネスモデルを指します。",
+    "explanation": "半導体の設計と製造は、別の会社が担当することがあります。ファウンドリーサービスは、他社から受け取った設計をもとに、自社の製造設備で半導体を作るサービスです。工場を持たず設計を手掛け、製造を委託する方はファブレスです。設問の「行っているサービス」は受け手の立場を問うのでエです。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_2/2023h05a_sc_am1_qs.pdf",
     "license": "IPA-public"

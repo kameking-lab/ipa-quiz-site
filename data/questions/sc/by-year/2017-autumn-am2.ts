@@ -431,7 +431,7 @@ export const SC_QUESTIONS_2017_AUTUMN_AM2: Question[] = [
       "エ": "コリジョンの伝搬: 伝搬する, ブロードキャストフレームの中継: 中継する"
     },
     "answer": "ア",
-    "explanation": "ルータはコリジョンドメインを分割するため、コリジョンは他のセグメントには伝搬しません。一方、ルータは通常、異なるセグメント間でのブロードキャストフレームを中継します。",
+    "explanation": "コリジョンは、同じ通信路で複数の機器が同時に送って、信号がぶつかることです。ルータで区切られた二つの区間は別の通信路なので、衝突はもう一方へ伝わりません。ブロードキャストフレームは、その区間にいる全機器への一斉送信です。ルータは、受け取った一斉送信のフレームを別の区間へそのまま中継しません。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2017h-1_2/2017h-1a_sc_am2_qs.pdf",
     "license": "IPA-public"

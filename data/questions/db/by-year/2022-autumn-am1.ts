@@ -143,7 +143,7 @@ export const DB_QUESTIONS_2022_AUTUMN_AM1: Question[] = [
       "エ": "物理サーバのホストOSにインストールした仮想化ソフトウェアによって,個別のゲストOSをもった仮想サーバを動作させる。"
     },
     "answer": "ウ",
-    "explanation": "コンテナ型仮想化は、物理サーバのホストOSのカーネルを複数のコンテナ間で共有し、アプリケーションの実行環境を仮想化します。このため、個別の仮想サーバごとにゲストOSを必要とせず、軽量かつ効率的に動作します。",
+    "explanation": "コンテナでは、一つの物理サーバ上で、アプリをそれぞれ独立したように動かします。使うファイルや設定は分けますが、他のコンテナと、サーバのOSの中心部分を共用します。そのため、アプリごとに別のOSを起動する必要がありません。仮想マシンでは、それぞれが個別のOSを持つ方式があります。",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2022h04_2/2022h04a_db_am1_qs.pdf",
     "license": "IPA-public",

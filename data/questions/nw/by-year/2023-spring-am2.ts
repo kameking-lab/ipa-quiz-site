@@ -48,7 +48,7 @@ export const NW_QUESTIONS_2023_SPRING_AM2: Question[] = [
       "エ": "TDM"
     },
     "answer": "ウ",
-    "explanation": "OFDM (直交周波数分割多重) は、データ信号を多数の直交するサブキャリアに分割して送信する多重化方式です。これにより、マルチパスによる干渉の影響を低減し、高速で信頼性の高い無線通信を実現します。",
+    "explanation": "多重化は、一つの通信路で複数の信号を運ぶことです。OFDMではデータを分け、少しずつ周波数の違う複数の波に載せます。これらの波をサブキャリアと呼びます。それぞれの周波数の間隔を調整すると、周波数の範囲が一部重なっても、受信側で一つずつ取り出せます。この関係が「直交」です。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2023h05_1/2023h05h_nw_am2_qs.pdf",

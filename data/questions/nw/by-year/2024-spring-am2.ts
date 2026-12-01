@@ -248,7 +248,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "送信元ポート番号"
     },
     "answer": "エ",
-    "explanation": "TCPとUDPはどちらもトランスポート層のプロトコルであり、複数のアプリケーション間で通信を多重化するためにポート番号を使用します。したがって、送信元ポート番号は両方のヘッダーに共通して存在する要素です。",
+    "explanation": "ヘッダーは、データの先頭に付ける宛先などの情報です。1台の機器で複数のアプリが通信できるよう、TCPとUDPのどちらもアプリなどの通信の窓口をポート番号で区別します。例えば、受け手は要求の送信元ポート番号を見て、どの窓口へ返信するかを決められます。IPアドレスやTTLはIPのヘッダーにあり、MACアドレスはイーサネットなどで使います。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
@@ -498,7 +498,7 @@ export const NW_QUESTIONS_2024_SPRING_AM2: Question[] = [
       "エ": "マルウェアへの感染によって生じるデータの読込みの動作,書込みの動作,通信などを監視して、マルウェアを検出する。"
     },
     "answer": "エ",
-    "explanation": "ビヘイビア法（振る舞い検知）は、プログラムの実行を監視し、ファイル操作、レジストリ変更、ネットワーク通信など、通常では行われない不審な動作や特定のパターンを検知することでマルウェアを特定する手法です。",
+    "explanation": "ビヘイビアは「振る舞い」という意味です。ビヘイビア法は、プログラムを動かしたときに実際に何を読んだか、何を書き換えたか、どこへ通信したかを見ます。例えば文書を読むだけのはずの処理が、無関係なファイルを書き換え続ければ調べる手掛かりになります。既知のコードと照合する方法とは、観察する対象が違います。",
     "explanationCoverage": "full",
     "hasImage": false,
     "sourcePdfUrl": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2024h06_1/2024h06h_nw_am2_qs.pdf",
