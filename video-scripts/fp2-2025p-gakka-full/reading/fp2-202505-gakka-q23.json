@@ -113,7 +113,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。証券取引所でのイーティーエフの売買取引です。",
+      "say": "正解は2番。上場投資信託は、取引所で現物取引に加えて信用取引もできます。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イー、ティー、エフは証券取引所に上場する投資信託であり、株式同様に現物取引だけでなく信用取引も行うことができます。正しい記述。",
+      "say": "2番は、証券取引所の上場投資信託の売買に、現物取引と信用取引があるとしています。現物取引では購入代金を払って買います。信用取引では担保を預けて証券会社からお金や証券を借ります。上場しているため、こうした取引の対象になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。イー、ティー、エフにも運用管理費用、信託報酬、は発生する、非上場投信より低い傾向はあるが無料ではない、。徴収されない、は誤りです。",
+      "say": "1番は、上場投資信託には運用の費用がかからないとしています。上場していても、投資信託を運用し管理するための信託報酬があります。",
       "transform_codes": [
         "format",
         "label",
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。イー、ティー、エフの分配金は自動的に再投資される仕組みではなく、再投資するには受け取った分配金で投資家自身が買付ける必要があります。誤りです。",
+      "say": "3番は、分配金が自動でもう一度投資されるとしています。通常、分配金は投資家が受け取ります。再投資するには、受け取ったお金で改めて買います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。イー、ティー、エフには株価指数連動型のほか、東証リート指数や商品、金と原油等、指数に連動するリート指数連動型と商品指数連動型のイー、ティー、エフも存在する。誤りです。",
+      "say": "4番は、連動する対象は株価指数だけだとしています。不動産投資信託の指数や、金など商品の指数に連動する商品もあります。",
       "transform_codes": [
         "format",
         "label",
@@ -170,7 +170,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イー、ティー、エフは上場しているため現物取引に加え信用取引も可能でイが正しい。",
+      "say": "上場投資信託は、取引所で株式のように売買できる投資信託です。売買の仕組みと、運用の費用や分配の仕組みを分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,14 +184,14 @@
       "verdict": "incorrect",
       "judgement_span": "ETFは、非上場の投資信託と異なり、運用管理費用(信託報酬)は徴収されない。",
       "error_span": "ETFは、非上場の投資信託と異なり、運用管理費用(信託報酬)は徴収されない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "証券取引所を通じて行うETFの売買取引では、現物取引のほか、信用取引も行うことができる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "ETFは、支払われる分配金が自動で再投資されるため、投資の複利効果を得ることができる。",
       "error_span": "ETFは、支払われる分配金が自動で再投資されるため、投資の複利効果を得ることができる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "ETFには、株価指数に連動するものはあるが、REIT指数や商品指数に連動するものはない。",
       "error_span": "ETFには、株価指数に連動するものはあるが、REIT指数や商品指数に連動するものはない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -247,6 +247,28 @@
       "literal": "・",
       "meaning": "音声での表記",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "上場投資信託の仕組み",
+      "rows": [
+        [
+          "取引所での売買",
+          "現物取引・信用取引"
+        ],
+        [
+          "運用の費用",
+          "信託報酬がかかる"
+        ],
+        [
+          "連動先の例",
+          "株価・REIT・商品の指数"
+        ]
+      ],
+      "caption": "分配金は通常、投資家が受け取る"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。米国の政策金利引上げと円高要因です。",
+      "say": "正解は2番。米国の金利が上がり差が広がると、一般に円安、ドル高の要因です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "米国の利上げで日米金利差が拡大すると、より高い利回りを求めて資金が米ドルに向かい、一般に円安と米ドル高の要因となります。円高とドル安、は誤りです。",
+      "say": "2番は、米国が政策金利を上げて日本との金利差が広がると、円高とドル安になるとしています。米国で運用する利回りが相対的に高くなると、ドルを買って運用する動きが強まります。ドルの需要が増えるため、一般に円安とドル高の要因です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。日本の物価が相対的に上昇すると円の購買力、実質価値、が低下し、一般に円安と米ドル高の要因となります。正しい記述。",
+      "say": "1番は、日本の物価が米国より上がると円安の要因になるとしています。同じ円で買える物が減るため、ドルと比べた円の購買力が低下します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。対米貿易黒字の拡大は輸出代金の円転、ドル売りと円買い、を伴い、一般に円高と米ドル安の要因となります。正しい記述。",
+      "say": "3番は、日本の対米貿易黒字が増えると、円高の要因になるとしています。日本の輸出で受け取るドルを円に替える動きが増えるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。購買力平価説では同一財の価格比で為替レートを求め、3米ドルイコール450円なら1米ドルイコール450割る3イコール150円となります。正しい記述。",
+      "say": "4番は、同じ品物を米国では3ドル、日本では450円で買える場合です。同じ物を買える額どうしを比べるのが購買力平価の考え方です。450円を3ドルで割ると、1ドル当たり150円になります。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "日米金利差の拡大は円売りとドル買いを促し円安とドル高要因となるため、円高要因とするイが誤りです。",
+      "say": "為替は通貨を交換するときの値段です。金利や物価が変わると、どちらの通貨が買われやすいかが変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "日本の物価が米国と比較して相対的に上昇することは、一般に、円安・米ドル高の要因となる。",
       "error_span": "日本の物価が米国と比較して相対的に上昇することは、一般に、円安・米ドル高の要因となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "米国が政策金利を引き上げることにより、日本と米国との金利差が拡大することは、一般に、円高・米ドル安の要因となる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本の対米貿易黒字が拡大することは、一般に、円高・米ドル安の要因となる。",
       "error_span": "日本の対米貿易黒字が拡大することは、一般に、円高・米ドル安の要因となる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -233,6 +233,29 @@
       "literal": "÷",
       "meaning": "演算・関係の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "calc",
+      "title": "同じ品物の価格で為替を比べる",
+      "rows": [
+        [
+          "同じ品物の値段",
+          "日本450円・米国3米ドル"
+        ],
+        [
+          "1米ドル当たりの円",
+          "450円÷3米ドル＝150円/米ドル"
+        ]
+      ],
+      "caption": "米国の利上げによる金利差の拡大はドル高の要因",
+      "pinned_numbers": [
+        "日本の価格450円",
+        "米国の価格3米ドル"
+      ],
+      "progressive": true
     }
   ]
 }
