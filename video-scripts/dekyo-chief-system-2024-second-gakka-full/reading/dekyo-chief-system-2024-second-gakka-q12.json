@@ -1,0 +1,268 @@
+{
+  "question_id": "dekyo-chief-system-2024-second-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files2485679964230fbc7.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files24856799656758cbe.pdf"
+  },
+  "original": {
+    "prompt": "網状網を構成する通信網において、交換ノードの総数が８である場合、各交換ノード間を結ぶリンクの総数は、［　］となる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "24"
+      },
+      {
+        "label_official": "2",
+        "text": "28"
+      },
+      {
+        "label_official": "3",
+        "text": "56"
+      },
+      {
+        "label_official": "4",
+        "text": "64"
+      },
+      {
+        "label_official": "5",
+        "text": "128"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "8つある交換ノードをすべて互いにつなぐとき、リンクは全部でいくつですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "12-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。網状網のリンク数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "網状網を構成する通信網において、交換ノードの総数が8である場合、各交換ノード間を結ぶリンクの総数は、空欄となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。24本。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。28本。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。56本。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。64本。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。128本。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "12-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "8つある交換ノードをすべて互いにつなぐとき、リンクは全部でいくつですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「28本」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、交換ノードが8つで、どの2つの間にもリンクが1本あることです。ノードは、通信の経路の途中にある接続点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「28本」でした。1つのノードからつなぐ相手は、自分を除いて7つです。8かける7で56通りあります。その数え方では例えば、エーからビーとビーからエーを別に数えています。1本のリンクを2回ずつ数えたので、56を2で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-12-summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "8かける7では、両端から同じリンクを2度数えます。2で割って28本です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "24",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "28",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "56",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-11-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "64",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-11-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "128",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12-11-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-10-reason",
+        "12-11-reason",
+        "12-12-summary"
+      ],
+      "kind": "calc",
+      "title": "網状網のリンク数",
+      "rows": [
+        [
+          "起点と相手を選ぶ",
+          "8 × 7 = 56"
+        ],
+        [
+          "1本を2回数えている",
+          "56 ÷ 2 = 28本"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "交換ノード",
+          "8個"
+        ],
+        [
+          "2ノード間",
+          "リンク1本"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
