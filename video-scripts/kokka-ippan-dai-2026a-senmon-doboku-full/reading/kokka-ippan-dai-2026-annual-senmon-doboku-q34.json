@@ -229,7 +229,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アです。",
+      "say": "正解は1番。埋め込んだ金物が沈み込みを妨げてできた、沈みひび割れを述べたアだけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "硬化前にコンクリートが沈下すると、セパレータや埋設金物がその動きを妨げ、周囲に沈みひび割れができることがあります。",
+      "say": "1番のアは、コンクリートが固まる前に、埋め込んだ金物の周りにできたひびです。打ち込んだ直後のコンクリートは、重さで少し沈みます。金物が動きを止める場所と、その周りで沈む量が違うため、金物の近くにひびができます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -252,7 +252,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アの沈みひび割れは妥当です。コールドジョイントはコンクリートの打重ね面に沿って現れるため、図2の広い範囲の網状のひび割れに対応しない。",
+      "say": "2番は、金物まわりのアと、網のように広がるひびをコールドジョイントとするイです。コールドジョイントは、前のコンクリートに新しい材料を重ねたとき、境目がうまく一体にならないものです。通常は重ねた面に沿って現れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -264,7 +264,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは妥当です。豆板はモルタルが十分に回らず粗骨材が露出し、空隙が多くなる施工上の欠陥であり、図3の横方向に繰り返す線状のひび割れとは形が異なります。",
+      "say": "3番は、沈みひび割れのアと、橋脚に横線が繰り返すひびを豆板とするウです。豆板は、材料が分かれたり、十分に詰まらなかったりして、表面に粗い石や穴が残る状態です。横に並ぶ線だけでは豆板とは判断できません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -276,7 +276,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、道路橋床版の網状ひび割れは、輪荷重の繰返しによる疲労などでも生じる。打重ねのコールドジョイントであれば、打重ね面に沿った不連続部が生じる。",
+      "say": "4番のイは、橋の床板に広がる網状のひびを、打ち重ねの境目だとする記述です。橋の床板では、車の重さを繰り返し受け、疲労で網状にひびが入ることもあります。打ち重ねの不具合なら、境目に沿う形になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -288,7 +288,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、豆板では粗骨材が露出して周囲に空隙が残る。橋脚表面に横方向の線がいくつも並ぶ図3のひび割れを、豆板の特徴だけでは説明できない。",
+      "say": "5番のウは、橋脚に横に並ぶ線を、締固め不足でできた豆板としています。豆板なら、砂利がむき出しになって表面に穴が残ることが目印です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -300,7 +300,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "図1の金物付近から伸びるひび割れはこの特徴に合う。",
+      "say": "ひびの位置や広がり方から、沈み込み、打ち重ね、締固め不足のどれが原因かを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -319,17 +319,17 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋑",
-      "error_span": "㋐、㋑",
-      "reason_mode": "brief",
+      "judgement_span": "㋑",
+      "error_span": "㋑",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋒",
-      "error_span": "㋐、㋒",
-      "reason_mode": "brief",
+      "judgement_span": "㋒",
+      "error_span": "㋒",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -337,7 +337,7 @@
       "verdict": "incorrect",
       "judgement_span": "㋑",
       "error_span": "㋑",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -387,6 +387,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ひびや表面の形と原因",
+      "rows": [
+        [
+          "沈みひび割れ",
+          "埋め込んだ金物の周りで沈み方が違う"
+        ],
+        [
+          "コールドジョイント",
+          "打ち重ね面に沿った不連続"
+        ],
+        [
+          "豆板",
+          "砂利が見え、すき間が多い"
+        ]
+      ],
+      "caption": "施工のどの段階でできた跡かを考える"
     }
   ]
 }

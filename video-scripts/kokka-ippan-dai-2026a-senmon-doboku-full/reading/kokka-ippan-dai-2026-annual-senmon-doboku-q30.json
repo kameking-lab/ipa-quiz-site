@@ -175,7 +175,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。3000時間です。",
+      "say": "正解は5番。粘土層が90パーセントの圧密度に達するのは、3,000時間後です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "同じ圧密度に達する時間は排水距離の2乗に比例します。原位置は片面排水で3メートル、供試体は両面排水で中心から片面までの1センチメートルです。排水距離は300倍ですから、所要時間は2分に300の2乗を掛けた18万分、つまり3000時間です。",
+      "say": "圧密とは、土を押すと、水が抜けて少しずつ縮むことです。現地の粘土は厚さ3メートルで、水は片側にしか抜けません。最も遠い水が移動する長さは3メートルです。試験片は厚さ2センチメートルで、水は上下どちらにも抜けます。最も長い距離は真ん中から端までの1センチメートルです。試験では、90パーセントまで2分かかりました。3メートルを300センチメートルに直すと、排水距離は試験片の300倍です。同じ割合まで縮む時間は、排水距離の2乗に比例します。300かける300で9万倍です。2分に9万を掛けて18万分、60で割ると3,000時間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "排水距離は、排水できる面までの距離で決まります。",
+      "say": "圧密にかかる時間を求めるときは、層の厚さではなく、水が抜ける最長距離を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "150時間",
-      "error_span": "150時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -218,7 +218,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "187.5時間",
-      "error_span": "187.5時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "750時間",
-      "error_span": "750時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -234,7 +234,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1687.5時間",
-      "error_span": "1687.5時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -282,6 +282,38 @@
       "literal": "/",
       "meaning": "文脈に応じた除算や区切り",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "圧密時間は排水距離の2乗に比例",
+      "rows": [
+        [
+          "試験片・両面排水",
+          "排水距離 2÷2＝1 cm"
+        ],
+        [
+          "現地・片面排水",
+          "排水距離 3 m＝300 cm"
+        ],
+        [
+          "時間の倍率",
+          "(300÷1)²＝90,000倍"
+        ],
+        [
+          "現地の時間",
+          "2分×90,000÷60＝3,000時間"
+        ]
+      ],
+      "caption": "片面と両面で排水距離の取り方が変わる",
+      "pinned_numbers": [
+        "粘土層 3 m・片面排水",
+        "試験片 2 cm・両面排水",
+        "90%まで 2分"
+      ],
+      "progressive": true
     }
   ]
 }

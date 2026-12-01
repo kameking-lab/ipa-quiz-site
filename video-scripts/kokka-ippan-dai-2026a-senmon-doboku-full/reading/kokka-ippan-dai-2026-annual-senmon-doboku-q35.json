@@ -189,7 +189,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。イ、ウです。",
+      "say": "正解は5番。地域地区を述べたイと、市街地開発事業を述べたウです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "地域地区は用途配分や景観形成などの目的で土地利用を誘導する。",
+      "say": "5番のイは、目的に合わせて土地の使い方を決める地域地区です。例えば、住宅と工場が無秩序に混ざらないよう、建てられる建物を決めます。ウは、まとまった範囲で街を整備する市街地開発事業です。道路や宅地などを造るために、土地や権利を調整します。例えば換地では、整備に合わせて、元の土地に代わる土地を割り当てます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -212,7 +212,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、市街化調整区域は、都市計画区域内で市街化を抑制する区域です。都市計画区域の外で土地利用の規制を行う仕組みには準都市計画区域があります。",
+      "say": "1番のアは、都市計画区域の外で土地の使い方を制限する区域を、市街化調整区域と呼んでいます。市街化調整区域は都市計画区域の内側にあり、街が広がりすぎるのを抑えます。区域の外で先にルールを設ける仕組みには、準都市計画区域があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -224,7 +224,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イの地域地区の目的は妥当です。アの市街化調整区域は都市計画区域の外側に設けるものではなく、市街化区域と区分することで市街化を抑制する区域です。",
+      "say": "2番は、都市計画区域の外を市街化調整区域とするアと、土地利用を誘導するイです。イは妥当ですが、アは区域の内と外を混同しています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -236,7 +236,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、面的整備を行う市街地開発事業の説明は妥当です。市街化調整区域は都市計画区域内に区域区分として設定する。",
+      "say": "3番は、市街化調整区域についてのアと、道路や宅地をまとめて整備するウです。ウは妥当ですが、市街化調整区域は都市計画区域の内側です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -248,7 +248,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、地域地区を用途配分や景観形成などのために設定するイは妥当です。市街地開発事業について宅地や公共施設を面的に整備するとしたウも妥当です。",
+      "say": "4番は、土地の使い方を決める地域地区のイだけです。まとまった土地を整備する市街地開発事業について述べたウも妥当です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -260,7 +260,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "市街地開発事業では換地などの手法を用い、宅地や公共施設を面的に整備する。",
+      "say": "都市計画では、土地利用のルールを作る仕組みと、街をまとめて整備する事業を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -273,22 +273,22 @@
       "verdict": "incorrect",
       "judgement_span": "㋐",
       "error_span": "㋐",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋑",
-      "error_span": "㋐、㋑",
+      "judgement_span": "㋐",
+      "error_span": "㋐",
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "㋐、㋒",
-      "error_span": "㋐、㋒",
+      "judgement_span": "㋐",
+      "error_span": "㋐",
       "reason_mode": "brief",
       "covered_by": "reason-4"
     },
@@ -296,7 +296,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "㋑",
-      "error_span": "㋑",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-5"
     },
@@ -324,6 +324,31 @@
       "literal": "㋒",
       "meaning": "原文の項目番号または記号",
       "reading": "ウ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "都市計画で使う3つの仕組み",
+      "rows": [
+        [
+          "市街化調整区域",
+          "都市計画区域内で市街化を抑える"
+        ],
+        [
+          "地域地区",
+          "目的別に土地の使い方を決める"
+        ],
+        [
+          "市街地開発事業",
+          "道路や宅地をまとまった範囲で整備"
+        ]
+      ],
+      "caption": "区域、土地利用、整備事業を区別"
     }
   ]
 }

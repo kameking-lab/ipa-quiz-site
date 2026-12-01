@@ -199,7 +199,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーシーはマイナス、ルート5を2で割ってピーを掛けた値。エーディーはピー割る2です。",
+      "say": "正解は2番。エーシーはマイナスのルート5割る2かけるピー。エーディーはプラスのピー割る2です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "左右対称で、エーの鉛直反力は荷重の半分のピーです。エーシーの鉛直成分は部材力をルート5で割り2を掛けたものです。鉛直方向のつり合いから、エーシーは圧縮で、大きさはルート5を2で割ってピーを掛けた値です。水平成分の大きさはピー割る2なので、エーディーは同じ大きさの引張です。",
+      "say": "トラスは、棒を三角形に組み、各棒が主に引っ張りや押し縮めに耐える構造です。条件は、中央のディーに下向きの2ピー、トラスの高さがエル、エーから斜めの棒の水平距離がエルの半分です。左右対称なので、エーを上に押す反力は、2ピーの半分でピーです。エーシーの斜めの長さは、三平方の定理から、エルの半分のルート5倍です。したがって斜めの力のうち、上下に効く割合は、ルート5分の2です。上下でつり合うには、エーシーが反力と逆に押します。部材力は、ピーをルート5分の2で割って負にします。横に効く割合は、ルート5分の1です。エーシーが左向きに押すピー割る2とつり合うため、水平のエーディーは右に引き、プラスのピー割る2になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -222,7 +222,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "節点エーの鉛直方向と水平方向のつり合いを順に使います。",
+      "say": "部材の力は、支点の反力を求めてから、節点の上下と左右のつり合いを別々に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "－(√5/2)P／－P/5",
-      "error_span": "－(√5/2)P／－P/5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "－(√5/2)P／(2√5/5)P",
-      "error_span": "－(√5/2)P／(2√5/5)P",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "P/5／－P/5",
-      "error_span": "P/5／－P/5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "P/5／P/2",
-      "error_span": "P/5／P/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -329,6 +329,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "支点Aで力がつり合う",
+      "rows": [
+        [
+          "鉛直反力",
+          "2P÷2＝P"
+        ],
+        [
+          "斜材ACの鉛直成分",
+          "N_AC × (2/√5) ＝ −P"
+        ],
+        [
+          "斜材AC",
+          "N_AC ＝ −(√5/2)P"
+        ],
+        [
+          "水平材AD",
+          "N_AD ＝ −N_AC × (1/√5) ＝ P/2"
+        ]
+      ],
+      "caption": "引張は正、圧縮は負",
+      "pinned_numbers": [
+        "中央荷重 2P",
+        "斜材の高さ L",
+        "斜材の水平距離 L/2",
+        "Aの鉛直反力 P"
+      ],
+      "progressive": true
     }
   ]
 }

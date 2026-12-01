@@ -184,7 +184,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記述18。8キロニュートンです。",
+      "say": "正解は3番。支点イーの水平反力は、右向きに18.8キロニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "右柱の等分布荷重は、柱の半分の高さに作用する左向き24キロニュートンに置き換えます。支点エーまわりのつり合いから、イーの鉛直反力はマイナス13.6キロニュートンです。右側部分についてヒンジのシーまわりでつり合わせると、水平反力の12倍から、13.6の6倍と144を引くと0です。したがってイーの水平反力は18.8キロニュートンです。",
+      "say": "ラーメンは、曲げにも耐える柱と梁の骨組みです。この問題では、柱の高さが12メートル、左の支点エーから右の支点イーまでが10メートルです。エーの右2メートルに下向きの4キロニュートン。右の柱には、1メートル当たり2キロニュートンの左向きの荷重がかかります。これを、柱の中央の高さ6メートルに、左向きの24キロニュートンがかかるものに置き換えます。骨組み全体について、エーのまわりで回す力をつり合わせます。24かける6から、4かける2を引くと136です。イーの上下の反力は、それを10で割った13.6キロニュートンで、向きは下です。次は右側だけを見ます。シーの継ぎ目は曲げを伝えません。イーの下向きの力は、シーから横に6メートル離れています。左向きの24キロニュートンは、シーより6メートル下です。右向きの反力は、シーより12メートル下で、両方の回転を打ち消します。13.6かける6と24かける6を足し、12で割ると18.8です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "全体とヒンジで切った右側部分で、別々の点まわりのモーメントを取ります。",
+      "say": "中央のヒンジでは曲げが伝わらないので、そこで分けて、右側だけの力のつり合いを使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4.7 kN",
-      "error_span": "4.7 kN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "9.4 kN",
-      "error_span": "9.4 kN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "37.6 kN",
-      "error_span": "37.6 kN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "56.4 kN",
-      "error_span": "56.4 kN",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -329,6 +329,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "支点Eの水平反力",
+      "rows": [
+        [
+          "右柱の合力",
+          "2 kN/m × 12 m ＝ 24 kN"
+        ],
+        [
+          "Aまわりのつり合い",
+          "10V_E ＋ 24 × 6 − 4 × 2 ＝ 0"
+        ],
+        [
+          "Eの鉛直反力",
+          "V_E ＝ −13.6 kN"
+        ],
+        [
+          "Cまわりのつり合い",
+          "H_E ＝ (13.6 × 6 ＋ 24 × 6) ÷ 12 ＝ 18.8 kN"
+        ]
+      ],
+      "caption": "ヒンジCでは曲げモーメントが0",
+      "pinned_numbers": [
+        "柱の高さ 12 m",
+        "支点間 10 m",
+        "Cから右柱まで 6 m",
+        "鉛直荷重 4 kN",
+        "水平分布荷重 2 kN/m"
+      ],
+      "progressive": true
     }
   ]
 }

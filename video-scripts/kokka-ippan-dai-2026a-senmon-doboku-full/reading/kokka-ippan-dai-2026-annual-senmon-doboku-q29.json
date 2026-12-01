@@ -199,7 +199,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。144キロニュートン毎メートルです。",
+      "say": "正解は1番。擁壁を押す土圧は、壁の奥行き1メートル当たり144キロニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "せん断抵抗角が30度なので、ランキン主働土圧係数は、1からサイン30度を引いた値を、1にサイン30度を足した値で割った3分の1です。土自身による三角形分布の合力は、18かける6の2乗を2で割った値に、その係数を掛けます。載荷重による長方形分布の合力は18かける6に同じ係数を掛けます。両方を足すと1メートル当たり144キロニュートンです。",
+      "say": "擁壁は、土が崩れないよう支える壁です。主働土圧は、壁が土から離れる方向に動きかけるときの土の押す力です。条件は、壁の高さが6メートル、地表の荷重が1平方メートル当たり18キロニュートン、土の重さは1立方メートル当たり18キロニュートンです。土の粘着力はゼロで、内部摩擦角は30度です。壁の摩擦も考えません。この条件で、縦に加わる力を横からの圧力に換える係数は、1引くサイン30度を、1足すサイン30度で割ったものです。サイン30度は0.5なので、係数は3分の1です。土自身の圧力は深いほど大きくなります。18かける6の2乗を2で割り、係数を掛けると108です。地表の荷重の分は、深さによらず一定です。18かける6に係数を掛けると36です。足すと144キロニュートン毎メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -222,7 +222,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "背面土の自重と載荷重が作る二つの土圧分布を足します。",
+      "say": "地面に加わる重さの分と、土そのものの重さの分を別々に求め、最後に足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "216 kN/m",
-      "error_span": "216 kN/m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "676 kN/m",
-      "error_span": "676 kN/m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "868 kN/m",
-      "error_span": "868 kN/m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1296 kN/m",
-      "error_span": "1296 kN/m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -364,6 +364,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "土自体と地表荷重を足す",
+      "rows": [
+        [
+          "土圧係数",
+          "(1−0.5)÷(1＋0.5)＝1/3"
+        ],
+        [
+          "土の重さによる分",
+          "(18×6²÷2)×(1/3)＝108 kN/m"
+        ],
+        [
+          "地表荷重による分",
+          "(18×6)×(1/3)＝36 kN/m"
+        ],
+        [
+          "土圧の合力",
+          "108＋36＝144 kN/m"
+        ]
+      ],
+      "caption": "土自身は三角形、地表荷重の分は長方形の分布",
+      "pinned_numbers": [
+        "高さ 6 m",
+        "地表の荷重 18 kN/m²",
+        "土の単位体積重量 18 kN/m³",
+        "内部摩擦角 30°、粘着力 0"
+      ],
+      "progressive": true
     }
   ]
 }

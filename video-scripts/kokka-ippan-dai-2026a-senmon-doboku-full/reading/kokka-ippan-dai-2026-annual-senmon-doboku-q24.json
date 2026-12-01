@@ -184,7 +184,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ディーとジーで正、ビーで負、エフで傾きが変わる連続した図です。",
+      "say": "正解は1番。ディーとジーで正、ビーで負、エー、イー、シーでゼロの連続した図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "左の梁エーイーでは反力エーが4キロニュートンになり、ディーのモーメントは正、ヒンジイーでは0です。",
+      "say": "ゲルバー梁は、梁の途中に、曲げを伝えないヒンジがある梁です。荷重はディーで6、エフで4、ジーで8キロニュートンです。左の支点エーからディーまでは2メートル、ディーからヒンジのイーまでは4メートルです。左側の梁をイーのまわりでつり合わせると、エーの上向きの反力は、6かける4を6で割って4キロニュートンです。ディーは下にたわむので正、エーとイーではゼロです。右側の梁には、イーで下向きの2キロニュートンが作用します。ビーより左のイーとエフが下に引くので、ビーの曲げは負です。ビーからイーまでは4メートル、エフまでは2メートル左です。ビーからジーまでは右に4メートル、シーまでは右に10メートルです。ビーのまわりでは、ジーで逆向きに回す32から、イーとエフで回す8と8を引きます。シーは、残る16を10で割った1.6キロニュートンで、上向きです。シーとジーの間に荷重はありません。ジーは正、シーはゼロです。荷重点の途中で曲げが飛ばない形になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エフで図の勾配が変わることは妥当です。点ビーは左側の下向き荷重により負の曲げモーメントとなるので、選択肢の正の表示は符号が逆です。",
+      "say": "2番は、エフで線の傾きが変わり、ビーで曲げが正になるという図です。エフでは荷重で傾きが変わります。一方、ビーでは左側が下に引かれ、曲げは負になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -219,7 +219,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、左側の単純梁では、下向きの集中荷重ディーに対して正の曲げモーメントが出る。ディーを負、ビーを正に描くこの図は符号の関係が逆です。",
+      "say": "3番は、エー、イー、シーでゼロにした上で、ディーとジーを負、ビーを正にしています。ゼロの位置は合っていますが、ディーとジーで下にたわむ曲げは正です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -231,7 +231,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、鉛直集中荷重はせん断力に段差を生じさせるが、集中モーメントがない場合、曲げモーメントは連続する。ビーの上では曲げモーメントが負になる。",
+      "say": "4番は、ディー、エフ、ジーで図の高さが飛び、ビーでゼロになる図です。1か所に下向きの力を加えると、曲げの図では傾きが変わるだけです。梁がビーをまたいでつながっているため、ビーの曲げはゼロとは限りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -243,7 +243,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、内部ヒンジイーで曲げモーメントは0になるが、支点ビーで0になるとは限らない。ディー、エフ、ジーに作用しているのは集中荷重であり、曲げモーメントに段差は作らない。",
+      "say": "5番は、ヒンジのイーと支点のビーをゼロとする図です。曲げを伝えないイーはゼロです。梁がつながっているビーまでゼロとする点と、荷重点で高さが飛ぶ点が誤りです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -255,7 +255,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "右側の梁ではイーからビーまでの荷重がビーで負のモーメントを生じ、ジーでは正になる。",
+      "say": "梁に集中荷重がかかると曲げの図の傾きは変わりますが、荷重点で高さが飛ぶことはありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -266,7 +266,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "DとGで正、Bで負、A・E・Cで0となる連続図",
+      "judgement_span": "DとGで正、Bで負",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -274,33 +274,33 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "DとGで負、Bで正、Fで勾配が変化する連続図",
-      "error_span": "DとGで負、Bで正、Fで勾配が変化する連続図",
+      "judgement_span": "DとGで負、Bで正",
+      "error_span": "DとGで負、Bで正",
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "DとGで負、Bで正、A・E・Cで0となる連続図",
-      "error_span": "DとGで負、Bで正、A・E・Cで0となる連続図",
+      "judgement_span": "DとGで負、Bで正",
+      "error_span": "DとGで負、Bで正",
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "DとFとGで段差が生じ、Bで0となる図",
-      "error_span": "DとFとGで段差が生じ、Bで0となる図",
-      "reason_mode": "brief",
+      "judgement_span": "DとFとGで段差が生じ",
+      "error_span": "DとFとGで段差が生じ",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "DとFとGで段差が生じ、EとBで0となる図",
-      "error_span": "DとFとGで段差が生じ、EとBで0となる図",
-      "reason_mode": "detailed",
+      "judgement_span": "EとBで0",
+      "error_span": "EとBで0",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -352,6 +352,38 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ゲルバー梁の曲げの符号",
+      "rows": [
+        [
+          "左側の反力",
+          "Aの反力 ＝ (6 × 4) ÷ 6 ＝ 4 kN"
+        ],
+        [
+          "左側の曲げ",
+          "A・Eで0、Dで正"
+        ],
+        [
+          "Bの曲げ",
+          "左側の荷重により負"
+        ],
+        [
+          "右端側の曲げ",
+          "Gで正、Cで0"
+        ]
+      ],
+      "caption": "集中荷重で図の傾きが変わる。Cの反力は1.6 kN",
+      "pinned_numbers": [
+        "荷重 D＝6 kN、F＝4 kN、G＝8 kN",
+        "A〜D 2 m、D〜E 4 m、B〜G 4 m、B〜C 10 m",
+        "Eは内部ヒンジ"
+      ],
+      "progressive": true
     }
   ]
 }
