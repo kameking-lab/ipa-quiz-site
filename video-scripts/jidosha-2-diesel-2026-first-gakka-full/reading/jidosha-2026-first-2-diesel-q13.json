@@ -146,7 +146,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄イエム端子、空欄ロシー端子、空欄ハエム端子です。",
+      "say": "正解は4番。イはエム端子、ロはシー端子、ハはエム端子です。",
       "transform_codes": [
         "format",
         "label"
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "マイナスをハウジングとエム端子、プラスをシー端子に接続して吸引・保持両コイルを働かせる。",
+      "say": "4番は、吸引の回路にエムとシーを使い、保持の確認ではエム側を切る組合せです。プランジャは磁力で引かれる棒です。最初は2つのコイルの働きを使い、エム側を切ると吸引用の電流が止まります。保持用は本体側に戻る経路が残るので、棒をその位置に保てます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マイナス側はエム端子、プラス側はシー端子にする。",
+      "say": "1番。マイナスをシー、プラスをエムにつなぐ組合せです。問題の配線ではエムが吸引用の戻り側で、シーが電源を入れる側です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。初期接続は合うが、保持確認で外すのはシー端子ではなくエム端子。",
+      "say": "2番。エムとシーに初めの接続をしてから、シー側を切る組合せです。シーを切ると、保持用にも電源が届きません。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーとエムの極性が逆で、保持確認もシーを外す設定は違う。",
+      "say": "3番。マイナスをシー、プラスをエムにつなぎ、後でシーを外す組合せです。初めの極性と、保持だけを残すために切る端子が違います。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "次にエム端子の配線を外して吸引コイルを無効にし、保持コイルだけでプランジャが保持されることを確認する。",
+      "say": "吸引だけを止める経路と、保持用に残る経路を見分けます。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）C端子／（ロ）M端子／（ハ）M端子",
       "error_span": "（イ）C端子／（ロ）M端子／（ハ）M端子",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）M端子／（ロ）C端子／（ハ）C端子",
       "error_span": "（イ）M端子／（ロ）C端子／（ハ）C端子",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "（イ）C端子／（ロ）M端子／（ハ）C端子",
       "error_span": "（イ）C端子／（ロ）M端子／（ハ）C端子",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -291,5 +291,38 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "磁気スイッチの吸引と保持",
+      "rows": [
+        [
+          "初期の接続",
+          "マイナス側は本体とM、プラス側はC"
+        ],
+        [
+          "吸引",
+          "2つのコイルの磁力で棒が動く"
+        ],
+        [
+          "保持を確認",
+          "M側を切り、保持用コイルだけが働く"
+        ]
+      ],
+      "caption": "Mは吸引用の戻り側",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/50dfe93c616718015d4b7d060b1c6a7af375778fb1554a977dd2564cee3a679a.webp"
+  ],
+  "figure_regions": [
+    [
+      0.45,
+      0.219,
+      0.82,
+      0.395
+    ]
   ]
 }

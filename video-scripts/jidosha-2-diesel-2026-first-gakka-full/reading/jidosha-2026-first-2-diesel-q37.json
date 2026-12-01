@@ -105,7 +105,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。小型自動車特定整備事業では、最高速度が100キロメートル毎時、長さ5メートルの四輪の自動車の特定整備を行うことはできない。",
+      "say": "正解は4番。長さ5メートルの4輪車を小型自動車特定整備事業で特定整備できないという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -116,7 +116,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "長さ5メートルの四輪自動車は小型自動車の寸法区分を超えるため、小型自動車特定整備事業の対象外となります。",
+      "say": "4番は、時速100キロで走れる長さ5メートルの車を、小型自動車の事業の範囲では扱えないという話です。この四輪の小型自動車の長さの上限は4.70メートルで、5メートルは上回ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。記録すべき年月日は特定整備を完了した日で、開始日ではありません。",
+      "say": "1番。記録簿に整備の開始日を書くという記述です。記録するのは、整備を完了した日です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。コイルばねの取り外しだけで必ず特定整備になるわけではなく、対象装置・作業範囲で判断する。",
+      "say": "2番。コイルばねを外した整備が特定整備に当たるという記述です。このばねを外すだけでは、規則で挙がる特定整備の作業に当たりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。自家用乗用車の特定整備記録簿の保存期間は2年で、1年ではありません。",
+      "say": "3番。記録簿を記載日から1年間保存するという記述です。この記録簿は、記載の日から2年間保存します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "長さ5メートルの四輪車は小型自動車の範囲を超える。",
+      "say": "この問では車の長さで事業の対象範囲を判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "特定整備記録簿には、特定整備を開始した年月日を記載しなければならない。",
       "error_span": "特定整備記録簿には、特定整備を開始した年月日を記載しなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "緩衝装置のコイルばねを取り外して行う自動車の整備は、特定整備に該当する。",
       "error_span": "緩衝装置のコイルばねを取り外して行う自動車の整備は、特定整備に該当する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "自家用乗用自動車の特定整備記録簿は、その記載の日から1年間保存しなければならない。",
       "error_span": "自家用乗用自動車の特定整備記録簿は、その記載の日から1年間保存しなければならない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -217,6 +217,28 @@
     {
       "claim": "道路運送車両法における自動車特定整備事業の判定根拠",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000185"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "特定整備の対象と記録",
+      "rows": [
+        [
+          "小型自動車の長さ",
+          "4.70 m以下"
+        ],
+        [
+          "記録簿に記載",
+          "整備の完了日"
+        ],
+        [
+          "保存期間",
+          "記載の日から2年"
+        ]
+      ],
+      "caption": "事業の範囲と記録の条件は別",
+      "after_segment": "reason"
     }
   ]
 }

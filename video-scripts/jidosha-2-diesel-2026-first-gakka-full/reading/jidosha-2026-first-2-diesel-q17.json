@@ -130,7 +130,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スロットル・バルブを全閉にした減速時、第2速から第1速に変速する車速は約13キロメートル毎時という記述です。",
+      "say": "正解は2番。全閉で減速すると時速約13キロで2速から1速に下がるという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "横軸の車速を読む位置は、スロットル・バルブ全閉の高さです。減速するので破線を使い、第2速の領域から第1速の領域に切り替わる点を読むと、およそ13キロメートル毎時です。",
+      "say": "2番は、弁を閉じたまま遅くなると、時速13キロほどで2速から1速に変わるという話です。減速側の境は破線です。弁の開きがゼロのところで、2速から1速の破線に行き当たる速さが、およそ13キロです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。全開での1から、次に、2アップ・シフト線は約50キロメートル毎時で、42キロメートル毎時ではありません。",
+      "say": "1番。弁を全開にして1速から2速へ上がる時速を約42キロとする記述です。全開の位置で実線をたどると、約50キロです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。開度8分の4の3から、次に、4アップ・シフト線は約100キロメートル毎時で、70キロメートル毎時ではありません。",
+      "say": "3番。開度を8分の4に保ち、3速から4速へ上がる車速を約70キロとする記述です。その開度の実線との交点は、約100キロです。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。80キロメートル毎時で8分の7へ踏み込んでも図の2速ダウン・シフト領域ではなく3速側。",
+      "say": "4番。時速80キロで開度を8分の7にすると2速へ下がるという記述です。この条件では、変速する先は3速側です。",
       "transform_codes": [
         "number_unit",
         "oral_reference"
@@ -185,7 +185,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "加速による変速は実線、減速による変速は破線を読み、指定の開度に対応する車速を取り出します。",
+      "say": "先に開度を決め、変速の向きに合った線から車速を読み取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "第1速状態で走行中、スロットル・バルブを全開で加速走行したとき、第2速にアップ・シフトする車速は約42km/hである。",
       "error_span": "第1速状態で走行中、スロットル・バルブを全開で加速走行したとき、第2速にアップ・シフトする車速は約42km/hである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "第3速状態で走行中、スロットル・バルブ開度4/8を保ちながら加速走行したとき、第4速にアップ・シフトする車速は約70km/hである。",
       "error_span": "第3速状態で走行中、スロットル・バルブ開度4/8を保ちながら加速走行したとき、第4速にアップ・シフトする車速は約70km/hである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "第4速の80km/hで走行中、スロットル・バルブ開度2/8の状態から、スロットル・バルブ開度7/8に踏み込んだとき、第2速にダウン・シフトする。",
       "error_span": "第4速の80km/hで走行中、スロットル・バルブ開度2/8の状態から、スロットル・バルブ開度7/8に踏み込んだとき、第2速にダウン・シフトする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -261,5 +261,42 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "変速線図で読む条件と結果",
+      "rows": [
+        [
+          "全閉・減速",
+          "2速→1速は約13 km/h"
+        ],
+        [
+          "全開・加速",
+          "1速→2速は約50 km/h"
+        ],
+        [
+          "開度4/8・加速",
+          "3速→4速は約100 km/h"
+        ],
+        [
+          "80 km/h・開度7/8",
+          "3速側"
+        ]
+      ],
+      "caption": "実線がアップ、破線がダウン",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/6afbd5547a67eb666956dd210b652d7e4cd53940d6ab1ee3863417d73d8c0bc8.webp"
+  ],
+  "figure_regions": [
+    [
+      0.205,
+      0.407,
+      0.836,
+      0.628
+    ]
   ]
 }

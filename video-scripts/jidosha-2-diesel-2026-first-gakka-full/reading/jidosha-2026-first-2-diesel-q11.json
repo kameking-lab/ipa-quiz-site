@@ -123,7 +123,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シー噴射はアフタ噴射であり、メーン噴射後の近接した時期に噴射することで、拡散燃焼の活発化、触媒の活性化や排気ガス後処理装置の作動補助ができる。",
+      "say": "正解は3番。メーン噴射の直後に行うシーはアフタ噴射という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "図のエーはメーン噴射から大きく進角したパイロット噴射、ビーは直前のプレ噴射、シーは直後のアフタ噴射、ディーは大きく遅角したポスト噴射。",
+      "say": "3番は、本噴射のすぐ後に行うシーがアフタ噴射、という話です。燃料を複数に分けると、本噴射の前後で別の役割を持たせられます。アフタ噴射は、本噴射直後の燃焼を助け、排気を処理する触媒の働きなどにも関わります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。大きく進角したエーはパイロット噴射であり、プレ噴射とする名称が違う。",
+      "say": "1番。かなり前に行うエーをプレ噴射とする記述です。この試験では、早いエーをパイロット噴射と呼び分けます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。メーン直前のビーはプレ噴射であり、ポスト噴射はメーン後に行う。",
+      "say": "2番。本噴射の直前のビーをポスト噴射とする記述です。直前で着火の遅れを抑えるビーはプレ噴射です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大きく遅角したディーはポスト噴射で、パイロットはメーン前。",
+      "say": "4番。本噴射のかなり後のディーをパイロット噴射とする記述です。後ろで排気の処理を助けるディーはポスト噴射です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "シーは拡散燃焼や排気後処理を補助する。",
+      "say": "噴射を見分けるには、本噴射の前か後かと、どれだけ近いかを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "A噴射はプレ噴射であり、メーン噴射に対して大きく進角した時期に噴射することで、噴射した燃料と空気をあらかじめ混合された状態にできる。",
       "error_span": "A噴射はプレ噴射であり、メーン噴射に対して大きく進角した時期に噴射することで、噴射した燃料と空気をあらかじめ混合された状態にできる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "B噴射はポスト噴射であり、メーン噴射に先立ち噴射することで、メーン噴射の着火遅れの短縮ができる。",
       "error_span": "B噴射はポスト噴射であり、メーン噴射に先立ち噴射することで、メーン噴射の着火遅れの短縮ができる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "D噴射はパイロット噴射であり、メーン噴射に対して大きく遅角した時期に噴射することで、触媒の活性化や排気ガス後処理装置の作動補助ができる。",
       "error_span": "D噴射はパイロット噴射であり、メーン噴射に対して大きく遅角した時期に噴射することで、触媒の活性化や排気ガス後処理装置の作動補助ができる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -262,5 +262,42 @@
       "claim": "コモンレールの分割噴射の判定根拠",
       "source": "https://www.jsae.or.jp/autotech/category10/10-8/"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "メーン噴射の前後に行う噴射",
+      "rows": [
+        [
+          "A：かなり前",
+          "パイロット"
+        ],
+        [
+          "B：直前",
+          "プレ"
+        ],
+        [
+          "C：直後",
+          "アフタ"
+        ],
+        [
+          "D：かなり後",
+          "ポスト"
+        ]
+      ],
+      "caption": "本噴射から見た前後と距離",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/7297a7e6087f87043b1825742de1ea3161a40adf501665737c8d30f272d62d10.webp"
+  ],
+  "figure_regions": [
+    [
+      0.267,
+      0.16,
+      0.759,
+      0.284
+    ]
   ]
 }

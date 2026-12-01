@@ -106,7 +106,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。専ら乗用の用に供する自動車であって乗車定員15人未満のものの後面には、補助制動灯を備えなければならない。",
+      "say": "正解は2番。乗用車の対象を定員15人未満とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "補助制動灯の装備義務を乗車定員15人未満の全ての乗用自動車へ広げる記述は不適切。",
+      "say": "2番は、乗る人のための車で定員が15人未満なら装備するとした記述です。補助制動灯は、ブレーキを使ったことを後ろに知らせる追加の灯りです。保安基準が挙げる乗用車の定員は、例外となる車を除いて10人未満です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。補助制動灯は中央に1個を原則とする。",
+      "say": "1番。灯りの数を1個とする記述です。この問題の基準では、後部の中央を基本として1個を取り付けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。所定のバン型貨物車にも装備義務があります。",
+      "say": "3番。総重量3.5トン以下のバン型貨物車の後ろにも必要という記述です。乗用車に加え、この条件の貨物車も対象です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。照明部の下縁と制動灯上縁との位置関係を満たす。",
+      "say": "4番。灯りを地上0.85メートル以上などの位置に付けるという記述です。後面ガラスとの距離の条件もあり、通常の制動灯の上端より低く付けないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "設問の基準では定員10人未満の乗用車が対象。",
+      "say": "補助制動灯の義務は、車の用途と、その区分に定められた定員や重量で判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "補助制動灯の数は、1個であること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -167,8 +167,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "専ら乗用の用に供する自動車であって乗車定員15人未満のものの後面には、補助制動灯を備えなければならない。",
-      "error_span": "専ら乗用の用に供する自動車であって乗車定員15人未満のものの後面には、補助制動灯を備えなければならない。",
+      "judgement_span": "15人未満",
+      "error_span": "15人未満",
       "reason_mode": "detailed",
       "covered_by": [
         "reason"
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "貨物の運送の用に供するバン型の自動車であって車両総重量が3.5t以下のものの後面には、補助制動灯を備えなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "補助制動灯は、その照明部の下縁の高さが地上0.85m以上又は後面ガラスの最下端の下方0.15mより上方であって、制動灯の照明部の上縁を含む水平面以上となるように取り付けられていること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -215,6 +215,24 @@
     {
       "claim": "道路運送車両の保安基準の細目を定める告示における補助制動灯の基準の判定根拠",
       "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "補助制動灯の装備対象",
+      "rows": [
+        [
+          "専ら乗用の車",
+          "乗車定員10人未満／対象外の車あり"
+        ],
+        [
+          "バン型の貨物車",
+          "車両総重量3.5 t以下"
+        ]
+      ],
+      "caption": "乗用車は定員、貨物車は車の形と重量",
+      "after_segment": "reason"
     }
   ]
 }

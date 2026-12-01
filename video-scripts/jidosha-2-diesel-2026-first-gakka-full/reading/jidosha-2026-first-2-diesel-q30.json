@@ -147,7 +147,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。各ワイヤ・ハーネスに不具合がないことです。",
+      "say": "正解は1番。どちらの配線にも不具合がないという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "アール1・アール4の各線両端は0オームで導通あり。アール2・アール5の各線とボデー間、アール3の線間はいずれも無限大の抵抗で短絡なし。したがって配線は正常。",
+      "say": "1番は、調べた2本がどちらも正常という話です。1本ずつ端から端を測ると0オームで、電気が通ります。各線と車体の間、2本の線の間は、抵抗が無限大です。つながってはいけない所には電気は通りません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ハーネス1の対地アール2は無限大の抵抗で短絡を示さない。",
+      "say": "2番。1番の線と車体が短絡しているという記述です。測定点アール2は無限大で、両者は電気的につながっていません。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -180,7 +180,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ハーネス2の対地アール5は無限大の抵抗で短絡を示さない。",
+      "say": "3番。2番の線と車体が短絡しているという記述です。アール5も無限大で、両者は絶縁されています。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -191,7 +191,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。線間アール3は無限大の抵抗で短絡を示さない。",
+      "say": "4番。2本の線同士が短絡しているという記述です。線同士を測るアール3は無限大で、互いに通りません。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -202,7 +202,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "この回路では、各線の両端に導通があり、ボデーへの短絡も線間の短絡もありません。",
+      "say": "同じ線の両端は通り、別の線や車体には通らないときが正常です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワイヤ・ハーネス1とボデー・アース間の短絡",
       "error_span": "ワイヤ・ハーネス1とボデー・アース間の短絡",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワイヤ・ハーネス2とボデー・アース間の短絡",
       "error_span": "ワイヤ・ハーネス2とボデー・アース間の短絡",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワイヤ・ハーネス1とワイヤ・ハーネス2間の短絡",
       "error_span": "ワイヤ・ハーネス1とワイヤ・ハーネス2間の短絡",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -279,5 +279,38 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "配線の導通と絶縁",
+      "rows": [
+        [
+          "R1・R4：各線の両端",
+          "0 Ω／導通する"
+        ],
+        [
+          "R2・R5：各線と車体の間",
+          "∞／絶縁"
+        ],
+        [
+          "R3：2本の線の間",
+          "∞／絶縁"
+        ]
+      ],
+      "caption": "つながるべき所と分かれるべき所",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/1834edbca243583ad205a7c2f5a19ba355021eabd07979a588264057d7b646c1.webp"
+  ],
+  "figure_regions": [
+    [
+      0.148,
+      0.371,
+      0.83,
+      0.56
+    ]
   ]
 }

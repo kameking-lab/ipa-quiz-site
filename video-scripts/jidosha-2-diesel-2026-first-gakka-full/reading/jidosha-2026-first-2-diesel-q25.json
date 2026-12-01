@@ -122,7 +122,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ブレーキ・ペダルを離すとブレーキ・バルブからのエア圧、指示圧、がなくなり、ピストン下端部がインレット・バルブから離れ、エア・タンク内のエアを中央の排気通路から大気に排出する。",
+      "say": "正解は4番。ペダルを離すとエア・タンクからの空気を外に排出するという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "ペダルを戻して排出するのはブレーキ・チャンバ内のエアです。",
+      "say": "4番では、ペダルを戻すとタンクの空気を外へ出すとしています。ブレーキを戻すために抜くのは、実際にブレーキを押していたチャンバの空気です。供給側を閉じ、チャンバから外へ通る道を開きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。指示圧に応じてタンクからチャンバへ給気する。",
+      "say": "1番。踏み込みに応じてタンクの空気を供給するという記述です。指示の圧力に合わせて、ブレーキを動かす側へ送ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。インレット開弁でタンクとチャンバを連通する。",
+      "say": "2番。入口の弁が押されてすき間ができると、タンクからチャンバに送るという記述です。弁が開き、貯めた空気の通り道ができます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。指示圧でピストンが下がり排気側を閉じる。",
+      "say": "3番。ペダルを踏むと指示圧が入り、ピストンが下がって排気の通路を閉じるという記述です。先に空気の逃げ道を閉じることで供給できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "エア・タンクの貯蔵エアを中央排気通路から捨てるわけではありません。",
+      "say": "踏んだときはタンクからチャンバへ、離したときはチャンバから外へ流れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "リレー・バルブは、ブレーキ・ペダルの踏み込み量に応じてエア・タンクのエアをブレーキ系統に供給する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "インレット・バルブがピストンにより押し下げられ、ボデーのバルブ・シートとインレット・バルブに隙間ができると、エア・タンクからのエア圧がブレーキ・チャンバへ供給される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "ブレーキ・ペダルを踏み込むとブレーキ・バルブからのエア圧（指示圧）が流入し、ピストンが下方に移動して、インレット・バルブに着座し、排気通路を閉じる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -219,5 +219,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "リレー弁を通る空気の向き",
+      "rows": [
+        [
+          "踏む",
+          "指示圧で排気口を閉じる"
+        ],
+        [
+          "給気",
+          "タンクからブレーキ・チャンバへ"
+        ],
+        [
+          "離す",
+          "タンクの通路を閉じ、チャンバから外へ"
+        ]
+      ],
+      "caption": "戻すときに抜くのはチャンバの空気",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/1b1dd1ee58d1256bc3dfa2f97d3520385f4f2d43c336590d9c6b395bdbef1709.webp"
+  ],
+  "figure_regions": [
+    [
+      0.281,
+      0.393,
+      0.701,
+      0.619
+    ]
   ]
 }

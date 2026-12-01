@@ -125,7 +125,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。圧力の目標値をエンジン回転速度とアクセル開度から算出するという記述です。",
+      "say": "正解は4番。レール圧の目標を回転速度とアクセルの開きから求めるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "噴射圧力の目標値は回転速度と燃料噴射量などの運転条件で設定し、圧力センサの実測値をフィードバックして一致させる。",
+      "say": "4番は、噴射圧力の目標を、回転とアクセルの開きで決めるという話でした。この設問では、回転速度と、制御装置が決めた噴射量などから圧力の目標を決めます。センサで測った圧力を目標と比べ、燃料を送る量を調整します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。制御装置内のブロックエーはシーピーユー、ビーはアールエーエム、アールオーエムは別の記憶部。",
+      "say": "1番。エーが演算部、ビーがデータの記憶部という記述です。シーピーユーが計算し、アールエーエムが処理中の値を覚えます。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。交換後は個体ごとの補正値をイーシーユーに登録する。",
+      "say": "2番。噴射弁を交換したら補正値を登録するという記述です。同じ信号でも部品ごとに噴く量が少し違うため、その差を補正します。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。回転速度とアクセル開度を基本入力として噴射量を決める。",
+      "say": "3番。回転速度とアクセルの開きから主に噴射量を決めるという記述です。運転者が求める力などを読み取り、気筒ごとの噴射を調整します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "選択肢4番のアクセル開度から算出とする部分が不適切。",
+      "say": "噴射量を決める入力と、レールの圧力を目標に合わせる入力を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "ECU内のAは、演算処理を行うCPU（セントラル・プロセッシング・ユニット）に該当し、Bはデータ記憶部となるRAM（ランダム・アクセス・メモリ）に該当する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "インジェクタには製造公差があり、各気筒間で噴射量のバラツキが生じてしまうため、インジェクタ交換時には、外部診断器（スキャン・ツール）によるインジェクタ補正値登録を行わなければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "噴射量制御は、インジェクション・ポンプで用いられるガバナの機能に代わるもので、基本的にエンジン回転速度とアクセル開度の信号をもとに、最適な噴射量となるようにインジェクタを制御する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -258,5 +258,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "コモンレール圧を目標に合わせる",
+      "rows": [
+        [
+          "目標値",
+          "回転速度と噴射量などから決定"
+        ],
+        [
+          "実際の圧力",
+          "レール圧センサで測る"
+        ],
+        [
+          "制御",
+          "実測値を目標に近づける"
+        ]
+      ],
+      "caption": "アクセル開度は噴射量の判断にも使う",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/cd51219bd4f8c85171e633a504d3c0a232f82040a8ed8a092aef6d253d379da3.webp"
+  ],
+  "figure_regions": [
+    [
+      0.331,
+      0.458,
+      0.715,
+      0.574
+    ]
   ]
 }

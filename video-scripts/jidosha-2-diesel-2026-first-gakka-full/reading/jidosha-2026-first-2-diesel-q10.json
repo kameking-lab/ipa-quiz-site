@@ -120,7 +120,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オリフィスが開くと、制御室の燃料は次第に流出して圧力が下がり、ノズル・ニードル下面の圧力との差でニードルが上昇し燃料を噴射する。",
+      "say": "正解は3番。制御室の圧力が下がり、ノズル・ニードルが上がって噴射するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "通電によって制御弁が開き、制御室の燃料がオリフィスから流出。",
+      "say": "3番は、細い出口が開いて、上の制御室から燃料が出て圧力が下がるという話です。ニードルは燃料の出口を閉じる針です。上から押す力が小さくなれば、下からの力で針が持ち上がり、燃料が出ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。通電停止で制御弁が閉じ、制御室圧が回復して噴射は止まる。",
+      "say": "1番。通電をやめると針が上がって噴射するという記述です。通電を止めると出口が閉じ、制御室の圧力が戻って噴射は止まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。同圧ではコマンド・ピストンに働く閉弁側の力によりニードルは開かない。",
+      "say": "2番。上と下に同じ圧力をかければ針が開くという記述です。この構造では、同じ圧力なら閉じる向きの力が勝ちます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ソレノイドは制御弁を動かすのであり、ニードルを直接引き上げない。",
+      "say": "4番。電磁石が直接針を引き上げ、噴射を終えるという記述です。電磁石が動かすのは制御弁で、その後に圧力差で針が動きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "制御室圧が低下するとノズル室の燃料圧がニードルを押し上げて噴射する。",
+      "say": "電気で小さな弁を動かし、燃料の圧力差で出口の針を動かします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソレノイド・コイルへの通電を止めると、コモンレールからの高圧燃料が一気にノズル室に流入してノズル・ニードルを押し上げ、燃料を噴射する。",
       "error_span": "ソレノイド・コイルへの通電を止めると、コモンレールからの高圧燃料が一気にノズル室に流入してノズル・ニードルを押し上げ、燃料を噴射する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "コモンレールからの高圧燃料が同圧力の状態で制御室及びノズル室に流入すると、ノズル・ニードルを押し上げ燃料を噴射する。",
       "error_span": "コモンレールからの高圧燃料が同圧力の状態で制御室及びノズル室に流入すると、ノズル・ニードルを押し上げ燃料を噴射する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ソレノイド・コイルへ通電が開始されると、電磁力によりノズル・ニードルが直接引き上げられて燃料の噴射が終了する。",
       "error_span": "ソレノイド・コイルへ通電が開始されると、電磁力によりノズル・ニードルが直接引き上げられて燃料の噴射が終了する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -216,5 +216,38 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "インジェクタの噴射の始まり",
+      "rows": [
+        [
+          "通電",
+          "制御弁が開く"
+        ],
+        [
+          "制御室",
+          "燃料が流れ出て圧力が下がる"
+        ],
+        [
+          "ニードル",
+          "下からの圧力で上がり、噴射"
+        ]
+      ],
+      "caption": "電磁力は制御弁に働く",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/fa85742d8e852793187103caec69daa1766fd5c928055eb46ea6581ef4b06911.webp"
+  ],
+  "figure_regions": [
+    [
+      0.31,
+      0.391,
+      0.656,
+      0.599
+    ]
   ]
 }

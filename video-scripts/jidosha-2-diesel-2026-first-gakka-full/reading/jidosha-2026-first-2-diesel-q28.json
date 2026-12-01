@@ -107,7 +107,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。各イーシーユーが同時にデータ・フレームの送信を始めた場合は、複数のデータ・フレームが衝突することから、コントロール・フィールドにより大容量データのものを優先する。",
+      "say": "正解は4番。同時に送信したらデータ量の多いものを優先するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "キャンの同時送信は調停フィールドの識別子で優先順位を決める。",
+      "say": "4番は、同時に送る声が重なると、量の多いデータを先にするという話です。キャンでは送るときに、データの種類を示す識別番号を合わせて出します。同時に送信を始めたときは、その識別番号の優先順位で送信を続ける側が決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。差動電圧0ボルト相当がレセシブ状態。",
+      "say": "1番。キャンハイとキャンローが両方2.5ボルトならレセシブという記述です。この状態では、2本の電圧の差はほぼありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ゲートウェイがバス間の通信を仲介する。",
+      "say": "2番。ゲートウェイが異なる通信線同士を中継するという記述です。別の線につながる制御装置にも、必要な情報を送れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重大・継続的な通信エラーでバス・オフとなります。",
+      "say": "3番。エラーが解消しないときに通信を止めるという記述です。バス・オフに入った装置は、ほかの通信に影響を広げないよう送信から外れます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "コントロール・フィールドのデータ容量で決めるのではありません。",
+      "say": "キャンの送信の優先度を決めるのは、データ量ではなく識別子です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "correct",
       "judgement_span": "受信側ECUは、受信したCAN-HとCAN-Lの電位差から情報を読み取るようになっており、CAN-H、CAN-Lの電圧値がともに2.5Vの状態をレセシブという。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -174,7 +174,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワーク・ゲートウェイ機能は、異なるバス・ライン間のデータを中継しており、CAN通信全体で制御信号や情報を共有することができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -184,7 +184,7 @@
       "verdict": "correct",
       "judgement_span": "バス・オフ状態とは、ECUが自らの通信に関わるエラーを検知し、リカバリしてもエラーが解消しない場合に通信を停止する状態のことをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -225,6 +225,32 @@
       "literal": "ECU",
       "meaning": "英字の読み",
       "reading": "イーシーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "CAN通信で使う用語",
+      "rows": [
+        [
+          "レセシブ",
+          "2本の電圧差がほぼ0 V"
+        ],
+        [
+          "ゲートウェイ",
+          "異なる通信線を中継"
+        ],
+        [
+          "バス・オフ",
+          "エラーが続いた装置が通信から離脱"
+        ],
+        [
+          "調停",
+          "識別子に従い送信の順を決める"
+        ]
+      ],
+      "caption": "調停はデータの量で決めない",
+      "after_segment": "reason"
     }
   ]
 }

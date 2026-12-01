@@ -103,7 +103,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オイル・ポンプの吐出量が規定値以上になると、オイル・ポンプからのフルードはすべてパワー・シリンダへ送られリザーブ・タンクへの油路は遮断される。",
+      "say": "正解は3番。ポンプの流量が上限に達しても全てシリンダへ送るという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "定容量ポンプの吐出量が規定値を超えると、フロー・コントロール・バルブが余剰フルードをバイパスさせる。",
+      "say": "3番は、流量が上限以上でも全部の油を送るという話です。定容量型のポンプは、回転が速いほど多くの油を送り出します。必要な量を超えたら、流量を調整する弁が余分な油を迂回させ、送り過ぎを防ぎます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ベーンの配置で径方向荷重を均衡させる。",
+      "say": "1番。軸受に掛かる力を平均化するため平衡型という記述です。油で押す側を軸の両側に置くと、片方だけに力がかかりにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。流量はフロー・コントロール、圧力はリリーフで制限する。",
+      "say": "2番。流量と圧力を抑える2種類の弁を備えるという記述です。送る量を制限する弁と、押す圧力の上限を守る弁です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。過大圧力でリリーフ・バルブが開く。",
+      "say": "4番。ハンドルが重くなると圧力は増えるが、逃がす弁で制限するという記述です。圧力が上がり過ぎると、その弁が油の逃げ道を開きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "すべてシリンダへ送るわけではありません。",
+      "say": "流量の上限は、余分な油を戻す弁で保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "verdict": "correct",
       "judgement_span": "ベーン型オイル・ポンプは、吐出圧力により軸受に掛かる荷重が平均化されるので、平衡型オイル・ポンプとも呼ばれている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "規定値以上の送油量及び送油圧力にならないように、フロー・コントロール・バルブ及びプレッシャ・リリーフ・バルブを備えている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -186,10 +186,28 @@
       "verdict": "correct",
       "judgement_span": "ステアリング・ホイール（ハンドル）の操舵抵抗が大きくなるとオイル・ポンプの吐出圧力（負荷）も増大するが、無制限に上昇しないように、プレッシャ・リリーフ・バルブが油圧の制御を行っている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ポンプの上限を守る2つの弁",
+      "rows": [
+        [
+          "フロー・コントロール",
+          "流量が多いと余分な油を逃がす"
+        ],
+        [
+          "プレッシャ・リリーフ",
+          "圧力が高過ぎると逃がす"
+        ]
+      ],
+      "caption": "量と圧力を別々に調節",
+      "after_segment": "reason"
     }
   ]
 }
