@@ -1,0 +1,332 @@
+{
+  "question_id": "tsukanshi-2023-annual-tsukan-practical-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.customs.go.jp/tsukanshi/57_shiken/20231002tukanshi03.pdf",
+    "answer_url": "https://www.customs.go.jp/tsukanshi/57_shiken/57shiken_seikai.pdf",
+    "law_reference_date": "2023-10-01"
+  },
+  "original": {
+    "prompt": "次に掲げる物品のうち、関税率表第25類（塩、硫黄、土石類、プラスター、石灰及びセメント）に属するものはどれか。すべてを選び、その番号をマークしなさい。",
+    "conditions": [
+      "原問の条件に当てはまるものをすべて（2つ）選択してください。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食卓塩"
+      },
+      {
+        "label_official": "2",
+        "text": "人造コランダム"
+      },
+      {
+        "label_official": "3",
+        "text": "図画用のチョーク"
+      },
+      {
+        "label_official": "4",
+        "text": "ダイヤモンド"
+      },
+      {
+        "label_official": "5",
+        "text": "天然黒鉛"
+      }
+    ],
+    "answer_official_label": "1,5"
+  },
+  "ask": {
+    "text": "通関実務について、石灰及びセメント）に属するものをすべて選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。通関実務。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に掲げる物品のうち、関税率表第25類、塩、硫黄、土石類、プラスター、石灰及びセメント、に属するものはどれか。すべてを選び、その番号をマークしなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "原問の条件に当てはまるものをすべて、2つ、選択してください。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。食卓塩。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。人造コランダム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図画用のチョーク。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ダイヤモンド。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。天然黒鉛。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通関実務について、石灰及びセメント、に属するものをすべて選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.10",
+      "role": "reveal",
+      "source_ref": "choices[1,5]",
+      "say": "正解は、1番の食卓塩、5番の天然黒鉛です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1,5"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食卓塩という内容でした。食卓塩は食用に調製された塩を含む第25点01項に属します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、天然黒鉛という内容でした。天然黒鉛は第25点04項に掲げられています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、人造コランダムという内容でした。人造コランダムは第28点18項に規定される無機化学品です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、図画用のチョークという内容でした。図画用のチョークは天然の白亜とは区別され、第96点09項に属します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ダイヤモンドという内容でした。ダイヤモンドは第71点02項に属する貴石です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "食卓塩は食用に調製された塩を含む第25点01項に属します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "食卓塩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "人造コランダム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図画用のチョーク",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ダイヤモンド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "天然黒鉛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "5.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "5点"
+    },
+    {
+      "literal": "8.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "8点"
+    },
+    {
+      "literal": "6.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "6点"
+    },
+    {
+      "literal": "1.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "1点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.11",
+        "q5.12",
+        "q5.13",
+        "q5.14",
+        "q5.16"
+      ],
+      "kind": "compare",
+      "title": "通関実務",
+      "rows": [
+        [
+          "1番",
+          "食卓塩は食用に調製された塩を含む第25.01項に属します"
+        ],
+        [
+          "5番",
+          "天然黒鉛は第25.04項に掲げられています"
+        ],
+        [
+          "2番",
+          "人造コランダムは第28.18項に規定される無機化学品です"
+        ],
+        [
+          "3番",
+          "図画用のチョークは天然の白亜とは区別され、第96.09項に属します"
+        ]
+      ],
+      "active": {
+        "q5.11": 0,
+        "q5.12": 1,
+        "q5.13": 2,
+        "q5.14": 3
+      }
+    }
+  ]
+}
