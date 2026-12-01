@@ -1,0 +1,277 @@
+{
+  "question_id": "kangoshi-2020-annual-am-q111",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文を読み109～111の問いに答えよ。\nAさん（29歳、初産婦）は、妊娠37週0日で2,780 g の男児を正常分娩で出産した。出生後5分の児の状態は、心拍数150/分、四肢を屈曲させて泣している。顔面を清拭されると激しく泣し、全身はピンク色である。",
+    "conditions": [
+      "産褥4日。Aさんは、血圧112/80 mmHg、脈拍76/分、Hb 11.2 g/dL、Ht 37.0%。子宮底を臍下4横指に硬く触れる。悪露は赤褐色で少量。凝血の混入や悪臭はない。乳房は緊満しており移行乳が分泌している。Aさんは「夜中も3時間ごとくらいに授乳をするためほとんど眠れていません」と話している。表情は穏やかである。\nAさんのアセスメントとして適切なのはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "貧血である。"
+      },
+      {
+        "label_official": "2",
+        "text": "産後うつ病である。（postpartum depression）"
+      },
+      {
+        "label_official": "3",
+        "text": "子宮復古は順調である。"
+      },
+      {
+        "label_official": "4",
+        "text": "乳汁分泌が遅れている。41"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "Aさんのアセスメントとして適切なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。第110回。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み109から111の問いに答えよ。。エーさん、29歳、初産婦、は、妊娠37週0日で2780グラムの男児を正常分娩で出産した。出生後5分の児の状態は、心拍数150と分、四肢を屈曲させて泣している。顔面を清拭されると激しく泣し、全身はピンク色である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "産褥4日。エーさんは、血圧80分の112mmHg、脈拍76と分、Hb11.2グラムとdL、Ht37.0パーセント。子宮底を臍下4横指に硬く触れる。悪露は赤褐色で少量。凝血の混入や悪臭はない。乳房は緊満しており移行乳が分泌している。エーさんは夜中も3時間ごとくらいに授乳をするためほとんど眠れていませんと話している。表情は穏やかである。。エーさんのアセスメントとして適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。貧血である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。産後うつ病である。postpartumdepression。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。子宮復古は順調である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。乳汁分泌が遅れている。41。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんのアセスメントとして適切なのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番、子宮復古は順調であるです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、子宮復古は順調である、という内容でした。子宮底の位置と硬さ、悪露の量や性状から、子宮復古の経過を判断する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、貧血である、という内容でした。厚生労働省の正答表で正答に指定されていません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、産後うつ病である。postpartumdepression。という内容でした。厚生労働省の正答表で正答に指定されていません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、乳汁分泌が遅れている。41、という内容でした。厚生労働省の正答表で正答に指定されていません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "子宮底の位置と硬さ、悪露の量や性状から、子宮復古の経過を判断する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "子宮復古は順調である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "貧血である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "産後うつ病である。（postpartum depression）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "乳汁分泌が遅れている。41",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・対応を示す記号",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数",
+      "reading": "分の"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "第110回",
+      "rows": [
+        [
+          "子宮復古は順調である",
+          "子宮底の位置と硬さ、悪露の量や性状から、子宮復古の経過を判断する"
+        ],
+        [
+          "貧血である",
+          "厚生労働省の正答表で正答に指定されていません"
+        ],
+        [
+          "産後うつ病である。（postpartum de",
+          "厚生労働省の正答表で正答に指定されていません"
+        ],
+        [
+          "乳汁分泌が遅れている。41",
+          "厚生労働省の正答表で正答に指定されていません"
+        ]
+      ],
+      "active": {
+        "reason-3": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
