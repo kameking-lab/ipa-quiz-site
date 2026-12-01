@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アルカリ金属の過酸化物およびこれを含有するものを除き、注水して消火する。",
+      "say": "正解は1番。アルカリ金属の過酸化物とそれを含むものを除き、注水して消火する方法です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "火災の対象に第1類が含まれるとき、消火剤の一般論だけで決めない。",
+      "say": "1番は、水に激しく反応する品目を除き、注水するという選択肢です。第1類は、木材や紙などの燃焼を助ける酸化性固体です。水を使える品目なら、燃えているものを冷やします。アルカリ金属の過酸化物やそれを含むものには、水を使いません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。これらを一律に除外する説明は適切でない。水反応性のあるアルカリ金属の過酸化物等を例外として区別します。",
+      "say": "2番は塩素酸塩類と過塩素酸塩類を除外していますが、この問題で区別すべき例外は水に激しく反応する品目です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水分を含む泡を、水反応性物質を除かず適用する考え方が不適切。水系消火剤では、水に反応する物質を見落とさない。",
+      "say": "3番は、過マンガン酸塩類を除いて泡を使う選択肢でした。水を含む泡でも、物質が水と激しく反応する危険は残ります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酸化性物質は燃焼を助けるため、空気中の酸素を遮断する窒息効果だけには頼れない。本問では注水可能な物質の冷却と、水反応性の例外の区別が要点となります。",
+      "say": "4番の二酸化炭素消火剤は、空気との接触を減らす方法です。酸化性固体が木や紙の燃焼を助ける場合は、空気を遮るだけでなく冷却できるかが大切です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。酸化剤が関与する火災では、単に空気を遮断する考え方より冷却による分解・燃焼の抑制が重要となる。一般的には適合する水系冷却を考え、禁水性の例外を別扱いにします。",
+      "say": "5番のハロゲン化物消火剤も、この問題の木や紙を含む火災で問う冷却の方法とは異なります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "混在火災の消火の設問の答えは1番です。",
+      "say": "木材や紙を冷やす方法を選ぶ前に、一緒にある第1類の品目に水を使えるかを確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -191,16 +191,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "塩素酸塩類および過塩素酸塩類を除き、注水して消火する。",
-      "error_span": "塩素酸塩類および過塩素酸塩類を除き、注水して消火する。",
-      "reason_mode": "detailed",
+      "judgement_span": "塩素酸塩類および過塩素酸塩類を除き",
+      "error_span": "塩素酸塩類および過塩素酸塩類を除き",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "過マンガン酸塩類を除き、泡消火剤により消火する。",
-      "error_span": "過マンガン酸塩類を除き、泡消火剤により消火する。",
+      "judgement_span": "過マンガン酸塩類を除き",
+      "error_span": "過マンガン酸塩類を除き",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "二酸化炭素消火剤により消火する。",
-      "error_span": "二酸化炭素消火剤により消火する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -216,9 +216,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ハロゲン化物消火剤により消火する。",
-      "error_span": "ハロゲン化物消火剤により消火する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "燃えている物と水の相性",
+      "rows": [
+        [
+          "木材・紙",
+          "冷却で燃え続けるのを抑える"
+        ],
+        [
+          "水を使えない品目",
+          "アルカリ金属の過酸化物など"
+        ],
+        [
+          "泡",
+          "水を含むため品目に注意"
+        ]
+      ]
     }
   ]
 }

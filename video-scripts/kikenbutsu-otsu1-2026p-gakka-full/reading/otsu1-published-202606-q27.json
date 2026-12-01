@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。容器は密栓しないで、通気のための孔のある栓をしておく。",
+      "say": "正解は3番。誤りは、容器を密栓せず通気のための孔がある栓を使う、という共通の注意です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "誤っている注意を選ぶ問題。",
+      "say": "3番は、すべての容器に通気孔つきの栓を使うという記述でした。第1類は、ほかの物質の燃焼を助ける酸化性固体です。貯蔵では、異物の混入や中身の漏れを防ぐことが大切です。容器や栓は品目ごとの定めに従います。一律に通気孔を設けるという扱いではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加熱・衝撃・摩擦を避けるのは、分解や激しい反応のきっかけを減らすためで、適切な注意である。これらの刺激を避けることは正しいので、誤った注意を選ぶ本問の答えにはしません。",
+      "say": "1番の、加熱や衝撃、摩擦を避けるのは、分解や激しい反応を引き起こさないためです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。容器破損や漏出は、周囲の可燃物・異物との接触を招く。容器の状態と漏出の有無を点検します。",
+      "say": "2番の容器破損や漏れは周囲の物質との接触を招くので、防ぐ必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。有機物や酸との接触を避けるのは、発火・爆発や分解を防ぐための適切な注意である。混触危険のある物質を分離します。",
+      "say": "4番は、有機物や酸との接触を避ける注意です。危険物は、ほかの薬品などと触れると反応が進むことがあります。反応するおそれのある物質から離して扱います。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。熱源・火気から距離を取れば、加熱による分解等のきっかけを減らせる。火気や熱源の影響を受けない条件を保つ。",
+      "say": "5番の、熱源や火気から離すのは、容器の中身が加熱されるのを防ぐためです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "保管場所の換気と容器の密栓を混同しません。",
+      "say": "第1類を扱うときは、熱や衝撃を避け、漏れや異物との接触を防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "加熱、衝撃、摩擦などを避ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,14 +193,14 @@
       "verdict": "incorrect",
       "judgement_span": "容器の破損や危険物の漏れに注意する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "容器は密栓しないで、通気のための孔のある栓をしておく。",
-      "error_span": "容器は密栓しないで、通気のための孔のある栓をしておく。",
+      "judgement_span": "通気のための孔のある栓をしておく",
+      "error_span": "通気のための孔のある栓をしておく",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -217,8 +217,40 @@
       "verdict": "incorrect",
       "judgement_span": "熱源や火気のある場所から離して貯蔵する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "第1類の貯蔵・取扱い",
+      "rows": [
+        [
+          "容器と栓",
+          "品目ごとの定めに従う"
+        ],
+        [
+          "容器の状態",
+          "破損や漏れを防ぐ"
+        ],
+        [
+          "混入・接触",
+          "有機物や酸を避ける"
+        ],
+        [
+          "周囲の環境",
+          "熱源・火気から離す"
+        ]
+      ]
     }
   ]
 }

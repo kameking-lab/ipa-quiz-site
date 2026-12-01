@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。少量の硫黄を加えると、爆発を起こしにくくなる。",
+      "say": "正解は5番。誤りは、硫黄を加えれば爆発を起こしにくくなる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "酸化剤に可燃物を加えることは安定化ではありません。",
+      "say": "5番は、硫黄を少し加えると安全になる、という説明でした。塩素酸カリウムは、ほかのものの燃焼を助ける酸化剤です。燃える材料を加えることは、酸化剤の安定化になりません。安全に扱うためには、別の物質との接触を避けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。塩素酸カリウムの無色結晶という外観の説明は適切。外観の色と酸化性の有無を結び付けない。",
+      "say": "1番の無色の結晶は外観の説明で、色だけから酸化剤かどうかを判断することはできません。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。熱水に比べ冷水には溶けにくいという比較は適切。水溶性を有無だけでなく温度条件とともに読む。",
+      "say": "2番は、冷たい水より熱い水によく溶けるという性質なので、水への溶け方は温度と合わせて見ます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。公表問題の約400度セルシウスという加熱分解の目安は正しい肢として扱われている。この数値を安全に加熱できる温度の上限とは解釈しません。",
+      "say": "3番は、加熱で分解が始まる温度を挙げています。分解とは、別の物質に変わることです。この記述の温度を、それ未満なら安全に加熱できるという意味に使うことはできません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。濃硫酸との接触は危険な反応を招くおそれがある。強酸との混触を避ける。",
+      "say": "4番の、濃硫酸との接触を危険とする記述は、強い酸から離して扱う理由を示します。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "塩素酸カリウムの性状の設問の答えは5番です。",
+      "say": "塩素酸カリウムは酸化剤なので、燃える材料や強い酸との混触を避けて扱います。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "無色の結晶である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱水によく溶け、冷水にはわずかに溶ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -211,14 +211,14 @@
       "verdict": "incorrect",
       "judgement_span": "濃硫酸と接触すると、爆発の危険性がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "少量の硫黄を加えると、爆発を起こしにくくなる。",
-      "error_span": "少量の硫黄を加えると、爆発を起こしにくくなる。",
+      "judgement_span": "爆発を起こしにくくなる",
+      "error_span": "爆発を起こしにくくなる",
       "reason_mode": "detailed",
       "covered_by": "s10"
     }
@@ -228,6 +228,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "塩素酸カリウムの見分け方",
+      "rows": [
+        [
+          "外観",
+          "無色の結晶"
+        ],
+        [
+          "溶け方",
+          "冷水より熱水に溶けやすい"
+        ],
+        [
+          "取扱い",
+          "可燃物や強酸と接触させない"
+        ]
+      ]
     }
   ]
 }

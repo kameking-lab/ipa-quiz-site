@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。酸との混合では爆発危険性のある水素が発生する。",
+      "say": "正解は4番。誤りは、酸と混ぜたときに、水素が発生するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ガスの種類の取り違えが誤りの中心です。",
+      "say": "4番は、酸に触れたときに出る気体を水素とする説明でした。亜塩素酸ナトリウムに酸が混ざると、危険なガスが発生するおそれがあります。この問題では、そのガスを水素とした点が誤りです。取扱いでは、酸に触れないようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。亜塩素酸ナトリウムは水に溶けやすい。水への溶解性と、酸や有機物との反応性は別々に確認します。",
+      "say": "1番の水に溶けやすい性質は、酸やほかの物質に触れたときの反応とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。油・ゴム・布等は有機物として混触危険の対象となる。汚れた道具や付着物からの混入も防ぐ。",
+      "say": "2番の油脂、ゴム、布は有機物です。亜塩素酸ナトリウムのような酸化剤と接触すると火災などのおそれがあるため、混入や接触を防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。加熱・衝撃・摩擦などによる激しい分解に注意する。刺激を避ける取扱いが必要です。",
+      "say": "3番の加熱、衝撃、摩擦は分解を急に進めることがあるため、取扱いで避けます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。結晶・薄片状の外観と吸湿性の説明は、本問で正しい肢として扱われる。外観に加えて湿気の管理にも注意します。",
+      "say": "5番は、白色か無色の結晶や薄片で、わずかに吸湿性があるという記述です。吸湿性とは、空気中の水分を吸う性質です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "亜塩素酸ナトリウムの性状の設問の答えは4番です。",
+      "say": "亜塩素酸ナトリウムは、水に溶ける性質と、酸などとの混触で起こる危険を区別します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "水に溶けやすい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,14 +202,14 @@
       "verdict": "incorrect",
       "judgement_span": "加熱、衝撃、摩擦により爆発的に分解する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "酸との混合では爆発危険性のある水素が発生する。",
-      "error_span": "酸との混合では爆発危険性のある水素が発生する。",
+      "judgement_span": "水素が発生する",
+      "error_span": "水素が発生する",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -220,6 +220,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "亜塩素酸ナトリウムの性状",
+      "rows": [
+        [
+          "外観",
+          "白色または無色の結晶・薄片"
+        ],
+        [
+          "水分",
+          "水に溶けやすい・わずかに吸湿"
+        ],
+        [
+          "混触・刺激",
+          "酸や有機物、熱や衝撃に注意"
+        ]
+      ]
     }
   ]
 }

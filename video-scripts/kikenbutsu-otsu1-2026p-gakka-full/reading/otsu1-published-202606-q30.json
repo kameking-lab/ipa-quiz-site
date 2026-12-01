@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。乾燥砂で消火する。",
+      "say": "正解は1番。過酸化ナトリウムに関わる火災では、この選択肢の中では乾燥砂です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "霧状でも棒状でも水である点を確認します。",
+      "say": "1番は、乾燥砂で消火するという選択肢です。過酸化ナトリウムは、水と接触すると激しく反応します。問題の初期消火では、水分を含まない乾燥砂を選びます。乾いていることが重要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。泡の水分が過酸化ナトリウムと反応するため不適切。水系消火剤を適用せず、水反応性に合った方法を選ぶ。",
+      "say": "2番は泡消火剤を使う方法ですが、泡に水分があるため水との反応を防げません。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。本問の公式正答も二酸化炭素ではなく乾燥砂である。本問の選択肢では乾燥砂を選び、酸素供給を伴う酸化剤の火災を一般の空気依存の燃焼と同一視しません。",
+      "say": "3番の二酸化炭素は、一般に空気を遮って火を弱める考え方です。この問題では、過酸化ナトリウムに適した消火剤として、公式正答の乾燥砂を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。霧状にしても水との接触で反応する性質は消えない。容器を外側から冷却する記述と、内容物への直接注水を区別します。",
+      "say": "4番の霧状の水は、粒を細かくしても水なので、過酸化ナトリウムに適しません。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。水と激しく反応して発熱し、火災を悪化させる危険がある。対象物への直接注水を避ける。",
+      "say": "5番の棒状の水も、出し方にかかわらず、過酸化ナトリウムに直接かける方法は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "過酸化ナトリウム火災の設問の答えは1番です。",
+      "say": "霧や泡などの形より、消火に使うものが水を含むか、対象物と合うかを確認します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -194,15 +194,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "泡消火剤で消火する。",
-      "error_span": "泡消火剤で消火する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "二酸化炭素消火剤で消火する。",
-      "error_span": "二酸化炭素消火剤で消火する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -210,17 +210,45 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水（霧状）で消火する。",
-      "error_span": "水（霧状）で消火する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "水（棒状）で消火する。",
-      "error_span": "水（棒状）で消火する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "過酸化ナトリウムと消火剤",
+      "rows": [
+        [
+          "乾燥砂",
+          "この問題の正答"
+        ],
+        [
+          "霧状・棒状の水",
+          "どちらも水"
+        ],
+        [
+          "泡消火剤",
+          "水分を含む"
+        ]
+      ]
     }
   ]
 }

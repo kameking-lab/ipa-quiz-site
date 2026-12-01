@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。安定剤として酸を加え、分解を抑制する。",
+      "say": "正解は2番。不適切なのは、安定剤として酸を加える、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "酸の添加を安定化とする取り違えを見抜く。",
+      "say": "2番は、酸を加えれば分解を抑えられるという記述でした。亜塩素酸ナトリウムは酸化剤で、別の物質との接触に注意が必要です。酸は、この物質を安定に保つために加えるものではありません。危険な反応を避けるため、分けて保管します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。金属粉末との混触は激しい反応を招き得るため、混入・接触を避けるのは適切。酸化剤と反応する物質を混ぜない。",
+      "say": "1番の、金属粉の混入や接触を避けるのは、混ざったときの激しい反応を防ぐためです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。有機物との接触は火災・爆発につながるおそれがある。有機物で汚染された器具などからの混入も防ぐ。",
+      "say": "3番の、有機物の混入を避けるのは、燃えやすいものと酸化剤を近づけないためです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。光や熱の影響を抑える保管は、分解等を避けるため適切。直射日光や高温を避けて保管します。",
+      "say": "4番の、直射日光を避けて冷暗所に置くのは、光や熱による影響を減らすためです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。取扱い時に有害ガスが発生する可能性を考え、換気に配慮するのは適切。空間の換気と、混触を起こさない管理を併せて行う。",
+      "say": "5番は、有毒なガスを吸わないよう換気するという注意です。換気とは、室内の空気を入れ替えることです。換気と、反応する物質を分けて扱うことの両方が大切です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "亜塩素酸ナトリウムの貯蔵の設問の答えは2番です。",
+      "say": "亜塩素酸ナトリウムは、酸で安定化しようとせず、酸や混ざって反応する物質から分けて扱います。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,14 +185,14 @@
       "verdict": "incorrect",
       "judgement_span": "金属粉と混合すると、爆発の危険性が高くなるので混入や接触を避ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "安定剤として酸を加え、分解を抑制する。",
-      "error_span": "安定剤として酸を加え、分解を抑制する。",
+      "judgement_span": "安定剤として酸を加え",
+      "error_span": "安定剤として酸を加え",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機物の混入や接触を避ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "直射日光を避け、冷暗所に貯蔵する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,6 +219,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "亜塩素酸ナトリウムの保管",
+      "rows": [
+        [
+          "混入・接触を防ぐ",
+          "酸・金属粉・有機物"
+        ],
+        [
+          "保管する場所",
+          "直射日光を避けた冷暗所"
+        ],
+        [
+          "取扱い時",
+          "換気を確保"
+        ]
+      ]
     }
   ]
 }

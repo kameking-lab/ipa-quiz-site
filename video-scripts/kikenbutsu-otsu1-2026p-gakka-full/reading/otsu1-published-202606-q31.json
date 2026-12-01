@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。可燃性である。",
+      "say": "正解は1番。第1類に共通する性状として誤っているのは、可燃性であるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "物質自身の燃焼と助燃性を分ける。",
+      "say": "1番は、第1類の危険物そのものが燃える、という説明でした。第1類は酸化性固体です。物質自体が燃える可燃性と、周りの物質の燃焼を助ける助燃性は別です。第1類で注意するのは、ほかのものの燃焼を助けることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。常温で固体である点は第1類の状態の説明に合う。第6類の酸化性液体と区別します。",
+      "say": "2番の常温で固体という説明は、酸化性固体という第1類の区分に合います。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。第1類の酸化性固体はその組成中に酸素を含む。酸素を含むだけでどんな物質も第1類になるわけではなく、区分の性状と併せて考える。",
+      "say": "3番は分子に酸素を含むという記述で、酸化性固体の性状としてこの問題で扱われています。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加熱や機械的刺激などで分解し、酸素を放出することがある。分解を起こす条件を避ける。",
+      "say": "4番は、熱や衝撃、摩擦で酸素を放出することがあるという記述でした。物質自体の燃焼とは別に、分解で周りの燃焼を助けることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。有機物との混合では酸化剤と燃料が接近し、爆発的反応につながることがある。混触を防ぎ、不燃性という説明だけで安全と判断しません。",
+      "say": "5番の、有機物との混合で爆発するおそれがあるという記述は、不燃性でも混ざる相手によって危険が生じることを示します。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "第1類の共通性状の設問の答えは1番です。",
+      "say": "第1類では、危険物そのものが燃えるかと、ほかのものを燃えやすくするかを分けて判断します。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "可燃性である。",
-      "error_span": "可燃性である。",
+      "judgement_span": "可燃性である",
+      "error_span": "可燃性である",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "常温（20℃）では固体である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "分子内に酸素を含有する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機物と混合すると、爆発することがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -228,6 +228,34 @@
       "literal": "℃",
       "meaning": "数値、単位又は核種",
       "reading": "度セルシウス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "第1類は酸化性固体",
+      "rows": [
+        [
+          "可燃性",
+          "物質自体が燃える性質"
+        ],
+        [
+          "助燃性",
+          "周囲の燃焼を助ける性質"
+        ],
+        [
+          "取扱い",
+          "熱・衝撃・摩擦・混触を避ける"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。刺激臭を有している。",
+      "say": "正解は2番。誤りは、硝酸アンモニウムに刺激臭があるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "硝酸アンモニウムは通常無臭として扱う。アンモニウムという名称からアンモニアの臭いを当てはめてはいけない。",
+      "say": "2番は刺激臭があるとしています。刺激臭とは、鼻を強く刺激するにおいです。硝酸アンモニウムは通常、においのない固体です。物質名のアンモニウムという言葉から、アンモニアのにおいを連想しないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。通常の硝酸アンモニウムの結晶の外観として適切。物質名と外観を対応させる。",
+      "say": "1番の無色か白色の結晶は、硝酸アンモニウムの普通の外観です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。硝酸アンモニウムは水に溶けやすい。固体であることと水に溶けにくいことを結び付けない。",
+      "say": "3番の水によく溶けるという記述も正しく、固体の見た目だけで溶けやすさは決まりません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加熱分解により窒素酸化物等の有害な生成物を生じるおそれがある。通常無臭でも加熱時のガスが無害とは限らない。",
+      "say": "4番の加熱で有毒なガスが出るという記述は、通常の状態のにおいとは別の性質です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。潮解性をもつため、湿気を取り込む性質に注意する。保管時の湿度と容器管理を確認します。",
+      "say": "5番の潮解性は、空気中の水分を吸って、その水分に溶ける性質です。だから、保管では湿気に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "通常時の臭いと加熱分解時のガスを分ける。",
+      "say": "硝酸アンモニウムは通常無臭ですが、加熱や湿気で起こる変化は別に考えます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -185,14 +185,14 @@
       "verdict": "incorrect",
       "judgement_span": "無色または白色の結晶である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "刺激臭を有している。",
-      "error_span": "刺激臭を有している。",
+      "judgement_span": "刺激臭を有している",
+      "error_span": "刺激臭を有している",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "水によく溶ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "加熱により分解し有毒なガスを発生する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -219,6 +219,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "硝酸アンモニウムの性状",
+      "rows": [
+        [
+          "外観・におい",
+          "無色または白色の結晶・通常無臭"
+        ],
+        [
+          "水への溶け方",
+          "溶けやすい"
+        ],
+        [
+          "潮解性",
+          "空気中の水分を吸って溶ける"
+        ]
+      ]
     }
   ]
 }
