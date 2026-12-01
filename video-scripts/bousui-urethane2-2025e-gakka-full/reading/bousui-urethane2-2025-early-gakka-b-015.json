@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。落ち葉です。",
+      "say": "正解はニ。落ち葉は、この問題の硬化後の膜の直接の損傷原因に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "他の3つのように硬化後の塗膜を直接損傷する原因として本問では扱わない。",
+      "say": "硬化は、防水材が固まって膜になることです。固まった膜でも、物がぶつかったり重さが1か所にかかったりすると傷みます。ニの落ち葉は、落ちたこと自体が膜を直接傷つけるものとしては扱いません。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、飛来物の衝撃で防水層が傷付くことがあります。",
+      "say": "イの飛来物は、強風で飛んでくる物です。ぶつかった勢いで膜に傷を付けることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、鳥によって防水層が傷付くことがあります。",
+      "say": "ロの鳥害では、鳥のくちばしや爪などが膜を傷付けることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、局部的な大荷重や接触で防水層を傷める。",
+      "say": "ハの重量物は、重さが狭い面に集まると膜にへこみや傷を作ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "排水の維持管理は別に必要です。",
+      "say": "硬化後の損傷は、物が膜にぶつかるか、力が集中するかで考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "強風による飛来物",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "鳥害",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "重量物の設置",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -204,11 +204,27 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "落ち葉",
-      "error_span": "落ち葉",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "硬化後の膜を直接傷つける原因",
+      "rows": [
+        [
+          "直接の傷",
+          "飛来物・鳥害・重い物の荷重"
+        ],
+        [
+          "落ち葉",
+          "この問題で問う直接の損傷原因には当たらない"
+        ]
       ]
     }
   ]

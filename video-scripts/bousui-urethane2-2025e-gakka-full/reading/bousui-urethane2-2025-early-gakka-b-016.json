@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エー・エル・シーパネルです。",
+      "say": "正解はニ。一般的な密着工法の下地に当てはまらないのは、エーエルシーパネルです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "多孔質で含水や動きの影響を考慮する必要があり、本問では密着工法の一般的適用から外れる。",
+      "say": "密着工法は、防水材を下地に直接付ける工法です。ニのエーエルシーは、細かな穴が多い軽い材料です。水分を含みやすいなど、下地の性質に応じた扱いが必要になります。この問題では、一般的な密着工法の下地から外れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、密着工法の一般的な下地に含まれる。",
+      "say": "イの現場打ちコンクリートは、その場所で流し込み、固めて作ります。密着工法の一般的な下地です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、密着工法の一般的な下地に含まれる。",
+      "say": "ロのモルタルは、セメントと砂などを混ぜて塗り、下地を整える材料です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、密着工法の一般的な下地に含まれる。",
+      "say": "ハのプレキャスト鉄筋コンクリートは、先に作った部材を組み立てます。この設問では密着工法の下地に入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "密着工法の適用下地が、この問の要点です。",
+      "say": "直接貼る工法では、下地の吸水性なども判断に関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,8 +175,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "現場打ちコンクリート",
-      "error_span": "現場打ちコンクリート",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -185,8 +185,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "モルタル",
-      "error_span": "モルタル",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -195,8 +195,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "PCa(プレキャスト鉄筋コンクリート部材)",
-      "error_span": "PCa(プレキャスト鉄筋コンクリート部材)",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -222,6 +222,23 @@
       "literal": "ALC",
       "meaning": "英字による略称・規格・記号",
       "reading": "エー・エル・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "密着工法で使う下地",
+      "rows": [
+        [
+          "一般的な下地",
+          "現場打ちコンクリート・モルタル・PCa"
+        ],
+        [
+          "この設問で外れる下地",
+          "細かな穴を含むALCパネル"
+        ]
+      ]
     }
   ]
 }

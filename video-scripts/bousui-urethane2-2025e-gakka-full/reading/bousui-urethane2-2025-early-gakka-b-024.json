@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1が目地深さ、空欄2が二面接着の組合せです。",
+      "say": "正解はハ。目地の深さを調整し、2面接着を確保します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "充填深さを調整し、底面への接着を防いで両側の2面接着にする。目地の動きに追従しやすくなる。",
+      "say": "目地は、部材同士の間に設けるすき間です。ハのバックアップ材は、その底側に入れる詰め物です。入れる高さを調整すると、上に詰める接着材の厚さが決まります。材は底側に接着せず、両側の2面に付くため、すき間の動きに合わせて変形できます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、幅は両側の部材間隔で決まり、バックアップ材で調整するのは深さです。",
+      "say": "イの目地幅は両側の部材どうしの間隔で決まります。底に詰め物を足して調整するのは深さです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、深さの調整は合うが、底にも付く3面接着は避ける。",
+      "say": "ニの3面接着では、両側に加えて底にも接着するので、目地の開閉に追従しにくくなります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "底面に接着させず、左右二面で接着させて、目地の動きに追従させます。",
+      "say": "目地の底へ詰め物を入れ、量の調整と両側だけの接着を行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "①目地幅・②2面接着",
-      "error_span": "①目地幅・②2面接着",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -191,7 +191,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "①目地幅・②3面接着",
-      "error_span": "①目地幅・②3面接着",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -211,8 +211,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "①目地深さ・②3面接着",
-      "error_span": "①目地深さ・②3面接着",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -243,6 +243,27 @@
       "literal": "②",
       "meaning": "組合せの各行で示す二つ目の空欄",
       "reading": "空欄2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "バックアップ材が調整する目地",
+      "rows": [
+        [
+          "目地の底に置く",
+          "シーリング材を詰める深さを調整"
+        ],
+        [
+          "底面に付けない",
+          "両側の2面接着になる"
+        ],
+        [
+          "目地が動く",
+          "シーリング材が変形しやすい"
+        ]
+      ]
     }
   ]
 }

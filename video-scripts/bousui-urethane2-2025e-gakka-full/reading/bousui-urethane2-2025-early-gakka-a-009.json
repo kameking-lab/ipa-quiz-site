@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。気温が5度未満なら、ウレタン塗膜防水の施工を避けます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "低温では反応や硬化が遅れ、塗布性や仕上がりに影響する。公式問題では5度未満での施工を避ける判断を正しいとしています。",
+      "say": "問題は、気温で施工するかを判断する場面です。気温が低いと、塗った材料が化学反応を起こして硬くなるまでに時間がかかります。塗りやすさや仕上がりにも影響するので、設問では5度未満を避けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の気温の境界は、5度未満です。",
+      "say": "施工を避ける気温の条件は、5度未満です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ウレタンゴム系塗膜防水工事において、気温が5℃未満の場合は、施工を避けた方がよい。",
+      "judgement_span": "5℃未満",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "ウレタンゴム系塗膜防水工事において、気温が5℃未満の場合は、施工を避けた方がよい。",
+      "judgement_span": "5℃未満",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -146,6 +146,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "気温とウレタン塗膜の施工",
+      "rows": [
+        [
+          "気温5 ℃未満",
+          "施工を避ける"
+        ],
+        [
+          "理由",
+          "低温では材料の硬化が遅れる"
+        ]
+      ]
     }
   ]
 }

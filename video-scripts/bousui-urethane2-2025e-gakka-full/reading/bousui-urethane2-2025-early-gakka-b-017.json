@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ゴムマットです。",
+      "say": "正解はハ。完全に固まった膜の上で、シートに重ねるのはゴムマットです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "弾性のあるマットで接触の衝撃や局部荷重を緩和する。",
+      "say": "問題は、防水層が完全に固まった後、やむを得ず重い物を置く場面です。物の角など、接する面が小さいと、そこに重さが集中して傷を付けます。ハのゴムマットは、押されると少し変形し、接触の力を分散します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、硬い接触部に荷重が集中しやすい。",
+      "say": "イのブロックの硬い面や角には力が集中しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、荷重を緩和する保護材として不十分です。",
+      "say": "ロの新聞紙は薄いので、重さを分散するクッションとしては足りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、硬い端部などで防水層を傷付けるおそれがあります。",
+      "say": "ニの鉄板は硬く、端が直接当たると防水層を傷付けることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "完全硬化後という条件にも注意する。",
+      "say": "養生用シートにゴムマットを重ねて、重さが狭い所に集まるのを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ブロック",
-      "error_span": "ブロック",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "新聞紙",
-      "error_span": "新聞紙",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -194,18 +194,38 @@
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "鉄板",
-      "error_span": "鉄板",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "硬化した膜の上で荷重を受ける",
+      "rows": [
+        [
+          "条件",
+          "防水層は完全硬化済み"
+        ],
+        [
+          "防水層の上",
+          "養生用シート"
+        ],
+        [
+          "シートの上",
+          "ゴムマットで局所的な力を緩和"
+        ]
       ]
     }
   ]

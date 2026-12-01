@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鉄骨鉄筋コンクリート造です。",
+      "say": "正解はニ。エスアールシー造は、鉄骨鉄筋コンクリート造です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鉄骨と鉄筋コンクリートを組み合わせた構造をエス・アール・シー造という。",
+      "say": "エスは鋼の骨組み、アールシーは鉄筋コンクリートに対応します。ニでは、鋼の大きな骨組みに、鉄筋とコンクリートを合わせます。略称にも二つの構造が含まれています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、鉄骨造はエス造です。",
+      "say": "ロの鉄骨造はエス造です。骨組みに鋼を使う方の略称です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、鉄筋コンクリート造はアール・シー造です。",
+      "say": "ハの鉄筋コンクリート造はアールシー造です。そこへ鉄骨も合わせたのがエスアールシー造です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "エス・アール・シー造には、鉄骨と鉄筋コンクリートの両方が含まれます。",
+      "say": "エスとアールシーが両方あるので、鉄骨と鉄筋コンクリートを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "木造",
-      "error_span": "木造",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -185,8 +185,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "鉄骨造",
-      "error_span": "鉄骨造",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -195,8 +195,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "鉄筋コンクリート造",
-      "error_span": "鉄筋コンクリート造",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -232,6 +232,27 @@
       "literal": "RC",
       "meaning": "英字による略称・規格・記号",
       "reading": "アール・シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "建物の構造を示す記号",
+      "rows": [
+        [
+          "SRC造",
+          "鉄骨と鉄筋コンクリートを組み合わせる"
+        ],
+        [
+          "S造",
+          "鉄骨造"
+        ],
+        [
+          "RC造",
+          "鉄筋コンクリート造"
+        ]
+      ]
     }
   ]
 }

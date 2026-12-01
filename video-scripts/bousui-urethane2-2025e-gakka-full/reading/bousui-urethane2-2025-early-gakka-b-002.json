@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。溝形鋼です。",
+      "say": "正解はハ。片側が開いたコの字は、溝形鋼です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "片側が開いたコの字に近い断面であり、溝形鋼を表します。",
+      "say": "形鋼は、一定の断面を持つ長い鋼材です。問題の断面には、縦の板の上下に短い板が付き、二つとも同じ側へ出ています。反対側は開いて溝になるので、ハの溝形鋼です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、エル字状の断面を持つ形鋼です。",
+      "say": "イの山形鋼は、板が1回曲がったようなエル字です。上下に短い板がある溝形鋼とは形が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、中央のウェブの両側にフランジが広がる形です。",
+      "say": "ロのアイ形鋼は、中央の縦板の左右へ、上下の板が張り出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、エイチ字状の断面であり、片側が開いた図の形とは異なります。",
+      "say": "ニのエイチ形鋼も張り出しが左右の両側にあります。問題の形は片側だけに出ています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "縦の板と、片側にだけ張り出す二つのフランジに着目します。",
+      "say": "上下の短い板が、縦の板の同じ側に出るかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,8 +196,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "山形鋼",
-      "error_span": "山形鋼",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -206,8 +206,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "I形鋼",
-      "error_span": "I形鋼",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -226,8 +226,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "H形鋼",
-      "error_span": "H形鋼",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -261,6 +261,27 @@
       "literal": "L",
       "meaning": "英字による略称・規格・記号",
       "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "形鋼の断面を見分ける",
+      "rows": [
+        [
+          "溝形鋼",
+          "片側が開いたコの字"
+        ],
+        [
+          "山形鋼",
+          "エル字"
+        ],
+        [
+          "I形鋼・H形鋼",
+          "中央の板の両側に張り出す"
+        ]
+      ]
     }
   ]
 }

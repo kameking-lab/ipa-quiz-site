@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。3メートルです。",
+      "say": "正解はロ。高さ3メートル以上から物を投下する場合です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "労働安全衛生規則では、3メートル以上の所から物体を投下する場合、設備を設けたり監視人を置いたりするなど、危険防止措置を求めています。",
+      "say": "問題は、上から物を落とすとき、下にいる人を守る措置が必要になる条件です。労働安全衛生規則では、3メートル以上から投下するとき、適切な設備を設けたり監視人を置いたりします。3メートルちょうども条件に入ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "投下前に、落下物から労働者を守る措置を取ります。",
+      "say": "投下する高さが3メートル以上という条件を読み落とさないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -178,7 +178,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -211,6 +211,23 @@
     {
       "claim": "労働安全衛生規則第536条の高所からの物体投下",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "高所から物を投下するときの基準",
+      "rows": [
+        [
+          "落とす高さ",
+          "3 m以上"
+        ],
+        [
+          "事業者の措置",
+          "投下設備を設ける、監視人を置くなど"
+        ]
+      ]
     }
   ]
 }
