@@ -1,0 +1,292 @@
+{
+  "question_id": "jidosha-2023-second-electrical-q05",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_el.pdf#page=3",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf",
+    "law_reference_date": "2024-03-24"
+  },
+  "original": {
+    "prompt": "10.0kΩの可変抵抗を備える図のスロットルポジションセンサ回路において、スロットル開度が1/2の場合に、マイコンに入力される電圧値として、適切なものは次のうちどれか。ただし、E₁からE₂間に10.0kΩの抵抗が生じるという不具合が発生しており、それ以外の配線等の不具合はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.25V"
+      },
+      {
+        "label_official": "2",
+        "text": "2.5V"
+      },
+      {
+        "label_official": "3",
+        "text": "3.5V"
+      },
+      {
+        "label_official": "4",
+        "text": "3.75V"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "センサの分圧回路について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。センサの分圧回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "10.0キロオームの可変抵抗を備える図のスロットルポジションセンサ回路において、スロットル開度が2分の1の場合に、マイコンに入力される電圧値として、適切なものは次のうちどれか。ただし、イー1からイー2間に10.0キロオームの抵抗が生じるという不具合が発生しており、それ以外の配線等の不具合はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "令和5年度第2回自動車電気装置No.5の原図です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.25ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.5ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.5ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3.75ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "センサの分圧回路について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3.75ボルトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3.75ボルト、という内容でした。条件は、10.0キロオームです。全抵抗は20.0キロオームで、入力から接地までが15.0キロオームです。5ボルトかける20分の15に等しい3.75ボルトになります。1.25ボルトは上側の5.0キロオームにかかる電圧降下に相当する。入力は接地を基準に読む。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "入力は接地を基準に読む。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.25V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.5V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.5V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "3.75V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kΩ",
+      "meaning": "数値の単位",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": "1/2",
+      "meaning": "分数",
+      "reading": "2分の1"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "2"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字または略語",
+      "reading": "イー"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "15/20",
+      "meaning": "分数",
+      "reading": "20分の15"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "令和5年度第2回 自動車電気装置 No.5 の原図です。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/jaspa-electrical-2023-q05.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "センサの分圧回路の計算",
+      "pinned_numbers": [
+        "10.0 kΩ"
+      ],
+      "rows": [
+        [
+          "条件",
+          "10.0 kΩ"
+        ],
+        [
+          "結果",
+          "3.75V"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

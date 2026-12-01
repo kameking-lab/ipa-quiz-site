@@ -1,0 +1,249 @@
+{
+  "question_id": "jidosha-2023-second-electrical-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_el.pdf#page=5",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf",
+    "law_reference_date": "2024-03-24"
+  },
+  "original": {
+    "prompt": "スタータの負荷特性テストを行ったところ160Aの電流が流れた。バッテリの起電力を12V、その内部抵抗を0.02Ωとしたときのスタータの端子電圧として、適切なものは次のうちどれか。ただし、配線等の抵抗はないものとして計算しなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8.8V"
+      },
+      {
+        "label_official": "2",
+        "text": "8.4V"
+      },
+      {
+        "label_official": "3",
+        "text": "3.6V"
+      },
+      {
+        "label_official": "4",
+        "text": "3.2V"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "バッテリの内部抵抗について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。バッテリの内部抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スタータの負荷特性テストを行ったところ160アンペアの電流が流れた。バッテリの起電力を12ボルト、その内部抵抗を0.02オームとしたときのスタータの端子電圧として、適切なものは次のうちどれか。ただし、配線等の抵抗はないものとして計算しなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8.8ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8.4ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.6ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3.2ボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バッテリの内部抵抗について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。8.8ボルトです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、8.8ボルト、という内容でした。条件は、160アンペア、12ボルト、0.02オームです。内部抵抗で160かける0.02に等しい3.2ボルト低下するので、スタータ端子は12引く3.2に等しい8.8ボルトです。8.4ボルトとなるには電圧降下が3.6ボルト必要だが、指定の電流と抵抗からは3.2ボルトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "8.4ボルトとなるには電圧降下が3.6ボルト必要だが、指定の電流と抵抗からは3.2ボルトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "8.8V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8.4V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.6V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3.2V",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "数値の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": " 引く "
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "バッテリの内部抵抗の計算",
+      "pinned_numbers": [
+        "160 A",
+        "12 V",
+        "0.02 Ω"
+      ],
+      "rows": [
+        [
+          "条件",
+          "160 A、12 V、0.02 Ω"
+        ],
+        [
+          "式 1",
+          "160×0.02=3.2"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
