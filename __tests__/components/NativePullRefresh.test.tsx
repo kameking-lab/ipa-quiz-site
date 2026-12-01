@@ -8,7 +8,7 @@ vi.mock("@/mobile/shared/contracts", () => ({ nativeClient: vi.fn(() => true) })
 let indicator: HTMLDivElement;
 let target: HTMLDivElement;
 let stop: () => void;
-let reload: ReturnType<typeof vi.fn>;
+let reload: ReturnType<typeof vi.fn<() => void>>;
 const touch = (x: number, y: number) => ({ clientX: x, clientY: y });
 function start(element: Element = target) { fireEvent.touchStart(element, { touches: [touch(100, 100)] }); }
 function move(x = 100, y = 180, element: Element = target) {
