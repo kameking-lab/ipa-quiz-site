@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。歯原性角化囊胞です。",
+      "say": "ディーの歯原性角化囊胞です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "下顎臼歯部から下顎枝にかけて骨内を進展する透過性病変で、シーティーでは比較的境界明瞭な囊胞性変化を認める。症状が乏しく長期間経過した歯原性角化囊胞が最も合う。乳癌既往だけで転移と決めない。",
+      "say": "断層像では、下の左の奥歯から下顎枝へ、骨の中を伸びる黒っぽい領域があります。周りの骨との境目は比較的はっきりしています。痛みがほとんどないまま半年かけて気付いた病変です。根の先の一か所から大きくはみ出し、骨の中を伸びる囊胞状の形から歯原性角化囊胞を疑います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。歯根囊胞は失活歯根尖を中心に生じるが、画像は根尖に限局しない。",
+      "say": "エーの歯根囊胞なら、歯髄の働きがなくなった歯の根の先が病変の中心になります。この像は一つの根の先に限られません。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。顎骨骨髄炎なら疼痛や骨硬化、腐骨など炎症所見を考える。",
+      "say": "ビーの顎骨骨髄炎では、骨に炎症があり、痛み、骨の硬化や壊死した骨などを探します。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。単純性骨囊胞は若年者の下顎に多く、提示の広がりとは合わない。",
+      "say": "シーの単純性骨囊胞は若い人に多く、根と根の間に沿った形などを見ます。この患者の年齢や広がり方と合わせると優先しません。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。乳癌顎骨転移は鑑別するが、画像の囊胞性で整った境界と無症状経過から最適解ではない。",
+      "say": "イーの乳癌の顎骨転移は既往から考えます。ここではゆっくり経過し、整った境目を持つ囊胞のような像を重視します。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "乳癌既往だけで転移と決めない。",
+      "say": "過去の病気も確認しつつ、現在の画像の境目と広がり方、痛みが少ない経過を合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "歯根囊胞",
       "error_span": "歯根囊胞",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "単純性骨囊胞",
       "error_span": "単純性骨囊胞",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "乳癌の顎骨転移",
       "error_span": "乳癌の顎骨転移",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -278,5 +278,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "下顎の骨の中に広がる像",
+      "rows": [
+        [
+          "場所",
+          "左下の臼歯部から下顎枝"
+        ],
+        [
+          "画像",
+          "境界が比較的明瞭な透過像"
+        ],
+        [
+          "経過",
+          "約半年、痛みがない"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p018.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p019.webp"
   ]
 }

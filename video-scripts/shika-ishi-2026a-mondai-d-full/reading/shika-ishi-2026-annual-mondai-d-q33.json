@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、シー、と、ディー。修復。活動性。進行状態です。",
+      "say": "ビーの修復、シーの活動性、ディーの進行状態です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "アイシーダスの記録では修復、シーラントの有無、病変の活動性、視診による進行状態を把握する。歯種や隣在歯の有無は齲蝕コードの構成要素ではない。",
+      "say": "う蝕の記録では、詰め物や溝を埋める処置があるかを確認します。病変が進みやすい状態かどうかと、見た目でどの段階まで進んでいるかも評価します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。歯種は歯の位置情報であり、齲蝕コードそのものの構成要素ではない。",
+      "say": "エーの歯種は、前歯や奥歯など記録する場所を示します。う蝕の状態を評価する項目とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。隣在歯の有無は齲蝕状態のコードではない。",
+      "say": "イーの隣在歯の有無も、隣に歯があるかという場所の情報です。診ている歯のう蝕の進み方や活動性を示しません。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "歯種や隣在歯の有無は齲蝕コードの構成要素ではない。",
+      "say": "病変が今どこまで進んでいるかと、今も進みやすいかを分け、修復やシーラントの有無も記録します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "歯　種",
       "error_span": "歯　種",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "隣在歯の有無",
       "error_span": "隣在歯の有無",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -230,6 +230,31 @@
       "literal": "ICDAS",
       "meaning": "う蝕の分類名",
       "reading": "アイシーダス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "う蝕を記録する3つの視点",
+      "rows": [
+        [
+          "修復",
+          "詰め物やシーラントの有無"
+        ],
+        [
+          "活動性",
+          "病変が今も進みやすいか"
+        ],
+        [
+          "進行状態",
+          "どの段階まで進んでいるか"
+        ]
+      ]
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。食事時の体幹角度調整です。",
+      "say": "イーの食事時の体幹角度調整です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "嚥下造影ではとろみ液の咽頭通過中に気道への流入が示され、食事時の誤嚥予防が必要である。認知症があり全介助で食べる患者には、食事時の体幹角度を調整し、重力と咽頭への送り込みを考慮した姿勢を設定する。",
+      "say": "横から撮った四枚の画像で、飲み込む動きの前から後までを追います。とろみのある液でも、飲み込む途中で気道に入っています。自分で姿勢や動作を変えるのが難しく、食事は全介助です。介助者が体幹の角度を調整し、飲み込みやすい姿勢で食事を取り、気道への流入を減らします。",
       "transform_codes": [],
       "choice_label": "e"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。交互嚥下は食塊、液体を交互に飲み残留を減らす方法で、示された嚥下中の気道流入への第一の対応ではない。",
+      "say": "エーの交互嚥下は、食べ物と液体を交互に飲んでのどに残った物を減らします。この画像で対応したいのは飲み込んでいる途中の誤嚥です。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。現在はミキサー食を全量摂取できており、胃瘻造設を直ちに選ぶ根拠はない。",
+      "say": "ビーの胃瘻造設をすぐ選ぶには、口から食べるのが難しいなどの事情が必要です。現在はミキサー食を全量取れています。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。複数回嚥下は咽頭残留を減らす方法だが、嚥下中の誤嚥に対する姿勢調整が優先される。",
+      "say": "シーの複数回嚥下は、のどに残った物をもう一度飲み込みます。この設問では飲み込む途中の気道への流入に先に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。バルーン拡張訓練は食道入口部の通過障害に対して行うもので、本画像からは適応を示さない。",
+      "say": "ディーのバルーン拡張訓練は食道の入口が開きにくいときに行います。図で注目するのは液体が気道へ入ることです。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "認知症があり全介助で食べる患者には、食事時の体幹角度を調整し、重力と咽頭への送り込みを考慮した姿勢を設定する。",
+      "say": "造影剤がいつ気道に入るかを見ます。この症例では、介助中の体の傾きで飲み込む経路を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃瘻の造設",
       "error_span": "胃瘻の造設",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "複数回嚥下",
       "error_span": "複数回嚥下",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "バルーン拡張訓練",
       "error_span": "バルーン拡張訓練",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -286,5 +286,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "嚥下中の気道流入に対応する",
+      "rows": [
+        [
+          "造影",
+          "とろみ液が嚥下の途中で気道に入る"
+        ],
+        [
+          "食事",
+          "ミキサー食を全介助で摂取できる"
+        ],
+        [
+          "予防",
+          "食事時の体幹角度を調整"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p034.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-appendix-p035.webp"
   ]
 }

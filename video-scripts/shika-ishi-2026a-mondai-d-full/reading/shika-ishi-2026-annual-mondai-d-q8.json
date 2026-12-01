@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。コーンビームコンピューテッドトモグラフィーです。",
+      "say": "イーの歯科用コーンビームシーティーです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "電離放射線を用いて体積データを収集し、多断面や三次元画像へ再構成できるのは歯科用コーンビームシーティーである。",
+      "say": "英文では、電離放射線を使うことと、体積のデータから多方向の画像を作れることが条件です。歯科用コーンビームシーティーはエックス線を使い、縦横や奥行きの情報を集めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。超音波は非電離の音波を用い、設問の電離放射線には当たらない。",
+      "say": "エーの超音波検査で用いるのは音の波で、電離放射線ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。パノラマ撮影は主として二次元投影画像であり、体積データを得ない。",
+      "say": "ビーのパノラマ撮影は、歯列全体を一枚の平面画像に写します。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。口内法撮影は二次元投影画像であり、体積データを得ない。",
+      "say": "シーの口内法撮影も、歯の周りに置いた受像器に平面の画像を写します。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。エムアールアイは磁場と高周波を用い、電離放射線を用いない。",
+      "say": "ディーの磁気共鳴画像は、磁場と電波を使います。断面は作れますが、電離放射線は使いません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "電離放射線を用いて体積データを収集し、多断面や三次元画像へ再構成できるのは歯科用コーンビームシーティーである。",
+      "say": "エックス線を使うか、奥行きのデータがあるかを両方確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "Magnetic resonance imaging",
       "error_span": "Magnetic resonance imaging",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -275,6 +275,33 @@
       "literal": "MRI",
       "meaning": "略語または元素記号の読み",
       "reading": "エムアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "画像検査の2つの条件",
+      "rows": [
+        [
+          "歯科用コーンビームCT",
+          "X線を使い体積データを取得"
+        ],
+        [
+          "パノラマ・口内法",
+          "X線を使い平面に投影"
+        ],
+        [
+          "MRI",
+          "断面を作れるが電離放射線は使わない"
+        ]
+      ]
     }
   ]
 }

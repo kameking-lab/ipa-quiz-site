@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。被験者数です。",
+      "say": "シーの被験者数です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "シーエフアイ、コミュニティーフルオローシスインデックス、は被験者ごとに歯のフッ素症所見へ点数を与え、個人の点数を合計して被験者数で割る集団指標である。",
+      "say": "式の上にあるのは、評価した人それぞれの点数を足した合計です。下の空欄アには、その点数を付けた人数を入れます。歯のフッ素症の所見に、人ごとに点数を付けます。その点数を足して人数で割ると、集団の一人当たりの平均が求められます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。健全歯数を分母にする指標ではない。",
+      "say": "エーの健全歯数で割ると、点数を付けた人数の平均にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。被験歯数ではなく、評価した人数で割る。",
+      "say": "ビーの被験歯数は調べた歯の本数です。ここで数えるのは歯を調べた人です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。ディーエムエフ歯数は齲蝕経験の指標に用いる。",
+      "say": "ディーのディーエムエフ歯数は、う蝕を経験した歯を数える指標です。フッ素症の平均を求める分母にはしません。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。被験歯面数で割る指標ではない。",
+      "say": "イーの被験歯面数は歯の面の数です。人ごとに付けた点数を、歯面の数では割りません。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "シーエフアイ、コミュニティーフルオローシスインデックス、は被験者ごとに歯のフッ素症所見へ点数を与え、個人の点数を合計して被験者数で割る集団指標である。",
+      "say": "式の上が人ごとの点数を足したものなので、式の下も人の数でそろえます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "被験歯数",
       "error_span": "被験歯数",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "DMF 歯数",
       "error_span": "DMF 歯数",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "被験歯面数",
       "error_span": "被験歯面数",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -269,5 +269,48 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "集団のフッ素症得点を求める式",
+      "rows": [
+        [
+          "分子",
+          "個人の得点を全員分足す"
+        ],
+        [
+          "分母",
+          "被験者数"
+        ],
+        [
+          "結果",
+          "1人当たりの平均得点"
+        ]
+      ],
+      "pinned_numbers": [
+        "分子は個人の点数の合計",
+        "分母は被験者数"
+      ]
+    }
+  ],
+  "figure_min_font_px": 24.8,
+  "figure_regions": [
+    [
+      0.16,
+      0.165,
+      0.431,
+      0.364
+    ]
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-d-q052-original-p032.webp"
   ]
 }
