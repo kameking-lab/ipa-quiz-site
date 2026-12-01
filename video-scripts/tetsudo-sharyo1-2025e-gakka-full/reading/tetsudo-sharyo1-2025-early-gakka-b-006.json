@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。安全率は、極限強さを許容応力で割った値です。",
+      "say": "正解はロ。安全率は、材料の極限強さを許容応力で割った値です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "安全率は、部材の極限強さと許容応力の比です。極限強さを分子、許容応力を分母に置きます。",
+      "say": "ロは極限強さを許容応力で割る式です。極限強さは材料が耐える限界です。許容応力は設計で使ってよい、面積あたりの力です。イのように分母を2倍したり、ハのように面積をかけたりせず、ニの引き算でもなく、強さを応力で割って比を出します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ単位の応力同士を割るので、安全率には単位がありません。",
+      "say": "応力を同じ単位でそろえて割ると、設計で何倍の余裕を取ったか分かります。",
       "transform_codes": [
         "format"
       ]
@@ -141,8 +141,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "安全率＝極限強さ／（2×許容応力）",
-      "error_span": "安全率＝極限強さ／（2×許容応力）",
+      "judgement_span": "2×許容応力",
+      "error_span": "2×許容応力",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -157,18 +157,44 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "安全率＝極限強さ／（許容応力×断面積）",
-      "error_span": "安全率＝極限強さ／（許容応力×断面積）",
+      "judgement_span": "許容応力×断面積",
+      "error_span": "許容応力×断面積",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "安全率＝極限強さ－許容応力",
-      "error_span": "安全率＝極限強さ－許容応力",
+      "judgement_span": "－",
+      "error_span": "－",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "calc",
+      "title": "安全率の式",
+      "rows": [
+        [
+          "分子",
+          "材料の極限強さ"
+        ],
+        [
+          "分母",
+          "設計で使う許容応力"
+        ],
+        [
+          "安全率",
+          "極限強さ ÷ 許容応力"
+        ]
+      ],
+      "pinned_numbers": [
+        "極限強さと許容応力は同じ単位"
+      ]
     }
   ]
 }

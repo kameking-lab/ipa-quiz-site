@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。8ミリメートルです。",
+      "say": "正解はロ。エム10の六角穴付きボルトに使う六角棒スパナの呼びは、8ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エム10の六角穴付きボルトに用いる六角棒スパナの呼びは8ミリメートルです。",
+      "say": "ロの8ミリメートルは、六角穴に入る棒スパナの呼びです。エム10はねじの呼びの寸法です。ボルトの頭にある六角穴から工具の大きさを決めます。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、6ミリメートルは、本問のエム10の六角穴に対応する呼びではありません。",
+      "say": "イの6ミリメートルでは、エム10の頭の穴に対して工具が小さ過ぎます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、ボルトの呼び径エム10と、スパナの呼び10ミリメートルを混同した選択肢です。",
+      "say": "ハの10ミリメートルはねじ部の呼びに対応する数字です。六角穴の工具は8ミリメートルを選びます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、17ミリメートルは、本問の六角棒スパナの呼びではありません。",
+      "say": "ニの17ミリメートルは、六角穴に入れる棒スパナの呼びとしては大き過ぎます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エム10の六角穴付きボルトに用いる六角棒スパナの呼びは8ミリメートルです。",
+      "say": "六角穴に差し込む工具の幅は、ねじ部の太さを示すエムの数字と区別します。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -179,7 +179,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "6mm",
-      "error_span": "6mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "10mm",
-      "error_span": "10mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "17mm",
-      "error_span": "17mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -238,6 +238,28 @@
       "literal": "17mm",
       "meaning": "数値と単位",
       "reading": "17ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "M10と工具の寸法",
+      "rows": [
+        [
+          "M10",
+          "ねじ部の呼び"
+        ],
+        [
+          "六角棒スパナ",
+          "呼び8 mm"
+        ]
+      ]
     }
   ]
 }

@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。アンペア回数は、巻数に電流をかけて求めます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アンペア回数は、電流と巻回数の積で表します。",
+      "say": "巻数を電流で割るとアンペア回数になる、という記述でした。例えば50回巻いた線に2アンペアを流すとします。1回の巻き線の作用が50回分加わるので、50に2をかけて100アンペア回になります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "巻回数を電流で割るという計算は誤りで、掛け算と割り算の違いを確認します。",
+      "say": "巻線では、何回巻くかと、どれだけ電流を流すかの両方が磁力に関係します。",
       "transform_codes": []
     }
   ],
@@ -107,15 +107,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "アンペア回数は、巻線の巻回数を、巻線を流れる電流で除した値で表される。",
-      "error_span": "アンペア回数は、巻線の巻回数を、巻線を流れる電流で除した値で表される。",
+      "judgement_span": "巻回数を、巻線を流れる電流で除した値",
+      "error_span": "巻回数を、巻線を流れる電流で除した値",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "アンペア回数は、巻線の巻回数を、巻線を流れる電流で除した値で表される。",
+      "judgement_span": "巻回数を、巻線を流れる電流で除した値",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -131,6 +131,29 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "calc",
+      "title": "アンペア回数の式",
+      "rows": [
+        [
+          "求め方",
+          "電流 × 巻数"
+        ],
+        [
+          "例",
+          "2 A × 50回 ＝ 100アンペア回"
+        ]
+      ],
+      "pinned_numbers": [
+        "例の電流 2 A",
+        "例の巻数 50回"
+      ]
     }
   ]
 }

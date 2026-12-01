@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。アクリルゴム、耐ガソリン用です。",
+      "say": "誤っているのはハ。アクリルゴムを耐ガソリン用とする組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "アクリルゴムを耐ガソリン用とする組合せが誤りです。",
+      "say": "ハはアクリルゴムを耐ガソリン用としています。オーリングは、液や気体を漏らさないゴムの輪です。ゴムは種類によって耐えられる液が違い、本問の耐ガソリン用の対応は合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、一般用ニトリルゴムと耐鉱物油用の対応は適切です。",
+      "say": "イは一般用ニトリルゴムを鉱物油に耐える用途に使う組み合わせです。鉱物油は石油などから作る油です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、エチレンプロピレンゴムと提示された用途の組合せは適切です。",
+      "say": "ロはエチレンプロピレンゴムを動植物油やブレーキ油に耐える用途に使う組み合わせです。設問の規格ではこの用途に対応します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、シリコーンゴムの耐熱、耐寒用途という説明は適切です。",
+      "say": "ニはシリコーンゴムを寒さや熱に耐える用途に使う組み合わせです。温度の条件で選ぶ材料です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アクリルゴムを耐ガソリン用とする組合せが誤りです。",
+      "say": "オーリングの材料は、触れる油の種類や使う温度に合わせて選びます。",
       "transform_codes": []
     }
   ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "アクリルゴム／耐ガソリン用",
-      "error_span": null,
+      "judgement_span": "耐ガソリン用",
+      "error_span": "耐ガソリン用",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -233,6 +233,32 @@
       "literal": "/",
       "meaning": "併記の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "規格のOリングの材料と用途",
+      "rows": [
+        [
+          "一般用ニトリルゴム",
+          "耐鉱物油用"
+        ],
+        [
+          "エチレンプロピレンゴム",
+          "耐動植物油・ブレーキ油用"
+        ],
+        [
+          "シリコーンゴム",
+          "耐熱・耐寒用"
+        ]
+      ]
     }
   ]
 }

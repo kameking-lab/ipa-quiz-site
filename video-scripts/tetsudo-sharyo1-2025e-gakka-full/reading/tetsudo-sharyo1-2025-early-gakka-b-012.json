@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。25ミリメートルです。",
+      "say": "正解はハ。外側マイクロメータの測定範囲は25ミリメートルごとです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "外側マイクロメータの測定範囲は25ミリメートルごとに区分されます。",
+      "say": "ハの25ミリメートルごとが規格の区分です。外側マイクロメータは、部品を外から挟んで厚さや直径を測る器具です。例えば0から25、25から50ミリメートルという範囲で分かれます。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、15ミリメートルは、本問の測定範囲の区分幅ではありません。",
+      "say": "イの15ミリメートルごとは、規格の25ミリメートルという区切りより狭い値です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、20ミリメートルは、測定範囲の区分として選ぶ値ではありません。",
+      "say": "ロの20ミリメートルごとも規格の区切りと異なります。例えば最初の範囲の上端は25ミリメートルです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、30ミリメートルは、規定の区分幅と一致しません。",
+      "say": "ニの30ミリメートルごとは、設問の規格の範囲より広い値です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外側マイクロメータの測定範囲は25ミリメートルごとに区分されます。",
+      "say": "測る大きさに合わせ、必要な範囲に対応するマイクロメータを選びます。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -179,7 +179,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "15mm",
-      "error_span": "15mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "20mm",
-      "error_span": "20mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "30mm",
-      "error_span": "30mm",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -258,6 +258,28 @@
       "literal": "30mm",
       "meaning": "数値と単位",
       "reading": "30ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "外側マイクロメータの測定範囲",
+      "rows": [
+        [
+          "区分",
+          "25 mmごと"
+        ],
+        [
+          "範囲の例",
+          "0〜25 mm、25〜50 mm"
+        ]
+      ]
     }
   ]
 }

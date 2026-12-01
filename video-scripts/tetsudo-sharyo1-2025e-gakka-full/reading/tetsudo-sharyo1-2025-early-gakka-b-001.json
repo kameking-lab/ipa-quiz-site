@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ブレーキライニングです。",
+      "say": "正解はハ。ブレーキディスクと、すり合わせるブレーキライニングの隙間を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ブレーキディスクとライニングとのすきまを自動的に調整します。",
+      "say": "ハのブレーキライニングは、ディスクに押し当てて摩擦を起こす材料です。使うと少しずつすり減るため、ディスクとの隙間を自動で適切に調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、てこは力を伝える部品で、ディスクとの摩擦部のすきまを示す語ではありません。",
+      "say": "イのブレーキてこは、力を伝える腕です。ディスクに直接こすれる部品ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、シリンダは作動力を生じる装置で、空欄の相手部材ではありません。",
+      "say": "ロの油圧ブレーキシリンダは、液体の圧力を使って押す力を出します。隙間を測る相手の摩擦面ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、差動ブレーキシリンダも、空欄で問う摩擦部材ではありません。",
+      "say": "ニの差動ブレーキシリンダも押す力を作る側の部品です。ディスクと向かい合うのはライニングです。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ブレーキディスクとライニングとのすきまを自動的に調整します。",
+      "say": "自動隙間調整器が見るのは、ブレーキが働くときに実際に触れ合う面の間隔です。",
       "transform_codes": []
     }
   ],
@@ -165,7 +165,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ブレーキてこ",
-      "error_span": "ブレーキてこ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "油圧ブレーキシリンダ",
-      "error_span": "油圧ブレーキシリンダ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -189,7 +189,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "差動ブレーキシリンダ",
-      "error_span": "差動ブレーキシリンダ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -229,6 +229,28 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "ディスクブレーキの部品",
+      "rows": [
+        [
+          "ライニング",
+          "ディスクに当てる摩擦材"
+        ],
+        [
+          "てこ・シリンダ",
+          "押す力を作る・伝える"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。アルミニウムマグネシウム系合金です。",
+      "say": "正解はニ。5083はアルミニウムにマグネシウムを加えた系統の合金です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "合金番号5083は、5000番台のアルミニウムマグネシウム系合金です。",
+      "say": "ニのアルミニウムとマグネシウムの系統が5083です。5000番台はマグネシウムを主な添加元素とする合金です。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、5083は銅を主な添加元素とする系統ではありません。",
+      "say": "イは銅を主に加えた系統です。銅を加えた代表的な分類は2000番台で、5083とは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、5083はマンガン系として選ぶ合金番号ではありません。",
+      "say": "ロはマンガンの系統です。この添加元素の分類は3000番台です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、5083はけい素系として選ぶ合金番号ではありません。",
+      "say": "ハはケイ素の系統です。ケイ素を主に加える分類は4000番台です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合金番号の系統と、主な添加元素を対応させます。",
+      "say": "アルミニウム合金の番号は、先頭の数字も主な添加元素を知る手がかりです。",
       "transform_codes": [
         "format"
       ]
@@ -167,7 +167,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Al-Cu系合金",
-      "error_span": "Al-Cu系合金",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "Al-Mn系合金",
-      "error_span": "Al-Mn系合金",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -183,7 +183,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "Al-Si系合金",
-      "error_span": "Al-Si系合金",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -211,6 +211,36 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "アルミニウム合金の系統",
+      "rows": [
+        [
+          "2000番台",
+          "銅"
+        ],
+        [
+          "3000番台",
+          "マンガン"
+        ],
+        [
+          "4000番台",
+          "ケイ素"
+        ],
+        [
+          "5000番台",
+          "マグネシウム。5083を含む"
+        ]
+      ]
     }
   ]
 }

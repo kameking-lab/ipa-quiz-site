@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。60パーセントです。",
+      "say": "正解はハ。力率は60パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "電圧100ボルトに電流1アンペアを掛けると皮相電力は100ボルトアンペアです。有効電力60ワットをその値で割ると0.6です。",
+      "say": "ハは60パーセントです。条件は電圧100ボルト、電流1アンペア、実際に使う電力60ワットです。電圧と電流をかけると100ボルトアンペアです。実際に使う60ワットをその100で割ると0.6になります。100をかけて60パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "力率は有効電力を皮相電力で割った比なので、百分率では60パーセントです。",
+      "say": "交流の力率は、実際に使う電力が、電圧と電流から求める値の何割かを表します。",
       "transform_codes": [
         "format"
       ]
@@ -142,7 +142,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -150,7 +150,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     }
@@ -196,6 +196,34 @@
       "literal": "%",
       "meaning": "単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09"
+      ],
+      "kind": "calc",
+      "title": "交流回路の力率",
+      "rows": [
+        [
+          "皮相電力",
+          "100 V × 1 A ＝ 100 VA"
+        ],
+        [
+          "実際に使う電力",
+          "60 W"
+        ],
+        [
+          "力率",
+          "60 ÷ 100 × 100 ＝ 60%"
+        ]
+      ],
+      "pinned_numbers": [
+        "電圧 100 V",
+        "電流 1 A",
+        "有効電力 60 W"
+      ]
     }
   ]
 }

@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。軟鋼の部材が動荷重を受けるときには、一般により大きな安全率を取ります。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "変動や衝撃を伴う動荷重では、静荷重よりも大きな余裕を見込む必要があります。",
+      "say": "動荷重を受ける部材の安全率は静荷重の場合より低くてよい、という記述でした。安全率は使う強さに対してどれだけ余裕を取るかの指標です。動荷重では力が変わったり衝撃が加わったりするため、余裕を大きく見ます。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安全率を低くしてよいとする関係が誤りです。",
+      "say": "力が変動したり衝撃が加わったりする部材は、一定の力を受ける部材より余裕を見込みます。",
       "transform_codes": []
     }
   ],
@@ -107,15 +107,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "軟鋼の場合、動荷重を受ける部材の安全率は、一般に、静荷重を受ける部材よりも低くてよい。",
-      "error_span": "軟鋼の場合、動荷重を受ける部材の安全率は、一般に、静荷重を受ける部材よりも低くてよい。",
+      "judgement_span": "静荷重を受ける部材よりも低くてよい",
+      "error_span": "静荷重を受ける部材よりも低くてよい",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "軟鋼の場合、動荷重を受ける部材の安全率は、一般に、静荷重を受ける部材よりも低くてよい。",
+      "judgement_span": "静荷重を受ける部材よりも低くてよい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -131,6 +131,25 @@
       "literal": "×",
       "meaning": "真偽法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "compare",
+      "title": "荷重のかかり方と安全率",
+      "rows": [
+        [
+          "静荷重",
+          "力の変化が少ない"
+        ],
+        [
+          "動荷重",
+          "力の変動や衝撃があり、余裕を大きく取る"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。連関図です。",
+      "say": "正解はニ。原因と結果を矢印でたどる図は、連関図です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "連関図では要因を四角などの枠に置き、因果関係を矢印で結びます。一つの要因へ複数の矢印が集まるなど、複雑な関係も示せます。",
+      "say": "ニの連関図は、問題に関係する事柄を枠に書き、原因から結果へ矢印で結びます。複数の原因が集まったり、結果が別の問題の原因になったりする関係も示せます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、項目を大きさ順に比較する図であり、提示された矢印の関係図とは異なります。",
+      "say": "イのパレート図は、起きた回数が多い順に項目を並べ、割合などを示す図です。原因同士を矢印でつなぐ図ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて、特性と要因を整理する図ですが、提示された図は連関図です。",
+      "say": "ロの特性要因図は、魚の骨のような形で問題の原因候補を分類します。矢印で複雑なつながりをたどる連関図と区別します。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、項目間の対応を行列で整理する図で、提示された形とは異なります。",
+      "say": "ハのマトリックス図は、縦と横の項目がどう関係するかを表にします。原因が次の原因につながる順序は矢印の方が表しやすいです。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "連関図では矢印のつながりをたどって、問題に関係する要因を探ります。",
+      "say": "原因が複数あって絡み合うとき、連関図で直接の原因とその先の原因をつなげます。",
       "transform_codes": [
         "format"
       ]
@@ -184,7 +184,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "パレート図",
-      "error_span": "パレート図",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -192,7 +192,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "特性要因図",
-      "error_span": "特性要因図",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -200,7 +200,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "マトリックス図",
-      "error_span": "マトリックス図",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -227,5 +227,38 @@
       "audio_mode": "overview",
       "image_url": "/questions/tetsudo-sharyo1/2025-early/b-015.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "term_list",
+      "title": "品質管理で使う図",
+      "rows": [
+        [
+          "連関図",
+          "原因と結果を矢印で結ぶ"
+        ],
+        [
+          "パレート図",
+          "多い順に並べる"
+        ],
+        [
+          "特性要因図",
+          "原因候補を魚の骨の形で整理"
+        ],
+        [
+          "マトリックス図",
+          "縦横の表で対応を整理"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/tetsudo-sharyo1/2025-early/b-015.png"
   ]
 }

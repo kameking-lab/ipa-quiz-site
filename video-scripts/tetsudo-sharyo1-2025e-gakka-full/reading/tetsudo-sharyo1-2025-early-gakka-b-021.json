@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ジェーピー、円筒ころ軸受です。",
+      "say": "誤っているのはロ。ジェーピーと円筒ころ軸受の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ジェーピーと円筒ころ軸受との対応が誤っています。",
+      "say": "ロはジェーピーを円筒ころ軸受に対応させています。円筒ころ軸受は、円柱形のころを使って車軸の回転を支える部品です。設問の規格で、この部品を示す組み合わせはロではありません。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて、エスダブリューと一体圧延車輪の対応は適切です。",
+      "say": "イのエスダブリューは一体圧延車輪です。別の部品を組むのではなく、1つの材から作る車輪です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて、オーディーとオイルダンパの対応は適切です。",
+      "say": "ハのオーディーはオイルダンパです。油が流れるときの抵抗を使って揺れを弱めます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて、エルブイと自動高さ調整弁の対応は適切です。",
+      "say": "ニのエルブイは自動高さ調整弁です。空気ばねを使う車両などで、車体の高さを整えます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ジェーピーと円筒ころ軸受との対応が誤っています。",
+      "say": "走行装置の記号は、車輪、軸受、揺れを抑える部品のどれを示すかセットで覚えます。",
       "transform_codes": [
         "label"
       ]
@@ -174,8 +174,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "JP／円筒ころ軸受",
-      "error_span": null,
+      "judgement_span": "JP",
+      "error_span": "JP",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -251,6 +251,32 @@
       "literal": "LV",
       "meaning": "文字、略号または型番",
       "reading": "エルブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "走行装置の規格記号",
+      "rows": [
+        [
+          "SW",
+          "一体圧延車輪"
+        ],
+        [
+          "OD",
+          "オイルダンパ"
+        ],
+        [
+          "LV",
+          "自動高さ調整弁"
+        ]
+      ]
     }
   ]
 }
