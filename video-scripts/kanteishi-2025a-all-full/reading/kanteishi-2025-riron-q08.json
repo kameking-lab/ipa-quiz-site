@@ -1,0 +1,314 @@
+{
+  "question_id": "kanteishi-2025-riron-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mlit.go.jp/totikensangyo/kanteishi/content/001889654.pdf",
+    "answer_url": "https://www.mlit.go.jp/totikensangyo/kanteishi/content/001889655.pdf"
+  },
+  "original": {
+    "prompt": "次のイからホまでの記述のうち、価格の種類が「正常価格」となる可能性があ\nる鑑定評価の例示として、誤っているものをすべて掲げた組合せはどれか。 \nイ 借地権設定者が借地権の併合を目的とする売買に関連する場合 \nロ 個人が自己資金のみで購入することを前提にマンション１戸の経済価値を求める場合 \nハ 市場性を有する不動産について、現実の社会経済情勢の下で合理的と考えられる条件\nを満たす市場概念の下において新たな賃貸借の契約において成立するであろう用益の対\n価を求める場合 \nニ 特定の当事者間における不動産の売買に関連する場合 \nホ 対象不動産の取得に際し必要となる情報が、価格時点以降に初めて市場に公開される\n状況を想定する場合",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イとロ"
+      },
+      {
+        "label_official": "2",
+        "text": "イとホ"
+      },
+      {
+        "label_official": "3",
+        "text": "ロとニ"
+      },
+      {
+        "label_official": "4",
+        "text": "ハとニ"
+      },
+      {
+        "label_official": "5",
+        "text": "ハとホ"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "誤っているものの組合せはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。イからホまでの記述。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のイからホまでの記述のうち、価格の種類が「正常価格」となる可能性がある鑑定評価の例示として、誤っているものをすべて掲げた組合せはどれか。記述イ、借地権設定者が借地権の併合を目的とする売買に関連する場合。記述ロ、個人が自己資金のみで購入することを前提にマンション1戸の経済価値を求める場合。記述ハ、市場性を有する不動産について、現実の社会経済情勢の下で合理的と考えられる条件を満たす市場概念の下において新たな賃貸借の契約において成立するであろう用益の対価を求める場合。記述ニ、特定の当事者間における不動産の売買に関連する場合。記述ホ、対象不動産の取得に際し必要となる情報が、価格時点以降に初めて市場に公開される状況を想定する場合。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、イとロ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、イとホ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ロとニ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ハとニ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、ハとホ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っているものの組合せはどれですか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ハとホです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ハとホ」という内容でした。誤った例示はハ・ホ。イ、基準の限定価格の例示は「借地権者が底地の併合」を目的とする場合であり、逆の借地権設定者による借地権取得を一律に限定価格とする規定ではありません。市場の正常価格条件を満たす取引の可能性は残る。ロ、正常価格は市場参加者の通常の資金調達能力を前提とするが、自己資金で買う個人を排除しない。自己資金のみというだけで正常価格が不可能とはなりません。ハ、新たな賃貸借の用益の対価は基準では正常賃料であり、売買等の経済価値を示す正常価格の例示ではありません。ニ、売買の当事者が特定されていても、特別な動機や市場制約のない通常の市場条件で価額を求める場合があり、正常価格の可能性自体は残る。ホ、運用上の留意事項は、必要な情報が価格時点ですでに市場に公開されている状況を正常価格の前提とする。価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「イとロ」という内容でした。誤った例示はハ・ホ。イ、基準の限定価格の例示は「借地権者が底地の併合」を目的とする場合であり、逆の借地権設定者による借地権取得を一律に限定価格とする規定ではありません。市場の正常価格条件を満たす取引の可能性は残る。ロ、正常価格は市場参加者の通常の資金調達能力を前提とするが、自己資金で買う個人を排除しない。自己資金のみというだけで正常価格が不可能とはなりません。ハ、新たな賃貸借の用益の対価は基準では正常賃料であり、売買等の経済価値を示す正常価格の例示ではありません。ニ、売買の当事者が特定されていても、特別な動機や市場制約のない通常の市場条件で価額を求める場合があり、正常価格の可能性自体は残る。ホ、運用上の留意事項は、必要な情報が価格時点ですでに市場に公開されている状況を正常価格の前提とする。価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「イとホ」という内容でした。誤った例示はハ・ホ。イ、基準の限定価格の例示は「借地権者が底地の併合」を目的とする場合であり、逆の借地権設定者による借地権取得を一律に限定価格とする規定ではありません。市場の正常価格条件を満たす取引の可能性は残る。ロ、正常価格は市場参加者の通常の資金調達能力を前提とするが、自己資金で買う個人を排除しない。自己資金のみというだけで正常価格が不可能とはなりません。ハ、新たな賃貸借の用益の対価は基準では正常賃料であり、売買等の経済価値を示す正常価格の例示ではありません。ニ、売買の当事者が特定されていても、特別な動機や市場制約のない通常の市場条件で価額を求める場合があり、正常価格の可能性自体は残る。ホ、運用上の留意事項は、必要な情報が価格時点ですでに市場に公開されている状況を正常価格の前提とする。価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ロとニ」という内容でした。誤った例示はハ・ホ。イ、基準の限定価格の例示は「借地権者が底地の併合」を目的とする場合であり、逆の借地権設定者による借地権取得を一律に限定価格とする規定ではありません。市場の正常価格条件を満たす取引の可能性は残る。ロ、正常価格は市場参加者の通常の資金調達能力を前提とするが、自己資金で買う個人を排除しない。自己資金のみというだけで正常価格が不可能とはなりません。ハ、新たな賃貸借の用益の対価は基準では正常賃料であり、売買等の経済価値を示す正常価格の例示ではありません。ニ、売買の当事者が特定されていても、特別な動機や市場制約のない通常の市場条件で価額を求める場合があり、正常価格の可能性自体は残る。ホ、運用上の留意事項は、必要な情報が価格時点ですでに市場に公開されている状況を正常価格の前提とする。価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ハとニ」という内容でした。誤った例示はハ・ホ。イ、基準の限定価格の例示は「借地権者が底地の併合」を目的とする場合であり、逆の借地権設定者による借地権取得を一律に限定価格とする規定ではありません。市場の正常価格条件を満たす取引の可能性は残る。ロ、正常価格は市場参加者の通常の資金調達能力を前提とするが、自己資金で買う個人を排除しない。自己資金のみというだけで正常価格が不可能とはなりません。ハ、新たな賃貸借の用益の対価は基準では正常賃料であり、売買等の経済価値を示す正常価格の例示ではありません。ニ、売買の当事者が特定されていても、特別な動機や市場制約のない通常の市場条件で価額を求める場合があり、正常価格の可能性自体は残る。ホ、運用上の留意事項は、必要な情報が価格時点ですでに市場に公開されている状況を正常価格の前提とする。価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "価格時点後に初めて公開される想定はこれに反する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イとロ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イとホ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロとニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ハとニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ハとホ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述イ、"
+    },
+    {
+      "literal": "ロ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ロ、"
+    },
+    {
+      "literal": "ハ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ハ、"
+    },
+    {
+      "literal": "ニ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ニ、"
+    },
+    {
+      "literal": "ホ ",
+      "meaning": "本文内の記述ラベル",
+      "reading": "記述ホ、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "イからホまでの記述",
+      "rows": [
+        [
+          "5番",
+          "誤った例示はハ・ホ"
+        ],
+        [
+          "1番",
+          "誤った例示はハ・ホ"
+        ],
+        [
+          "2番",
+          "誤った例示はハ・ホ"
+        ],
+        [
+          "3番",
+          "誤った例示はハ・ホ"
+        ],
+        [
+          "4番",
+          "誤った例示はハ・ホ"
+        ]
+      ],
+      "active": {
+        "reason-10": 0,
+        "reason-11": 1,
+        "reason-12": 2,
+        "reason-13": 3,
+        "reason-14": 4
+      }
+    }
+  ]
+}
