@@ -1,0 +1,273 @@
+{
+  "question_id": "biru-kan-2026-pm-127",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026shiken_pm.pdf",
+    "answer_url": "https://www.jahmec.or.jp/kokka/shiken_pdf/2026/2026kizyun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "公共下水道に排出する排水が一定の基準値を超えた場合、下水道法第12条に規定する「除害施設」を設置して対応することが定められている水質項目として、誤っているものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "温度"
+      },
+      {
+        "label_official": "2",
+        "text": "水素イオン濃度"
+      },
+      {
+        "label_official": "3",
+        "text": "生物化学的酸素要求量"
+      },
+      {
+        "label_official": "4",
+        "text": "窒素含有量"
+      },
+      {
+        "label_official": "5",
+        "text": "大腸菌数"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "下水道法第12条の除害施設で対応する水質項目として誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問127。除害施設の対象水質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共下水道に排出する排水が一定の基準値を超えた場合、下水道法第12条に規定する除害施設を設置して対応することが定められている水質項目として、誤っているものは次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。温度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水素イオン濃度。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。生物化学的酸素要求量。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。窒素含有量。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大腸菌数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下水道法第12条の除害施設で対応する水質項目として誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。大腸菌数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "下水道法第12条に関する除害施設の水質項目として、大腸菌数を挙げるのは誤りです。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。高温の排水は下水道施設等に影響するため、除害施設の対象となる水質項目です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。極端な酸性、アルカリ性の排水を避けるため、水素イオン濃度を管理します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーオーディーは有機物による負荷を表し、除害施設に関する規制項目に含まれます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。窒素含有量は、放流水質等に応じて除害施設で対応する規制項目に含まれます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "公共用水域への放流基準等と区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "温度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "水素イオン濃度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "生物化学的酸素要求量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "窒素含有量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "大腸菌数",
+      "error_span": "大腸菌数",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「除害施設」",
+      "meaning": "引用の範囲",
+      "reading": "除害施設"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "5番"
+    },
+    {
+      "literal": "・",
+      "meaning": "列挙",
+      "reading": "、"
+    },
+    {
+      "literal": "BOD",
+      "meaning": "英字の読み",
+      "reading": "ビーオーディー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "下水道法第12条に関する除害施設の水質項目として、大腸菌数を挙げるのは誤りです。",
+      "source": "https://laws.e-gov.go.jp/api/1/lawdata/334CO0000000147"
+    }
+  ]
+}
