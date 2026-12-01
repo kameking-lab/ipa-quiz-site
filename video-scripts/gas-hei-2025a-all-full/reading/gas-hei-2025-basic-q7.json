@@ -1,0 +1,288 @@
+{
+  "question_id": "gas-hei-2025-basic-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R7.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "official_pdf_page": 20
+  },
+  "original": {
+    "prompt": "温度27 ℃、圧力0.5 MPaの空気を、容積一定の密閉容器内で加熱したところ、圧力が0.7 MPaとなった。加熱後の空気の温度（℃）として、最も近い値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "38"
+      },
+      {
+        "label_official": "2",
+        "text": "67"
+      },
+      {
+        "label_official": "3",
+        "text": "87"
+      },
+      {
+        "label_official": "4",
+        "text": "107"
+      },
+      {
+        "label_official": "5",
+        "text": "147"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "密閉容器内の空気について、最も近い値はどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic7.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。密閉容器内の空気。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "温度27 度、圧力0.5 メガパスカルの空気を、容積一定の密閉容器内で加熱したところ、圧力が0.7 メガパスカルとなった。加熱後の空気の温度、度、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。38度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic7.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。67度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic7.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。87度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic7.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。107度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic7.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。147度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "密閉容器内の空気について、最も近い値はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。選択肢は「147度」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "容器が膨らまないとき、気体の圧力は絶対温度に比例します。絶対温度は、摂氏の温度におよそ273を足した値です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。条件は、最初が27度で0.5メガパスカル。加熱後は0.7メガパスカルです。容積は一定です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic7.s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「147度」でした。最初の温度は約300ケルビンです。0.7を0.5で割ると、圧力は1.4倍です。温度も1.4倍の420ケルビン。そこから273を引くと、約147度です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic7.s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "容器の容積が同じなら、絶対温度と圧力は同じ倍率で変化します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "38",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "87",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "107",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "147",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic7.s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MPa",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "℃",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic7.s11",
+        "basic7.s12"
+      ],
+      "kind": "calc",
+      "title": "密閉容器内の空気",
+      "rows": [
+        [
+          "加熱前の絶対温度",
+          "27 + 273 = 300 K"
+        ],
+        [
+          "圧力の倍率",
+          "0.7 ÷ 0.5 = 1.4"
+        ],
+        [
+          "加熱後の温度",
+          "300 × 1.4 − 273 = 147 ℃"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "加熱前",
+          "27 ℃、0.5 MPa"
+        ],
+        [
+          "加熱後の圧力",
+          "0.7 MPa"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

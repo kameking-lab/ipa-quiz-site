@@ -1,0 +1,322 @@
+{
+  "question_id": "gas-hei-2025-basic-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jia-page.or.jp/files/user/doc/exam/q_hei_R7.pdf",
+    "answer_url": "https://www.jia-page.or.jp/files/user/doc/exam/a_hei_R7.pdf",
+    "question_data_path": "data/questions/gas/hei/ready.json",
+    "official_pdf_page": 22
+  },
+  "original": {
+    "prompt": "次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "仕事率とは、単位時間内にどれだけのエネルギーが使われているかを表す物理量であり、単位はW（ワット）である。"
+      },
+      {
+        "label_official": "2",
+        "text": "温度一定の条件下では、理想気体の体積は圧力に比例する。"
+      },
+      {
+        "label_official": "3",
+        "text": "圧力一定の条件下では、理想気体の体積は絶対温度に比例する。"
+      },
+      {
+        "label_official": "4",
+        "text": "対流伝熱の熱伝達係数（W/(m²・℃)）は、流体の物性のみでは決まらない。"
+      },
+      {
+        "label_official": "5",
+        "text": "ふく射伝熱では、真空中でも熱を伝えることができる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "気体と伝熱の法則について、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "basic10.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。気体と伝熱の法則。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic10.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic10.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。仕事率とは、単位時間内にどれだけのエネルギーが使われているかを表す物理量であり、単位はワット、ワット、である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic10.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。温度一定の条件下では、理想気体の体積は圧力に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic10.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。圧力一定の条件下では、理想気体の体積は絶対温度に比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic10.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。対流伝熱の熱伝達係数、ワット毎平方メートル毎度、は、流体の物性のみでは決まらない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic10.s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ふく射伝熱では、真空中でも熱を伝えることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic10.s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "気体と伝熱の法則について、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "basic10.s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。選択肢は「温度一定の条件下では、理想気体の体積は圧力に比例する」です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic10.s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "気体の体積は、温度と圧力で変わります。片方を一定にすると、もう片方の影響を取り出せます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "basic10.s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の選択肢は「温度一定の条件下では、理想気体の体積は圧力に比例する」でした。等温では体積は圧力に反比例するであり、圧力に比例しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "basic10.s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の選択肢は「単位はワット、ワット、である」でした。単位時間当たりの仕事は仕事率で単位はワット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "basic10.s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の選択肢は「圧力一定の条件下では、理想気体の体積は絶対温度に比例する」でした。定圧ならシャルルの法則でブイは、次の量に比例する。絶対温度。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "basic10.s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「対流伝熱の熱伝達係数、ワット毎平方メートル毎度、は、流体の物性のみでは決まらない」でした。熱伝達係数は流れ方や形状などにも左右される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "basic10.s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の選択肢は「ふく射伝熱では、真空中でも熱を伝えることができる」でした。ふく射は媒質なしでも伝わる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "basic10.s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体積は圧力に反比例するので、比例とした2番、が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "単位はW（ワット）である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic10.s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "温度一定の条件下では、理想気体の体積は圧力に比例する",
+      "error_span": "温度一定の条件下では、理想気体の体積は圧力に比例する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "basic10.s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "圧力一定の条件下では、理想気体の体積は絶対温度に比例する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic10.s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "対流伝熱の熱伝達係数（W/(m²・℃)）は、流体の物性のみでは決まらない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic10.s14"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ふく射伝熱では、真空中でも熱を伝えることができる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "basic10.s15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ワット"
+    },
+    {
+      "literal": "W/(m²・℃)",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ワット毎平方メートル毎度"
+    },
+    {
+      "literal": "∝",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "は、次の量に比例する。"
+    },
+    {
+      "literal": "V",
+      "meaning": "出典中の略号・単位・演算",
+      "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "basic10.s11",
+        "basic10.s16"
+      ],
+      "kind": "compare",
+      "title": "気体と伝熱の法則",
+      "rows": [],
+      "error_span": "温度一定の条件下では、理想気体の体積は圧力に比例する",
+      "caption": "ボイルの法則より温度一定の理想気体ではpV一定。体積は圧力に反比例するので、比例とした(2)が誤り"
+    }
+  ]
+}
