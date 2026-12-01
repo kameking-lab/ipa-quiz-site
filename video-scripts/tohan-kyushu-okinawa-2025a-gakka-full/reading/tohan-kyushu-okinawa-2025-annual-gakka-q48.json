@@ -155,7 +155,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。イの遺族年金と、エの障害児養育年金の説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。治療にかかった自己負担分を実費補償するのは医療費であり、医療手当はその他の負担を補う定額給付である。イ、遺族年金は定額給付で、給付期間は最長10年間である。ウ、一般用医薬品などの救済給付では、販売した薬局開設者や販売業者が作成した販売証明書等も必要である。",
+      "say": "アは医療手当を実際にかかった費用に応じた給付としていますが、治療費の自己負担分を補うのは医療費で、医療手当は定額です。イの遺族年金は生計を支えていた人が亡くなったときに最長10年支給されます。ウの販売証明書は、市販薬の場合に必要になる書類です。エの障害児養育年金は一定の障害がある18歳未満の人を育てる人が受けます。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。治療にかかった自己負担分を実費補償するのは医療費であり、医療手当はその他の負担を補う定額給付である。",
+      "say": "イは正しいです。アの実費の補償は医療費で、医療手当は定額です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。治療にかかった自己負担分を実費補償するのは医療費であり、医療手当はその他の負担を補う定額給付である。",
+      "say": "アは医療費と医療手当を取り違えています。ウの市販薬でも販売証明書が必要になる場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -191,7 +191,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。一般用医薬品などの救済給付では、販売した薬局開設者や販売業者が作成した販売証明書等も必要である。",
+      "say": "エは正しいです。ウは販売証明書を不要としていますが、市販薬で必要になる書類です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -199,7 +199,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。障害児養育年金は一定の障害のある18歳未満の人を養育する人に給付される。",
+      "say": "給付の名前によって、目的や受け取る人、請求の書類が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -219,7 +219,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -256,6 +256,32 @@
     {
       "claim": "ウは該当しません。一般用医薬品などの救済給付では、販売した薬局開設者や販売業者が作成した販売証明書等も必要である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "副作用被害救済の給付",
+      "rows": [
+        [
+          "医療費",
+          "治療費の自己負担分を補う"
+        ],
+        [
+          "医療手当",
+          "治療に伴う費用を支える定額給付"
+        ],
+        [
+          "遺族年金",
+          "最長10年"
+        ],
+        [
+          "障害児養育年金",
+          "18歳未満の対象者を養育する人へ"
+        ]
+      ],
+      "caption": "副作用被害救済の給付"
     }
   ]
 }

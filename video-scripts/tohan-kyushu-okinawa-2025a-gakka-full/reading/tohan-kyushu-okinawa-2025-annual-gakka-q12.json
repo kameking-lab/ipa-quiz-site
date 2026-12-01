@@ -182,7 +182,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは誤り、ウは正しい、エは正しいです。",
+      "say": "正解は2番。イは、妊娠前後に過量摂取に注意するビタミンの種類が違います。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。妊娠の有無などを確認する場合は、本人が周囲に知られたくない可能性を踏まえプライバシーに配慮する。イ、妊娠前後にビタミンエーを過量に摂取すると先天異常のリスクが高まる。ウ、処方された薬との併用について必要に応じて、処方医や調剤を行った薬剤師への相談を勧める。",
+      "say": "アの妊娠について確認するときは、周りに聞こえないようにするなど配慮します。イで問われる過量摂取の注意は、ビタミンシーではなくビタミンエーです。ウの処方薬との併用は、処方した医師や歯科医師、調剤した薬剤師に相談します。エの便秘薬にも妊娠中に注意が必要な製品があります。",
       "transform_codes": [
         "label",
         "format"
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤です。妊娠前後にビタミンエーを過量に摂取すると先天異常のリスクが高まる。",
+      "say": "イの成分が違います。この注意はビタミンエーに関するものです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -215,7 +215,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは正、エは正です。処方された薬との併用について必要に応じて、処方医や調剤を行った薬剤師への相談を勧める。",
+      "say": "ウは処方薬を使う人への相談案内で、エは妊娠中の便秘薬への注意です。どちらも必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -223,7 +223,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、エは正です。妊娠の有無などを確認する場合は、本人が周囲に知られたくない可能性を踏まえプライバシーに配慮する。",
+      "say": "アのプライバシーへの配慮とエの便秘薬の確認は必要です。イでは成分が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -231,7 +231,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは誤、ウは正です。妊娠の有無などを確認する場合は、本人が周囲に知られたくない可能性を踏まえプライバシーに配慮する。",
+      "say": "アは人に聞かれたくない情報への配慮です。イの成分が違い、ウの相談案内は正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -239,7 +239,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。便秘薬には配合成分や用量によって流産・早産を誘発し得るものがある。",
+      "say": "相談なしでレジに来たときも、必要な確認とプライバシーへの配慮を両立します。",
       "transform_codes": [
         "format"
       ],
@@ -251,7 +251,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -267,7 +267,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -275,7 +275,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -283,7 +283,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-19"
     }
@@ -330,6 +330,28 @@
     {
       "claim": "アは正、イは誤、ウは正です。妊娠の有無などを確認する場合は、本人が周囲に知られたくない可能性を踏まえプライバシーに配慮する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "購入前に確認すること",
+      "rows": [
+        [
+          "妊娠の可能性",
+          "人に聞かれないように配慮"
+        ],
+        [
+          "妊娠前後",
+          "ビタミンAの過量摂取に注意"
+        ],
+        [
+          "処方薬を使用中",
+          "処方医・歯科医・調剤した薬剤師に相談"
+        ]
+      ],
+      "caption": "購入前に確認すること"
     }
   ]
 }

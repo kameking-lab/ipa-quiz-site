@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは誤り、エは誤りです。",
+      "say": "正解は4番。イの、販売時に使い方や保管の注意を分かりやすく説明する、という記述が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。採取時に身体への侵襲を伴う穿刺血は、一般用検査薬の検体として認められていない。イ、販売時には専門家が検査方法や保管上の注意を生活者に分かりやすく説明する。ウ、妊娠検査薬は尿中エイチシージーを検出するもので、結果だけでは妊娠の診断はできない。",
+      "say": "アの一般用検査薬は、尿など体を傷つけずに採れるものを使います。指などを刺して採る血液は、この区分には含みません。イのように、販売時には専門家が使い方などを説明します。ウの妊娠検査薬は尿中のホルモンを調べますが、結果だけでは妊娠を確定できません。エの通常の尿は弱酸性です。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、ウは誤、エは誤です。採取時に身体への侵襲を伴う穿刺血は、一般用検査薬の検体として認められていない。",
+      "say": "アの穿刺血はこの区分の検体ではありません。ウの妊娠の断定と、エの尿の性質も誤りです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、エは誤です。採取時に身体への侵襲を伴う穿刺血は、一般用検査薬の検体として認められていない。",
+      "say": "アの穿刺血は一般用検査薬の検体に入りません。エの通常の尿は弱酸性です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正です。採取時に身体への侵襲を伴う穿刺血は、一般用検査薬の検体として認められていない。",
+      "say": "イの販売時の説明は正しいです。アの穿刺血は一般用検査薬の検体ではありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは誤、エは誤です。販売時には専門家が検査方法や保管上の注意を生活者に分かりやすく説明する。",
+      "say": "イは専門家が使い方などを説明するもので正しいです。ウの妊娠の断定とエの通常の尿の性質は誤りです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。尿は通常弱酸性で、中性や弱アルカリ性に傾くと尿糖・尿タンパク検査に影響する場合がある。",
+      "say": "検査薬は、対象、検体、結果から分かる範囲を確認して使います。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -252,7 +252,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -315,6 +315,32 @@
     {
       "claim": "イは正、ウは誤、エは誤です。販売時には専門家が検査方法や保管上の注意を生活者に分かりやすく説明する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "一般用検査薬を使う前の確認",
+      "rows": [
+        [
+          "検体",
+          "尿など、体を傷つけずに採れるもの"
+        ],
+        [
+          "販売時",
+          "使い方や保管について説明"
+        ],
+        [
+          "妊娠検査薬",
+          "結果だけで妊娠を確定できない"
+        ],
+        [
+          "通常の尿",
+          "弱酸性"
+        ]
+      ],
+      "caption": "一般用検査薬を使う前の確認"
     }
   ]
 }

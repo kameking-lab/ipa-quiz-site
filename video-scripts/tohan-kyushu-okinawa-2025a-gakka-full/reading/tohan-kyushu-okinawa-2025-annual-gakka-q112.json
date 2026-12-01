@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、イです。",
+      "say": "正解は1番。アの店舗管理者の意見と措置記録、イの6年ごとの更新が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。販売業者は店舗管理者の意見を尊重し、必要な措置をとって記録を保存する。イ、販売業の許可は6年ごとに更新しなければ失効する。ウ、要指導医薬品を販売する店舗の管理者は薬剤師が務める。",
+      "say": "アの店舗販売業者は店舗管理者の意見を尊重し、講じた措置か、講じなかった理由を記録します。イの店舗販売業の許可は、6年ごとに更新しないと効力を失います。ウの要指導医薬品を売る店舗の管理者は薬剤師です。エの店舗販売業では、薬剤師が勤務していても医薬品を開封して小分け販売できません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウは該当しません。要指導医薬品を販売する店舗の管理者は薬剤師が務める。",
+      "say": "アは正しいです。ウの要指導医薬品を売る店舗の管理者は薬剤師です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エは該当しません。店舗販売業では、薬剤師の勤務にかかわらず、あらかじめ小分けした医薬品を販売できない。",
+      "say": "イは正しいです。エは薬剤師がいても開封した医薬品を小分けで販売できません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。要指導医薬品を販売する店舗の管理者は薬剤師が務める。",
+      "say": "ウは店舗管理者の資格が違います。エの小分け販売も認められていません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。店舗販売業では、薬剤師の勤務にかかわらず、あらかじめ小分けした医薬品を販売できない。",
+      "say": "許可の更新、店舗を管理する人の資格、販売時の禁止事項を整理します。",
       "transform_codes": [
         "format"
       ],
@@ -220,7 +220,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -257,6 +257,32 @@
     {
       "claim": "ウは該当しません。要指導医薬品を販売する店舗の管理者は薬剤師が務める。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "店舗販売業の主な決まり",
+      "rows": [
+        [
+          "意見への対応",
+          "措置の内容等を記録して保存"
+        ],
+        [
+          "許可の更新",
+          "6年ごと"
+        ],
+        [
+          "要指導医薬品の店舗管理者",
+          "薬剤師"
+        ],
+        [
+          "医薬品の開封・小分け販売",
+          "店舗販売業では不可"
+        ]
+      ],
+      "caption": "店舗販売業の主な決まり"
     }
   ]
 }

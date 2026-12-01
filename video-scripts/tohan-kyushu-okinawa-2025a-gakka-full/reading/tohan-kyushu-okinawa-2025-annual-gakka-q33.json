@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは、最小有効濃度、イは、得られなく、ウは、現れやすくです。",
+      "say": "正解は2番。アは最小有効濃度で、薬の量を増やしても効き目には限界があり、害は出やすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。血中濃度が最小有効濃度を超えると薬効が現れる。イ、大量に服用しても効果はそれに比例して増強せず、期待される効果が得られないことがある。",
+      "say": "アの最小有効濃度は、薬が効き始める血液中の濃さです。イは薬を多く使ってもそれに見合う効き目が得られない、ウは有害な作用が出やすくなる、という関係を表しています。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イには、得られなく、が入ります、ウには、現れやすく、が入ります。大量に服用しても効果はそれに比例して増強せず、期待される効果が得られないことがある。",
+      "say": "アの最小有効濃度は合っています。イとウの、効果が強くなりやすく害が減る、という方向が違います。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アには、最小有効濃度、が入ります、イには、得られなく、が入ります。血中濃度が最小有効濃度を超えると薬効が現れる。",
+      "say": "アの最高血中濃度は、吸収後に達する濃度のピークです。効き始めの境目とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アには、最小有効濃度、が入ります、イには、得られなく、が入ります、ウには、現れやすく、が入ります。血中濃度が最小有効濃度を超えると薬効が現れる。",
+      "say": "アは濃度のピークです。ウも、用量を超えると害が出にくくなるという説明が逆です。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アには、最小有効濃度、が入ります。血中濃度が最小有効濃度を超えると薬効が現れる。",
+      "say": "イとウは合っています。アは効き始めの境目なので、最小有効濃度です。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ウ。過量の成分は血中濃度を過度に上げ、好ましくない反応を起こしやすくする。",
+      "say": "血液中の濃さと効き目は単純な比例関係ではありません。決められた用量を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：最小有効濃度　イ：得られやすく　ウ：現れにくく",
-      "error_span": "ア：最小有効濃度　イ：得られやすく　ウ：現れにくく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：最高血中濃度　イ：得られやすく　ウ：現れやすく",
-      "error_span": "ア：最高血中濃度　イ：得られやすく　ウ：現れやすく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：最高血中濃度　イ：得られやすく　ウ：現れにくく",
-      "error_span": "ア：最高血中濃度　イ：得られやすく　ウ：現れにくく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：最高血中濃度　イ：得られなく　ウ：現れやすく",
-      "error_span": "ア：最高血中濃度　イ：得られなく　ウ：現れやすく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -290,6 +290,28 @@
     {
       "claim": "アには「最小有効濃度」が入ります。血中濃度が最小有効濃度を超えると薬効が現れる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "薬の血中濃度と作用",
+      "rows": [
+        [
+          "効き始める境目",
+          "最小有効濃度"
+        ],
+        [
+          "効き目",
+          "量を増やしても限界がある"
+        ],
+        [
+          "用量を超えた使用",
+          "有害な反応の危険が増す"
+        ]
+      ],
+      "caption": "薬の血中濃度と作用"
     }
   ]
 }

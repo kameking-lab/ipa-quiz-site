@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は1番。承認後の調査や報告、販売者の協力について、4つとも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。イ、製造販売業者は、医薬品の使用によると疑われる感染症の発生を知った場合、厚生労働大臣への報告義務を負う。ウ、医療用成分を初めて一般用に転用した医薬品では、おおむね3年間の安全性調査と結果報告が求められる。",
+      "say": "アは製品が承認された後も安全性を確かめる仕組みです。一般用にもあります。イは、薬が原因と疑われる感染症を知った企業が厚生労働大臣に報告する義務です。ウの医療用から一般用に初めて転用した成分は、承認後おおむね3年の安全性調査と報告が求められます。エの登録販売者は、メーカーによる情報収集に協力します。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウは正です。医療用成分を初めて一般用に転用した医薬品では、おおむね3年間の安全性調査と結果報告が求められる。",
+      "say": "ウは正しいです。医療用の成分を初めて市販に転用した場合に、安全性の調査が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正、エは正です。製造販売業者は、医薬品の使用によると疑われる感染症の発生を知った場合、厚生労働大臣への報告義務を負う。",
+      "say": "イの感染症の報告、ウの転用後の調査、エの情報収集への協力は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、エは正です。一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。",
+      "say": "アの市販薬の調査も必要です。エの登録販売者は情報収集に協力します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正です。一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。",
+      "say": "アは市販薬の承認後の調査、イは感染症の疑いを知った場合の報告です。どちらも正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。登録販売者には、製造販売業者による副作用等の情報収集への協力が求められる。",
+      "say": "薬の承認を受けた後も、実際に使われて分かる問題を集めて安全を確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,15 +250,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、イは正です。一般用医薬品でも承認後に使用成績や安全性を調査する仕組みがある。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の承認後の安全確認",
+      "rows": [
+        [
+          "製造販売業者",
+          "安全性を調査し、必要な報告をする"
+        ],
+        [
+          "医療用からの初めての転用",
+          "おおむね3年の安全性調査"
+        ],
+        [
+          "登録販売者",
+          "製造販売業者の情報収集に協力"
+        ]
+      ],
+      "caption": "医薬品の承認後の安全確認"
     }
   ]
 }

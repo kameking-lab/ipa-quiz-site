@@ -155,7 +155,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウ、エです。",
+      "say": "正解は4番。ウの経口液剤と、エの貼付剤の説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。イ、油性基剤を用いる軟膏は一般に刺激が弱く、油性基剤に水分を加えて乳化したものはクリームである。ウ、経口液剤は成分が液体中にあるため、錠剤より服用後の血中濃度が上がりやすい。",
+      "say": "アの顆粒剤は飲み込みやすい場合がありますが、噛むと粒の加工が壊れ、溶け方が変わる場合があります。イは水分を加えた剤形を軟膏としています。油と水を混ぜてなじませたものはクリーム剤です。ウの経口液剤では成分が液体に含まれ、錠剤より早く吸収されやすくなります。エのパップ剤は皮膚に貼る剤形です。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。",
+      "say": "アは顆粒剤を噛んでよいという点、イは軟膏をクリーム剤と取り違えた点が誤りです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。顆粒剤は飲み込みやすい場合があるが、加工された粒を噛むと設計された溶け方などが変わり得る。",
+      "say": "ウの経口液剤は正しいです。アの加工した粒は、噛むと溶け方が変わるものがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -191,7 +191,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは該当しません。油性基剤を用いる軟膏は一般に刺激が弱く、油性基剤に水分を加えて乳化したものはクリームである。",
+      "say": "エのパップ剤は貼付剤です。イは水分を加えてなじませるクリーム剤の説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -199,7 +199,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。パップ剤は皮膚に貼り付けて使う貼付剤の一種である。",
+      "say": "薬の形には飲みやすさだけでなく、成分を出す速さや塗り心地にも違いがあります。",
       "transform_codes": [
         "format"
       ],
@@ -211,15 +211,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -256,6 +256,28 @@
     {
       "claim": "イは該当しません。油性基剤を用いる軟膏は一般に刺激が弱く、油性基剤に水分を加えて乳化したものはクリームである。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "剤形と使い方",
+      "rows": [
+        [
+          "顆粒剤",
+          "説明書を確認して服用"
+        ],
+        [
+          "経口液剤",
+          "錠剤に比べて吸収が速い傾向"
+        ],
+        [
+          "パップ剤",
+          "皮膚に貼る"
+        ]
+      ],
+      "caption": "剤形と使い方"
     }
   ]
 }

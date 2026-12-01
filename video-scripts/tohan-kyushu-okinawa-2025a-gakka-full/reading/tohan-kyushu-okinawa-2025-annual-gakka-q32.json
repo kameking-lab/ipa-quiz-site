@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは誤り、イは誤り、ウは誤り、エは誤りです。",
+      "say": "正解は5番。錠剤の溶け方、成分の吸収、代謝についての4つの説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。多くの内服錠では胃内で錠剤が崩壊して有効成分が溶出し、腸溶錠などは腸に達してから溶出する。イ、一般に有効成分は濃度の高い方から低い方へ受動的に移動し、消化管から吸収される。ウ、血漿タンパク質と結合した成分は、肝細胞内の代謝酵素の作用を受けにくい。",
+      "say": "アの一般的な錠剤は、主に胃で有効成分が溶け出します。イの吸収は、多くの場合、消化管の中から血液へ、濃度の高い方から低い方へ進みます。ウの血液中のタンパク質に結びついた成分は、すぐに代謝されにくくなります。エで体の外に出やすくなる例は、水に溶けやすい物質への変化です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、エは誤です。多くの内服錠では胃内で錠剤が崩壊して有効成分が溶出し、腸溶錠などは腸に達してから溶出する。",
+      "say": "アの溶出は多くが胃です。イの吸収は一般に濃い側から薄い側へ進み、エは水に溶けやすい物質への変化が例です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは誤、エは誤です。多くの内服錠では胃内で錠剤が崩壊して有効成分が溶出し、腸溶錠などは腸に達してから溶出する。",
+      "say": "アの溶出の場所が違います。ウのタンパク質に結合した成分は代謝されにくく、エの排出されやすい物質の性質は水溶性です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、ウは誤です。多くの内服錠では胃内で錠剤が崩壊して有効成分が溶出し、腸溶錠などは腸に達してから溶出する。",
+      "say": "アは胃で溶け出す場合が多い点を見落としています。ウはタンパク質に結合したときの説明が逆です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イは誤、ウは誤です。一般に有効成分は濃度の高い方から低い方へ受動的に移動し、消化管から吸収される。",
+      "say": "イは受け身の吸収が多い点を見落とし、ウは結合した薬が代謝されやすいとする点が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エ。代謝によって排泄しやすくなる場合、有効成分は水溶性の高い物質に変わる。",
+      "say": "薬は溶け出し、吸収され、体内で形を変えながら排出されます。各段階を分けて覚えます。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -258,8 +258,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     },
     {
@@ -303,6 +303,28 @@
     {
       "claim": "イは誤、ウは誤です。一般に有効成分は濃度の高い方から低い方へ受動的に移動し、消化管から吸収される。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬が体内を通る過程",
+      "rows": [
+        [
+          "溶出",
+          "一般的な錠剤は胃で成分が溶け出す"
+        ],
+        [
+          "吸収",
+          "多くは濃度の高い側から低い側へ"
+        ],
+        [
+          "代謝",
+          "水に溶けやすくなり排出が進むこともある"
+        ]
+      ],
+      "caption": "薬が体内を通る過程"
     }
   ]
 }

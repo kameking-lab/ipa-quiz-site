@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は3番。アの薬局の定義と、ウの登録販売者が対応できる範囲が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。薬局では薬剤師が調剤、情報提供や薬学的知見に基づく指導を行う。イ、調剤を実施する薬局を医療提供施設として位置づける根拠は医療法である。ウ、登録販売者は薬局でも第二類・第三類医薬品の販売、情報提供や相談対応を行える。",
+      "say": "アの薬局では、薬剤師が調剤し、薬を適切に使うための説明や指導をします。イの医療提供施設としての位置づけは医療法です。ウの登録販売者は、第二類と第三類について販売や相談を担当できます。エの傷病区分ごとに認定される制度は、専門医療機関連携薬局です。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤です。調剤を実施する薬局を医療提供施設として位置づける根拠は医療法である。",
+      "say": "イの医療提供施設としての根拠は医療法です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは誤、ウは正、エは誤です。調剤を実施する薬局を医療提供施設として位置づける根拠は医療法である。",
+      "say": "イは法律が違い、エの傷病区分ごとの認定は専門医療機関連携薬局です。ウの登録販売者の担当範囲は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、ウは正です。薬局では薬剤師が調剤、情報提供や薬学的知見に基づく指導を行う。",
+      "say": "アの薬局の定義と、ウの登録販売者の担当範囲は正しいです。イで根拠とする法律が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、エは誤です。薬局では薬剤師が調剤、情報提供や薬学的知見に基づく指導を行う。",
+      "say": "アの薬剤師が調剤や情報提供をする場所という説明は正しいです。エは薬局の認定の種類が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。傷病の区分ごとに知事が認定する薬局を専門医療機関連携薬局という。",
+      "say": "薬局の定義と、ほかの医療機関との連携を認定する制度を分けて確認します。",
       "transform_codes": [
         "format"
       ],
@@ -235,15 +235,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -259,7 +259,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -304,6 +304,32 @@
     {
       "claim": "アは正、エは誤です。薬局では薬剤師が調剤、情報提供や薬学的知見に基づく指導を行う。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬局に関わる制度",
+      "rows": [
+        [
+          "薬局の業務",
+          "薬剤師が調剤・薬の情報提供や指導"
+        ],
+        [
+          "医療提供施設",
+          "医療法で位置づける"
+        ],
+        [
+          "登録販売者",
+          "第2類・第3類の販売や相談"
+        ],
+        [
+          "傷病の区分ごとの認定",
+          "専門医療機関連携薬局"
+        ]
+      ],
+      "caption": "薬局に関わる制度"
     }
   ]
 }

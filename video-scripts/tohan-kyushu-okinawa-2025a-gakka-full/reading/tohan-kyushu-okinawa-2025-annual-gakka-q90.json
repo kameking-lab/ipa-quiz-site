@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは誤り、ウは誤り、エは誤りです。",
+      "say": "正解は2番。アのバシトラシンと細菌の細胞壁に関する説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。バシトラシンは細菌の細胞壁の合成を阻害する。イ、テルビナフィンは真菌の細胞膜を構成する成分の合成を阻害する。ウ、フラジオマイシンは細菌のタンパク質合成を妨げる抗菌成分である。",
+      "say": "アのバシトラシンは、細菌の細胞を包む壁が作られるのを妨げます。イのテルビナフィンは、水虫の原因となる真菌の細胞膜に関わる働きで増殖を抑えます。ウのフラジオマイシンが対象にするのは細菌です。エのシクロピロクスオラミンは真菌を対象とします。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは誤です。テルビナフィンは真菌の細胞膜を構成する成分の合成を阻害する。",
+      "say": "イのテルビナフィンは患部を酸性にする成分ではありません。ウのフラジオマイシンは細菌に働きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは正、イは誤、ウは誤です。バシトラシンは細菌の細胞壁の合成を阻害する。",
+      "say": "アのバシトラシンと細胞壁の説明は正しいです。イとウは、薬が働く仕組みや対象が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、エは誤です。バシトラシンは細菌の細胞壁の合成を阻害する。",
+      "say": "アの細菌の細胞壁の説明は正しいです。エのシクロピロクスオラミンは真菌に使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは誤、エは誤です。バシトラシンは細菌の細胞壁の合成を阻害する。",
+      "say": "アのバシトラシンは細菌に、ウのフラジオマイシンも細菌に働きます。エは真菌に働く成分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。シクロピロクスオラミンは皮膚糸状菌などに作用する抗真菌成分である。",
+      "say": "細菌と、水虫の原因になる真菌は違います。皮膚用薬でも、有効成分がどちらに働くかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -235,7 +235,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -259,7 +259,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -309,6 +309,32 @@
     {
       "claim": "アは正、ウは誤、エは誤です。バシトラシンは細菌の細胞壁の合成を阻害する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "皮膚用薬の成分と対象",
+      "rows": [
+        [
+          "バシトラシン",
+          "細菌"
+        ],
+        [
+          "テルビナフィン",
+          "真菌"
+        ],
+        [
+          "フラジオマイシン",
+          "細菌"
+        ],
+        [
+          "シクロピロクスオラミン",
+          "真菌"
+        ]
+      ],
+      "caption": "皮膚用薬の成分と対象"
     }
   ]
 }

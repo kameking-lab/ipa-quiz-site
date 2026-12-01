@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは誤り、ウは正しい、エは正しいです。",
+      "say": "正解は4番。ウの使用期限の前提と、エの期限に余裕を持たせる販売が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。適切に保管しないと効き目が落ちたり、有害な変化を起こしたりすることがある。イ、高温・多湿・光などの影響で品質が低下し、人体に有害な物質が生じる場合がある。ウ、使用期限は未開封で決められた条件で保存した場合に品質が保たれる期限である。",
+      "say": "アは、保管が悪くても効き目が落ちるだけとしています。品質が変わり体に害を及ぼす場合もあります。イは光による劣化を否定していますが、光で品質が落ちる薬もあります。ウの使用期限は、封を開けずに指定された条件で保管した場合の話です。エは、買った後に家庭でしばらく保管されることを考えた説明です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、ウは正です。適切に保管しないと効き目が落ちたり、有害な変化を起こしたりすることがある。",
+      "say": "アは品質が悪くなった場合の害を見落とし、イは光の影響を見落としています。ウの使用期限の説明は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、エは正です。適切に保管しないと効き目が落ちたり、有害な変化を起こしたりすることがある。",
+      "say": "アの保管不良による影響は効き目だけに限られません。エの販売時の余裕も必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは誤、エは正です。高温・多湿・光などの影響で品質が低下し、人体に有害な物質が生じる場合がある。",
+      "say": "イは光の影響を見落としています。エのように家庭での保管期間を考えることは大切です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ウは正です。使用期限は未開封で決められた条件で保存した場合に品質が保たれる期限である。",
+      "say": "ウは、未開封で保管条件を守った場合の使用期限を説明しています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。常備薬は購入してから使うまでの期間が長いことがあるため、期限に余裕をもって販売する。",
+      "say": "使用期限を確かめるときは、開封の有無と保管条件も合わせて見ます。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,28 @@
     {
       "claim": "ウは正です。使用期限は未開封で決められた条件で保存した場合に品質が保たれる期限である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "品質を保つために",
+      "rows": [
+        [
+          "劣化につながる条件",
+          "高温・湿気・光など"
+        ],
+        [
+          "使用期限の前提",
+          "未開封で適切な保管"
+        ],
+        [
+          "販売時",
+          "使用期限に余裕があるか確認"
+        ]
+      ],
+      "caption": "品質を保つために"
     }
   ]
 }

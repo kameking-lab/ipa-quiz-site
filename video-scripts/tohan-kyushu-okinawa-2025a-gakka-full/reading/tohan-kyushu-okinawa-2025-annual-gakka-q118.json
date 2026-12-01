@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。購入者の連絡先です。",
+      "say": "正解は5番。購入者の連絡先は、必ず記録して2年保存する項目には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "購入者の連絡先の記録と保存は努力義務であり、必ず記載する事項には含まれない。1番販売した医薬品の数量は記録して保存する事項に含まれる。2番販売した日時は記録して2年間保存する。3番情報を提供した薬剤師の氏名は記録して保存する事項である。",
+      "say": "設問の時点の制度で、購入者の連絡先は書面に記載し保存するよう努める項目です。一方、販売した数量、日時、販売や情報提供をした薬剤師の氏名は記録し、2年間保存する義務があります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -146,10 +146,50 @@
       "choice_label": "5"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "販売した薬の数量は、記録して保存する項目です。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "販売した日時も記録し、2年間保存します。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "説明を担当した薬剤師の氏名は、保存する項目に含まれます。"
+    },
+    {
+      "id": "rev22-reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "say": "販売した薬剤師の氏名も、情報提供をした人の氏名とあわせて記録します。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "4番販売した薬剤師の氏名も記録として保存する。",
+      "say": "販売の記録には、必ず書く情報と、書くよう努める情報があります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -163,33 +203,33 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "数量",
-      "error_span": "数量",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "販売した日時",
-      "error_span": "販売した日時",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "情報提供を行った薬剤師の氏名",
-      "error_span": "情報提供を行った薬剤師の氏名",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "販売した薬剤師の氏名",
-      "error_span": "販売した薬剤師の氏名",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-10"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-4"
     },
     {
       "choice_label": "5",
@@ -226,6 +266,24 @@
     {
       "claim": "購入者の連絡先の記録と保存は努力義務であり、必ず記載する事項には含まれない。 （1）販売した医薬品の数量は記録して保存する事項に含まれる。 （2）販売した日時は記録して2年間保存する。 （3）情報を提供した薬剤師の氏名は記録して保存する事項である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "販売記録の保存",
+      "rows": [
+        [
+          "2年間の保存義務",
+          "数量・販売日時、販売・情報提供をした薬剤師の氏名など"
+        ],
+        [
+          "努力義務",
+          "購入者の連絡先"
+        ]
+      ],
+      "caption": "販売記録の保存"
     }
   ]
 }

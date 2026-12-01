@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は3番。アのサリチルアミドの注意と、ウのピリン系のアレルギーに関する注意が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。サリチルアミドはライ症候群の可能性があるため、水痘やインフルエンザにかかった15歳未満の小児では避ける。イ、胎児や分娩への影響を考慮し、アスピリンの使用を避けるのは出産予定日12週以内である。ウ、イソプロピルアンチピリンは一般用医薬品のピリン系解熱鎮痛成分で、ピリン系成分にアレルギーを起こした人は使用しない。",
+      "say": "アは水ぼうそうやインフルエンザにかかっている15歳未満の子どもについての注意です。イのアスピリンは、出産予定日まで12週以内は使いません。ウは、ピリン系の成分でアレルギーが出たことがある人はイソプロピルアンチピリンを使わないという内容です。エのジリュウはミミズに由来する生薬です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤です。胎児や分娩への影響を考慮し、アスピリンの使用を避けるのは出産予定日12週以内である。",
+      "say": "イの出産予定日から数える期間は、16週ではなく12週です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは誤、ウは正、エは誤です。胎児や分娩への影響を考慮し、アスピリンの使用を避けるのは出産予定日12週以内である。",
+      "say": "イは期間が違います。ウのアレルギー歴に関する注意は正しく、エのジリュウはミミズ由来です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、ウは正です。サリチルアミドはライ症候群の可能性があるため、水痘やインフルエンザにかかった15歳未満の小児では避ける。",
+      "say": "アの水ぼうそうやインフルエンザに関する注意は正しく、イは12週です。ウの注意も正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、エは誤です。サリチルアミドはライ症候群の可能性があるため、水痘やインフルエンザにかかった15歳未満の小児では避ける。",
+      "say": "アの年齢や病気に関する注意は正しいです。エはジリュウの原材料が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。ジリュウはミミズを基原とする生薬で、オオツヅラフジの茎や根茎に由来するのはボウイである。",
+      "say": "同じ解熱鎮痛薬でも、年齢、妊娠中の時期、過去のアレルギーなどの注意が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -234,15 +234,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、エは誤です。サリチルアミドはライ症候群の可能性があるため、水痘やインフルエンザにかかった15歳未満の小児では避ける。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "解熱鎮痛薬の使用前の確認",
+      "rows": [
+        [
+          "サリチルアミド",
+          "特定の感染症にかかった15歳未満に注意"
+        ],
+        [
+          "アスピリン",
+          "出産予定日まで12週以内は使わない"
+        ],
+        [
+          "イソプロピルアンチピリン",
+          "ピリン系でアレルギー歴があれば使わない"
+        ]
+      ],
+      "caption": "解熱鎮痛薬の使用前の確認"
     }
   ]
 }

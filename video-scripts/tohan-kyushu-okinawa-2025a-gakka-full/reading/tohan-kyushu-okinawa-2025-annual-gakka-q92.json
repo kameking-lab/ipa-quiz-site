@@ -181,7 +181,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は4番。イのビタミンケーによる止血の補助と、ウの歯周組織の修復が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。イ、フィトナジオンはビタミンケー1であり、正常な血液凝固に関わる。ウ、銅クロロフィリンナトリウムは炎症を生じた歯周組織の修復を促す目的で用いられる。",
+      "say": "アのカルバゾクロムは毛細血管を強くし、出血を抑えるための成分です。イのフィトナジオンはビタミンケーの一種で、血液の凝固を助けます。ウの銅クロロフィリンナトリウムは傷ついた組織の修復を助けます。エのグリチルリチン酸二カリウムは炎症を和らげる成分です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤です。カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。",
+      "say": "アのカルバゾクロムは血行を促すためではなく、出血を抑えるために配合します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -211,7 +211,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは正、エは誤です。カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。",
+      "say": "アは出血を抑え、ウは組織の修復を助けます。エは炎症を和らげる成分です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -219,7 +219,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、ウは正です。カルバゾクロムは毛細血管を強くし、出血を抑える目的で配合される。",
+      "say": "アのカルバゾクロムの目的が違います。イとウは、止血の補助と組織の修復の説明で正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -227,7 +227,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、エは誤です。フィトナジオンはビタミンケー1であり、正常な血液凝固に関わる。",
+      "say": "イのフィトナジオンは凝固を助けます。エのグリチルリチン酸二カリウムは菌の繁殖を抑える目的ではありません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -239,7 +239,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。グリチルリチン酸二カリウムは抗炎症成分であり、細菌の増殖を抑えるのは殺菌消毒成分である。",
+      "say": "歯ぐきの薬では、出血を抑える作用、組織を修復する作用、炎症を和らげる作用を分けて整理します。",
       "transform_codes": [
         "format"
       ],
@@ -251,15 +251,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -283,7 +283,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-19"
     }
@@ -325,6 +325,32 @@
     {
       "claim": "イは正、エは誤です。フィトナジオンはビタミンK1であり、正常な血液凝固に関わる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "歯ぐきの薬の配合成分",
+      "rows": [
+        [
+          "カルバゾクロム",
+          "毛細血管からの出血を抑える"
+        ],
+        [
+          "フィトナジオン",
+          "血液の凝固を助ける"
+        ],
+        [
+          "銅クロロフィリンNa",
+          "組織の修復を助ける"
+        ],
+        [
+          "グリチルリチン酸二カリウム",
+          "炎症を和らげる"
+        ]
+      ],
+      "caption": "歯ぐきの薬の配合成分"
     }
   ]
 }

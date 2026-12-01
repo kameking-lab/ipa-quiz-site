@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは誤り、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は3番。イの説明書を読み解く支援と、エの相談機会を残す販売が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。希望の商品が決まっている場合も、使用者の状況を確認して適切に案内する。イ、添付文書は一般的な内容を網羅しているため、購入者には個別に該当する注意点を説明する必要がある。ウ、使用目的のほか、既往歴、併用薬、症状の経過なども商品や状況に合わせて確認する。",
+      "say": "アは商品が決まっていたら聞き取りは不要としています。誰が使うかなどを知ることは必要です。イの説明書は多くの人向けなので、何に気をつけるか本人だけで判断しにくい場合があります。ウのように目的だけを聞くのでなく、症状や使っている薬も確認します。エは、使う状況が変わるため、次の購入時にも話せる機会を残すという考え方です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、ウは誤、エは正です。希望の商品が決まっている場合も、使用者の状況を確認して適切に案内する。",
+      "say": "アの購入する薬が決まっている場合でも、使う状況を聞きます。ウは聞くことを狭め過ぎており、エの継続的な相談は大切です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正です。希望の商品が決まっている場合も、使用者の状況を確認して適切に案内する。",
+      "say": "アの聞き取り不要は誤りです。イのように注意点を理解するため支援が必要な場合があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは正です。必要量を販売し、状況が変わったときに再度相談できる機会を確保する。",
+      "say": "エのとおり、販売のたびに状況を相談できるよう配慮します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは誤、エは正です。添付文書は一般的な内容を網羅しているため、購入者には個別に該当する注意点を説明する必要がある。",
+      "say": "イの説明書の読み解きとエの相談機会の確保が必要です。ウの目的だけの確認では足りません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。必要量を販売し、状況が変わったときに再度相談できる機会を確保する。",
+      "say": "商品が決まっていても、使う人に必要な注意を伝え、その時点での状況を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,15 +258,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }

@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは、糸球体、イは、ボウマン嚢、ウは、腎小体です。",
+      "say": "正解は5番。アは糸球体、イはボウマンのう、ウは腎小体です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。腎臓で毛細血管が球状に集まった部分を糸球体という。イ、糸球体を外側から包み、濾過された液を受ける構造はボウマン嚢である。",
+      "say": "アの糸球体は、毛細血管が集まった部分です。イのボウマンのうは、その外側を包む袋です。両方を合わせたものがウの腎小体です。腎小体で血液からこし出した液は、尿細管に進みます。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アには、糸球体、が入ります、イには、ボウマン嚢、が入ります、ウには、腎小体、が入ります。腎臓で毛細血管が球状に集まった部分を糸球体という。",
+      "say": "アの血管のかたまりは糸球体です。ウのネフロンは尿細管まで含みます。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アには、糸球体、が入ります、イには、ボウマン嚢、が入ります、ウには、腎小体、が入ります。腎臓で毛細血管が球状に集まった部分を糸球体という。",
+      "say": "糸球体は包まれる側で、ボウマンのうが包む側です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イには、ボウマン嚢、が入ります、ウには、腎小体、が入ります。糸球体を外側から包み、濾過された液を受ける構造はボウマン嚢である。",
+      "say": "イのネフロンは袋の名前ではありません。ウに入る全体の名前は腎小体です。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イには、ボウマン嚢、が入ります。糸球体を外側から包み、濾過された液を受ける構造はボウマン嚢である。",
+      "say": "ウの腎小体は合っています。イで血管を包むのはボウマンのうです。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ウ。糸球体とボウマン嚢を合わせた構造が腎小体である。",
+      "say": "腎小体と尿細管を合わせた、腎臓の基本単位がネフロンです。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：ボウマン嚢　イ：腎小体　ウ：ネフロン",
-      "error_span": "ア：ボウマン嚢　イ：腎小体　ウ：ネフロン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -219,15 +219,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：ボウマン嚢　イ：糸球体　ウ：ネフロン",
-      "error_span": "ア：ボウマン嚢　イ：糸球体　ウ：ネフロン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：糸球体　イ：ネフロン　ウ：ボウマン嚢",
-      "error_span": "ア：糸球体　イ：ネフロン　ウ：ボウマン嚢",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：糸球体　イ：ネフロン　ウ：腎小体",
-      "error_span": "ア：糸球体　イ：ネフロン　ウ：腎小体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -290,6 +290,32 @@
     {
       "claim": "イには「ボウマン嚢」が入ります。糸球体を外側から包み、濾過された液を受ける構造はボウマン嚢である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "腎臓で血液をこす部分",
+      "rows": [
+        [
+          "糸球体",
+          "毛細血管のかたまり"
+        ],
+        [
+          "ボウマン嚢",
+          "糸球体を包む袋"
+        ],
+        [
+          "腎小体",
+          "糸球体とボウマン嚢"
+        ],
+        [
+          "ネフロン",
+          "腎小体と尿細管"
+        ]
+      ],
+      "caption": "腎臓で血液をこす部分"
     }
   ]
 }

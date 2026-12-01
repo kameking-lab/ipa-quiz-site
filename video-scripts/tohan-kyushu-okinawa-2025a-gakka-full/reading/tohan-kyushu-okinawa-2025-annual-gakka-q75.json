@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは誤り、イは誤り、ウは誤り、エは誤りです。",
+      "say": "正解は5番。便秘薬の成分の働きや注意について、4つとも誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。脂溶性の物質による中毒では、その吸収を高めるおそれがあるためヒマシ油を使わない。イ、センノシドは胃や小腸で消化されず、大腸の腸内細菌で分解されて排便を促す。ウ、ピコスルファートは大腸で腸内細菌による分解を受けてから作用する。",
+      "say": "アのような物質を誤って飲み込んだときは、ヒマシ油を使わず、専門機関に相談します。イのセンノシドは胃や小腸で消化されず、大腸に来て腸内細菌に分解されます。ウのピコスルファートも大腸で腸内細菌の働きを受けます。エのしぶり腹を含む説明は、麻子仁丸ではなく桂枝加芍薬湯です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、エは誤です。脂溶性の物質による中毒では、その吸収を高めるおそれがあるためヒマシ油を使わない。",
+      "say": "アの誤飲にヒマシ油は使いません。イの分解が進むのは大腸で、エのしぶり腹は別の漢方です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは誤、エは誤です。脂溶性の物質による中毒では、その吸収を高めるおそれがあるためヒマシ油を使わない。",
+      "say": "アは誤飲時の対処が違います。ウは小腸ではなく大腸で働き、エは漢方処方が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは誤、ウは誤です。センノシドは胃や小腸で消化されず、大腸の腸内細菌で分解されて排便を促す。",
+      "say": "イもウも大腸の腸内細菌の働きが関係します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは誤、エは誤です。ピコスルファートは大腸で腸内細菌による分解を受けてから作用する。",
+      "say": "ウのピコスルファートは大腸で働きます。エのしぶり腹は桂枝加芍薬湯の説明です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エ。麻子仁丸は便が硬く塊状になる便秘などに用い、しぶり腹などの記述は桂枝加芍薬湯に該当する。",
+      "say": "便秘薬を見分けるには、腸のどこで働くかと、使用を避ける場面を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,15 +250,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -303,6 +303,28 @@
     {
       "claim": "ウは誤、エは誤です。ピコスルファートは大腸で腸内細菌による分解を受けてから作用する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "便秘薬の働きと注意",
+      "rows": [
+        [
+          "センノシド",
+          "大腸の腸内細菌に分解されて作用"
+        ],
+        [
+          "ピコスルファート",
+          "大腸で腸内細菌の働きを受ける"
+        ],
+        [
+          "誤飲が疑われる場合",
+          "下剤で対処せず専門機関に相談"
+        ]
+      ],
+      "caption": "便秘薬の働きと注意"
     }
   ]
 }

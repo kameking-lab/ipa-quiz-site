@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは誤り、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は3番。イの酸素を取り込みにくくなることと、ウの解熱鎮痛薬でぜんそくが起きることが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。間質性肺炎は肺胞や毛細血管を支える間質で炎症が起こる病態である。イ、間質性肺炎ではガス交換が妨げられ、低酸素による息苦しさや空咳などが現れる。ウ、非ステロイド性抗炎症成分を含む解熱鎮痛薬などで喘息が誘発されることがある。",
+      "say": "アの間質は、肺胞と毛細血管を支える周りの組織です。そこが炎症を起こすのが間質性肺炎です。イのように、炎症で肺から血液に酸素を取り込みにくくなります。ウの一部の解熱鎮痛薬では、ぜんそくの発作を起こす場合があります。エの外用薬でも起きる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、エは誤です。間質性肺炎は肺胞や毛細血管を支える間質で炎症が起こる病態である。",
+      "say": "アの炎症は肺胞を支える間質に起きます。エの外用薬でもぜんそくが起こることがあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正です。間質性肺炎は肺胞や毛細血管を支える間質で炎症が起こる病態である。",
+      "say": "アは炎症が起きる場所を誤っています。イの酸素が取り込まれにくくなる説明は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは正です。非ステロイド性抗炎症成分を含む解熱鎮痛薬などで喘息が誘発されることがある。",
+      "say": "ウの解熱鎮痛成分で発作が起きる場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは正、エは誤です。間質性肺炎ではガス交換が妨げられ、低酸素による息苦しさや空咳などが現れる。",
+      "say": "イのガス交換の説明とウの解熱鎮痛薬の注意は正しいです。エの外用薬でも発作は起き得ます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。医薬品による喘息は内服薬のほか、坐薬や外用薬でも誘発され得る。",
+      "say": "肺の間質の炎症と、気道が狭くなるぜんそくは、どちらも薬の副作用として現れる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,15 +258,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "イは正、ウは正、エは誤です。間質性肺炎ではガス交換が妨げられ、低酸素による息苦しさや空咳などが現れる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "呼吸器に出る副作用",
+      "rows": [
+        [
+          "間質性肺炎",
+          "肺胞の周りで炎症が起きる"
+        ],
+        [
+          "酸素の取り込み",
+          "間質の炎症で妨げられる"
+        ],
+        [
+          "薬によるぜんそく",
+          "外用薬でも誘発される場合がある"
+        ]
+      ],
+      "caption": "呼吸器に出る副作用"
     }
   ]
 }

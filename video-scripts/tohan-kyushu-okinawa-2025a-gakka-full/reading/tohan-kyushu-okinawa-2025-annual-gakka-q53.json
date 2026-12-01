@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは、医薬部外品、イは、製造販売元の企業、ウは、裁判によらずに迅速です。",
+      "say": "正解は2番。アは医薬部外品、イは製造販売元の企業、ウは裁判によらずに迅速、です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。相談の対象には医薬品のほか医薬部外品も含まれる。イ、消費者と製造販売元の企業との交渉が解決しない場合などに相談を受け付ける。",
+      "say": "医薬品ピーエルセンターは、医薬品や医薬部外品について消費者の苦情を受け付けます。イの交渉の相手は製造販売元の企業です。ウは、公平な立場から間に入り、裁判を経ず早く解決を目指すという目的です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イには、製造販売元の企業、が入ります。消費者と製造販売元の企業との交渉が解決しない場合などに相談を受け付ける。",
+      "say": "アとウは合っています。イの交渉相手は厚生労働省ではなく製造販売元です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アには、医薬部外品、が入ります。相談の対象には医薬品のほか医薬部外品も含まれる。",
+      "say": "イとウは合っています。アの医薬品以外の対象は医薬部外品です。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アには、医薬部外品、が入ります、イには、製造販売元の企業、が入ります、ウには、裁判によらずに迅速、が入ります。相談の対象には医薬品のほか医薬部外品も含まれる。",
+      "say": "アの対象は医薬部外品、イの交渉相手は企業です。ウは裁判を経ない解決を目指します。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アには、医薬部外品、が入ります、ウには、裁判によらずに迅速、が入ります。相談の対象には医薬品のほか医薬部外品も含まれる。",
+      "say": "イの交渉相手は合っています。アの対象は医薬部外品で、ウは裁判を経ない解決です。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ウ。当事者の間に入り、公平・中立に裁判によらない迅速な解決を支援する。",
+      "say": "医薬品ピーエルセンターは、消費者と企業の話し合いを手助けします。",
       "transform_codes": [
         "format"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：医薬部外品　イ：厚生労働省　ウ：裁判によらずに迅速",
-      "error_span": "ア：医薬部外品　イ：厚生労働省　ウ：裁判によらずに迅速",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：医療機器　イ：製造販売元の企業　ウ：裁判によらずに迅速",
-      "error_span": "ア：医療機器　イ：製造販売元の企業　ウ：裁判によらずに迅速",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：医療機器　イ：厚生労働省　ウ：裁判による法的",
-      "error_span": "ア：医療機器　イ：厚生労働省　ウ：裁判による法的",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：医療機器　イ：製造販売元の企業　ウ：裁判による法的",
-      "error_span": "ア：医療機器　イ：製造販売元の企業　ウ：裁判による法的",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -297,6 +297,28 @@
     {
       "claim": "アには「医薬部外品」が入ります、ウには「裁判によらずに迅速」が入ります。相談の対象には医薬品のほか医薬部外品も含まれる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "医薬品PLセンターの役割",
+      "rows": [
+        [
+          "対象",
+          "医薬品・医薬部外品に関する苦情"
+        ],
+        [
+          "交渉相手",
+          "製造販売元の企業"
+        ],
+        [
+          "解決方法",
+          "裁判を経ず、仲介や調整を行う"
+        ]
+      ],
+      "caption": "医薬品PLセンターの役割"
     }
   ]
 }

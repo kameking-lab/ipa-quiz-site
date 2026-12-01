@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは誤り、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は3番。アのジメンヒドリナートの働きが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。ジメンヒドリナートは抗ヒスタミン成分で、嘔吐中枢への刺激などを抑える。イ、プロメタジンでは小児に重篤な呼吸抑制が報告されており、一般用製品では15歳未満の使用を避ける。ウ、スコポラミンは消化管から吸収されやすく、肝臓で速やかに代謝される抗コリン成分である。",
+      "say": "アのジメンヒドリナートは抗ヒスタミン成分で、胃の粘膜を麻酔する成分ではありません。イのプロメタジンを含む成分は、子どもの重大な副作用の報告を受け、15歳未満では使用を避けます。ウのスコポラミンは抗コリン成分で、消化管から吸収され肝臓で速やかに代謝されます。エのとおり、手引きでは3歳未満向けの製品はないと説明しています。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、ウは正です。ジメンヒドリナートは抗ヒスタミン成分で、嘔吐中枢への刺激などを抑える。",
+      "say": "アの胃粘膜の麻酔という説明が違います。ウのスコポラミンの吸収と代謝は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正、エは正です。ジメンヒドリナートは抗ヒスタミン成分で、嘔吐中枢への刺激などを抑える。",
+      "say": "アは成分の働きが違います。イの年齢制限と、エの3歳未満向けの製品に関する説明は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは正、エは正です。スコポラミンは消化管から吸収されやすく、肝臓で速やかに代謝される抗コリン成分である。",
+      "say": "ウは抗コリン成分の説明で正しく、エの3歳未満向け製品の説明も手引きに沿っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正です。プロメタジンでは小児に重篤な呼吸抑制が報告されており、一般用製品では15歳未満の使用を避ける。",
+      "say": "アのジメンヒドリナートは抗ヒスタミン成分です。イの15歳未満に関する注意は正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。3歳未満では乗物酔いが起こりにくく、3歳未満向けの一般用乗物酔い防止薬はない。",
+      "say": "乗物酔いの薬では、成分の働きと、子どもが使える年齢をそれぞれ確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -235,7 +235,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -243,7 +243,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -259,15 +259,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -304,6 +304,32 @@
     {
       "claim": "イは正です。プロメタジンでは小児に重篤な呼吸抑制が報告されており、一般用製品では15歳未満の使用を避ける。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "乗物酔い防止薬の成分と年齢",
+      "rows": [
+        [
+          "ジメンヒドリナート",
+          "抗ヒスタミン成分"
+        ],
+        [
+          "プロメタジンを含む成分",
+          "15歳未満は使用を避ける"
+        ],
+        [
+          "スコポラミン",
+          "抗コリン成分"
+        ],
+        [
+          "3歳未満",
+          "手引き上、対象の製品はない"
+        ]
+      ],
+      "caption": "乗物酔い防止薬の成分と年齢"
     }
   ]
 }

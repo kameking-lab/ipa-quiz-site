@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は1番。この試験では、関節、骨の作り替え、筋疲労を述べたア、イ、エを正と判定します。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。関節面の軟骨は弾力があり、関節の周囲を滑膜が包む。イ、骨は成長後も骨吸収と骨形成を繰り返している。ウ、腱は骨格筋を骨につなぐ丈夫な結合組織で、筋細胞のように収縮しない。",
+      "say": "アの骨の関節面には、衝撃を和らげる軟骨があります。イの骨は、古い部分を壊して新しい部分を作ります。ウの腱は骨と筋肉をつなぐ結合組織です。筋細胞が縮む筋組織とは作りが違います。エについて試験の手引きは筋疲労を乳酸の蓄積に関連づけています。実際の筋疲労には複数の要因が関わります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは正、ウは誤、エは正です。骨は成長後も骨吸収と骨形成を繰り返している。",
+      "say": "イの骨の作り替えは正しいです。ウの腱の構成が違い、エは手引きで正と判定します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正です。骨は成長後も骨吸収と骨形成を繰り返している。",
+      "say": "イのとおり、骨は一生を通じて作り替わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、エは正です。関節面の軟骨は弾力があり、関節の周囲を滑膜が包む。",
+      "say": "アの軟骨と滑膜の説明は正しいです。エもこの試験では正と判定します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、ウは誤です。関節面の軟骨は弾力があり、関節の周囲を滑膜が包む。",
+      "say": "アとイは関節と骨の正しい説明です。ウの腱は結合組織でできています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。試験の手引きでは、筋疲労の要因にはグリコーゲンの減少、酸素や栄養の不足、乳酸の蓄積が挙げられる。",
+      "say": "骨を作り替える仕組みと、筋肉の力を骨に伝える腱の仕組みを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、イは正、ウは誤です。関節面の軟骨は弾力があり、関節の周囲を滑膜が包む。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "骨・関節・腱の働き",
+      "rows": [
+        [
+          "関節の軟骨",
+          "骨の端を覆い、衝撃を和らげる"
+        ],
+        [
+          "骨",
+          "吸収と形成で作り替わる"
+        ],
+        [
+          "腱",
+          "筋肉の力を骨に伝える"
+        ]
+      ],
+      "caption": "骨・関節・腱の働き"
     }
   ]
 }

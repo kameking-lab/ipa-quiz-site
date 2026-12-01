@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは、酢酸、イは、ビリルビンです。",
+      "say": "正解は5番。アは酢酸、イはビリルビンです。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。肝臓ではアルコールから生じたアセトアルデヒドが酢酸へ代謝される。",
+      "say": "アは肝臓がアルコールを処理するときにできる物質です。アセトアルデヒドから酢酸に変わります。イのビリルビンは、赤血球に含まれるヘモグロビンが分解されるときにできる色素です。血液中にたまると、皮膚や白目が黄色く見える黄疸が起こります。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アには、酢酸、が入ります、イには、ビリルビン、が入ります。肝臓ではアルコールから生じたアセトアルデヒドが酢酸へ代謝される。",
+      "say": "アのコール酸は胆汁酸の一つで、イのリボフラビンはビタミンビーにです。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イには、ビリルビン、が入ります。赤血球由来のヘモグロビンが分解されて生じる黄色の色素はビリルビンである。",
+      "say": "アの酢酸は合っています。黄疸に関わる色素はビリルビンです。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アには、酢酸、が入ります、イには、ビリルビン、が入ります。肝臓ではアルコールから生じたアセトアルデヒドが酢酸へ代謝される。",
+      "say": "アのアンモニアとイのリボフラビンは、どちらもこの文の分解産物に当たりません。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アには、酢酸、が入ります。肝臓ではアルコールから生じたアセトアルデヒドが酢酸へ代謝される。",
+      "say": "イのビリルビンは合っています。アのアルコールの代謝では酢酸になります。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "イ。赤血球由来のヘモグロビンが分解されて生じる黄色の色素はビリルビンである。",
+      "say": "酢酸はアルコールの処理、ビリルビンはヘモグロビンの分解で出てきます。",
       "transform_codes": [
         "format"
       ],
@@ -211,15 +211,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：コール酸　イ：リボフラビン",
-      "error_span": "ア：コール酸　イ：リボフラビン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：酢酸　イ：リボフラビン",
-      "error_span": "ア：酢酸　イ：リボフラビン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -227,15 +227,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：アンモニア　イ：リボフラビン",
-      "error_span": "ア：アンモニア　イ：リボフラビン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：コール酸　イ：ビリルビン",
-      "error_span": "ア：コール酸　イ：ビリルビン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -285,6 +285,28 @@
     {
       "claim": "アには「酢酸」が入ります。肝臓ではアルコールから生じたアセトアルデヒドが酢酸へ代謝される。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "肝臓で処理される物質",
+      "rows": [
+        [
+          "アルコール",
+          "アセトアルデヒドを経て酢酸へ"
+        ],
+        [
+          "ヘモグロビンの分解",
+          "ビリルビンができる"
+        ],
+        [
+          "黄疸",
+          "血液中にビリルビンがたまって起こる"
+        ]
+      ],
+      "caption": "肝臓で処理される物質"
     }
   ]
 }

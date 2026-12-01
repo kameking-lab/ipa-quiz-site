@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは誤り、ウは正しい、エは正しいです。",
+      "say": "正解は2番。イの、事実に基づけば医師が推薦しているとの広告ができる、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。商品名の連呼などで不必要な使用や安易な使用を促す広告は、保健衛生の観点から監視指導の対象となる。イ、医師等が推薦する旨の広告は、事実に基づく場合でも原則として認められない。ウ、組み合わせ販売では十分に情報提供でき、組み合わせる合理性があることが必要である。",
+      "say": "アの名前を何度も繰り返す広告などは、不必要な薬の使用を促すおそれがあれば監視の対象です。イの医師などが推薦しているという広告は、事実でも原則として認められません。ウのセット販売には、薬の説明が十分にでき、組み合わせる理由が必要です。エの景品は、景品表示法で定める限度内で認められます。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは正です。医師等が推薦する旨の広告は、事実に基づく場合でも原則として認められない。",
+      "say": "イの医師の推薦をうたう広告は事実でも原則認められません。ウのセット販売の条件は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エは正です。キャラクターグッズ等の景品は景品表示法が定める限度内で提供できる。",
+      "say": "エは正しいです。景品の提供には景品表示法による上限があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。商品名の連呼などで不必要な使用や安易な使用を促す広告は、保健衛生の観点から監視指導の対象となる。",
+      "say": "アは監視を行う場合の説明で正しいです。イの推薦広告は原則として認められません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正、エは正です。商品名の連呼などで不必要な使用や安易な使用を促す広告は、保健衛生の観点から監視指導の対象となる。",
+      "say": "アの不必要な使用を促す広告への監視、ウのセット販売、エの景品の条件は正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。キャラクターグッズ等の景品は景品表示法が定める限度内で提供できる。",
+      "say": "広告で不必要な使用を促さないことと、販売時に薬の説明を十分に行うことが求められます。",
       "transform_codes": [
         "format"
       ],
@@ -235,7 +235,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -259,7 +259,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,8 +267,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -304,6 +304,32 @@
     {
       "claim": "アは正、ウは正、エは正です。商品名の連呼などで不必要な使用や安易な使用を促す広告は、保健衛生の観点から監視指導の対象となる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の広告と販売のルール",
+      "rows": [
+        [
+          "名前の連呼など",
+          "使用を不当に促す場合は監視の対象"
+        ],
+        [
+          "医師などの推薦広告",
+          "原則として認められない"
+        ],
+        [
+          "セット販売",
+          "十分な情報提供と合理性が必要"
+        ],
+        [
+          "景品",
+          "法律で定める限度内"
+        ]
+      ],
+      "caption": "医薬品の広告と販売のルール"
     }
   ]
 }

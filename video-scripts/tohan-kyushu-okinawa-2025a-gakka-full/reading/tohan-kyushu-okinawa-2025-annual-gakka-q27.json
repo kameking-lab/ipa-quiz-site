@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は1番。まぶた、涙、副鼻腔、中耳について、4つの説明がすべて正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。イ、涙液は起きている間も分泌され、目頭の涙点から涙道へ流れる。ウ、副鼻腔は鼻腔の周囲にある複数の空洞の総称である。",
+      "say": "アのまぶたは、薬の副作用などでむくみが目立つ場合があります。イの涙は目頭の涙点から涙道へ流れます。ウの副鼻腔は、鼻腔に隣り合う骨の中の空洞です。エの中耳の鼓室は耳管で鼻の奥につながり、圧力の差が急にできると耳がつまったように感じます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは正です。涙液は起きている間も分泌され、目頭の涙点から涙道へ流れる。",
+      "say": "イは正しいです。涙は目頭の涙点へ流れ込みます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正、エは正です。涙液は起きている間も分泌され、目頭の涙点から涙道へ流れる。",
+      "say": "イの涙の流れ、ウの副鼻腔の場所、エの気圧差による感じ方は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは正です。眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。",
+      "say": "アのまぶたのむくみも、ウの鼻腔に隣り合う空洞の説明も正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、エは正です。眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。",
+      "say": "アのまぶた、イの涙の流れ、エの急な気圧の変化は、いずれも正しく説明されています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。耳管は鼓室と咽頭をつないでおり、急な気圧変化で鼓膜の内外に圧力差が生じると耳の痛みなどを感じる。",
+      "say": "目や耳からつながる通り道を押さえると、涙の流れや耳のつまる感じを説明できます。",
       "transform_codes": [
         "format"
       ],
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,24 +250,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、イは正、エは正です。眼瞼は皮下組織が少なく薄いため、むくみなど全身の変化が現れやすい。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "目・鼻・耳のつながり",
+      "rows": [
+        [
+          "涙",
+          "涙点から涙道へ"
+        ],
+        [
+          "副鼻腔",
+          "鼻腔に隣り合う空洞"
+        ],
+        [
+          "鼓室",
+          "耳管を通じて鼻の奥とつながる"
+        ]
+      ],
+      "caption": "目・鼻・耳のつながり"
     }
   ]
 }

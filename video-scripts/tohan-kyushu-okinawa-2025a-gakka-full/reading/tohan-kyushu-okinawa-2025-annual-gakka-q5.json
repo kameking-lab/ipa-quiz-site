@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは誤り、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は3番。症状が重くても市販の薬を勧める、というアが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。高熱や激しい腹痛など重い症状では、一般用医薬品で対処するより受診が適切である。イ、定められた期間や回数を使っても改善しない場合は、漫然と使い続けず受診する。ウ、一般用医薬品にも競技で禁止された成分が含まれることがあるため、スポーツ競技者から相談されたときは専門知識を持つ薬剤師等に確認する。",
+      "say": "アは重い症状でも一般用の薬を勧めています。重い症状なら受診を勧めます。イのとおり、薬を決められた期間使っても改善しない場合や悪化時も受診です。ウは競技者の相談を専門知識のある薬剤師などにつなぐ話です。エの乳幼児や妊婦は、市販薬で対処できる範囲が一般の成人より限られます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤です。高熱や激しい腹痛など重い症状では、一般用医薬品で対処するより受診が適切である。",
+      "say": "アを正としています。重い症状の場合は、早く医療機関の診療につなぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正、ウは正です。高熱や激しい腹痛など重い症状では、一般用医薬品で対処するより受診が適切である。",
+      "say": "アは重い症状での受診を外しています。イの改善しない場合の受診とウの競技者への対応は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは正、エは正です。一般用医薬品にも競技で禁止された成分が含まれることがあるため、スポーツ競技者から相談されたときは専門知識を持つ薬剤師等に確認する。",
+      "say": "ウの専門家への確認と、エの使う人による違いはどちらも正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、エは正です。定められた期間や回数を使っても改善しない場合は、漫然と使い続けず受診する。",
+      "say": "イの改善しない場合の受診も、エの乳幼児や妊婦に関する配慮も正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。乳幼児や妊婦などでは、一般用医薬品で対応できる範囲が通常の成人より限られる。",
+      "say": "自分で対処できる範囲は、症状の強さや経過、使う人によって変わります。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,16 +258,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,32 @@
     {
       "claim": "イは正、エは正です。定められた期間や回数を使っても改善しない場合は、漫然と使い続けず受診する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "市販の薬で対処できる範囲",
+      "rows": [
+        [
+          "重い症状・悪化",
+          "受診を勧める"
+        ],
+        [
+          "一定の期間や回数で改善しない",
+          "受診を勧める"
+        ],
+        [
+          "競技者",
+          "禁止成分を専門家に確認"
+        ],
+        [
+          "乳幼児・妊婦",
+          "自分で対処できる範囲が限られる"
+        ]
+      ],
+      "caption": "市販の薬で対処できる範囲"
     }
   ]
 }

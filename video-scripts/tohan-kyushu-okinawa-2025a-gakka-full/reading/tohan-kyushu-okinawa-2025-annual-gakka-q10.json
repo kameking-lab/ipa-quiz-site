@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは誤り、イは誤り、ウは誤り、エは正しいです。",
+      "say": "正解は5番。薬が喉につかえた経験から服用を嫌がることがある、というエが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。通知の年齢区分では1歳以上7歳未満は幼児に当たる。イ、小児では肝臓や腎臓の機能が発達途上で、代謝・排泄が遅くなって作用や副作用が強まる場合がある。ウ、体格に比べた小児の腸は長く、薬の吸収率が相対的に高い場合がある。",
+      "say": "アの1歳以上7歳未満は、添付文書の記載要領では幼児の目安です。イの肝臓や腎臓が発達途中という点は合っていますが、薬の作用とともに副作用も強く出ることがあります。ウは体の大きさに比べて腸が短いとしますが、手引きでは相対的に長いと説明しています。エのように、飲むとき苦しい思いをすると服用を嫌がる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、ウは誤です。通知の年齢区分では1歳以上7歳未満は幼児に当たる。",
+      "say": "アは年齢区分、イは副作用の出方、ウは体の大きさに対する腸の長さが違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは誤、エは正です。通知の年齢区分では1歳以上7歳未満は幼児に当たる。",
+      "say": "アの年齢は幼児の目安です。ウの腸の説明は逆で、エの服用を嫌がることがあるという話は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤です。通知の年齢区分では1歳以上7歳未満は幼児に当たる。",
+      "say": "アの1歳以上7歳未満は幼児の目安です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イは誤、エは正です。小児では肝臓や腎臓の機能が発達途上で、代謝・排泄が遅くなって作用や副作用が強まる場合がある。",
+      "say": "イは副作用も強まる場合がある点を見落としています。エの体験が後の服用に影響するという説明は正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エ。喉につかえた体験は乳幼児が服薬を拒む原因になり得る。",
+      "say": "乳幼児向けの薬は、使える年齢に加えて、無理なく飲める形かも確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -234,15 +234,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-17"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -303,6 +303,28 @@
     {
       "claim": "イは誤、エは正です。小児では肝臓や腎臓の機能が発達途上で、代謝・排泄が遅くなって作用や副作用が強まる場合がある。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "小児の薬の使い方",
+      "rows": [
+        [
+          "幼児の目安",
+          "1歳以上7歳未満"
+        ],
+        [
+          "肝臓・腎臓",
+          "発達途中で副作用が強く出る場合"
+        ],
+        [
+          "飲みやすさ",
+          "つかえにくい剤形を確認"
+        ]
+      ],
+      "caption": "小児の薬の使い方"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は2番。アの一時的な不在の定義と、ウの調剤室や陳列場所を閉める説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。薬剤師不在時間は、やむを得ない薬局外の業務により、調剤を行う薬剤師が一時的に不在となる開店時間を指す。イ、学校薬剤師の定例業務などによる恒常的な不在は、例外の対象にならない。ウ、不在時には調剤室と要指導・第一類医薬品の陳列区画を閉鎖し、施錠した陳列設備で保管する場合は陳列区画の閉鎖を要しない。",
+      "say": "アの薬剤師不在時間は、開店中に薬局の外での業務でやむを得ず、一時的に調剤する薬剤師がいない時間です。イの学校薬剤師としての定例の業務は該当しません。ウの不在時は、調剤室と要指導、第1類の陳列区画を閉めます。陳列設備に鍵がかかっていれば、陳列区画の閉鎖は不要です。エの調剤できない旨は見やすい場所に掲示します。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは正、エは誤です。学校薬剤師の定例業務などによる恒常的な不在は、例外の対象にならない。",
+      "say": "イの定例業務は対象外です。ウの区画の閉鎖は正しく、エの掲示も必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは正です。不在時には調剤室と要指導・第一類医薬品の陳列区画を閉鎖し、施錠した陳列設備で保管する場合は陳列区画の閉鎖を要しない。",
+      "say": "ウは正しいです。調剤室に加えて、原則、要指導や第一類の陳列区画も閉めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。薬剤師不在時間は、やむを得ない薬局外の業務により、調剤を行う薬剤師が一時的に不在となる開店時間を指す。",
+      "say": "アの一時的な不在の定義は正しいです。イの定例の学校薬剤師の業務は当たりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、エは誤です。薬剤師不在時間は、やむを得ない薬局外の業務により、調剤を行う薬剤師が一時的に不在となる開店時間を指す。",
+      "say": "アの定義は正しいです。エの掲示は調剤室を閉めた場合も必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。調剤に応じられない旨など、薬剤師不在に関する事項は薬局内の見やすい場所に掲示する。",
+      "say": "薬剤師が一時的に不在になる場合は、調剤室の閉鎖、陳列の安全確保、利用者への掲示が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -260,7 +260,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -305,6 +305,32 @@
     {
       "claim": "アは正、エは誤です。薬剤師不在時間は、やむを得ない薬局外の業務により、調剤を行う薬剤師が一時的に不在となる開店時間を指す。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬剤師不在時間中の対応",
+      "rows": [
+        [
+          "該当する時間",
+          "薬局外での業務による、やむを得ない一時的不在"
+        ],
+        [
+          "調剤室",
+          "閉鎖"
+        ],
+        [
+          "要指導・第1類の陳列区画",
+          "閉鎖。施錠設備に陳列する場合は例外"
+        ],
+        [
+          "利用者への案内",
+          "調剤できない旨等を見やすく掲示"
+        ]
+      ],
+      "caption": "薬剤師不在時間中の対応"
     }
   ]
 }

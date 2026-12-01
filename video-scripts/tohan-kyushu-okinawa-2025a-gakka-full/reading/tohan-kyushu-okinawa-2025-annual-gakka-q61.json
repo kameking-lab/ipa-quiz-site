@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は4番。イの受診を考える症状と、ウのウイルス性胃腸炎の説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。かぜは上気道に起こる急性炎症の総称で、その多くはウイルス感染による。イ、高熱が急に出たり、重い症状や4日以上続く症状があったりする場合は、かぜ以外の病気も考える。ウ、冬に発熱や頭痛と一緒に嘔吐や下痢が出るときは、ウイルス性胃腸炎の場合が多い。",
+      "say": "アのかぜの主な原因はウイルスです。イは急な発熱や長引く症状などがあれば、かぜ以外の病気を考えるという話です。ウは、冬に発熱に加えて吐き気や下痢があればウイルス性胃腸炎の場合がある、という話です。エの一般用のかぜ薬は、せきや熱などの症状を和らげます。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤です。かぜは上気道に起こる急性炎症の総称で、その多くはウイルス感染による。",
+      "say": "アは主に細菌が原因としていますが、通常のかぜの主な原因はウイルスです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは正、エは誤です。かぜは上気道に起こる急性炎症の総称で、その多くはウイルス感染による。",
+      "say": "アは原因が違います。ウの胃腸炎はあり得ます。エの一般用のかぜ薬は症状を抑えるものです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、ウは正です。かぜは上気道に起こる急性炎症の総称で、その多くはウイルス感染による。",
+      "say": "アは原因の説明が違います。イの強い症状や長引く症状への注意と、ウの胃腸炎の説明は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、エは誤です。高熱が急に出たり、重い症状や4日以上続く症状があったりする場合は、かぜ以外の病気も考える。",
+      "say": "イは別の病気を考える目安として正しく、エはかぜ薬が原因のウイルスを除去するという点が誤りです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。一般用のかぜ薬は主に発熱、咳などの症状を和らげるために用い、原因のウイルスを直接除去する作用はない。",
+      "say": "急な発熱や強い症状、長引く症状は、かぜと決めつけずに相談します。",
       "transform_codes": [
         "format"
       ],
@@ -235,15 +235,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,8 +267,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -309,6 +309,28 @@
     {
       "claim": "イは正、エは誤です。高熱が急に出たり、重い症状や4日以上続く症状があったりする場合は、かぜ以外の病気も考える。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "かぜと考えるときの確認",
+      "rows": [
+        [
+          "主な原因",
+          "ウイルス"
+        ],
+        [
+          "市販のかぜ薬",
+          "せき・鼻水・熱などを和らげる"
+        ],
+        [
+          "相談を考える症状",
+          "急な発熱・重い症状・長引く症状"
+        ]
+      ],
+      "caption": "かぜと考えるときの確認"
     }
   ]
 }

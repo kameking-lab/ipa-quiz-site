@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は1番。整腸、あせもなどの緩和、育毛、物品の消毒などは、4つとも効能として認められる範囲に含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。一部の指定医薬部外品では整腸を効能として表示できる。イ、医薬部外品の中には、あせもやただれの緩和・防止を目的とする製品がある。ウ、薬用育毛剤など、定められた範囲で育毛を効能とする医薬部外品がある。",
+      "say": "アの整腸は、指定医薬部外品の一部で認められます。イのあせもやただれを和らげたり防いだりする製品もあります。ウの育毛も、薬用育毛剤などの対象です。エの家具や器具などの消毒や殺菌についても、該当する医薬部外品があります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エは正です。用法などが限定された医薬部外品の殺菌消毒剤では、家具や器具等の消毒などを効能とするものがある。",
+      "say": "エの家具や器具などの消毒も、効能として認められる範囲です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正です。医薬部外品の中には、あせもやただれの緩和・防止を目的とする製品がある。",
+      "say": "イのあせもなどへの効能と、ウの育毛はいずれも認められます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは正、エは正です。一部の指定医薬部外品では整腸を効能として表示できる。",
+      "say": "アの整腸、ウの育毛、エの器具などの消毒はすべて認められる範囲です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正です。一部の指定医薬部外品では整腸を効能として表示できる。",
+      "say": "アの整腸も、イのあせもやただれの緩和も、該当する製品があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。用法などが限定された医薬部外品の殺菌消毒剤では、家具や器具等の消毒などを効能とするものがある。",
+      "say": "医薬部外品でも、製品の種類ごとに認められた範囲で、役割を表示できます。",
       "transform_codes": [
         "format"
       ],
@@ -243,32 +243,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -304,6 +304,32 @@
     {
       "claim": "アは正、イは正です。一部の指定医薬部外品では整腸を効能として表示できる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬部外品で認められる効能の例",
+      "rows": [
+        [
+          "胃腸",
+          "整腸"
+        ],
+        [
+          "皮膚",
+          "あせも・ただれの緩和や防止"
+        ],
+        [
+          "毛髪",
+          "育毛"
+        ],
+        [
+          "物品",
+          "家具・器具などの消毒・殺菌"
+        ]
+      ],
+      "caption": "医薬部外品で認められる効能の例"
     }
   ]
 }

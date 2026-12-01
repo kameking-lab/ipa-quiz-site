@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は4番。イの卸売の範囲と、ウの用量の決め方が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。要指導医薬品は一般用医薬品とは別の法定区分である。イ、卸売販売業者は店舗販売業者に要指導・一般用医薬品を、配置販売業者には一般用医薬品を取り扱い範囲内で販売する。ウ、医療用は医師等が患者に応じて処方量を決める一方、一般用はあらかじめ定められた用量で使用する。",
+      "say": "アの要指導医薬品と一般用医薬品は、法律で別の区分です。イの店舗販売業者は、卸売業者から要指導と一般用の薬を仕入れられます。配置販売業者は一般用に限られます。ウの医療用は患者を診察して量を決め、一般用はあらかじめ決められた用量で使います。エのがんなどの治療に対する効能は、要指導医薬品には認められません。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、エは誤です。要指導医薬品は一般用医薬品とは別の法定区分である。",
+      "say": "アは要指導を一般用に含めている点、エは医師の診療が必要な疾患への効能を認めている点が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正、エは誤です。要指導医薬品は一般用医薬品とは別の法定区分である。",
+      "say": "アの区分とエの効能の範囲が違います。イの卸売の取扱範囲は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、ウは正です。要指導医薬品は一般用医薬品とは別の法定区分である。",
+      "say": "アの要指導は別の区分です。イの仕入れの範囲と、ウの用量の説明は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ウは正、エは誤です。医療用は医師等が患者に応じて処方量を決める一方、一般用はあらかじめ定められた用量で使用する。",
+      "say": "ウの用量の違いは正しいです。エの疾患への効能は要指導医薬品では認められません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。通常は医師の診療が必要ながんや心臓病などに対する効能を、要指導医薬品に表示することは認められない。",
+      "say": "薬の区分によって、販売できる方法、用量の決め方、効能の範囲が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -235,15 +235,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -304,6 +304,32 @@
     {
       "claim": "ウは正、エは誤です。医療用は医師等が患者に応じて処方量を決める一方、一般用はあらかじめ定められた用量で使用する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の区分と販売業者",
+      "rows": [
+        [
+          "店舗販売業者",
+          "要指導医薬品・一般用医薬品を取り扱う"
+        ],
+        [
+          "配置販売業者",
+          "一般用医薬品の範囲"
+        ],
+        [
+          "一般用の用量",
+          "あらかじめ決められている"
+        ],
+        [
+          "要指導医薬品",
+          "一般用医薬品とは別区分"
+        ]
+      ],
+      "caption": "医薬品の区分と販売業者"
     }
   ]
 }

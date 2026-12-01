@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは誤り、ウは正しい、エは正しいです。",
+      "say": "正解は2番。イの、鼻炎の飲み薬と点鼻薬で成分や働きが重ならない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。皮膚感染症の場合は原因への対処を優先し、一時的な痒みの緩和を目的にアレルギー用薬を使わない。イ、鼻炎用内服薬と点鼻薬で作用が似た成分が重複し、副作用が出やすくなる場合がある。ウ、特異的な免疫グロブリンがアレルゲンを認識し、肥満細胞を刺激することでアレルギー反応が生じる。",
+      "say": "アは、感染症に似たかゆみに対して原因への対応を優先するという説明です。イの鼻炎薬は、使う場所が違っても、成分や働きが重なる場合があります。ウは体に入ったアレルゲンを免疫の仕組みが認識し、肥満細胞が刺激を受ける説明です。エは食品にできたヒスタミンなどでも、じんましんが起こる場合があるという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、エは正です。鼻炎用内服薬と点鼻薬で作用が似た成分が重複し、副作用が出やすくなる場合がある。",
+      "say": "イは、飲み薬と点鼻薬で成分の作用が重なる場合を見落としています。エの食品によるじんましんは正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは正です。特異的な免疫グロブリンがアレルゲンを認識し、肥満細胞を刺激することでアレルギー反応が生じる。",
+      "say": "ウは、免疫の仕組みがアレルゲンを認識して肥満細胞を刺激するという説明で、正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。皮膚感染症の場合は原因への対処を優先し、一時的な痒みの緩和を目的にアレルギー用薬を使わない。",
+      "say": "アの感染症への対処を優先する点は正しいです。イの飲み薬と点鼻薬は働きが重なる場合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正、エは正です。皮膚感染症の場合は原因への対処を優先し、一時的な痒みの緩和を目的にアレルギー用薬を使わない。",
+      "say": "アの原因への対処、ウの免疫反応、エの食品によるじんましんの説明は正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。食品中で生成したヒスタミンや類似物質を摂取することで、蕁麻疹が現れる場合がある。",
+      "say": "症状が似ていても原因はさまざまです。鼻炎薬を併用するときは、成分や働きが重ならないか確認します。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,15 +250,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],

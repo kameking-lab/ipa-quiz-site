@@ -155,7 +155,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、ウです。",
+      "say": "正解は2番。アの処方薬との併用への注意と、ウのサイシンの説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。セレギリンなどのモノアミン酸化酵素阻害薬はプソイドエフェドリンの代謝を妨げ、副作用の危険を高める。イ、ヨウ化イソプロパミドは抗コリン作用で鼻汁分泌を抑える目的で用いる。ウ、サイシンはケイリンサイシンなどの根と根茎に由来し、鼻づまりへの効果が期待される。",
+      "say": "アは、特定の治療薬を使う人では鼻炎薬の副作用が出やすいため、購入前に使っている薬を確認する場面です。イのヨウ化イソプロパミドは鼻水の分泌を抑える目的で入ります。ウのサイシンは根や根茎に由来し、鼻づまりへの働きを期待して配合します。エのベラドンナの成分が抑えるのは、主に副交感神経で使われるアセチルコリンの働きです。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは該当しません。ヨウ化イソプロパミドは抗コリン作用で鼻汁分泌を抑える目的で用いる。",
+      "say": "アの処方薬との併用の注意は正しいです。イの目的は炎症を抑えることではなく鼻水を抑えることです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは該当しません。ヨウ化イソプロパミドは抗コリン作用で鼻汁分泌を抑える目的で用いる。",
+      "say": "イは鼻水の分泌を抑える成分です。エで抑えるアセチルコリンの作用は、主に副交感神経に関わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -191,7 +191,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは該当しません。ベラドンナのアルカロイドが抑えるアセチルコリンの作用は主に副交感神経の伝達に関わる。",
+      "say": "ウのサイシンは正しいです。エは、主に働きが抑えられる神経系が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -199,7 +199,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。ベラドンナのアルカロイドが抑えるアセチルコリンの作用は主に副交感神経の伝達に関わる。",
+      "say": "鼻炎用の内服薬では、鼻水と鼻づまりにどの成分が働くかを確認し、処方薬との併用にも注意します。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -235,7 +235,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -256,6 +256,28 @@
     {
       "claim": "エは該当しません。ベラドンナのアルカロイドが抑えるアセチルコリンの作用は主に副交感神経の伝達に関わる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "鼻炎薬の成分と注意",
+      "rows": [
+        [
+          "ヨウ化イソプロパミド",
+          "鼻水を抑える"
+        ],
+        [
+          "サイシン",
+          "鼻づまりへの働きを期待"
+        ],
+        [
+          "ベラドンナの成分",
+          "抗コリン作用"
+        ]
+      ],
+      "caption": "鼻炎薬の成分と注意"
     }
   ]
 }

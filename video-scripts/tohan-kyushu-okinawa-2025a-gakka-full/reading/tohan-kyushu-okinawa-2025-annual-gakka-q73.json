@@ -270,7 +270,7 @@
       "id": "reveal-22",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は2番。エのビオジアスターゼの配合目的が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -280,7 +280,7 @@
       "id": "reason-23",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。ピレンゼピンは抗コリン作用を持ち、排尿困難や緑内障を悪化させるおそれがある。イ、メタケイ酸アルミン酸マグネシウムは制酸に加えて胃粘膜の保護も期待される。ウ、腎機能が低下している場合には、炭酸水素ナトリウムに含まれるナトリウムが排泄されにくくなる。",
+      "say": "アのピレンゼピンは、排尿の困難や緑内障の症状を悪化させるおそれがあります。イのメタケイ酸アルミン酸マグネシウムには、胃酸を中和し胃の粘膜を守る働きがあります。ウの炭酸水素ナトリウムは、腎臓病の人ではナトリウムの排出に注意が必要です。エのビオジアスターゼは、食べ物の消化を助ける酵素です。",
       "transform_codes": [
         "format"
       ],
@@ -290,7 +290,7 @@
       "id": "reason-24",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エは誤です。ビオジアスターゼは消化酵素で、味や香りを刺激する健胃成分とは作用が異なる。",
+      "say": "エは味や香りで胃の働きを促す成分の説明です。ビオジアスターゼは消化酵素です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -298,7 +298,7 @@
       "id": "reason-25",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正、エは誤です。メタケイ酸アルミン酸マグネシウムは制酸に加えて胃粘膜の保護も期待される。",
+      "say": "イの胃酸の中和と粘膜の保護はどちらも正しいです。ウのナトリウムがたまりやすくなる注意も正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -306,7 +306,7 @@
       "id": "reason-26",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは正です。ピレンゼピンは抗コリン作用を持ち、排尿困難や緑内障を悪化させるおそれがある。",
+      "say": "アの排尿困難や緑内障に関する注意と、ウの腎臓病に関する注意は正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -314,7 +314,7 @@
       "id": "reason-27",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、エは誤です。ピレンゼピンは抗コリン作用を持ち、排尿困難や緑内障を悪化させるおそれがある。",
+      "say": "アは持病や症状への注意、イは制酸と粘膜保護の説明です。エのビオジアスターゼの目的が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -322,7 +322,7 @@
       "id": "summary-28",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。ビオジアスターゼは消化酵素で、味や香りを刺激する健胃成分とは作用が異なる。",
+      "say": "消化酵素は食べ物の分解を助け、制酸成分は胃酸を中和します。",
       "transform_codes": [
         "format"
       ],
@@ -334,7 +334,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-24"
     },
@@ -350,7 +350,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-25"
     },
@@ -358,15 +358,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-26"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-27"
     }
@@ -408,6 +408,32 @@
     {
       "claim": "アは正、イは正、エは誤です。ピレンゼピンは抗コリン作用を持ち、排尿困難や緑内障を悪化させるおそれがある。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-23",
+      "kind": "table",
+      "title": "胃腸薬の成分と働き",
+      "rows": [
+        [
+          "ピレンゼピン",
+          "胃酸の分泌を抑える"
+        ],
+        [
+          "メタケイ酸アルミン酸Mg",
+          "胃酸を中和し、胃粘膜を保護"
+        ],
+        [
+          "炭酸水素Na",
+          "胃酸を中和。腎臓病ではNaの排出に注意"
+        ],
+        [
+          "ビオジアスターゼ",
+          "消化酵素"
+        ]
+      ],
+      "caption": "胃腸薬の成分と働き"
     }
   ]
 }

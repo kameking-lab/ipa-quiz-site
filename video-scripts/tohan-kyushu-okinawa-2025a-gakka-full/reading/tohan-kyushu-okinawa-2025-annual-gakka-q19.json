@@ -175,7 +175,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは誤りです。",
+      "say": "正解は2番。アのサリドマイド被害と、イのエイチアイブイ訴訟の説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。催眠鎮静剤等の使用で胎児の発達に影響が出たことに対する損害賠償訴訟である。イ、原因となったのは汚染血漿由来の血液凝固因子製剤である。ウ、サリドマイド訴訟では1974年に国および製薬企業との和解が成立した。",
+      "say": "アは妊娠中の薬の使用によって、生まれた子どもに健康被害が生じた訴訟です。イは血液凝固因子製剤によるエイチアイブイ感染被害の訴訟です。ウは未和解としていますが、サリドマイド訴訟は1974年に和解しました。エの1979年の副作用被害救済制度は、サリドマイドやスモンの薬害を教訓に創設されました。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エは誤です。1980年に始まった副作用被害救済制度はスモン訴訟等を契機としている。",
+      "say": "エの制度創設は、サリドマイドやスモンの薬害が教訓です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -203,7 +203,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは誤です。原因となったのは汚染血漿由来の血液凝固因子製剤である。",
+      "say": "イは血液製剤による感染被害の説明で正しいです。ウは1974年に和解したことを見落としています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -211,7 +211,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは誤、エは誤です。催眠鎮静剤等の使用で胎児の発達に影響が出たことに対する損害賠償訴訟である。",
+      "say": "アの妊娠中の薬による被害は正しく、ウの未和解とエの創設の経緯が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -219,7 +219,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、エは誤です。催眠鎮静剤等の使用で胎児の発達に影響が出たことに対する損害賠償訴訟である。",
+      "say": "アとイはそれぞれの被害を説明しており正しいです。エの制度創設の背景が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -227,7 +227,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。1980年に始まった副作用被害救済制度はスモン訴訟等を契機としている。",
+      "say": "薬害の問題は、被害の原因、和解、教訓から整備した制度を分けて整理します。",
       "transform_codes": [
         "format"
       ],
@@ -239,8 +239,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -255,7 +255,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -263,15 +263,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -313,6 +313,28 @@
     {
       "claim": "アは正、イは正、エは誤です。催眠鎮静剤等の使用で胎児の発達に影響が出たことに対する損害賠償訴訟である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬害訴訟と救済制度",
+      "rows": [
+        [
+          "サリドマイド訴訟",
+          "出生児の健康被害。1974年に和解"
+        ],
+        [
+          "HIV訴訟",
+          "血液製剤による感染被害"
+        ],
+        [
+          "副作用被害救済制度",
+          "1979年に創設"
+        ]
+      ],
+      "caption": "薬害訴訟と救済制度"
     }
   ]
 }

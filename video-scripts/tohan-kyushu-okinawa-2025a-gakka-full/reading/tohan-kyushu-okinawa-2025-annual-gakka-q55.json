@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウ、エです。",
+      "say": "正解は4番。ウのテオフィリンと、エのセンノシドを含む薬に、この授乳の注意が載ります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。デキストロメトルファンは鎮咳成分で、設問の授乳中に服用又は授乳を避ける成分には該当しない。イ、水酸化アルミニウムは制酸成分であり、設問の授乳制限ではなく透析中の使用などに注意する。ウ、テオフィリンは乳児の神経過敏を起こし得るため、授乳中は成分の服用を避けるか、服用する場合は授乳を避ける。",
+      "say": "ウはテオフィリンを含むせきやたんの薬、エはセンノシドを含む便秘薬です。成分や代謝物が母乳へ移り、乳児に影響することがあるため、この注意が載ります。アのデキストロメトルファンと、イの水酸化アルミニウムゲルは、設問の授乳に関する表示には当てはまりません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。デキストロメトルファンは鎮咳成分で、設問の授乳中に服用又は授乳を避ける成分には該当しない。",
+      "say": "アとイの成分は、設問で示された授乳の注意の対象ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。デキストロメトルファンは鎮咳成分で、設問の授乳中に服用又は授乳を避ける成分には該当しない。",
+      "say": "ウは該当します。アのせき止め成分は、この注意の対象として挙げられていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは該当しません。水酸化アルミニウムは制酸成分であり、設問の授乳制限ではなく透析中の使用などに注意する。",
+      "say": "エは該当します。イの水酸化アルミニウムゲルは、この注意に該当しません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。センノシドは乳汁を介して乳児に下痢を起こすおそれがあるため、服用しないか、服用する場合は授乳を避ける。",
+      "say": "授乳中に薬を選ぶときは、添付文書のしてはいけないことの欄を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -212,15 +212,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -257,6 +257,28 @@
     {
       "claim": "イは該当しません。水酸化アルミニウムは制酸成分であり、設問の授乳制限ではなく透析中の使用などに注意する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "授乳中の使用に注意する成分",
+      "rows": [
+        [
+          "せき・たんの薬",
+          "テオフィリン"
+        ],
+        [
+          "便秘薬",
+          "センノシド"
+        ],
+        [
+          "添付文書",
+          "服用を避けるか、服用時は授乳を避ける"
+        ]
+      ],
+      "caption": "授乳中の使用に注意する成分"
     }
   ]
 }

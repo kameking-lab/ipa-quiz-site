@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。イの同じ都道府県内の本籍変更と、エの販売従事登録証の交付についての説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。試験の受験時と販売従事登録時には、実務経験は要件とされていない。イ、同一都道府県内で本籍の市区町村などが変わっても、登録事項である本籍地の都道府県名が同じなら変更届は不要である。ウ、販売従事登録を重複して複数の都道府県から受けることはできない。",
+      "say": "アの販売従事登録に実務経験は求められません。イの名簿に載る本籍の項目は都道府県名なので、同じ都道府県内で本籍が変わっても、その変更届は不要です。ウは複数の都道府県で登録を受けるとしていますが、受けられるのは1か所です。エのとおり、登録を受けた人に知事が登録証を交付します。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。試験の受験時と販売従事登録時には、実務経験は要件とされていない。",
+      "say": "イは正しいです。アの実務経験は販売従事登録の要件ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。試験の受験時と販売従事登録時には、実務経験は要件とされていない。",
+      "say": "アは実務経験の要件が違い、ウは複数の都道府県で重複して登録できるとした点が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。販売従事登録を重複して複数の都道府県から受けることはできない。",
+      "say": "エの登録証は正しいです。ウの複数の都道府県からの登録はできません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。販売従事登録を行った都道府県知事が販売従事登録証を交付する。",
+      "say": "本籍の届出は名簿の記載事項が変わるかを確認し、登録は1か所で受けます。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -220,8 +220,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -257,6 +257,32 @@
     {
       "claim": "ウは該当しません。販売従事登録を重複して複数の都道府県から受けることはできない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "販売従事登録で確認すること",
+      "rows": [
+        [
+          "登録時の実務経験",
+          "要件ではない"
+        ],
+        [
+          "本籍の登録事項",
+          "都道府県名"
+        ],
+        [
+          "登録を受ける先",
+          "1か所"
+        ],
+        [
+          "登録証",
+          "都道府県知事が交付"
+        ]
+      ],
+      "caption": "販売従事登録で確認すること"
     }
   ]
 }

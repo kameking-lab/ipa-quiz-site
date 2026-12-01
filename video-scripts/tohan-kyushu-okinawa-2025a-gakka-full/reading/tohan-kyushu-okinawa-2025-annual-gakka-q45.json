@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、ウです。",
+      "say": "正解は2番。透析を受けている人が使用しないのは、アのスクラルファートとウのアルジオキサです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。スクラルファートはアルミニウムを含み、透析中の人はアルミニウムの蓄積による脳症や骨症を防ぐため使用しない。イ、テプレノンは胃粘膜を保護する成分で、アルミニウムの蓄積による透析中の使用禁止には該当しない。ウ、アルジオキサにはアルミニウムが含まれ、透析中の人は脳症や骨症のおそれから使用を避ける。",
+      "say": "アとウには、どちらもアルミニウムが含まれます。透析を受けている人では、長く使ってアルミニウムが体にたまると、脳や骨に健康被害が出た報告があります。イのテプレノンとエの銅クロロフィリンカリウムは、この理由での使用禁止の対象ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは該当しません。テプレノンは胃粘膜を保護する成分で、アルミニウムの蓄積による透析中の使用禁止には該当しない。",
+      "say": "アは該当します。イのテプレノンは、このアルミニウムに関する注意には該当しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは該当しません。テプレノンは胃粘膜を保護する成分で、アルミニウムの蓄積による透析中の使用禁止には該当しない。",
+      "say": "イとエはいずれも、アルミニウム蓄積を理由とするこの禁止の対象から外れます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エは該当しません。銅クロロフィリンカリウムは銅を含む成分で、アルミニウムを含む胃腸薬に特有の設問の注意には該当しない。",
+      "say": "ウは該当します。エの銅クロロフィリンカリウムは、この注意の対象ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。銅クロロフィリンカリウムは銅を含む成分で、アルミニウムを含む胃腸薬に特有の設問の注意には該当しない。",
+      "say": "透析を受けている人は、胃腸薬を使う前に、成分と使用できない人の欄を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -228,15 +228,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "エは該当しません。銅クロロフィリンカリウムは銅を含む成分で、アルミニウムを含む胃腸薬に特有の設問の注意には該当しない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "透析を受けている人が避ける胃腸薬の成分",
+      "rows": [
+        [
+          "ア",
+          "スクラルファート"
+        ],
+        [
+          "ウ",
+          "アルジオキサ"
+        ],
+        [
+          "理由",
+          "アルミニウムの蓄積による健康被害を防ぐ"
+        ]
+      ],
+      "caption": "透析を受けている人が避ける胃腸薬の成分"
     }
   ]
 }

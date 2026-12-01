@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは誤り、エは誤りです。",
+      "say": "正解は4番。イの、購入者の相談を受け付ける窓口の情報が記載される、という説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。病気の予防や症状の改善に役立つ養生訓の記載は任意である。イ、消費者相談窓口には製造販売業者等の担当部門、電話番号や受付時間などが記載される。ウ、守らないと症状悪化や事故などにつながる事項は、してはいけないこと、に記載される。",
+      "say": "アの養生訓は予防や回復に役立つ生活上の助言で、必須ではありません。イの相談窓口には担当部署、電話番号、受付時間などが載ります。ウの守らないと症状が悪くなる事項は、してはいけないことの欄です。エの薬効名は薬の働きを表す名前で、販売名に含まれていれば省略できます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、エは誤です。病気の予防や症状の改善に役立つ養生訓の記載は任意である。",
+      "say": "アの養生訓は任意です。エの薬効名は販売名に含まれていれば省略できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正、ウは誤です。病気の予防や症状の改善に役立つ養生訓の記載は任意である。",
+      "say": "アは必須ではなく、イの連絡先は記載します。ウの注意は、してはいけないことの欄です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは誤です。守らないと症状悪化や事故などにつながる事項は、してはいけないこと、に記載される。",
+      "say": "ウの症状悪化や事故を防ぐための禁止事項は、してはいけないことの欄です。",
       "transform_codes": [
         "format"
       ],
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは誤、エは誤です。消費者相談窓口には製造販売業者等の担当部門、電話番号や受付時間などが記載される。",
+      "say": "イの相談窓口は記載され、ウの注意は、してはいけないことの欄です。エの薬効名は省ける場合があります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。販売名に薬効名が含まれる場合は、薬効名の別記を省くことができる。",
+      "say": "説明書の項目には、相談したいときの連絡先と、使用時に守るべき注意が載っています。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -252,8 +252,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -305,6 +305,32 @@
     {
       "claim": "イは正、ウは誤、エは誤です。消費者相談窓口には製造販売業者等の担当部門、電話番号や受付時間などが記載される。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "添付文書の記載項目",
+      "rows": [
+        [
+          "相談窓口",
+          "担当部署・電話番号・受付時間など"
+        ],
+        [
+          "養生訓",
+          "任意で記載"
+        ],
+        [
+          "重大な禁止事項",
+          "してはいけないこと"
+        ],
+        [
+          "薬効名",
+          "販売名に含まれる場合は省略可"
+        ]
+      ],
+      "caption": "添付文書の記載項目"
     }
   ]
 }

@@ -155,7 +155,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。イの飲み込みにくさと、エの情報を伝えるときの配慮が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。記載要領の留意事項では65歳以上を高齢者の目安とする。イ、嚥下機能が低下していると錠剤などを喉につまらせやすい。ウ、加齢による生理機能の変化には個人差があり、年齢だけで副作用の危険性を判断できない。",
+      "say": "アの高齢者の目安は70歳ではなく65歳以上です。イのように飲み込む力が落ちると、内服薬が喉につかえることがあります。ウは年齢で副作用の危険性を判断できるとしていますが、体の機能の変化には個人差があります。エの読みやすい文字や、本人が理解できる速さでの説明は必要な配慮です。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。記載要領の留意事項では65歳以上を高齢者の目安とする。",
+      "say": "アは年齢の目安が違います。通知での目安は65歳以上です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。記載要領の留意事項では65歳以上を高齢者の目安とする。",
+      "say": "アの年齢が違い、ウのように年齢だけで副作用の危険性を判断することもできません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -191,7 +191,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。加齢による生理機能の変化には個人差があり、年齢だけで副作用の危険性を判断できない。",
+      "say": "ウは体の機能の変化に個人差があることを見落としています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -199,7 +199,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。視力や理解しやすさに配慮し、相手に情報が伝わったか確かめながら説明することが重要である。",
+      "say": "年齢の目安は制度上の区分です。説明の仕方や薬の形は、その人の状態を見て考えます。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -219,8 +219,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -235,8 +235,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -256,6 +256,28 @@
     {
       "claim": "ウは該当しません。加齢による生理機能の変化には個人差があり、年齢だけで副作用の危険性を判断できない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "高齢者への販売時の配慮",
+      "rows": [
+        [
+          "年齢の目安",
+          "65歳以上"
+        ],
+        [
+          "飲み込み",
+          "内服薬が喉に詰まることがある"
+        ],
+        [
+          "情報提供",
+          "文字の見やすさ・説明の速さ"
+        ]
+      ],
+      "caption": "高齢者への販売時の配慮"
     }
   ]
 }

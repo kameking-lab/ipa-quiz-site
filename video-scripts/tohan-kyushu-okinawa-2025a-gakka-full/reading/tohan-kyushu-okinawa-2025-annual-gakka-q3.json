@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は3番。用量と作用の関係を述べたアとウが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。効果とリスクは投与量と作用の強さの関係から評価する。イ、治療量の超過だけでなく、少量の長期投与でも毒性が生じることがある。ウ、治療量の上限を超えると有害反応が強く現れ、中毒量を経て致死量に至る。",
+      "say": "アは、薬の量によって効き目と副作用の出方が変わるという説明です。イは少量なら長期間続けても安全としますが、少量でも使い続けると害が出ることがあります。ウのように、決められた用量を超えると有害な反応が強まるおそれがあります。エの指標は人の臨床試験で求めるものではありません。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは正です。治療量の超過だけでなく、少量の長期投与でも毒性が生じることがある。",
+      "say": "イは、少量を長く使う場合の害を見落としています。ウの量と有害反応の関係は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エは誤です。エルディー50は試験動物を用いて求める、薬物の急性毒性の指標である。",
+      "say": "エのエルディーごじゅうは、非臨床の指標です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -212,7 +212,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、エは誤です。効果とリスクは投与量と作用の強さの関係から評価する。",
+      "say": "アの量と作用の関係は正しいです。イの長期使用の断定とエの臨床試験の説明が誤りです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -220,7 +220,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正です。効果とリスクは投与量と作用の強さの関係から評価する。",
+      "say": "アとウは、用量と効き目や有害反応の関係を述べています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -228,7 +228,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。エルディー50は試験動物を用いて求める、薬物の急性毒性の指標である。",
+      "say": "薬の安全性は、量だけでなく使う期間も関係します。用法と用量を守ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -242,7 +242,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,8 +250,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -266,7 +266,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -274,8 +274,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -316,6 +316,28 @@
     {
       "claim": "アは正、ウは正です。効果とリスクは投与量と作用の強さの関係から評価する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "用量と安全性",
+      "rows": [
+        [
+          "用量",
+          "効き目と有害な反応の出方に関係"
+        ],
+        [
+          "長期の使用",
+          "少量でも害が出る場合がある"
+        ],
+        [
+          "LD50",
+          "非臨床の急性毒性指標"
+        ]
+      ],
+      "caption": "用量と安全性"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は2番。ウの、報告書のすべての欄を埋めなければならない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。因果関係が確定していなくても疑いがあれば報告対象となり得る。イ、再発防止など安全対策上必要であれば、誤用による健康被害も報告する。ウ、報告の時点で把握できる情報を記載し、不明な項目があるために報告を見送る必要はない。",
+      "say": "アは薬が原因と確定していない場合も報告の対象になり得るという話です。イの過量使用や誤用による被害も、安全対策に必要なら報告します。ウは不明な欄まで埋めるとしていますが、把握できた情報で報告できます。エの報告用紙はピーエムディーエーのウェブサイトで入手できます。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ウは誤です。報告の時点で把握できる情報を記載し、不明な項目があるために報告を見送る必要はない。",
+      "say": "ウはすべての欄を埋めるとしていますが、不明な情報があっても報告できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは誤、エは正です。再発防止など安全対策上必要であれば、誤用による健康被害も報告する。",
+      "say": "イの誤用による被害も報告対象です。ウは全欄必須ではなく、エの用紙の入手先も正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、エは正です。因果関係が確定していなくても疑いがあれば報告対象となり得る。",
+      "say": "アは因果関係が未確定でも対象になります。エの用紙はピーエムディーエーで入手できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、ウは誤です。因果関係が確定していなくても疑いがあれば報告対象となり得る。",
+      "say": "アの因果関係が未確定な場合も、イの誤用も報告対象になり得ます。ウの記入条件は厳し過ぎます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。医薬関係者向けの副作用等の報告様式はピーエムディーエーのウェブサイトから入手できる。",
+      "say": "副作用の疑いを報告するときは、分からないところがあっても、把握できた内容を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -236,8 +236,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -252,7 +252,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -260,7 +260,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -310,6 +310,32 @@
     {
       "claim": "アは正、イは正、ウは誤です。因果関係が確定していなくても疑いがあれば報告対象となり得る。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "副作用等の報告で確認すること",
+      "rows": [
+        [
+          "原因が不明確",
+          "報告対象になり得る"
+        ],
+        [
+          "誤用や過量使用",
+          "安全対策に必要なら報告"
+        ],
+        [
+          "不明な欄",
+          "把握できた情報で提出"
+        ],
+        [
+          "報告様式",
+          "PMDAのウェブサイト"
+        ]
+      ],
+      "caption": "副作用等の報告で確認すること"
     }
   ]
 }

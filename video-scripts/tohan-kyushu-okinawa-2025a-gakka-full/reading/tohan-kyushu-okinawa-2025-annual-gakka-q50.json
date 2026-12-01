@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは正しい、エは誤りです。",
+      "say": "正解は2番。エの、一般用医薬品では乱用や依存が起きない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。ダメ。ゼッタイ。普及運動は6月20日から7月19日まで行われ、10月17日から23日は、薬と健康の週間、である。イ、適正使用の知識は小中学生の頃から身につけることが重要である。ウ、登録販売者には、セルフメディケーションの普及と適正使用のための啓発への積極的な参加が期待される。",
+      "say": "アの薬物乱用を防ぐ普及運動は、毎年6月20日から7月19日です。イは、小中学生のうちから薬の適切な使い方を学ぶ大切さを述べています。ウの登録販売者も啓発活動への協力が期待されています。エは違法薬物の問題に限っていますが、市販薬の乱用でも依存が起こる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エは誤です。習慣性のある成分を含む一般用医薬品でも薬物依存が生じる場合がある。",
+      "say": "エは、市販の薬でも乱用や依存が生じることを見落としています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正、エは誤です。適正使用の知識は小中学生の頃から身につけることが重要である。",
+      "say": "イの小中学生への教育と、ウの登録販売者の協力は必要です。エは市販薬の乱用を除いている点が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは正です。ダメ。ゼッタイ。普及運動は6月20日から7月19日まで行われ、10月17日から23日は、薬と健康の週間、である。",
+      "say": "アは6月20日からの活動の説明で正しく、ウも登録販売者に期待される役割です。",
       "transform_codes": [
         "format"
       ],
@@ -217,7 +217,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正です。ダメ。ゼッタイ。普及運動は6月20日から7月19日まで行われ、10月17日から23日は、薬と健康の週間、である。",
+      "say": "アの普及運動の日程と、イの小中学生のころから学ぶ大切さはどちらも正しいです。",
       "transform_codes": [
         "format"
       ],
@@ -227,7 +227,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。習慣性のある成分を含む一般用医薬品でも薬物依存が生じる場合がある。",
+      "say": "薬の適切な使い方は、年齢の低いうちから学び、市販薬でも決められた使い方を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -239,8 +239,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -255,7 +255,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -263,16 +263,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -313,6 +313,28 @@
     {
       "claim": "アは正、イは正です。「ダメ。ゼッタイ。」普及運動は6月20日から7月19日まで行われ、10月17日から23日は「薬と健康の週間」である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬の適正使用を周知する取組",
+      "rows": [
+        [
+          "ダメ。ゼッタイ。普及運動",
+          "6月20日～7月19日"
+        ],
+        [
+          "小中学生",
+          "薬の適切な使い方を学ぶ"
+        ],
+        [
+          "登録販売者",
+          "啓発活動に参加・協力"
+        ]
+      ],
+      "caption": "薬の適正使用を周知する取組"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は4番。イの施錠した第一類の陳列と、エの要指導医薬品の陳列条件が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。一般用医薬品はリスク区分ごとに陳列し、情報提供設備内に置く場合も区分を分ける。イ、施錠した陳列設備で保管する第一類医薬品は、専用の陳列区画外にも置ける。ウ、指定第二類医薬品の7メートル以内の陳列には施錠などによる例外があり、販売者が薬剤師かどうかはその例外の条件ではない。",
+      "say": "アの一般用医薬品は、情報提供設備の中でもリスク区分ごとに陳列します。イは、第一類の陳列設備に鍵がかかっていれば専用の区画の外でもよいという話です。ウの指定第二類には情報提供設備から7メートル以内という原則があります。例外は施錠などの条件で決まり、誰が販売するかでは決まりません。エの要指導医薬品も、定められた区画や、購入者が直接触れられない設備などに置きます。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、エは正です。一般用医薬品はリスク区分ごとに陳列し、情報提供設備内に置く場合も区分を分ける。",
+      "say": "アの情報提供設備内でも、一般用医薬品はリスク区分を分けます。エの要指導医薬品の陳列条件は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正、ウは誤です。一般用医薬品はリスク区分ごとに陳列し、情報提供設備内に置く場合も区分を分ける。",
+      "say": "アの区分別の陳列、イの施錠時の例外、ウの距離の例外の条件を誤っています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ウは誤、エは正です。指定第二類医薬品の7メートル以内の陳列には施錠などによる例外があり、販売者が薬剤師かどうかはその例外の条件ではない。",
+      "say": "ウの例外は薬剤師が販売する場合ではありません。エの要指導医薬品の陳列条件は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは誤、エは正です。施錠した陳列設備で保管する第一類医薬品は、専用の陳列区画外にも置ける。",
+      "say": "イの施錠した設備での例外は正しいです。ウは薬剤師という例外条件が違い、エも正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。要指導医薬品は原則として専用の陳列区画内に置き、施錠設備や購入者が直接触れられない設備なら例外となる。",
+      "say": "陳列の例外を判断するときは、販売者の資格と取り違えず、設備や距離の条件を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -244,15 +244,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -305,6 +305,32 @@
     {
       "claim": "イは正、ウは誤、エは正です。施錠した陳列設備で保管する第一類医薬品は、専用の陳列区画外にも置ける。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬局や店舗での医薬品の陳列",
+      "rows": [
+        [
+          "一般用医薬品",
+          "リスク区分を分けて陳列"
+        ],
+        [
+          "第1類医薬品",
+          "施錠設備なら専用区画外にも陳列可"
+        ],
+        [
+          "指定第2類医薬品",
+          "原則、情報提供設備から7 m以内"
+        ],
+        [
+          "要指導医薬品",
+          "専用区画や直接触れられない設備など"
+        ]
+      ],
+      "caption": "薬局や店舗での医薬品の陳列"
     }
   ]
 }

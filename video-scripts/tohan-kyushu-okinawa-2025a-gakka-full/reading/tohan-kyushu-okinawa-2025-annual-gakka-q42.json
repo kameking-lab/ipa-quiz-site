@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。糖尿病の人に事前相談を求めるのは、イのトリメトキノールとエのマオウです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。パパベリンは平滑筋に直接作用する鎮痙成分で、設問の糖尿病の相談表示には該当しない。イ、トリメトキノールはアドレナリン作動成分であり、血糖値への影響を考慮して糖尿病のある人は使用前に相談する。ウ、グリチルリチン酸二カリウムは偽アルドステロン症に注意する成分で、設問の糖尿病の相談表示には該当しない。",
+      "say": "イのトリメトキノール塩酸塩水和物と、エのマオウを含む薬では、糖尿病のある人は使う前に相談します。どちらも交感神経の働きに関係し、血糖値に影響する場合があるためです。アのパパベリンとウのグリチルリチン酸二カリウムは、設問の糖尿病に関する表示の対象から外れます。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。パパベリンは平滑筋に直接作用する鎮痙成分で、設問の糖尿病の相談表示には該当しない。",
+      "say": "イは当てはまります。アのパパベリンは設問の表示に当てはまりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -184,7 +184,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。パパベリンは平滑筋に直接作用する鎮痙成分で、設問の糖尿病の相談表示には該当しない。",
+      "say": "アのパパベリンとウのグリチルリチン酸二カリウムは、この糖尿病の相談表示に当てはまりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -192,7 +192,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。グリチルリチン酸二カリウムは偽アルドステロン症に注意する成分で、設問の糖尿病の相談表示には該当しない。",
+      "say": "エは当てはまります。ウはむくみなどにつながる副作用に注意する成分ですが、この表示には当てはまりません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -200,7 +200,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。マオウには交感神経を刺激する作用があり、糖尿病のある人は使用前に相談する。",
+      "say": "添付文書の相談することの欄で、持病に当てはまる項目があるか確認します。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -220,8 +220,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "ウは該当しません。グリチルリチン酸二カリウムは偽アルドステロン症に注意する成分で、設問の糖尿病の相談表示には該当しない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "糖尿病の人が使用前に相談する成分",
+      "rows": [
+        [
+          "イ",
+          "トリメトキノール塩酸塩水和物"
+        ],
+        [
+          "エ",
+          "マオウ"
+        ],
+        [
+          "理由",
+          "血糖値に影響する場合がある"
+        ]
+      ],
+      "caption": "糖尿病の人が使用前に相談する成分"
     }
   ]
 }

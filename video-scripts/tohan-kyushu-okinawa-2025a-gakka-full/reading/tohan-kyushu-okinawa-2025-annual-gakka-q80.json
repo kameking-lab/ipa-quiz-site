@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は3番。アの局所麻酔と、ウの粘膜を守って出血を抑える働きが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。プロカインは局所麻酔作用を持ち、知覚神経の刺激伝導を可逆的に遮断する。イ、アルミニウムクロルヒドロキシアラントイネートは、傷ついた組織の修復を促す成分である。ウ、タンニン酸は粘膜のタンパク質と結合して膜を形成し、粘膜を保護して止血を助ける。",
+      "say": "アのプロカインは、その場所の神経に刺激が伝わるのを一時的に止めます。イのアルミニウムクロルヒドロキシアラントイネートは傷ついた組織の修復を助けます。ウのタンニン酸は粘膜の表面に膜を作って保護します。エのクロタミトンは冷たさではなく、温かい刺激でかゆみを和らげます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは正です。アルミニウムクロルヒドロキシアラントイネートは、傷ついた組織の修復を促す成分である。",
+      "say": "イの成分は組織の修復に使い、ウのタンニン酸は粘膜を守ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エは誤です。クロタミトンは局所への温感刺激でかゆみを抑える目的で用いる。",
+      "say": "エのクロタミトンが生じさせるのは温かい刺激です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。プロカインは局所麻酔作用を持ち、知覚神経の刺激伝導を可逆的に遮断する。",
+      "say": "アのプロカインは局所麻酔成分です。イの成分は組織の修復を助けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正、エは誤です。プロカインは局所麻酔作用を持ち、知覚神経の刺激伝導を可逆的に遮断する。",
+      "say": "アの局所麻酔とウの粘膜保護は正しいです。エの熱さと冷たさの説明が逆です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。クロタミトンは局所への温感刺激でかゆみを抑える目的で用いる。",
+      "say": "外用の痔の薬には、痛みを抑える成分、組織の修復を助ける成分、粘膜を守る成分があります。",
       "transform_codes": [
         "format"
       ],
@@ -234,16 +234,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,32 @@
     {
       "claim": "アは正、ウは正、エは誤です。プロカインは局所麻酔作用を持ち、知覚神経の刺激伝導を可逆的に遮断する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "外用の痔の薬の成分",
+      "rows": [
+        [
+          "プロカイン",
+          "局所麻酔"
+        ],
+        [
+          "アルミニウムクロルヒドロキシアラントイネート",
+          "組織の修復を助ける"
+        ],
+        [
+          "タンニン酸",
+          "粘膜を保護し止血を助ける"
+        ],
+        [
+          "クロタミトン",
+          "温かい刺激でかゆみを抑える"
+        ]
+      ],
+      "caption": "外用の痔の薬の成分"
     }
   ]
 }

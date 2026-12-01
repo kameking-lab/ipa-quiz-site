@@ -172,7 +172,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、エは誤りです。",
+      "say": "正解は3番。アの知識の更新と、ウの健康相談や受診の案内が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。登録販売者は安全な使用を支援するため、医薬品等に関する正確で新しい知識の修得に努める。イ、購入者が理解できるよう、相手に応じた分かりやすい表現を使う。ウ、健康相談、適切な販売や必要時の受診勧奨は登録販売者が担う支援である。",
+      "say": "アは新しい情報を学ぶという、販売者の役割です。イは誰にも同じ専門用語で説明するとしています。相手が理解できる言葉を選びます。ウのように、相談を受け、必要なら受診につなぎます。エの税制では2022年に対象が広がりましたが、対象の薬は定められています。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは正、エは誤です。購入者が理解できるよう、相手に応じた分かりやすい表現を使う。",
+      "say": "イは全員に同じ言葉で話すとしており、ウの相談支援は正しいです。エは税制の対象を広くし過ぎています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エは誤です。2022年の見直しで対象は一部の薬効へ拡大されたが、すべての一般用医薬品が所得控除の対象となったわけではない。",
+      "say": "エの見直しで薬の範囲は広がりましたが、すべての一般用医薬品には広がっていません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -208,7 +208,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。登録販売者は安全な使用を支援するため、医薬品等に関する正確で新しい知識の修得に努める。",
+      "say": "アの知識の更新は必要です。イは相手に合わせて伝える点を見落としています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -216,7 +216,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正です。登録販売者は安全な使用を支援するため、医薬品等に関する正確で新しい知識の修得に努める。",
+      "say": "アの最新知識の習得と、ウの健康相談や受診案内はともに正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -224,7 +224,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。2022年の見直しで対象は一部の薬効へ拡大されたが、すべての一般用医薬品が所得控除の対象となったわけではない。",
+      "say": "健康を自分で管理する人を支えるには、理解できる説明と、必要なときの受診案内が大切です。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -244,8 +244,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -260,7 +260,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -268,8 +268,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -310,6 +310,28 @@
     {
       "claim": "アは正、ウは正です。登録販売者は安全な使用を支援するため、医薬品等に関する正確で新しい知識の修得に努める。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "セルフメディケーションの支援",
+      "rows": [
+        [
+          "登録販売者",
+          "知識を更新し、相手に合わせて説明"
+        ],
+        [
+          "健康相談",
+          "適切な販売や受診の案内"
+        ],
+        [
+          "税制",
+          "対象品目が定められている"
+        ]
+      ],
+      "caption": "セルフメディケーションの支援"
     }
   ]
 }

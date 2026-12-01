@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は2番。ウの、点眼薬を家族で共用する、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。シロップは開封すると変質しやすいため、製品の指示に従って冷蔵庫などで保管する。イ、別容器に移すと内容物の識別が難しくなり、誤用や品質の低下につながるおそれがある。ウ、容器先端がまつげなどに触れて中身が汚染されている可能性があるため、点眼薬の共用を避ける。",
+      "say": "アのシロップ剤は開封後に変質しやすいため、製品の指示に従って保管します。イの別容器への移し替えは、薬を間違える原因になります。ウの点眼薬を共用すると、容器に付いた汚れなどが別の人に移るおそれがあります。エの可燃性ガスを使う製品では、容器と添付文書に保管上の注意があります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ウは誤、エは正です。容器先端がまつげなどに触れて中身が汚染されている可能性があるため、点眼薬の共用を避ける。",
+      "say": "ウの点眼薬は共用しません。エの可燃性ガスに関する注意は添付文書にも記載されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、エは正です。別容器に移すと内容物の識別が難しくなり、誤用や品質の低下につながるおそれがある。",
+      "say": "イは別の容器への移し替えによる間違いを防ぐ注意です。エの容器と添付文書の表示も正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは誤、エは正です。シロップは開封すると変質しやすいため、製品の指示に従って冷蔵庫などで保管する。",
+      "say": "アのシロップ剤の保管は手引きどおりです。ウの共用と、エを誤とした点が違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、ウは誤です。シロップは開封すると変質しやすいため、製品の指示に従って冷蔵庫などで保管する。",
+      "say": "アは開封後の保管、イは別容器への移し替えの注意です。ウの点眼薬の共用は避けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。可燃性ガスを使うエアゾールは容器にも注意事項を表示し、添付文書にも保管上の注意を記載する。",
+      "say": "薬は元の容器で指示どおり保管し、点眼薬は人と共用しません。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,32 @@
     {
       "claim": "アは正、イは正、ウは誤です。シロップは開封すると変質しやすいため、製品の指示に従って冷蔵庫などで保管する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "薬の保管と取扱い",
+      "rows": [
+        [
+          "シロップ剤",
+          "開封後は製品の保管指示を確認"
+        ],
+        [
+          "携行",
+          "元の容器に入れておく"
+        ],
+        [
+          "点眼薬",
+          "共用しない"
+        ],
+        [
+          "可燃性ガスの製品",
+          "容器と添付文書の注意を確認"
+        ]
+      ],
+      "caption": "薬の保管と取扱い"
     }
   ]
 }

@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は4番。イのハエの幼虫の防除と、エのダニによるアレルギーの説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。ディートを含む忌避剤は生後6か月未満の乳児には使わない。イ、ハエは幼虫の段階での防除が基本であり、手引きでは有機リン系殺虫成分が例示されている。ウ、カーバメイト系のプロポクスルによる酵素阻害は可逆的である。",
+      "say": "アのディートを含む虫よけは、生後6か月未満の乳児に使いません。イはハエの幼虫に対して、有機リン系が防除用の成分として挙げられるという説明です。ウのプロポクスルによる酵素の阻害は、もとに戻り得ます。エは、ヒョウヒダニが人を刺さなくても、ふんや死がいがアレルギーにつながるという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、ウは誤です。ディートを含む忌避剤は生後6か月未満の乳児には使わない。",
+      "say": "アは生後6か月未満には使いません。ウの酵素の阻害はもとに戻り得ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、エは正です。ディートを含む忌避剤は生後6か月未満の乳児には使わない。",
+      "say": "アは生後6か月未満の制限が違います。エのふんや死がいはアレルゲンになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正です。ディートを含む忌避剤は生後6か月未満の乳児には使わない。",
+      "say": "アのディートは生後6か月未満に使いません。イのハエの幼虫の防除は正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは誤、エは正です。ハエは幼虫の段階での防除が基本であり、手引きでは有機リン系殺虫成分が例示されている。",
+      "say": "イの幼虫を対象とする説明は正しいです。ウのプロポクスルの阻害は可逆的です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。ヒョウヒダニ類は人を刺さないが、死骸や糞がアレルゲンになる。",
+      "say": "虫よけや殺虫剤は対象や使用年齢を確かめ、ダニによるアレルギーは刺されなくても起きると押さえます。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,24 @@
     {
       "claim": "イは正、ウは誤、エは正です。ハエは幼虫の段階での防除が基本であり、手引きでは有機リン系殺虫成分が例示されている。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "害虫と虫よけの注意",
+      "rows": [
+        [
+          "ディート",
+          "生後6か月未満には使用しない"
+        ],
+        [
+          "ヒョウヒダニ",
+          "ふんや死がいがアレルゲンになる場合がある"
+        ]
+      ],
+      "caption": "害虫と虫よけの注意"
     }
   ]
 }

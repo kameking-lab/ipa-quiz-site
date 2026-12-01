@@ -156,7 +156,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、イです。",
+      "say": "正解は1番。アの指定の考え方と、イの保管や陳列の決まりが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。安全域が狭く取扱いに注意を要するものも毒薬・劇薬の指定対象となる。イ、毒薬と劇薬は他の物と分けて保管や陳列を行い、毒薬の保管・陳列場所には鍵をかける。ウ、毒薬は黒地に白枠・白文字で品名と、毒、を記載する。",
+      "say": "アの毒薬や劇薬には、薬として使える範囲が狭く、慎重な取扱いが必要な薬も指定されます。イのとおり、毒薬と劇薬は他の物から分けて置き、毒薬の場所には鍵をかけます。ウの毒薬の表示は黒地に白い枠と文字です。エは要指導医薬品の中にも、劇薬の指定を受けたものがあります。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウは該当しません。毒薬は黒地に白枠・白文字で品名と、毒、を記載する。",
+      "say": "アは正しいです。ウの毒薬表示は黒い地に白い枠と文字です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エは該当しません。要指導医薬品には毒薬や劇薬に指定されるものもあり得る。",
+      "say": "イは正しいです。エは要指導医薬品の中にも劇薬に指定されたものがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -194,7 +194,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。毒薬は黒地に白枠・白文字で品名と、毒、を記載する。",
+      "say": "ウは表示の配色が違います。エは要指導医薬品に劇薬に指定されたものがある点を見落としています。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。要指導医薬品には毒薬や劇薬に指定されるものもあり得る。",
+      "say": "毒薬と劇薬は、表示の色と、保管場所の施錠の義務を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -224,15 +224,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -240,8 +240,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
   ],
@@ -261,6 +261,32 @@
     {
       "claim": "ウは該当しません。毒薬は黒地に白枠・白文字で品名と「毒」を記載する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "毒薬と劇薬の区別",
+      "rows": [
+        [
+          "毒薬の表示",
+          "黒地・白枠・白字"
+        ],
+        [
+          "劇薬の表示",
+          "白地・赤枠・赤字"
+        ],
+        [
+          "貯蔵・陳列",
+          "どちらも他の物と分ける"
+        ],
+        [
+          "施錠義務",
+          "毒薬の場所"
+        ]
+      ],
+      "caption": "毒薬と劇薬の区別"
     }
   ]
 }

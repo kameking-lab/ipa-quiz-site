@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは、厚生労働省、イは、1ヶ月、ウは、イエローレターです。",
+      "say": "正解は3番。アは厚生労働省、イは1か月、ウはイエローレターです。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。厚生労働省の命令や指示などを受けて製造販売業者が作成する。イ、緊急安全性情報は原則として1か月以内に医療機関や薬局等へ伝達する。",
+      "say": "緊急安全性情報は、製品の重大な危険を急いで伝える資料です。アの厚生労働省の命令や指示などをもとに、企業が作成します。イの1か月以内に薬局などへ伝えます。ウのイエローレターは緊急安全性情報で、ブルーレターは安全性速報です。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イには、1ヶ月、が入ります、ウには、イエローレター、が入ります。緊急安全性情報は原則として1か月以内に医療機関や薬局等へ伝達する。",
+      "say": "アは合っています。イの期限は1か月で、ウはイエローレターです。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アには、厚生労働省、が入ります、イには、1ヶ月、が入ります、ウには、イエローレター、が入ります。厚生労働省の命令や指示などを受けて製造販売業者が作成する。",
+      "say": "アは厚生労働省からの命令などです。イは1か月で、ウはイエローレターです。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アには、厚生労働省、が入ります。厚生労働省の命令や指示などを受けて製造販売業者が作成する。",
+      "say": "期限と名称は合っています。命令や指示を出すのは厚生労働省です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ウには、イエローレター、が入ります。黄色の印刷物で配布される緊急安全性情報はイエローレターと呼ばれる。",
+      "say": "ブルーレターは安全性速報です。緊急安全性情報はイエローレターです。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ウ。黄色の印刷物で配布される緊急安全性情報はイエローレターと呼ばれる。",
+      "say": "緊急安全性情報はイエローレターです。緊急度が違うブルーレターと区別します。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：厚生労働省　イ：３ヶ月　ウ：ブルーレター",
-      "error_span": "ア：厚生労働省　イ：３ヶ月　ウ：ブルーレター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -220,7 +220,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア：独立行政法人医薬品医療機器総合機構　イ：３ヶ月　ウ：ブルーレター",
-      "error_span": "ア：独立行政法人医薬品医療機器総合機構　イ：３ヶ月　ウ：ブルーレター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：独立行政法人医薬品医療機器総合機構　イ：１ヶ月　ウ：イエローレター",
-      "error_span": "ア：独立行政法人医薬品医療機器総合機構　イ：１ヶ月　ウ：イエローレター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -244,7 +244,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：厚生労働省　イ：１ヶ月　ウ：ブルーレター",
-      "error_span": "ア：厚生労働省　イ：１ヶ月　ウ：ブルーレター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     }
@@ -301,6 +301,32 @@
     {
       "claim": "ウには「イエローレター」が入ります。黄色の印刷物で配布される緊急安全性情報はイエローレターと呼ばれる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "緊急安全性情報",
+      "rows": [
+        [
+          "命令・指示を出す機関",
+          "厚生労働省"
+        ],
+        [
+          "伝達期限",
+          "原則1か月以内"
+        ],
+        [
+          "名称",
+          "イエローレター"
+        ],
+        [
+          "ブルーレター",
+          "安全性速報"
+        ]
+      ],
+      "caption": "緊急安全性情報"
     }
   ]
 }

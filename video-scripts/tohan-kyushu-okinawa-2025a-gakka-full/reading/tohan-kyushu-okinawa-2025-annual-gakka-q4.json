@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは誤り、エは誤りです。",
+      "say": "正解は3番。表示に基準があるというアが正しく、イ、ウ、エは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。保健機能食品は所定の制度に基づき健康増進等の機能を表示できる。イ、特定保健用食品は国の審査・許可を受ける仕組みであり、事業者が届け出るのは機能性表示食品である。ウ、健康食品でも、摂取量や体質などによって健康被害が生じることがある。",
+      "say": "アの保健機能食品は、制度の基準に従って健康に役立つ機能を表示できます。イの事業者による届出は機能性表示食品の説明です。特定保健用食品は国の審査と許可を受けます。ウの健康食品でも、体質などによって健康被害があります。エのように薬と無関係とは言えず、販売時に摂取状況を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは誤、エは誤です。特定保健用食品は国の審査・許可を受ける仕組みであり、事業者が届け出るのは機能性表示食品である。",
+      "say": "イの届出に当たるのは機能性表示食品です。ウとエも、健康被害や相互作用を見落としています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは誤、エは誤です。特定保健用食品は国の審査・許可を受ける仕組みであり、事業者が届け出るのは機能性表示食品である。",
+      "say": "イの特定保健用食品は審査と許可を受けます。エの健康食品も飲み合わせに関係します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。保健機能食品は所定の制度に基づき健康増進等の機能を表示できる。",
+      "say": "アの基準に沿った表示は正しいです。イの届出の説明は機能性表示食品に当たります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは誤、エは誤です。保健機能食品は所定の制度に基づき健康増進等の機能を表示できる。",
+      "say": "アは正しいです。ウとエは健康食品の害や薬との相互作用が起こり得る点を見落としています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。健康食品との相互作用等を考慮し、摂取状況を確認して必要な助言をする。",
+      "say": "健康食品を使っているか確認すると、薬との飲み合わせを考える手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ誤",
-      "error_span": "ア誤　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、ウは誤、エは誤です。保健機能食品は所定の制度に基づき健康増進等の機能を表示できる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "保健機能食品と薬の相談",
+      "rows": [
+        [
+          "特定保健用食品",
+          "国の審査・許可"
+        ],
+        [
+          "機能性表示食品",
+          "事業者の責任で届出"
+        ],
+        [
+          "販売時の聞き取り",
+          "健康食品の摂取状況"
+        ]
+      ],
+      "caption": "保健機能食品と薬の相談"
     }
   ]
 }

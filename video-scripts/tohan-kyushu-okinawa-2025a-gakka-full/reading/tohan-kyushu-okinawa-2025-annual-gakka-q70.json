@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは誤り、イは誤り、ウは誤り、エは正しいです。",
+      "say": "正解は5番。エのカルボシステインの働きが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。グアイフェネシンは気道粘膜からの分泌を促して痰を出しやすくする。イ、トリメトキノールは交感神経系を刺激して気管支を拡張する。ウ、ブロムヘキシンには粘液の粘りを減らし痰を出しやすくする去痰作用がある。",
+      "say": "アのグアイフェネシンは、せきの中枢を抑える成分ではなく、たんを出しやすくします。イのトリメトキノールは、交感神経に関係する受容体に働き、気管支を広げます。ウのブロムヘキシンは、たんを出しやすくする成分です。エのカルボシステインは、粘液の成分を調整して、たんを出しやすくします。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、ウは誤です。グアイフェネシンは気道粘膜からの分泌を促して痰を出しやすくする。",
+      "say": "アのグアイフェネシンとウのブロムヘキシンは去痰成分です。イは交感神経に関係する受容体に作用します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、エは正です。グアイフェネシンは気道粘膜からの分泌を促して痰を出しやすくする。",
+      "say": "アはせき中枢を抑える説明が違います。エはたんを出しやすくする作用で正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは誤です。トリメトキノールは交感神経系を刺激して気管支を拡張する。",
+      "say": "エは正しいです。イは交感神経に関係する受容体を介して気管支を広げます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは誤、エは正です。ブロムヘキシンには粘液の粘りを減らし痰を出しやすくする去痰作用がある。",
+      "say": "ウは抗炎症を目的とする点が違います。エの粘液成分を調整する働きは正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エ。カルボシステインは痰の粘性を下げるとともに粘液の組成を調整して、痰の排出を助ける。",
+      "say": "せきの反射を抑える、気管支を広げる、たんを出しやすくする、という働きを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,15 +250,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ誤",
-      "error_span": "ア誤　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -303,6 +303,32 @@
     {
       "claim": "ウは誤、エは正です。ブロムヘキシンには粘液の粘りを減らし痰を出しやすくする去痰作用がある。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "せきやたんの薬の配合目的",
+      "rows": [
+        [
+          "グアイフェネシン",
+          "たんを出しやすくする"
+        ],
+        [
+          "トリメトキノール",
+          "交感神経に関係する受容体に働く"
+        ],
+        [
+          "ブロムヘキシン",
+          "たんを出しやすくする"
+        ],
+        [
+          "カルボシステイン",
+          "粘液の成分を調整する"
+        ]
+      ],
+      "caption": "せきやたんの薬の配合目的"
     }
   ]
 }

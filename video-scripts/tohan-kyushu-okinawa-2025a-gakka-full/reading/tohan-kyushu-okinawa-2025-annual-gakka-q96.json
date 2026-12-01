@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は1番。シンイ、サンザシ、ジオウ、カッコンの説明は4つとも正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ア。シンイはハクモクレンなどの蕾から得られ、鎮静や鎮痛などの作用を期待して用いられる。イ、サンザシの偽果は健胃や消化促進を期待して用いる。ウ、ジオウはアカヤジオウなどの根に由来し、血行改善や冷えの緩和が期待される。",
+      "say": "アのシンイはハクモクレンなどのつぼみに由来し、鎮静や鎮痛が期待されます。イのサンザシは果実に似た部分を使い、胃の働きを助けます。ウのジオウはアカヤジオウなどの根に由来し、血流の改善や冷えの緩和のために使います。エのカッコンはクズの根に由来し、解熱やけいれんを抑える働きが期待されます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは正です。サンザシの偽果は健胃や消化促進を期待して用いる。",
+      "say": "イのサンザシは、胃の働きや消化を助ける目的で用いるという正しい説明です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは正、エは正です。サンザシの偽果は健胃や消化促進を期待して用いる。",
+      "say": "イは胃の働き、ウは血流、エは解熱などに関する正しい説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、エは正です。シンイはハクモクレンなどの蕾から得られ、鎮静や鎮痛などの作用を期待して用いられる。",
+      "say": "アのシンイはつぼみで、エのカッコンはクズの根から作られます。どちらも正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、ウは正です。シンイはハクモクレンなどの蕾から得られ、鎮静や鎮痛などの作用を期待して用いられる。",
+      "say": "アのシンイと、ウのジオウは原材料と働きが合っています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エ。カッコンはマメ科のクズの根に由来し、解熱や鎮痙などの作用が期待される。",
+      "say": "生薬は、原材料となる植物のどの部分を使うかと、期待する働きを対にして覚えます。",
       "transform_codes": [
         "format"
       ],
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-15"
     },
@@ -250,15 +250,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,32 @@
     {
       "claim": "アは正、ウは正です。シンイはハクモクレンなどの蕾から得られ、鎮静や鎮痛などの作用を期待して用いられる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "生薬の原材料と働き",
+      "rows": [
+        [
+          "シンイ",
+          "つぼみ。鎮静・鎮痛"
+        ],
+        [
+          "サンザシ",
+          "偽果。消化を助ける"
+        ],
+        [
+          "ジオウ",
+          "根。血行を促す"
+        ],
+        [
+          "カッコン",
+          "クズの根。解熱・鎮けいれん"
+        ]
+      ],
+      "caption": "生薬の原材料と働き"
     }
   ]
 }

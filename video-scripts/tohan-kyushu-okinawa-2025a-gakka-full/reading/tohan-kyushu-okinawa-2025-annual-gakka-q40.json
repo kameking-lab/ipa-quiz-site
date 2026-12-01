@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。接触皮膚炎はいわゆる、肌に合わない、という状態で、発症部位は医薬品の接触部位に限定されない、という記述です。",
+      "say": "正解は4番。接触皮膚炎の症状は、通常、薬が触れたところに現れます。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "接触皮膚炎では、通常は接触した部位に症状が出て周囲との境界が明瞭になる。1番薬疹は医薬品に対するアレルギー反応で、さまざまな薬で起こり得る。2番薬の使用後にかゆみなどが出たときは、自己判断で症状を抑える前に使用を中止し、専門家に相談する。",
+      "say": "皮膚に塗った薬が刺激やアレルギーの原因になると、通常は触れたところに赤みやかゆみが出ます。薬が触れた範囲と周りの皮膚との境目が分かりやすいのが特徴です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -126,10 +126,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "薬疹は、さまざまな医薬品をきっかけに起こる皮膚の反応です。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "薬の使用後にかゆみが出たら、自己判断で薬を足す前に相談します。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "光線過敏症では、貼り薬をはがした後に使用部位が日光に当たって症状が出る場合もあります。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番貼付剤を剥がした後も、成分が残る部分が紫外線を浴びると光線過敏症が起こる場合がある。",
+      "say": "接触皮膚炎を疑うときは、症状が出た場所と薬を塗った場所を確かめます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -142,32 +172,32 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "薬疹は、あらゆる医薬品で起きる可能性があるアレルギー反応の一種である",
-      "error_span": "薬疹は、あらゆる医薬品で起きる可能性があるアレルギー反応の一種である",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "薬疹は、あらゆる医薬品で起きる可能性があるアレルギー反応の一種である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "医薬品を使用した後の痒みの症状に対して、一般の生活者が自己判断による対症療法を行うことは避けるべきである",
-      "error_span": "医薬品を使用した後の痒みの症状に対して、一般の生活者が自己判断による対症療法を行うことは避けるべきである",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "医薬品を使用した後の痒みの症状に対して、一般の生活者が自己判断による対症療法を行うことは避けるべきである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "貼付剤による光線過敏症は、剥がした後に発症することもある",
-      "error_span": "貼付剤による光線過敏症は、剥がした後に発症することもある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "貼付剤による光線過敏症は、剥がした後に発症することもある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "接触皮膚炎はいわゆる「肌に合わない」という状態で、発症部位は医薬品の接触部位に限定されない",
-      "error_span": null,
+      "judgement_span": "発症部位は医薬品の接触部位に限定されない",
+      "error_span": "発症部位は医薬品の接触部位に限定されない",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }

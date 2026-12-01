@@ -184,7 +184,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは誤りです。",
+      "say": "正解は2番。アのナイアシンと、イの銅の栄養機能表示が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。ナイアシンの栄養機能表示は皮膚や粘膜の健康維持を助けるという内容である。イ、銅は赤血球の形成を助ける栄養素である。ウ、炭水化物からのエネルギー産生を助けると表示されるのはビタミンビー1であり、ビタミンビー6はタンパク質からのエネルギー産生などに関わる。",
+      "say": "アのナイアシンは皮膚や粘膜の健康維持、イの銅は赤血球の形成を助けます。ウの炭水化物からエネルギーを作る働きはビタミンビーいちで、ビタミンビーろくはタンパク質の利用などに関わります。エのビオチンは皮膚や粘膜の健康維持に関わります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エは誤です。ビオチンは皮膚や粘膜の健康維持を助ける栄養素である。",
+      "say": "エのビオチンの表示は、皮膚や粘膜の健康維持を助ける、です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -214,7 +214,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは誤です。銅は赤血球の形成を助ける栄養素である。",
+      "say": "イの銅は赤血球の形成を助けます。ウの炭水化物に関する働きはビタミンビーいちです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -222,7 +222,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは誤、エは誤です。ナイアシンの栄養機能表示は皮膚や粘膜の健康維持を助けるという内容である。",
+      "say": "アのナイアシンは正しいです。ウはビタミンの種類が、エはビオチンの働きが違います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -230,7 +230,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、エは誤です。ナイアシンの栄養機能表示は皮膚や粘膜の健康維持を助けるという内容である。",
+      "say": "アの皮膚や粘膜の健康、イの赤血球の形成は正しいです。エの骨や歯の形成はビオチンの表示ではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -238,7 +238,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。ビオチンは皮膚や粘膜の健康維持を助ける栄養素である。",
+      "say": "栄養機能食品では、栄養素ごとに表示できる働きが決まっています。",
       "transform_codes": [
         "format"
       ],
@@ -250,7 +250,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     },
@@ -266,15 +266,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -282,7 +282,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-19"
     }
@@ -324,6 +324,32 @@
     {
       "claim": "アは正、イは正、エは誤です。ナイアシンの栄養機能表示は皮膚や粘膜の健康維持を助けるという内容である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "栄養機能表示の組み合わせ",
+      "rows": [
+        [
+          "ナイアシン・ビオチン",
+          "皮膚や粘膜の健康維持"
+        ],
+        [
+          "銅",
+          "赤血球の形成"
+        ],
+        [
+          "ビタミンB1",
+          "炭水化物からのエネルギー産生"
+        ],
+        [
+          "ビタミンB6",
+          "タンパク質の利用など"
+        ]
+      ],
+      "caption": "栄養機能表示の組み合わせ"
     }
   ]
 }

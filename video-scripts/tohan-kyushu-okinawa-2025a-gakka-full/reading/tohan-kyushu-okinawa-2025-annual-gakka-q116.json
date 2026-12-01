@@ -157,7 +157,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エです。",
+      "say": "正解は3番。イの若年者への確認と、エの指定対象の説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。適正な数量を超えて購入しようとする人には理由を確認するが、その場合に氏名・住所の確認が必須とされているわけではない。イ、若年者が購入しようとするときは、薬剤師又は登録販売者が氏名と年齢を確認する。ウ、ブロムヘキシンは去痰成分であり、設問でいう指定成分には含まれない。",
+      "say": "2025年度の制度で考えます。アの必要量を超える購入では理由を確認しますが、そのことだけで氏名と住所の確認が必須にはなりません。イの若年者については氏名と年齢を確認します。ウのブロムヘキシンは、この制度で指定された成分に入りません。エは指定される成分についての正しい記述です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。適正な数量を超えて購入しようとする人には理由を確認するが、その場合に氏名・住所の確認が必須とされているわけではない。",
+      "say": "イは正しいです。アの必要量を超えるときの確認事項は、その理由です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -185,7 +185,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。適正な数量を超えて購入しようとする人には理由を確認するが、その場合に氏名・住所の確認が必須とされているわけではない。",
+      "say": "アは住所まで必須とする点が、ウは対象の成分が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -193,7 +193,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ウは該当しません。ブロムヘキシンは去痰成分であり、設問でいう指定成分には含まれない。",
+      "say": "エは正しいです。ウのブロムヘキシンは、設問の当時の指定成分に含まれません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -201,7 +201,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。メチルエフェドリンとその水和物及び塩類は、令和7年度の試験で適用される指定成分に含まれる。",
+      "say": "販売時は、若年者の購入と必要量を超える購入で、確認事項がどう違うかを押さえます。",
       "transform_codes": [
         "format"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -221,8 +221,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ",
-      "error_span": "ウ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -258,6 +258,28 @@
     {
       "claim": "ウは該当しません。ブロムヘキシンは去痰成分であり、設問でいう指定成分には含まれない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "2025年度の販売時の確認",
+      "rows": [
+        [
+          "若年者",
+          "氏名・年齢"
+        ],
+        [
+          "必要量を超える購入",
+          "その理由を確認"
+        ],
+        [
+          "確認する人",
+          "薬剤師または登録販売者"
+        ]
+      ],
+      "caption": "2025年度の販売時の確認"
     }
   ]
 }

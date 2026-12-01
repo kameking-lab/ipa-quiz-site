@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは誤り、ウは正しい、エは正しいです。",
+      "say": "正解は4番。ウの苓桂朮甘湯と、エのシンジュの説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。センソには舌などの粘膜に麻痺を起こす作用があるため、内服固形製剤は噛まずに服用する。イ、ゴオウはウシの胆嚢の結石から得られ、強心や末梢血管拡張作用などが期待される。ウ、苓桂朮甘湯には強心成分は含まれず、利尿により漢方でいう水毒の排出を促す。",
+      "say": "アはセンソを含む固形の薬を噛むとしています。口の粘膜に影響するため噛まずに服用します。イのゴオウは牛の胆のうの結石に由来し、末梢の血管を広げる働きが期待されます。ウの苓桂朮甘湯は、尿を出しやすくする働きを主な目的とします。エのシンジュは貝に由来し、鎮静の働きが期待されます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、ウは正です。センソには舌などの粘膜に麻痺を起こす作用があるため、内服固形製剤は噛まずに服用する。",
+      "say": "アの噛み砕くという説明は誤りです。イの血管は拡張する方向で、ウの利尿の説明は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、エは正です。センソには舌などの粘膜に麻痺を起こす作用があるため、内服固形製剤は噛まずに服用する。",
+      "say": "アのセンソを含む固形製剤は噛まずに服用します。エのシンジュの説明は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは誤、エは正です。ゴオウはウシの胆嚢の結石から得られ、強心や末梢血管拡張作用などが期待される。",
+      "say": "イの血管の反応は拡張です。エのシンジュは鎮静を目的に用いられます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ウは正です。苓桂朮甘湯には強心成分は含まれず、利尿により漢方でいう水毒の排出を促す。",
+      "say": "ウは、苓桂朮甘湯では利尿を主な目的とするという正しい説明です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。シンジュは真珠貝などに生じる顆粒状物質を基原とし、鎮静作用などを期待して用いる。",
+      "say": "強心薬の成分ごとに、服用時の注意と、血管や尿に関わる働きを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,32 @@
     {
       "claim": "ウは正です。苓桂朮甘湯には強心成分は含まれず、利尿により漢方でいう水毒の排出を促す。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "強心薬などで出る生薬",
+      "rows": [
+        [
+          "センソの内服固形製剤",
+          "噛まずに服用"
+        ],
+        [
+          "ゴオウ",
+          "牛の胆のうの結石に由来"
+        ],
+        [
+          "苓桂朮甘湯",
+          "主に利尿を目的とする"
+        ],
+        [
+          "シンジュ",
+          "貝に由来し、鎮静を期待"
+        ]
+      ],
+      "caption": "強心薬などで出る生薬"
     }
   ]
 }

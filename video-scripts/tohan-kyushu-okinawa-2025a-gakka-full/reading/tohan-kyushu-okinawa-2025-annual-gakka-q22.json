@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは誤り、エは正しいです。",
+      "say": "正解は3番。アの消化酵素と、エのすい臓の形と位置が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。膵液にはタンパク質、炭水化物、脂質の各消化に関わる酵素が含まれる。イ、膵臓は消化液を分泌するほか、インスリンなどのホルモンを分泌する内分泌機能も持つ。ウ、膵液は弱アルカリ性で、十二指腸に分泌される。",
+      "say": "アのすい液は、タンパク質、炭水化物、脂質の3種類の栄養素に働く酵素を含みます。イはホルモンを出す内分泌の働きを否定していますが、すい臓はインスリンなどを血液に出します。ウのすい液が流れる先は十二指腸で、液は弱アルカリ性です。エのすい臓は胃の後ろ下側にあります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、エは正です。膵臓は消化液を分泌するほか、インスリンなどのホルモンを分泌する内分泌機能も持つ。",
+      "say": "イは内分泌の働きを見落としています。エの胃の後ろ下側という位置は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウは誤です。膵液は弱アルカリ性で、十二指腸に分泌される。",
+      "say": "ウのすい液は弱アルカリ性です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤です。膵液にはタンパク質、炭水化物、脂質の各消化に関わる酵素が含まれる。",
+      "say": "アは3種類の栄養素に働く酵素があるという話です。イの内分泌の否定は誤りです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、エは正です。膵液にはタンパク質、炭水化物、脂質の各消化に関わる酵素が含まれる。",
+      "say": "アの消化酵素も、エの胃の後ろ下側にあるという説明も正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。膵臓は胃の後ろから下にかけて位置する細長い臓器である。",
+      "say": "すい臓は、すい液を腸へ送り、ホルモンを血液へ送ります。",
       "transform_codes": [
         "format"
       ],
@@ -234,7 +234,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、エは正です。膵液にはタンパク質、炭水化物、脂質の各消化に関わる酵素が含まれる。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "すい臓の2つの働き",
+      "rows": [
+        [
+          "消化",
+          "すい液を十二指腸へ"
+        ],
+        [
+          "すい液",
+          "弱アルカリ性"
+        ],
+        [
+          "内分泌",
+          "インスリンなどを血液へ"
+        ]
+      ],
+      "caption": "すい臓の2つの働き"
     }
   ]
 }

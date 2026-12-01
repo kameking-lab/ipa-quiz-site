@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アは誤り、イは誤り、ウは誤り、エは正しいです。",
+      "say": "正解は5番。エの、はっきりした自覚症状がない場合もある、という説明が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ア。疾病予防のため通常の量で使う場合も、有害で意図しない反応はダブリューエイチオーの副作用の定義に含まれる。イ、眠気から生活に支障を来す重大なものまで、いずれの副作用も避けることが望ましい。ウ、一般用医薬品で重大な副作用を疑う場合は原則として使用を中止し、必要に応じて相談する。",
+      "say": "アは予防のため普通の量で薬を使う場合です。そのときの有害で意図しない反応も副作用です。イの眠気や口の渇きも副作用に入ります。ウのような重大な兆候があれば、一般用の薬は使用を中止して相談します。エの血液や内臓の異常は、検査で初めて分かる場合があります。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、イは誤、ウは誤です。疾病予防のため通常の量で使う場合も、有害で意図しない反応はダブリューエイチオーの副作用の定義に含まれる。",
+      "say": "アとイは副作用の範囲を狭く捉えています。ウも、重大な兆候があるときの対応が逆です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -204,7 +204,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは誤です。疾病予防のため通常の量で使う場合も、有害で意図しない反応はダブリューエイチオーの副作用の定義に含まれる。",
+      "say": "アの予防目的で起きた反応も、イの眠気や口の渇きも、副作用に含まれます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -216,7 +216,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、エは正です。疾病予防のため通常の量で使う場合も、有害で意図しない反応はダブリューエイチオーの副作用の定義に含まれる。",
+      "say": "アの予防で使う場合も副作用は起こり、エのとおり自覚しづらい副作用もあります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -228,7 +228,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イは誤、ウは誤、エは正です。眠気から生活に支障を来す重大なものまで、いずれの副作用も避けることが望ましい。",
+      "say": "イの眠気は副作用です。ウの重大な兆候では中止し、エのような自覚しにくい異常にも注意します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -236,7 +236,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エ。血液や臓器への影響など、自覚症状が明確でない副作用もある。",
+      "say": "副作用には自分で気づける変化と、検査で分かる変化があります。",
       "transform_codes": [
         "format"
       ],
@@ -248,7 +248,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -256,23 +256,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ正",
-      "error_span": "ア正　イ正　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -322,6 +322,28 @@
     {
       "claim": "イは誤、ウは誤、エは正です。眠気から生活に支障を来す重大なものまで、いずれの副作用も避けることが望ましい。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "副作用の現れ方と対応",
+      "rows": [
+        [
+          "自覚しやすい変化",
+          "眠気・口の渇きなど"
+        ],
+        [
+          "自覚しにくい変化",
+          "血液や内臓の異常など"
+        ],
+        [
+          "重大な兆候",
+          "市販薬を中止し、相談"
+        ]
+      ],
+      "caption": "副作用の現れ方と対応"
     }
   ]
 }

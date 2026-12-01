@@ -155,7 +155,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ウ、エです。",
+      "say": "正解は4番。ウの人体に直接使わない殺菌消毒剤と、エの一般用検査薬は給付の対象外です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。製造販売業者に損害賠償責任がある場合の健康被害は給付対象から除かれる。イ、個人輸入で入手した医薬品による健康被害は給付対象に含まれない。ウ、通常人体に直接用いない殺菌消毒剤による健康被害は給付の対象外である。",
+      "say": "アの企業に賠償責任がある場合は、この救済給付の対象から外れます。イの個人輸入した未承認薬も対象外です。ウの人体に直接使わない殺菌消毒剤と、エの一般用検査薬はいずれも、救済制度が給付の対象外としている製品です。",
       "transform_codes": [
         "format"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは該当しません。製造販売業者に損害賠償責任がある場合の健康被害は給付対象から除かれる。",
+      "say": "アの企業に賠償責任がある場合も、イの個人輸入した未承認の薬も対象外です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -183,7 +183,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは該当しません。製造販売業者に損害賠償責任がある場合の健康被害は給付対象から除かれる。",
+      "say": "ウは正しいです。アのように企業の賠償責任が明らかな場合は制度から外れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -191,7 +191,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは該当しません。個人輸入で入手した医薬品による健康被害は給付対象に含まれない。",
+      "say": "エは正しいです。イの個人輸入の未承認薬は対象外です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -199,7 +199,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。一般用検査薬は通常人体に直接使用しないため制度の対象外である。",
+      "say": "副作用が疑われる場合でも、制度で対象になるかは製品の区分や被害の事情によって変わります。",
       "transform_codes": [
         "format"
       ],
@@ -211,15 +211,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -227,7 +227,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -256,6 +256,28 @@
     {
       "claim": "イは該当しません。個人輸入で入手した医薬品による健康被害は給付対象に含まれない。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "table",
+      "title": "副作用被害救済の対象外の例",
+      "rows": [
+        [
+          "企業に賠償責任がある",
+          "この給付の対象外"
+        ],
+        [
+          "未承認薬",
+          "個人輸入した医薬品など"
+        ],
+        [
+          "対象外の製品",
+          "人体に直接使わない殺菌消毒剤・一般用検査薬"
+        ]
+      ],
+      "caption": "副作用被害救済の対象外の例"
     }
   ]
 }

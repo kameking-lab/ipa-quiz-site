@@ -181,7 +181,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は4番。アの気管や気管支が縮むという反応が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。交感神経の働きで気管や気管支が拡張する。イ、交感神経の働きで汗腺の分泌が増え、発汗が亢進する。ウ、交感神経の作用で肝臓のグリコーゲンの分解が促進される。",
+      "say": "交感神経は活動に備えるときに優位になります。アの気管や気管支は広がって空気が通りやすくなります。イの汗は増えます。ウの肝臓では、たくわえたグリコーゲンを分解してエネルギーのもとを供給します。エの排尿筋はゆるみ、尿をためやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤、エは正です。交感神経の働きで気管や気管支が拡張する。",
+      "say": "アの気管支は広がります。エの排尿筋はゆるむので正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -209,7 +209,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、イは正です。交感神経の働きで気管や気管支が拡張する。",
+      "say": "アの収縮が誤りです。イの発汗の増加は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -217,7 +217,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、ウは正です。交感神経の働きで気管や気管支が拡張する。",
+      "say": "アの気管支は広がります。イの汗は増え、ウの肝臓ではグリコーゲンが分解されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -225,7 +225,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは正、エは正です。交感神経の働きで汗腺の分泌が増え、発汗が亢進する。",
+      "say": "イの発汗、ウの肝臓の反応、エの排尿筋の反応はどれも正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -233,7 +233,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。交感神経が優位になると膀胱の排尿筋が弛緩する方向に働く。",
+      "say": "交感神経が働くと、呼吸やエネルギーの供給を助け、排尿は後回しになります。",
       "transform_codes": [
         "format"
       ],
@@ -245,24 +245,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ正",
-      "error_span": "ア正　イ誤　ウ誤　エ正",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
     {
@@ -277,8 +277,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-19"
     }
   ],
@@ -314,6 +314,32 @@
     {
       "claim": "イは正、ウは正、エは正です。交感神経の働きで汗腺の分泌が増え、発汗が亢進する。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "table",
+      "title": "交感神経が優位なとき",
+      "rows": [
+        [
+          "気管・気管支",
+          "広がる"
+        ],
+        [
+          "汗腺",
+          "発汗が増える"
+        ],
+        [
+          "肝臓",
+          "グリコーゲンを分解"
+        ],
+        [
+          "膀胱の排尿筋",
+          "ゆるむ"
+        ]
+      ],
+      "caption": "交感神経が優位なとき"
     }
   ]
 }

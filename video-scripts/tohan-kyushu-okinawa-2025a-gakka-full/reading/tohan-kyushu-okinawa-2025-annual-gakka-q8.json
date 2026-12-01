@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは誤りです。",
+      "say": "正解は2番。作用が変わることと、影響する飲食物などを避けることを述べたアとイが正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。薬などを併用したときに医薬品の作用が強まる、又は弱まることを相互作用という。イ、相互作用を避けるには、医薬品の使用期間やその前後に影響する医薬品や食品を控える。ウ、必要な成分に絞ると相互作用による副作用のリスクを減らせる。",
+      "say": "アの作用が強くなったり弱くなったりする変化を相互作用と呼びます。イは、説明書に従い、影響する薬や食品を使用中や必要な前後の期間に避ける話です。ウは症状が分かっていても多くの成分が入る薬を勧めていますが、必要な成分に絞ります。エは作用する場所だけとしています。吸収や分解、体外への排出の途中でも起きます。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ウは誤です。必要な成分に絞ると相互作用による副作用のリスクを減らせる。",
+      "say": "ウで勧めている多成分の薬は、症状が絞れる場合は優先しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、ウは誤、エは誤です。相互作用を避けるには、医薬品の使用期間やその前後に影響する医薬品や食品を控える。",
+      "say": "イの飲み合わせ対策は正しいです。ウは必要な成分の数、エは相互作用の起こる場所を誤っています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、エは誤です。薬などを併用したときに医薬品の作用が強まる、又は弱まることを相互作用という。",
+      "say": "アの作用の変化は相互作用です。エは吸収や代謝の過程でも起こる点を見落としています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正です。薬などを併用したときに医薬品の作用が強まる、又は弱まることを相互作用という。",
+      "say": "アは相互作用の説明、イはその対策です。どちらも正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。相互作用は体内動態への影響と、作用する部位での相互作用に分けられる。",
+      "say": "相互作用は、体に入った薬が効いてから出ていくまでの、さまざまな段階で起こります。",
       "transform_codes": [
         "format"
       ],
@@ -234,8 +234,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
@@ -250,7 +250,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -258,7 +258,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ誤　エ正",
-      "error_span": "ア誤　イ正　ウ誤　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -266,7 +266,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -303,6 +303,28 @@
     {
       "claim": "アは正、イは正です。薬などを併用したときに医薬品の作用が強まる、又は弱まることを相互作用という。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "相互作用を考える場面",
+      "rows": [
+        [
+          "起こる場所",
+          "吸収・代謝・排泄の途中や作用部位"
+        ],
+        [
+          "服用前の確認",
+          "薬や食品の飲み合わせ"
+        ],
+        [
+          "症状が明らかな場合",
+          "必要な成分に絞る"
+        ]
+      ],
+      "caption": "相互作用を考える場面"
     }
   ]
 }

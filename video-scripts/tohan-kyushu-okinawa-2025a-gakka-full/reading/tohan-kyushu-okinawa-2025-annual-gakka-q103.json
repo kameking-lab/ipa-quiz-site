@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは誤り、エは正しいです。",
+      "say": "正解は3番。アの日本薬局方の説明と、エの着色に使う色素の規制が正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ア。日本薬局方は厚生労働大臣が薬事審議会の意見を聴いて定める医薬品の規格や試験法などを収載している。イ、日本薬局方には、一般用医薬品として販売されるものや一般用医薬品の配合成分も収載されている。ウ、人や動物の疾病の診断・治療・予防に用いるものは、機械器具等や医薬部外品などを除いて医薬品に該当する。",
+      "say": "アの日本薬局方は、厚生労働大臣が審議会の意見を聞いて決める品質や試験法の基準です。イの一般用医薬品として売られるものや配合成分も掲載されます。ウの機械器具などは医薬品の定義から外れます。エのように、着色だけを目的に認められていないタール色素を使った医薬品は販売できません。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは誤、ウは誤、エは正です。日本薬局方には、一般用医薬品として販売されるものや一般用医薬品の配合成分も収載されている。",
+      "say": "イは一般用医薬品も掲載される点を見落としています。ウの機械器具は除かれ、エの色素規制は正しいです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ウは誤です。人や動物の疾病の診断・治療・予防に用いるものは、機械器具等や医薬部外品などを除いて医薬品に該当する。",
+      "say": "ウの機械器具などは、医薬品の定義から除きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、イは誤、ウは誤です。日本薬局方は厚生労働大臣が薬事審議会の意見を聴いて定める医薬品の規格や試験法などを収載している。",
+      "say": "アの日本薬局方の定義は正しいです。イとウは、掲載されるものと医薬品の範囲を誤っています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、エは正です。日本薬局方は厚生労働大臣が薬事審議会の意見を聴いて定める医薬品の規格や試験法などを収載している。",
+      "say": "アは品質の基準について正しく述べています。エも認められていない色素の制限の説明で正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エ。着色のために法令で認められたもの以外のタール色素を用いた医薬品は販売できない。",
+      "say": "日本薬局方に載るもの、法律で医薬品とされるもの、販売時の制限を分けて考えます。",
       "transform_codes": [
         "format"
       ],
@@ -235,7 +235,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ誤",
-      "error_span": "ア正　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -243,8 +243,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ正",
-      "error_span": "ア正　イ誤　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
@@ -259,7 +259,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ正",
-      "error_span": "ア誤　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ誤",
-      "error_span": "ア誤　イ誤　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -304,6 +304,32 @@
     {
       "claim": "アは正、エは正です。日本薬局方は厚生労働大臣が薬事審議会の意見を聴いて定める医薬品の規格や試験法などを収載している。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "医薬品の基準と販売の制限",
+      "rows": [
+        [
+          "日本薬局方",
+          "品質の規格・基準・標準的な試験法"
+        ],
+        [
+          "掲載品",
+          "一般用医薬品やその配合成分も含む"
+        ],
+        [
+          "機械器具等",
+          "医薬品の定義から除く"
+        ],
+        [
+          "着色のみのタール色素",
+          "省令で定める色素以外は使用不可"
+        ]
+      ],
+      "caption": "医薬品の基準と販売の制限"
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。半夏厚朴湯は、体力中等度以下で、痰が切れにくく、ときに強く咳こみ、又は咽頭の乾燥感があるもののから咳、気管支炎、気管支喘息、咽頭炎という記述です。",
+      "say": "正解は4番。半夏厚朴湯に、たんが切れにくいからせきなどの説明を当てた選択肢が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "痰が切れにくく咽頭の乾燥やから咳があるときに用いる処方は麦門冬湯である。1番セネガの根には去痰作用が期待され、糖尿病の検査値に影響する場合がある。2番シャゼンソウの基原はオオバコの全草であり、ヒガンバナの鱗茎ではない。",
+      "say": "たんが切れにくく、のどが乾くようなせきは、麦門冬湯の説明です。半夏厚朴湯は、気分がふさいだり、のどや食道につかえる感じがあったりする場合などに用います。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -125,10 +125,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "セネガは根に由来する去痰用の生薬で、糖尿病の検査値への影響に注意します。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "セキサンはヒガンバナのりん茎に由来し、医薬品の成分として去痰を目的に配合されます。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "神秘湯は、体力が中程度で、せきや息苦しさがあり、たんが少ない場合などに用います。"
+    },
+    {
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3番神秘湯は痰が少なく喘鳴などがある喘息に用いられるが、発汗しやすい人や胃腸の弱い人には不向きな場合がある。",
+      "say": "漢方のせきの薬は、のどの乾燥やたんの切れにくさと、つかえる感じを分けて考えます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -141,31 +171,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "セネガは、ヒメハギ科のセネガ又はヒロハセネガの根を基原とする生薬で、去痰作用を期待して用いられるが、糖尿病の検査値に影響を生じることがある",
-      "error_span": "セネガは、ヒメハギ科のセネガ又はヒロハセネガの根を基原とする生薬で、去痰作用を期待して用いられるが、糖尿病の検査値に影響を生じることがある",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "セネガは、ヒメハギ科のセネガ又はヒロハセネガの根を基原とする生薬で、去痰作用を期待して用いられるが、糖尿病の検査値に影響を生じることがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "セキサンは、ヒガンバナ科のヒガンバナ鱗茎を基原とする生薬で、去痰作用を期待して用いられる",
-      "error_span": "セキサンは、ヒガンバナ科のヒガンバナ鱗茎を基原とする生薬で、去痰作用を期待して用いられる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "セキサンは、ヒガンバナ科のヒガンバナ鱗茎を基原とする生薬で、去痰作用を期待して用いられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "神秘湯は、体力中等度で、咳、喘鳴、息苦しさがあり、痰が少ないものの小児喘息、気管支喘息、気管支炎に適すとされるが、胃腸の弱い人、発汗傾向の著しい人には不向きとされる",
-      "error_span": "神秘湯は、体力中等度で、咳、喘鳴、息苦しさがあり、痰が少ないものの小児喘息、気管支喘息、気管支炎に適すとされるが、胃腸の弱い人、発汗傾向の著しい人には不向きとされる",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-9"
+      "judgement_span": "神秘湯は、体力中等度で、咳、喘鳴、息苦しさがあり、痰が少ないものの小児喘息、気管支喘息、気管支炎に適すとされるが、胃腸の弱い人、発汗傾向の著しい人には不向きとされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "半夏厚朴湯は、体力中等度以下で、痰が切れにくく、ときに強く咳こみ、又は咽頭の乾燥感があるもののから咳、気管支炎、気管支喘息、咽頭炎、しわがれ声に適すとされるが、水様痰の多い人には不向きとされる",
+      "judgement_span": "半夏厚朴湯は、体力中等度以下で、痰が切れにくく、ときに強く咳こみ、又は咽頭の乾燥感があるもののから咳、気管支炎、気管支喘息、咽頭炎、しわがれ声に適すとされるが、水様痰の多い人には不向きとされる。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"

@@ -171,7 +171,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤り、エは正しいです。",
+      "say": "正解は2番。ウの、化粧品の製造販売業の許可は不要という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ア。化粧品は清潔、美化、皮膚や毛髪の保護などを目的として身体に使い、作用は緩和である。イ、化粧品は原則として医薬品成分を配合できず、化粧品基準に従う。ウ、化粧品の製造販売には製造販売業許可が必要で、通常は品目ごとの届出も要する。",
+      "say": "アの化粧品は身体をきれいにしたり、皮膚などを健やかに保ったりする作用の穏やかなものです。イのとおり、原則として医薬品の成分を入れられません。ウの製造販売には事業の許可が必要で、通常は品目ごとの届出も行います。エのように、医薬品のような効果を表示すると、その内容によって無承認の医薬品として扱われる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ウは誤です。化粧品の製造販売には製造販売業許可が必要で、通常は品目ごとの届出も要する。",
+      "say": "ウの製造販売業には許可が必要です。品目の届出等とは別の手続です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -199,7 +199,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イは正、エは正です。化粧品は原則として医薬品成分を配合できず、化粧品基準に従う。",
+      "say": "イは医薬品成分の配合制限で正しく、エも表示の内容により取締りの対象になる点が正しいです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -207,7 +207,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アは正、ウは誤、エは正です。化粧品は清潔、美化、皮膚や毛髪の保護などを目的として身体に使い、作用は緩和である。",
+      "say": "アの化粧品の目的は正しく、ウの許可が不要という点は誤りです。エの医薬品とみなされる場合があるという説明は正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、アは正、イは正、ウは誤です。化粧品は清潔、美化、皮膚や毛髪の保護などを目的として身体に使い、作用は緩和である。",
+      "say": "アの化粧品の用途と、イの配合成分の制限は正しいです。ウの製造販売業には許可が必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -223,7 +223,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エ。医薬品的な効能を標榜すると、内容によっては無承認無許可医薬品として取締りの対象となる。",
+      "say": "化粧品は使う目的と表示できる効果が定められ、製造販売には許可が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -235,7 +235,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -251,15 +251,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ誤　エ誤",
-      "error_span": "ア正　イ誤　ウ誤　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ正　ウ正　エ誤",
-      "error_span": "ア誤　イ正　ウ正　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     },
@@ -267,7 +267,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ正　エ正",
-      "error_span": "ア誤　イ誤　ウ正　エ正",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     }
@@ -304,6 +304,28 @@
     {
       "claim": "アは正、イは正、ウは誤です。化粧品は清潔、美化、皮膚や毛髪の保護などを目的として身体に使い、作用は緩和である。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "化粧品の目的と規制",
+      "rows": [
+        [
+          "使う目的",
+          "清潔・美化・皮膚や毛髪を健やかに保つ"
+        ],
+        [
+          "製造販売",
+          "事業の許可と品目ごとの届出等"
+        ],
+        [
+          "表示",
+          "医薬品のような効能をうたうと取締りの対象になる場合"
+        ]
+      ],
+      "caption": "化粧品の目的と規制"
     }
   ]
 }

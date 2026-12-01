@@ -170,7 +170,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、エは正しいです。",
+      "say": "正解は4番。アの体力が弱く冷えがある人向けという説明が、桃核承気湯に当てはまりません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ア。桃核承気湯は比較的体力があり、のぼせや便秘を伴う月経不順などに用いる。イ、カンゾウ由来のグリチルリチン酸を多く摂取すると、偽アルドステロン症が起こるおそれがある。ウ、便秘以外の適応では、1か月程度継続して使う場合がある。",
+      "say": "アの桃核承気湯は比較的体力があり、のぼせや便秘を伴う場合などに用います。イはカンゾウを含むので偽アルドステロン症に注意するという内容です。ウのとおり、便秘以外の目的では効果の判断に1か月ほどを見込む処方です。エのダイオウについては授乳中の使用に注意が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、アは誤です。桃核承気湯は比較的体力があり、のぼせや便秘を伴う月経不順などに用いる。",
+      "say": "アの体力の目安が違い、桃核承気湯は比較的体力がある人向けです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アは誤、ウは正、エは正です。桃核承気湯は比較的体力があり、のぼせや便秘を伴う月経不順などに用いる。",
+      "say": "アの体力が弱い人向けという説明は違います。ウの使用期間と、エの授乳の注意は正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アは誤、イは正、エは正です。桃核承気湯は比較的体力があり、のぼせや便秘を伴う月経不順などに用いる。",
+      "say": "イのカンゾウの副作用と、エのダイオウの授乳に関する注意はいずれも該当します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イは正、ウは正です。カンゾウ由来のグリチルリチン酸を多く摂取すると、偽アルドステロン症が起こるおそれがある。",
+      "say": "イのカンゾウへの注意と、ウの便秘の場合を除く用い方は正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -222,7 +222,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "エ。ダイオウ由来の成分が乳汁に移行して乳児が下痢を起こすことがあるため、使用又は授乳を避ける。",
+      "say": "漢方は体質が合うかを確かめ、カンゾウやダイオウのような生薬の注意も確認します。",
       "transform_codes": [
         "format"
       ],
@@ -234,15 +234,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ正　エ正",
-      "error_span": "ア正　イ正　ウ正　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ正　ウ誤　エ誤",
-      "error_span": "ア正　イ正　ウ誤　エ誤",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -250,8 +250,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア正　イ誤　ウ正　エ誤",
-      "error_span": "ア正　イ誤　ウ正　エ誤",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-17"
     },
     {
@@ -266,8 +266,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア誤　イ誤　ウ誤　エ正",
-      "error_span": "ア誤　イ誤　ウ誤　エ正",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-18"
     }
   ],
@@ -303,6 +303,28 @@
     {
       "claim": "イは正、ウは正です。カンゾウ由来のグリチルリチン酸を多く摂取すると、偽アルドステロン症が起こるおそれがある。",
       "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "桃核承気湯の特徴と注意",
+      "rows": [
+        [
+          "体力の目安",
+          "比較的体力がある"
+        ],
+        [
+          "カンゾウ",
+          "偽アルドステロン症に注意"
+        ],
+        [
+          "ダイオウ",
+          "授乳中の使用に注意"
+        ]
+      ],
+      "caption": "桃核承気湯の特徴と注意"
     }
   ]
 }
