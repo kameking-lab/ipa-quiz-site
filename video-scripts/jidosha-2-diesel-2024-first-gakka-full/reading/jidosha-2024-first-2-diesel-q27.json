@@ -1,0 +1,261 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジンとエアコンを作動させ、全ドアを開けた状態でゲージ・マニホールドを用いて行う点検について、不適切な記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "吸込み口の切替えを内気にする。"
+      },
+      {
+        "label_official": "2",
+        "text": "ブロアを最大にして温度を最強冷にする。"
+      },
+      {
+        "label_official": "3",
+        "text": "低圧側が0.15〜0.25 MPa、高圧側が2.37〜2.57 MPaなら冷媒量は正常である。"
+      },
+      {
+        "label_official": "4",
+        "text": "エンジン回転速度を基準値（一般に1,500 min⁻¹）にする。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エアコン点検について。不適切な記述はどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。エアコン点検。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンとエアコンを作動させ、全ドアを開けた状態でゲージ、マニホールドを用いて行う点検について、不適切な記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、吸込み口の切替えを内気にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ブロアを最大にして温度を最強冷にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、低圧側が0.15から0.25メガパスカル、高圧側が2.37から2.57メガパスカルなら冷媒量は正常である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エンジン回転速度を基準値、一般に1500毎分回転、にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エアコン点検について。不適切な記述はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。低圧側が0.15から0.25メガパスカル、高圧側が2.37から2.57メガパスカルなら冷媒量は正常である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、低圧側が0.15から0.25メガパスカル、高圧側が2.37から2.57メガパスカルなら冷媒量は正常である、という内容でした。設問の高圧側の範囲は一般的な点検条件の基準より高い。圧力は外気温などでも変わるため、車両の点検基準を参照して判断する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、吸込み口の切替えを内気にする、という内容でした。吸込み口を内気循環に設定して点検条件をそろえる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ブロアを最大にして温度を最強冷にする、という内容でした。ブロア最大、温度設定を最強冷にして、標準化した条件で冷媒圧力を点検する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エンジン回転速度を基準値、一般に1500毎分回転、にする、という内容でした。点検は車種の定める基準回転速度で行う。一般的な例として1500毎分回転を用いる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "圧力は外気温などでも変わるため、車両の点検基準を参照して判断する。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "吸込み口の切替えを内気にする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q27.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ブロアを最大にして温度を最強冷にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "低圧側が0.15〜0.25 MPa、高圧側が2.37〜2.57 MPaなら冷媒量は正常である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エンジン回転速度を基準値（一般に1,500 min⁻¹）にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "MPa",
+      "meaning": "単位",
+      "reading": "メガパスカル"
+    },
+    {
+      "literal": "〜",
+      "meaning": "原文の表記「〜」",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.09",
+        "q27.10",
+        "q27.11",
+        "q27.12"
+      ],
+      "kind": "compare",
+      "title": "エアコン点検",
+      "rows": [
+        [
+          "3",
+          "設問の高圧側の範囲は一般的な点検条件の基準より高い"
+        ],
+        [
+          "1",
+          "吸込み口を内気循環に設定して点検条件をそろえる"
+        ],
+        [
+          "2",
+          "ブロア最大、温度設定を最強冷にして、標準化した条件で冷媒圧力を点検する"
+        ],
+        [
+          "4",
+          "点検は車種の定める基準回転速度で行う"
+        ]
+      ],
+      "active": {
+        "q27.09": 0,
+        "q27.10": 1,
+        "q27.11": 2,
+        "q27.12": 3
+      }
+    }
+  ]
+}

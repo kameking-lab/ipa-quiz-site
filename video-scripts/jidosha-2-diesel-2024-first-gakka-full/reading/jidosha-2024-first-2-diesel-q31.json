@@ -1,0 +1,324 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図の電気回路でスイッチ接点が閉じたとき、電圧計は9 Vを示した。接点の接触抵抗はいくらか。電圧計の内部抵抗は無限大とし、バッテリや配線等の抵抗は無視する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.25 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "0.75 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "2.25 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "5.33 Ω"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "並列回路と接触抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q31.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。並列回路と接触抵抗。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の電気回路でスイッチ接点が閉じたとき、電圧計は9Vを示した。接点の接触抵抗はいくらか。電圧計の内部抵抗は無限大とし、バッテリや配線等の抵抗は無視する。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "12ボルトの電池とスイッチの先に、4オームの抵抗5本と12オームの抵抗1本が並列につながります。電圧計はスイッチの両端を測ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q31.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、0.25オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、0.75オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2.25オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、5.33オーム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "並列回路と接触抵抗について。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q31.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2.25オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "条件は、電源12ボルト、接点9ボルト、4オーム掛ける5本、12オーム掛ける1本です。並列抵抗の逆数は、各抵抗の逆数の和です。4分の1を5つと12分の1で、3分の4です。抵抗は逆数の0.75オームです。抵抗群には12から9を引いた3ボルトがかかり、電流は4アンペアです。接点にかかる9ボルトを4アンペアで割ると、接触抵抗は2.25オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2.25オーム、という内容でした。並列部分の合成抵抗は1割る、5割る4+1割る12、イコール0.75オームで、電圧は12引く9イコール3Vだから電流は4Aです。接点の抵抗は9割る4イコール2.25オームとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q31.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.25オーム、という内容でした。接点以外の並列抵抗は0.75オームで、そこに3Vがかかる。4Aが流れるとき、0.25オームでは接点に1Vしかかからない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q31.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、0.75オーム、という内容でした。0.75オームは五つの4オームと一つの12オームを並列にした合成抵抗です。電圧計が示す接点の抵抗値とは異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q31.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、5.33オーム、という内容でした。並列部分は0.75オームで、接点にはその3倍の電圧がかかる。接点も合成抵抗の3倍なので5.33オームにはならない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q31.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "接点の抵抗は9割る4イコール2.25オームとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.25 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.75 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2.25 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5.33 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q31.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2024-first-2-diesel/q31.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2024-first-2-diesel/q31.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q31.11",
+        "q31.12"
+      ],
+      "kind": "calc",
+      "title": "並列回路と接触抵抗",
+      "rows": [
+        [
+          "並列部分",
+          "1 ÷ (5/4 ＋ 1/12) ＝ 0.75 Ω"
+        ],
+        [
+          "電流",
+          "(12 − 9) ÷ 0.75 ＝ 4 A"
+        ],
+        [
+          "接触抵抗",
+          "9 ÷ 4 ＝ 2.25 Ω"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源12 V",
+        "接点9 V",
+        "4 Ω×5本",
+        "12 Ω×1本"
+      ],
+      "progressive": true
+    }
+  ]
+}

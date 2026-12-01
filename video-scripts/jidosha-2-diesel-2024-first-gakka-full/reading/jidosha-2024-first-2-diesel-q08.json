@@ -1,0 +1,270 @@
+{
+  "question_id": "jidosha-2024-first-2-diesel-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図のコモンレール式高圧燃料噴射装置のECUについて、不適切な記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "噴射量制御はガバナに代わり、基本的にエンジン回転速度と車速を入力にする。"
+      },
+      {
+        "label_official": "2",
+        "text": "噴射圧力制御はレール圧力、エンジン回転速度、噴射量を基にサプライ・ポンプを制御する。"
+      },
+      {
+        "label_official": "3",
+        "text": "Aは演算処理を行うCPU、Bはデータ記憶部のRAMである。"
+      },
+      {
+        "label_official": "4",
+        "text": "インジェクタ交換時は、一般に外部診断器によって補正値を登録する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "燃料噴射の制御装置について。不適切な記述はどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。燃料噴射の制御装置。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のコモンレール式高圧燃料噴射装置のECUについて、不適切な記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "センサの信号が入力回路から中央のブロックAに届き、出力回路から作動装置へ送られます。AにはBとROMという2つの記憶用ブロックがつながっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、噴射量制御はガバナに代わり、基本的にエンジン回転速度と車速を入力にする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、噴射圧力制御はレール圧力、エンジン回転速度、噴射量を基にサプライ、ポンプを制御する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、Aは演算処理を行うCPU、Bはデータ記憶部のRAMである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、インジェクタ交換時は、一般に外部診断器によって補正値を登録する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "燃料噴射の制御装置について。不適切な記述はどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。噴射量制御はガバナに代わり、基本的にエンジン回転速度と車速を入力にする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、噴射量制御はガバナに代わり、基本的にエンジン回転速度と車速を入力にする、という内容でした。噴射量制御はガバナに相当するが、基本となる入力はエンジン回転速度とアクセル開度です。車速を基本入力とした点が誤りです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、噴射圧力制御はレール圧力、エンジン回転速度、噴射量を基にサプライ、ポンプを制御する、という内容でした。レール圧を計測し、エンジン回転速度や噴射量を踏まえてサプライ、ポンプを制御する。これによりレール圧と噴射圧力を調整する。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、Aは演算処理を行うCPU、Bはデータ記憶部のRAMである、という内容でした。Aは演算処理を行うCPUで、Bは演算中のデータを保持するRAMです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、インジェクタ交換時は、一般に外部診断器によって補正値を登録する、という内容でした。インジェクタ間の製造公差による噴射量差を抑えるため、交換したインジェクタの補正値を外部診断器で登録する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "車速を基本入力とした点が誤りです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "噴射量制御はガバナに代わり、基本的にエンジン回転速度と車速を入力にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "噴射圧力制御はレール圧力、エンジン回転速度、噴射量を基にサプライ・ポンプを制御する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Aは演算処理を行うCPU、Bはデータ記憶部のRAMである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "インジェクタ交換時は、一般に外部診断器によって補正値を登録する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/images/questions/jidosha/2024-first-2-diesel/q08.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jidosha/2024-first-2-diesel/q08.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.12",
+        "q8.13"
+      ],
+      "kind": "compare",
+      "title": "燃料噴射の制御装置",
+      "rows": [
+        [
+          "2",
+          "レール圧を計測し、エンジン回転速度や噴射量を踏まえてサプライ・ポンプを制御する"
+        ],
+        [
+          "3",
+          "Aは演算処理を行うCPUで、Bは演算中のデータを保持するRAMです"
+        ]
+      ],
+      "active": {
+        "q8.12": 0,
+        "q8.13": 1
+      }
+    }
+  ]
+}
