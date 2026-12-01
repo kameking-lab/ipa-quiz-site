@@ -81,7 +81,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。フライス盤でティー溝を加工できます。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "フライス盤では、適した工具を用いてティー溝を加工できます。平面だけでなく、溝の形状に応じた工具による加工が可能です。",
+      "say": "ティー溝は、入口より奥が両側に広がった溝です。フライス盤には用途に合う回転刃を付けられます。幅の狭い溝を先に切り、ティー溝用の刃で奥を左右に広げます。",
       "transform_codes": [
         "label"
       ],
@@ -101,7 +101,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フライス盤は、使う刃物を替えることでティー字形の溝を加工できます。",
+      "say": "入口と奥の幅が異なる溝も、刃物を使い分ければ作れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -112,14 +112,14 @@
       "verdict": "correct",
       "judgement_span": "フライス盤は、T溝加工ができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "フライス盤は、T溝加工ができる。",
-      "error_span": "フライス盤は、T溝加工ができる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -139,6 +139,24 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "T溝の加工",
+      "rows": [
+        [
+          "1",
+          "入口の幅で直線の溝を切る"
+        ],
+        [
+          "2",
+          "T溝用の刃で溝の奥を広げる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

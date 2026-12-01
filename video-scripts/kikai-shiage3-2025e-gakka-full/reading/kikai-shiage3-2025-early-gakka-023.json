@@ -81,7 +81,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。エスケーエイチは高速度工具鋼の記号です。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "エスケーエイチは高速度工具鋼鋼材を表します。炭素工具鋼鋼材とする名称の対応が誤りで、鋼材記号の末尾まで確認します。",
+      "say": "エスケーエイチを炭素工具鋼とする記述は誤りです。高速度工具鋼は、切削で温度が上がっても硬さを保ちやすい工具材料です。炭素工具鋼の記号はエスケーです。",
       "transform_codes": [
         "label"
       ],
@@ -101,7 +101,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料記号のエスケーエイチは高速度工具鋼鋼材です。",
+      "say": "末尾にエイチが付くエスケーエイチが高速度工具鋼です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,7 +111,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）の材料記号によると、SKHは、炭素工具鋼鋼材を表す。",
-      "error_span": "日本産業規格（JIS）の材料記号によると、SKHは、炭素工具鋼鋼材を表す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -119,8 +119,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）の材料記号によると、SKHは、炭素工具鋼鋼材を表す。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "日本産業規格（JIS）の材料記号によると、SKHは、炭素工具鋼鋼材を表す。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -144,6 +144,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "工具鋼の材料記号",
+      "rows": [
+        [
+          "SK",
+          "炭素工具鋼"
+        ],
+        [
+          "SKH",
+          "高速度工具鋼"
+        ]
+      ]
     }
   ]
 }

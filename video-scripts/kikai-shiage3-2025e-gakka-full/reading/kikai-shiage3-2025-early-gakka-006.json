@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。テーパシャンクの標準的な取付けは、先細りの穴を使います。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "テーパシャンクドリルは、テーパ穴や適合するスリーブ等を用いて取り付けます。通常ドリルチャックで保持するストレートシャンクと区別します。",
+      "say": "シャンクはドリルを機械に取り付ける軸の部分です。テーパシャンクは先細りで、同じ傾きの穴に差し込みます。ドリルチャックのつめでつかむのは、通常、太さが一定の軸です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シャンクがテーパかストレートかによって、取り付け方が変わります。",
+      "say": "ドリルを固定する方法は、取り付ける軸の形で選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "テーパシャンクドリルの取り付けは、通常、ドリルチャックを使用する。",
-      "error_span": "テーパシャンクドリルの取り付けは、通常、ドリルチャックを使用する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "テーパシャンクドリルの取り付けは、通常、ドリルチャックを使用する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "テーパシャンクドリルの取り付けは、通常、ドリルチャックを使用する。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "ドリルの軸と固定",
+      "rows": [
+        [
+          "テーパシャンク",
+          "先細りの穴に差す"
+        ],
+        [
+          "ストレートシャンク",
+          "チャックのつめで握る"
+        ]
+      ]
     }
   ]
 }

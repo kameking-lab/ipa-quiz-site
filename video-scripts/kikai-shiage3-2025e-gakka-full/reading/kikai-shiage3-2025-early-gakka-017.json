@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。粘度だけを見て別の作動油を補給するのは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "同じ粘度でも、基油や添加剤の適合性が同じとは限りません。異種の作動油を無条件に混合してよいという記述は誤りです。",
+      "say": "作動油は、押す力を油圧装置の各部に伝えます。粘度はその油の流れにくさです。同じ粘度でも、油の成分や性質を整える添加剤は異なる場合があります。補給前に、装置の指定と混ぜられる種類かを確かめます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作動油の補給では、粘度だけでなく油の種類と適合性も確かめます。",
+      "say": "作動油を補うときは、流れにくさと成分の適合性を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "油圧装置の作動油は、粘度が同じであれば、違う種類の作動油を注ぎ足し給油しても問題はない。",
-      "error_span": "油圧装置の作動油は、粘度が同じであれば、違う種類の作動油を注ぎ足し給油しても問題はない。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "油圧装置の作動油は、粘度が同じであれば、違う種類の作動油を注ぎ足し給油しても問題はない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "油圧装置の作動油は、粘度が同じであれば、違う種類の作動油を注ぎ足し給油しても問題はない。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "作動油を補う前に",
+      "rows": [
+        [
+          "粘度",
+          "流れにくさ"
+        ],
+        [
+          "油の種類",
+          "基油と添加剤の適合を確認"
+        ]
+      ]
     }
   ]
 }

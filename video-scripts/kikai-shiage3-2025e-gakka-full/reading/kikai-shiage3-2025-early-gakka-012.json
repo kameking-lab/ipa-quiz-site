@@ -81,7 +81,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。エイチを細物用とする四分類は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "日本産業規格のオーリングには、運動用、固定用、真空フランジ用に加え、国際規格による一般工業用や精密機器用があります。設問の4種類ではありません。",
+      "say": "オーリングは、すきまをふさいで液体などを漏らさない輪です。規格には、動く部分用のピー、止まった部分用のジー、真空フランジ用のブイが挙げられます。細物用のエイチを足して四種類とする記述は誤りです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -99,7 +99,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リングの用途区分は、末尾の記号まで確かめます。",
+      "say": "オーリングの種類は、規格で決められた用途と記号の組で読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,7 +109,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）によれば、Oリングには、運動用（P）、固定用（G）、真空フランジ用（V）及び細物用（H）の4種類がある。",
-      "error_span": "日本産業規格（JIS）によれば、Oリングには、運動用（P）、固定用（G）、真空フランジ用（V）及び細物用（H）の4種類がある。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -117,8 +117,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）によれば、Oリングには、運動用（P）、固定用（G）、真空フランジ用（V）及び細物用（H）の4種類がある。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "日本産業規格（JIS）によれば、Oリングには、運動用（P）、固定用（G）、真空フランジ用（V）及び細物用（H）の4種類がある。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -162,6 +162,27 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "term_list",
+      "title": "オーリングの用途記号",
+      "rows": [
+        [
+          "P",
+          "運動用"
+        ],
+        [
+          "G",
+          "固定用"
+        ],
+        [
+          "V",
+          "真空フランジ用"
+        ]
+      ]
     }
   ]
 }

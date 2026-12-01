@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。金属の溶接法には、融接、圧接、ろう付けがあります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "金属の接合方法を、融接、圧接、ろう付けに分類した記述です。母材を溶かすか、圧力を用いるか、ろう材を用いるかという違いで整理します。",
+      "say": "融接、圧接、ろう付けは、金属をつなぐ仕組みで分かれます。融接は、つなぐ金属の一部を溶かします。圧接は、押しつける力を使います。ろう付けは、ろう材という別の金属を先に溶かしてつなぎます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三つの方法は、母材の溶融、圧力、ろう材の利用に着目すると区別できます。",
+      "say": "接合方法の名前は、溶かす材料や押しつける力の使い方と結びつけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,14 +107,14 @@
       "verdict": "correct",
       "judgement_span": "金属の溶接法には、融接、圧接、ろう付けがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "金属の溶接法には、融接、圧接、ろう付けがある。",
-      "error_span": "金属の溶接法には、融接、圧接、ろう付けがある。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -129,6 +129,27 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "term_list",
+      "title": "金属をつなぐ仕組み",
+      "rows": [
+        [
+          "融接",
+          "つなぐ金属を溶かす"
+        ],
+        [
+          "圧接",
+          "接合に圧力を使う"
+        ],
+        [
+          "ろう付け",
+          "ろう材を溶かす"
+        ]
+      ]
     }
   ]
 }

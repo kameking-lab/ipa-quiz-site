@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。原因を系統立てて整理するのは特性要因図です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "結果と原因の関係を系統的に整理するのは特性要因図です。",
+      "say": "結果に結びつく原因を整理するのは、特性要因図です。散布図では、気温と売上のように二つの値を一組にします。一組ずつ点にすると、片方が増えたときのもう片方の傾向が見えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "散布図は2つの変量の組を点で示し、関連の傾向を見る図です。",
+      "say": "原因の整理には特性要因図、二つの値の関係には散布図を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "散布図とは、特定の結果と原因系との関係を系統的に表した図をいう。",
-      "error_span": "散布図とは、特定の結果と原因系との関係を系統的に表した図をいう。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "散布図とは、特定の結果と原因系との関係を系統的に表した図をいう。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "散布図とは、特定の結果と原因系との関係を系統的に表した図をいう。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "特性要因図と散布図",
+      "rows": [
+        [
+          "特性要因図",
+          "結果につながる原因を枝で整理"
+        ],
+        [
+          "散布図",
+          "2つの値の組を点で表示"
+        ]
+      ]
     }
   ]
 }

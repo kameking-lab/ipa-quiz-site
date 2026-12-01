@@ -100,7 +100,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。寸法が表すのは弦の長さです。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "図の寸法線は円弧の両端を結ぶ直線方向の長さを示しており、弦の長さです。曲線に沿う弧の長さとは区別します。",
+      "say": "弦は円弧の両端をまっすぐ結んだ線です。寸法線は二つの端を直線方向に結んでいるので、弦の長さです。曲線に沿って進んだ距離は、弧の長さといいます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -118,7 +118,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円弧に沿った弧の長さとは異なり、弦は両端間の直線距離です。",
+      "say": "弦は直線で結ぶ長さ、弧は曲線に沿う長さです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -129,14 +129,14 @@
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）の機械製図における寸法記入方法において、下図は弦の長さを示している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）の機械製図における寸法記入方法において、下図は弦の長さを示している。",
-      "error_span": "日本産業規格（JIS）の機械製図における寸法記入方法において、下図は弦の長さを示している。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     }
@@ -165,5 +165,25 @@
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "弦と弧の長さ",
+      "rows": [
+        [
+          "弦",
+          "両端を直線で結んだ長さ"
+        ],
+        [
+          "弧",
+          "両端を曲線に沿ってたどった長さ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-shiage3/kikai-shiage3-2025-early-022.png"
   ]
 }
