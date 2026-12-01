@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。九月七日です。",
+      "say": "正解は3番。3人がそろう12日ごとと、同じ月曜日に戻る7日ごとの両方を満たすのは84日後です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "三日、四日、六日の最小公倍数は十二日です。さらに月曜日になるには、七日の倍数である必要があります。十二と七の最小公倍数は八十四日で、六月十五日の八十四日後は九月七日です。",
+      "say": "3番の9月7日です。3、4、6の最小公倍数は12なので、3人は12日ごとにそろいます。月曜日の条件も入れると12と7の最小公倍数で84日、12週間後です。6月15日から6月末まで15日、7月31日分、8月31日分で77日。さらに7日で9月7日です。1番は早すぎ、2番と4番は月曜日ではありません。5番は84日後よりさらに先です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "十二と七の最小公倍数は八十四日で、六月十五日の八十四日後は九月七日です。",
+      "say": "通う間隔の最小公倍数に、曜日の7日周期も組み込みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "7月20日",
-      "error_span": "7月20日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "8月2日",
-      "error_span": "8月2日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "10月25日",
-      "error_span": "10月25日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "11月30日",
-      "error_span": "11月30日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -246,6 +246,38 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3人が次に月曜にそろう日",
+      "rows": [
+        [
+          "来館が重なる",
+          "3・4・6の最小公倍数は12日"
+        ],
+        [
+          "曜日も合う",
+          "12・7の最小公倍数は84日"
+        ],
+        [
+          "84日後",
+          "9月7日（月）"
+        ]
+      ],
+      "caption": "出発日は6月15日（月）",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "3日",
+        "4日",
+        "6日",
+        "7日",
+        "12日",
+        "84日",
+        "9月7日"
+      ]
     }
   ]
 }

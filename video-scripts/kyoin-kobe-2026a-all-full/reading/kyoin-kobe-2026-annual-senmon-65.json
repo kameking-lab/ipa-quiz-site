@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は一番。冷や汁、宮崎県、こいこく、長野県、けんさ焼き、新潟県、ほうとう、山梨県です。",
+      "say": "正解は1番。冷や汁は宮崎、こいこくは長野、けんさ焼きは新潟、ほうとうは山梨です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "冷や汁は宮崎県、こいこくは長野県、けんさ焼きは新潟県の郷土料理として知られる。ほうとうは山梨県で親しまれている。",
+      "say": "1番の組合せです。宮崎の冷や汁は汁をご飯にかける料理です。長野のこいこくは鯉のみそ汁、新潟のけんさ焼きはみそを塗って焼くおにぎりなど、山梨のほうとうは幅の広い麺と野菜を煮る料理です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "ここでの冷や汁は宮崎県の料理で、太い麺と野菜をみそ味で煮込むほうとうは山梨県です。",
+      "say": "2番は冷や汁を新潟としています。宮崎が対応し、ほうとうの長野も山梨に直します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "新潟県はけんさ焼き、山梨県はほうとうに対応します。この組合せは料理と県が一致していない。",
+      "say": "4番も冷や汁を新潟としています。3番と4番にあるこいこくの山梨も長野と異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "冷や汁とほうとうは合うが、長野県はこいこく、新潟県はけんさ焼きに対応します。",
+      "say": "5番は冷や汁とほうとうが合います。こいこくを新潟、けんさ焼きを長野としているので、その二つを入れ替えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "ほうとうは山梨県で親しまれている。",
+      "say": "料理の特徴とともに、4つの県との組合せを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,15 +210,15 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "冷や汁―新潟県／こいこく―宮崎県／けんさ焼き―山梨県／ほうとう―長野県",
-      "error_span": "冷や汁―新潟県／こいこく―宮崎県／けんさ焼き―山梨県／ほうとう―長野県",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "冷や汁―宮崎県／こいこく―山梨県／けんさ焼き―長野県／ほうとう―新潟県",
-      "error_span": "冷や汁―宮崎県／こいこく―山梨県／けんさ焼き―長野県／ほうとう―新潟県",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -226,7 +226,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "冷や汁―新潟県／こいこく―山梨県／けんさ焼き―宮崎県／ほうとう―長野県",
-      "error_span": "冷や汁―新潟県／こいこく―山梨県／けんさ焼き―宮崎県／ほうとう―長野県",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12"
     },
@@ -234,8 +234,8 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "冷や汁―宮崎県／こいこく―新潟県／けんさ焼き―長野県／ほうとう―山梨県",
-      "error_span": "冷や汁―宮崎県／こいこく―新潟県／けんさ焼き―長野県／ほうとう―山梨県",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "13"
     }
   ],
@@ -269,6 +269,32 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "みそを使う郷土料理",
+      "rows": [
+        [
+          "宮崎県",
+          "冷や汁"
+        ],
+        [
+          "長野県",
+          "こいこく"
+        ],
+        [
+          "新潟県",
+          "けんさ焼き"
+        ],
+        [
+          "山梨県",
+          "ほうとう"
+        ]
+      ],
+      "caption": "料理の形も一緒に押さえる",
+      "after_segment": "10"
     }
   ]
 }

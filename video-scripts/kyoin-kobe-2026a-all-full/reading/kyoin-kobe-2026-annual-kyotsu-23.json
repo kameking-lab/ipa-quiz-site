@@ -119,7 +119,7 @@
       "id": "8",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は二番。八点一パーセントです。",
+      "say": "正解は2番。1回の入替えで食塩は9割に減るので、2回後は8.1パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "9",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "毎回取り出す五十グラムは、全体五百グラムの十分の一です。残った食塩は元の〇点九倍です。同量の水を足すので、全体の重さは同じです。二回後は十パーセントに〇点九を二回掛けて、八点一パーセントです。",
+      "say": "2番です。50グラムは500グラムの10分の1です。よく混ざっている食塩水なので、1回取り出すと食塩が1割減ります。足す水に食塩はなく、全体は500グラムに戻ります。10に0.9を2回掛けて8.1です。1番の8は毎回1ポイントずつ引いた値、4番の9は1回後です。3番の8.5は2回分の入替えの割合に合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "二回後は十パーセントに〇点九を二回掛けて、八点一パーセントです。",
+      "say": "全体の重さは毎回戻り、食塩だけがその時点の9割になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "8％",
-      "error_span": "8％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "9"
     },
@@ -169,7 +169,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "8.5％",
-      "error_span": "8.5％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "9"
     },
@@ -177,7 +177,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "9％",
-      "error_span": "9％",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "9"
     }
@@ -217,6 +217,37 @@
       "literal": "④",
       "meaning": "公式選択肢のラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "食塩水を2回入れ替える",
+      "rows": [
+        [
+          "一度に除く割合",
+          "50 ÷ 500 = 1/10"
+        ],
+        [
+          "1回後",
+          "10% × 0.9 = 9%"
+        ],
+        [
+          "2回後",
+          "9% × 0.9 = 8.1%"
+        ]
+      ],
+      "caption": "水だけを足して全体を500 gに戻す",
+      "progressive": true,
+      "after_segment": "9",
+      "pinned_numbers": [
+        "500 g",
+        "50 g",
+        "10%",
+        "0.9",
+        "9%",
+        "8.1%"
+      ]
     }
   ]
 }

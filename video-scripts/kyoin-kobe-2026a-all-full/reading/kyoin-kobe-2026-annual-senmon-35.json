@@ -150,7 +150,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。水曜日と土曜日では、土曜日のほうが早い時間帯に来館する人が多いです。",
+      "say": "正解は3番。10時までの人数も、1日の集計の中での割合も、土曜日の方が大きいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "十時までの人数を足すと、水曜日は百十人、土曜日は三百九十人です。各日の合計に対する割合も、水曜日の六百人のうち百十人より、土曜日の九百人のうち三百九十人の方が高くなります。",
+      "say": "3番です。10時までを足すと、水曜日は50足す60で110人、土曜日は140足す250で390人です。総数で割っても土曜日が多くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "水曜日の中央は十、三十から十一、〇〇、土曜日の中央は十、〇〇から十、三十に含まれる。",
+      "say": "1番では中央に当たる時刻の階級が同じとしています。水曜は10時30分から11時、土曜は10時から10時30分です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -183,7 +183,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "九、〇〇から十、〇〇の割合は水曜日が六百分の百十、土曜日が九百分の三百九十であり、土曜日の方が高い。",
+      "say": "2番では水曜の朝の割合が高いとしています。110を600で割る水曜より、390を900で割る土曜が高いです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -194,7 +194,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "最多は水曜日が十一、〇〇から十一、三十の二百五十人、土曜日が九、三十から十、〇〇の二百五十人で、時刻の階級が異なります。",
+      "say": "4番では最多の階級を同じとしています。水曜は11時から11時30分、土曜は9時30分から10時です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -205,7 +205,7 @@
       "id": "15",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "三時間で水曜日六百人、土曜日九百人なので、一時間当たりは二百人と三百人であり、差は百人です。",
+      "say": "5番の1時間当たりの差は120人ではありません。合計の差300人を3時間で割ると100人です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -216,7 +216,7 @@
       "id": "16",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "各日の合計に対する割合も、水曜日の六百人のうち百十人より、土曜日の九百人のうち三百九十人の方が高くなります。",
+      "say": "同じ時間帯をそろえ、実数と合計に占める割合の両方で早い来館を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -228,15 +228,15 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "水曜日利用者と土曜日利用者が来館した時刻をそれぞれ早い方から順に並べたとき、中央にある時刻を含む階級は同じである。",
-      "error_span": "水曜日利用者と土曜日利用者が来館した時刻をそれぞれ早い方から順に並べたとき、中央にある時刻を含む階級は同じである。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "9:00～10:00の利用者数の割合は水曜日の方が高い。",
-      "error_span": "9:00～10:00の利用者数の割合は水曜日の方が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13"
     },
@@ -252,7 +252,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "水曜日利用者数と土曜日利用者数が最も多い階級は同じである。",
-      "error_span": "水曜日利用者数と土曜日利用者数が最も多い階級は同じである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "14"
     },
@@ -260,8 +260,8 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "水曜日の1時間当たりの利用者数と土曜日の1時間当たりの利用者数を比べると土曜日の方が120人多い。",
-      "error_span": "水曜日の1時間当たりの利用者数と土曜日の1時間当たりの利用者数を比べると土曜日の方が120人多い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "15"
     }
   ],
@@ -312,6 +312,31 @@
       "literal": "390/900",
       "meaning": "分数",
       "reading": "九百分の三百九十"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "午前10時までの来館者を比べる",
+      "rows": [
+        [
+          "水曜日",
+          "50 + 60 = 110人、600人中"
+        ],
+        [
+          "土曜日",
+          "140 + 250 = 390人、900人中"
+        ]
+      ],
+      "caption": "9時からの2つの階級を足す",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "110人",
+        "390人",
+        "600人",
+        "900人"
+      ]
     }
   ]
 }

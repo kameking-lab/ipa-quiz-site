@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。四分の八十一です。",
+      "say": "正解は3番。直線との交点を二つ求め、縦の共通の底辺で三角形を左右に分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "ビーのエックス座標三を直線の式に代入するとワイは十八です。放物線の式では、エーの九倍が十八なのでエーは二です。二つの式から交点を求めると、もう一方の点のエックス座標はマイナス二分の三です。ワイ軸上の九を共通の底辺とする二つの三角形の面積を足すと、九掛ける、三と二分の三の和、割る二で、四分の八十一です。",
+      "say": "3番の4分の81です。ビーのエックスは3なので、直線でワイは18です。放物線では9エーが18となり、エーは2です。2エックスの2乗と3エックス足す9を等しくして解くと、交点のエックスは3とマイナス2分の3です。直線とワイ軸の交点の高さ9を共通の底辺にし、左右の横幅3と2分の3を足します。9掛ける2分の9を2で割ります。1番と2番では左右の幅を足した面積にならず、4番は正しい値の2倍、5番もこの計算に合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "ワイ軸上の線分で三角形を二つに分けると、それぞれの高さをエックス座標から出せます。",
+      "say": "共通の底辺9を使い、左右にある点までの横幅の合計を高さとして計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "27/8",
-      "error_span": "27/8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -199,7 +199,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "27/4",
-      "error_span": "27/4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "81/2",
-      "error_span": "81/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "405/8",
-      "error_span": "405/8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -326,5 +326,42 @@
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "三角形AOBの面積",
+      "rows": [
+        [
+          "Bの座標",
+          "(3, 18)"
+        ],
+        [
+          "放物線と直線",
+          "2x² = 3x + 9、もう一方のxは−3/2"
+        ],
+        [
+          "共通の底辺",
+          "9、横幅の合計は3 + 3/2"
+        ],
+        [
+          "面積",
+          "9 × (3 + 3/2) ÷ 2 = 81/4"
+        ]
+      ],
+      "caption": "y軸で三角形を左右に分ける",
+      "progressive": true,
+      "after_segment": "12",
+      "pinned_numbers": [
+        "x_B = 3",
+        "y_B = 18",
+        "a = 2",
+        "x_A = −3/2",
+        "81/4"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kyoin-kobe/2026/senmon-parabola.webp"
   ]
 }

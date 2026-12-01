@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。千八十度です。",
+      "say": "正解は3番。12か所の曲がり方を足すと3回転するので、各頂点の180度の合計から3回転分を引きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "折れ線をアからシまで順にたどります。各頂点の向きの変化は、百八十度からそこに印を付けた角を引いた値です。全体で向きが同じ方向に三回転します。十二掛ける百八十度から三掛ける三百六十度を引くと、千八十度になります。",
+      "say": "3番の1080度です。頂点で向きを変える角は、そこに書かれた角と合わせて180度です。全部の頂点の180度を足すと2160度。折れ線を順にたどった向きの変化は同じ向きに3回転し、1080度です。2160から1080を引いて1080度になります。1番の720度、2番の900度、4番の1260度では、12か所と3回転の両方を満たしません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "交差部分を除いた各頂点の角は、進む向きの変化を合計して求められます。",
+      "say": "求める角と曲がる角の和は各頂点で180度。全体では3回転分を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "720°",
-      "error_span": "720°",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -183,7 +183,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "900°",
-      "error_span": "900°",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "1260°",
-      "error_span": "1260°",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     }
@@ -247,5 +247,39 @@
       "meaning": "公式選択肢のラベル",
       "reading": "四番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "折れ線の角の総和",
+      "rows": [
+        [
+          "12頂点",
+          "12 × 180° = 2160°"
+        ],
+        [
+          "曲がる角の合計",
+          "3 × 360° = 1080°"
+        ],
+        [
+          "印の角の総和",
+          "2160° − 1080° = 1080°"
+        ]
+      ],
+      "caption": "各頂点で求める角と曲がる角を足すと180°",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "12頂点",
+        "180°",
+        "3回転",
+        "360°",
+        "2160°",
+        "1080°"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kyoin-kobe/2026/kyotsu-25.webp"
   ]
 }

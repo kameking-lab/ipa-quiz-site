@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は一番。エー、ビー、シー、ディー、エー、ビー、イー、エフです。",
+      "say": "正解は1番。1回目はディーで戻り、2回目は1番括弧のシーとディーを飛ばします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "最初はエー、ビー、一番括弧のシーとディーへ進みます。ディーの末尾の反復記号でエーへ戻ります。二回目はエーとビーを演奏し、一番括弧のシーとディーを飛ばして、二番括弧のイーとエフへ進みます。",
+      "say": "1番のエー、ビー、シー、ディー、エー、ビー、イー、エフです。1回目は1番括弧を演奏して、ディーの反復記号からエーへ戻ります。2回目は、ビーの後に2番括弧へ進みます。2番は戻り先がシー、3番は戻る前にイーとエフへ行っています。4番は2回目にもシーとディーを演奏しています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "一番括弧は最初の演奏で使い、繰り返しのときは二番括弧へ進みます。",
+      "say": "反復記号の戻り先を確認し、2回目だけ1番括弧を飛ばします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "ABCDCDEF",
-      "error_span": "ABCDCDEF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "ABCDEFEF",
-      "error_span": "ABCDEFEF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "ABCDABCDEF",
-      "error_span": "ABCDABCDEF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     }
@@ -232,5 +232,31 @@
       "meaning": "公式選択肢のラベル",
       "reading": "四番"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "反復記号と1番・2番括弧",
+      "rows": [
+        [
+          "1回目",
+          "A → B → C → D"
+        ],
+        [
+          "戻る",
+          "Dの末尾からAへ"
+        ],
+        [
+          "2回目",
+          "A → B → E → F"
+        ]
+      ],
+      "caption": "Dの末尾でAへ戻る",
+      "progressive": true,
+      "after_segment": "11"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kyoin-kobe/2026/kyotsu-30.webp"
   ]
 }
