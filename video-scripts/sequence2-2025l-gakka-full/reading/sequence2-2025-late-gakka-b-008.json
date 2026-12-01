@@ -1,0 +1,268 @@
+{
+  "question_id": "sequence2-2025-late-gakka-b-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )に当てはまる用語の組合せとして、適切なものはどれか。",
+    "conditions": [
+      "日本産業規格(JIS)によると、構造化テキスト( A )言語は、代入文、サブプログラム制御文、選択文及び繰返し文を使用した( B )のプログラム言語である。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "A：IL、B：テキスト形式"
+      },
+      {
+        "label_official": "ロ",
+        "text": "A：IL、B：図式形式"
+      },
+      {
+        "label_official": "ハ",
+        "text": "A：ST、B：テキスト形式"
+      },
+      {
+        "label_official": "ニ",
+        "text": "A：ST、B：図式形式"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "空欄に入る用語の組合せとして、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。構造化テキスト言語。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる用語の組合せとして、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "日本産業規格、ジスによると、構造化テキスト空欄アンペア言語は、代入文、サブプログラム制御文、選択文及び繰返し文を使用した空欄ビーのプログラム言語である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エーは、アイ・エル、ビーは、テキスト形式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。エーは、アイ・エル、ビーは、図式形式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。エーは、エス・ティー、ビーは、テキスト形式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。エーは、エス・ティー、ビーは、図式形式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る用語の組合せとして、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。空欄エーがエス・ティー、空欄ビーがテキスト形式の組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "エス・ティーはストラクチャード・テキストの略で、文によって記述するテキスト形式です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、構造化テキストの略称はアイ・エルではなくエス・ティーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、エス・ティーは図式ではなくテキスト形式です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "代入、分岐、繰返しを文で記述する言語です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A：IL、B：テキスト形式",
+      "error_span": "A：IL、B：テキスト形式",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "A：IL、B：図式形式",
+      "error_span": "A：IL、B：図式形式",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "A：ST、B：テキスト形式",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "A：ST、B：図式形式",
+      "error_span": "A：ST、B：図式形式",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略称",
+      "reading": "ジス"
+    },
+    {
+      "literal": "( A )",
+      "meaning": "設問の空欄ラベル",
+      "reading": "空欄A"
+    },
+    {
+      "literal": "( B )",
+      "meaning": "設問の空欄ラベル",
+      "reading": "空欄B"
+    },
+    {
+      "literal": "A",
+      "meaning": "数値に付く単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "IL",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "アイ・エル"
+    },
+    {
+      "literal": "ST",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エス・ティー"
+    },
+    {
+      "literal": "Structured Text",
+      "meaning": "プログラミング言語の表記",
+      "reading": "ストラクチャード・テキスト"
+    }
+  ]
+}
