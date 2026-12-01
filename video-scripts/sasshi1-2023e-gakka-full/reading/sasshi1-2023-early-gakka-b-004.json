@@ -1,0 +1,250 @@
+{
+  "question_id": "sasshi1-2023-early-gakka-b-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B78-%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%EF%BC%88%E3%83%93%E3%83%AB%E7%94%A8%E3%82%B5%E3%83%83%E3%82%B7%E6%96%BD%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、正しいものはどれか。\n日本産業規格(JIS)によれば、アーク溶接装置の溶接棒ホルダについては、どのような取付け状態においても、溶接棒を保持して、使い残りが(　)mmまで使用できるとしている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "10"
+      },
+      {
+        "label_official": "ロ",
+        "text": "30"
+      },
+      {
+        "label_official": "ハ",
+        "text": "50"
+      },
+      {
+        "label_official": "ニ",
+        "text": "70"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "文中の空欄内に当てはまる数値として、正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。B群のビル用サッシ施工作業。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれか。日本産業規格、JIS、によれば、アーク溶接装置の溶接棒ホルダについては、どのような取付け状態においても、溶接棒を保持して、使い残りが空欄mmまで使用できるとしている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。30。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。70。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる数値として、正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。50です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「50」という内容でした。公式正答は50ミリメートルです。溶接棒を保持して使用できる使い残りの長さを問う条件です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「10」という内容でした。10ミリメートルは、本問で指定された使い残りの長さではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「30」という内容でした。30ミリメートルは、本問の溶接棒ホルダの条件と一致しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「70」という内容でした。70ミリメートルは、本問で示された長さより大きい値です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公式正答は50ミリメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "30",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "B群のビル用サッシ施工作業",
+      "rows": [
+        [
+          "選ぶ記述",
+          "50"
+        ],
+        [
+          "判断の理由",
+          "公式正答は50ミリメートルです"
+        ]
+      ]
+    }
+  ]
+}
