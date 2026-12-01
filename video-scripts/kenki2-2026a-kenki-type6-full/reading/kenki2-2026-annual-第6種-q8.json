@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。油圧パイルハンマによる杭の初期段階の打込みは、ストロークを調整して打撃力を大きくして行う。",
+      "say": "正解は3番。杭を打ち始めるときに、ハンマの打撃力を大きくするという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "初期は小さい打撃力で杭を安定させ、徐々に増す。初めから大きくするのは不適切。",
+      "say": "3番は、杭を打ち始める段階から強く打つとしました。初めは杭が地盤に深く入っておらず、位置や向きがずれやすい状態です。初期は小さい打撃で杭を安定させ、打込みが進むにつれて打撃を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、雨による摩擦状態の変化を確認してから作業します。",
+      "say": "1番は雨のときの点検で、ぬれた影響で摩擦が変わることがあるため、ブレーキやクラッチを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ハンマを下げて重心を低くし、移動を安定させる。",
+      "say": "2番は移動するときにハンマを下ろす内容で、重心を低くして機体を安定させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、複合操作による予期しない動きや不安定化を防ぐ。",
+      "say": "4番は走行や旋回などを同時に行わないという決まりで、予期しない動きや傾きを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "杭の打込みは、杭が安定する初期段階と、その後の打撃を分けて考えます。",
+      "say": "打込み初期は、杭の位置と向きを安定させるために打撃を小さくします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "降雨時や降雨後の作業は、ブレーキやクラッチの作動状況を確認してから開始する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,15 +188,19 @@
       "judgement_span": "移動のための走行は、ハンマをリーダ下端まで下げてから行う。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "油圧パイルハンマによる杭の初期段階の打込みは、ストロークを調整して打撃力を大きくして行う。",
-      "error_span": "油圧パイルハンマによる杭の初期段階の打込みは、ストロークを調整して打撃力を大きくして行う。",
+      "judgement_span": "打撃力を大きくして行う",
+      "error_span": "打撃力を大きくして行う",
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,13 +208,33 @@
       "judgement_span": "走行、旋回、巻上げ、起伏等の操作を複合して行ってはならない。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "evidence": [
     {
       "claim": "問題と各肢の判定・技術上の説明",
       "source": "data/qualification-staging/kenki/level2/2026-type6.json#8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "杭の打込みを始める順序",
+      "rows": [
+        [
+          "打込み初期",
+          "小さい打撃で位置と向きを安定させる"
+        ],
+        [
+          "安定後",
+          "打込みの進み方に応じて力を調整"
+        ]
+      ],
+      "caption": "初期は杭がずれやすい"
     }
   ]
 }
