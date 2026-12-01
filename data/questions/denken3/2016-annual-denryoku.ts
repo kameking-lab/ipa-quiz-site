@@ -191,7 +191,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "太陽光発電は，太陽電池によって直流の電力を発生させる。需要地点で発電が可能，発生電力の変動が大きい，などの特徴がある。"
     },
     "answer": "エ",
-    "explanation": "風の単位質量当たりの運動エネルギーは風速の2乗に比例し、単位時間に風車を通過する空気の質量は風速に比例する。両者を掛けた風の動力は風速の3乗に比例するので、（4）が誤り。",
+    "explanation": "風の動力は、1 kgの空気が持つ運動エネルギーと、風車を1秒間に通り抜ける空気の質量を掛けて求めます。風が2倍速ければ前者は4倍、後者は2倍なので、風の動力は8倍になります。風速の3乗に比例するため、2乗とした④が誤りです。①は水素と酸素で直流を作り排熱も使う燃料電池、②は水を蓄えて流量を調整する貯水池式、③は有機物由来の燃料を使うバイオマス、⑤は日射に応じて出力が変わる太陽光の説明です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -226,7 +226,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "過負荷となる変圧器 変圧器A　過負荷運転状態［%］ 173.5"
     },
     "answer": "イ",
-    "explanation": "自己容量基準の値なので、AとBの負荷分担比は (5000/9.0) : (1500/7.5)＝25 : 9。Bは 6000×9/34 ≈ 1588 kV·A を受け持ち、定格1500 kV·Aの約105.9 %となる。Aの分担は約4412 kV·Aで定格内。",
+    "explanation": "並列の二台では、交流の電流を流しにくくするインピーダンスが小さい方が、より多くの負荷を受け持ちます。百分率は各機の定格容量を基準にした値なので、同じ電圧で実際の負荷分担を比較すると、A：B＝(5000÷9.0)：(1500÷7.5)＝25：9です。Bは6000×9÷34≒1588 kV·Aを受け持ち、定格1500 kV·Aの約105.9％で②です。④の137.5％は計算値を超え、Aは約4412 kV·Aで定格5000 kV·Aの約88.2％なので、Aとした①・③・⑤も外れます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -343,7 +343,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "5 675"
     },
     "answer": "ウ",
-    "explanation": "電線1本の抵抗 R＝0.91 Ω、リアクタンス X＝1.775 Ω。遅れ力率 cosφ＝0.85 なので、√3 I(R cosφ＋X sinφ) ≈ 200 V から I ≈ 67.6 A。受電端の有効電力 √3×22000×I×0.85 は約2189 kWとなる。",
+    "explanation": "送電端と受電端の線間電圧の差は22200−22000＝200 Vです。片道5 kmの1線当たりの抵抗は0.182×5＝0.91 Ω、交流で電流を流しにくくするリアクタンスは0.355×5＝1.775 Ωです。遅れ力率cosφ＝0.85よりsinφ≒0.527です。近似式は200≒√3 I(0.91×0.85＋1.775×0.527)なのでI≒67.6 A。負荷が実際に使う有効電力は√3×22000×67.6×0.85÷1000≒2189 kWで③です。線間電圧を使うため√3が入り、抵抗だけで電圧降下を計算すると値が過大になります。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=14",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -384,7 +384,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "各故障点位置標定法での測定回路で得た測定値に加えて，マーレーループ法では単位長さ当たりのケーブルの導体抵抗が，静電容量測定法ではケーブルのこう長が，パルスレーダ法ではケーブル中のパルス電圧の伝搬速度がそれぞれ与えられれば，故障点の位置標定ができる。"
     },
     "answer": "オ",
-    "explanation": "マーレーループ法ではブリッジを平衡させ、ループ全体に対する故障点までの抵抗比を求める。同じ導体を使う場合、この比に健全相と故障相を合わせたループ長を掛けると距離が出る。（5）は、この計算に使う長さを単位長さ当たりの導体抵抗に置き換えている。",
+    "explanation": "マーレーループ法では、健全相と故障相を遠端でつなぎ、地絡点までの抵抗が全体の何割かをブリッジ回路で測ります。抵抗が長さに比例する同じ導体なら、この割合とループ全体の長さから地絡点までの距離が分かります。1 m当たりの導体抵抗だけでは比を距離に直せないので⑤が誤りです。①はこのループの構成です。②のパルスレーダは反射が戻る時間を使い、③の静電容量測定は容量と長さの比例を使います。④のとおり、地絡にはループ法、断線には静電容量測定、両方にはパルスレーダを使えます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=15",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -489,7 +489,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "121.3"
     },
     "answer": "ア",
-    "explanation": "A→Bの電流を x、C→Bの電流を y とする。往復抵抗を使うと F–A–B で 0.06×60＋0.30x＝11、F–C–B で 0.12×80＋0.30y＝11。Bに流入する電流は x＋y ≈ 29.3 A。",
+    "explanation": "FとBの電圧差107−96＝11 Vは、A経由でもC経由でも同じです。行き帰りの二本を合わせた抵抗は1 km当たり1.2 Ωです。AからBへ流れる電流をxとするとF–Aには負荷分も含む60＋xが流れ、0.06(60＋x)＋0.24x＝11からx≒24.67 A。CからBへ流れる電流をyとすると0.12(80＋y)＋0.18y＝11からy≒4.67 Aです。Bに集まるのは合計の29.3 Aで①です。AとCで先に分かれる60 Aと80 Aは、Bの電流には加えません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=18",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
@@ -530,7 +530,7 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "オ": "純アルミニウムは，純銅と比較して導電率が2/3程度，比重が1/3程度であるため，電気抵抗と長さが同じ電線の場合，アルミニウム線の質量は銅線のおよそ半分である。"
     },
     "answer": "エ",
-    "explanation": "標準的な鋼心アルミより線（ACSR）は亜鉛めっき鋼線の周囲に硬アルミ線をより合わせる。（4）の「軟アルミ線」が誤り。（5）は同じ抵抗にするため断面積が約3/2倍になり、比重約1/3を掛けると質量が約1/2になる。",
+    "explanation": "長い距離を張る鋼心アルミより線では、中心の亜鉛めっき鋼より線が引っ張る力に耐え、外側の硬アルミ線が主に電流を運びます。外側を軟アルミ線とする④が誤りです。①の電気を通しやすく機械的にも強いという要求、②の標準軟銅を100％とする導電率の表し方は正しいです。③の軟銅は硬銅より曲げやすく地中ケーブルに向きます。⑤も正しく、純アルミは同じ抵抗に必要な断面積が銅の約3/2倍で、密度が約1/3なので、質量は3/2×1/3＝約1/2です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=19",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
