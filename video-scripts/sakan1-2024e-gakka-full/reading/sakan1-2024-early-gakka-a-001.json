@@ -85,7 +85,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。仕上げに百二十番程度を使うという説明は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -96,7 +96,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "120番程度を仕上げ用とする点が適切ではありません。研ぎ出しでは工程に合わせてといしの粒度を細かくし、仕上げ面の状態を整えます。",
+      "say": "現場テラゾーは、石の粒を混ぜた床を現場で研いで仕上げます。問題文は、最後の研磨に百二十番程度を選んでいました。数字はといしの粒の細かさを表します。仕上げでは前の段階で付いた傷を消すため、より細かい粒のといしに替えて表面を整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,7 +106,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "テラゾーの研ぎ出しでは、工程が進むにつれて粒度を細かくします。",
+      "say": "研ぎ出しでは、荒いといしから細かいといしへ段階的に替えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,8 +117,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "人造石現場テラゾー工法における仕上げといしには、120番程度の金剛といしが適している。",
-      "error_span": "人造石現場テラゾー工法における仕上げといしには、120番程度の金剛といしが適している。",
+      "judgement_span": "120番程度の金剛といし",
+      "error_span": "120番程度の金剛といし",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-2"
@@ -127,9 +127,9 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "人造石現場テラゾー工法における仕上げといしには、120番程度の金剛といしが適している。",
+      "judgement_span": "120番程度の金剛といし",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -145,6 +145,23 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "steps",
+      "title": "テラゾーの研ぎ出し",
+      "rows": [
+        [
+          "前の工程",
+          "凹凸を取る"
+        ],
+        [
+          "仕上げ",
+          "細かい粒で研磨跡を整える"
+        ]
+      ]
     }
   ]
 }

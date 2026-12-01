@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。平行な線の間に点がある帯は左官仕上の記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "平行な2本の線で区切った帯の中に点を散らした表示が、建築製図通則の左官仕上の記号です。",
+      "say": "材料構造表示記号は、図面に使われる材料や仕上げを示す印です。問題文は、平行な二本の線の間に点を散らした帯を左官仕上としています。日本産業規格の建築製図通則では、その点の模様で、壁などに塗った仕上げを示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料構造表示では、帯の中に散らした点で左官仕上を表します。",
+      "say": "線の間に点が散らばった帯を、左官仕上と対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,9 +140,9 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格（JIS）の建築製図通則によれば、次図の材料構造表示記号は、左官仕上を表す。",
+      "judgement_span": "左官仕上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -150,7 +150,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格（JIS）の建築製図通則によれば、次図の材料構造表示記号は、左官仕上を表す。",
+      "judgement_span": "左官仕上",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -181,6 +181,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "asset_path": "/images/questions/sakan1/sakan1-2024-early-024.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "term_list",
+      "title": "建築製図の左官仕上",
+      "rows": [
+        [
+          "輪郭",
+          "平行な2本の線"
+        ],
+        [
+          "帯の中",
+          "点を散らす"
+        ]
+      ]
     }
   ]
 }
