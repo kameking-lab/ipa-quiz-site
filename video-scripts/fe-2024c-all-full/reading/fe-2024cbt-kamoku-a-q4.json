@@ -1,0 +1,278 @@
+{
+  "question_id": "fe-2024cbt-kamoku-a-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるシステムの今年度の MTBF は 3,000 時間, MTTR は 1,000 時間である。翌年度はMTBF について今年度の20%分の改善,MTTR について今年度の10%分の改善を図ると,翌年度の稼働率は何%になるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "69"
+      },
+      {
+        "label_official": "イ",
+        "text": "73"
+      },
+      {
+        "label_official": "ウ",
+        "text": "77"
+      },
+      {
+        "label_official": "エ",
+        "text": "80"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。装置の稼働率。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるシステムの今年度の エムティービーエフ は 3,000 時間、 エムティーティーアール は 1,000 時間である。翌年度はエムティービーエフ について今年度の20パーセント分の改善、エムティーティーアール について今年度の10パーセント分の改善を図ると、翌年度の稼働率は何パーセントになるか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、69。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、73。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、77。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、80。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。80です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「80」という内容でした。改善後のエムティービーエフは3,600時間、エムティーティーアールは900時間です。合計4,500時間に占める稼働時間の割合は、3,600割る4,500イコール80パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「69」という内容でした。エムティービーエフを20パーセント減らし、エムティーティーアールを10パーセント増やすと約69パーセントです。改善とは、故障しない時間が長くなり、修理時間が短くなることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「73」という内容でした。エムティービーエフを誤って20パーセント減らすと2,400時間となり、エムティーティーアールが900時間なら約73パーセントです。エムティービーエフの改善は、時間を増やす方向です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「77」という内容でした。エムティーティーアールを誤って10パーセント増やすと1,100時間となり、エムティービーエフが3,600時間なら約77パーセントです。エムティーティーアールは短い方が早く復旧できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "稼働率は「エムティービーエフ 割る 、エムティービーエフ 足す エムティーティーアール、」で計算されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "69",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "73",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "77",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "MTBF",
+      "meaning": "エムティービーエフ",
+      "reading": "エムティービーエフ"
+    },
+    {
+      "literal": "MTTR",
+      "meaning": "エムティーティーアール",
+      "reading": "エムティーティーアール"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "装置の稼働率",
+      "rows": [
+        [
+          "判断のポイント",
+          "改善後のMTBFは3,600時間、MTTRは900時間です"
+        ]
+      ],
+      "caption": "改善後のMTBFは3,600時間、MTTRは900時間です"
+    }
+  ]
+}

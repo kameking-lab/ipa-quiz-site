@@ -1,0 +1,478 @@
+{
+  "question_id": "fe-2024cbt-kamoku-b-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のプログラム中のa〜cに入れる正しい答えの組合せを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。\n\n一度の注文で購入された商品のリストを、注文ごとに記録した注文データがある。表に、注文データの例を示す。\n\n| 注文番号 | 購入された商品のリスト |\n|---|---|\n| 1 | A, B, D |\n| 2 | A, D |\n| 3 | A |\n| 4 | A, B, E |\n| 5 | B |\n| 6 | C, E |\n\n注文データから、商品xと商品yとが同一の注文で購入されやすい傾向を示す関連度Lxyを、次の式で計算する。\n\nLxy＝(Mxy × 全注文数) ÷ (Kx × Ky)\n\nここで，Mxy は商品x と商品y とが同一の注文で購入された注文数，Kx は商品x が購入された注文数，Ky は商品y が購入された注文数を表す。表の例では，MAB が2，全注文数が6，KA が4，KB が3 であるので，商品A と商品B の関連度LAB は，(2 ×6) ／ (4 × 3) ＝ 1.0 である。手続putRelatedItem は，大域変数orders に格納された注文データを基に，引数で与えられた商品との関連度が最も大きい商品のうちの一つと，その関連度を出力する。プログラムでは，商品は文字列で表し，注文は購入された商品の配列，注文データは注文の配列で表している。注文データには2 種類以上の商品が含まれるものとする。また，注文データにある商品以外の商品が，引数として与えられることはないものとする。\n\n〔プログラム〕\n\n```text\n// 注文データ（ここでは表の例を与えている）\n大域: 文字列型配列の配列: orders ← {{\"A\", \"B\", \"D\"}, {\"A\", \"D\"}, {\"A\"},\n                                     {\"A\", \"B\", \"E\"}, {\"B\"}, {\"C\", \"E\"}}\n\n○putRelatedItem(文字列型: item)\n  文字列型の配列: allItems ← ordersに含まれる文字列を\n                              重複なく辞書順に格納した配列\n                              // 表の例では {\"A\", \"B\", \"C\", \"D\", \"E\"}\n  文字列型の配列: otherItems ← allItemsの複製から値がitemである\n                                要素を除いた配列\n  整数型: i, itemCount ← 0\n  整数型の配列: arrayK ← {otherItemsの要素数個の0}\n  整数型の配列: arrayM ← {otherItemsの要素数個の0}\n  実数型: valueL, maxL ← −∞\n  文字列型の配列: order\n  文字列型: relatedItem\n\n  for (orderにordersの要素を順に代入する)\n    if (orderのいずれかの要素の値がitemの値と等しい)\n      itemCountの値を1増やす\n    endif\n    for (iを1からotherItemsの要素数まで1ずつ増やす)\n      if (orderのいずれかの要素の値がotherItems[i]の値と等しい)\n        if (orderのいずれかの要素の値がitemの値と等しい)\n          [a] の値を1増やす\n        endif\n        [b] の値を1増やす\n      endif\n    endfor\n  endfor\n  for (iを1からotherItemsの要素数まで1ずつ増やす)\n    valueL ← (arrayM[i] × [c]) ÷ (itemCount × arrayK[i])\n                                                /* 実数として計算する */\n    if (valueLがmaxLより大きい)\n      maxL ← valueL\n      relatedItem ← otherItems[i]\n    endif\n  endfor\n  relatedItemの値とmaxLの値をこの順にコンマ区切りで出力する\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a＝arrayK[i]、b＝arrayM[i]、c＝allItemsの要素数"
+      },
+      {
+        "label_official": "イ",
+        "text": "a＝arrayK[i]、b＝arrayM[i]、c＝ordersの要素数"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a＝arrayK[i]、b＝arrayM[i]、c＝otherItemsの要素数"
+      },
+      {
+        "label_official": "エ",
+        "text": "a＝arrayM[i]、b＝arrayK[i]、c＝allItemsの要素数"
+      },
+      {
+        "label_official": "オ",
+        "text": "a＝arrayM[i]、b＝arrayK[i]、c＝ordersの要素数"
+      },
+      {
+        "label_official": "カ",
+        "text": "a＝arrayM[i]、b＝arrayK[i]、c＝otherItemsの要素数"
+      }
+    ],
+    "answer_official_label": "オ"
+  },
+  "ask": {
+    "text": "正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のプログラム中のエーからシーに入れる正しい答えの組合せを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。 一度の注文で購入された商品のリストを、注文ごとに記録した注文データがある。表に、注文データの例を示す。 表の項目は、注文番号、購入された商品のリストです。 注文番号は、1。購入された商品のリストは、エー、 ビー、 ディー。 注文番号は、2。購入された商品のリストは、エー、 ディー。 注文番号は、3。購入された商品のリストは、エー。 注文番号は、4。購入された商品のリストは、エー、 ビー、 イー。 注文番号は、5。購入された商品のリストは、ビー。 注文番号は、6。購入された商品のリストは、シー、 イー。 注文データから、商品エックスと商品ワイとが同一の注文で購入されやすい傾向を示す関連度Lxyを、次の式で計算する。 Lxyイコール、Mxy かける 全注文数、 割る 、Kx かける Ky、 ここで、Mxy は商品エックス と商品ワイ とが同一の注文で購入された注文数、Kx は商品エックス が購入された注文数、Ky は商品ワイ が購入された注文数を表す。表の例では、エムエービー が2、全注文数が6、ケーエー が4、ケービー が3 であるので、商品エー と商品ビー の関連度エルエービー は、2 かける6、 割る 、4 かける 3、 イコール 1.0 である。手続putRelatedItem は、大域変数orders に格納された注文データを基に、引数で与えられた商品との関連度が最も大きい商品のうちの一つと、その関連度を出力する。プログラムでは、商品は文字列で表し、注文は購入された商品の配列、注文データは注文の配列で表している。注文データには2 種類以上の商品が含まれるものとする。また、注文データにある商品以外の商品が、引数として与えられることはないものとする。 空欄プログラム 注記、注文データ、ここでは表の例を与えている、 大域: 文字列型配列の配列: orders に代入する値は、 並びの始め、並びの始め、\"エー\"、 \"ビー\"、 \"ディー\"、並びの終わり、 並びの始め、\"エー\"、 \"ディー\"、並びの終わり、 並びの始め、\"エー\"、並びの終わり、 並びの始め、\"エー\"、 \"ビー\"、 \"イー\"、並びの終わり、 並びの始め、\"ビー\"、並びの終わり、 並びの始め、\"シー\"、 \"イー\"、並びの終わり、並びの終わり まるputRelatedItem、文字列型: item、 文字列型の配列: allItems に代入する値は、 ordersに含まれる文字列を 重複なく辞書順に格納した配列 注記、表の例では 並びの始め、\"エー\"、 \"ビー\"、 \"シー\"、 \"ディー\"、 \"イー\"、並びの終わり 文字列型の配列: otherItems に代入する値は、 allItemsの複製から値がitemである 要素を除いた配列 整数型: アイ、 itemCount に代入する値は、 0 整数型の配列: arrayK に代入する値は、 並びの始め、otherItemsの要素数個の0、並びの終わり 整数型の配列: arrayM に代入する値は、 並びの始め、otherItemsの要素数個の0、並びの終わり 実数型: valueL、 maxL に代入する値は、 引く無限大 文字列型の配列: order 文字列型: relatedItem for 、orderにordersの要素を順に代入する、 if 、orderのいずれかの要素の値がitemの値と等しい、 itemCountの値を1増やす endif for 、アイを1からotherItemsの要素数まで1ずつ増やす、 if 、orderのいずれかの要素の値がotherItemsの要素番号、アイ、の値の値と等しい、 if 、orderのいずれかの要素の値がitemの値と等しい、 空欄エー の値を1増やす endifの要素番号、ビー、の値 の値を1増やす endif endfor endfor for 、アイを1からotherItemsの要素数まで1ずつ増やす、 valueL に代入する値は、 、arrayMの要素番号、アイ、の値 かける 空欄シー、 割る 、itemCount かける arrayKの要素番号、アイ、の値、 割るかける 実数として計算する かける割る if 、valueLがmaxLより大きい、 maxL に代入する値は、 valueL relatedItem に代入する値は、 otherItemsの要素番号、アイ、の値 endif endfor relatedItemの値とmaxLの値をこの順にコンマ区切りで出力する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールallItemsの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールordersの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールotherItemsの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールallItemsの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールordersの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ、エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールotherItemsの要素数。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[オ]",
+      "say": "正解はオ。エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールordersの要素数です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。一度です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは「エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールordersの要素数」という内容でした。両商品を含む内側ifでは共起注文数MxyをarrayMへ、相手商品を含む外側ifではKyをarrayKへ加算する。シーは全注文数であるordersの要素数となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールallItemsの要素数」という内容でした。エーで増やすのはitemと相手商品が同じ注文にある回数Mxyであり、arrayKではない。ビーも相手商品の注文数KyなのでarrayMではない。シーも商品種類数ではなく注文数を要する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールordersの要素数」という内容でした。シーのorders要素数は全注文数で合うが、エーイコールarrayK、ビーイコールarrayMは逆である。両商品を含む内側ifがMxy、相手商品を含む外側ifがKyを数える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エーイコールarrayK空欄アイ、ビーイコールarrayM空欄アイ、シーイコールotherItemsの要素数」という内容でした。エーとビーを逆にしており、シーも相手の商品種類数であって全注文数ではない。関連度Lxyの分子には注文の件数ordersの要素数が要る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールallItemsの要素数」という内容でした。エーイコールarrayM、ビーイコールarrayKは両商品共起数と相手商品の注文数に合う。しかしシーイコールallItemsの要素数は商品種類数で、式に必要な全注文数ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは「エーイコールarrayM空欄アイ、ビーイコールarrayK空欄アイ、シーイコールotherItemsの要素数」という内容でした。エーイコールarrayMとビーイコールarrayKは正しいが、シーイコールotherItemsの要素数はitem以外の商品種類数であり、関連度式の全注文数ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エーの行は、現在の注文にitemとotherItems空欄アイの両方が含まれる場合に実行されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "オ",
+      "verdict": "correct",
+      "judgement_span": "a＝arrayM[i]、b＝arrayK[i]、c＝ordersの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a＝arrayK[i]、b＝arrayM[i]、c＝allItemsの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a＝arrayK[i]、b＝arrayM[i]、c＝ordersの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a＝arrayK[i]、b＝arrayM[i]、c＝otherItemsの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a＝arrayM[i]、b＝arrayK[i]、c＝allItemsの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "a＝arrayM[i]、b＝arrayK[i]、c＝otherItemsの要素数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔プログラム〕",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "[a]",
+      "meaning": "空欄エー",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "[c]",
+      "meaning": "空欄シー",
+      "reading": "空欄シー"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "−",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "∞",
+      "meaning": "無限大",
+      "reading": "無限大"
+    },
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "*",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "／",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "x",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "MAB",
+      "meaning": "エムエービー",
+      "reading": "エムエービー"
+    },
+    {
+      "literal": "KA",
+      "meaning": "ケーエー",
+      "reading": "ケーエー"
+    },
+    {
+      "literal": "KB",
+      "meaning": "ケービー",
+      "reading": "ケービー"
+    },
+    {
+      "literal": "LAB",
+      "meaning": "エルエービー",
+      "reading": "エルエービー"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "[i]",
+      "meaning": "空欄アイ",
+      "reading": "空欄アイ"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "条件1",
+          "一度"
+        ],
+        [
+          "計算結果",
+          "a＝arrayM[i]、b＝arrayK[i]、c＝ordersの要素数"
+        ]
+      ],
+      "pinned_numbers": [
+        "一度"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ]
+}

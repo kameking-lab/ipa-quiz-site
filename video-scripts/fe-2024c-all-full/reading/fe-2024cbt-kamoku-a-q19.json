@@ -1,0 +1,281 @@
+{
+  "question_id": "fe-2024cbt-kamoku-a-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "図は、製品の製造上のある要因の値 xと品質特性の値 yとの関係をプロットしたものである。この図から読み取れることはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "xからyを推定するためには,2次回帰係数の計算が必要である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "xからyを推定するための回帰式は,yからxを推定する回帰式と同じである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "xとyの相関係数は正である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "xとyの相関係数は負である。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "この図から読み取れることはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。基礎理論。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、製品の製造上のある要因の値 エックスと品質特性の値 ワイとの関係をプロットしたものである。この図から読み取れることはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は製造上の要因の値エックス、縦軸は品質特性の値ワイです。複数の測定点が示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エックスからワイを推定するためには、2次回帰係数の計算が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エックスからワイを推定するための回帰式は、ワイからエックスを推定する回帰式と同じである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エックスとワイの相関係数は正である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エックスとワイの相関係数は負である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この図から読み取れることはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。エックスとワイの相関係数は負であるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エックスとワイの相関係数は負である」という内容でした。図では、エックスが大きいところほどワイが小さくなる傾向があります。点群が全体として右下がりなので相関係数は負です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エックスからワイを推定するためには、2次回帰係数の計算が必要である」という内容でした。点は全体として右下がりに分布し、二次曲線が必要だと分かる形ではありません。推定方法を選ぶには、点のばらつきや残差も調べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エックスからワイを推定するための回帰式は、ワイからエックスを推定する回帰式と同じである」という内容でした。エックスからワイを推定する場合と、ワイからエックスを推定する場合では、当てはめで小さくする誤差の方向が異なります。点がばらつくと通常は異なる回帰式になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エックスとワイの相関係数は正である」という内容でした。正の相関なら、エックスが大きいほどワイも大きくなる傾向が見えます。図の点群は反対に、右へ行くほど下がっています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原紙の散布図はエックスが大きい位置ほどワイが小さい位置へ点が分布している。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "xとyの相関係数は負である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "xからyを推定するためには,2次回帰係数の計算が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "xからyを推定するための回帰式は,yからxを推定する回帰式と同じである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "xとyの相関係数は正である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "判断のポイント",
+          "図では、xが大きいところほどyが小さくなる傾向があります"
+        ]
+      ],
+      "caption": "図では、xが大きいところほどyが小さくなる傾向があります"
+    }
+  ],
+  "imageUrls": [
+    "/images/exams/fe/2024-a-q19.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "横軸は製造上の要因の値エックス、縦軸は品質特性の値ワイです。複数の測定点が示されています。"
+    }
+  ]
+}
