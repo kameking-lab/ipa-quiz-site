@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。変流器は大きな電流を測定向けの小電流に変える。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "変流器はシーティーとも呼ばれ、主回路の大きな電流を計器や保護装置で扱える電流に変換します。電圧を変換する機器と区別します。",
+      "say": "電流は、電気が流れる量を表します。問題文は、主回路の大電流を小電流に変えると言っていました。変流器は、その変換を決まった比で行います。計器には小電流を入れ、比から元の大電流を求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変流器によって、主回路の大きな電流を計器で扱える大きさに変えられます。",
+      "say": "変流器で測りやすくするのは、電圧ではなく電流です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "verdict": "correct",
       "judgement_span": "変流器は、主回路の大電流を、計測に適した小電流に変換する機器である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -148,6 +148,27 @@
       "literal": "CT",
       "meaning": "定格または機器を表す文字記号",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "大きな電流を測る仕組み",
+      "rows": [
+        [
+          "主回路",
+          "大電流"
+        ],
+        [
+          "変流器",
+          "決まった比で小さく"
+        ],
+        [
+          "計器",
+          "小電流から元の値を読む"
+        ]
+      ]
     }
   ]
 }

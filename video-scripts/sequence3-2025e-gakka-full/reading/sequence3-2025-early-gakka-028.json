@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ピッチは隣り合うねじ山の間隔。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピッチは隣り合うねじ山の対応点間の軸方向距離です。1回転当たりの進みを表すリードとは区別し、多条ねじでは値が異なります。",
+      "say": "ねじ山は、ねじの表面をらせん状に走る出っ張りです。問題文は、隣の山までの距離をピッチとしていました。山の頂点から次の頂点までを、ねじの軸に沿って測ります。ねじを一回転させて進む距離はリードと呼び、溝の条数によってはピッチと異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピッチを測るときは、軸方向に隣り合うねじ山の同じ位置を取ります。",
+      "say": "ピッチは軸方向の山の間隔で、リードは回したときの進みです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -117,7 +117,7 @@
       "verdict": "correct",
       "judgement_span": "ねじのピッチとは、一つのねじ山から隣のねじ山までの距離のことである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -143,6 +143,23 @@
       "literal": "×",
       "meaning": "誤った記述のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "ねじの2つの距離",
+      "rows": [
+        [
+          "ピッチ",
+          "隣り合う山の間隔"
+        ],
+        [
+          "リード",
+          "1回転で進む距離"
+        ]
+      ]
     }
   ]
 }

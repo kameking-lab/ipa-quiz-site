@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。終わりの命令の後に先頭から繰り返す。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピーエルシーはプログラムを順に実行し、一巡すると再び先頭から走査します。この周期的な実行をスキャンと呼び、繰り返して制御を行います。",
+      "say": "ピーエルシーは、機械を繰り返し見張りながら動かす装置です。問題文では、ゼロステップから始まり、エンド命令の次に先頭へ戻ります。この一巡をスキャンと呼びます。一度で終わらず回り続けるので、入力の変化を次の実行で処理できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -108,7 +108,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プログラムを先頭から繰り返し実行する周期を、スキャンと呼びます。",
+      "say": "ラダープログラムは、先頭から末尾までの実行を繰り返します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": "PLCのラダー図プログラムをRUNさせると0ステップから順に実行し、END命令を実行すると0ステップに戻り、繰り返しプログラムを実行する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -162,6 +162,27 @@
       "literal": "END",
       "meaning": "スキャンの終端命令",
       "reading": "エンド"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "PLCの繰り返し実行",
+      "rows": [
+        [
+          "開始",
+          "0ステップ"
+        ],
+        [
+          "終端",
+          "END命令"
+        ],
+        [
+          "次の周期",
+          "0ステップに戻る"
+        ]
+      ]
     }
   ]
 }

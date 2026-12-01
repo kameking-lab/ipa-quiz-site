@@ -87,7 +87,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。毎秒百メガビットは、一秒で百メガビットを転送。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "メガは100万を表します。100メガビット毎秒とは、1秒に1億ビットを転送することです。ここで数えているのはビットです。",
+      "say": "ビットは、ゼロか一かを数える情報の単位です。条件は毎秒百メガビットで、数える時間は一秒です。メガは百万なので、百かける百万で一億ビットです。問題文どおり、一秒で百メガビットを転送する速さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -108,7 +108,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通信速度の単位を読むときは、1秒当たりのビット数とバイト数を区別します。",
+      "say": "ビーピーエスは一秒あたりのビット数で、メガは百万を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
       "verdict": "correct",
       "judgement_span": "通信速度が100Mbpsとは、1秒間に100Mビットのデータを転送することである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -157,6 +157,42 @@
       "literal": "Mビット",
       "meaning": "ビットの百万倍",
       "reading": "メガビット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "100 Mbpsをビットで表す",
+      "rows": [
+        [
+          "メガ",
+          "1,000,000"
+        ],
+        [
+          "100 Mbit",
+          "100 × 1,000,000 bit"
+        ],
+        [
+          "転送速度",
+          "100,000,000 bit/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "通信速度",
+          "100 Mbps"
+        ],
+        [
+          "時間",
+          "1秒"
+        ],
+        [
+          "1 Mbit",
+          "1,000,000 bit"
+        ]
+      ]
     }
   ]
 }
