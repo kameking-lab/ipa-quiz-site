@@ -1,0 +1,261 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図に示すプラネタリ・ギヤに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "入力をB、出力をAとしてCを固定した場合、Aの回転は増速される。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bはインターナル・ギヤで、Cはサン・ギヤである。"
+      },
+      {
+        "label_official": "3",
+        "text": "入力をC、出力をBとしてAを固定した場合、Bの回転はCの回転に対して逆方向となる。"
+      },
+      {
+        "label_official": "4",
+        "text": "Dはプラネタリ・ピニオンで、Aはプラネタリ・キャリヤである。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "プラネタリギヤについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問5。プラネタリギヤ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すプラネタリ、ギヤに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "プラネタリギヤを軸の方向から見た図です。エーは小さな歯車を支える腕、ビーは内側に歯がある外周の輪、シーは中央の歯車、ディーは中央と外周の間の小さな歯車です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。入力をビー、出力をエーとしてシーを固定した場合、エーの回転は増速される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーはインターナル、ギヤで、シーはサン、ギヤである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。入力をシー、出力をビーとしてエーを固定した場合、ビーの回転はシーの回転に対して逆方向となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーはプラネタリ、ピニオンで、エーはプラネタリ、キャリヤである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プラネタリギヤについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、1番。入力をビー、出力をエーとしてシーを固定した場合、エーの回転は増速されるです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "キャリヤエーはリングビーより遅く回り、増速ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビーは内歯車、シーは太陽歯車である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、キャリヤ固定時、サンとリングは逆方向に回る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ディーは遊星ピニオン、エーはキャリヤである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "キャリヤエーはリングビーより遅く回り、増速ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "入力をB、出力をAとしてCを固定した場合、Aの回転は増速される。",
+      "error_span": "入力をB、出力をAとしてCを固定した場合、Aの回転は増速される。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Bはインターナル・ギヤで、Cはサン・ギヤである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "入力をC、出力をBとしてAを固定した場合、Bの回転はCの回転に対して逆方向となる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Dはプラネタリ・ピニオンで、Aはプラネタリ・キャリヤである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "question_id": "jidosha-2026-first-3-chassis-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "フレーム及びボデー等に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "染色浸透探傷試験は、フレームの亀裂の点検方法の一つである。"
+      },
+      {
+        "label_official": "2",
+        "text": "合わせガラスは、2枚以上の板ガラスの間に薄い合成樹脂膜を張り合わせたガラスである。"
+      },
+      {
+        "label_official": "3",
+        "text": "強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "ボデーの塗装に使用するソリッド・カラーは、アルミ粉やマイカ（雲母）を含まない色目が単一な塗料である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "フレームとボデーについて、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問16。フレームとボデー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フレーム及びボデー等に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。染色浸透探傷試験は、フレームの亀裂の点検方法の一つである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。合わせガラスは、2枚以上の板ガラスの間に薄い合成樹脂膜を張り合わせたガラスである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ボデーの塗装に使用するソリッド、カラーは、アルミ粉やマイカ、雲母、を含まない色目が単一な塗料である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フレームとボデーについて、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できるという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "強化ガラスは割れて細片となり、視界を確保し続ける説明は誤り。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、浸透探傷は表面亀裂の検出に使う。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、中間膜を挟む構造が合わせガラスである。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ソリッド、カラーは光輝材を含まない単色塗料である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "強化ガラスは割れて細片となり、視界を確保し続ける説明は誤り。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "染色浸透探傷試験は、フレームの亀裂の点検方法の一つである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "合わせガラスは、2枚以上の板ガラスの間に薄い合成樹脂膜を張り合わせたガラスである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。",
+      "error_span": "強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ボデーの塗装に使用するソリッド・カラーは、アルミ粉やマイカ（雲母）を含まない色目が単一な塗料である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}
