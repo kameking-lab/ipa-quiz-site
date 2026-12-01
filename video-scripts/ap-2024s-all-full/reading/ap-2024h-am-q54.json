@@ -1,0 +1,298 @@
+{
+  "question_id": "ap-2024h-am-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_ap_am_ans.pdf"
+  },
+  "original": {
+    "prompt": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき,採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。",
+    "conditions": [
+      "[条件]\n・新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。\n・需要が拡大する確率は70%であって、需要が縮小する確率は30%である。\n・新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。\n・既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。\n・他の条件は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 46"
+      },
+      {
+        "label_official": "イ",
+        "text": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 96"
+      },
+      {
+        "label_official": "ウ",
+        "text": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 41"
+      },
+      {
+        "label_official": "エ",
+        "text": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 130"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "期待金額価値が高い案と、その金額の組合せはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。投資案の期待金額。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場の生産能力を増強する方法として、新規システムを開発する案と既存システムを改修する案とを検討している。次の条件で、期待金額価値の高い案を採用するとき、採用すべき案と期待金額価値との組合せのうち、適切なものはどれか。ここで、期待金額価値は、収入と投資額との差で求める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。・新規システムを開発する場合の投資額は100億円であって、既存システムを改修する場合の投資額は50億円である。・需要が拡大する確率は70パーセントであって、需要が縮小する確率は30パーセントである。・新規システムを開発した場合、需要が拡大したときは180億円の収入が見込まれ、需要が縮小したときは50億円の収入が見込まれる。・既存システムを改修した場合、需要が拡大したときは120億円の収入が見込まれ、需要が縮小したときは40億円の収入が見込まれる。・他の条件は考慮しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。採用すべき案、 既存システムの改修、 期待金額価値、億円、、 46。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。採用すべき案、 既存システムの改修、 期待金額価値、億円、、 96。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。採用すべき案、 新規システムの開発、 期待金額価値、億円、、 41。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。採用すべき案、 新規システムの開発、 期待金額価値、億円、、 130。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "期待金額価値が高い案と、その金額の組合せはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。採用すべき案、 既存システムの改修、 期待金額価値、億円、、 46という選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。需要拡大が70パーセント、縮小が30パーセントです。新規開発の投資は100億円、収入は拡大時180億円、縮小時50億円です。改修の投資は50億円、収入は拡大時120億円、縮小時40億円です。期待金額は、それぞれの収入に起きる確率を掛けて足した平均です。最後に投資額を引きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、採用すべき案、 既存システムの改修、 期待金額価値、億円、、 46という内容でした。改修案の収入は120掛ける0.7の84億円と、40掛ける0.3の12億円を足して96億円です。投資の50億円を引くと46億円です。新規案の41億円より高くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、採用すべき案、 既存システムの改修、 期待金額価値、億円、、 96という内容でした。96億円は、改修案の平均収入です。投資の50億円も引く必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、採用すべき案、 新規システムの開発、 期待金額価値、億円、、 41という内容でした。新規案は180掛ける0.7で126億円、50掛ける0.3で15億円です。合計141億円から投資の100億円を引くと41億円です。金額は合っていますが、改修案より低くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、採用すべき案、 新規システムの開発、 期待金額価値、億円、、 130という内容でした。新規開発の期待金額価値は41億円です。収入に確率を掛け、投資額も引いて求めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各案で収入に確率を掛けて足し、投資額を引いて比べると、改修案の46億円が高くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 46",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 既存システムの改修, 期待金額価値(億円): 96",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 41",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "採用すべき案: 新規システムの開発, 期待金額価値(億円): 130",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "期待金額価値の比較",
+      "rows": [
+        [
+          "改修案",
+          "120 × 0.7 ＋ 40 × 0.3 − 50 ＝ 46億円"
+        ],
+        [
+          "新規案",
+          "180 × 0.7 ＋ 50 × 0.3 − 100 ＝ 41億円"
+        ]
+      ],
+      "pinned_numbers": [
+        "拡大 70%・縮小 30%",
+        "投資 新規100億円・改修50億円"
+      ],
+      "progressive": true,
+      "caption": "収入の加重平均から投資額を引く"
+    }
+  ]
+}
