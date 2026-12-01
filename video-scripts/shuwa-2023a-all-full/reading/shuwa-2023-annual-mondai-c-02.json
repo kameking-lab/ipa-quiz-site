@@ -1,0 +1,280 @@
+{
+  "question_id": "shuwa-2023-annual-mondai-c-02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/themes/jb-home/pdf/slit/34_3.pdf#page=2",
+    "answer_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/themes/jb-home/pdf/slit/34_answers.pdf"
+  },
+  "original": {
+    "prompt": "次の文の(     )にあてはまる語を、下の中から一つ選びなさい。",
+    "conditions": [
+      "「頸肩腕障害」について相談したい場合、症状に対する質問や、受診可能な医療機関、労災申請の方法などについて問合せできる窓口は(         )と呼ばれる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「救急けいわん」"
+      },
+      {
+        "label_official": "2",
+        "text": "「けいわんヘルプ」"
+      },
+      {
+        "label_official": "3",
+        "text": "「けいわん110番」"
+      },
+      {
+        "label_official": "4",
+        "text": "「ストップけいわん」"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "手話通訳のあり方について、あてはまるものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。手話通訳のあり方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文の空欄にあてはまる語を、選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "頸肩腕障害、について相談したい場合、症状に対する質問や、受診可能な医療機関、労災申請の方法などについて問合せできる窓口は空欄と呼ばれる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。救急けいわん。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。けいわんヘルプ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。けいわん110番。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ストップけいわん。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手話通訳のあり方について、あてはまるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「けいわん110番」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「けいわん110番」という内容でした。けいわん110番では、症状、医療機関、労災の手続などについて相談できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「救急けいわん」という内容でした。急患の診療案内のような名称だが、設問の相談窓口の名称ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「けいわんヘルプ」という内容でした。頸肩腕障害の相談窓口として使われる正式な呼称ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ストップけいわん」という内容でした。予防運動を連想させる名称で、設問の相談窓口を指さない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "けいわん110番では、症状、医療機関、労災の手続などについて相談できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「救急けいわん」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「けいわんヘルプ」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "「けいわん110番」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「ストップけいわん」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.11",
+        "q2.12",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "手話通訳のあり方",
+      "rows": [
+        [
+          "3番",
+          "けいわん110番では、症状、医療機関、労災の手続などについて相談できる"
+        ],
+        [
+          "1番",
+          "急患の診療案内のような名称だが、設問の相談窓口の名称ではない"
+        ],
+        [
+          "2番",
+          "頸肩腕障害の相談窓口として使われる正式な呼称ではない"
+        ],
+        [
+          "4番",
+          "予防運動を連想させる名称で、設問の相談窓口を指さない"
+        ]
+      ],
+      "active": {
+        "q2.10": 0,
+        "q2.11": 1,
+        "q2.12": 2,
+        "q2.13": 3
+      }
+    }
+  ]
+}
