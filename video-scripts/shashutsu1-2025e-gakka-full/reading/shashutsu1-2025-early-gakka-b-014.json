@@ -108,7 +108,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「無効電力を含むので、通常、ケーダブリュー以上の値となる」という記述です。",
+      "say": "正解はイ。キロボルトアンペアで表す容量は、通常キロワットの値以上です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "キロボルトアンペアで表すのは皮相電力です。キロワットで表す有効電力は、皮相電力に力率を掛けた値なので、力率が1以下なら皮相電力以下です。",
+      "say": "イのキロボルトアンペアは、電圧と電流から決まる皮相電力を表します。実際に仕事や熱になる電力を、有効電力といいます。皮相電力に一以下の力率を掛けると有効電力になるため、キロワットの値が上回ることはありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。力率が1のとき以外は一致しません。",
+      "say": "ロはキロボルトアンペアとキロワットが常に同じという説明です。数字が同じなのは、力率が一のときです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。設備容量にはヒータなどの負荷も含めて考えます。",
+      "say": "ハは設備容量にヒータを含めないとしています。ヒータも電気を使うので、設備の負荷に含めます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。皮相電力の単位は3相4線式だけに限定されません。",
+      "say": "ニは三相四線式に限るとしています。皮相電力の表示は、設備の電源の線の本数だけで決まりません。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源容量のキロボルトアンペアと、実際に仕事をする電力のキロワットを区別します。",
+      "say": "電源に必要な容量と、機械が実際に仕事に使う電力は、力率で結びつきます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "無効電力を含むので、通常、kW以上の値となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "kVAとkWとは常に同じ値である。",
       "error_span": "kVAとkWとは常に同じ値である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "kVAはモータに流れる電力であり、ヒータに流れるものは含まれない。",
       "error_span": "kVAはモータに流れる電力であり、ヒータに流れるものは含まれない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "kVAの表示は、設備の電源が3相4線式のときに使用する。",
       "error_span": "kVAの表示は、設備の電源が3相4線式のときに使用する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -205,6 +205,27 @@
       "literal": "kW",
       "meaning": "アルファベットの記号・略称",
       "reading": "ケーダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "電力の表示単位",
+      "rows": [
+        [
+          "皮相電力",
+          "設備の容量、kVA"
+        ],
+        [
+          "有効電力",
+          "実際に使う電力、kW"
+        ],
+        [
+          "関係",
+          "有効電力は皮相電力に力率を掛ける"
+        ]
+      ]
     }
   ]
 }

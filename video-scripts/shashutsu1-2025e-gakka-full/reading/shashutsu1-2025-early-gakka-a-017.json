@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。三相電動機に流れる電流は、約三十三点八アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "三相電動機の出力は、ルート3、電圧、電流、力率、効率の積です。電流を求めるには、出力の7500ワットを、ルート3に200と0.8と0.8を掛けた値で割ります。",
+      "say": "条件は、出力七点五キロワット、電圧二百ボルト、効率と力率がどちらも零点八です。出力を七千五百ワットに直します。三相の出力は、ルート三、電圧、電流、力率、効率を掛けた値です。電流以外を先に掛けると、約二百二十一点七です。七千五百をその値で割り、約三十三点八アンペアです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流は約33.8アンペアで、5アンペアにはなりません。",
+      "say": "三相電動機の電流を求めるときは、電圧に加えて力率と効率も使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,7 +108,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "効率0.8、力率0.8の三相電動機を200Vの電源に接続して7.5kWの出力を得たとき、三相電動機に流れる電流は5Aである。",
-      "error_span": "効率0.8、力率0.8の三相電動機を200Vの電源に接続して7.5kWの出力を得たとき、三相電動機に流れる電流は5Aである。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -116,8 +116,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "効率0.8、力率0.8の三相電動機を200Vの電源に接続して7.5kWの出力を得たとき、三相電動機に流れる電流は5Aである。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "効率0.8、力率0.8の三相電動機を200Vの電源に接続して7.5kWの出力を得たとき、三相電動機に流れる電流は5Aである。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -146,6 +146,34 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "calc",
+      "title": "三相電動機に流れる電流",
+      "rows": [
+        [
+          "出力を換算",
+          "7.5 kW = 7,500 W"
+        ],
+        [
+          "電流以外の積",
+          "√3 × 200 × 0.8 × 0.8 ≈ 221.7"
+        ],
+        [
+          "電流",
+          "7,500 ÷ 221.7 ≈ 33.8 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "出力 7.5 kW",
+        "電圧 200 V",
+        "効率 0.8",
+        "力率 0.8"
+      ],
+      "progressive": true
     }
   ]
 }

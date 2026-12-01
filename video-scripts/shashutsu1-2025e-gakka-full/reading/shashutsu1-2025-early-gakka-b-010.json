@@ -130,7 +130,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。3.4グラムです。",
+      "say": "正解はハ。成形品の質量に最も近いのは三点四グラムです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "板の体積は、50かける50かける1で、2500立方ミリメートルです。円形の突起は、円周率3.14に半径10の二乗と高さ1を掛けて、314立方ミリメートルです。合わせると2814立方ミリメートル、つまり2.814立方センチメートルです。これに1.2を掛けます。",
+      "say": "条件は、縦と横が五十、厚さが一ミリメートルの板です。突起は直径二十、高さ一ミリメートル。密度は一立方センチメートル当たり一点二グラム、円周率は三点一四です。板は五十掛ける五十掛ける一で二千五百立方ミリメートルです。突起は半径十の二乗に円周率と高さを掛け、三百十四立方ミリメートルです。足して千で割ると二点八一四立方センチメートルです。密度の一点二を掛けると約三点四グラムです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密度を掛けると3.3768グラムなので、選択肢では約3.4グラムです。",
+      "say": "板と円柱の体積を足し、密度と同じ単位に直してから掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "3.4g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -217,5 +217,40 @@
       "meaning": "密度の単位",
       "reading": "立方センチメートルあたりのグラム"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "calc",
+      "title": "成形品の体積から質量を求める",
+      "rows": [
+        [
+          "板",
+          "50 × 50 × 1 = 2,500 mm³"
+        ],
+        [
+          "突起",
+          "3.14 × 10² × 1 = 314 mm³"
+        ],
+        [
+          "合計の体積",
+          "2,814 mm³ = 2.814 cm³"
+        ],
+        [
+          "質量",
+          "2.814 × 1.2 ≈ 3.4 g"
+        ]
+      ],
+      "pinned_numbers": [
+        "板 50 × 50 × 1 mm",
+        "突起は直径20 mm・高さ1 mm",
+        "密度 1.2 g/cm³",
+        "円周率 3.14"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shashutsu1/2025-early-b-010.png"
   ]
 }

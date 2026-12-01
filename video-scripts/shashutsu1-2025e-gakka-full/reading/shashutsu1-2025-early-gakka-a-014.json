@@ -81,7 +81,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。体積が同じなら、一般にピーエー六の方が重くなります。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "同体積の質量は密度に比例します。一般にピーエー6の方がエルディーピーイーより密度が大きいため、ピーエー6製の方を軽くした記述は逆です。",
+      "say": "条件は、二つの品物の体積が同じで、エルディーピーイー製が百五グラムだということです。同じ体積では、密度が大きい材料ほど質量が大きくなります。ピーエー六の方が一般に密度が大きいので、百グラムになるという関係は逆です。",
       "transform_codes": [
         "label"
       ],
@@ -101,7 +101,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ体積なら、密度が大きいピーエー6のほうが重くなります。",
+      "say": "同じ大きさの品物を比べるときは、材料の密度が大きい方が重くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,7 +111,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "成形品の体積が同じ場合、LDPE製の成形品が105gのとき、PA6製の成形品は100gである。",
-      "error_span": "成形品の体積が同じ場合、LDPE製の成形品が105gのとき、PA6製の成形品は100gである。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -119,8 +119,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "成形品の体積が同じ場合、LDPE製の成形品が105gのとき、PA6製の成形品は100gである。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "成形品の体積が同じ場合、LDPE製の成形品が105gのとき、PA6製の成形品は100gである。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -149,6 +149,32 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "calc",
+      "title": "同じ体積の成形品の質量",
+      "rows": [
+        [
+          "関係",
+          "質量 = 密度 × 体積"
+        ],
+        [
+          "密度",
+          "一般にPA6の方が大きい"
+        ],
+        [
+          "判定",
+          "PA6の質量は105 gより大きい"
+        ]
+      ],
+      "pinned_numbers": [
+        "LDPEの質量 105 g",
+        "両方の体積は同じ"
+      ],
+      "progressive": true
     }
   ]
 }

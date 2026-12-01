@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。品物の試験方法です。",
+      "say": "正解はハ。規定された表示事項から外れるのは、品物の試験方法です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "表示規程は、品目ごとに成分や耐熱温度、容量などの表示事項を定めています。試験方法は性能を測るための手順であり、品物に表示する事項とは役割が異なります。",
+      "say": "ハの試験方法は、品物の性能などを調べるために行う手順です。合成樹脂加工品品質表示規程は、買う人が選ぶのに必要な品質を、品目ごとに表示させます。表示するのは耐熱温度などの結果で、試験の進め方は含まれません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。この設問では品質表示の対象に含まれます。",
+      "say": "イの成分の表示は、品物をどんな材料で作ったかを買う人に伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。耐熱温度は使用時の判断に必要な品質表示事項です。",
+      "say": "ロの耐熱温度は、どの程度の熱まで使えるかを判断するための表示です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。容量は対象品物について品質表示事項となります。",
+      "say": "ニの容量は、容器などの対象品目に、どれだけ入るかを表示するための項目です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "品物に表示する項目と、その項目の値を得る試験方法を区別します。",
+      "say": "試験で得た品質の値と、その値を測る方法は区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "品物の成分",
-      "error_span": "品物の成分",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "品物の耐熱温度",
-      "error_span": "品物の耐熱温度",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -180,15 +180,15 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "品物の試験方法",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "品物の試験方法",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "品物の容量",
-      "error_span": "品物の容量",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
     }
@@ -197,6 +197,23 @@
     {
       "claim": "合成樹脂加工品の品目別の表示事項",
       "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "家庭用品の品質表示と試験",
+      "rows": [
+        [
+          "表示項目の例",
+          "成分・耐熱温度・容量"
+        ],
+        [
+          "測る手順",
+          "試験方法"
+        ]
+      ]
     }
   ]
 }

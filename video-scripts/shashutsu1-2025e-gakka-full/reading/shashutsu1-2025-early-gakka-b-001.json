@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。結晶化度の差による変形。原因は、過剰な圧力によるオーバーパッキング。",
+      "say": "正解はハ。結晶化度の差とオーバーパッキングを結びつけた組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "オーバーパッキングは、金型内で過剰な圧力が残るほど樹脂を詰め込む現象です。この圧力による変形と、場所によって樹脂の結晶化の進み方が異なるために生じる変形は区別します。",
+      "say": "ハのオーバーパッキングは、樹脂を強い圧力で詰め込み過ぎることです。結晶化は、冷えるときに分子の並びがそろう変化です。どれだけ結晶ができるかが場所で違うと縮み方に差が出ますが、詰め込み過ぎとは原因が異なります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。冷却速度の偏りは収縮の差を生じさせ、変形につながります。",
+      "say": "イの冷却速度の不均一は、場所ごとに冷えて縮む速さが違うことです。その差で品物が反ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。肉厚差があると冷却や収縮の進み方に差が生じます。",
+      "say": "ロの肉厚の不均一は、厚い所と薄い所があることです。冷える時間と縮み方が異なり、変形につながります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。分子や充塡材の配向は、方向による収縮差を生じさせます。",
+      "say": "ニの配向は、分子や混ぜた繊維などが一定方向に並ぶことです。方向によって縮み方が変わります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変形の原因を考えるときは、冷却や配向の違いと、圧力による過充塡を分けます。",
+      "say": "成形品が変形したときは、圧力のかけ過ぎと、冷え方や縮み方の偏りを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "冷却差による変形：冷却速度の不均一",
-      "error_span": "冷却差による変形：冷却速度の不均一",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -172,25 +172,46 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "収縮変形：成形品肉厚の不均一",
-      "error_span": "収縮変形：成形品肉厚の不均一",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "結晶化度の差による変形：過剰な圧力によるオーバーパッキング",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "結晶化度の差による変形：過剰な圧力によるオーバーパッキング",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "配向の異方性による変形：分子や充塡材の配向",
-      "error_span": "配向の異方性による変形：分子や充塡材の配向",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "成形品の変形につながる違い",
+      "rows": [
+        [
+          "オーバーパッキング",
+          "圧力で樹脂を詰め込み過ぎる"
+        ],
+        [
+          "結晶化度の差",
+          "分子の並びがそろう度合いの差"
+        ],
+        [
+          "配向",
+          "分子や繊維が並ぶ方向の差"
+        ]
+      ]
     }
   ]
 }

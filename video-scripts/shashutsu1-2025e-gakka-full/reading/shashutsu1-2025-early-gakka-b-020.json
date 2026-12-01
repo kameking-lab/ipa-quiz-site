@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「ランナロックピンのアンダーカットが摩耗すると、ランナは取り出しやすくなる」という記述です。",
+      "say": "正解はニ。ランナロックピンが摩耗すると、ランナの取出しが不安定になります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "摩耗するとランナを保持する力が不足し、予定した位置に引き抜けず、取出しが不安定になります。",
+      "say": "ニは、ピンの引っ掛かりがすり減ると、ランナが取り出しやすくなるという説明です。ランナは型への通路で固まった樹脂です。ピンの引っ掛かりが弱まると、型を開くときに狙った側へ樹脂を引き出せなくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。この設問では長期保管時の防錆剤の適否について適切な記述とされています。",
+      "say": "イは長期保管の防さび剤としてグリースオイルを避けるという内容です。保管条件に合う防さび剤を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。連続使用中も摩耗や損傷が進むため、定期点検が必要です。",
+      "say": "ロは、金型を使い続けていても定期点検するという説明です。使用中にも摩耗や損傷は進みます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ばりは合わせ面などの損傷・摩耗の兆候となり、早期対応が必要です。",
+      "say": "ハのばりは、型の合わせ目などに出る余分な樹脂です。型の損傷や摩耗が原因の場合は、早めに修理します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ランナロックピンの保持部が摩耗すると、ランナの取出しは不安定になります。",
+      "say": "金型の取出しが不安定なときは、樹脂を捕まえるピンの形が摩耗していないか確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "金型を長期間保管する場合、防錆剤としてグリースオイルは適していない。",
-      "error_span": "金型を長期間保管する場合、防錆剤としてグリースオイルは適していない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "長期間連続して使用している場合でも、定期的な点検が必要である。",
-      "error_span": "長期間連続して使用している場合でも、定期的な点検が必要である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "成形品にばりが見つかったときは、早めに金型を修理しなければならない。",
-      "error_span": "成形品にばりが見つかったときは、早めに金型を修理しなければならない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
@@ -188,9 +188,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "ランナロックピンのアンダーカットが摩耗すると、ランナは取り出しやすくなる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ランナロックピンのアンダーカットが摩耗すると、ランナは取り出しやすくなる。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "ランナを型から引き出す",
+      "rows": [
+        [
+          "固定",
+          "ピンの引っ掛かりでランナを保持"
+        ],
+        [
+          "型を開く",
+          "狙った側へ引き出す"
+        ],
+        [
+          "摩耗",
+          "保持できず取出しが乱れる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

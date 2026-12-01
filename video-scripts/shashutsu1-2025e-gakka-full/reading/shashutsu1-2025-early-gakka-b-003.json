@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ピービーティーです。",
+      "say": "正解はロ。加水分解を防ぐために予備乾燥が必要なのはピービーティーです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ピービーティーは水分があると溶融時に加水分解しやすいため、成形前の乾燥が必要です。",
+      "say": "ロのピービーティーは、成形するときに水分が残ると、熱で溶けた樹脂の分子の鎖が切れやすくなります。水によって分子が切れる反応が加水分解です。成形する前に乾かし、反応に使われる水を減らします。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エービーエスも水分による外観不良対策で乾燥しますが、この設問が問う加水分解防止の対象ではありません。",
+      "say": "イのエービーエスも、表面に傷のような跡が出ないように乾かすことがあります。この問は、水で分子の鎖が切れるのを防ぐための乾燥を問います。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ピーイーは吸湿性が小さく、この設問の対象ではありません。",
+      "say": "ニのピーイーは、水分を吸い込みにくい樹脂で、この設問の加水分解防止の対象ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "予備乾燥には、外観不良を避ける目的と、材料の加水分解を防ぐ目的があります。",
+      "say": "加水分解しやすい樹脂は、成形の前に水分を取り除いて強さを保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "PBT",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -205,6 +205,24 @@
       "literal": "PE",
       "meaning": "アルファベットの記号・略称",
       "reading": "ピーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "PBTは成形前に乾燥する",
+      "rows": [
+        [
+          "水分が残る",
+          "溶かしたときに分子の鎖が切れる"
+        ],
+        [
+          "予備乾燥",
+          "樹脂の水分を減らしてから成形"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

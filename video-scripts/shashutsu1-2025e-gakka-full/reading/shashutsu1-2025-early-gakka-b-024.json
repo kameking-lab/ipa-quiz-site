@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。0.042です。",
+      "say": "正解はニ。最大しめしろは零点零四二ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "しめしろは軸の外径から穴の内径を引きます。最大になるのは軸が最大で、穴が最小のときです。軸の最大寸法は50.042、穴の最小寸法は50.000なので、この差を取ります。",
+      "say": "条件は、基準の直径が五十ミリメートルで、穴の増え幅はゼロから零点零二五です。軸の増え幅は、零点零二六から零点零四二です。しめしろは軸の方が太い分です。最大は、軸が最も太い五十点零四二から、穴が最も細い五十を引きます。答えは零点零四二ミリメートルです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。軸が最小で穴が最大のときの差なので、これは最小しめしろです。",
+      "say": "イの零点零零一ミリメートルは、最も細い軸から最も広い穴を引いた値です。この値は最小しめしろです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大しめしろは、50.042から50.000を引いた0.042です。",
+      "say": "最大のしめしろは、最大の軸から最小の穴の直径を引いて求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "0.042",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -183,6 +183,33 @@
       "literal": "＋",
       "meaning": "正の寸法許容差",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "最大しめしろを求める",
+      "rows": [
+        [
+          "軸の最大",
+          "50 + 0.042 = 50.042 mm"
+        ],
+        [
+          "穴の最小",
+          "50 + 0 = 50.000 mm"
+        ],
+        [
+          "差",
+          "50.042 − 50.000 = 0.042 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "基準径 50 mm",
+        "穴の許容差 0～+0.025 mm",
+        "軸の許容差 +0.026～+0.042 mm"
+      ],
+      "progressive": true
     }
   ]
 }

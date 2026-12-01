@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エルをティーで割った値が低いほど、流動性が良い。エルは流れ長さ、ティーは厚み。",
+      "say": "正解はニ。流れ長さを厚みで割った値が低いほど流れやすいという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "流れ長さを厚みで割った値は、同じ条件で比べます。薄い流路でも長い距離を流れられるほど、この値は大きくなり、流動性は良くなります。",
+      "say": "ニの値は、樹脂が進んだ距離を、流れる道の厚さで割ったものです。同じ厚さなら、樹脂が長い距離を進めるほど流れやすいと判断できます。したがって、この割合が大きい方が流動性がよいことを示します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。同じ試験条件ではエムエフアールが大きいほど樹脂が流れやすいことを示します。",
+      "say": "イのエムエフアールは、一定の条件で押し流した樹脂の量から求めます。値が大きい方が流れやすいことを示します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。粘度は流れにくさを表すため、低いほど流動性は良くなります。",
+      "say": "ロの溶融粘度は、樹脂が溶けたときの流れにくさです。粘度が低いほど流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。同種の樹脂では一般に分子量が小さいほど溶融粘度が低くなります。",
+      "say": "ハの平均分子量が小さい場合は分子の鎖が短く、同じ種類なら一般に溶けた樹脂が流れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流れやすい材料ほど、同じ厚みでより長い距離まで流れます。",
+      "say": "流れ長さを厚さで割った値は、同じ条件で比べて、長く流れた方を見つけるために使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "MFRが大きいほど、流動性が良い。",
-      "error_span": "MFRが大きいほど、流動性が良い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "溶融粘度が低いほど、流動性が良い。",
-      "error_span": "溶融粘度が低いほど、流動性が良い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -180,16 +180,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "平均分子量が小さいほど、流動性が良い。",
-      "error_span": "平均分子量が小さいほど、流動性が良い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "L/t（Lは流れ長さ、tは厚み）値が低いほど、流動性が良い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "L/t（Lは流れ長さ、tは厚み）値が低いほど、流動性が良い。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -203,6 +203,27 @@
       "literal": "L/t",
       "meaning": "流れ長さと厚みの比",
       "reading": "エルをティーで割った値"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "樹脂の流動性を調べる",
+      "rows": [
+        [
+          "L/t",
+          "流れ長さ ÷ 厚み、高いほど流れやすい"
+        ],
+        [
+          "MFR",
+          "同じ試験条件なら値が大きいほど流れやすい"
+        ],
+        [
+          "溶融粘度",
+          "低いほど流れやすい"
+        ]
+      ]
     }
   ]
 }

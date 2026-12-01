@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「金型の交換作業は、コールドランナー方式よりも容易である」という記述です。",
+      "say": "正解はロ。ホットランナーの方が、金型を簡単に交換できるという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "加熱系や配線などを持つため、金型交換がコールドランナーより容易とはいえません。",
+      "say": "ロは、ホットランナーの方が交換作業が容易としています。ランナーは樹脂が型へ流れる通り道です。ホットランナーでは、その道を温め続けるため、加熱部品や配線が増えます。交換時に確認したり接続し直したりする物が増えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ランナーを外側から加熱する方式と、内部に加熱部を置く方式があります。",
+      "say": "イの外部加熱と内部加熱は、通路の外側を温めるか、通路の内側に加熱部を置くかの違いです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。加熱・温度制御機構が必要で、一般に金型費用は高くなります。",
+      "say": "ハの金型価格は、加熱する部品と温度制御の仕組みが加わるため、一般に高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ランナーを成形のたびに廃棄しないため、材料の歩留りを改善できます。",
+      "say": "ニの歩留り率は、使った材料のうち製品になった割合です。通り道の樹脂を固めて捨てる量が減ると改善します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ホットランナー方式は材料の歩留りに利点がありますが、交換時は加熱系や配線を扱います。",
+      "say": "樹脂の通路を温める仕組みが増える分、金型の交換や費用に影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,33 +164,50 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "加熱方式には、外部加熱と内部加熱がある。",
-      "error_span": "加熱方式には、外部加熱と内部加熱がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "金型の交換作業は、コールドランナー方式よりも容易である。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "金型の交換作業は、コールドランナー方式よりも容易である。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "金型の価格は、コールドランナー方式よりも高い。",
-      "error_span": "金型の価格は、コールドランナー方式よりも高い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "材料の歩留り率は、コールドランナー方式よりも良い。",
-      "error_span": "材料の歩留り率は、コールドランナー方式よりも良い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "ホットランナーの特徴",
+      "rows": [
+        [
+          "材料の利用",
+          "通り道で樹脂を固めず、廃棄を減らす"
+        ],
+        [
+          "交換と費用",
+          "加熱部品や配線が増える"
+        ]
+      ]
     }
   ]
 }

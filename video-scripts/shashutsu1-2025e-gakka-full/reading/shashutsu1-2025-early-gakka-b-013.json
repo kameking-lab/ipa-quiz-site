@@ -132,7 +132,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。弁一つです。矢印が上下の接続口を結び、上側の流路から破線が分岐しています。",
+      "say": "正解はロ。下流の圧力を検出して動くロが、減圧弁です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは弁の矢印が流路とつながっていて、通常は開いています。出口側から引いた破線は、出口側の圧力を検出して弁を動かすことを示します。",
+      "say": "ロの矢印は、通常、流体が入口から出口へ通れる形です。出口から伸びる破線は、出口側の圧力を弁へ伝える線です。圧力が上がると弁が流れを絞り、出口側の圧力を抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -150,7 +150,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。上流側の圧力が設定値を超えたときに流れを逃がす記号で、通常は流路を閉じています。",
+      "say": "イは通常は通り道を閉じています。入口側の圧力が設定を超えたときに流体を逃がす記号です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。上流側の圧力で作動し、ばね側には別の排油経路が付いています。下流の圧力を調節するロとは違います。",
+      "say": "ハは入口側の圧力で動き、ばね側に別の排油の道があります。出口の圧力を保つ記号とは働く条件が違います。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。二つの圧力制御部と迂回する流路を組み合わせた回路です。",
+      "say": "ニは圧力を制御する部分が二つあり、別の道を通れる構成です。単独の減圧弁の記号ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "減圧弁では、弁を通過した後の圧力が設定値に近づくよう調節します。",
+      "say": "減圧弁は、弁を通った後の圧力を受けて、出口側の圧力を調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "図ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ニ",
       "error_span": "図ニ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -233,5 +233,30 @@
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "減圧弁の図記号を読む",
+      "rows": [
+        [
+          "通常の状態",
+          "通り道が開いている"
+        ],
+        [
+          "破線",
+          "出口側の圧力を伝える"
+        ],
+        [
+          "働き",
+          "出口側の圧力が上がると流れを絞る"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shashutsu1/2025-early-b-013.png"
   ]
 }

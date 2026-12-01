@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。ピーエー六は、一般的なエンジニアリングプラスチックに分類されます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ピーエー6は一般に汎用エンジニアリングプラスチックに分類されます。ピーイーエスやピーアイ、ピークなどと同じスーパーの区分には入りません。",
+      "say": "エンジニアリングプラスチックは、機械の部品などに使う強度や耐熱性を持つ樹脂です。その中でも高い温度で使える種類を、スーパーと呼ぶことがあります。一般的なナイロンのピーエー六は、ピークなどと同じスーパーの区分には入りません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の材料のうち、ピーエー6は汎用の区分です。",
+      "say": "樹脂の略号と、その樹脂が属する用途や耐熱性の区分を結びつけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,7 +108,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "スーパーエンジニアリングプラスチックには、PES、PI、PA6、PEEK等がある。",
-      "error_span": "スーパーエンジニアリングプラスチックには、PES、PI、PA6、PEEK等がある。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -116,8 +116,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "スーパーエンジニアリングプラスチックには、PES、PI、PA6、PEEK等がある。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "スーパーエンジニアリングプラスチックには、PES、PI、PA6、PEEK等がある。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -151,6 +151,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "設問のプラスチックの分類",
+      "rows": [
+        [
+          "一般的なエンジニアリングプラスチック",
+          "PA6"
+        ],
+        [
+          "スーパーエンジニアリングプラスチック",
+          "PES・PI・PEEK"
+        ]
+      ]
     }
   ]
 }

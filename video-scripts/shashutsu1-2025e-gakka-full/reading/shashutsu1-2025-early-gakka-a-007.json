@@ -98,7 +98,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。樹脂が流れたエー方向の方が、収縮が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "繊維が流れ方向へ配向すると、その方向の収縮が抑えられます。図のエーは流れ方向なので、一般にビー方向より収縮率が小さくなります。",
+      "say": "ガラス繊維入りのピービーティーでは、樹脂が流れると細長い繊維が流れに沿って並びやすくなります。冷えると樹脂は縮もうとします。流れと同じ向きでは、繊維が伸び縮みを抑えるので、直角の向きより収縮が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "繊維が流れに沿って並ぶため、流れ方向のエーの収縮率はビーより小さくなります。",
+      "say": "繊維が並んでいる向きに沿うと、成形品は縮みにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -128,7 +128,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "ガラス繊維入りPBTを下図のように矢印の方向から充塡させて成形すると、一般に、A方向の収縮率は、B方向の収縮率よりも大きくなる。",
-      "error_span": "ガラス繊維入りPBTを下図のように矢印の方向から充塡させて成形すると、一般に、A方向の収縮率は、B方向の収縮率よりも大きくなる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     },
@@ -136,8 +136,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "ガラス繊維入りPBTを下図のように矢印の方向から充塡させて成形すると、一般に、A方向の収縮率は、B方向の収縮率よりも大きくなる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "ガラス繊維入りPBTを下図のように矢印の方向から充塡させて成形すると、一般に、A方向の収縮率は、B方向の収縮率よりも大きくなる。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -170,5 +170,25 @@
       "meaning": "アルファベットの記号・略称",
       "reading": "ビー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "ガラス繊維入りPBTの収縮",
+      "rows": [
+        [
+          "A方向",
+          "樹脂の流れに沿い、収縮が小さい"
+        ],
+        [
+          "B方向",
+          "流れと直角、Aより収縮が大きい"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shashutsu1/2025-early-a-007.png"
   ]
 }

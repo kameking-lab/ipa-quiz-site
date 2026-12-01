@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。真空です。",
+      "say": "正解はイ。高温で変色しやすい粒には、真空式の乾燥機が適します。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "真空下では水分を低い温度でも除去しやすく、過度な加熱による変色を抑えられます。",
+      "say": "イの真空式では、乾燥機の空気を抜き、内部の圧力を下げます。水分が低い温度でも蒸発しやすくなるので、樹脂を熱し過ぎずに乾燥できます。ナイロンのように熱で色が変わりやすい材料に向きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。低湿度の空気を使いますが、この設問では低温で乾燥しやすい真空式を選びます。",
+      "say": "ロの除湿式は、水分の少ない空気を使います。この設問の低温での乾燥には、圧力を下げられる真空式を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。放射による加熱方式で、高温による変色を避ける目的の最適解ではありません。",
+      "say": "ハの赤外線式は、赤外線が当たる材料を温めて乾かす方式です。条件を選ぶ理由が、圧力を下げる真空式とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。熱風の循環だけでは、低温で効率よく水分を除く点で真空式に及びません。",
+      "say": "ニの熱風循環式は、温めた空気を回して乾かします。設問では、高温による変色を抑えやすい真空式が適します。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "真空式は、温度を上げ過ぎずに水分を取り除くのに適します。",
+      "say": "真空式は、温度を大きく上げる代わりに、周りの圧力を下げて水分を除きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "真空",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -206,6 +206,28 @@
       "literal": "PA",
       "meaning": "アルファベットの記号・略称",
       "reading": "ピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "真空式で低温乾燥する",
+      "rows": [
+        [
+          "圧力",
+          "乾燥機の空気を抜いて下げる"
+        ],
+        [
+          "水分",
+          "低い温度でも蒸発しやすい"
+        ],
+        [
+          "効果",
+          "高温による変色を抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

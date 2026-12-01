@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。25度程度です。",
+      "say": "正解はハ。アンギュラピンの角度の一般的な上限は、二十五度程度です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一般的な上限の目安は25度程度です。角度を大きくするとピンへの負荷も増えます。",
+      "say": "ハの二十五度は、金型の開く動きを横向きへ変える斜めのピンの角度の目安です。角度を大きくすると、同じ開き量で横へ大きく動かせます。その分、ピンが受ける力も増えるので、角度には上限の目安があります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -131,7 +131,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンギュラピンの角度を大きくするほど、ピンへの負荷が増えます。",
+      "say": "斜めのピンの角度は、横に動かしたい距離と、ピンにかかる力の両方で決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "correct",
       "judgement_span": "25°程度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -175,6 +175,23 @@
       "literal": "°",
       "meaning": "角度の単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "スライドコアを横へ動かすピン",
+      "rows": [
+        [
+          "角度の上限の目安",
+          "25度程度"
+        ],
+        [
+          "角度を大きくする",
+          "横の移動が増え、ピンの負荷も増える"
+        ]
+      ]
     }
   ]
 }

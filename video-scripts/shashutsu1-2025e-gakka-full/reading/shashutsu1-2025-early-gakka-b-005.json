@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「射出圧力を低くする」という記述です。",
+      "say": "正解はニ。ウェルドマークの対策として、射出圧力を下げる方法が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "射出圧力を低くすると合流部への充塡・融着が不十分になりやすく、一般的な改善策にはなりません。",
+      "say": "ニは射出圧力を下げるという対策です。ウェルドマークとは、二方向に分かれた樹脂が合流したときに残る線です。押す圧力が低いと樹脂がしっかり届かず、合流した面が十分にくっつきにくくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。樹脂の流動性と合流部の融着を改善する方向です。",
+      "say": "イの樹脂温度を上げる方法では、溶けた樹脂が流れやすく、合流したときにくっつきやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。合流部の空気を逃がし、樹脂同士の接触を妨げないようにします。",
+      "say": "ロのエアベントは、金型の中の空気を逃がす道です。余分な空気が樹脂の合流を妨げるのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。合流する樹脂の急冷を抑える方向です。",
+      "say": "ハの金型温度を上げる方法では、樹脂が型の中で早く冷え過ぎないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウェルドマークを抑えるには、合流する樹脂の温度と空気の逃げを考えます。",
+      "say": "合流部の線を小さくするには、樹脂が十分に届き、冷え過ぎずに接触する条件を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "樹脂温度を上げる。",
-      "error_span": "樹脂温度を上げる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "エアベントを設ける。",
-      "error_span": "エアベントを設ける。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "金型温度を高くする。",
-      "error_span": "金型温度を高くする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
     },
@@ -188,9 +188,30 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "射出圧力を低くする。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "射出圧力を低くする。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "ウェルドマークを小さくする工夫",
+      "rows": [
+        [
+          "樹脂温度",
+          "流れやすくして合流時になじませる"
+        ],
+        [
+          "エアベント",
+          "合流部の空気を逃がす"
+        ],
+        [
+          "金型温度",
+          "入った樹脂の急冷を防ぐ"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。材料が設定温度に達するまで、冷間起動防止装置がスクリューの動きを制限します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "材料が十分に軟化しない状態でスクリューを回すと、大きな負荷がかかります。温度条件を満たすまで動作を制限して機械を保護します。",
+      "say": "加熱シリンダは、樹脂を温める筒です。中の樹脂が硬いままでスクリューを回すと、ねじの形の部分と筒に大きな力がかかります。設定温度になるまで起動を止め、部品を守ります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料が十分に軟化するまで起動を制限し、スクリューとシリンダを守ります。",
+      "say": "材料が軟らかくなるまで、成形機のスクリューに無理な力をかけない仕組みです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,14 +107,14 @@
       "verdict": "correct",
       "judgement_span": "冷間起動防止装置は、加熱シリンダ内の成形材料が設定温度に達するまでスクリューの起動を制限して、スクリューや加熱シリンダの損傷を防止する装置である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "冷間起動防止装置は、加熱シリンダ内の成形材料が設定温度に達するまでスクリューの起動を制限して、スクリューや加熱シリンダの損傷を防止する装置である。",
-      "error_span": "冷間起動防止装置は、加熱シリンダ内の成形材料が設定温度に達するまでスクリューの起動を制限して、スクリューや加熱シリンダの損傷を防止する装置である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -129,6 +129,24 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "冷間起動防止装置の役割",
+      "rows": [
+        [
+          "低温",
+          "材料が硬く機械に負担"
+        ],
+        [
+          "設定温度に達するまで",
+          "スクリューの起動を制限"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

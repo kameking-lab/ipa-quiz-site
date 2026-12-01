@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ガス透過性です。",
+      "say": "正解はニ。設問の樹脂コーティングで向上しない機能は、ガス透過性です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "一般にコーティングによるガスの遮断性向上と、ガスを通しやすくすることは区別します。",
+      "say": "ニのガス透過性は、気体が膜をどれだけ通り抜けやすいかです。表面に膜を作ると、気体が通るのを妨げ、遮断する働きが高まることがあります。ガスを通しにくくすることと、通しやすくすることは反対です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。帯電防止機能を持つコーティングがあります。",
+      "say": "イの帯電防止の膜は、表面に静電気がたまりにくくするために使います。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。紫外線に対する保護機能を与えることができます。",
+      "say": "ロの耐紫外線性は、日光などの紫外線で材料が傷みにくい性質です。コーティングで表面を守れます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。表面の摩耗を抑える保護膜を形成できます。",
+      "say": "ハの耐摩耗性は、こすられてもすり減りにくい性質です。表面に保護の膜を作って高められます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "樹脂の保護膜に求められるのは、一般にガスを通しにくくする性能です。",
+      "say": "ガスを遮断する性能が上がると、一般にガスは通りにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐紫外線性",
       "error_span": "耐紫外線性",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐摩耗性",
       "error_span": "耐摩耗性",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -189,8 +189,25 @@
       "verdict": "correct",
       "judgement_span": "ガス透過性",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "膜を通る気体",
+      "rows": [
+        [
+          "ガス遮断性",
+          "気体を通さない働き"
+        ],
+        [
+          "ガス透過性",
+          "気体が通り抜ける性質"
+        ]
+      ]
     }
   ]
 }

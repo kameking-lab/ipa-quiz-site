@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。型締力です。",
+      "say": "正解はロ。通常の二倍にする必要がないのは型締力です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "成形面を型開き方向へ重ねるため、型締力は単純に成形面数倍にはなりません。",
+      "say": "ロの型締力は、樹脂を入れたときに金型が開かないように押す力です。スタックモールドでは、成形する面を型の開く向きに重ねます。面を横に並べて押す広さを二倍にした形ではないので、必要な型締力も単純に二倍にはなりません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。複数の成形面へ樹脂を供給するため、可塑化側の能力が必要になります。",
+      "say": "イの可塑化能力は、樹脂を溶かして用意する能力です。複数の成形面へ送る量に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。複数のパーティング面を開くため、通常より大きな型開き量が必要です。",
+      "say": "ハの型開きストロークは、金型を開く距離です。重なった複数の面を開けるために大きく取ります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。一度に充塡する樹脂量に対応した射出能力が必要です。",
+      "say": "ニの射出率は、一定時間に押し出せる樹脂の量です。複数の面をまとめて満たす能力が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "成形面を型開き方向に重ねるため、必要な型締力は単純に二倍になりません。",
+      "say": "成形面を重ねる方式では、増える樹脂の量と、型を閉じる力を別々に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "可塑化能力",
-      "error_span": "可塑化能力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "型締力",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "型締力",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "型開きストローク",
-      "error_span": "型開きストローク",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "射出率",
-      "error_span": "射出率",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "スタックモールドで負担が増える項目",
+      "rows": [
+        [
+          "成形面を重ねる",
+          "高さ方向に複数の面"
+        ],
+        [
+          "樹脂の供給",
+          "複数の型面へ送る"
+        ],
+        [
+          "型締力",
+          "型面の数に単純に比例しない"
+        ]
+      ]
     }
   ]
 }

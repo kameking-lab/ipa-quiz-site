@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピーエーとストレート形スクリューヘッドです。",
+      "say": "正解はイ。ピーエーにストレート形スクリューヘッドを使う組合せは一般的ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピーエーには一般に逆流防止弁付きが用いられ、ストレート形を組み合わせた点が不適切です。",
+      "say": "イは、ナイロンの仲間であるピーエーを、ストレート形の先端で押すという内容です。射出成形では、溶けた樹脂がスクリューの後ろへ戻ると、型へ入る量が減ります。ピーエーでは一般に、戻りを止める弁の付いた先端を使います。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。熱滞留やせん断による分解を抑える配慮からストレート形を使う組合せです。",
+      "say": "ロの硬質ピーブイシーでは、熱を受け続けると分解しやすい点を考えます。樹脂が残りにくいストレート形を使う組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。逆流を防止して射出量を安定させる一般的な組合せです。",
+      "say": "ハのピーピーには、逆流防止弁付きの先端が一般的です。押した量が後ろへ逃げないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。逆流防止弁付きのスクリューヘッドを使う一般的な組合せです。",
+      "say": "ニのエービーエスでも、逆流防止弁付きの先端で射出量を安定させます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スクリューヘッドの選定では、逆流を防ぐ必要性と樹脂の熱への弱さを考えます。",
+      "say": "スクリューヘッドは、樹脂の逆流と、部品の中で樹脂が長く熱を受けることを考えて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,15 +166,15 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "PA：ストレート形スクリューヘッド",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "PA：ストレート形スクリューヘッド",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "硬質PVC：ストレート形スクリューヘッド",
-      "error_span": "硬質PVC：ストレート形スクリューヘッド",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -182,16 +182,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "PP：逆流防止弁付きスクリューヘッド",
-      "error_span": "PP：逆流防止弁付きスクリューヘッド",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ABS樹脂：逆流防止弁付きスクリューヘッド",
-      "error_span": "ABS樹脂：逆流防止弁付きスクリューヘッド",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],

@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「ブイからピーへの切換えが早い」という記述です。",
+      "say": "正解はニ。ブイピー切換えを早くすることは、一般的なオーバーパッキングの原因から外れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "射出時の速度制御から保圧時の圧力制御への切換えを早めれば、速度制御で樹脂を押し込み過ぎるのを抑えられます。",
+      "say": "ニのブイピー切換えは、樹脂を決めた速さで押す段階から、圧力を保つ段階へ移ることです。早めに切り替えると、速さを維持しながら押し込む時間が短くなります。樹脂を詰め込み過ぎる方向とは違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。過剰な材料供給は詰め込み過ぎの原因になります。",
+      "say": "イの計量値が多い条件では、型へ押せる樹脂の量が多く、詰め込み過ぎにつながります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。保圧を長く作用させると材料が追加供給されやすくなります。",
+      "say": "ロは保圧時間が長い条件です。押す圧力が長く続くと、入口が開いている間に樹脂が追加で入ります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力制御に切り換える時点が早いと、速度制御の段階での押し込み過ぎを抑えられます。",
+      "say": "樹脂の詰め込み過ぎを抑えるには、押す量と圧力をかける時間を調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -154,7 +154,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "計量値が多い。",
-      "error_span": "計量値が多い。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "保圧時間が長い。",
-      "error_span": "保圧時間が長い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "射出圧力が高い。",
-      "error_span": "射出圧力が高い。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     },
@@ -178,9 +178,31 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "V-P切換えが早い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "V-P切換えが早い。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "射出時の制御の切換え",
+      "rows": [
+        [
+          "充塡",
+          "まず決めた速さで樹脂を押す"
+        ],
+        [
+          "V-P切換え",
+          "速度制御から圧力制御へ移る"
+        ],
+        [
+          "保圧",
+          "決めた圧力を保つ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

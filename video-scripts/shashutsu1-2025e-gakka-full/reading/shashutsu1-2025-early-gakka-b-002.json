@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「結晶化度を上げるには、型温は70度以下がよい」という記述です。",
+      "say": "正解はロ。型温を七十度以下にして結晶化を進めるという説明が誤りです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "結晶化を進めるには分子が動ける温度域を保つ必要があり、低い型温を選ぶ説明は不適切です。",
+      "say": "ロは、ガラス繊維入りのペット樹脂を、七十度以下の型で結晶化させるという説明です。結晶化するには、分子が動いて順序よく並べる時間が要ります。低い温度の型で急に冷やすと、分子が動きにくくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -129,7 +129,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。乾燥不足では成形中の加水分解によって分子量が低下し、強度を損ないます。",
+      "say": "イの乾燥不足は、樹脂に水分が残った状態です。高温の成形時に水で分子の鎖が切れ、強さが落ちます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。型温を高めると表面転写や表層の状態を改善しやすくなります。",
+      "say": "ハは金型を温めて表面の光沢を高める方法です。表面が早く固まり過ぎず、型の滑らかさを写しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。この設問ではジーエフピーイーティーの耐熱性の目安として適切な記述です。実材料の値はグレードの仕様で確認します。",
+      "say": "ニの荷重たわみ温度は、一定の力で樹脂が曲がる温度の目安です。この設問では、一点八一メガパスカルの負荷で約二百二十度です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "型の温度は、樹脂がどの程度結晶化するかに関わります。",
+      "say": "結晶化を進めたい場合は、樹脂の分子が動ける温度と時間を確保します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "予備乾燥を十分に行わないと、強度が弱くなる。",
-      "error_span": "予備乾燥を十分に行わないと、強度が弱くなる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -177,15 +177,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "結晶化度を上げるには、型温は70℃以下がよい。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "結晶化度を上げるには、型温は70℃以下がよい。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "表面光沢を良くするためには、型温を高くする。",
-      "error_span": "表面光沢を良くするためには、型温を高くする。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "荷重たわみ温度は、約220℃（1.81MPa負荷）である。",
-      "error_span": "荷重たわみ温度は、約220℃（1.81MPa負荷）である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -208,6 +208,23 @@
       "literal": "℃",
       "meaning": "セルシウス温度の単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "ガラス繊維入りPETの成形",
+      "rows": [
+        [
+          "型温を高くする",
+          "分子が並ぶ時間を取りやすい"
+        ],
+        [
+          "乾燥不足",
+          "加水分解で強さが落ちる"
+        ]
+      ]
     }
   ]
 }

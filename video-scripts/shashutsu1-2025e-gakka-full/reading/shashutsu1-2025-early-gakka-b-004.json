@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。「計量値を大きくする」という記述です。",
+      "say": "正解はイ。一回に計量する量を大きくする方法が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "計量値を大きくするだけでは一回に排出する量が増え、材料ロスの低減につながりません。",
+      "say": "イは、材料を替える前に、一回で押し出す量を大きくする方法です。パージは、機械の中に残った古い樹脂を外へ出す作業です。計量を大きくすると一度に捨てる量も増えるため、材料を節約する対策にはなりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。背圧によって材料の混練や置換を促す考え方です。",
+      "say": "ロの背圧は、スクリューが樹脂をためながら後ろへ下がるときにかける抵抗です。上げると樹脂が混ざり、古い材料を置き換えやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。パージ材を十分に排出させる条件として、この設問では適切です。",
+      "say": "ハは射出圧力を上げる方法です。樹脂を押す力を使い、機械の中の材料を排出しやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。排出時の流れを速めて置換を促す条件として、この設問では適切です。",
+      "say": "ニの射出速度を上げる方法では、材料の流れを速くして押し出しやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一回に排出する量を増やすだけでは、材料の節約につながりません。",
+      "say": "パージで材料の無駄を抑えるには、残った樹脂を効率よく置き換えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,23 +164,23 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "計量値を大きくする。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "計量値を大きくする。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "背圧を上げる。",
-      "error_span": "背圧を上げる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "射出圧力を上げる。",
-      "error_span": "射出圧力を上げる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
@@ -188,8 +188,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "射出速度を上げる。",
-      "error_span": "射出速度を上げる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ]

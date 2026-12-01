@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「段差のある穴のピッチは、三次元測定器で測定するとよい」という記述です。",
+      "say": "正解はロ。段差のある穴の間隔は、三次元測定器で調べられます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "三次元測定器なら高さの異なる穴の位置を座標として求め、ピッチを計算できます。",
+      "say": "ロの穴のピッチは、隣り合う穴の中心どうしの間隔です。穴の位置に段差がある場合、三次元測定器なら各穴の中心を奥行きや高さも含めて測れます。その値から必要な中心間の距離を求められます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。抜きテーパのある立体の高さ測定に投影機を選ぶことは、この設問では最適ではありません。",
+      "say": "イは抜きテーパのあるケースの高さを投影機で測るという説明です。投影機は拡大した輪郭を見るので、どの位置の高さを測るかに注意が要ります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。軟らかいリングは接触力で変形しやすく、ノギスの挟み方で誤差が生じます。",
+      "say": "ハのエラストマーはゴムのように軟らかい材料です。リングをノギスで挟む力で外径が変わるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ブロックゲージは長さの基準であり、軸受内径を直接測る器具として挙げた説明は不適切です。",
+      "say": "ニのブロックゲージは、正しい長さを作るための基準です。軸受けの穴の直径を直接読む器具ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さの異なる場所にある穴の間隔は、三次元の位置から求めます。",
+      "say": "形に段差がある場合は、奥行きや高さの異なる位置を測れる器具を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "段差のある穴のピッチは、三次元測定器で測定するとよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -191,6 +191,27 @@
       "error_span": "軸受けの内径は、ブロックゲージで測定するとよい。",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "測定対象と注意点",
+      "rows": [
+        [
+          "段差のある穴の間隔",
+          "座標から距離を求める"
+        ],
+        [
+          "軟らかいリング",
+          "挟むと形が変わる"
+        ],
+        [
+          "ブロックゲージ",
+          "基準となる長さ"
+        ]
+      ]
     }
   ]
 }

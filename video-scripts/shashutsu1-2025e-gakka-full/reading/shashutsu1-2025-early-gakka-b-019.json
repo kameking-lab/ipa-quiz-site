@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。機械構造用合金鋼鋼材は、エスシーエム440です。",
+      "say": "正解はイ。機械構造用合金鋼鋼材とエスシーエム四百四十の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エスシーエム440はクロムモリブデン鋼で、機械構造用合金鋼です。",
+      "say": "イのエスシーエム四百四十は、鉄にクロムとモリブデンを加えた鋼です。必要な強さを持たせた機械部品などに使用します。機械構造用合金鋼の記号として、この名前と対応します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エスエス400は一般構造用圧延鋼材の記号です。",
+      "say": "ハのエスエス四百は、建物などの構造に使われる一般構造用圧延鋼材です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。エスケー7は炭素工具鋼の記号で、一般構造用圧延鋼材ではありません。",
+      "say": "ニのエスケー七は、工具などに使われる炭素工具鋼の記号です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エスシーエム440は機械構造用のクロムモリブデン鋼です。",
+      "say": "鋼材は、加えた元素や主な用途を材料記号と組にして読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "機械構造用合金鋼鋼材：SCM440",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般構造用圧延鋼材：SK7",
       "error_span": "一般構造用圧延鋼材：SK7",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     }
   ],
@@ -215,6 +215,27 @@
       "literal": "SK",
       "meaning": "アルファベットの記号・略称",
       "reading": "エスケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "設問に出る鋼の記号",
+      "rows": [
+        [
+          "SCM440",
+          "機械構造用合金鋼"
+        ],
+        [
+          "SS400",
+          "一般構造用圧延鋼材"
+        ],
+        [
+          "SK7",
+          "炭素工具鋼"
+        ]
+      ]
     }
   ]
 }
