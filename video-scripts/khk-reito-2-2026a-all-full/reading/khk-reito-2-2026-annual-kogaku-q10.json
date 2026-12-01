@@ -238,7 +238,7 @@
       "id": "kogaku-q10-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のロとハとニです。",
+      "say": "正解は5番。ロの鋼材、ハの鏡板の形、ニの円筒の応力が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q10-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。設問のエスエム400ビーの最小引張強さは400ニュートン毎平方ミリメートルであり、その4分の1である100ニュートン毎平方ミリメートルを常温の許容引張応力としている。強さと許容値を区別する。",
+      "say": "ロは、鋼材の最小引張強さが毎平方ミリメートル400ニュートンで、常温の許容引張応力が100、でした。引張強さは引っ張る力への強さ、許容応力は設計で認められる値です。設問の400を4で割った100が、許容の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q10-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。曲率をもつ鏡板は内圧を膜応力として受けやすく、同条件なら平形より薄くできる。設問の平形から半球形へ薄くなる順序が適切である。",
+      "say": "ハは、条件が同じなら、円筒のふたが平らなものほど厚さが必要で、半球形が最も薄くなる、でした。鏡板とは、圧力容器の端をふさぐ板です。曲がった板は、圧力を板の面に沿った力として受け止めやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q10-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。内圧かける内径を、肉厚の2倍で割ると周方向応力、肉厚の4倍で割ると長手方向応力になります。そのため、円周の接線方向の応力が最大で、長手方向の2倍です。",
+      "say": "ニは、薄肉の円筒で、円周方向に引っ張る力が、長さ方向の2倍になる、でした。条件は薄肉の円筒に同じ内圧がかかる場合です。圧力と内径を掛けた値を、円周方向では厚さの2倍で割ります。長さ方向では厚さの4倍で割ります。円周方向の値が2倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q10-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。一般的な鋼材の降伏では、上降伏点の後に下降伏点が現れる。設問はこの二つを逆順にしている。",
+      "say": "イは、鋼材が大きく伸び始めるとき、下降伏点が先で上降伏点が後、でした。一般には、まず上降伏点に達してから、力が下がって下降伏点が現れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q10-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "降伏点の順序、許容応力、鏡板形状、周方向応力を分けて押さえましょう。",
+      "say": "圧力容器の強度では、材料に許される応力と、板の形や力の向きによってかかる応力を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -337,11 +337,10 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q10-14-reason",
         "kogaku-q10-15-reason",
         "kogaku-q10-16-reason",
         "kogaku-q10-17-reason"
@@ -350,12 +349,11 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q10-14-reason",
-        "kogaku-q10-15-reason",
         "kogaku-q10-16-reason",
         "kogaku-q10-17-reason"
       ]
@@ -367,22 +365,17 @@
       "error_span": "ハ、ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q10-14-reason",
-        "kogaku-q10-15-reason",
-        "kogaku-q10-16-reason",
-        "kogaku-q10-17-reason"
+        "kogaku-q10-14-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q10-14-reason",
         "kogaku-q10-15-reason",
-        "kogaku-q10-16-reason",
         "kogaku-q10-17-reason"
       ]
     },
@@ -486,6 +479,42 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8HZ.pdf",
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kogaku-q10-14-reason",
+        "kogaku-q10-15-reason",
+        "kogaku-q10-16-reason",
+        "kogaku-q10-17-reason"
+      ],
+      "kind": "calc",
+      "title": "円筒の応力を向きで比べる",
+      "rows": [
+        [
+          "円周方向",
+          "内圧 × 内径 ÷ (2 × 肉厚)"
+        ],
+        [
+          "長さ方向",
+          "内圧 × 内径 ÷ (4 × 肉厚)"
+        ],
+        [
+          "向きによる差",
+          "円周方向は長さ方向の2倍"
+        ],
+        [
+          "鋼材の許容応力",
+          "400 ÷ 4 ＝ 100 N/mm²"
+        ]
+      ],
+      "caption": "設問の薄肉円筒を同じ内圧で比較",
+      "pinned_numbers": [
+        "薄肉円筒：内圧・内径・肉厚は同じ",
+        "材料の最小引張強さ 400 N/mm²"
+      ],
+      "progressive": true
     }
   ]
 }

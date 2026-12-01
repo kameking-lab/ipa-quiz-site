@@ -239,7 +239,7 @@
       "id": "houki-q2-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のロとハです。",
+      "say": "正解は4番。ロの3トン未満の適用除外と、ハの機器の技術基準が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "houki-q2-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。1日の冷凍能力が3トン未満の冷凍設備内の高圧ガスは、ガスの種類によらず法の適用除外となる。3トン未満という範囲で判断する。",
+      "say": "ロは、1日の冷凍能力が3トン未満の設備の中にあるガスには、種類にかかわらず法を適用しない、でした。冷凍能力のトンは、冷やす力を表す単位です。3トンちょうどは、未満には含まれません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "houki-q2-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。設問の非可燃性フルオロカーボンを冷媒とする冷凍機では、機器製造の技術基準は。1日の冷凍能力5トン以上のものに適用される。",
+      "say": "ハは、可燃性ガスを除くフルオロカーボンを使う冷凍機で、1日5トン以上の機器には製造の技術基準がある、でした。これは機器を作る業者が守る基準で、設備を使う人の手続とは別に判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "houki-q2-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。設備が完成検査済みであっても、その引渡しだけで新たな使用者の製造許可が不要になるわけではない。施設の検査と事業者の許可を区別する。",
+      "say": "イは、完成検査済みの施設を全部引き継げば、許可なしで使用できる、でした。設備が基準に合うかを確かめる検査だけでは、新たな事業者に必要な許可に代わりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "id": "houki-q2-17-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "施設の検査、事業者の許可、適用除外の能力範囲を分けて確認しましょう。",
+      "say": "設備内のガスに法が適用されるか、機器製造に基準があるか、事業者に許可が要るかを別々に確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -315,9 +315,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q2-14-reason",
-        "houki-q2-15-reason",
-        "houki-q2-16-reason"
+        "houki-q2-15-reason"
       ]
     },
     {
@@ -327,20 +325,17 @@
       "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q2-14-reason",
-        "houki-q2-15-reason",
-        "houki-q2-16-reason"
+        "houki-q2-14-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q2-14-reason",
-        "houki-q2-15-reason",
         "houki-q2-16-reason"
       ]
     },
@@ -359,12 +354,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q2-14-reason",
-        "houki-q2-15-reason",
         "houki-q2-16-reason"
       ]
     }
@@ -425,6 +418,32 @@
     {
       "claim": "高圧ガス保安法第5条・第57条、施行令第2条、冷凍保安規則第63条。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q2-14-reason",
+        "houki-q2-15-reason",
+        "houki-q2-16-reason"
+      ],
+      "kind": "table",
+      "title": "何にかかる規定か",
+      "rows": [
+        [
+          "設備内の高圧ガス",
+          "1日の冷凍能力が3トン未満なら適用除外"
+        ],
+        [
+          "設問の冷媒を使う機器の製造",
+          "1日の冷凍能力が5トン以上で技術基準"
+        ],
+        [
+          "施設を引き継ぐ事業者",
+          "完成検査と製造許可は別の手続"
+        ]
+      ],
+      "caption": "同じ能力の単位でも、規定の対象が違う"
     }
   ]
 }

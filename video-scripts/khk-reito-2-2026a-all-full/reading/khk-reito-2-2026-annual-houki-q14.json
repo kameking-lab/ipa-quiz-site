@@ -279,7 +279,7 @@
       "id": "houki-q14-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のロとハです。",
+      "say": "正解は5番。ロの受液器の耐震性能と、ハの漏れたアンモニアの除害が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q14-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。設例の受液器は内容積6000リットルであり、耐震性能を要する受液器に該当する。支持構造物と基礎も含めて対策する。",
+      "say": "ロは、6000リットルの受液器と、その支持物や基礎に耐震性能を持たせる、でした。受液器は液体の冷媒を一時ためる容器です。設例では容器だけでなく、地震で動かないよう支える部分も含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q14-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。アンモニアを使用する製造設備は、専用機械室に設置してあっても、漏えいしたガスを安全・速やかに除害する措置が必要である。",
+      "say": "ハは、専用の機械室があっても、漏れたアンモニアを安全かつ速やかに除害する、でした。除害とは、有害なガスによる被害を抑えることです。専用室に入れてあるだけで、この措置が済むわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q14-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。ガスが滞留しない室構造の基準を、圧縮機・油分離器・凝縮器の室だけに限定するのは誤りである。受液器のある室も考慮する。",
+      "say": "イは、ガスがたまらない室の構造を、圧縮機や凝縮器などの場所だけに限る、でした。液体の冷媒をためる受液器がある室も、この構造の基準を考える対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q14-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "専用機械室でも、ガスの滞留防止と除害の措置が必要です。",
+      "say": "地震で設備が壊れない対策と、万一漏れたガスによる被害を抑える対策を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -367,9 +367,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q14-17-reason",
-        "houki-q14-18-reason",
-        "houki-q14-19-reason"
+        "houki-q14-18-reason"
       ]
     },
     {
@@ -379,20 +377,17 @@
       "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q14-17-reason",
-        "houki-q14-18-reason",
-        "houki-q14-19-reason"
+        "houki-q14-17-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q14-17-reason",
-        "houki-q14-18-reason",
         "houki-q14-19-reason"
       ]
     },
@@ -468,5 +463,34 @@
       "claim": "冷凍保安規則第7条第1項第3号・第5号・第16号。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q14-17-reason",
+        "houki-q14-18-reason",
+        "houki-q14-19-reason"
+      ],
+      "kind": "table",
+      "title": "事業所の設備と安全対策",
+      "rows": [
+        [
+          "6,000 Lの受液器",
+          "容器・支持構造・基礎の耐震性能"
+        ],
+        [
+          "専用機械室のアンモニア設備",
+          "漏えい時に安全かつ速やかに除害"
+        ],
+        [
+          "冷媒設備のある室",
+          "ガスが滞留しない構造"
+        ]
+      ],
+      "caption": "設備本体と設置場所の両方を確認"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-1.png"
   ]
 }

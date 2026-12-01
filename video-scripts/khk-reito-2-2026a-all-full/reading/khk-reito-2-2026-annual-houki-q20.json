@@ -279,7 +279,7 @@
       "id": "houki-q20-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。記述のイとロです。",
+      "say": "正解は3番。イの自動制御装置と、ロの認定証の返納に関する記述が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q20-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。認定指定設備には自動制御装置が必要である。設備の認定とともに、自動制御に関する構造上の要件も満たす。",
+      "say": "イは、認定指定設備に自動制御装置が必要だ、でした。自動制御装置は、機器の状態に合わせて動作を調節する装置です。設備が認定を受けるための構造上の要件に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q20-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。変更や移設により認定の前提が失われる場合には、指定設備認定証の返納が必要になる。認定は無条件で永久に有効ではない。",
+      "say": "ロは、変更や移設で認定が無効になるとき、認定証を返す、でした。認定証は、認定を受けた設備の状態を前提に発行されます。その前提がなくなる場合には、書類を返納します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q20-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。日常運転で必要な冷媒ガス止め弁を、すべて手動式とする要件ではない。自動制御装置を備える認定指定設備の要件と区別する。",
+      "say": "ハは、日常運転に必要な冷媒ガスの止め弁をすべて手動式にする、でした。認定指定設備の規定に、一律に手だけで操作するという要件はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q20-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "認定指定設備は、自動制御の要件と認定証の有効条件を確認しましょう。",
+      "say": "認定指定設備では、自動制御の構造要件と、変更や移設時の認定証の扱いを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -355,9 +355,7 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q20-17-reason",
-        "houki-q20-18-reason",
-        "houki-q20-19-reason"
+        "houki-q20-18-reason"
       ]
     },
     {
@@ -367,9 +365,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q20-17-reason",
-        "houki-q20-18-reason",
-        "houki-q20-19-reason"
+        "houki-q20-17-reason"
       ]
     },
     {
@@ -387,11 +383,10 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q20-17-reason",
         "houki-q20-18-reason",
         "houki-q20-19-reason"
       ]
@@ -399,12 +394,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q20-17-reason",
-        "houki-q20-18-reason",
         "houki-q20-19-reason"
       ]
     }
@@ -483,5 +476,8 @@
       "claim": "冷凍保安規則第57条第12号・第13号、第61条・第62条。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-2.png"
   ]
 }

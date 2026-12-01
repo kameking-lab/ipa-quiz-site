@@ -238,7 +238,7 @@
       "id": "kogaku-q8-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。記述のハとニです。",
+      "say": "正解は3番。ハのキャピラリチューブと、ニの冷却水調整弁が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q8-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。キャピラリチューブは流路抵抗で減圧する。流れが音速に達した状態では、出口圧力を下げても上流へその影響が伝わらず、流量は出口圧力に依存しなくなる。",
+      "say": "ハは、細い管の中の冷媒の速さが音速に達すると、出口の圧力が流量に影響しなくなる、でした。キャピラリチューブは、細い通路の抵抗で冷媒の圧力を下げる部品です。音速に達した場所を越えて、出口での圧力の変化が入口側へ伝わらなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q8-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。冷却水調整弁は凝縮圧力又は凝縮温度を検出する。負荷や水温の変化に応じて水量を調節し、凝縮状態を適正に保つ。",
+      "say": "ニは、凝縮側の圧力や温度を調べ、冷却水を調整する、でした。凝縮器は冷媒の熱を外へ渡します。冷却水の量を調節することで、冷媒が凝縮する状態を整えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q8-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。温度自動膨張弁の感温筒は、調整弁による圧力低下の影響を受けない蒸発器出口側で過熱度を検出する。蒸発圧力調整弁を感温筒より上流にする配置は適切でない。",
+      "say": "イは、蒸発圧力調整弁を感温筒の上流に置く、でした。感温筒は蒸発器の出口の温度を読む部分です。蒸発器側の状態を使うため、圧力調整弁による圧力低下の影響を受けない側で温度を測ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q8-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。定圧自動膨張弁は設定した蒸発圧力を保つための弁であり、複数蒸発器を備えた装置の制御には適さない。単一の蒸発器で使う方式と区別する。",
+      "say": "ロは、一定の圧力を保つ定圧自動膨張弁で、複数の蒸発器がある装置も制御できる、でした。この弁は一つの蒸発器の圧力を一定に保つためのもので、複数を別々に制御する用途には適しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q8-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "感温筒と調整弁の配置、弁の制御対象、音速時の流量特性を区別しましょう。",
+      "say": "制御機器を判断するときは、どこの圧力や温度を測り、どこへの流れを調節するかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,8 +326,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q8-14-reason",
@@ -339,13 +339,11 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q8-14-reason",
         "kogaku-q8-15-reason",
-        "kogaku-q8-16-reason",
         "kogaku-q8-17-reason"
       ]
     },
@@ -365,12 +363,11 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q8-14-reason",
-        "kogaku-q8-15-reason",
         "kogaku-q8-16-reason",
         "kogaku-q8-17-reason"
       ]
@@ -378,14 +375,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q8-14-reason",
-        "kogaku-q8-15-reason",
-        "kogaku-q8-16-reason",
-        "kogaku-q8-17-reason"
+        "kogaku-q8-16-reason"
       ]
     }
   ],

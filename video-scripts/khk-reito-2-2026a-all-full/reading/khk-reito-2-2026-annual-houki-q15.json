@@ -279,7 +279,7 @@
       "id": "houki-q15-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとハです。",
+      "say": "正解は4番。イの設備撤去と、ハの認定証を無効にしない工事が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q15-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。認定指定設備ビーの撤去は、独立した製造設備の撤去に係る軽微な変更の工事として扱う。事前の変更許可や完成検査ではなく、撤去後の届出を行う。",
+      "say": "イは、独立した認定指定設備ビーの撤去を、軽微な変更工事として届ける、でした。設例の撤去は、事前に変更許可を受ける工事ではなく、撤去後に届け出る工事に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q15-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。指定設備認定証を無効にしない範囲の認定指定設備の変更工事は、冷凍保安規則の軽微な変更の工事に挙げられている。",
+      "say": "ハは、指定設備認定証が無効にならない変更工事を、軽微な工事とする、でした。認定証は設備が条件を満たすことを示す書類です。認定の範囲に収まる工事は、規則の軽微な変更にも挙がっています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q15-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。製造施設を改造しなくても、製造する高圧ガスの種類を変更する行為は変更許可の対象となる。事後の届出だけで足りるわけではない。",
+      "say": "ロは、設備を改造しないなら、作るガスの種類を変えても事後の届出だけでよい、でした。ガスの種類の変更も、変更許可を受ける対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q15-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "ガス種類の変更許可と、軽微な変更工事の届出を区別しましょう。",
+      "say": "設備を取り外す工事、認定範囲内の工事、製造するガスの変更では、必要な手続が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -355,9 +355,7 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q15-17-reason",
-        "houki-q15-18-reason",
-        "houki-q15-19-reason"
+        "houki-q15-18-reason"
       ]
     },
     {
@@ -367,19 +365,16 @@
       "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q15-17-reason",
-        "houki-q15-18-reason",
-        "houki-q15-19-reason"
+        "houki-q15-17-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q15-17-reason",
         "houki-q15-18-reason",
         "houki-q15-19-reason"
       ]
@@ -399,12 +394,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q15-17-reason",
-        "houki-q15-18-reason",
         "houki-q15-19-reason"
       ]
     }
@@ -487,5 +480,8 @@
       "claim": "高圧ガス保安法第14条、冷凍保安規則第17条。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-2.png"
   ]
 }

@@ -238,7 +238,7 @@
       "id": "hoan-q5-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとロとハです。",
+      "say": "正解は4番。液面、蒸発圧力、膨張弁容量について、イ、ロ、ハが正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q5-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。フロート弁は液面変化に応じて連続的に送液量を調節する。スイッチと電磁弁による開閉制御に比べ、液面変動を小さくできる。",
+      "say": "イは、フロート弁で液面の変動を小さくできる、でした。フロートは液に浮く部品です。液の高さに応じて弁の開き方を少しずつ変えるため、全開か全閉かで制御する方式より変化を抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q5-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。蒸発圧力調整弁は入口側の蒸発圧力が設定値以下へ下がるのを防ぐ。蒸発温度の異なる複数の蒸発器にも使われる。",
+      "say": "ロは、蒸発圧力調整弁を、蒸発温度の違う複数の蒸発器にも使う、でした。この弁は、入口側の圧力が設定より下がるのを防ぎます。蒸発する温度と圧力は関係するため、各蒸発器に合った状態を保てます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q5-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。膨張弁容量は口径だけでは決まらない。圧力差や過冷却度も影響し、過大容量はハンチング、過小容量は冷媒供給不足の原因となる。",
+      "say": "ハは、膨張弁の容量に、弁の口径だけでなく圧力差や過冷却度も関わる、でした。過冷却度は、沸き始める温度より液がどれだけ冷えているかです。弁が大きすぎると流量が安定せず、小さすぎると液が足りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q5-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは誤り。直動式は弁前後の差圧がなくても作動できる一方、パイロット式は作動に所定の差圧を要する。両者の説明が逆である。",
+      "say": "ニは、直動式とパイロット式が必要とする圧力差を逆にしていました。直動式は前後に圧力差がなくても動きます。パイロット式は補助の弁で圧力を利用するため、所定の圧力差が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "hoan-q5-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "弁が調節する対象と、作動に必要な圧力差を確認しましょう。",
+      "say": "弁が何を調節するかと、弁を動かすための条件を分けて確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -330,20 +330,16 @@
       "error_span": "イ、ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q5-14-reason",
-        "hoan-q5-15-reason",
-        "hoan-q5-16-reason",
-        "hoan-q5-17-reason"
+        "hoan-q5-16-reason"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q5-14-reason",
         "hoan-q5-15-reason",
         "hoan-q5-16-reason",
         "hoan-q5-17-reason"
@@ -352,13 +348,12 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q5-14-reason",
         "hoan-q5-15-reason",
-        "hoan-q5-16-reason",
         "hoan-q5-17-reason"
       ]
     },
@@ -378,13 +373,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q5-14-reason",
-        "hoan-q5-15-reason",
-        "hoan-q5-16-reason",
         "hoan-q5-17-reason"
       ]
     }
@@ -451,6 +444,37 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
         "https://www.khk.or.jp/Portals/0/khk/insp/shinsa/syousaikizyunn/20240319-1_reitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "hoan-q5-14-reason",
+        "hoan-q5-15-reason",
+        "hoan-q5-16-reason",
+        "hoan-q5-17-reason"
+      ],
+      "kind": "compare",
+      "title": "弁の種類と調節するもの",
+      "rows": [
+        [
+          "フロート弁",
+          "浮きの動きで液の量を調節"
+        ],
+        [
+          "蒸発圧力調整弁",
+          "蒸発側の圧力の下限を保つ"
+        ],
+        [
+          "膨張弁",
+          "圧力差や液の状態も容量に影響"
+        ],
+        [
+          "電磁弁の方式",
+          "パイロット式には所定の圧力差が必要"
+        ]
+      ],
+      "caption": "同じ「弁」でも目的と作動条件が違う"
     }
   ]
 }

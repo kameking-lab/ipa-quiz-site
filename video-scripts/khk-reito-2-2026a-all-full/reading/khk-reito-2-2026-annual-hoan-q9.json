@@ -238,7 +238,7 @@
       "id": "hoan-q9-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のロとハとニです。",
+      "say": "正解は5番。ロの泡による確認、ハの真空での判定、ニの耐圧試験が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q9-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。発泡液を用いる方法と水槽内の気泡を見る方法は、どちらも漏れたガスを泡で確認する。試験品に適した方法を選ぶ。",
+      "say": "ロは、発泡液や水の中に出る泡からガスの漏れを見つける、でした。漏れた気体が泡になるという共通の仕組みを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q9-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。真空放置時の圧力上昇から漏れの有無を判定できるが、それだけで漏れの位置は分からない。位置の特定には別の確認が要る。",
+      "say": "ハは、真空にしてしばらく置くと、圧力の変化で漏れの有無を判断できるが、場所は分からない、でした。真空は気体が少なく圧力が低い状態です。外から空気が入ると圧力が上がりますが、その数字だけで入り口は特定できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q9-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。耐圧試験は強度の確認であり、材料を降伏させる試験ではない。過度の加圧による塑性変形を避ける必要がある。",
+      "say": "ニは、耐圧試験で材料が永久に変形するまで圧力をかけない、でした。耐圧試験は、必要な圧力に耐えられるかを確かめます。取り除いても残る変形は、試験で起こさないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q9-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。個々の機器の試験だけでは、施工した配管や接続部を確認できない。組立・配管後には冷媒設備全体の気密を確認する。",
+      "say": "イは、機器ごとに試験すれば、組立て後の気密試験を省ける、でした。組立て後にできた継ぎ目の漏れは、部品だけの検査では確かめられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "hoan-q9-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "組立後の気密確認と漏れ位置の特定、強度確認を区別しましょう。",
+      "say": "機器を組み上げた後は、漏れを調べる検査と、圧力に耐えるかを調べる検査を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,11 +326,10 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q9-14-reason",
         "hoan-q9-15-reason",
         "hoan-q9-16-reason",
         "hoan-q9-17-reason"
@@ -339,12 +338,11 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q9-14-reason",
-        "hoan-q9-15-reason",
         "hoan-q9-16-reason",
         "hoan-q9-17-reason"
       ]
@@ -356,22 +354,17 @@
       "error_span": "ハ、ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q9-14-reason",
-        "hoan-q9-15-reason",
-        "hoan-q9-16-reason",
-        "hoan-q9-17-reason"
+        "hoan-q9-14-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q9-14-reason",
         "hoan-q9-15-reason",
-        "hoan-q9-16-reason",
         "hoan-q9-17-reason"
       ]
     },
@@ -451,6 +444,37 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
         "https://www.khk.or.jp/Portals/0/khk/insp/shinsa/syousaikizyunn/20240319-1_reitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "hoan-q9-14-reason",
+        "hoan-q9-15-reason",
+        "hoan-q9-16-reason",
+        "hoan-q9-17-reason"
+      ],
+      "kind": "table",
+      "title": "試験で何を確認できるか",
+      "rows": [
+        [
+          "発泡・水没",
+          "気泡から漏れを確認"
+        ],
+        [
+          "真空放置",
+          "圧力の変化から漏れの有無を判断"
+        ],
+        [
+          "耐圧試験",
+          "所定の圧力に耐えるか確認"
+        ],
+        [
+          "組立て後の気密",
+          "組み立てた継ぎ目を含めて確認"
+        ]
+      ],
+      "caption": "圧力の変化だけで漏れの場所は特定できない"
     }
   ]
 }

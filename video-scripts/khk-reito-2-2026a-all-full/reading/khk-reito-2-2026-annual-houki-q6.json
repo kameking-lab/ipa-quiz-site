@@ -239,7 +239,7 @@
       "id": "houki-q6-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。記述のロです。",
+      "say": "正解は2番。ロの、容器の内容積を定められた数値で割るという説明です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "houki-q6-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。液化ガスの最大充填質量は、容器内容積を法定の数値又は定数で割って求める。内容積をそのまま質量に読み替えるわけではない。",
+      "say": "ロは、容器の内容積を規則で定められた数値で割った値が、液化ガスの充塡質量の上限になる、でした。内容積は、容器の内側の大きさです。決められた数値を使って、体積から安全上の質量の上限を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "houki-q6-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。ティーピーは耐圧試験圧力を表す刻印であり、最高充填圧力を示す記号ではない。2.9という数値だけで充填できる圧力を判断しない。",
+      "say": "イは、ティーピーの2点9が最高充塡圧力を表す、でした。ティーピーは、容器が圧力に耐えるかを確かめた試験の圧力です。入れてよい最高圧力を表す表示とは意味が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "houki-q6-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。液化アンモニアについて、容器外面に最大充填質量の数値を表示するという規定ではない。液化ガスの充填上限と外面表示を混同している。",
+      "say": "ハは、液化アンモニアの容器の外面に最大の充塡質量を表示する、でした。どれだけ入れてよいかを決める規定と、外側に何を表示するかの規定は、別のものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "id": "houki-q6-17-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "耐圧試験圧力、充塡できる質量、容器の表示は別々に判断します。",
+      "say": "充塡質量の上限の求め方、試験圧力の刻印、外面の表示を別々に見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -316,8 +316,7 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q6-14-reason",
-        "houki-q6-15-reason",
-        "houki-q6-16-reason"
+        "houki-q6-15-reason"
       ]
     },
     {
@@ -335,35 +334,30 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q6-14-reason",
-        "houki-q6-15-reason",
-        "houki-q6-16-reason"
+        "houki-q6-15-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q6-14-reason",
-        "houki-q6-15-reason",
         "houki-q6-16-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q6-14-reason",
         "houki-q6-15-reason",
         "houki-q6-16-reason"
       ]
@@ -431,6 +425,37 @@
     {
       "claim": "容器保安規則第8条・第10条・第22条、高圧ガス保安法第48条。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000204_20251001_507AC0000000044"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q6-14-reason",
+        "houki-q6-15-reason",
+        "houki-q6-16-reason"
+      ],
+      "kind": "calc",
+      "title": "液化ガスの充塡質量の上限",
+      "rows": [
+        [
+          "使う値",
+          "容器の内容積と規則で定める数値"
+        ],
+        [
+          "計算",
+          "内容積 ÷ 規則で定める数値"
+        ],
+        [
+          "判定",
+          "計算で求めた質量以下"
+        ]
+      ],
+      "caption": "TP 2.9 Mは計算に使う充塡圧力ではない",
+      "pinned_numbers": [
+        "内容積：容器の内側の体積",
+        "規則で定める数値・定数：ガスに応じた値"
+      ],
+      "progressive": true
     }
   ]
 }

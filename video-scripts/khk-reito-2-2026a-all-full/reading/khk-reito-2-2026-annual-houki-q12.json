@@ -279,7 +279,7 @@
       "id": "houki-q12-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のイとロとハです。",
+      "say": "正解は5番。イ、ロ、ハは、いずれもアンモニア設備を変更するときの規定と一致します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q12-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。特定変更工事を終えただけでは使用できない。完成検査で所定の技術基準に適合すると認められた後に使用する。",
+      "say": "イは、特定変更工事の後、完成検査で基準に合うと認められてから使う、でした。特定変更工事は、変更後の安全を完成時に確認する必要がある工事です。工事が終わったことと、検査で合格したことを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q12-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。この設例の冷媒は可燃性・毒性をもつアンモニアである。その冷媒設備の取替えは、切断・溶接や冷凍能力の変更がなくても軽微な取替え工事から除かれる。",
+      "say": "ロは、設例のアンモニア設備の取替えは、切断や溶接がなくても軽微な取替えに当たらない、でした。アンモニアは燃える性質と毒性を持つため、設例の取替えは軽微な工事から除かれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q12-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。アンモニアを冷媒とする受液器の取替えは、切断・溶接を伴わない場合でも設問の特定変更工事に該当し、完成検査が必要になる。",
+      "say": "ハは、液体の冷媒を一時ためる受液器の取替えも、設例では完成検査が必要だ、でした。受液器はアンモニア設備の一部です。切断や溶接をしないことだけでは、この検査を省けません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q12-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "アンモニア設備の取替えは、切断や溶接の有無だけで軽微な工事と判断しません。",
+      "say": "アンモニア設備では工事方法だけで軽微と決めず、変更後に必要な検査を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -355,7 +355,6 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q12-17-reason",
         "houki-q12-18-reason",
         "houki-q12-19-reason"
       ]
@@ -367,8 +366,6 @@
       "error_span": "イ、ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q12-17-reason",
-        "houki-q12-18-reason",
         "houki-q12-19-reason"
       ]
     },
@@ -379,9 +376,7 @@
       "error_span": "イ、ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q12-17-reason",
-        "houki-q12-18-reason",
-        "houki-q12-19-reason"
+        "houki-q12-18-reason"
       ]
     },
     {
@@ -391,9 +386,7 @@
       "error_span": "ロ、ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q12-17-reason",
-        "houki-q12-18-reason",
-        "houki-q12-19-reason"
+        "houki-q12-17-reason"
       ]
     },
     {
@@ -472,5 +465,8 @@
       "claim": "高圧ガス保安法第20条、冷凍保安規則第17条・第23条。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-1.png"
   ]
 }

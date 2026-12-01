@@ -238,7 +238,7 @@
       "id": "hoan-q2-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。記述のロとハです。",
+      "say": "正解は2番。ロの過充塡の影響と、ハの不凝縮ガスの影響が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q2-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。過充填された液が冷却管を浸すと、蒸気の凝縮に使える伝熱面が減る。放熱が悪くなるため凝縮温度が上昇する。",
+      "say": "ロは、冷媒を入れ過ぎて冷却管が液に浸かると、凝縮温度が上がる、でした。凝縮は蒸気が熱を失って液体になることです。液に浸かった管は蒸気の凝縮に使いにくくなり、熱を逃がせる面積が減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q2-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。不凝縮ガスは凝縮器の伝熱を妨げ、ガスの分圧も加わる。圧縮機の負担が増し、冷凍能力と成績係数が低下する。",
+      "say": "ハは、凝縮しにくいガスがたまると、圧力が上がり、冷やす力や効率が下がる、でした。そのガスが圧力を加え、管への熱の移動も妨げるため、圧縮機に余分な負担がかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q2-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。汚れや油膜が熱抵抗を増すと、同じ凝縮負荷を放熱するために大きな温度差が必要になる。凝縮温度は低下ではなく上昇する。",
+      "say": "イは、水あかや油膜で熱が通りにくくなると、凝縮温度が下がる、でした。同じ熱を外へ逃がすには、冷却水との温度差が大きく必要です。この条件では凝縮温度は上がります。ニは、凝縮器に液をためると伝熱面積が増えるとしていました。液が面を覆うため、有効な面積は減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q2-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "凝縮器の汚れや液の滞留は、有効な伝熱を妨げて凝縮温度を上げます。",
+      "say": "凝縮器で熱が逃げにくくなると、同じ熱を逃がすのに、より大きな温度差が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -310,12 +310,13 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q2-14-reason",
         "hoan-q2-15-reason",
+        "hoan-q2-16-reason",
         "hoan-q2-16-reason"
       ]
     },
@@ -334,36 +335,33 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q2-14-reason",
-        "hoan-q2-15-reason",
         "hoan-q2-16-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q2-14-reason",
-        "hoan-q2-15-reason",
         "hoan-q2-16-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q2-14-reason",
         "hoan-q2-15-reason",
+        "hoan-q2-16-reason",
         "hoan-q2-16-reason"
       ]
     }
@@ -404,9 +402,9 @@
       "verdict": "incorrect",
       "judgement_span": "空冷凝縮器を用いた冷凍装置において、冬季に外気温度が低下する場合の凝縮圧力低下防止対策として、空冷凝縮器の送風機の運転台数を減らす方法、送風機の回転速度を下げる方法などがあるが、凝縮圧力調整弁を用いて空冷凝縮器内に凝縮液を溜めて、凝縮器での凝縮に有効に使われる伝熱面積を増加させる方法もある。",
       "error_span": "空冷凝縮器を用いた冷凍装置において、冬季に外気温度が低下する場合の凝縮圧力低下防止対策として、空冷凝縮器の送風機の運転台数を減らす方法、送風機の回転速度を下げる方法などがあるが、凝縮圧力調整弁を用いて空冷凝縮器内に凝縮液を溜めて、凝縮器での凝縮に有効に使われる伝熱面積を増加させる方法もある。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "hoan-q2-14-reason"
+        "hoan-q2-16-reason"
       ]
     }
   ],
@@ -430,6 +428,32 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
         "https://www.khk.or.jp/Portals/0/khk/insp/shinsa/syousaikizyunn/20240319-1_reitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "hoan-q2-14-reason",
+        "hoan-q2-15-reason",
+        "hoan-q2-16-reason"
+      ],
+      "kind": "compare",
+      "title": "凝縮器で熱を逃がしにくくなる原因",
+      "rows": [
+        [
+          "冷媒の入れ過ぎ",
+          "液が冷却管を覆い、蒸気に触れる面を減らす"
+        ],
+        [
+          "不凝縮ガス",
+          "圧力が上がり、伝熱も妨げる"
+        ],
+        [
+          "水あか・油膜",
+          "管を通る熱の抵抗を増やす"
+        ]
+      ],
+      "caption": "有効な伝熱面積と熱抵抗を区別する"
     }
   ]
 }

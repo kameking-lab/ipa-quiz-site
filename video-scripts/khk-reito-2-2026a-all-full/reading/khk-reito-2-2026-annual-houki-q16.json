@@ -279,7 +279,7 @@
       "id": "houki-q16-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。記述のイです。",
+      "say": "正解は1番。イの、保安検査で特定施設の位置、構造、設備を調べる、です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q16-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。保安検査では、特定施設の位置・構造・設備が所定の技術基準に適合しているかを確認する。定期自主検査と別の制度である。",
+      "say": "イは、特定施設の位置や構造、設備が基準に合うかを保安検査で確かめる、でした。保安検査は、使っている施設が定められた技術基準に合うかを点検する制度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q16-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。定期自主検査の実施と記録保存は必要だが、検査計画をあらかじめ知事等に届け出る義務は設けられていない。",
+      "say": "ロは、事業者が行う定期自主検査の計画を、先に知事等に届ける、でした。検査の実施と結果の記録は必要です。計画段階の届出をする決まりはありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q16-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。定期自主検査は認定指定設備ビーを含めて1年に1回以上行う。ビーだけを3年に1回とするのは、保安検査の周期との混同である。",
+      "say": "ハは、認定指定設備ビーの定期自主検査を3年に1回とする、でした。ビーを含め、定期自主検査は1年に1回以上です。保安検査の周期と混同しないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q16-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "保安検査と定期自主検査は、対象と周期を混同しないことが大切です。",
+      "say": "施設の保安検査と、事業者が年1回以上行う定期自主検査は、別々の制度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -368,42 +368,36 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q16-17-reason",
-        "houki-q16-18-reason",
         "houki-q16-19-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q16-17-reason",
-        "houki-q16-18-reason",
-        "houki-q16-19-reason"
+        "houki-q16-18-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q16-17-reason",
-        "houki-q16-18-reason",
         "houki-q16-19-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q16-17-reason",
         "houki-q16-18-reason",
         "houki-q16-19-reason"
       ]
@@ -487,5 +481,30 @@
       "claim": "高圧ガス保安法第35条・第35条の2、冷凍保安規則第44条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q16-17-reason",
+        "houki-q16-18-reason",
+        "houki-q16-19-reason"
+      ],
+      "kind": "compare",
+      "title": "保安検査と定期自主検査",
+      "rows": [
+        [
+          "保安検査",
+          "施設の位置・構造・設備と所定の基準を照合"
+        ],
+        [
+          "定期自主検査",
+          "認定指定設備も年1回以上。結果を記録"
+        ]
+      ],
+      "caption": "設備ごとに適用される検査と周期を確認"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-2.png"
   ]
 }

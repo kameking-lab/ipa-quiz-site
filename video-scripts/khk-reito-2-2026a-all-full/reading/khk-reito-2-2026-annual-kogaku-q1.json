@@ -259,7 +259,7 @@
       "id": "kogaku-q1-15-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。記述のイとロです。",
+      "say": "正解は1番。イの冷媒循環量は毎秒1点5キログラム、ロの比エンタルピーは毎キログラム453キロジュールです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -271,7 +271,7 @@
       "id": "kogaku-q1-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。蒸発器の出口413から入口253を引くと、冷凍効果は160キロジュール毎キログラムです。冷凍能力240キロワットを160で割ると、冷媒循環量は1.5キログラム毎秒です。",
+      "say": "イは、冷媒が毎秒1点5キログラム循環する、でした。条件は、冷やす力が240キロワット、圧縮に使う動力が60キロワットです。比エンタルピーは、冷媒1キログラム当たりのエネルギーを表します。蒸発器では、1キログラムが通るごとに、413から253を引いた160キロジュールを受け取ります。毎秒240キロジュールを受け取るには、240を160で割って、毎秒1点5キログラム流れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -287,7 +287,7 @@
       "id": "kogaku-q1-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。駆動軸動力60キロワットを冷媒循環量1.5キログラム毎秒で割ると、圧縮仕事は40キロジュール毎キログラムです。吸込み時の413に40を足すと、吐出しガスの比エンタルピーは453キロジュール毎キログラムです。",
+      "say": "ロは、圧縮機から出たガスが毎キログラム453キロジュールになる、でした。毎秒60キロジュールの仕事を、毎秒1点5キログラムで割ると、1キログラムに40キロジュール加わります。入口の413に40を足すと、453です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -303,7 +303,7 @@
       "id": "kogaku-q1-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。凝縮器が放熱するのは、蒸発器で吸収した熱と圧縮に使った仕事の和です。凝縮負荷は240足す60で300キロワットとなり、180キロワットではありません。",
+      "say": "ハは、凝縮器が逃がす熱が180キロワット、でした。冷媒は、蒸発器で受け取った熱に加え、圧縮の仕事も受け取っています。そこで凝縮器の放熱は、240に60を足した300キロワットです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -319,7 +319,7 @@
       "id": "kogaku-q1-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは誤り。ヒートポンプの加熱能力は凝縮負荷の300キロワットです。これを動力60キロワットで割ると成績係数は5で、3ではありません。",
+      "say": "ニは、加熱用のヒートポンプの成績係数が3、でした。成績係数は、使う動力に対してどれだけ熱を取り出せるかです。加熱に使える300キロワットを、動力の60で割ると5になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -335,7 +335,7 @@
       "id": "kogaku-q1-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "冷凍サイクルの熱収支では、凝縮器の放熱量は冷凍能力と圧縮動力の和です。",
+      "say": "冷媒の流量は蒸発器の熱から、圧縮後のエネルギーと放熱は圧縮機が加える仕事も含めて求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -360,21 +360,19 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q1-16-reason",
-        "kogaku-q1-17-reason",
-        "kogaku-q1-18-reason",
         "kogaku-q1-19-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q1-16-reason",
@@ -386,24 +384,20 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q1-16-reason",
-        "kogaku-q1-17-reason",
-        "kogaku-q1-18-reason",
-        "kogaku-q1-19-reason"
+        "kogaku-q1-18-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q1-16-reason",
         "kogaku-q1-17-reason",
         "kogaku-q1-18-reason",
         "kogaku-q1-19-reason"
@@ -502,5 +496,45 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
       ]
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kogaku-q1-16-reason",
+        "kogaku-q1-17-reason",
+        "kogaku-q1-18-reason",
+        "kogaku-q1-19-reason"
+      ],
+      "kind": "calc",
+      "title": "冷媒が受け取る熱と仕事",
+      "rows": [
+        [
+          "蒸発器と循環量",
+          "413 − 253 ＝ 160 kJ/kg。240 ÷ 160 ＝ 1.5 kg/s"
+        ],
+        [
+          "圧縮後の比エンタルピー",
+          "413 ＋ 60 ÷ 1.5 ＝ 453 kJ/kg"
+        ],
+        [
+          "凝縮器の放熱",
+          "240 ＋ 60 ＝ 300 kW"
+        ],
+        [
+          "加熱時の成績係数",
+          "300 ÷ 60 ＝ 5"
+        ]
+      ],
+      "caption": "凝縮器では蒸発器の熱と圧縮の仕事を放出",
+      "pinned_numbers": [
+        "冷凍能力 240 kW",
+        "駆動軸動力 60 kW",
+        "蒸発器入口 253 kJ/kg・出口 413 kJ/kg"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HZ-q1.png"
   ]
 }

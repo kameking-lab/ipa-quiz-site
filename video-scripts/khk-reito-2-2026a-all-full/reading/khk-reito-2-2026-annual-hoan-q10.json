@@ -238,7 +238,7 @@
       "id": "hoan-q10-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のロとハとニです。",
+      "say": "正解は5番。ロの油の選び方、ハの真空乾燥、ニの配管点検が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q10-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。低温で油が流れなくならないよう流動点の低い油を選ぶ。高速・比較的低荷重の軸受には、必要な油膜を保てる範囲で低粘度油を用いる。",
+      "say": "ロは、低温用には流動点の低い油を、速く回って荷重が小さい軸受には粘度の低い油を選ぶ、でした。流動点は油が流れ続けられる低温側の目安です。粘度は流れにくさです。動作する温度や負荷に合う油を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q10-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。水分を蒸発・排出するには十分な真空と時間が必要である。残留水分の温度と飽和圧力を考慮し、必要に応じて加熱して乾燥を進める。",
+      "say": "ハは、設備の中の水分を出すために真空乾燥を行い、必要に応じて残る場所を加熱する、でした。圧力が低いと、水は低い温度でも蒸発しやすくなります。蒸発させて外へ出すことで水分を減らします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q10-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。配管は温度変化による伸縮や振動の影響を受ける。防熱材の下では漏れや損傷を見つけにくいため、特に注意して点検する。",
+      "say": "ニは、温度が大きく変わる配管や、防熱材で覆った部分に注意する、でした。温度で管が伸び縮みします。覆った場所は、外から傷や漏れに気付きにくいため、特に注意して確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q10-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。冷媒不足では蒸発圧力が低下し過熱度が増すが、冷媒循環量の低下で凝縮負荷も減る。吐出し圧力まで上昇するとする点が誤りである。",
+      "say": "イは、冷媒不足で、吐出しガスの温度と圧力が両方上がる、でした。冷媒が少ないと、圧縮機が循環させる量も減り、凝縮器へ運ぶ熱が減ります。温度が上がる場合でも、圧力まで上がるとはいえません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "hoan-q10-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "冷媒量、油の性質、水分除去、配管点検を順に確認して試運転します。",
+      "say": "試運転の前には、油と水分と配管を点検し、冷媒不足では温度と圧力を別々に見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,12 +326,11 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q10-14-reason",
-        "hoan-q10-15-reason",
         "hoan-q10-16-reason",
         "hoan-q10-17-reason"
       ]
@@ -339,13 +338,12 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q10-14-reason",
         "hoan-q10-15-reason",
-        "hoan-q10-16-reason",
         "hoan-q10-17-reason"
       ]
     },
@@ -356,22 +354,17 @@
       "error_span": "ロ、ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q10-14-reason",
-        "hoan-q10-15-reason",
-        "hoan-q10-16-reason",
-        "hoan-q10-17-reason"
+        "hoan-q10-16-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q10-14-reason",
         "hoan-q10-15-reason",
-        "hoan-q10-16-reason",
         "hoan-q10-17-reason"
       ]
     },

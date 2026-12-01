@@ -239,7 +239,7 @@
       "id": "houki-q4-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。記述のイとロです。",
+      "say": "正解は3番。イの工事後の確認と、ロの第二種製造者への該当が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "houki-q4-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。設置・変更工事後の製造開始前には、酸素以外のガスによる試運転又は所定の気密試験が必要である。空気を使う場合は可燃性冷媒を先に排除する。",
+      "say": "イは、工事後、酸素以外のガスでの試運転か、所定の気密試験を済ませてから製造する、でした。気密試験とは、漏れがないかを確かめる試験です。空気を使う場合に可燃性ガスを先に除く条件も含め、イは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "houki-q4-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。アンモニアを冷媒とする1日10トンの設備は、第二種製造者の対象となる。許可対象でないから法の規制外となるわけではない。",
+      "say": "ロは、アンモニアを使う1日10トンの設備だけで製造する者は第二種だ、でした。この条件は第二種製造者に当たります。ハは製造方法の技術基準がないとしていますが、第二種にも守る基準があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "houki-q4-17-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "第二種製造者にも、製造方法に関する技術基準があります。",
+      "say": "第二種でも、工事後の安全確認と、定められた製造方法の両方が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,6 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q4-14-reason",
         "houki-q4-15-reason"
       ]
     },
@@ -310,8 +309,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q4-14-reason",
-        "houki-q4-15-reason"
+        "houki-q4-14-reason"
       ]
     },
     {
@@ -328,22 +326,21 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q4-14-reason",
+        "houki-q4-15-reason",
         "houki-q4-15-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q4-14-reason",
         "houki-q4-15-reason"
       ]
     }
@@ -374,9 +371,9 @@
       "verdict": "incorrect",
       "judgement_span": "第二種製造者が従うべき製造の方法に係る技術上の基準は、定められていない。",
       "error_span": "第二種製造者が従うべき製造の方法に係る技術上の基準は、定められていない。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
-        "houki-q4-14-reason"
+        "houki-q4-15-reason"
       ]
     }
   ],

@@ -238,7 +238,7 @@
       "id": "hoan-q7-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとロとニです。",
+      "say": "正解は4番。イの冷媒の流れ、ロの油戻し、ニの並列配管が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q7-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。冷媒は高圧のガス・液から低圧の液と蒸気を経て循環する。主要機器の順序と、高低圧それぞれの配管区分が正しく述べられている。",
+      "say": "イは、圧縮機から油分離器、凝縮器、受液器、膨張弁、蒸発器の順に通る、でした。圧縮して高圧にし、液をためた後、膨張弁で圧力が下がります。圧力と、液体か気体かで、配管を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q7-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。油を含む冷媒液を少量ずつ抜き出し、冷媒を気化して油を戻す。満液式蒸発器に滞留した油を圧縮機へ戻す方法である。",
+      "say": "ロは、満液式蒸発器から油を含む冷媒液を少しずつ取り出し、冷媒を気化させて油を戻す、でした。油戻しは、離れた部分にたまった冷凍機油を圧縮機へ戻す仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q7-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。並列圧縮機の各吐出し配管には逆流防止が必要である。主管の上側へ接続することで、停止機側へ液や油が流れ込みにくくする。",
+      "say": "ニは、並列の圧縮機の出口に逆止め弁を付け、主管の上から接続する、でした。逆止め弁は戻りを止める弁です。上側の接続は、止まっている機器側に油などが流れ込みにくくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q7-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。ろう付け継手の必要な差込み深さは管径などによって異なる。管の外径にかかわらず一律3ミリメートルとする扱いは適切でない。",
+      "say": "ハは、ろう付けで管を差し込む深さを、外径に関係なく3ミリメートルとする、でした。ろう付けは溶けた接合材で部品をつなぐ作業です。必要な差込みの深さは管径などによって変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "hoan-q7-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "冷媒と油の流れを考え、接合部の差込み深さは管径などに応じて判断します。",
+      "say": "配管を判断するときは、冷媒と油の進む向き、逆流防止、管の寸法をそれぞれ見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -330,21 +330,17 @@
       "error_span": "イ、ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q7-14-reason",
-        "hoan-q7-15-reason",
-        "hoan-q7-16-reason",
-        "hoan-q7-17-reason"
+        "hoan-q7-16-reason"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q7-14-reason",
-        "hoan-q7-15-reason",
         "hoan-q7-16-reason",
         "hoan-q7-17-reason"
       ]
@@ -352,13 +348,12 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q7-14-reason",
         "hoan-q7-15-reason",
-        "hoan-q7-16-reason",
         "hoan-q7-17-reason"
       ]
     },
@@ -378,13 +373,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q7-14-reason",
         "hoan-q7-15-reason",
-        "hoan-q7-16-reason",
         "hoan-q7-17-reason"
       ]
     }
@@ -481,6 +474,33 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
         "https://www.khk.or.jp/Portals/0/khk/insp/shinsa/syousaikizyunn/20240319-1_reitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "hoan-q7-14-reason",
+        "hoan-q7-15-reason",
+        "hoan-q7-16-reason",
+        "hoan-q7-17-reason"
+      ],
+      "kind": "steps",
+      "title": "設問の冷凍サイクルをたどる",
+      "rows": [
+        [
+          "高圧側のガス",
+          "圧縮機 → 油分離器 → 凝縮器"
+        ],
+        [
+          "高圧側の液",
+          "凝縮器 → 受液器 → 膨張弁"
+        ],
+        [
+          "低圧側",
+          "膨張弁 → 蒸発器 → 圧縮機"
+        ]
+      ],
+      "caption": "膨張弁で圧力が下がる"
     }
   ]
 }

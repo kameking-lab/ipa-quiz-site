@@ -250,7 +250,7 @@
       "id": "houki-q1-14-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のロとハです。",
+      "say": "正解は4番。ロの圧縮ガスの判定と、ハの液化ガスの判定が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -262,7 +262,7 @@
       "id": "houki-q1-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。現に0.9メガパスカルでは常用温度で現に1メガパスカル以上という要件を満たさない。また、40度で1メガパスカルなので35度で1メガパスカル以上という要件も満たさない。",
+      "say": "ロは、今の圧力が0点9メガパスカルで、40度で1メガパスカルになる圧縮ガスは高圧ガスに当たらない、でした。メガパスカルは圧力の単位です。この条件では、常用温度で現に1メガパスカル以上でも、35度で1メガパスカル以上でもないため、ロは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -278,7 +278,7 @@
       "id": "houki-q1-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。液化ガスは、圧力が0.2メガパスカルとなる温度が35度以下である場合も高圧ガスに該当する。設問の条件はこの要件に当たる。",
+      "say": "ハは、35度以下で0点2メガパスカルになる液化ガスは高圧ガスだ、でした。液化ガスは、ガスが液体になったものです。圧縮ガスと別の基準があり、ハの温度と圧力はその基準に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "houki-q1-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。高圧ガス保安法の目的には、民間事業者だけでなく高圧ガス保安協会による自主的な保安活動の促進も含まれる。後者を除外する記述は誤りである。",
+      "say": "イは、保安協会の自主的な活動の促進を法の目的から外す、でした。高圧ガスの災害を防ぐため、民間事業者と高圧ガス保安協会の両方の活動を促進します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -310,7 +310,7 @@
       "id": "houki-q1-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "高圧ガスの該当性は、ガスの種類に応じた圧力と温度の条件で判断します。",
+      "say": "高圧ガスかどうかを判断するときは、ガスの状態に合った温度と圧力の条件を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,9 +326,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q1-15-reason",
-        "houki-q1-16-reason",
-        "houki-q1-17-reason"
+        "houki-q1-16-reason"
       ]
     },
     {
@@ -338,20 +336,17 @@
       "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q1-15-reason",
-        "houki-q1-16-reason",
-        "houki-q1-17-reason"
+        "houki-q1-15-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q1-15-reason",
-        "houki-q1-16-reason",
         "houki-q1-17-reason"
       ]
     },
@@ -370,12 +365,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q1-15-reason",
-        "houki-q1-16-reason",
         "houki-q1-17-reason"
       ]
     }
@@ -428,6 +421,28 @@
     {
       "claim": "高圧ガス保安法第1条・第2条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000204_20251001_507AC0000000044"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q1-15-reason",
+        "houki-q1-16-reason",
+        "houki-q1-17-reason"
+      ],
+      "kind": "table",
+      "title": "ガスの状態と設問の基準",
+      "rows": [
+        [
+          "圧縮ガス",
+          "常用温度で現に1 MPa以上、または35℃で1 MPa以上"
+        ],
+        [
+          "液化ガス",
+          "35℃以下で0.2 MPaとなる条件も該当"
+        ]
+      ],
+      "caption": "設問は圧縮アセチレンガスを除く"
     }
   ]
 }

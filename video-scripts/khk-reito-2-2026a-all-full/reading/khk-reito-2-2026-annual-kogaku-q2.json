@@ -335,7 +335,7 @@
       "id": "kogaku-q2-19-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。ブイは、513立方メートル毎時、シーオーピーの添字アールは、3.1です。",
+      "say": "正解は1番。選択肢では、押しのけ量は毎時513立方メートル、実際の成績係数は3.1が最も近いです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -347,7 +347,7 @@
       "id": "kogaku-q2-20-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "まず、冷凍効果は1450引く325で、1125キロジュール毎キログラムです。冷媒循環量は200割る1125キログラム毎秒です。これに吸込み比体積0.60をかけ、体積効率0.75で割ると、押しのけ量は約0.142立方メートル毎秒です。毎時へ直すため3600倍すると512立方メートル毎時となり、選択肢の513に最も近くなります。",
+      "say": "1番の押しのけ量から確かめます。条件は、冷凍能力200キロワット、蒸発器を出入りする冷媒の比エンタルピーは1450と325キロジュール毎キログラムです。差の1125が、1キログラムの冷媒が吸う熱です。200を1125で割ると、1秒に流れる重さが出ます。比体積の0点60立方メートル毎キログラムを掛け、体積効率の0点75で割ります。体積効率は、押しのける体積のうち、実際に吸い込めた割合です。1秒当たり約0点142立方メートルです。3600倍して、1時間当たり512立方メートルになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -358,7 +358,7 @@
       "id": "kogaku-q2-21-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "理論断熱圧縮動力は、冷媒循環量に、1710引く1450の比エンタルピー差をかけて求めます。駆動軸動力は、これを断熱効率0.80と機械効率0.90の積で割った約64.20キロワットです。実際の成績係数は200割る64.20で約3.12となり、3.1を選びます。",
+      "say": "次は1番の成績係数です。条件は、理論上の圧縮後の比エンタルピーが1710、吸込みが1450です。差の260に、先ほどの1秒当たりの質量を掛けます。さらに、断熱効率0点80と機械効率0点90を掛けた値で割ります。実際の動力は約64点2キロワットです。冷やす力の200を64点2で割ると、約3点12です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -369,7 +369,7 @@
       "id": "kogaku-q2-22-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、毎秒の体積流量に相当する0.14を、毎時の値としている点が誤りです。立方メートル毎秒から立方メートル毎時へは3600倍します。",
+      "say": "3番は、押しのけ量が1時間当たり0点14立方メートルでした。約0点14は1秒当たりの値です。4番と5番も同じ単位の取り違えで、2番は成績係数が実際の動力で求めた値と合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -380,7 +380,7 @@
       "id": "kogaku-q2-23-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "体積流量の時間単位をそろえ、実際の動力には効率損失を反映します。",
+      "say": "押しのけ量は1時間当たりに換算し、成績係数では効率の低下を含む実際の動力で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -397,8 +397,7 @@
       "reason_mode": "detailed",
       "covered_by": [
         "kogaku-q2-20-reason",
-        "kogaku-q2-21-reason",
-        "kogaku-q2-22-reason"
+        "kogaku-q2-21-reason"
       ]
     },
     {
@@ -406,11 +405,9 @@
       "verdict": "incorrect",
       "judgement_span": "V = 513 m³/h、(COP )R = 3.9",
       "error_span": "V = 513 m³/h、(COP )R = 3.9",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "kogaku-q2-20-reason",
-        "kogaku-q2-21-reason",
-        "kogaku-q2-22-reason"
+        "kogaku-q2-21-reason"
       ]
     },
     {
@@ -428,7 +425,7 @@
       "verdict": "incorrect",
       "judgement_span": "V = 0.14 m³/h、(COP )R = 2.8",
       "error_span": "V = 0.14 m³/h、(COP )R = 2.8",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "kogaku-q2-20-reason",
         "kogaku-q2-21-reason",
@@ -440,7 +437,7 @@
       "verdict": "incorrect",
       "judgement_span": "V = 0.14 m³/h、(COP )R = 3.9",
       "error_span": "V = 0.14 m³/h、(COP )R = 3.9",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "kogaku-q2-20-reason",
         "kogaku-q2-21-reason",
@@ -548,5 +545,44 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
       ]
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kogaku-q2-20-reason",
+        "kogaku-q2-21-reason",
+        "kogaku-q2-22-reason"
+      ],
+      "kind": "calc",
+      "title": "押しのけ量と実際の成績係数",
+      "rows": [
+        [
+          "冷媒循環量",
+          "200 ÷ (1,450 − 325) ≒ 0.178 kg/s"
+        ],
+        [
+          "押しのけ量",
+          "0.1778 × 0.60 ÷ 0.75 × 3,600 ≒ 512 m³/h"
+        ],
+        [
+          "実際の駆動軸動力",
+          "0.1778 × (1,710 − 1,450) ÷ (0.80 × 0.90) ≒ 64.2 kW"
+        ],
+        [
+          "成績係数",
+          "200 ÷ 64.2 ≒ 3.12"
+        ]
+      ],
+      "caption": "選択肢は513 m³/hと3.1が最も近い",
+      "pinned_numbers": [
+        "冷凍能力 200 kW・比体積 0.60 m³/kg",
+        "比エンタルピー 325 / 1,450 / 1,710 kJ/kg",
+        "体積・断熱・機械効率 0.75 / 0.80 / 0.90"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HZ-q2.png"
   ]
 }

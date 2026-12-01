@@ -279,7 +279,7 @@
       "id": "houki-q13-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のロとハです。",
+      "say": "正解は4番。ロの消火設備と、ハの安全弁の放出管に関する記述が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q13-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。漏えい検知警報設備と消火設備は目的が異なる。検知警報設備があっても、製造施設の規模に応じた消火設備を設ける。",
+      "say": "ロは、漏れを検知して警報を出す設備があっても、規模に応じた消火設備を設ける、でした。警報は漏れを知らせ、消火設備は火災に対応します。役割が別なので、この設問では両方が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q13-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。大気へ放出する安全弁には放出管を設け、その出口を冷媒ガスの性質に適した安全な位置にする。放出の行先まで考える必要がある。",
+      "say": "ハは、安全弁から大気へガスを出す場合、放出管の出口を安全な位置に置く、でした。安全弁は、圧力が高まりすぎないようガスを逃がす弁です。ガスの性質に応じ、放出先も安全にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q13-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。ガラス管液面計を一律に禁止する規定ではない。丸形ガラス管を除き、破損防止と破損時の漏えい防止の措置を講じる場合が規定されている。",
+      "say": "イは、ガラス管で液の高さを示す液面計を一律に禁じる、でした。規則には、丸形のガラス管を除いて、壊れや漏れを防ぐ措置をした場合の規定があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q13-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "液面計の安全措置、消火設備、放出管は、それぞれの役割を分けて確認します。",
+      "say": "漏れを知らせる設備、火災に対応する設備、安全に放出する設備は、役割に合った要件を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -355,9 +355,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q13-17-reason",
-        "houki-q13-18-reason",
-        "houki-q13-19-reason"
+        "houki-q13-18-reason"
       ]
     },
     {
@@ -367,20 +365,17 @@
       "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q13-17-reason",
-        "houki-q13-18-reason",
-        "houki-q13-19-reason"
+        "houki-q13-17-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q13-17-reason",
-        "houki-q13-18-reason",
         "houki-q13-19-reason"
       ]
     },
@@ -399,12 +394,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q13-17-reason",
-        "houki-q13-18-reason",
         "houki-q13-19-reason"
       ]
     }
@@ -468,5 +461,8 @@
       "claim": "冷凍保安規則第7条第1項第9号〜第12号。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-1.png"
   ]
 }

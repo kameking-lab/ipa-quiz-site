@@ -238,7 +238,7 @@
       "id": "kogaku-q4-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のイとハとニです。",
+      "say": "正解は5番。イの熱放射と、ハ・ニの熱の伝わり方が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q4-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。熱放射の放射エネルギーは絶対温度の4乗に対応する。温度をセルシウス値のまま4乗するのではなく、絶対温度を使う。",
+      "say": "イは、物体が放射するエネルギーは、絶対温度の4乗に比例する、でした。熱放射は、物体が電磁波でエネルギーを出すことです。温度はセルシウスの度数ではなく、絶対温度で比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q4-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。定常状態では平板壁に熱が蓄積しない。高温側の熱伝達、壁内の熱伝導、低温側の熱伝達を通過する単位時間の熱量は等しい。",
+      "say": "ハは、状態が変わらないとき、壁の両側と壁の中を通る熱量が毎秒同じ、でした。壁に熱がたまり続けないので、片側から入る熱と、反対側から出る熱が一致します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q4-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。凝縮する冷媒から管外表面へは凝縮熱伝達、管壁内では熱伝導、内面から冷却水へは対流熱伝達という順に熱が伝わる。",
+      "say": "ニは、水冷の凝縮器で、蒸気から管、管から水へと順に熱が伝わる、でした。蒸気が液になるときに管へ熱を渡します。熱は管の金属を伝わり、流れている冷却水に移ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q4-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。熱流束が温度勾配に比例する関係はフーリエの法則である。ニュートンの冷却則は流体と表面の温度差に基づく熱伝達を扱う。",
+      "say": "ロは、材料の中の温度の傾きで熱の流れを表す式を、ニュートンの冷却則と呼ぶ、でした。材料内部の熱伝導の式はフーリエの法則です。ニュートンの冷却則は、流体と表面の温度差で、どれだけ熱が受け渡されるかを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q4-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "熱伝導、熱伝達、熱放射を、熱の伝わり方で区別しましょう。",
+      "say": "熱が電磁波で出るのか、材料を伝うのか、表面で流体へ移るのかを分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,11 +326,10 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q4-14-reason",
         "kogaku-q4-15-reason",
         "kogaku-q4-16-reason",
         "kogaku-q4-17-reason"
@@ -339,13 +338,12 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q4-14-reason",
         "kogaku-q4-15-reason",
-        "kogaku-q4-16-reason",
         "kogaku-q4-17-reason"
       ]
     },
@@ -356,21 +354,16 @@
       "error_span": "ハ、ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q4-14-reason",
-        "kogaku-q4-15-reason",
-        "kogaku-q4-16-reason",
-        "kogaku-q4-17-reason"
+        "kogaku-q4-14-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q4-14-reason",
-        "kogaku-q4-15-reason",
         "kogaku-q4-16-reason",
         "kogaku-q4-17-reason"
       ]
@@ -475,6 +468,33 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8HZ.pdf",
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kogaku-q4-14-reason",
+        "kogaku-q4-15-reason",
+        "kogaku-q4-16-reason",
+        "kogaku-q4-17-reason"
+      ],
+      "kind": "term_list",
+      "title": "熱が伝わる場所と仕組み",
+      "rows": [
+        [
+          "物体から離れた場所へ",
+          "熱放射。絶対温度の4乗に比例"
+        ],
+        [
+          "金属などの内部",
+          "熱伝導。フーリエの法則"
+        ],
+        [
+          "流体と表面の間",
+          "熱伝達。両者の温度差が関わる"
+        ]
+      ],
+      "caption": "定常状態では通過する熱量が各部分で等しい"
     }
   ]
 }

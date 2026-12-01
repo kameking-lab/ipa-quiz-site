@@ -238,7 +238,7 @@
       "id": "kogaku-q6-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとロとハです。",
+      "say": "正解は4番。イの乾式、ロの分配器、ハの満液式についての記述が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q6-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。乾式は送った液を流路内で蒸発させる方式である。シェルアンドチューブ形、ブレージングプレート形、管棚形などに用いられる。",
+      "say": "イは、冷媒の蒸発のさせ方で、蒸発器を乾式と満液式に分ける、でした。乾式では、送った冷媒液を流れの途中で蒸発させます。管を並べる形や板を重ねる形などがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q6-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。分配器は複数流路へ均等に冷媒を送る。偏流があると不足側に過熱部が増え、過剰側には液が残るため、伝熱面を十分に使えない。",
+      "say": "ロは、複数の管に送る冷媒が偏ると、蒸発器の能力が下がる、でした。分配器は液を各管へ分ける部品です。液が少ない管や余る管ができると、熱を受け取る面を十分に使えません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q6-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。ヘリングボーン形は下部の液ヘッダと上部の蒸気ヘッダをくの字形の管で結ぶ。タンク内の水やブラインを冷却する満液式蒸発器である。",
+      "say": "ハは、くの字形の管を上下の集合管につないで、タンクの水などを冷やす、でした。下の集合管で冷媒液を配り、上の集合管で蒸気を集める、満液式の構造です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q6-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは誤り。厚い霜は通風と伝熱を妨げ、蒸発器が受け取る熱を減らす。蒸発圧力は上昇ではなく低下する方向となる。",
+      "say": "ニは、霜が厚く付くと風量が減り、蒸発圧力が上がる、でした。霜で風や熱が通りにくくなると、冷媒が受け取る熱も減ります。この場合の蒸発圧力は下がる方向です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q6-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "冷媒の均等な分配と着霜の管理が、蒸発器の能力を保つ要点です。",
+      "say": "蒸発器では、冷媒が各管に届くことと、外側から熱が通ることを両方確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -330,20 +330,16 @@
       "error_span": "イ、ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q6-14-reason",
-        "kogaku-q6-15-reason",
-        "kogaku-q6-16-reason",
-        "kogaku-q6-17-reason"
+        "kogaku-q6-16-reason"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q6-14-reason",
         "kogaku-q6-15-reason",
         "kogaku-q6-16-reason",
         "kogaku-q6-17-reason"
@@ -352,13 +348,12 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q6-14-reason",
         "kogaku-q6-15-reason",
-        "kogaku-q6-16-reason",
         "kogaku-q6-17-reason"
       ]
     },
@@ -378,13 +373,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q6-14-reason",
-        "kogaku-q6-15-reason",
-        "kogaku-q6-16-reason",
         "kogaku-q6-17-reason"
       ]
     }

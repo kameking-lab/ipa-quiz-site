@@ -279,7 +279,7 @@
       "id": "houki-q18-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。記述のロです。",
+      "say": "正解は1番。ロの、離れた場所の操作部でも弁を正しく扱えるようにする、です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q18-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。遠隔の操作ボタン等で開閉する場合も、作業員が正しく操作できるようにする。弁本体だけでなく操作部にも措置が必要である。",
+      "say": "ロは、離れた場所のボタンで弁を開閉する場合も、作業員が正しく操作できるようにする、でした。作業員が触れるのは操作部です。弁本体だけでなく、操作する場所でも取り違えを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q18-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。冷媒設備を開放して清掃した後は、正常に作動することを確認してから製造を再開する。確認の定めがないとする点が誤りである。",
+      "say": "イは、冷媒設備を開けて清掃した後、正常に動くことを確認する決まりはない、でした。製造を再開する前に、正常に動くかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q18-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。水など安全な液体を使う耐圧試験は許容圧力の1.5倍以上で行う。1.25倍以上は、安全な液体を使うことが困難な場合に気体を使う基準である。",
+      "say": "ハは、安全な液体で行う耐圧試験の圧力を、許容圧力の1点25倍以上とする、でした。耐圧試験は、装置が試験の圧力に耐えるかを確かめるものです。水などの安全な液体では1点5倍以上です。1点25倍は、安全な液体を使うことが困難で気体を使う場合の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q18-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "液体による耐圧試験と気体による耐圧試験では、必要な圧力倍率が異なります。",
+      "say": "遠隔の操作部にも安全措置が必要で、耐圧試験では用いる液体や気体によって基準が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -368,42 +368,36 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q18-17-reason",
-        "houki-q18-18-reason",
         "houki-q18-19-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q18-17-reason",
-        "houki-q18-18-reason",
-        "houki-q18-19-reason"
+        "houki-q18-18-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q18-17-reason",
-        "houki-q18-18-reason",
         "houki-q18-19-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q18-17-reason",
         "houki-q18-18-reason",
         "houki-q18-19-reason"
       ]
@@ -483,5 +477,30 @@
       "claim": "冷凍保安規則第7条第1項第6号・第17号、第9条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q18-17-reason",
+        "houki-q18-18-reason",
+        "houki-q18-19-reason"
+      ],
+      "kind": "table",
+      "title": "耐圧試験で用いるものと圧力",
+      "rows": [
+        [
+          "水など安全な液体",
+          "許容圧力の1.5倍以上"
+        ],
+        [
+          "安全な液体を使うことが困難で気体を使用",
+          "許容圧力の1.25倍以上"
+        ]
+      ],
+      "caption": "液体の基準に気体の値を使わない"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-2.png"
   ]
 }

@@ -238,7 +238,7 @@
       "id": "hoan-q1-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。記述のハとニです。",
+      "say": "正解は3番。ハの圧縮時の温度と、ニの油の泡立ち対策が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "hoan-q1-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。断熱圧縮で圧力比と比熱比が一定なら、吐出し絶対温度は吸込み絶対温度に比例する。吸込みが10パーセント上昇すれば吐出しも10パーセント上昇する。",
+      "say": "ハは、条件が同じなら、吸い込む蒸気の絶対温度が10パーセント上がると、出ていくガスも10パーセント上がる、でした。条件は、熱の出入りがなく、圧力の比と比熱比が一定です。このとき、出ていく絶対温度は、入る絶対温度を一定倍した値です。入口が1点1倍になれば、出口も同じく1点1倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "hoan-q1-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。油中に溶けた冷媒が始動時に気化すると泡立ち、油圧低下を起こす。始動前に油を加温し、油への冷媒の溶込みを抑える対策が有効である。",
+      "say": "ニは、始動前に油を温め、油が泡立つのを抑える、でした。油に溶けた冷媒が始動時に気体になると、油が泡立って油圧が下がることがあります。油をあらかじめ温めると、冷媒が油に溶け込むのを抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "hoan-q1-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。感温筒が配管から外れて温度が上がると、温度自動膨張弁は一般に開く方向に動き、送液過多につながる。閉じる方向ではない。",
+      "say": "イは、感温筒が外れて温まると膨張弁が閉じる、でした。感温筒は配管の温度を感じ取る部分です。この条件では温度が上がると弁は開く方向に動き、液を送り過ぎるおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "hoan-q1-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。吐出し弁から高温・高圧ガスが逆流すると再圧縮や加熱が起こる。体積効率の低下だけでなく、吐出しガス温度の上昇にも注意する。",
+      "say": "ロは、吐出し弁から熱いガスが逆流しても、出口の温度はほとんど変わらない、でした。戻ったガスを再び圧縮すると加熱されます。吸い込む量に加え、出口の温度にも影響します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "hoan-q1-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "膨張弁の開閉方向、絶対温度の比例関係、油の泡立ちへの対策を押さえましょう。",
+      "say": "圧縮の温度は前提条件を確かめ、油圧低下は油に溶け込んだ冷媒の泡立ちに着目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,26 +326,22 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q1-14-reason",
         "hoan-q1-15-reason",
-        "hoan-q1-16-reason",
-        "hoan-q1-17-reason"
+        "hoan-q1-16-reason"
       ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q1-14-reason",
-        "hoan-q1-15-reason",
-        "hoan-q1-16-reason",
         "hoan-q1-17-reason"
       ]
     },
@@ -365,11 +361,10 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "hoan-q1-14-reason",
         "hoan-q1-15-reason",
         "hoan-q1-16-reason",
         "hoan-q1-17-reason"
@@ -378,12 +373,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ニ",
-      "error_span": "イ、ロ、ニ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "hoan-q1-14-reason",
-        "hoan-q1-15-reason",
         "hoan-q1-16-reason",
         "hoan-q1-17-reason"
       ]
@@ -456,6 +450,38 @@
         "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf",
         "https://www.khk.or.jp/Portals/0/khk/insp/shinsa/syousaikizyunn/20240319-1_reitou.pdf"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "hoan-q1-14-reason",
+        "hoan-q1-15-reason",
+        "hoan-q1-16-reason",
+        "hoan-q1-17-reason"
+      ],
+      "kind": "calc",
+      "title": "吸込みと吐出しの絶対温度",
+      "rows": [
+        [
+          "前提",
+          "断熱圧縮。圧力比と比熱比が一定"
+        ],
+        [
+          "吸込み側",
+          "10%上昇 → 1.10倍"
+        ],
+        [
+          "吐出し側",
+          "一定の倍率を掛けるため、こちらも1.10倍"
+        ]
+      ],
+      "caption": "セルシウス温度ではなく絶対温度で比べる",
+      "pinned_numbers": [
+        "吸込み絶対温度 +10%",
+        "圧力比・比熱比は一定"
+      ],
+      "progressive": true
     }
   ]
 }

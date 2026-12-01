@@ -239,7 +239,7 @@
       "id": "houki-q3-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。記述のイとロとハです。",
+      "say": "正解は5番。製造の開始・廃止、合併、認定指定設備について、イ、ロ、ハがすべて正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "houki-q3-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。第一種製造者は製造を開始したときだけでなく、廃止したときも遅滞なく知事等への届出を行う。開始と廃止の両方が対象となる。",
+      "say": "イは、製造を始めたときも、やめたときも、遅滞なく届け出る、でした。遅滞なくとは、理由なく手続を遅らせないことです。開始と廃止の両方を都道府県知事等に届けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "houki-q3-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。合併によって新設された法人は、第一種製造者の地位を承継する。設備の引渡しだけの場合と、法定の地位承継を区別する。",
+      "say": "ロは、合併で新たにできた法人が第一種製造者の地位を承継する、でした。承継とは、法律上の地位を引き継ぐことです。設備の売買だけの場合と区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "houki-q3-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。認定指定設備のみを使用する冷凍のための高圧ガス製造は、設問の能力でも許可対象から除かれる。ただし、届出の制度とは別に考える。",
+      "say": "ハは、1日50トン以上でも、認定指定設備だけを使う場合は製造の許可を受けなくてよい、でした。認定指定設備は、定められた要件を満たして認定された設備です。製造許可の扱いと、届出の要否は分けて判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "id": "houki-q3-17-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "開始と廃止の届出、合併による承継、認定指定設備の扱いを区別しましょう。",
+      "say": "製造を始めるときの手続は、事業の変化と、どんな認定を受けた設備かで変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -315,7 +315,6 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q3-14-reason",
         "houki-q3-15-reason",
         "houki-q3-16-reason"
       ]
@@ -328,7 +327,6 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q3-14-reason",
-        "houki-q3-15-reason",
         "houki-q3-16-reason"
       ]
     },
@@ -339,8 +337,6 @@
       "error_span": "イ、ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q3-14-reason",
-        "houki-q3-15-reason",
         "houki-q3-16-reason"
       ]
     },
@@ -351,9 +347,7 @@
       "error_span": "ロ、ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q3-14-reason",
-        "houki-q3-15-reason",
-        "houki-q3-16-reason"
+        "houki-q3-14-reason"
       ]
     },
     {
@@ -417,6 +411,32 @@
     {
       "claim": "高圧ガス保安法第5条・第10条・第21条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000204_20251001_507AC0000000044"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q3-14-reason",
+        "houki-q3-15-reason",
+        "houki-q3-16-reason"
+      ],
+      "kind": "table",
+      "title": "製造に関する3つの手続",
+      "rows": [
+        [
+          "開始・廃止",
+          "都道府県知事等へ遅滞なく届出"
+        ],
+        [
+          "法人の合併",
+          "新設法人に第一種製造者の地位を承継"
+        ],
+        [
+          "認定指定設備のみ",
+          "設問の条件では製造許可が不要"
+        ]
+      ],
+      "caption": "許可と届出は別に確認する"
     }
   ]
 }

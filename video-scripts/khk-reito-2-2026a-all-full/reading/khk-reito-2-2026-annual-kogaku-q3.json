@@ -238,7 +238,7 @@
       "id": "kogaku-q3-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとロとハです。",
+      "say": "正解は4番。イの発停、ロの圧力調整弁、ハの二段圧縮が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q3-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。低圧スイッチで発停を繰り返す制御では、軽負荷時に短い周期の始動・停止が起こりやすい。始動損失などによって効率が下がるおそれがある。",
+      "say": "イは、低圧のスイッチで圧縮機を動かしたり止めたりすると、短い間隔で動作を繰り返して効率が下がることがある、でした。負荷が軽いと、少し動かしただけで停止する条件に達し、またすぐ動く場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q3-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。蒸発圧力調整弁は蒸発器側の圧力低下を抑える。負荷減少で蒸発圧力が下がり始めると流れを絞り、設定圧力を維持する。",
+      "say": "ロは、負荷が減って蒸発器の圧力が下がり始めると、圧力調整弁で吸込み蒸気を絞る、でした。蒸発器から一度に吸い出す量を減らし、蒸発器側の圧力が下がり過ぎるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q3-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。コンパウンドスクリュー圧縮機は低段と高段を直列に組み合わせ、一つの電動機で二段圧縮を行う。用途に応じて両段の押しのけ量比を選ぶ。",
+      "say": "ハは、低段と高段のスクリュー圧縮機をつなぎ、一つのモーターで動かす、でした。まず低段で、次に高段で圧力を上げます。それぞれが押して移動させる体積の比は、用途に合わせた部品の組合せで決まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q3-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは誤り。体積効率がほぼ一定なら、回転数を増すほど単位時間の押しのけ量と容量は増える。回転速度と容量は反比例ではなく、おおむね比例する。",
+      "say": "ニは、回転速度を変える機器で制御すると、容量は回転速度に反比例する、でした。1回転で実際に吸う体積がほぼ同じなら、速く回すほど1分間に吸う量は増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q3-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "体積効率がほぼ一定なら、圧縮機の回転速度を上げるほど容量は増えます。",
+      "say": "圧縮機の容量を調節するときは、始動と停止、吸込みの調整、回転速度がそれぞれ何を変えるかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,11 +326,10 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q3-14-reason",
         "kogaku-q3-15-reason",
         "kogaku-q3-16-reason",
         "kogaku-q3-17-reason"
@@ -343,22 +342,18 @@
       "error_span": "ロ、ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q3-14-reason",
-        "kogaku-q3-15-reason",
-        "kogaku-q3-16-reason",
-        "kogaku-q3-17-reason"
+        "kogaku-q3-14-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q3-14-reason",
         "kogaku-q3-15-reason",
-        "kogaku-q3-16-reason",
         "kogaku-q3-17-reason"
       ]
     },
@@ -378,13 +373,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ、ニ",
-      "error_span": "イ、ロ、ハ、ニ",
+      "judgement_span": "ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q3-14-reason",
-        "kogaku-q3-15-reason",
-        "kogaku-q3-16-reason",
         "kogaku-q3-17-reason"
       ]
     }

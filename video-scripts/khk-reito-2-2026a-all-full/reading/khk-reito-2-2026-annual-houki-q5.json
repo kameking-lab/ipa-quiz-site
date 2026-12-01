@@ -239,7 +239,7 @@
       "id": "houki-q5-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。記述のイとロです。",
+      "say": "正解は3番。イの資材などの携行と、ロの車両への警戒標が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "houki-q5-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。特定不活性ガスの移動では、消火設備と応急措置に必要な資材・工具等の携行が必要である。容器内容積48リットルだけで免除されるわけではない。",
+      "say": "イは、特定不活性ガスの運搬に、消火設備と応急措置のための道具を携行する、でした。応急措置は、事故が起きた直後に被害を抑える対応です。設問の48リットル容器でも、この備えが必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "houki-q5-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。設問の48リットル容器による移動では、不活性の液化フルオロカーボンでも車両に警戒標が必要である。アンモニアだけに限定した規定ではない。",
+      "say": "ロは、不活性の液化フルオロカーボンを運ぶ車にも警戒標を掲げる、でした。警戒標は、高圧ガスを運んでいることを知らせる表示です。設問の条件では液化アンモニアの場合と同様に必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "houki-q5-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。運転者への注意書面の交付・携帯等は特定不活性ガスも対象である。アンモニアには必要だが特定不活性ガスには不要、という区別はできない。",
+      "say": "ハは、運転者が持つ注意書面について、特定不活性ガスは対象外とする、でした。運転者への注意書面は特定不活性ガスにも必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -299,7 +299,7 @@
       "id": "houki-q5-17-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "特定不活性ガスにも、移動時の保安措置と注意書面が必要です。",
+      "say": "車両で高圧ガスを運ぶときは、備える道具、車両の表示、運転者の書面を個別に確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -315,9 +315,7 @@
       "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q5-14-reason",
-        "houki-q5-15-reason",
-        "houki-q5-16-reason"
+        "houki-q5-15-reason"
       ]
     },
     {
@@ -327,9 +325,7 @@
       "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q5-14-reason",
-        "houki-q5-15-reason",
-        "houki-q5-16-reason"
+        "houki-q5-14-reason"
       ]
     },
     {
@@ -347,11 +343,10 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q5-14-reason",
         "houki-q5-15-reason",
         "houki-q5-16-reason"
       ]
@@ -359,12 +354,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q5-14-reason",
-        "houki-q5-15-reason",
         "houki-q5-16-reason"
       ]
     }
@@ -417,6 +410,32 @@
     {
       "claim": "一般高圧ガス保安規則第50条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400053_20251001_507M60000400065"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q5-14-reason",
+        "houki-q5-15-reason",
+        "houki-q5-16-reason"
+      ],
+      "kind": "table",
+      "title": "運搬時に確認する3項目",
+      "rows": [
+        [
+          "車両に積む",
+          "消火設備・応急措置用の資材や工具"
+        ],
+        [
+          "車両に掲げる",
+          "見やすい箇所の警戒標"
+        ],
+        [
+          "運転者が携帯する",
+          "ガスの性質などの注意書面"
+        ]
+      ],
+      "caption": "設問のガスの種類と容器の条件で判断"
     }
   ]
 }

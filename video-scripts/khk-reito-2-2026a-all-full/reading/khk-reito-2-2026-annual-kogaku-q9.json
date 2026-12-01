@@ -238,7 +238,7 @@
       "id": "kogaku-q9-13-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。記述のイとロとニです。",
+      "say": "正解は4番。イの冷媒の分解、ロの合成油、ニの有機ブラインに関する説明が正しいです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -250,7 +250,7 @@
       "id": "kogaku-q9-14-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。実機では冷媒が油・水分・金属と共存するため、冷媒単独の場合より分解が進みやすい。吐出しガスの過熱を防いで化学的安定性を保つ。",
+      "say": "イは、冷媒が油や水分や金属と一緒にあると、温度が高いときに分解しやすい、でした。実際の設備には冷媒だけが入っているわけではありません。圧縮機から出るガスが熱くなり過ぎないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "kogaku-q9-15-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは正しい。エイチエフシー冷媒は鉱油と相溶しにくいため、適合する合成油を選ぶ。冷媒との相溶性は、装置内を循環した油が圧縮機へ戻るうえでも重要である。",
+      "say": "ロは、エイチエフシー冷媒に、相溶性のよい合成油を選ぶ、でした。相溶性とは、互いに溶け合う性質です。装置の中を移動した油を圧縮機へ戻すためにも、冷媒に合う油を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,7 +282,7 @@
       "id": "kogaku-q9-16-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ニは正しい。グリコールなどの水溶液は有機ブラインに分類される。プロピレングリコール水溶液は食品・飲料などの冷却用途にも用いられる。",
+      "say": "ニは、グリコールを水に溶かした液は有機ブラインだ、でした。ブラインは、別の場所へ冷たさを運ぶために使う液です。グリコールを含むものは、そのうちの有機系の種類です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,7 +298,7 @@
       "id": "kogaku-q9-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。非共沸混合冷媒の一定圧力下の蒸発では、沸点が低く、蒸発が進んだ露点が高い。設問は温度の大小関係を逆にしている。",
+      "say": "ハは、非共沸混合冷媒の蒸発を始める温度が、終える温度より高い、でした。混ざった成分は蒸発しやすさが違います。一定の圧力では、沸き始める温度より、最後の液が蒸発する温度の方が高くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -314,7 +314,7 @@
       "id": "kogaku-q9-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "冷媒と油の相性、混合冷媒の温度変化、ブラインの用途を確認しましょう。",
+      "say": "冷媒と油は組合せを確認し、混合冷媒では蒸発を始める温度と終える温度を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -326,11 +326,10 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q9-14-reason",
         "kogaku-q9-15-reason",
         "kogaku-q9-16-reason",
         "kogaku-q9-17-reason"
@@ -339,12 +338,11 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "kogaku-q9-14-reason",
-        "kogaku-q9-15-reason",
         "kogaku-q9-16-reason",
         "kogaku-q9-17-reason"
       ]
@@ -356,10 +354,7 @@
       "error_span": "ロ、ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q9-14-reason",
-        "kogaku-q9-15-reason",
-        "kogaku-q9-16-reason",
-        "kogaku-q9-17-reason"
+        "kogaku-q9-14-reason"
       ]
     },
     {
@@ -378,13 +373,11 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "kogaku-q9-14-reason",
         "kogaku-q9-15-reason",
-        "kogaku-q9-16-reason",
         "kogaku-q9-17-reason"
       ]
     }

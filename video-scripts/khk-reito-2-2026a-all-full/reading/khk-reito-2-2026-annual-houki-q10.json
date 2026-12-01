@@ -279,7 +279,7 @@
       "id": "houki-q10-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。記述のハです。",
+      "say": "正解は2番。ハの、容器を盗まれたときは遅滞なく届け出る、です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q10-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。所有又は占有する容器を盗まれたときは、遅滞なく知事等又は警察官へ届け出る。現にガスを製造しているかどうかとは別の義務である。",
+      "say": "ハは、所有または占有する容器が盗まれたら、知事等か警察官へ遅滞なく届ける、でした。占有とは、実際に物を管理していることです。この届出は、ガスを製造中かどうかにかかわらず必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q10-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。危険な状態の発見時には通報だけでなく、所定の応急措置を講じる義務もある。連絡すれば措置は不要、という関係ではない。",
+      "say": "イは、危険な状態を見つけた後の対応を通報だけで済ませる、でした。通報とは別に、被害を抑える所定の応急措置も必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q10-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。異常があった年月日と措置の帳簿は、製造開始の日ではなく記載の日から10年間保存する。保存期間の起算点が誤っている。",
+      "say": "ロは、製造を始めた日から10年間、異常と対応の記録を保存する、でした。保存期間を数え始めるのは、異常と対応を帳簿に記載した日です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q10-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "危険時の応急措置、帳簿保存の起算点、容器盗難の届出を押さえましょう。",
+      "say": "盗難の届出、危険を発見したときの措置、帳簿の保存は、別々に課される義務です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -356,7 +356,6 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q10-17-reason",
-        "houki-q10-18-reason",
         "houki-q10-19-reason"
       ]
     },
@@ -375,35 +374,30 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q10-17-reason",
-        "houki-q10-18-reason",
-        "houki-q10-19-reason"
+        "houki-q10-18-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q10-17-reason",
-        "houki-q10-18-reason",
         "houki-q10-19-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q10-17-reason",
         "houki-q10-18-reason",
         "houki-q10-19-reason"
       ]
@@ -472,5 +466,34 @@
       "claim": "高圧ガス保安法第36条・第60条・第63条、冷凍保安規則の帳簿規定。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q10-17-reason",
+        "houki-q10-18-reason",
+        "houki-q10-19-reason"
+      ],
+      "kind": "table",
+      "title": "事業所の異常と求められる対応",
+      "rows": [
+        [
+          "容器の盗難",
+          "知事等または警察官へ遅滞なく届出"
+        ],
+        [
+          "危険な状態",
+          "通報と所定の応急措置"
+        ],
+        [
+          "異常の帳簿",
+          "記載した日から10年間保存"
+        ]
+      ],
+      "caption": "保存期間は製造開始日から数えない"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-1.png"
   ]
 }

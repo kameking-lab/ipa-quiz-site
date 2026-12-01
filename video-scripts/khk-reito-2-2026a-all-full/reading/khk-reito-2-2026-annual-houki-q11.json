@@ -279,7 +279,7 @@
       "id": "houki-q11-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。記述のハです。",
+      "say": "正解は2番。ハの、保安責任者の代理者を選任または解任したら届け出る、です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q11-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは正しい。冷凍保安責任者の代理者も、選任又は解任したときは遅滞なく届出が必要である。本人だけが届出対象ではない。",
+      "say": "ハは、代理者を決めたときも、その役を外したときも、遅滞なく届ける、でした。代理者は、冷凍保安責任者が働けないときに代わる人です。本人だけでなく代理者も届出の対象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q11-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは誤り。第二種免状だけでなく、規則に定める製造経験も必要である。設問の6か月では必要な1年以上の経験を満たさない。",
+      "say": "イは、第二種の免状と6か月の経験で責任者になれる、でした。免状は資格を示す証明書です。設問の条件では、免状と、1年以上の製造経験が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q11-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。職務を行えない事態に備え、代理者はあらかじめ選任する。その都度選任すればよいという扱いではない。",
+      "say": "ロは、責任者に代わる人を必要になったときに選ぶ、でした。仕事を引き継げるよう、代理者はあらかじめ選んでおきます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q11-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "必要な製造経験と、代理者の事前選任および届出を確認しましょう。",
+      "say": "保安責任者については免状と経験を、代理者については事前の選任と届出を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -356,7 +356,6 @@
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q11-17-reason",
-        "houki-q11-18-reason",
         "houki-q11-19-reason"
       ]
     },
@@ -375,35 +374,30 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q11-17-reason",
-        "houki-q11-18-reason",
-        "houki-q11-19-reason"
+        "houki-q11-18-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q11-17-reason",
-        "houki-q11-18-reason",
         "houki-q11-19-reason"
       ]
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q11-17-reason",
         "houki-q11-18-reason",
         "houki-q11-19-reason"
       ]
@@ -472,5 +466,34 @@
       "claim": "冷凍保安規則第36条、高圧ガス保安法第33条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000204_20251001_507AC0000000044"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q11-17-reason",
+        "houki-q11-18-reason",
+        "houki-q11-19-reason"
+      ],
+      "kind": "steps",
+      "title": "保安責任者と代理者の要件",
+      "rows": [
+        [
+          "責任者を選ぶ",
+          "免状と必要な製造経験を確認"
+        ],
+        [
+          "代理者を選ぶ",
+          "責任者が働けないときに備えて事前に選任"
+        ],
+        [
+          "選任・解任",
+          "代理者についても遅滞なく届出"
+        ]
+      ],
+      "caption": "代理者は必要になってから選ぶのではなく事前に選ぶ"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-1.png"
   ]
 }

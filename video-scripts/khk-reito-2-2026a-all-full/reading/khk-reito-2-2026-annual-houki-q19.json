@@ -279,7 +279,7 @@
       "id": "houki-q19-16-reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。記述のイです。",
+      "say": "正解は1番。イの、安全弁に付く止め弁は、例外を除いて常時全開にする、です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -291,7 +291,7 @@
       "id": "houki-q19-17-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述イは正しい。安全弁に付帯する止め弁は、安全弁の修理・清掃のため特に必要な場合を除き常時全開にする。閉止して安全弁の機能を妨げてはならない。",
+      "say": "イは、安全弁に付く止め弁を、修理や清掃で特に必要なときを除いて全開にする、でした。安全弁は圧力が高くなりすぎたときにガスを逃がします。途中の止め弁が閉まっていると、その働きを妨げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -307,7 +307,7 @@
       "id": "houki-q19-18-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ロは誤り。安全装置は過圧を防ぎ、圧力計は運転圧力を確認するためのものである。安全装置の設置で圧力計を省略することはできない。",
+      "say": "ロは、過圧を防ぐ安全装置があれば圧力計を省ける、でした。安全装置は圧力を逃がすなどの働きがあり、圧力計は現在の圧力を確認する器具です。用途が違い、省略できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,7 +323,7 @@
       "id": "houki-q19-19-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記述ハは誤り。認定指定設備であっても過圧を防ぐ安全装置が必要である。認定は安全装置を不要にする制度ではない。",
+      "say": "ハは、認定指定設備なら過圧を防ぐ安全装置が要らない、でした。認定を受けた設備にも、安全装置は必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -339,7 +339,7 @@
       "id": "houki-q19-20-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "圧力計と安全装置は役割が異なり、認定指定設備でも安全装置は必要です。",
+      "say": "圧力を確かめる器具と、上がりすぎた圧力を逃がす装置は、両方の働きを確保します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -363,32 +363,28 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q19-17-reason",
-        "houki-q19-18-reason",
-        "houki-q19-19-reason"
+        "houki-q19-18-reason"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "judgement_span": "ハ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q19-17-reason",
-        "houki-q19-18-reason",
         "houki-q19-19-reason"
       ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "houki-q19-17-reason",
@@ -399,11 +395,10 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ、ロ、ハ",
-      "error_span": "イ、ロ、ハ",
+      "judgement_span": "ロ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
-        "houki-q19-17-reason",
         "houki-q19-18-reason",
         "houki-q19-19-reason"
       ]
@@ -483,5 +478,34 @@
       "claim": "冷凍保安規則第7条第1項第7号・第8号、第9条。各記述の訂正・補足を法令本文と照合。",
       "source": "https://laws.e-gov.go.jp/law/341M50000400051_20250418_507M60000400042"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "houki-q19-17-reason",
+        "houki-q19-18-reason",
+        "houki-q19-19-reason"
+      ],
+      "kind": "compare",
+      "title": "圧力に関わる部品の役割",
+      "rows": [
+        [
+          "圧力計",
+          "現在の圧力を確かめる"
+        ],
+        [
+          "安全弁",
+          "圧力が上がりすぎるとガスを逃がす"
+        ],
+        [
+          "安全弁に付く止め弁",
+          "特に必要な修理・清掃時を除き全開"
+        ]
+      ],
+      "caption": "安全弁が働ける状態を保つ"
+    }
+  ],
+  "imageUrls": [
+    "/questions/khk-reito/2026-HX-shared-2.png"
   ]
 }
