@@ -1,0 +1,260 @@
+{
+  "question_id": "kogai-04-2026-annual-gakka-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_04.pdf#page=3",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "ふるい上分布が下図に示されるとき，\n\nア　中位径（μm）のおおよその値\n\nイ　頻度分布における，変曲点1に対応する頻度の値 f1 と変曲点2に対応する頻度の値 f2 の大小関係\n\nの組合せとして正しいものはどれか。ただし，頻度分布の横軸は，ふるい上分布と同じスケールとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "中位径8μm，f1＜f2"
+      },
+      {
+        "label_official": "2",
+        "text": "中位径12μm，f1＜f2"
+      },
+      {
+        "label_official": "3",
+        "text": "中位径12μm，f1＞f2"
+      },
+      {
+        "label_official": "4",
+        "text": "中位径15μm，f1＞f2"
+      },
+      {
+        "label_official": "5",
+        "text": "中位径15μm，f1＜f2"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "中位径と変曲点の頻度の大小関係で、正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。粒子径とふるい上分布。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-particles",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "粒子径に対するふるい上分布があるとき、項目アは、マイクロメートルで表した中位径のおおよその値。項目イは、頻度分布における、変曲点1に対応する頻度エフ添字1と、変曲点2に対応する頻度エフ添字2の大小関係です。この組合せとして正しいものはどれか。ただし、頻度分布の横軸は、ふるい上分布と同じスケールとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-particles",
+      "say": "横軸はマイクロメートルで表した粒子径、縦軸はパーセントで表したふるい上割合です。曲線は100パーセントから下がり、変曲点1は粒子径10より少し小さい位置、変曲点2は30より少し小さい位置にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。中位径8マイクロメートル。エフ添字1はエフ添字2より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。中位径12マイクロメートル。エフ添字1はエフ添字2より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中位径12マイクロメートル。エフ添字1はエフ添字2より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。中位径15マイクロメートル。エフ添字1はエフ添字2より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。中位径15マイクロメートル。エフ添字1はエフ添字2より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "中位径と変曲点の頻度の大小関係で、正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、2番。中位径12マイクロメートル。エフ添字1はエフ添字2より小さい、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "ふるい上割合が50パーセントの粒子径が中位径で、約12マイクロメートルです。頻度はふるい上分布の傾きの絶対値に対応します。変曲点2の方が急なので、エフ添字1はエフ添字2より小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "中位径は50パーセントの位置、頻度の比較は曲線の傾きで判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "中位径8μm，f1＜f2",
+      "error_span": "中位径8μm，f1＜f2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "中位径12μm，f1＜f2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中位径12μm，f1＞f2",
+      "error_span": "中位径12μm，f1＞f2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "中位径15μm，f1＞f2",
+      "error_span": "中位径15μm，f1＞f2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "中位径15μm，f1＜f2",
+      "error_span": "中位径15μm，f1＜f2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "f1",
+      "meaning": "変曲点1に対応する頻度",
+      "reading": "エフ添字1"
+    },
+    {
+      "literal": "f2",
+      "meaning": "変曲点2に対応する頻度",
+      "reading": "エフ添字2"
+    },
+    {
+      "literal": "＜",
+      "meaning": "小なり",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "＞",
+      "meaning": "大なり",
+      "reading": "より大きい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-particles",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ]
+}

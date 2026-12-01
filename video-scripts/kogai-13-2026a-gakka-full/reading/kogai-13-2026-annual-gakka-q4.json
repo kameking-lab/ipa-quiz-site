@@ -1,0 +1,292 @@
+{
+  "question_id": "kogai-13-2026-annual-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_13.pdf#page=4",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "サイクロンに関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "サイクロン外環部の流れは，準自由渦または半自由渦といわれる。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般に，サイクロンの圧力損失は80 ～150 Pa の範囲で計画・設計される。"
+      },
+      {
+        "label_official": "3",
+        "text": "一般に，基本速度である入口ガス流速は7 ～20 m/s の範囲にとられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "サイクロンの100 ％分離径dp100 と50 ％分離径dp50 との比率dp100/dp50 は，2 ～3 程度である。"
+      },
+      {
+        "label_official": "5",
+        "text": "相似のサイクロンの場合，サイクロンの半径が小さいものほど，分離限界粒子径は小さくなる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "サイクロンについて、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。サイクロンの設計条件。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サイクロンに関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。サイクロン外環部の流れは、準自由渦または半自由渦といわれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般に、サイクロンの圧力損失は80から150 パスカルの範囲で計画、設計される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一般に、基本速度である入口ガス流速は7から20 メートル毎秒の範囲にとられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。サイクロンの100パーセント分離径、ディーピー添字100と、50パーセント分離径、ディーピー添字50との比率、ディーピー添字50分のディーピー添字100は、2から3程度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。相似のサイクロンの場合、サイクロンの半径が小さいものほど、分離限界粒子径は小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サイクロンについて、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、2番。一般に、サイクロンの圧力損失は80から150 パスカルの範囲で計画、設計される、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "サイクロンでは旋回を起こすために圧力損失が生じます。80から150パスカルという範囲は、一般的な計画や設計の圧力損失の目安としては低すぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。外環部の旋回流を準自由渦又は半自由渦として扱う記述は適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。入口ガス流速を7から20 メートル毎秒程度とする記述は、公式正答で誤りとされていません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。100パーセント分離径と50パーセント分離径を区別し、比を2から3程度とする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。相似条件では、半径が小さいサイクロンほど小さな粒子まで分離しやすくなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "入口ガス流速、圧力損失、分離径はそれぞれ別の設計指標です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "サイクロン外環部の流れは，準自由渦または半自由渦といわれる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "圧力損失は80 ～150 Pa の範囲で計画・設計される",
+      "error_span": "圧力損失は80 ～150 Pa の範囲で計画・設計される",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一般に，基本速度である入口ガス流速は7 ～20 m/s の範囲にとられる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "サイクロンの100 ％分離径dp100 と50 ％分離径dp50 との比率dp100/dp50 は，2 ～3 程度である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "相似のサイクロンの場合，サイクロンの半径が小さいものほど，分離限界粒子径は小さくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dp100",
+      "meaning": "100パーセント分離径",
+      "reading": "ディーピー添字100"
+    },
+    {
+      "literal": "dp50",
+      "meaning": "50パーセント分離径",
+      "reading": "ディーピー添字50"
+    },
+    {
+      "literal": "dp100/dp50",
+      "meaning": "分離径の比",
+      "reading": "ディーピー添字50分のディーピー添字100"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "Pa",
+      "meaning": "圧力",
+      "reading": "パスカル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "比または単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ]
+}

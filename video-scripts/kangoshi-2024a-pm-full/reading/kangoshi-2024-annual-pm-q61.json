@@ -1,0 +1,248 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q61",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "乳児の心拍測定で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "心拍数110/分は正常である。"
+      },
+      {
+        "label_official": "2",
+        "text": "聴診ではⅠ音とⅡ音で2心拍である。"
+      },
+      {
+        "label_official": "3",
+        "text": "バスタオルで体幹および四肢を固定して測定する。"
+      },
+      {
+        "label_official": "4",
+        "text": "呼吸周期に関連した心拍リズムの不整は異常である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "乳児の心拍測定で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問61。乳児の心拍測定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "乳児の心拍測定で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。心拍数毎分110回は正常である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。聴診ではアイ音とアイアイ音で2心拍である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バスタオルで体幹および四肢を固定して測定する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。呼吸周期に関連した心拍リズムの不整は異常である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "乳児の心拍測定で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、1番。心拍数毎分110回は正常である、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "乳児の心拍数は年齢で基準が異なり、参照源でと0から3か月110から160、3から6か月100から150、6から12か月、90から毎分130回とされ、毎分110回はいずれにも含まれる。よって正常範囲内。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。聴診で聞こえるアイ音とアイアイ音は1回の心拍の一連の音であり、2心拍ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。啼泣や不安などの苦痛は心拍数を上げ得るため、測定は安静を保って行う。バスタオルで体幹、四肢を動かないように固定する抑制は苦痛を強め得て不適切。一方、保護者の抱っこなど安心させる姿勢の補助や、くるんで落ち着かせるおくるみは苦痛を和らげ得るので、抑制とは区別する、タオルの使用自体を一律に禁じるわけではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。呼吸性洞性不整脈は小児では生理的で通常は正常であり、呼吸周期に関連した不整が異常とは限らない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "乳児の心拍は、成人とは異なる年齢に合った範囲で評価します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "心拍数110/分は正常である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "聴診ではⅠ音とⅡ音で2心拍である。",
+      "error_span": "聴診ではⅠ音とⅡ音で2心拍である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バスタオルで体幹および四肢を固定して測定する。",
+      "error_span": "バスタオルで体幹および四肢を固定して測定する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "呼吸周期に関連した心拍リズムの不整は異常である。",
+      "error_span": "呼吸周期に関連した心拍リズムの不整は異常である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "略語または識別記号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "II",
+      "meaning": "略語または識別記号",
+      "reading": "アイアイ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "乳児の心拍測定の解説の根拠",
+      "source": "https://health.clevelandclinic.org/pediatric-vital-signs"
+    },
+    {
+      "claim": "乳児の心拍測定の解説の根拠",
+      "source": "https://dom.georgetown.edu/divisions/cardiology/cardiology-knowledge/heart-murmurs/"
+    },
+    {
+      "claim": "乳児の心拍測定の解説の根拠",
+      "source": "https://www.rch.org.au/clinicalguide/guideline_index/Minimising_distress_in_healthcare_setting/"
+    },
+    {
+      "claim": "乳児の心拍測定の解説の根拠",
+      "source": "https://www.chkd.org/patient-family-resources/health-library/childrens-health-wellness/sinus-arrhythmia/"
+    }
+  ]
+}

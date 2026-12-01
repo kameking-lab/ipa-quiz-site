@@ -1,0 +1,234 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=17",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "訪問看護事業所について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "24 時間対応が義務付けられている。"
+      },
+      {
+        "label_official": "2",
+        "text": "自宅以外への訪問看護は認められない。"
+      },
+      {
+        "label_official": "3",
+        "text": "特定非営利活動法人〈NPO〉は事業所を開設できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "従事する看護師は臨床経験5年以上と定められている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "訪問看護事業所について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。訪問看護事業所。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "訪問看護事業所について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。24時間対応が義務付けられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自宅以外への訪問看護は認められない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特定非営利活動法人、エヌピーオー、は事業所を開設できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。従事する看護師は臨床経験5年以上と定められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "訪問看護事業所について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、3番。特定非営利活動法人、エヌピーオー、は事業所を開設できる、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "訪問看護ステーションの開設には法人格や人員、設備などの基準があり、全国訪問看護事業協会はエヌピーオー法人を開設主体の例として明記しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。24時間対応体制は一律の開設義務ではなく、体制を整えて届け出る場合の加算として扱われます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。訪問先は持ち家などの自宅だけに限定されません。居住形態と保険上の条件を満たす住宅型有料老人ホーム等でも、外部の訪問看護を利用できます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。開設時の人員基準には看護職員の配置数などが示されていますが、全従事看護師に臨床経験5年以上を求める基準ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "訪問看護事業所の開設主体は、法人格と指定の基準で考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "24 時間対応が義務付けられている。",
+      "error_span": "24 時間対応が義務付けられている。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自宅以外への訪問看護は認められない。",
+      "error_span": "自宅以外への訪問看護は認められない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "特定非営利活動法人〈NPO〉は事業所を開設できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "従事する看護師は臨床経験5年以上と定められている。",
+      "error_span": "従事する看護師は臨床経験5年以上と定められている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NPO",
+      "meaning": "略語または識別記号",
+      "reading": "エヌピーオー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "訪問看護事業所の解説の根拠",
+      "source": "https://www.zenhokan.or.jp/nursing_3/"
+    },
+    {
+      "claim": "訪問看護事業所の解説の根拠",
+      "source": "https://kouseikyoku.mhlw.go.jp/kantoshinetsu/shinsei/shido_kansa/kango/R06houmonnkanngoryouyouhi_00002.html"
+    },
+    {
+      "claim": "訪問看護事業所の解説の根拠",
+      "source": "https://www.zenhokan.or.jp/wp-content/uploads/h29-shisetu-pamphlet.pdf"
+    }
+  ]
+}

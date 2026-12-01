@@ -1,0 +1,256 @@
+{
+  "question_id": "kogai-12-2026-annual-gakka-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_12.pdf#page=9",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "工場建屋外壁内面に，純音とみなせる音が入射している。そのA 特性音圧レ ベルは80 dB，C 特性音圧レベルは82 dB である。外壁の面密度が16 kg/m² であ る場合，外壁外面から放射される音のA 特性音圧レベルは約何dB か。ただし， 壁の音響透過損失TL（dB）は次式で求める。 TL ＝18 log10（mf）－ 44 ここで，m は面密度（kg/m²），f は周波数（Hz）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "58"
+      },
+      {
+        "label_official": "2",
+        "text": "55"
+      },
+      {
+        "label_official": "3",
+        "text": "52"
+      },
+      {
+        "label_official": "4",
+        "text": "49"
+      },
+      {
+        "label_official": "5",
+        "text": "46"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "外壁外面からのエー特性音圧レベルは、約何デシベルか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。外壁の遮音と放射音。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工場建屋外壁内面に、純音とみなせる音が入射している。そのエー特性音圧レベルは80デシベル、シー特性音圧レベルは82デシベルである。外壁の面密度が16キログラム毎平方メートルである場合、外壁外面から放射される音のエー特性音圧レベルは約何デシベルか。ただし、 壁の音響透過損失ティーエル、デシベル、は次式で求める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "formula-mass",
+      "say": "ティーエルは、18かける、エムかけるエフの常用対数、引く44です。エムはキログラム毎平方メートルで表した面密度、エフはヘルツで表した周波数です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。58。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。55。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。52。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。49。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。46。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外壁外面からのエー特性音圧レベルは、約何デシベルか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、3番。約52デシベルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "純音についてシー特性とエー特性の差は2デシベルなので、およそ630ヘルツに対応します。面密度16かける630の常用対数に18を掛けて44を引くと、透過損失は約28デシベルです。入射の80デシベルから引くと約52デシベルになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "二つの周波数補正の差から周波数を求め、壁の透過損失を計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "58",
+      "error_span": "58",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "55",
+      "error_span": "55",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "52",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "49",
+      "error_span": "49",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "46",
+      "error_span": "46",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TL ＝18 log10（mf）－ 44",
+      "meaning": "問題文の式",
+      "reading": "ティーエルは、18かける、エムかけるエフの常用対数、引く44です。エムはキログラム毎平方メートルで表した面密度、エフはヘルツで表した周波数です。"
+    },
+    {
+      "literal": "dB",
+      "meaning": "レベルの単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略語または識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "TL",
+      "meaning": "略語または識別記号",
+      "reading": "ティーエル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "formula-mass",
+      "kind": "formula",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ]
+}
