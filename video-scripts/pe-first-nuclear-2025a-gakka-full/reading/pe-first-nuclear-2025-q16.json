@@ -1,0 +1,241 @@
+{
+  "question_id": "pe-first-nuclear-2025-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=22"
+  },
+  "original": {
+    "prompt": "荷電粒子の衝突阻止能がベーテの式で記述できるエネルギー領域において、運動エネルギーが同じである重陽子とα粒子の衝突阻止能の比として、最も適切なものはどれか。",
+    "conditions": [
+      "なお、重陽子は重水素の原子核であり、α粒子はヘリウムの原子核と同じものである。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "1対2"
+      },
+      {
+        "label_official": "②",
+        "text": "1対4"
+      },
+      {
+        "label_official": "③",
+        "text": "1対8"
+      },
+      {
+        "label_official": "④",
+        "text": "1対16"
+      },
+      {
+        "label_official": "⑤",
+        "text": "1対32"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "荷電粒子の衝突阻止能。最も適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。荷電粒子の衝突阻止能。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "荷電粒子の衝突阻止能がベーテの式で記述できるエネルギー領域において、運動エネルギーが同じである重陽子とアルファ粒子の衝突阻止能の比として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、重陽子は重水素の原子核であり、アルファ粒子はヘリウムの原子核と同じものである。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。1対2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。1対4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。1対8。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。1対16。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。1対32。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "荷電粒子の衝突阻止能。最も適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。1対8の肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "同じ運動エネルギーでは、質量が約2倍のアルファ粒子の速度の2乗は重陽子の半分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "ベーテの式の主な依存性では、阻止能は電荷の2乗に比例し、速度の2乗に反比例します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "電荷が2倍で4倍、速度による効果でさらに2倍なので、比はおよそ1対8です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "設問では同じエネルギーでも速度が異なることを考慮します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "1対2",
+      "error_span": "1対2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "1対4",
+      "error_span": "1対4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "1対8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "1対16",
+      "error_span": "1対16",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "1対32",
+      "error_span": "1対32",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "α",
+      "meaning": "ギリシャ文字",
+      "reading": "アルファ"
+    }
+  ]
+}

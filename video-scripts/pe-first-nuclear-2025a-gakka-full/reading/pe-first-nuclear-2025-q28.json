@@ -1,0 +1,270 @@
+{
+  "question_id": "pe-first-nuclear-2025-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=22"
+  },
+  "original": {
+    "prompt": "厚さ3.0cmの鉛容器に入れたセシウム137線源を輸送する場合において、容器表面線量率が5μSv/hを超えないようにするためには、最大の放射能［MBq］として、最も近い値はどれか。",
+    "conditions": [
+      "ただし、線源から輸送容器表面までの最短距離は20cmであり、遮へい効果は鉛容器についてのみ考慮し、輸送容器については無視できるものとする。",
+      "また,セシウム137の1cm線量当量率定数を0.0927 μSv・m²・MBq⁻¹・h⁻¹,セシウム137に対する鉛の半価層は0.75cmとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "8.6"
+      },
+      {
+        "label_official": "②",
+        "text": "17"
+      },
+      {
+        "label_official": "③",
+        "text": "34"
+      },
+      {
+        "label_official": "④",
+        "text": "86"
+      },
+      {
+        "label_official": "⑤",
+        "text": "170"
+      }
+    ],
+    "answer_official_label": "③"
+  },
+  "ask": {
+    "text": "放射線の遮へいと線量率。最も近い値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。放射線の遮へいと線量率。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "厚さ3.0センチメートルの鉛容器に入れたセシウム137線源を輸送する場合において、容器表面線量率が5マイクロシーベルト毎時を超えないようにするためには、最大の放射能、単位はメガベクレル、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、線源から輸送容器表面までの最短距離は20センチメートルであり、遮へい効果は鉛容器についてのみ考慮し、輸送容器については無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "また、セシウム137の1センチメートル線量当量率定数を0.0927 マイクロシーベルト平方メートル毎メガベクレル毎時、セシウム137に対する鉛の半価層は0.75センチメートルとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。8.6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。17。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。34。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。86。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。170。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射線の遮へいと線量率。最も近い値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[③]",
+      "say": "正解は3番。34の肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "鉛の厚さ3センチメートルは半価層0.75センチメートルの4倍なので、透過後は16分の1です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "指定距離0.20メートルの2乗で線量当量率定数を割り、さらに16で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "これに放射能を掛けた値が毎時5マイクロシーベルトとなるとき、放射能は約34.5メガベクレルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[③]",
+      "say": "距離の逆二乗と半価層による減衰を、設問の条件で順に適用します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "③"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "8.6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "17",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "correct",
+      "judgement_span": "34",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "86",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "170",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μSv/h",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "マイクロシーベルト毎時"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "MBq",
+      "meaning": "単位",
+      "reading": "メガベクレル"
+    },
+    {
+      "literal": "μSv・m²・MBq⁻¹・h⁻¹",
+      "meaning": "原文の式・単位・略語の読み",
+      "reading": "マイクロシーベルト平方メートル毎メガベクレル毎時"
+    }
+  ]
+}

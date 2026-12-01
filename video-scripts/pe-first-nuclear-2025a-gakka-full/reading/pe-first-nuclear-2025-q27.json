@@ -1,0 +1,325 @@
+{
+  "question_id": "pe-first-nuclear-2025-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11458_11.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=22"
+  },
+  "original": {
+    "prompt": "重さ800gの臓器がγ線により一様に照射されている。γ線により生じた電子線が、臓器内の細胞を平均1回通過する線量が照射された場合、この臓器の吸収線量[Gy]として、最も近い値はどれか。",
+    "conditions": [
+      "ただし、臓器は1×10¹²個の細胞で構成されているとし,1本の電子線が1つの細胞に付与するエネルギーを5keV,1eV=1.60×10⁻¹⁹ Jとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "8×10⁻⁴ Gy"
+      },
+      {
+        "label_official": "②",
+        "text": "1×10⁻³ Gy"
+      },
+      {
+        "label_official": "③",
+        "text": "8×10⁻² Gy"
+      },
+      {
+        "label_official": "④",
+        "text": "0.8 Gy"
+      },
+      {
+        "label_official": "⑤",
+        "text": "1 Gy"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "臓器の吸収線量。最も近い値はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。臓器の吸収線量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "重さ800グラムの臓器がガンマ線により一様に照射されている。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガンマ線により生じた電子線が、臓器内の細胞を平均1回通過する線量が照射された場合、この臓器の吸収線量、単位はグレイ、として、最も近い値はどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、臓器は1かける10の12乗個の細胞で構成されているとし、1本の電子線が1つの細胞に付与するエネルギーを5キロ電子ボルト、1電子ボルトイコール1.60かける10のマイナス19乗 ジェーとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。8かける10のマイナス4乗 グレイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。1かける10のマイナス3乗 グレイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。8かける10のマイナス2乗 グレイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。0.8グレイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。1グレイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "臓器の吸収線量。最も近い値はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は2番。1かける10のマイナス3乗 ジー ワイの肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "5キロ電子ボルトは、5000に1.60かける10のマイナス19乗を掛けた8.0かける10のマイナス16乗ジュールです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "細胞が10の12乗個あり、それぞれ平均1回通過するので、全体で8.0かける10のマイナス4乗ジュールです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-correct-3",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "質量0.8キログラムで割ると、1.0かける10のマイナス3乗グレイになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "吸収線量は吸収エネルギーを質量で割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "8×10⁻⁴ Gy",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "1×10⁻³ Gy",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "8×10⁻² Gy",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "0.8 Gy",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "1 Gy",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "γ",
+      "meaning": "ギリシャ文字",
+      "reading": "ガンマ"
+    },
+    {
+      "literal": "Gy",
+      "meaning": "単位",
+      "reading": "グレイ"
+    },
+    {
+      "literal": "keV",
+      "meaning": "単位",
+      "reading": "キロ電子ボルト"
+    },
+    {
+      "literal": "eV",
+      "meaning": "単位",
+      "reading": "電子ボルト"
+    },
+    {
+      "literal": "¹²",
+      "meaning": "指数",
+      "reading": "の12乗"
+    },
+    {
+      "literal": "⁻¹⁹",
+      "meaning": "指数",
+      "reading": "のマイナス19乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・単位の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字・略語",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "⁻⁴",
+      "meaning": "指数",
+      "reading": "のマイナス4乗"
+    },
+    {
+      "literal": "⁻³",
+      "meaning": "指数",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "⁻²",
+      "meaning": "指数",
+      "reading": "のマイナス2乗"
+    }
+  ]
+}
