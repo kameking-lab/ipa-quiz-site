@@ -1,0 +1,247 @@
+{
+  "question_id": "chizai3-2025-july-practical-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/250713_3Q_j.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/250713_3Q_j.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "X社は、品種Aについて品種登録を受けた。ア～ウを比較して、X社の担当者の育成者権に関する発言として、最も不適切と考えられるものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "「品種Aの育成者権の存続期間は、品種Aの品種登録出願の日から25年間です。」"
+      },
+      {
+        "label_official": "イ",
+        "text": "「X社は、無断で品種Aの種苗を生産する者に対して、差止めを請求できる場合があります。」"
+      },
+      {
+        "label_official": "ウ",
+        "text": "「X社は、品種Aの育成者権についてY社に専用利用権を設定することができます。」"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "X社は、品種Aについて、最も不適切なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。エックス社は、品種エー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス社は、品種エーについて品種登録を受けた。アからウまでを比較して、エックス社の担当者の育成者権に関する発言として、最も不適切と考えられるものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。品種エーの育成者権の存続期間は、品種エーの品種登録出願の日から25年間です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エックス社は、無断で品種エーの種苗を生産する者に対して、差止めを請求できる場合があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エックス社は、品種エーの育成者権についてワイ社に専用利用権を設定することができます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス社は、品種エーについて、最も不適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。品種エーの育成者権の存続期間は、品種エーの品種登録出願の日から25年間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、品種エーの育成者権の存続期間は、品種エーの品種登録出願の日から25年間です。という内容でした。育成者権とは、登録した新しい植物品種の利用を管理できる権利です。育成者権の存続期間の起点は品種登録の日です。原則25年で、一定の長期性植物は30年となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エックス社は、無断で品種エーの種苗を生産する者に対して、差止めを請求できる場合があります。という内容でした。権利を侵害する種苗の生産について、育成者権者は停止や予防を求められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エックス社は、品種エーの育成者権についてワイ社に専用利用権を設定することができます。という内容でした。育成者権者は所定の範囲で専用利用権を設定でき、登録が効力発生に必要となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原則25年で、一定の長期性植物は30年となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "「品種Aの育成者権の存続期間は、品種Aの品種登録出願の日から25年間です。」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "「X社は、無断で品種Aの種苗を生産する者に対して、差止めを請求できる場合があります。」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "「X社は、品種Aの育成者権についてY社に専用利用権を設定することができます。」",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "title": "問24。X社は、品種A。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "X社は、品種A",
+      "rows": [
+        [
+          "ア",
+          "育成者権の存続期間の起点は品種登録の日である"
+        ],
+        [
+          "イ",
+          "権利を侵害する種苗の生産について、育成者権者は停止や予防を求められる"
+        ],
+        [
+          "ウ",
+          "育成者権者は所定の範囲で専用利用権を設定でき、登録が効力発生に必要となる"
+        ]
+      ],
+      "active": {
+        "s08": 0,
+        "s09": 1,
+        "s10": 2
+      },
+      "caption": "X社は、品種A"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "X",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ワイ"
+    }
+  ]
+}
