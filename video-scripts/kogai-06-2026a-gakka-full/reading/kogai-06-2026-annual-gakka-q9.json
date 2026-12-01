@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二酸化硫黄はセメント原料中の固体酸と反応して除去されるです。",
+      "say": "正解は2番。二酸化硫黄を、セメント原料の固体酸で除くという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二酸化硫黄は酸性ガスです。セメント原料に含まれる塩基性成分と反応して除去されるため、固体酸と反応するとした2番が誤りです。",
+      "say": "2番は、二酸化硫黄を固体酸との反応で取り除くという内容でした。二酸化硫黄は、水に溶けると酸性を示すガスです。セメントの原料には、酸と反応しやすい塩基性の成分があります。その成分が二酸化硫黄と反応し、ガスから取り除きます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。粒子の電気抵抗率によって、電気集じん装置での帯電や捕集が変わります。",
+      "say": "1番は粉じんの電気抵抗率の話で、粉が電気を通しにくい度合いは、電気で粉を集める装置の効き方に影響します。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。燃焼条件を管理し、窒素酸化物の生成自体を抑えます。",
+      "say": "3番は窒素酸化物を抑える燃焼管理で、発生する前に燃やし方を調整して量を減らします。",
       "transform_codes": [
         "format"
       ],
@@ -170,17 +170,27 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。生じた窒素酸化物は、無触媒還元法でも処理できます。",
+      "say": "4番は排ガスにできた窒素酸化物の処理で、触媒を使わず反応させる無触媒還元法を指します。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "4"
     },
     {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は古いタイヤを燃料に使うという内容で、セメントを焼く窯の熱源の一部にします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸性ガスである二酸化硫黄は、原料の塩基性成分と反応します。",
+      "say": "酸性の二酸化硫黄は、セメント原料の塩基性成分との反応で取り除きます。",
       "transform_codes": [
         "format"
       ],
@@ -201,8 +211,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "二酸化硫黄はセメント原料中の固体酸と反応して除去される。",
-      "error_span": "二酸化硫黄はセメント原料中の固体酸と反応して除去される。",
+      "judgement_span": "固体酸と反応して除去される",
+      "error_span": "固体酸と反応して除去される",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -233,9 +243,9 @@
       "verdict": "correct",
       "judgement_span": "セメント製造の熱エネルギー源の一部として廃タイヤが使用されている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],

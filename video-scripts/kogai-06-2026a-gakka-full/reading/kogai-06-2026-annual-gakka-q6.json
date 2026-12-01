@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。酸性雨の要因となる酸性の微粒子は沈着速度が大きいため、数十キロメートルから百キロメートルの規模でのモデル化が必要であるという記述です。",
+      "say": "正解は3番。酸性微粒子が速く沈着するという理由で、数十から百キロメートルの範囲を挙げた記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -140,17 +140,47 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "酸性雨の原因となる微粒子は広域に輸送されます。沈着が速いとして数十から百キロメートルの範囲に限る説明は誤りです。",
+      "say": "3番は、酸性雨の原因になる細かい粒が速く沈着するとしました。沈着とは、空気中の粒が地面や物の表面に移ることです。粒が細かいと、空気中にとどまって風で遠くまで運ばれる場合があります。数十から百キロメートル程度の範囲だけを考えると、遠方から流入するものを取りこぼします。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "3"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は空気が通った道筋を追うモデルの計算量が少ないという内容で、空間全体を細かな格子に分けて計算する方法と比べています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は光化学大気汚染のモデルを組み合わせる話で、煙のかたまりの広がりと、地域全体の変化の両方を扱います。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は不安定な大気ほど地形を越えやすいという内容で、空気が上下に動きやすいためです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。建物で乱れた流れへの煙の巻き込みと、煙突頂部で生じる巻き込みは、同時に現れると区別が難しくなります。",
+      "say": "5番は建物の周りの逆向きの流れと煙突の先端で起こる巻き込みの話で、両方が重なると見分けにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +190,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸性物質の輸送を扱うときは、遠方の発生源の影響も考慮します。",
+      "say": "細かい粒が風でどこまで運ばれるかを考えて、計算する地域の広さを決めます。",
       "transform_codes": [
         "format"
       ],
@@ -173,9 +203,9 @@
       "verdict": "correct",
       "judgement_span": "流跡線モデルと格子モデルでは，一般に流跡線モデルのほうが計算量が少なくなる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -183,16 +213,16 @@
       "verdict": "correct",
       "judgement_span": "光化学大気汚染を対象とする場合には，パフモデルと格子モデルを組み合わせる方法が用いられることがある。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "酸性雨の要因となる酸性の微粒子は沈着速度が大きいため，数十km ～百km スケールでのモデル化が必要である。",
-      "error_span": "酸性雨の要因となる酸性の微粒子は沈着速度が大きいため，数十km ～百km スケールでのモデル化が必要である。",
+      "judgement_span": "沈着速度が大きいため",
+      "error_span": "沈着速度が大きいため",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -203,9 +233,9 @@
       "verdict": "correct",
       "judgement_span": "複雑地形上の流れにおいては，大気が不安定であるほど，地形を乗り越えやすくなる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {

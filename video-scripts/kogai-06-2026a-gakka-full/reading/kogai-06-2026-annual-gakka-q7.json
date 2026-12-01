@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。品確法におけるガソリン中のベンゼン含有率の規格値は「0点いち体積パーセント以下」であるという記述です。",
+      "say": "正解は3番。ガソリンのベンゼン含有率を0点1体積パーセント以下とした記述です。",
       "transform_codes": [
         "format",
         "label",
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "揮発油等の品質の確保等に関する法律に基づくガソリンの強制規格では、ベンゼン含有率は1体積パーセント以下です。0点いち体積パーセント以下とする3番が誤りです。",
+      "say": "3番は、ガソリンのベンゼンを0点1体積パーセント以下としました。体積パーセントは、全体に対する体積の割合です。揮発油等の品質の確保等に関する法律に基づく強制規格は、1体積パーセント以下です。ガソリン100リットルに換算すると、ベンゼンの上限は1リットルです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -151,10 +151,50 @@
       "choice_label": "3"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は同じ法律に重油の規格もあるという内容で、定める燃料の範囲はガソリンだけに限られません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はガソリン中の鉛が検出されないという基準で、定められた方法で測ったときに検出されないことを求めます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は硫黄分の少ないガソリンの効果で、排ガスをきれいにする装置が硫黄の影響を受けにくくなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は二酸化炭素の削減を目的とするバイオマス燃料の導入に合わせ、同じ法律の規格を整えたことを指します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガソリンのベンゼン含有率は体積を基準に規制されます。",
+      "say": "ベンゼンは1体積パーセント以下、鉛は検出されないことがガソリンの基準です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,9 +205,9 @@
       "verdict": "correct",
       "judgement_span": "揮発油等の品質の確保等に関する法律（品確法）では，ガソリンだけでなく重油に関する規格も定められている。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -175,16 +215,16 @@
       "verdict": "correct",
       "judgement_span": "品確法におけるガソリンに対する強制規格で，鉛の規格値は「検出されないこと」である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "品確法におけるガソリン中のベンゼン含有率の規格値は「0.1 体積％以下」である。",
-      "error_span": "品確法におけるガソリン中のベンゼン含有率の規格値は「0.1 体積％以下」である。",
+      "judgement_span": "0.1 体積％以下",
+      "error_span": "0.1 体積％以下",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -195,9 +235,9 @@
       "verdict": "correct",
       "judgement_span": "サルファーフリーガソリンは，自動車からのNOx 排出量低減を可能とする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
@@ -205,9 +245,9 @@
       "verdict": "correct",
       "judgement_span": "二酸化炭素削減対策としてバイオマス燃料の導入が検討され，品確法が改正された。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -232,6 +272,24 @@
     {
       "claim": "揮発油のベンゼンの含有率は体積百分率で1パーセント以下",
       "source": "https://laws.e-gov.go.jp/law/352M50000400024"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "ガソリンの強制規格",
+      "rows": [
+        [
+          "ベンゼン",
+          "1体積％以下"
+        ],
+        [
+          "鉛",
+          "検出されないこと"
+        ]
+      ],
+      "caption": "量の上限と検出の条件を区別"
     }
   ]
 }

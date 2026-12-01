@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。石炭火力発電設備の排煙処理システムでは、一般に脱硫装置は脱硝装置より上流に設置されるです。",
+      "say": "正解は3番。石炭火力で脱硫装置を脱硝装置より手前に置くという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "石炭火力の排煙処理では、通常、先に脱硝し、後段で湿式脱硫を行います。3番はこの順序を逆にしています。",
+      "say": "3番は、石炭火力で先に脱硫し、後から脱硝するという内容でした。脱硫は硫黄酸化物を、脱硝は窒素酸化物を減らす処理です。一般に窒素酸化物を減らす反応は、排ガスがまだ熱いうちに行います。その後にガスを液と接触させ、硫黄酸化物を取り除きます。排ガスが通過する順番は、脱硝が先で湿式脱硫が後です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。クラウス法は硫化水素を原料として硫黄を回収する方法です。",
+      "say": "1番は製油所で硫化水素に含まれる硫黄を、クラウス法で回収するという内容です。",
       "transform_codes": [
         "format"
       ],
@@ -161,17 +161,37 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。石灰石を使う湿式脱硫では、二酸化硫黄を吸収して石こうにします。",
+      "say": "2番は石灰石を使う湿式脱硫で、硫黄酸化物を液に取り込み、石こうとして分けます。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "2"
     },
     {
+      "id": "s09.reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はごみの紙類を燃やしても、含まれる硫黄分から硫黄酸化物が発生するという内容です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09.reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はコークス炉のガスに含まれるアンモニアを、硫安、つまり硫酸アンモニウムにして除く方法です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "石炭火力の排煙処理では、脱硝装置を脱硫装置より先に通す配置が一般的です。",
+      "say": "石炭火力の排ガスは、まだ熱いうちに脱硝し、その後で湿式脱硫します。",
       "transform_codes": [
         "format"
       ],
@@ -202,8 +222,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "石炭火力発電設備の排煙処理システムでは，一般に脱硫装置は脱硝装置より上流に設置される。",
-      "error_span": "石炭火力発電設備の排煙処理システムでは，一般に脱硫装置は脱硝装置より上流に設置される。",
+      "judgement_span": "脱硫装置は脱硝装置より上流",
+      "error_span": "脱硫装置は脱硝装置より上流",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -214,9 +234,9 @@
       "verdict": "correct",
       "judgement_span": "都市ごみ中の紙類を焼却するとSOx が発生する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-4"
       ]
     },
     {
@@ -224,9 +244,9 @@
       "verdict": "correct",
       "judgement_span": "鉄鋼プロセスにおいて，アンモニア硫安法により，コークス炉ガスのアンモニアも除去できる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-5"
       ]
     }
   ],
@@ -235,6 +255,24 @@
       "literal": "SOx",
       "meaning": "硫黄酸化物",
       "reading": "硫黄酸化物"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "石炭火力の排煙処理の順番",
+      "rows": [
+        [
+          "脱硝",
+          "窒素酸化物を減らす"
+        ],
+        [
+          "湿式脱硫",
+          "硫黄酸化物を液へ取り込む"
+        ]
+      ],
+      "caption": "排ガスが通過する順に確認"
     }
   ]
 }

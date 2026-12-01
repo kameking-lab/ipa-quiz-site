@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。焼結炉排ガスの集じんでは、従来からバグフィルターが主流であるという記述です。",
+      "say": "正解は5番。焼結炉では昔からバグフィルターが集じんの主な方法だった、という記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -142,17 +142,37 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "焼結炉排ガスの集じんには、従来、電気集じん装置が多く使われてきました。バグフィルターが従来から主流とする5番が誤りです。",
+      "say": "5番は焼結炉の粉じんに、昔から布袋を使うバグフィルターが多かったとしました。焼結炉は細かな鉄鉱石を焼き固め、後の工程で使いやすくする設備です。排ガス中の粒は、従来は電気集じん装置で集めるのが一般的でした。粒に電気を帯びさせ、電気の力で板に引き付ける仕組みです。布でこす方式とは仕組みが違います。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "5"
     },
     {
+      "id": "s09.reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は原料や燃料に含まれる硫黄を減らす対策で、燃やしたときに生じる硫黄酸化物を元から減らします。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09.reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は燃焼を改善して余った熱を再利用する対策で、使う燃料が減ると硫黄酸化物の排出も減ります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。鉄鋼プロセスでは、硫黄酸化物の発生源として焼結炉が特に重要です。",
+      "say": "3番は硫黄酸化物が多く発生する設備として焼結炉を挙げたもので、加熱炉やボイラーとの比較です。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +182,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。焼結炉の排ガスの脱硫には、湿式と乾式の方式があります。",
+      "say": "4番は焼結炉の脱硫の方法で、液を使う湿式に加え、液を使わない乾式の装置も入ってきました。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +192,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼結炉では脱硫と集じんをそれぞれ行います。",
+      "say": "焼結炉では従来、電気の力で排ガス中の粒を集めていました。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,9 +203,9 @@
       "verdict": "correct",
       "judgement_span": "使用する原料及び燃料の低硫黄化が進められてきた。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-1"
       ]
     },
     {
@@ -193,9 +213,9 @@
       "verdict": "correct",
       "judgement_span": "燃焼改善や排熱有効利用は，SOx 排出量削減にも寄与する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "s10"
+        "s09.reason-2"
       ]
     },
     {
@@ -221,8 +241,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "焼結炉排ガスの集じんでは，従来からバグフィルターが主流である。",
-      "error_span": "焼結炉排ガスの集じんでは，従来からバグフィルターが主流である。",
+      "judgement_span": "従来からバグフィルターが主流",
+      "error_span": "従来からバグフィルターが主流",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -234,6 +254,24 @@
       "literal": "SOx",
       "meaning": "硫黄酸化物",
       "reading": "硫黄酸化物"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "排ガス中の粉を集める方法",
+      "rows": [
+        [
+          "電気集じん",
+          "帯電した粉を電極に集める"
+        ],
+        [
+          "バグフィルター",
+          "布の袋で粉をこし取る"
+        ]
+      ],
+      "caption": "焼結炉では電気集じんが従来の主要方式"
     }
   ]
 }
