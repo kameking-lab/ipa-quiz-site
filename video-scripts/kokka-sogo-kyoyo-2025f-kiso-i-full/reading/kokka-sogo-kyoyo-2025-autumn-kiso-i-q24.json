@@ -1,0 +1,434 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-i-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016198.pdf#page=33",
+    "answer_url": "https://www.jinji.go.jp/content/000016198.pdf#page=35"
+  },
+  "original": {
+    "prompt": "図及び表は、ある国のある年の大統領選挙の結果を示したものである。この国の大統領選挙は、勝者総取り方式を採用しており、州ごとに総投票数の過半数を得た候補者がその州の選挙人を全て獲得する。また、この大統領選挙ではX氏とY氏のみが立候補しているものとする。図は州ごとの得票率（総投票数に占める、X氏又はY氏が獲得した投票数の割合）を示したものであり、表は州ごとの総投票数及び選挙人の数を示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [
+      "A州。得票率はエックス氏が49.4パーセント、ワイ氏が50.6パーセントです。総投票数は9122861票、選挙人は29人です。",
+      "B州。得票率はエックス氏が24.3パーセント、ワイ氏が75.7パーセントです。総投票数は230392票、選挙人は3人です。",
+      "C州。得票率はエックス氏が49.9パーセント、ワイ氏が50.1パーセントです。総投票数は4548382票、選挙人は16人です。",
+      "D州。得票率はエックス氏が66.1パーセント、ワイ氏が33.9パーセントです。総投票数は13237598票、選挙人は55人です。",
+      "E州。得票率はエックス氏が49.6パーセント、ワイ氏が50.4パーセントです。総投票数は5897174票、選挙人は20人です。",
+      "F州。得票率はエックス氏が34.0パーセント、ワイ氏が66.0パーセントです。総投票数は345179票、選挙人は3人です。",
+      "全州の合計は33381586票、選挙人126人です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "選挙人1人当たりの投票数についてみると、A州よりD州の方が多かった。"
+      },
+      {
+        "label_official": "2",
+        "text": "B州でのX氏とY氏との得票数の差は、C州でのそれより少なかった。"
+      },
+      {
+        "label_official": "3",
+        "text": "A～Fの6州合計のX氏の得票数は、Y氏のそれより少なかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "A～Fの6州合計のX氏が獲得した選挙人の数は、Y氏のそれより多かった。"
+      },
+      {
+        "label_official": "5",
+        "text": "A～Fの6州合計で選挙人の数を20％以上獲得するために必要な最低得票数は、6州合計の総投票数の10％より少なかった。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "大統領選の選挙人の記述で、妥当ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。大統領選の選挙人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図及び表は、ある国のある年の大統領選挙の結果を示したものである。この国の大統領選挙は、勝者総取り方式を採用しており、州ごとに総投票数の過半数を得た候補者がその州の選挙人を全て獲得する。また、この大統領選挙ではエックス氏とワイ氏のみが立候補しているものとする。図は州ごとの得票率、総投票数に占める、エックス氏又はワイ氏が獲得した投票数の割合、を示したものであり、表は州ごとの総投票数及び選挙人の数を示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "エー州からエフ州までの6州の棒グラフです。各州に候補エックスとワイの得票率があり、表には総投票数と選挙人の数が並びます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー州。得票率はエックス氏が49.4パーセント、ワイ氏が50.6パーセントです。総投票数は9122861票、選挙人は29人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー州。得票率はエックス氏が24.3パーセント、ワイ氏が75.7パーセントです。総投票数は230392票、選挙人は3人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー州。得票率はエックス氏が49.9パーセント、ワイ氏が50.1パーセントです。総投票数は4548382票、選挙人は16人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー州。得票率はエックス氏が66.1パーセント、ワイ氏が33.9パーセントです。総投票数は13237598票、選挙人は55人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "イー州。得票率はエックス氏が49.6パーセント、ワイ氏が50.4パーセントです。総投票数は5897174票、選挙人は20人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エフ州。得票率はエックス氏が34.0パーセント、ワイ氏が66.0パーセントです。総投票数は345179票、選挙人は3人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "全州の合計は33381586票、選挙人126人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c12",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。選挙人1人当たりの投票数についてみると、エー州よりディー州の方が多かった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.c13",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー州でのエックス氏とワイ氏との得票数の差は、シー州でのそれより少なかった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.c14",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーからエフの6州合計のエックス氏の得票数は、ワイ氏のそれより少なかった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.c15",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーからエフの6州合計のエックス氏が獲得した選挙人の数は、ワイ氏のそれより多かった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.c16",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーからエフの6州合計で選挙人の数を20パーセント以上獲得するために必要な最低得票数は、6州合計の総投票数の10パーセントより少なかった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.c17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大統領選の選挙人の記述で、妥当ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c18",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は5番。エーからエフの6州合計で選挙人の数を20パーセント以上獲得するために必要な最低得票数は、6州合計の総投票数の10パーセントより少なかった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.c19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "6州の総投票数は33381586票で、選挙人は126人です。ビー、イー、エフ州の選挙人は3人、20人、3人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c20",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "126人の20パーセントは25.2人です。ビー、イー、エフを取ると選挙人26人です。この3州では、合計6482745票のそれぞれの州で半数を1票上回れば足ります。必要なのは合計約324万票です。全州の総投票数の10パーセントは約334万票なので、必要票の方が少なくなります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.c21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、エーからエフの6州合計で選挙人の数を20パーセント以上獲得するために必要な最低得票数は、6州合計の総投票数の10パーセントより少なかった。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.c22",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "総得票の少ない州でも、その州に割り当てられた選挙人を獲得できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "選挙人1人当たりの投票数についてみると、A州よりD州の方が多かった。",
+      "error_span": "選挙人1人当たりの投票数についてみると、A州よりD州の方が多かった。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c21"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B州でのX氏とY氏との得票数の差は、C州でのそれより少なかった。",
+      "error_span": "B州でのX氏とY氏との得票数の差は、C州でのそれより少なかった。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c21"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A～Fの6州合計のX氏の得票数は、Y氏のそれより少なかった。",
+      "error_span": "A～Fの6州合計のX氏の得票数は、Y氏のそれより少なかった。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c21"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A～Fの6州合計のX氏が獲得した選挙人の数は、Y氏のそれより多かった。",
+      "error_span": "A～Fの6州合計のX氏が獲得した選挙人の数は、Y氏のそれより多かった。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q24.c21"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A～Fの6州合計で選挙人の数を20％以上獲得するために必要な最低得票数は、6州合計の総投票数の10％より少なかった。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q24.c21"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q24-1.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q24-1.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.c19",
+        "q24.c20"
+      ],
+      "kind": "calc",
+      "title": "大統領選の選挙人",
+      "rows": [
+        [
+          "選挙人",
+          "3 + 20 + 3 = 26人"
+        ],
+        [
+          "126人の20%",
+          "25.2人"
+        ],
+        [
+          "3州で過半数",
+          "計約324万票"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全州",
+          "33,381,586票、選挙人126人"
+        ],
+        [
+          "B、E、F州",
+          "選挙人3人、20人、3人"
+        ],
+        [
+          "全州の10%",
+          "約334万票"
+        ]
+      ],
+      "caption": "大統領選の選挙人"
+    }
+  ]
+}

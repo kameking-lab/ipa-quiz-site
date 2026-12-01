@@ -1,0 +1,289 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-i-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016198.pdf#page=27",
+    "answer_url": "https://www.jinji.go.jp/content/000016198.pdf#page=35"
+  },
+  "original": {
+    "prompt": "日付を0～9の数字を用いた8桁の数で表すこととする。例えば、2024年5月13日を「20240513」と表し、これは2、0、4、5、1、3の6種類の数字で構成されている。ここで、2025年1月1日から同年12月31日までの1年間の日付を8桁の数で表すと、3～6種類の数字で構成されるが、このうち、6種類の数字で構成される日付は何日あるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "30日"
+      },
+      {
+        "label_official": "2",
+        "text": "32日"
+      },
+      {
+        "label_official": "3",
+        "text": "34日"
+      },
+      {
+        "label_official": "4",
+        "text": "36日"
+      },
+      {
+        "label_official": "5",
+        "text": "38日"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "日付を構成する数字について、条件に当てはまるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。日付を構成する数字。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日付を0から9の数字を用いた8桁の数で表すこととする。例えば、2024年5月13日を「20240513」と表し、これは2、0、4、5、1、3の6種類の数字で構成されている。ここで、2025年1月1日から同年12月31日までの1年間の日付を8桁の数で表すと、3から6種類の数字で構成されるが、このうち、6種類の数字で構成される日付は何日あるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。30日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。32日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。34日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。36日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。38日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q19.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日付を構成する数字について、条件に当てはまるものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。32日。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2025年の1月1日から12月31日を8桁で表します。年の部分には2、0、5の3種類があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "6種類にするには、月と日から新しい数字を3種類加えます。月に新しい数字がない場合、二桁の日から3種類は足せません。該当する月は3、4、6、7、8、9月です。3、4、6、9月は各5日、7、8月は各6日です。20足す12で32日です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、32日。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.c13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "年の数字を先に取り除いて、月と日で追加できる種類を数えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "30日",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "32日",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q19.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "34日",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.c12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "36日",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "38日",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q19.c12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.c10",
+        "q19.c11"
+      ],
+      "kind": "calc",
+      "title": "日付を構成する数字",
+      "rows": [
+        [
+          "3、4、6、9月",
+          "4 × 5日 = 20日"
+        ],
+        [
+          "7、8月",
+          "2 × 6日 = 12日"
+        ],
+        [
+          "合計",
+          "32日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "年",
+          "2025年"
+        ],
+        [
+          "年に出る数字",
+          "0、2、5"
+        ],
+        [
+          "必要な種類",
+          "合計6種類"
+        ]
+      ],
+      "caption": "日付を構成する数字"
+    }
+  ]
+}

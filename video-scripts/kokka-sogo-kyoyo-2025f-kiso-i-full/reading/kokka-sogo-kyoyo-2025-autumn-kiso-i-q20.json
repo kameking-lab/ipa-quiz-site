@@ -1,0 +1,365 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-i-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016198.pdf#page=28",
+    "answer_url": "https://www.jinji.go.jp/content/000016198.pdf#page=35"
+  },
+  "original": {
+    "prompt": "X氏は出張のため、ある町に3泊することになった。この町にはA～Eの五つのホテルがあり、X氏はB、C、Dに1泊ずつすることにした。A～Eの宿泊料について次のことが分かっているとき、3泊の宿泊料の合計はいくらか。\n\n○ A～Eの1泊の宿泊料はいずれも異なっており、また、宿泊料の安いものから順にA、B、C、D、Eとなっている。\n○ A～Eのうち三つのホテルに1泊ずつするとき、3泊の宿泊料の合計が最も小さい組合せでは23,000円となる。また、3泊の宿泊料の合計が最も大きな組合せでは32,000円となる。\n○ Aの1泊の宿泊料は、1,000円や1,500円などの500円単位である。\n○ B、C、Eに1泊ずつすると、3泊の宿泊料の合計は31,000円となる。\n○ Dの1泊の宿泊料は10,500円である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "27,500円"
+      },
+      {
+        "label_official": "2",
+        "text": "28,000円"
+      },
+      {
+        "label_official": "3",
+        "text": "29,500円"
+      },
+      {
+        "label_official": "4",
+        "text": "30,000円"
+      },
+      {
+        "label_official": "5",
+        "text": "30,500円"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ホテルの宿泊料について、条件に当てはまるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ホテルの宿泊料。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス氏は出張のため、ある町に3泊することになった。この町にはエーからイーの五つのホテルがあり、エックス氏はビー、シー、ディーに1泊ずつすることにした。エーからイーの宿泊料について次のことが分かっているとき、3泊の宿泊料の合計はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる エーからイーの1泊の宿泊料はいずれも異なっており、また、宿泊料の安いものから順にエー、ビー、シー、ディー、イーとなっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる エーからイーのうち三つのホテルに1泊ずつするとき、3泊の宿泊料の合計が最も小さい組合せでは23000円となる。また、3泊の宿泊料の合計が最も大きな組合せでは32000円となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる エーの1泊の宿泊料は、1000円や1500円などの500円単位である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる ビー、シー、イーに1泊ずつすると、3泊の宿泊料の合計は31000円となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "まる ディーの1泊の宿泊料は10500円である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。27500円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。28000円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。29500円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30000円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30500円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q20.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホテルの宿泊料について、条件に当てはまるものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c14",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。30000円。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "安い3軒の合計は23000円、高い3軒は32000円です。ビー、シー、イーの合計は31000円です。ディーは10500円で、エーは500円単位です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "高い3軒のシー、ディー、イーから、ビー、シー、イーの合計を引きます。ディーとビーの差は1000円なので、ビーは9500円です。安い3軒の合計からビーを引くと、エーとシーは13500円です。シーは9500円より高く、10500円より安いので、エーは3000円より高く4000円より安いです。エーは3500円、シーは10000円です。3泊で30000円になります。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、30000円。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.c18",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "金額の大小だけで絞り、最後に500円単位の条件を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "27,500円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "28,000円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "29,500円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.c17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "30,000円",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q20.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30,500円",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.c15",
+        "q20.c16"
+      ],
+      "kind": "calc",
+      "title": "ホテルの宿泊料",
+      "rows": [
+        [
+          "Cの条件",
+          "9,500円 < 13,500円 − A < 10,500円"
+        ],
+        [
+          "AとC",
+          "Aは3,500円、Cは10,000円"
+        ],
+        [
+          "3泊",
+          "9,500 + 10,000 + 10,500 = 30,000円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A、B、Cの合計",
+          "23,000円"
+        ],
+        [
+          "C、D、Eの合計",
+          "32,000円"
+        ],
+        [
+          "B、C、Eの合計",
+          "31,000円"
+        ],
+        [
+          "Dの料金",
+          "10,500円"
+        ]
+      ],
+      "caption": "ホテルの宿泊料"
+    }
+  ]
+}

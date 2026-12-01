@@ -1,0 +1,354 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-i-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016198.pdf#page=29",
+    "answer_url": "https://www.jinji.go.jp/content/000016198.pdf#page=35"
+  },
+  "original": {
+    "prompt": "一定サイズの紙を複数枚重ねて、折り目を付けずに作成される冊子があり、表紙と裏表紙となる紙を除いたそれぞれの紙の両面には、表面、裏面の順に、ページ番号が1から順番に振られている。ただし、裏表紙の直前にある紙については、裏面が白紙である場合、表面にのみページ番号が振られ、裏面にはページ番号が振られない。このような冊子から、紙を1枚切り離し、冊子に残った紙のページ番号の総和を考える。\n\n例えば、図のように、5枚の紙を用いて冊子を作成するとき、裏表紙の直前にある紙の裏面が白紙の場合は1～5、白紙でない場合は1～6のページ番号が振られることとなる。振られているページ番号が1～6の場合、そのページ番号の総和は21であり、ここから3と4が振られた紙を切り離すと、冊子に残った紙のページ番号の総和は14となる。\n\nいま、総ページ数が分かっていない冊子において、ある紙を1枚切り離したところ、冊子に残った紙のページ番号の総和は1,000になった。このとき、切り離した紙の表面と裏面に振られている二つのページ番号の和はいくらか。なお、裏表紙の直前にある紙の裏面が白紙の場合は、二つのページ番号の和は表面のページ番号とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "11"
+      },
+      {
+        "label_official": "2",
+        "text": "35"
+      },
+      {
+        "label_official": "3",
+        "text": "47"
+      },
+      {
+        "label_official": "4",
+        "text": "67"
+      },
+      {
+        "label_official": "5",
+        "text": "83"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "冊子のページ番号について、条件に当てはまるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。冊子のページ番号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一定サイズの紙を複数枚重ねて、折り目を付けずに作成される冊子があり、表紙と裏表紙となる紙を除いたそれぞれの紙の両面には、表面、裏面の順に、ページ番号が1から順番に振られている。ただし、裏表紙の直前にある紙については、裏面が白紙である場合、表面にのみページ番号が振られ、裏面にはページ番号が振られない。このような冊子から、紙を1枚切り離し、冊子に残った紙のページ番号の総和を考える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "例えば、図のように、5枚の紙を用いて冊子を作成するとき、裏表紙の直前にある紙の裏面が白紙の場合は1から5、白紙でない場合は1から6のページ番号が振られることとなる。振られているページ番号が1から6の場合、そのページ番号の総和は21であり、ここから3と4が振られた紙を切り離すと、冊子に残った紙のページ番号の総和は14となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "いま、総ページ数が分かっていない冊子において、ある紙を1枚切り離したところ、冊子に残った紙のページ番号の総和は1000になった。このとき、切り離した紙の表面と裏面に振られている二つのページ番号の和はいくらか。なお、裏表紙の直前にある紙の裏面が白紙の場合は、二つのページ番号の和は表面のページ番号とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c06",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "表紙と裏表紙の間に本文の紙があります。各紙の表と裏の番号は連続する二つの整数です。最後の紙の裏が白紙の場合は、表だけに番号が付きます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。11。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。35。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。47。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.c10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。67。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。83。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冊子のページ番号について、条件に当てはまるものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c13",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。35。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "残ったページ番号をすべて足すと1000です。ページ番号は1から順番に付きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "1から44までの合計は990で、1000に足りません。45までの合計は1035なので、差は35です。17と18が書かれた紙なら、合計は35です。46までなら切り離す番号の合計が81になりますが、同じ紙の連番は奇数から始まります。81になる40と41は別の紙です。47以上では、最大の番号の紙を外しても合計が1000を超えます。従って差は35です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、35。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c17",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "連番の合計を考え、元の合計と残りの合計の差を取ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "35",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "47",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "67",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "83",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q21.c16"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q21-1.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q21-1.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.c14",
+        "q21.c15"
+      ],
+      "kind": "calc",
+      "title": "冊子のページ番号",
+      "rows": [
+        [
+          "紙を外す前",
+          "1 + 2 + … + 45 = 1,035"
+        ],
+        [
+          "外した番号の和",
+          "1,035 − 1,000 = 35"
+        ],
+        [
+          "内訳",
+          "17 + 18 = 35"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "残った合計",
+          "1,000"
+        ],
+        [
+          "連続する番号",
+          "表と裏の2つ"
+        ],
+        [
+          "45までの合計",
+          "1,035"
+        ]
+      ],
+      "caption": "冊子のページ番号"
+    }
+  ]
+}

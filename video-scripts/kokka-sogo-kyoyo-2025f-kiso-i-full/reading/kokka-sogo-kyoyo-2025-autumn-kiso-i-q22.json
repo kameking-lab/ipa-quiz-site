@@ -1,0 +1,394 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2025-autumn-kiso-i-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016198.pdf#page=30",
+    "answer_url": "https://www.jinji.go.jp/content/000016198.pdf#page=35"
+  },
+  "original": {
+    "prompt": "図は、A地域でのP感染症の患者数について、ある年の4月1～20日の直近5日間移動平均を示したものであり、表は、その間の特定の日におけるP感染症の患者数を示したものである。これらから確実にいえることとして最も妥当なのはどれか。\n\nなお、直近5日間移動平均とは、4日前から当日までの5日間の値の平均であり、例えば、1月1日が1人、2日が2人、3日が3人、4日が4人、5日が5人の場合、1月5日の直近5日間移動平均は3.0人である。",
+    "conditions": [
+      "棒グラフの移動平均を、4月1日から順に読みます。0、1、3、5、7、11、15、17、28、34、34、44、56、50、50、52、42、30、24、16人です。",
+      "表に示す当日の患者数は、4月1日が0人、7日が25人、17日が25人、20日が0人です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4月1～20日の20日間の平均の患者数は32.5人である。"
+      },
+      {
+        "label_official": "2",
+        "text": "4月1～20日の中で、最も患者数が多い日は4月14日である。"
+      },
+      {
+        "label_official": "3",
+        "text": "4月7～13日の間、患者数は一貫して増加している。"
+      },
+      {
+        "label_official": "4",
+        "text": "4月15日の患者数は4月3日の患者数の4倍である。"
+      },
+      {
+        "label_official": "5",
+        "text": "4月20日の患者数の対前日減少数は、4月17日のそれの3倍である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "患者数の移動平均の記述で、妥当ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。患者数の移動平均。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、エー地域でのピー感染症の患者数について、ある年の4月1から20日の直近5日間移動平均を示したものであり、表は、その間の特定の日におけるピー感染症の患者数を示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "なお、直近5日間移動平均とは、4日前から当日までの5日間の値の平均であり、例えば、1月1日が1人、2日が2人、3日が3人、4日が4人、5日が5人の場合、1月5日の直近5日間移動平均は3.0人である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "棒グラフは4月1日から20日までの、直近5日間の患者数の平均です。その下の表は、4月の4日分について、平均ではなく当日の患者数を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "棒グラフの移動平均を、4月1日から順に読みます。0、1、3、5、7、11、15、17、28、34、34、44、56、50、50、52、42、30、24、16人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "表に示す当日の患者数は、4月1日が0人、7日が25人、17日が25人、20日が0人です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4月1から20日の20日間の平均の患者数は32.5人である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4月1から20日の中で、最も患者数が多い日は4月14日である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4月7から13日の間、患者数は一貫して増加している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4月15日の患者数は4月3日の患者数の4倍である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4月20日の患者数の対前日減少数は、4月17日のそれの3倍である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者数の移動平均の記述で、妥当ものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c14",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。4月15日の患者数は4月3日の患者数の4倍である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "平均する期間は5日です。2日と3日の移動平均は1人と3人です。14日と15日の値は50人で同じです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "平均の差を5倍すると、5日間の合計の差です。1日までの5日間は合計0です。2日から3日への平均の差2人を5倍すると、3日は10人です。4日から5日も平均は2人増えるので、5日は10人です。9日から10日の差は6人です。外れた5日の10人を足すと、10日は40人です。14日から15日は平均が変わらず、外れる10日と15日が同じ40人です。40は10の4倍です。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、4月15日の患者数は4月3日の患者数の4倍である。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.c18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、4月20日の患者数の対前日減少数は、4月17日のそれの3倍である。直近5日の平均差から各日を復元すると、17日は前日より5人減り、20日も前日より5人減る。減少数は同じです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.c19",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "隣り合う移動平均の差は、新しく入る日と外れる日の人数の差から生じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4月1～20日の20日間の平均の患者数は32.5人である。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4月1～20日の中で、最も患者数が多い日は4月14日である。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.c17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "4月7～13日の間、患者数は一貫して増加している。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.c17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4月15日の患者数は4月3日の患者数の4倍である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4月20日の患者数の対前日減少数は、4月17日のそれの3倍である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q22.c18"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q22-1.webp"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "/questions/kokka-sogo-kyoyo/2025/autumn/kiso-i/q22-1.webp"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.c15",
+        "q22.c16"
+      ],
+      "kind": "calc",
+      "title": "患者数の移動平均",
+      "rows": [
+        [
+          "4月3日",
+          "5 × (3 − 1) = 10人"
+        ],
+        [
+          "4月5日",
+          "5 × (7 − 5) = 10人"
+        ],
+        [
+          "4月10日",
+          "5 × (34 − 28) + 10 = 40人"
+        ],
+        [
+          "4月15日",
+          "40 + 5 × (50 − 50) = 40人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "移動平均の幅",
+          "5日"
+        ],
+        [
+          "4月2・3日の平均",
+          "1人・3人"
+        ],
+        [
+          "4月14・15日の平均",
+          "ともに50人"
+        ]
+      ],
+      "caption": "患者数の移動平均"
+    }
+  ]
+}
