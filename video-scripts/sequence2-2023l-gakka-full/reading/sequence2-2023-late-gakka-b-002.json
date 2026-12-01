@@ -1,0 +1,243 @@
+{
+  "question_id": "sequence2-2023-late-gakka-b-002",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B13-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B13-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "入力A、入力Bの値が異なるときは “1”、同じときは “0” を出力する論理演算の名称として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "論理積"
+      },
+      {
+        "label_official": "ロ",
+        "text": "否定論理積"
+      },
+      {
+        "label_official": "ハ",
+        "text": "排他的論理和"
+      },
+      {
+        "label_official": "ニ",
+        "text": "否定論理和"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "入力A、入力Bの値が異なるときは、1、同じときは、0、を出力する論理演算の名称として、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。論理回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力A、入力Bの値が異なるときは、1、同じときは、0、を出力する論理演算の名称として、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。論理積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロ。否定論理積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハ。排他的論理和。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニ。否定論理和。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力A、入力Bの値が異なるときは、1、同じときは、0、を出力する論理演算の名称として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は選択肢ハ、排他的論理和です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q2.09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "選択肢ハは、排他的論理和という内容でした。排他的論理和。2つの入力が異なるときだけ真になる演算です。XORは入力が異なる場合だけ1を出力します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、論理積という内容でした。両入力が1の場合に1になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "選択肢ロは、否定論理積という内容でした。論理積の出力を反転する演算です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "選択肢ニは、否定論理和という内容でした。両入力が0の場合だけ1を出力します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q2.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "XORは入力が異なる場合だけ1を出力します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "論理積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "否定論理積",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.11"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "排他的論理和",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "否定論理和",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q2.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.11",
+        "q2.09",
+        "q2.12",
+        "q2.13"
+      ],
+      "kind": "compare",
+      "title": "論理回路",
+      "rows": [
+        [
+          "イ",
+          "両入力が1の場合に1になります"
+        ],
+        [
+          "ロ",
+          "論理積の出力を反転する演算です"
+        ],
+        [
+          "ハ",
+          "XORは入力が異なる場合だけ1を出力します"
+        ],
+        [
+          "ニ",
+          "両入力が0の場合だけ1を出力します"
+        ]
+      ],
+      "active": {
+        "q2.10": 0,
+        "q2.11": 1,
+        "q2.09": 2,
+        "q2.12": 3
+      }
+    }
+  ]
+}
