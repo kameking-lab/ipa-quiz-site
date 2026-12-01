@@ -1,0 +1,989 @@
+{
+  "question_id": "denken2-2024-primary-machine-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_q03.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，昇圧チョッパに関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "昇圧チョッパは，【(1)】に示す図のようにスイッチ S，ダイオード，インダクタ L，キャパシタ C からなる回路が，直流電圧 V_i [V] の電圧源と負荷抵抗 R の間に接続されることで構成されている。ここで，スイッチ S を T [s] の周期でオン―オフを繰り返し，そのうちオンしている期間を T_on [s] とすると，スイッチ S のデューティ比 D は，【(2)】として表すことができる。スイッチ及びダイオードを含む全ての回路素子が理想的なものであり，キャパシタ C の静電容量が十分大きくキャパシタ電圧のリプルは無視できるものとする。インダクタ L に電流が連続的に流れている場合，デューティ比 D を用いると直流電圧 V_i [V] と，定常状態で負荷抵抗に印加される電圧 V_o [V] の関係を表す式は【(3)】となる。ここで，インダクタ，キャパシタ，抵抗に流れる電流をそれぞれ i_L [A]，i_C [A]，i_R [A] とし，それらの平均値をそれぞれ I_L [A]，I_C [A]，I_R [A] とすると，I_R = 【(4)】，I_C = 【(5)】となる。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "V_o = V_i/(1 − D)"
+      },
+      {
+        "label_official": "ロ",
+        "text": "0"
+      },
+      {
+        "label_official": "ハ",
+        "text": "[D/(1 − D)]I_L"
+      },
+      {
+        "label_official": "ニ",
+        "text": "T_on/T"
+      },
+      {
+        "label_official": "ホ",
+        "text": "(1 − D)I_L"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "V_o = DV_i"
+      },
+      {
+        "label_official": "ト",
+        "text": "I_L/(1 − D)"
+      },
+      {
+        "label_official": "チ",
+        "text": "DI_L"
+      },
+      {
+        "label_official": "リ",
+        "text": "(T − T_on)/T"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "V_o = [D/(1 − D)]V_i"
+      },
+      {
+        "label_official": "ル",
+        "text": "T/T_on"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "T/(T − T_on)"
+      },
+      {
+        "label_official": "ワ",
+        "text": "入力からL、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。Lとダイオードの接続点をSで帰線につなぐ。"
+      },
+      {
+        "label_official": "カ",
+        "text": "入力からS、Lの順に正極性の出力へつなぐ。ダイオードはアノードを帰線、カソードをSとLの接続点につなぐ。"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "入力からSを通った接続点をLで帰線につなぐ。ダイオードはアノードを負極性の出力側、カソードをその接続点につなぐ。"
+      }
+    ],
+    "answer_official_label": {
+      "1": "ワ",
+      "2": "ニ",
+      "3": "イ",
+      "4": "ホ",
+      "5": "ロ"
+    }
+  },
+  "ask": {
+    "text": "昇圧チョッパの平均電圧と平均電流について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。昇圧チョッパの平均電圧と平均電流。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、昇圧チョッパに関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "昇圧チョッパは。かっこ、1、かっこ閉じ。に示す図のようにスイッチエス、ダイオード、インダクタエル、キャパシタシーからなる回路が、直流電圧ブイの添字アイボルトの電圧源と負荷抵抗アールの間に接続されることで構成されている。ここで、スイッチエスをティー秒の周期でオン、オフを繰り返し、そのうちオンしている期間をティーの添字オーエヌ秒とすると、スイッチエスのデューティ比ディーは。かっこ、2、かっこ閉じ。として表すことができる。スイッチ及びダイオードを含む全ての回路素子が理想的なものであり、キャパシタシーの静電容量が十分大きくキャパシタ電圧のリプルは無視できるものとする。インダクタエルに電流が連続的に流れている場合、デューティ比ディーを用いると直流電圧ブイの添字アイボルトと、定常状態で負荷抵抗に印加される電圧ブイの添字オーボルトの関係を表す式は。かっこ、3、かっこ閉じ。となる。ここで、インダクタ、キャパシタ、抵抗に流れる電流をそれぞれアイの添字エルアンペア、アイの添字シーアンペア、アイの添字アールアンペアとし、それらの平均値をそれぞれアイの添字エルアンペア、アイの添字シーアンペア、アイの添字アールアンペアとすると、アイの添字アール、イコール。かっこ、4、かっこ閉じ。アイの添字シー、イコール。かっこ、5、かっこ閉じ。となる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_overview-5",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "解答群の回路図では、いずれもシーとアールを並列につなぐ。ブイの添字アイとブイの添字オーの矢印は電圧の向き、アイの添字エル、アイの添字シー、アイの添字アールの矢印は電流の向きを示す。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ブイの添字オー、イコール、分子が、ブイの添字アイ、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。0。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。かっこ、分子が、ディー、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数、かっこ閉じ、アイの添字エル。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。分子が、ティーの添字オーエヌ、分母が、ティー、の分数。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-10",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。かっこ、1、ひく、ディー、かっこ閉じ、アイの添字エル。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。ブイの添字オー、イコール、ディーブイの添字アイ。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。分子が、アイの添字エル、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。ディーアイの添字エル。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。分子が、かっこ、ティー、ひく、ティーの添字オーエヌ、かっこ閉じ、分母が、ティー、の分数。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。ブイの添字オー、イコール、かっこ、分子が、ディー、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数、かっこ閉じ、ブイの添字アイ。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。分子が、ティー、分母が、ティーの添字オーエヌ、の分数。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。分子が、ティー、分母が、かっこ、ティー、ひく、ティーの添字オーエヌ、かっこ閉じ、の分数。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。入力からエル、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。エルとダイオードの接続点をエスで帰線につなぐ。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。入力からエス、エルの順に正極性の出力へつなぐ。ダイオードはアノードを帰線、カソードをエスとエルの接続点につなぐ。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。入力からエスを通った接続点をエルで帰線につなぐ。ダイオードはアノードを負極性の出力側、カソードをその接続点につなぐ。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-21",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "昇圧チョッパの平均電圧と平均電流について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-22",
+      "role": "reveal",
+      "source_ref": "choices[ワ]",
+      "say": "空欄1の正解はワです。入力からエル、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。エルとダイオードの接続点をエスで帰線につなぐです。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-23",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "空欄2の正解はニです。分子が、ティーの添字オーエヌ、分母が、ティー、の分数です。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-24",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "空欄3の正解はイです。ブイの添字オー、イコール、分子が、ブイの添字アイ、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数です。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-25",
+      "role": "reveal",
+      "source_ref": "choices[ホ]",
+      "say": "空欄4の正解はホです。かっこ、1、ひく、ディー、かっこ閉じ、アイの添字エルです。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-26",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "空欄5の正解はロです。0です。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-27",
+      "role": "reason",
+      "source_ref": "choices[ワ]",
+      "say": "空欄1のワは、「入力からエル、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。エルとダイオードの接続点をエスで帰線につなぐ」という内容でした。昇圧回路は、オンでインダクタに蓄えたエネルギーを、オフで入力電源とともに負荷へ送る。図、かっこ、かっこ閉じ、ワかっこ閉じはオン中に入力とエルとエスで電流経路を作り、オフ時はエルの電流がダイオードを通って負荷側に流れる。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-28",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "空欄2のニは、「分子が、ティーの添字オーエヌ、分母が、ティー、の分数」という内容でした。デューティ比は1周期のうちオンである時間の割合。オンがティーの添字オーエヌ、周期がティーなのでディー、イコール、分子が、ティーの添字オーエヌ、分母が、ティー、の分数。残りのオフ時間の割合は1、ひく、ディー。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-29",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "空欄3のイは、「ブイの添字オー、イコール、分子が、ブイの添字アイ、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数」という内容でした。定常周期ではエルの電流が周期の始めと終わりで一致するので、インダクタ電圧の周期平均は0。オン時はブイの添字エル、イコール、ブイの添字アイ、オフ時はブイの添字エル、イコール、ブイの添字アイ、ひく、ブイの添字オー。ディーブイの添字アイ、たす、かっこ、1、ひく、ディー、かっこ閉じ、かっこ、ブイの添字アイ、ひく、ブイの添字オー、かっこ閉じ、イコール、0を解くとブイの添字オー、イコール、分子が、ブイの添字アイ、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-30",
+      "role": "reason",
+      "source_ref": "choices[ホ]",
+      "say": "空欄4のホは、「かっこ、1、ひく、ディー、かっこ閉じ、アイの添字エル」という内容でした。負荷側に流れ込むダイオード電流は、オフ期間中にだけインダクタ電流と一致する。理想回路で電流は各区間で直線的に増減し、オフ区間の平均もアイの添字エル。1周期平均へ換算すると、かっこ、1、ひく、ディー、かっこ閉じ、アイの添字エル。キャパシタ電流の周期平均は0なのでこの値が負荷の平均電流になる。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-31",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "空欄5のロは、「0」という内容でした。定常周期の終わりにはキャパシタの電荷が元に戻るので、平均電流は0。積分記号の添字0ᵀアイの添字シーディーティー、イコール、シー、かっこ、ブイの添字シー、かっこ、ティー、かっこ閉じ、ひく、ブイの添字シー、かっこ、0、かっこ閉じ、かっこ閉じ、イコール、0。瞬間の充放電電流があっても、平均値は0である。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-32",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "定常周期の終わりにはキャパシタの電荷が元に戻るので、平均電流は0。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "V_o = V_i/(1 − D)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-29"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-31"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "[D/(1 − D)]I_L",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "T_on/T",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-28"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "(1 − D)I_L",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-30"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "V_o = DV_i",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "I_L/(1 − D)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "DI_L",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "(T − T_on)/T",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "V_o = [D/(1 − D)]V_i",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "T/T_on",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "T/(T − T_on)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "correct",
+      "judgement_span": "入力からL、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。Lとダイオードの接続点をSで帰線につなぐ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "入力からS、Lの順に正極性の出力へつなぐ。ダイオードはアノードを帰線、カソードをSとLの接続点につなぐ。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "入力からSを通った接続点をLで帰線につなぐ。ダイオードはアノードを負極性の出力側、カソードをその接続点につなぐ。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-27"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-27",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "2",
+        "8"
+      ],
+      "kind": "term_list",
+      "title": "昇圧チョッパの平均電圧と平均電流",
+      "rows": [
+        [
+          "答え",
+          "入力からL、ダイオードの順に正極性の出力へつなぐ。ダイオードのカソードは出力側。Lとダイオードの接続点をSで帰線につなぐ。"
+        ],
+        [
+          "根拠",
+          "昇圧回路は、オンでインダクタに蓄えたエネルギーを、オフで入力電源とともに負荷へ送る"
+        ],
+        [
+          "答え",
+          "T_on/T"
+        ],
+        [
+          "根拠",
+          "デューティ比は１周期のうちオンである時間の割合"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-29",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "0"
+      ],
+      "kind": "term_list",
+      "title": "昇圧チョッパの平均電圧と平均電流",
+      "rows": [
+        [
+          "答え",
+          "V_o = V_i/(1 − D)"
+        ],
+        [
+          "根拠",
+          "定常周期では L の電流が周期の始めと終わりで一致するので、インダクタ電圧の周期平均は0"
+        ],
+        [
+          "答え",
+          "(1 − D)I_L"
+        ],
+        [
+          "根拠",
+          "負荷側に流れ込むダイオード電流は、オフ期間中にだけインダクタ電流と一致する"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-31"
+      ],
+      "kind": "term_list",
+      "title": "空欄5の考え方",
+      "rows": [
+        [
+          "答え",
+          "0"
+        ],
+        [
+          "根拠",
+          "定常周期の終わりにはキャパシタの電荷が元に戻るので、平均電流は0"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "[V]",
+      "meaning": "単位または数式の読み",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "[s]",
+      "meaning": "単位または数式の読み",
+      "reading": "秒"
+    },
+    {
+      "literal": "[A]",
+      "meaning": "単位または数式の読み",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、1、かっこ閉じ"
+    },
+    {
+      "literal": "S,",
+      "meaning": "数式、略語または変数",
+      "reading": "エス、"
+    },
+    {
+      "literal": "L,",
+      "meaning": "数式、略語または変数",
+      "reading": "エル、"
+    },
+    {
+      "literal": "C",
+      "meaning": "数式、略語または変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "V_i",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字アイ"
+    },
+    {
+      "literal": "R",
+      "meaning": "数式、略語または変数",
+      "reading": "アール"
+    },
+    {
+      "literal": "S",
+      "meaning": "数式、略語または変数",
+      "reading": "エス"
+    },
+    {
+      "literal": "T",
+      "meaning": "数式、略語または変数",
+      "reading": "ティー"
+    },
+    {
+      "literal": "T_on",
+      "meaning": "数式、略語または変数",
+      "reading": "ティーの添字オーエヌ"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式、略語または変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、2、かっこ閉じ"
+    },
+    {
+      "literal": "L",
+      "meaning": "数式、略語または変数",
+      "reading": "エル"
+    },
+    {
+      "literal": "V_o",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オー"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、3、かっこ閉じ"
+    },
+    {
+      "literal": "i_L",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エル"
+    },
+    {
+      "literal": ",i_C",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字シー"
+    },
+    {
+      "literal": ",i_R",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字アール"
+    },
+    {
+      "literal": "I_L",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エル"
+    },
+    {
+      "literal": ",I_C",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字シー"
+    },
+    {
+      "literal": ",I_R",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字アール"
+    },
+    {
+      "literal": ",I_R =",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字アール、イコール、"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、4、かっこ閉じ"
+    },
+    {
+      "literal": ",I_C =",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字シー、イコール、"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、5、かっこ閉じ"
+    },
+    {
+      "literal": "i_C",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字シー"
+    },
+    {
+      "literal": "i_R",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字アール"
+    },
+    {
+      "literal": "V_o = V_i/(1 − D)",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オー、イコール、分子が、ブイの添字アイ、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "[D/(1 − D)]I_L",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、分子が、ディー、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数、かっこ閉じ、アイの添字エル"
+    },
+    {
+      "literal": "T_on/T",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ティーの添字オーエヌ、分母が、ティー、の分数"
+    },
+    {
+      "literal": "(1 − D)I_L",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、1、ひく、ディー、かっこ閉じ、アイの添字エル"
+    },
+    {
+      "literal": "V_o = DV_i",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オー、イコール、ディーブイの添字アイ"
+    },
+    {
+      "literal": "I_L/(1 − D)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、アイの添字エル、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "DI_L",
+      "meaning": "数式、略語または変数",
+      "reading": "ディーアイの添字エル"
+    },
+    {
+      "literal": "(T − T_on)/T",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、かっこ、ティー、ひく、ティーの添字オーエヌ、かっこ閉じ、分母が、ティー、の分数"
+    },
+    {
+      "literal": "V_o = [D/(1 − D)]V_i",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字オー、イコール、、かっこ、分子が、ディー、分母が、かっこ、1、ひく、ディー、かっこ閉じ、の分数、かっこ閉じ、ブイの添字アイ"
+    },
+    {
+      "literal": "T/T_on",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ティー、分母が、ティーの添字オーエヌ、の分数"
+    },
+    {
+      "literal": "T/(T − T_on)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ティー、分母が、かっこ、ティー、ひく、ティーの添字オーエヌ、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": "D = T_on/T",
+      "meaning": "数式、略語または変数",
+      "reading": "ディー、イコール、分子が、ティーの添字オーエヌ、分母が、ティー、の分数"
+    },
+    {
+      "literal": "1 − D",
+      "meaning": "数式、略語または変数",
+      "reading": "1、ひく、ディー"
+    },
+    {
+      "literal": "v_L = V_i",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字エル、イコール、ブイの添字アイ"
+    },
+    {
+      "literal": "v_L = V_i − V_o",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字エル、イコール、ブイの添字アイ、ひく、ブイの添字オー"
+    },
+    {
+      "literal": "DV_i + (1 − D)(V_i − V_o) = 0",
+      "meaning": "数式、略語または変数",
+      "reading": "ディーブイの添字アイ、たす、、かっこ、1、ひく、ディー、かっこ閉じ、、かっこ、ブイの添字アイ、ひく、ブイの添字オー、かっこ閉じ、、イコール、0"
+    },
+    {
+      "literal": "∫₀",
+      "meaning": "数式、略語または変数",
+      "reading": "積分記号の添字0"
+    },
+    {
+      "literal": "i_C dt = C[v_C(T) − v_C(0)] = 0",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字シーディーティー、イコール、シー、かっこ、ブイの添字シー、かっこ、ティー、かっこ閉じ、、ひく、ブイの添字シー、かっこ、0、かっこ閉じ、、かっこ閉じ、、イコール、0"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/machine-q04-1.jpg"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/machine-q04-2.jpg"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}
