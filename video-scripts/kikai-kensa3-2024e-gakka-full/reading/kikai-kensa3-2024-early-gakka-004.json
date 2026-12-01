@@ -1,0 +1,178 @@
+{
+  "question_id": "kikai-kensa3-2024-early-gakka-004",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D16-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D16-%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%EF%BC%88%E6%A9%9F%E6%A2%B0%E6%A4%9C%E6%9F%BB%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "attribution": "出典：中央職業能力開発協会 令和6年度前期 3級機械検査（機械検査作業）学科試験 問4。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、最小読取値が0.05mmのノギスのバーニヤ目盛は、29mmを20等分することと規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述が正しければまる、誤りならばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ノギス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、最小読取値が0.05ミリメートルのノギスのバーニヤ目盛は、29ミリメートルを20等分することと規定されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述が正しければまる、誤りならばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では「日本産業規格、ジス、によれば、最小読取値が0.05ミリメートルのノギスのバーニヤ目盛は、29ミリメートルを20等分することと規定されている」としていました。ノギスは、物の外側や内側の長さを挟んで測る道具です。条件の値は、本尺1ミリメートル、最小読取値0.05ミリメートル、比較する目盛20等分です。副尺は、本尺の細かい端数を読むための目盛です。19ミリメートルを20で割ると、1目盛は0.95ミリメートルです。本尺の1ミリメートルとの差は0.05ミリメートルになります。規格の目盛構成を29ミリメートルを20等分とする記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "規格の目盛構成を29ミリメートルを20等分とする記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格(JIS)によれば、最小読取値が0.05mmのノギスのバーニヤ目盛は、29mmを20等分することと規定されている",
+      "error_span": "日本産業規格(JIS)によれば、最小読取値が0.05mmのノギスのバーニヤ目盛は、29mmを20等分することと規定されている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格(JIS)によれば、最小読取値が0.05mmのノギスのバーニヤ目盛は、29mmを20等分することと規定されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい選択肢",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤りの選択肢",
+      "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "ノギス",
+      "rows": [
+        [
+          "目盛の一例",
+          "19 mm ÷ 20 ＝ 0.95 mm"
+        ],
+        [
+          "目盛の差",
+          "1 − 0.95 ＝ 0.05 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "本尺1 mm",
+        "最小読取値0.05 mm",
+        "比較する目盛20等分"
+      ]
+    }
+  ]
+}
