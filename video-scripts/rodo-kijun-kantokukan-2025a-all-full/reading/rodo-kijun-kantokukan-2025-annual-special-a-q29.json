@@ -1,0 +1,319 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2025-annual-special-a-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016387.pdf#page=29",
+    "answer_url": "https://www.jinji.go.jp/content/000016387.pdf#page=48"
+  },
+  "original": {
+    "prompt": "二つの財 i＝1, 2 の消費量を xᵢ として、効用関数が、\nu(x₁, x₂)＝x₁^a x₂^(1−a)\nの消費者を考える。なお、a は 0＜a＜1 を満たす定数である。第 i 財の価格を pᵢ（＞0）、所得を I（＞0）とした場合、各財の最適な消費量として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "x₁＝aI／p₁、x₂＝I／p₂"
+      },
+      {
+        "label_official": "2",
+        "text": "x₁＝aI／p₁、x₂＝(1−a)I／p₂"
+      },
+      {
+        "label_official": "3",
+        "text": "x₁＝I／p₁、x₂＝(1−a)I／p₂"
+      },
+      {
+        "label_official": "4",
+        "text": "x₁＝I／(ap₁)、x₂＝I／{(1−a)p₂}"
+      },
+      {
+        "label_official": "5",
+        "text": "x₁＝I／{(1−a)p₁}、x₂＝I／(ap₂)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "各財の最適な消費量として最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。効用を最大にする消費量。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つの財を1と2とし、消費量をxの1、xの2とする。効用は、xの1のa乗と、xの2の、1ひくa乗の積である。aは0より大きく1より小さい定数である。第i財の価格pのiは0より大きく、所得Iも0より大きい。各財の最適な消費量として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。xの1はaとIの積をpの1で割り、xの2はIをpの2で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。xの1はaとIの積をpの1で割り、xの2は1ひくaとIの積をpの2で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。xの1はIをpの1で割り、xの2は1ひくaとIの積をpの2で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。xの1はIをaとpの1の積で割り、xの2はIを1ひくaとpの2の積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。xの1はIを1ひくaとpの1の積で割り、xの2はIをaとpの2の積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各財の最適な消費量として最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。xの1はaとIの積をpの1で割り、xの2は1ひくaとIの積をpの2で割るです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「xの1はaとIの積をpの1で割り、xの2は1ひくaとIの積をpの2で割る」という内容でした。内点では限界代替率a x2割る括弧の始まり、1引くa、x1、括弧の終わりが価格比p1割るp2に等しい。予算式と連立すると、所得のaを第1財、1引くaを第2財に支出します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「xの1はaとIの積をpの1で割り、xの2はIをpの2で割る」という内容でした。この組合せの支出はaIプラスIで、所得Iを超えてしまう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「xの1はIをpの1で割り、xの2は1ひくaとIの積をpの2で割る」という内容でした。第1財に所得を全て使った上で第2財にも支出しており、予算制約を満たさない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「xの1はIをaとpの1の積で割り、xの2はIを1ひくaとpの2の積で割る」という内容でした。aと1引くaはいずれも1未満なので、この組合せでは各財への支出がそれぞれ所得Iを超える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「xの1はIを1ひくaとpの1の積で割り、xの2はIをaとpの2の積で割る」という内容でした。支出はI割る、1引くa、プラスI割るaとなるため、予算内で実現できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、内点では限界代替率a x2割る括弧の始まり、1引くa、x1、括弧の終わりが価格比p1割るp2に等しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "x₁＝aI／p₁、x₂＝I／p₂",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "x₁＝aI／p₁、x₂＝(1−a)I／p₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "x₁＝I／p₁、x₂＝(1−a)I／p₂",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "x₁＝I／(ap₁)、x₂＝I／{(1−a)p₂}",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "x₁＝I／{(1−a)p₁}、x₂＝I／(ap₂)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "^(1−a)",
+      "meaning": "括弧内全体を指数とする累乗",
+      "reading": "を、括弧の中の1−a乗"
+    },
+    {
+      "literal": "^a",
+      "meaning": "変数を指数とする累乗",
+      "reading": "のa乗"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "は次の値より小さい。"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "{(1引くa)p2}",
+      "meaning": "括弧で括った範囲",
+      "reading": "括弧の始まり、(1引くa)p2、括弧の終わり"
+    },
+    {
+      "literal": "{(1引くa)p1}",
+      "meaning": "括弧で括った範囲",
+      "reading": "括弧の始まり、(1引くa)p1、括弧の終わり"
+    },
+    {
+      "literal": "{(1引くa)x1}",
+      "meaning": "括弧で括った範囲",
+      "reading": "括弧の始まり、(1引くa)x1、括弧の終わり"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    }
+  ]
+}
