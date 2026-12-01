@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空気圧縮機、電動機以外の原動機を用いるものであって、その原動機の定格出力が7点5キロワット以上のものに限る。という記述です。",
+      "say": "正解は1番。非電動式の空気圧縮機は、定格出力15キロワット以上が基準です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "対象となる非電動機式の空気圧縮機は原動機の定格出力15キロワット以上であり、7点5キロワット以上ではありません。",
+      "say": "1番は、電動機以外を使う空気圧縮機の基準を7点5キロワット以上としています。定格出力は、機械が決められた条件で出せる力の大きさです。この作業で基準となるのは15キロワット以上です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、杭打機などは、もんけんや圧入式、特定の併用作業などの例外を除いて対象となります。",
+      "say": "2番は杭を打ったり抜いたりする機械での作業です。圧入式の機械や、指定の併用作業などは除かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、低騒音型として指定されたものを除き、定格出力80キロワット以上のバックホウによる作業は対象となります。",
+      "say": "3番のバックホウは、土を掘る機械です。80キロワット以上が基準で、国が指定する低騒音型は除かれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、作業を開始したその日のうちに終わるものは、政令上の特定建設作業から除かれる。",
+      "say": "4番は始めた当日に終わる作業は特定建設作業に含めないという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "杭打機などは、もんけんや圧入式、特定の併用作業などの例外を除いて対象となります。",
+      "say": "特定建設作業の出力基準は、空気圧縮機とバックホウで異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "空気圧縮機（電動機以外の原動機を用いるものであって、その原動機の定格出力が 7.5 kW 以上のものに限る。)を使用する作業（さく岩機の動力として使用する作業を除く。)",
-      "error_span": "空気圧縮機（電動機以外の原動機を用いるものであって、その原動機の定格出力が 7.5 kW 以上のものに限る。)を使用する作業（さく岩機の動力として使用する作業を除く。)",
+      "judgement_span": "7.5 kW 以上",
+      "error_span": "7.5 kW 以上",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "特定建設作業を開始した日に終わるものを除く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -237,6 +237,34 @@
       "literal": "kW",
       "meaning": "単位",
       "reading": "キロワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "騒音規制法の特定建設作業",
+      "rows": [
+        [
+          "非電動式の空気圧縮機",
+          "15 kW以上。対象外の用途あり"
+        ],
+        [
+          "バックホウ",
+          "80 kW以上。指定の低騒音型を除く"
+        ],
+        [
+          "開始当日に終了",
+          "対象外"
+        ]
+      ],
+      "caption": "特定建設作業の出力基準は、空気圧縮機とバックホウで異なります。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "騒音規制法施行令第2条及び別表第2。",
+      "source": "https://laws.e-gov.go.jp/law/343CO0000000324"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。汚泥界面の位置が高くなりすぎると固形分が分離液とともに流出しやすくなり、固形物回収率は上昇する。という記述です。",
+      "say": "正解は4番。汚泥の層が高くなって固形物が流出すると、回収率は下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "界面が高くなって固形物が分離液へ流出すると、濃縮汚泥として回収できる割合は低下する。",
+      "say": "4番は、汚泥と水の境目が上がり、固形物が流れて出ると、固形物の回収率が上がるとしています。分離した水に固形物が混ざって出ていけば、濃縮汚泥として手元に残る割合は下がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、投入時の固形物濃度が高すぎると粒子同士が沈降を妨げるため、低い濃度の方が濃縮に有利な場合があります。",
+      "say": "1番は、入ってくる汚泥が濃過ぎると沈みにくい場合があるという説明です。粒同士が沈むのを妨げるためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、タイマーや汚泥濃度の信号を使えば、濃縮汚泥を適切な周期で自動引抜きできる。",
+      "say": "2番は、時間や濃度を目安に、濃縮した汚泥を間隔を置いて自動で抜くという方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、空の槽へ直接投入する代わりに水を張ることで、汚泥の飛散や空気の巻込みを抑える。",
+      "say": "3番は運転を始める前に水を張る対策です。汚泥が飛び散ったり、空気が混じったりするのを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "投入時の固形物濃度が高すぎると粒子同士が沈降を妨げるため、低い濃度の方が濃縮に有利な場合があります。",
+      "say": "汚泥の境目が高くなったら、分離液と一緒に出る固形物に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "濃縮汚泥の引抜きでは、タイマ ー や汚泥濃度計を利用し自動で間欠的に行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -200,10 +200,32 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "汚泥界面の位置が高くなりすぎると固形分が分離液とともに流出しやすくなり、固形物回収率は上昇する。",
-      "error_span": "汚泥界面の位置が高くなりすぎると固形分が分離液とともに流出しやすくなり、固形物回収率は上昇する。",
+      "judgement_span": "固形物回収率は上昇する",
+      "error_span": "固形物回収率は上昇する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "重力濃縮タンクの界面と回収率",
+      "rows": [
+        [
+          "界面が高くなり過ぎる",
+          "分離液に固形物が混ざる"
+        ],
+        [
+          "濃縮汚泥として回収",
+          "割合が低下"
+        ],
+        [
+          "引抜きの制御",
+          "タイマーや濃度計を使用"
+        ]
+      ],
+      "caption": "汚泥の境目が高くなったら、分離液と一緒に出る固形物に注意します。"
     }
   ]
 }

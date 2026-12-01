@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。鉄粉法は、排水に酸性条件下で鉄粉を加えてかくはんした後、アルカリ性にして凝集沈殿させる方法である。という記述です。",
+      "say": "正解は1番。鉄粉法は、鉄粉を反応させる段階と、生成物を沈める段階を組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "酸性下で鉄粉を反応させた後、ピーエイチを上げて生成物を凝集、沈殿させるのが鉄粉法です。",
+      "say": "1番は、はじめに酸性の排水に鉄粉を加え、後でアルカリ性にして沈殿させるという内容です。酸性側では鉄粉を排水と反応させます。アルカリ性側では生成物を寄せ集め、沈めて水と分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、鉄粉法では複数の金属の同時除去を図ることができるため、一括処理に適さないという記述は不適切です。",
+      "say": "2番は鉄粉法が重金属の一括処理に向かないとしています。この方法では複数の重金属をまとめて除ける場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、水銀や安定な錯イオンは、一般的なフェライト化で処理しやすい対象とはいえない。",
+      "say": "3番は、フェライト法で水銀や錯イオンを処理しやすいとしています。錯イオンとは、金属に別の成分が結び付いている形です。この選択肢の対象は一般的なフェライト法では処理しにくいものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、フェライトの磁性を利用すると、磁気分離機で生成した汚泥と水を分離できる。",
+      "say": "4番はフェライトに磁性がないとしています。フェライトは磁気で引き寄せられるので、その性質を分離に使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄粉法では複数の金属の同時除去を図ることができるため、一括処理に適さないという記述は不適切です。",
+      "say": "鉄粉法では、排水との反応と、できた固形物を沈める段階を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "鉄粉法は、重金属類の一括処理には適さない。",
-      "error_span": "鉄粉法は、重金属類の一括処理には適さない。",
+      "judgement_span": "重金属類の一括処理には適さない",
+      "error_span": "重金属類の一括処理には適さない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -194,15 +194,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "フェライト法は、水銀及び重金属錯イオンの処理に適している。",
-      "error_span": "フェライト法は、水銀及び重金属錯イオンの処理に適している。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "フェライトは磁性を持たないため、磁気分離機で汚泥と処理水を分離できない。",
-      "error_span": "フェライトは磁性を持たないため、磁気分離機で汚泥と処理水を分離できない。",
+      "judgement_span": "フェライトは磁性を持たない",
+      "error_span": "フェライトは磁性を持たない",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -217,6 +217,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "重金属を含む排水の処理",
+      "rows": [
+        [
+          "鉄粉法・反応",
+          "酸性条件で鉄粉を加える"
+        ],
+        [
+          "鉄粉法・分離",
+          "アルカリ性にし凝集沈殿"
+        ],
+        [
+          "フェライト法・分離",
+          "生成物の磁性を利用できる"
+        ]
+      ],
+      "caption": "鉄粉法では、排水との反応と、できた固形物を沈める段階を分けます。"
     }
   ]
 }

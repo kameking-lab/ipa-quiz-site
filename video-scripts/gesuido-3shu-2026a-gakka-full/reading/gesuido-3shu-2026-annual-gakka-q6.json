@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。特定施設の設置の工事の開始の日の7日前までに届け出なければならない。という記述です。",
+      "say": "正解は3番。特定施設の設置を届け出る期限を7日前とした記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "騒音規制法は設置工事の開始の30日前までの届出を求める。7日前では遅い。",
+      "say": "3番の7日前という数字を見ましょう。特定施設は、大きな騒音を出すおそれのある種類の設備です。指定地域で新設する場合、工事を始める日の30日前までに届け出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、届出者を特定するため、氏名又は名称と住所、法人の場合は代表者の氏名を記載する。",
+      "say": "1番は、設置する人の情報です。氏名または名称と住所に加え、法人なら代表者の氏名も届け出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、周辺への騒音の影響を判断できるよう、防止方法を届け出る。",
+      "say": "2番は、騒音対策を知らせる内容です。設備を囲うなど、音を抑える方法を記載します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、規制の対象となる施設の種類と、種類ごとの数を届け出る。",
+      "say": "4番は、施設の種類ごとの設置数です。何をいくつ設置するかが届出に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "届出者を特定するため、氏名又は名称と住所、法人の場合は代表者の氏名を記載する。",
+      "say": "届出期限は、設置工事を始める日から数えて30日前です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,14 +186,14 @@
       "verdict": "incorrect",
       "judgement_span": "騒音の防止の方法を届け出なければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "特定施設の設置の工事の開始の日の7日前までに届け出なければならない。",
-      "error_span": "特定施設の設置の工事の開始の日の7日前までに届け出なければならない。",
+      "judgement_span": "7日前",
+      "error_span": "7日前",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -202,8 +202,36 @@
       "verdict": "incorrect",
       "judgement_span": "特定施設の種類ごとの数を届け出なければならない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "騒音規制法の設置届",
+      "rows": [
+        [
+          "期限",
+          "工事開始の30日前まで"
+        ],
+        [
+          "届出者",
+          "名称・住所・法人代表者など"
+        ],
+        [
+          "施設と対策",
+          "種類別の台数・騒音防止の方法"
+        ]
+      ],
+      "caption": "届出期限は、設置工事を始める日から数えて30日前です。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "騒音規制法第6条。",
+      "source": "https://laws.e-gov.go.jp/law/343AC0000000098"
     }
   ]
 }

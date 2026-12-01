@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空気中の硫化水素濃度が1ピーピーエム程度では、臭気が弱いため臭覚が鋭敏な人でも感知できない。という記述です。",
+      "say": "正解は4番。1ピーピーエム程度でも、硫化水素の臭いを感じる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1ピーピーエム程度でも臭気を感じることがあります。嗅覚は順応や麻痺を起こすため、安全確認には濃度測定を用いる。",
+      "say": "4番は、1ピーピーエム程度では臭いに敏感な人にも分からないという内容です。この程度でも臭いを感じる場合がありますが、嗅覚は慣れや麻痺を起こします。安全を確かめるには、濃度を測ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、海水や硫酸イオンの多い地下水が入ると、還元される硫酸塩が増えて硫化水素の発生が増える場合があります。",
+      "say": "1番は海水などが入り込む場所の話です。下水道の環境によって硫化水素が増えることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、酸素がない条件では硫酸塩還元細菌が硫酸イオンを還元し、硫化水素が生じ得る。",
+      "say": "2番は、酸素が乏しい下水や汚泥で、微生物の働きにより硫化水素が生じるという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、閉鎖空間などでは高濃度となり、短時間の吸入でも生命に危険が及ぶ。",
+      "say": "3番は、場所によっては生命に危険が及ぶ濃度になるという話です。密閉されやすい場所では特に注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "嗅覚は順応や麻痺を起こすため、安全確認には濃度測定を用いる。",
+      "say": "臭いの強さや有無だけで安全を判断せず、濃度の測定結果で確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫化水素は、下水や汚泥の溶存酸素がない条件下で SO₄²⁻が硫酸塩還元細菌によって還元されることにより発生する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,14 +198,14 @@
       "verdict": "incorrect",
       "judgement_span": "下水道施設内には、直ちに死に至るような高濃度の硫化水素を発生する箇所がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "空気中の硫化水素濃度が 1 ppm 程度では、臭気が弱いため臭覚が鋭敏な人でも感知できない。",
-      "error_span": "空気中の硫化水素濃度が 1 ppm 程度では、臭気が弱いため臭覚が鋭敏な人でも感知できない。",
+      "judgement_span": "臭覚が鋭敏な人でも感知できない",
+      "error_span": "臭覚が鋭敏な人でも感知できない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -230,6 +230,28 @@
       "literal": "ppm",
       "meaning": "文字の読み",
       "reading": "ピーピーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "硫化水素と臭いによる判断",
+      "rows": [
+        [
+          "約1 ppm",
+          "臭いを感じる場合がある"
+        ],
+        [
+          "嗅覚",
+          "慣れや麻痺で臭いが分からなくなる"
+        ],
+        [
+          "安全確認",
+          "作業前に測定"
+        ]
+      ],
+      "caption": "臭いの強さや有無だけで安全を判断せず、濃度の測定結果で確認します。"
     }
   ]
 }

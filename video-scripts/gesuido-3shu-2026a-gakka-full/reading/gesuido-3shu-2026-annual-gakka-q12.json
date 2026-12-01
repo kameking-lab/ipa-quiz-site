@@ -167,7 +167,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4点2時間です。",
+      "say": "正解は3番。最終沈殿池の沈殿時間は4点2時間です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "有効水深3点5メートルを水面積負荷20立方メートル毎平方メートル毎日で割ると0点175日となり、24倍して4点2時間となります。",
+      "say": "3番の4点2時間を計算します。流入は1日3000立方メートル、池は2つです。深さは3点5メートル。水面1平方メートルには、1日20立方メートルが流れます。流入量3000を20で割ると、池2つの水面の合計は150平方メートルです。これを深さ3点5倍にすると、池2つで525立方メートルになります。水量525を、1日あたりの流入3000で割ると0点175日です。1日24時間をかけると4点2時間です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "沈殿時間の単位は、日から時間に換算します。",
+      "say": "2つの池を合わせた容積を、2つに流れる1日分の水量で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.0時間",
-      "error_span": "1.0時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -210,7 +210,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2.1時間",
-      "error_span": "2.1時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8.4時間",
-      "error_span": "8.4時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -256,6 +256,35 @@
       "literal": "m³/(m²・日)",
       "meaning": "立方メートル毎平方メートル毎日",
       "reading": "立方メートル毎平方メートル毎日"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "最終沈殿池の沈殿時間",
+      "rows": [
+        [
+          "全水面積",
+          "3,000 ÷ 20 ＝ 150 m²"
+        ],
+        [
+          "全有効容積",
+          "150 × 3.5 ＝ 525 m³"
+        ],
+        [
+          "沈殿時間",
+          "525 ÷ 3,000 × 24 ＝ 4.2 h"
+        ]
+      ],
+      "caption": "2つの池を合わせた容積を、2つに流れる1日分の水量で割ります。",
+      "progressive": true,
+      "pinned_numbers": [
+        "流入 3,000 m³/日",
+        "池 2池",
+        "有効水深 3.5 m",
+        "水面積負荷 20 m³/(m²・日)"
+      ]
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。管路の浸入水量を測定する方法として、地下水位が管底より下部にある場合の地下水浸入水量測定には、揚水試験が有効である。という記述です。",
+      "say": "正解は2番。地下水面が管底より低いときの浸入量測定に、揚水試験を当てた説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "地下水位が管底より低いという条件で、揚水試験を地下水浸入量の測定法とするのは適切でない。",
+      "say": "2番は、地下水面が管の底より下でも、地下水をくみ上げる試験で管への浸入を調べるという記述です。地下水が管に入り込むかは、地下水面と管の高さの関係によります。この条件を、地下水浸入量を測る条件とするのは適切ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、浸入水が管の流下容量を使い、処理場に余分な負荷がかかって水質や費用に影響する。",
+      "say": "1番は、余分な水が入り、管の余裕が減るという話です。処理場にも余分な水が届くので、処理の負担が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、管の隙間に水とともに土砂が吸い出されると、地中に空洞が生じ、陥没の原因になる。",
+      "say": "3番は、管の隙間から水と一緒に土砂が入り、地面の下に空洞ができるという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、公共側の管路やマンホールだけでなく、宅地側の誤接合など排水設備も浸入源となり得る。",
+      "say": "4番は、浸入の原因が公共の下水管側にも、宅地内の排水設備側にもあり得るという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浸入水が管の流下容量を使い、処理場に余分な負荷がかかって水質や費用に影響する。",
+      "say": "浸入水を調べるときは、管と地下水面の高さや、入り込む場所を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "管路の浸入水量を測定する方法として、地下水位が管底より下部にある場合の地下水浸入水量測定には、揚水試験が有効である。",
-      "error_span": "管路の浸入水量を測定する方法として、地下水位が管底より下部にある場合の地下水浸入水量測定には、揚水試験が有効である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸入水は、管路周辺の土砂を管内に引き込み、周辺地盤の空洞化（陥没リスク）につながる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸入水の原因は、管路施設にある場合と、排水設備にある場合がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -217,6 +217,28 @@
       "literal": ")",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "管路への浸入水の影響",
+      "rows": [
+        [
+          "管内に余分な水",
+          "流せる余裕が減り処理場の負担が増える"
+        ],
+        [
+          "土砂も入る",
+          "周囲が空洞化し陥没のおそれ"
+        ],
+        [
+          "調査する場所",
+          "公共の管路と宅地の排水設備"
+        ]
+      ],
+      "caption": "浸入水を調べるときは、管と地下水面の高さや、入り込む場所を確かめます。"
     }
   ]
 }

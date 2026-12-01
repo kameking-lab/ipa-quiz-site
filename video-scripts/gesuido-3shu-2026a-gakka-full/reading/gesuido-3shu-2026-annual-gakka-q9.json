@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。排出、再生、処理、生活環境の保全。という記述です。",
+      "say": "正解は1番。排出、再生、処理、生活環境の保全の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "法の目的は排出抑制、再生を含む適正な処理、生活環境の保全と公衆衛生の向上です。",
+      "say": "1番は、ごみとして出す量を抑え、再び資源にすることも含めて適正に処理する、という内容です。暮らしの環境を守り、人々の健康を支えるのが法律の目的です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、条文は、排出、を抑制し、再生、を含む処理で生活環境を保全するとしている。",
+      "say": "2番は発生と焼却を当てています。法律の文は排出と再生を挙げ、最後は生活環境の保全です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーとビーは排出と再生であり、シーも管理ではなく処理です。",
+      "say": "3番の生活環境の保全は合います。ただし、初めの3つは排出、再生、処理です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、排出と再生は合うが、シーは処理、ディーは生活環境の保全です。",
+      "say": "4番の排出と再生は合います。後半は、適正な処理と生活環境の保全でつながります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "条文は、排出、を抑制し、再生、を含む処理で生活環境を保全するとしている。",
+      "say": "排出を抑え、再生を含めて適切に処理し、生活環境を守るという順で読みます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -220,7 +220,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "発生 / 焼却 / 処理 / 循環型社会",
-      "error_span": "発生 / 焼却 / 処理 / 循環型社会",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -228,16 +228,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "発生 / 焼却 / 管理 / 生活環境の保全",
-      "error_span": "発生 / 焼却 / 管理 / 生活環境の保全",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "排出 / 再生 / 管理 / 循環型社会",
-      "error_span": "排出 / 再生 / 管理 / 循環型社会",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -301,6 +301,34 @@
       "literal": "」",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "廃棄物処理法の目的",
+      "rows": [
+        [
+          "抑える対象",
+          "廃棄物の排出"
+        ],
+        [
+          "処理に含むこと",
+          "分別・収集・再生・処分など"
+        ],
+        [
+          "目的",
+          "生活環境の保全と公衆衛生の向上"
+        ]
+      ],
+      "caption": "排出を抑え、再生を含めて適切に処理し、生活環境を守るという順で読みます。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "廃棄物の処理及び清掃に関する法律第1条。",
+      "source": "https://laws.e-gov.go.jp/law/345AC0000000137"
     }
   ]
 }

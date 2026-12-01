@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。硫化水素の大気への放散防止のため、水路での段落ち、堰落ちを可能な限り多くする。という記述です。",
+      "say": "正解は3番。硫化水素が空気に出るのを防ぐには、水路の不要な落差を減らします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "流水の落下やかくはんは溶存ガスを気相に移しやすくする。放散を抑えるには不要な落差を減らす。",
+      "say": "3番は、水が落ちる段差を増やして硫化水素の放散を防ぐという記述です。水が落ちると勢いよくかき混ぜられます。水に溶けたガスが空気へ出やすくなるので、落差を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、空気を注入して管内での嫌気状態を抑えると、硫化水素が生じにくくなる。",
+      "say": "1番は、汚水を押して運ぶ管に空気を入れ、硫化水素が発生しやすい酸素不足を抑える方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、二酸化炭素がコンクリートのアルカリ分と反応すると中性化が進み、覆がいのある気相部では進行が早まる場合があります。",
+      "say": "2番は、二酸化炭素の反応でコンクリートのアルカリ性が弱まる中性化です。覆いのあるタンクの水面上では、速く進む場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、地中の迷走電流が金属管を経由すると、電流が出る箇所で電解腐食を生じることがあります。",
+      "say": "4番の迷走電流は本来の回路から外れた電流です。地中の金属管を電流が通ると、一部が腐食する場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空気を注入して管内での嫌気状態を抑えると、硫化水素が生じにくくなる。",
+      "say": "硫化水素の発生を抑える対策と、水から空気への移動を抑える対策を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫化水素の発生を抑制するため、汚水圧送管に空気を注入する方法がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,8 +192,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "硫化水素の大気への放散防止のため、水路での段落ち、堰落ちを可能な限り多くする。",
-      "error_span": "硫化水素の大気への放散防止のため、水路での段落ち、堰落ちを可能な限り多くする。",
+      "judgement_span": "段落ち、堰落ちを可能な限り多くする",
+      "error_span": "段落ち、堰落ちを可能な限り多くする",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -204,6 +204,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "施設の劣化と硫化水素対策",
+      "rows": [
+        [
+          "発生を抑える方法の例",
+          "圧送管の酸素不足を抑える"
+        ],
+        [
+          "放散を抑える対策",
+          "水路の不要な落差を減らす"
+        ],
+        [
+          "地中の金属管",
+          "迷走電流による腐食にも注意"
+        ]
+      ],
+      "caption": "硫化水素の発生を抑える対策と、水から空気への移動を抑える対策を分けます。"
     }
   ]
 }

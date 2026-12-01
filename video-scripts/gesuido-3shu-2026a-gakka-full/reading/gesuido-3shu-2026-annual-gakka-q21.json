@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。96点5パーセントです。",
+      "say": "正解は4番。2種類を混ぜた汚泥の含水率は96点5パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "濃縮汚泥量を重みとして98かける100と96かける300の合計を400で割った値を求めると、含水率は96点5パーセントです。",
+      "say": "4番の96点5パーセントを求めます。重力側は1日100立方メートル、含水率98パーセントです。機械側は300立方メートル、含水率96パーセントです。比重はどちらも1なので、水の重さは1日98トンと288トンです。水を合わせると386トンです。汚泥全体の400トンで割り、百分率にすると96点5パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流量比は1対3です。",
+      "say": "量が多い機械側の条件が、混ぜた後の含水率に強く効きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "97.5%",
-      "error_span": "97.5%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "97.0%",
-      "error_span": "97.0%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "96.7%",
-      "error_span": "96.7%",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -239,6 +239,34 @@
       "literal": "1対3",
       "meaning": "比",
       "reading": "1対3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "混合汚泥の含水率",
+      "rows": [
+        [
+          "重力側の水",
+          "100 × 0.98 ＝ 98 t/日"
+        ],
+        [
+          "機械側の水",
+          "300 × 0.96 ＝ 288 t/日"
+        ],
+        [
+          "混合結果",
+          "(98＋288) ÷ (100＋300) × 100 ＝ 96.5%"
+        ]
+      ],
+      "caption": "量が多い機械側の条件が、混ぜた後の含水率に強く効きます。",
+      "progressive": true,
+      "pinned_numbers": [
+        "重力側 100 m³/日・98.0%",
+        "機械側 300 m³/日・96.0%",
+        "両方の比重 1.0"
+      ]
     }
   ]
 }

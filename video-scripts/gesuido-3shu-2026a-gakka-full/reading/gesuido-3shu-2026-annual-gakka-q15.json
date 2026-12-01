@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。強熱減量とは、蒸発残留物を600度で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。という記述です。",
+      "say": "正解は3番。強く熱した後に減った分と、灰として残った分が入れ替わっています。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "強熱減量は灰化で失われた分で、一般に有機分の指標となります。無機分の目安は強熱残留物です。",
+      "say": "3番は、強熱減量を熱して残った無機物としています。強熱減量は、強い熱で試料の重さが減った分です。燃えたり気体になったりする有機分の目安です。残る灰は無機分の目安です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、水温が下がると微生物の増殖と有機物分解が遅くなるため、処理速度が低下し得る。",
+      "say": "1番は水温が下がると、生き物の増殖や有機物の分解がゆっくりになるという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、堆積有機物の腐敗で有機酸が生じると、流入水のピーエイチが低下することがあります。",
+      "say": "2番のピーエイチは水の酸性やアルカリ性を示します。汚泥が腐って酸ができると、値が下がることがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、同じ種類の試料では、懸濁物質などが増えるほど見通しが悪くなり、エスエスやビーオーディーと相関する場合があります。",
+      "say": "4番の透視度は、どのくらい見通せるかです。同じ種類の試料なら、浮いた粒や有機物による汚れとの関係が見られる場合があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水温が下がると微生物の増殖と有機物分解が遅くなるため、処理速度が低下し得る。",
+      "say": "強熱減量の「減量」は、熱する前から減った重さを指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "水温は、水中の生物等の消長に関与し、低水温期には、生物の増殖速度及び有機物の分解速度が低下する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -198,8 +198,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "強熱減量とは、蒸発残留物を 600℃ で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。",
-      "error_span": "強熱減量とは、蒸発残留物を 600℃ で強熱して灰化したときに残った物質をいい、一般に強熱減量は無機物を、強熱残留物は有機物を表す。",
+      "judgement_span": "残った物質",
+      "error_span": "残った物質",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -232,6 +232,24 @@
       "literal": "SS",
       "meaning": "略語・単位",
       "reading": "エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "熱して減った分と残った分",
+      "rows": [
+        [
+          "強熱減量",
+          "減った重さ。有機分の目安"
+        ],
+        [
+          "強熱残留物",
+          "残った重さ。無機分の目安"
+        ]
+      ],
+      "caption": "強熱減量の「減量」は、熱する前から減った重さを指します。"
     }
   ]
 }

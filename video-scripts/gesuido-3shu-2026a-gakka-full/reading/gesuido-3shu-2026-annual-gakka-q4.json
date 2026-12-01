@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。活性汚泥を使用する処理方法によるときは、活性汚泥の解体又は膨化を促進させるため、エアレーションを調節すること。という記述です。",
+      "say": "正解は2番。活性汚泥の解体や膨化を進めるという部分が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "解体や膨化は活性汚泥の沈降を悪化させる。エアレーションの調整はその発生を防ぐために行う。",
+      "say": "2番は、空気の吹き込みを調整して、汚泥の解体や膨化を促すという内容です。活性汚泥は汚れを分解する微生物のかたまりです。崩れたりふくらんだりすると沈みにくいので、こうした異常を防ぐように空気を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、定期洗浄でろ床の閉塞を防ぎ、洗浄時はろ材を流出させないよう水量や水圧を調整する。",
+      "say": "1番の急速ろ過は、砂などの層で細かい粒をこし取ります。層を洗うときには、材料が流出しないよう水量や水圧を調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、周辺環境を保つため、臭気と衛生害虫の発生を抑え、施設内を清潔に保つ。",
+      "say": "3番の臭いとハエなどの発生を抑えるには、施設内を清潔に保つことも欠かせません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ため部に堆積した砂や汚泥を早く除去し、処理機能の低下を防ぐ。",
+      "say": "4番の沈砂池や沈殿池には、水から分けた砂や汚泥がたまります。たまる場所がいっぱいなら、速やかに取り除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定期洗浄でろ床の閉塞を防ぎ、洗浄時はろ材を流出させないよう水量や水圧を調整する。",
+      "say": "処理した水と汚泥を分けるには、微生物のかたまりが沈む状態を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "活性汚泥を使用する処理方法によるときは、活性汚泥の解体又は膨化を促進させるため、エアレーションを調節すること。",
-      "error_span": "活性汚泥を使用する処理方法によるときは、活性汚泥の解体又は膨化を促進させるため、エアレーションを調節すること。",
+      "judgement_span": "促進させる",
+      "error_span": "促進させる",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "臭気の発散及び蚊、はえ等の発生の防止に努めるとともに、構内の清潔を保持すること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -202,8 +202,36 @@
       "verdict": "incorrect",
       "judgement_span": "沈砂池又は沈殿池のどろために砂、汚泥等が満ちたときは、速やかにこれを除去すること。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "終末処理場の維持管理",
+      "rows": [
+        [
+          "急速ろ過",
+          "ろ床を洗浄。ろ材の流出を防止"
+        ],
+        [
+          "活性汚泥",
+          "解体や膨化を防ぐ"
+        ],
+        [
+          "沈砂池・沈殿池",
+          "たまった砂や汚泥を除去"
+        ]
+      ],
+      "caption": "処理した水と汚泥を分けるには、微生物のかたまりが沈む状態を保ちます。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "終末処理場の維持管理基準は下水道法施行令。",
+      "source": "https://laws.e-gov.go.jp/law/334CO0000000147"
     }
   ]
 }

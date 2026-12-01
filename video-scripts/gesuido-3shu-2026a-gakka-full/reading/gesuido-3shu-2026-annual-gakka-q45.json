@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。一段消化では、汚泥消化タンク内で固液分離を行わないので、高濃度の脱離液が発生する。という記述です。",
+      "say": "正解は3番。1段消化では、消化タンク内で分離液を取り出す工程がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一段消化では消化槽内で固液分離して脱離液を取り出さない。高濃度の脱離液が発生するとの説明は両立しない。",
+      "say": "3番は、1段消化は固形物と水を分けないのに、濃い脱離液が出るとしています。脱離液は、汚泥を沈めるなどして固形物から分けた水です。この工程がなければ、タンクからその水を別に抜き出しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、運転開始前に水を張り、槽や汚泥配管の漏れの有無を確認する。",
+      "say": "1番は、運転開始前に水を張って漏れがないかを見る点検です。タンク本体と汚泥を運ぶ管を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、消化が安定する段階では、悪臭が減り、汚泥はさらさらした黒色でタール臭を帯びる。",
+      "say": "2番は、アルカリ性の発酵が進んだ汚泥の特徴です。強い悪臭が減り、黒色でさらさらした状態になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、嫌気条件を整え、消化ガスと空気の混合を避けるため、運転開始前に窒素で空気を置換する。",
+      "say": "4番は始める前に窒素ガスで空気を追い出す操作です。酸素を除き、安全に嫌気条件を作るためです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高濃度の脱離液が発生するとの説明は両立しない。",
+      "say": "脱離液が生じるかは、消化中に水を別に取り出す工程の有無で考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "運転開始にあたっては、汚泥消化タンクの頂部付近まで水を満たし、タンク本体及び汚泥の配管系統に漏水がないかを確認する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -192,8 +192,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "一段消化では、汚泥消化タンク内で固液分離を行わないので、高濃度の脱離液が発生する。",
-      "error_span": "一段消化では、汚泥消化タンク内で固液分離を行わないので、高濃度の脱離液が発生する。",
+      "judgement_span": "高濃度の脱離液が発生する",
+      "error_span": "高濃度の脱離液が発生する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -204,6 +204,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "嫌気性消化と脱離液",
+      "rows": [
+        [
+          "1段消化タンク",
+          "タンク内で固液分離をしない"
+        ],
+        [
+          "脱離液",
+          "固形物と分けて取り出した液"
+        ],
+        [
+          "運転開始前",
+          "漏れの確認・酸素の除去"
+        ]
+      ],
+      "caption": "脱離液が生じるかは、消化中に水を別に取り出す工程の有無で考えます。"
     }
   ]
 }

@@ -119,7 +119,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。流入エスエス量あたりの発生汚泥量は、標準活性汚泥法と比較して小さい。という記述です。",
+      "say": "正解は2番。同じ量の浮遊物が入る場合、オーディー法では発生する汚泥が少なくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -131,7 +131,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "低負荷で長時間ばっ気すると微生物の自己酸化が進み、流入エスエス当たりの発生汚泥量が小さくなる。",
+      "say": "2番は、流入水に浮いている粒の量あたりで比べると、標準法より汚泥が少ないという説明です。オーディー法では微生物にかかる汚れの負荷を抑え、空気を送りながら長く処理します。微生物が自分の持つ成分を使う時間が長く、残る汚泥は少なくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、流入変動に比較的強いのは、低いビーオーディー、エスエス負荷と長い滞留時間で運転するためです。",
+      "say": "1番は、汚泥の量あたりの有機物負荷を高いとしています。実際は低く、汚水が長くとどまるので流入の変化を受けにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、オーディー法の反応タンクは、混合液が循環できる無終端の水路です。",
+      "say": "3番の長方形や正方形という説明は、この方式の特徴から外れます。水がぐるぐる流れる、途切れない水路を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、オーディー法の水理学的滞留時間は標準活性汚泥法より長く、6から8時間を標準としない。",
+      "say": "4番の6時間から8時間は標準活性汚泥法に近い値です。オーディー法はより長い時間を取ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流入変動に比較的強いのは、低いビーオーディー、エスエス負荷と長い滞留時間で運転するためです。",
+      "say": "オーディー法は、循環水路で負荷を抑え、長い時間をかけて処理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -187,8 +187,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "高 BOD − SS 負荷で運転されるため、流入下水量、水質の時間変動及び水温低下があっても、安定した有機物除去が可能である。",
-      "error_span": "高 BOD − SS 負荷で運転されるため、流入下水量、水質の時間変動及び水温低下があっても、安定した有機物除去が可能である。",
+      "judgement_span": "高 BOD − SS 負荷",
+      "error_span": "高 BOD − SS 負荷",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -204,15 +204,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "反応タンクの形状は、長方形又は正方形とし、幅は水深の 1 〜 2 倍程度である。",
-      "error_span": "反応タンクの形状は、長方形又は正方形とし、幅は水深の 1 〜 2 倍程度である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "水理学的滞留時間（HRT）は6〜8時間を標準とする。",
-      "error_span": "水理学的滞留時間（HRT）は6〜8時間を標準とする。",
+      "judgement_span": "6〜8時間を標準",
+      "error_span": "6〜8時間を標準",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -262,6 +262,28 @@
       "literal": "BOD–SS",
       "meaning": "略語・単位",
       "reading": "ビーオーディー・エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "オーディー法の特徴",
+      "rows": [
+        [
+          "反応タンク",
+          "途切れない循環水路"
+        ],
+        [
+          "負荷と時間",
+          "低負荷・長い滞留時間"
+        ],
+        [
+          "発生汚泥",
+          "流入SSあたり標準法より少ない"
+        ]
+      ],
+      "caption": "オーディー法は、循環水路で負荷を抑え、長い時間をかけて処理します。"
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0点03から0点3000分の05から4000。という記述です。",
+      "say": "正解は4番。汚泥量あたりの負荷は0点03から0点05で、汚泥濃度は1リットルあたり3000から4000ミリグラムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビーオーディー、エスエス負荷0点03から0点05とエムエルエスエス濃度3000から4000ミリグラム毎リットルを標準として、低負荷で運転する。",
+      "say": "4番は低い負荷と高めの汚泥濃度を組み合わせたものです。負荷は、汚泥の固形分1キログラムに1日あたりどれだけの有機物由来の汚れがかかるかです。オーディー法は、汚泥の微生物に少しずつ汚れを分解させるので、負荷を抑えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -164,10 +164,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev22-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は負荷が0点3から0点5で高く、汚泥濃度もオーディー法の標準より低い組み合わせです。"
+    },
+    {
+      "id": "rev22-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番の汚泥濃度3000から4000は合います。負荷が1桁大きいのが違います。"
+    },
+    {
+      "id": "rev22-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番の負荷は合います。汚泥濃度1500から2000は、この方式の標準より低い値です。"
+    },
+    {
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空欄内にあてはまる語句の問題では、問いが求める条件を確かめましょう。",
+      "say": "オーディー法は、汚泥あたりの負荷を小さくし、汚泥濃度を高めに保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,25 +209,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.3〜0.5 / 1,500〜2,000",
-      "error_span": "0.3〜0.5 / 1,500〜2,000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "rev22-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.3〜0.5 / 3,000〜4,000",
-      "error_span": "0.3〜0.5 / 3,000〜4,000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.03〜0.05 / 1,500〜2,000",
-      "error_span": "0.03〜0.05 / 1,500〜2,000",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-11"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-3"
     },
     {
       "choice_label": "4",
@@ -328,6 +358,28 @@
       "literal": "BOD–SS",
       "meaning": "略語・単位",
       "reading": "ビーオーディー・エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "オーディー法の標準条件",
+      "rows": [
+        [
+          "BOD−SS負荷",
+          "0.03〜0.05 kgBOD/(kgSS・日)"
+        ],
+        [
+          "MLSS濃度",
+          "3,000〜4,000 mg/L"
+        ],
+        [
+          "水路",
+          "循環水路に空気を送る"
+        ]
+      ],
+      "caption": "オーディー法は、汚泥あたりの負荷を小さくし、汚泥濃度を高めに保ちます。"
     }
   ]
 }

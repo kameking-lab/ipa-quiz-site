@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エヌ2オーの地球温暖化係数は、シーオーツーの地球温暖化係数より小さい。という記述です。",
+      "say": "正解は3番。一酸化二窒素の温暖化係数は、二酸化炭素より大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -130,7 +130,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エヌツーオーの質量当たりの温暖化への影響はシーオーツーより大きいため、地球温暖化係数も大きい。",
+      "say": "3番は、一酸化二窒素の地球温暖化係数を二酸化炭素より小さいとしています。この係数は、同じ重さの気体が温暖化に与える影響を比べた値です。一酸化二窒素は、同じ重さなら二酸化炭素より影響が大きい気体です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電源構成などが異なるため、電気の使用による排出量は契約する電気事業者などの排出係数を用いて算定する。",
+      "say": "1番は電力の排出係数が供給する会社によって違うという説明です。どんな発電方法で電気を作るかなどが影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エネルギー使用に伴うシーオーツーのほか、水処理などの生物反応や汚泥焼却からシーエイチフォーやエヌツーオーも生じる。",
+      "say": "2番は、エネルギー使用のほか、水処理や汚泥の焼却からも温室効果ガスが出るという話です。メタンや一酸化二窒素も管理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、各ガスの排出量を地球温暖化係数で重み付けして合算すると、共通単位のシーオーツー換算値になる。",
+      "say": "4番の二酸化炭素換算では、それぞれの気体の排出量に係数をかけ、その合計で全体を表します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源構成などが異なるため、電気の使用による排出量は契約する電気事業者などの排出係数を用いて算定する。",
+      "say": "気体ごとの排出量を、同じ二酸化炭素換算の単位にそろえてから足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "N2Oの地球温暖化係数は、CO2の地球温暖化係数より小さい。",
-      "error_span": "N2Oの地球温暖化係数は、CO2の地球温暖化係数より小さい。",
+      "judgement_span": "CO2の地球温暖化係数より小さい",
+      "error_span": "CO2の地球温暖化係数より小さい",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "温室効果ガス総排出量は、下水道における対象物質であるCO2、CH4 、N2 O のそれぞれの排出量に地球温暖化係数を乗じて、その合計値をCO2換算値として求める。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -264,6 +264,28 @@
       "literal": "₄",
       "meaning": "フォー",
       "reading": "フォー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "温室効果ガスの排出量の比較",
+      "rows": [
+        [
+          "CO₂",
+          "基準となる温暖化係数"
+        ],
+        [
+          "N₂O",
+          "同じ質量ではCO₂より影響が大きい"
+        ],
+        [
+          "総排出量",
+          "各ガスの排出量 × 係数を合計"
+        ]
+      ],
+      "caption": "気体ごとの排出量を、同じ二酸化炭素換算の単位にそろえてから足します。"
     }
   ]
 }

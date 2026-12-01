@@ -143,7 +143,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。返送汚泥量、流入水量です。",
+      "say": "正解は4番。分子に返送汚泥量を足し、分母を流入水量にします。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "循環水量と返送汚泥量の合計を流入水量で割る。分子は脱窒側へ戻る水量を表す。",
+      "say": "4番は、返送汚泥量と循環水量を足し、それを流入水量で割る式です。戻る経路は、処理途中の水の循環と、沈殿池からの汚泥の返送です。この2つが、新しく入る水の何倍かを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、分母は流入水量だが、分子に加える汚泥は排出する余剰汚泥ではなく返送汚泥です。",
+      "say": "1番は余剰汚泥量を加えています。余剰汚泥は増えた分を系の外に出すため、戻る量に数えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、分子に返送汚泥量を含む点は合うが、分母は余剰汚泥量ではなく流入水量です。",
+      "say": "2番は分母に余剰汚泥量を置いています。戻る水量を比べる相手は、新しく入る下水の量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、流入水量を分母として循環、返送量の比をとるため、流入水量と返送汚泥量の配置が逆です。",
+      "say": "3番は分子に流入水量、分母に返送汚泥量を置いています。新しく入る水量を分母にそろえましょう。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分母は流入水量だが、分子に加える汚泥は排出する余剰汚泥ではなく返送汚泥です。",
+      "say": "循環水量比は、戻る2つの流れの合計を、新しく入る流れと比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "余剰汚泥量 / 流入水量",
-      "error_span": "余剰汚泥量 / 流入水量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "返送汚泥量 / 余剰汚泥量",
-      "error_span": "返送汚泥量 / 余剰汚泥量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "流入水量 / 返送汚泥量",
-      "error_span": "流入水量 / 返送汚泥量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -272,6 +272,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "循環水量比の分子と分母",
+      "rows": [
+        [
+          "戻る流れ1",
+          "硝化液の循環水量"
+        ],
+        [
+          "戻る流れ2",
+          "返送汚泥量"
+        ],
+        [
+          "循環水量比",
+          "(循環水量＋返送汚泥量) ÷ 流入水量"
+        ]
+      ],
+      "caption": "循環水量比は、戻る2つの流れの合計を、新しく入る流れと比べます。"
     }
   ]
 }

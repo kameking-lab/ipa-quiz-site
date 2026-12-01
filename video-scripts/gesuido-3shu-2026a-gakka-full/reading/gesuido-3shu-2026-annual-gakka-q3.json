@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。オゾン層、海洋の汚染、福祉、文化的。という記述です。",
+      "say": "正解は2番。空欄はオゾン層、海洋の汚染、福祉、文化的の順です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "環境基本法の語句は、順にオゾン層、海洋の汚染、福祉、文化的です。",
+      "say": "2番は、地球全体に関わる問題の例をオゾン層の破壊と海洋の汚染にしています。オゾン層は有害な紫外線の一部を吸収します。法律は、人類の福祉と国民の健康で文化的な生活を掲げています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、地球環境保全の定義はオゾン層の破壊と海洋の汚染を挙げ、貢献先を人類の福祉としている。",
+      "say": "1番の森林と水質の汚染は、ここで法律が例に挙げる語から外れます。人類についての空欄には、福祉が入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、オゾン層は正しいが、海洋の汚染、人類の福祉、健康で文化的な生活が条文の語句です。",
+      "say": "3番のオゾン層は合っています。水質の汚染、社会、衛生的の3つを、海洋の汚染、福祉、文化的に置き換えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、海洋の汚染と福祉は正しい。エーはオゾン層、ディーは文化的です。",
+      "say": "4番の海洋の汚染と福祉は合います。破壊が進むとした語はオゾン層で、確保するのは健康で文化的な生活です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地球環境保全の定義はオゾン層の破壊と海洋の汚染を挙げ、貢献先を人類の福祉としている。",
+      "say": "地球規模の環境への影響と、その保全が支える暮らしを結び付けましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "森林 / 水質の汚染 / 社会 / 文化的",
-      "error_span": "森林 / 水質の汚染 / 社会 / 文化的",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -225,7 +225,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "オゾン層 / 水質の汚染 / 社会 / 衛生的",
-      "error_span": "オゾン層 / 水質の汚染 / 社会 / 衛生的",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -233,8 +233,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "森林 / 海洋の汚染 / 福祉 / 衛生的",
-      "error_span": "森林 / 海洋の汚染 / 福祉 / 衛生的",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -303,6 +303,38 @@
       "literal": "。",
       "meaning": "文の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "地球環境保全の定義",
+      "rows": [
+        [
+          "A",
+          "オゾン層"
+        ],
+        [
+          "B",
+          "海洋の汚染"
+        ],
+        [
+          "C",
+          "人類の福祉"
+        ],
+        [
+          "D",
+          "健康で文化的な生活"
+        ]
+      ],
+      "caption": "地球規模の環境への影響と、その保全が支える暮らしを結び付けましょう。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "環境基本法第2条第2項。",
+      "source": "https://laws.e-gov.go.jp/law/405AC0000000091"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。3価クロムは、6価クロムに酸化した後、水酸化物凝集沈殿法で処理する。という記述です。",
+      "say": "正解は4番。処理では、六価クロムを三価クロムに変えてから沈めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "六価クロムを三価クロムに還元した上で、水酸化物として沈殿させる。記述は酸化、還元の向きが逆です。",
+      "say": "4番は、三価クロムを六価に酸化してから沈めるとしています。実際は有害な六価クロムを三価に還元します。三価にすると、水に溶けにくい水酸化物にして取り除けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、六価クロムは有害で、消化器や皮膚などへの障害を起こし得る。",
+      "say": "1番の六価クロムは有害で、皮膚や消化器などに障害を起こすおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、六価クロムの強い酸化作用と排水の酸性により、管きょが腐食することがあります。",
+      "say": "2番の六価クロムを含む酸性排水では、酸性や強い酸化作用によって管が傷むことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、溶存したクロムをイオン交換樹脂で捕捉して除去する方式があります。",
+      "say": "3番のイオン交換樹脂法では、水に溶けたイオンを樹脂に捕らえて除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "六価クロムは有害で、消化器や皮膚などへの障害を起こし得る。",
+      "say": "沈めて分ける処理の前に、六価から三価への還元を行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "6 価クロムを含む酸性排水は、強い酸化力のため、管きょを腐食する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,8 +201,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "3 価クロムは、6 価クロムに酸化した後、水酸化物凝集沈殿法で処理する。",
-      "error_span": "3 価クロムは、6 価クロムに酸化した後、水酸化物凝集沈殿法で処理する。",
+      "judgement_span": "3 価クロムは、6 価クロムに酸化",
+      "error_span": "3 価クロムは、6 価クロムに酸化",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -212,6 +212,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "クロム処理の順序",
+      "rows": [
+        [
+          "変える前",
+          "6価クロム"
+        ],
+        [
+          "還元した後",
+          "3価クロム"
+        ],
+        [
+          "分離",
+          "水酸化物として凝集・沈殿"
+        ]
+      ],
+      "caption": "沈めて分ける処理の前に、六価から三価への還元を行います。"
     }
   ]
 }

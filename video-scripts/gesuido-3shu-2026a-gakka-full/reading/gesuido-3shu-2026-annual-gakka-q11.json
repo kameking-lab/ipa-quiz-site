@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。酸素法の次に、標準法の次に、循環法の次に、オーディー法。という記述です。",
+      "say": "正解は3番。短いほうから、酸素法、標準法、循環法、オーディー法の順です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "短い順に酸素法、標準法、循環法、オーディー法です。オーディー法は低負荷のため長い。",
+      "say": "3番は、水がタンクにいる平均時間を短い順に並べています。酸素法は酸素を効率よく供給します。循環法は窒素を取り除く段階も持ち、標準法より時間を取ります。低負荷で運転するオーディー法はさらに長くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、オーディー法は低負荷で長く処理するため、循環法より滞留時間が長い。",
+      "say": "1番は、オーディー法を循環法より短くしています。長い水路でゆっくり処理するオーディー法が最後です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -213,7 +213,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、循環法では硝化、脱窒のための時間が必要であり、酸素法より前には来ない。",
+      "say": "2番は循環法を最初にし、酸素法を標準法の後ろに置きます。酸素法が先で、循環法は標準法より後です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -224,7 +224,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、酸素法は高い酸素供給効率を利用するので短い。オーディー法の方が循環法より長い。",
+      "say": "4番は酸素法を最後に置いています。酸素を使う方式が最初で、時間を長く取るオーディー法が最後です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -235,7 +235,7 @@
       "id": "summary-18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーディー法は低負荷で長く処理するため、循環法より滞留時間が長い。",
+      "say": "各方式の目的や反応に必要な時間から、滞留時間の順番を判断します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -248,15 +248,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "酸素法 → 標準法 → OD法 → 循環法",
-      "error_span": "酸素法 → 標準法 → OD法 → 循環法",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "循環法 → 標準法 → 酸素法 → OD法",
-      "error_span": "循環法 → 標準法 → 酸素法 → OD法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     },
@@ -272,7 +272,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "標準法 → OD法 → 循環法 → 酸素法",
-      "error_span": "標準法 → OD法 → 循環法 → 酸素法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-17"
     }
@@ -317,6 +317,32 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "table",
+      "title": "滞留時間が短い順",
+      "rows": [
+        [
+          "1番目",
+          "酸素活性汚泥法"
+        ],
+        [
+          "2番目",
+          "標準活性汚泥法"
+        ],
+        [
+          "3番目",
+          "循環式硝化脱窒法"
+        ],
+        [
+          "4番目",
+          "オキシデーションディッチ法"
+        ]
+      ],
+      "caption": "各方式の目的や反応に必要な時間から、滞留時間の順番を判断します。"
     }
   ]
 }

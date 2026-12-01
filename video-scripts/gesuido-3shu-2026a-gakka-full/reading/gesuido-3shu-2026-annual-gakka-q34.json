@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。好気状態では、独立栄養細菌により脱窒反応が進行する。という記述です。",
+      "say": "正解は2番。酸素がある好気状態で進むのは、独立栄養細菌による硝化です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "好気状態で独立栄養細菌が進めるのは硝化です。脱窒は硝酸などがある無酸素状態で進む。",
+      "say": "2番は、酸素があると独立栄養細菌が脱窒を進めるという内容です。酸素がある場所では、硝化でアンモニアを硝酸などに変えます。脱窒は、酸素が溶けていない場所で硝酸などを窒素ガスに変える反応です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶存酸素がある好気状態では、酸素を利用する処理が進む。",
+      "say": "1番の好気状態には、水に溶けた酸素が存在します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、無酸素状態では遊離の溶存酸素はなく、硝酸や亜硝酸が電子受容体として利用されます。",
+      "say": "3番の無酸素状態には、溶けた酸素がなく、硝酸や亜硝酸があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、嫌気状態には溶存酸素も、硝酸、亜硝酸も存在しない。",
+      "say": "4番の嫌気状態には、溶けた酸素も硝酸や亜硝酸もありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶存酸素がある好気状態では、酸素を利用する処理が進む。",
+      "say": "好気で硝化、無酸素で脱窒と、酸素の状態に結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "好気状態では、独立栄養細菌により脱窒反応が進行する。",
-      "error_span": "好気状態では、独立栄養細菌により脱窒反応が進行する。",
+      "judgement_span": "脱窒反応",
+      "error_span": "脱窒反応",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "無酸素状態とは、溶存酸素は存在しないが、硝酸・亜硝酸が存在する状態をいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -214,6 +214,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "反応タンクの3つの状態",
+      "rows": [
+        [
+          "好気",
+          "溶存酸素あり。硝化が進む"
+        ],
+        [
+          "無酸素",
+          "溶存酸素なし。硝酸・亜硝酸あり"
+        ],
+        [
+          "嫌気",
+          "溶存酸素も硝酸・亜硝酸もなし"
+        ]
+      ],
+      "caption": "好気で硝化、無酸素で脱窒と、酸素の状態に結び付けます。"
     }
   ]
 }

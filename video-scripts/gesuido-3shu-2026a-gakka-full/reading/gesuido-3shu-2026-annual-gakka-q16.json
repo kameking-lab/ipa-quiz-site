@@ -167,7 +167,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。40ミリグラム毎リットルです。",
+      "say": "正解は2番。全窒素濃度は1リットルあたり40ミリグラムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ケルダール窒素35ミリグラム毎リットルに亜硝酸性窒素2ミリグラム毎リットルと硝酸性窒素3ミリグラム毎リットルを加え、40ミリグラム毎リットルとなります。",
+      "say": "2番の40ミリグラムを確認します。1リットルあたりで、ケルダール窒素が35、アンモニア性窒素が25、亜硝酸性が2、硝酸性が3です。ケルダール窒素は、有機物に含まれる窒素とアンモニア性窒素の合計です。ですから25は35の中に入っています。35に亜硝酸性の2と硝酸性の3を足すと40です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -190,7 +190,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下水処理の問題では、問いが求める条件を確かめましょう。",
+      "say": "全窒素を求めるとき、アンモニア性窒素はケルダール窒素と重ねて数えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "30mg/L",
-      "error_span": "30mg/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "60mg/L",
-      "error_span": "60mg/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "65mg/L",
-      "error_span": "65mg/L",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -241,6 +241,35 @@
       "literal": ":",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "全窒素濃度を足し算で求める",
+      "rows": [
+        [
+          "ケルダール窒素",
+          "35。アンモニア性窒素25を含む"
+        ],
+        [
+          "そのほか",
+          "亜硝酸性2＋硝酸性3"
+        ],
+        [
+          "全窒素",
+          "35＋2＋3 ＝ 40 mg/L"
+        ]
+      ],
+      "caption": "全窒素を求めるとき、アンモニア性窒素はケルダール窒素と重ねて数えません。",
+      "progressive": true,
+      "pinned_numbers": [
+        "ケルダール窒素 35 mg/L",
+        "アンモニア性窒素 25 mg/L",
+        "亜硝酸性窒素 2 mg/L",
+        "硝酸性窒素 3 mg/L"
+      ]
     }
   ]
 }

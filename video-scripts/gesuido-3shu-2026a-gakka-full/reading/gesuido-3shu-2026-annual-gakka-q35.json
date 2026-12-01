@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。汚泥脱水機の凝集剤として用いられる高分子凝集剤は、無機凝集剤に比べて注入率が非常に高く、脱水汚泥量が増加する原因となる。という記述です。",
+      "say": "正解は3番。高分子凝集剤のほうが薬剤を入れる割合が非常に高い、という説明が逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高分子凝集剤は少量で効果を得やすい。無機凝集剤より注入率が高く汚泥量を増やすという説明は逆です。",
+      "say": "3番は、高分子凝集剤を無機凝集剤より多く入れ、脱水後の汚泥を増やすという記述です。凝集剤は細かい粒を集めて水と分けやすくします。高分子凝集剤は比較的少量で働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、濃縮、脱水による水分低減、消化、焼却による固形物減量、性状の安定化が汚泥処理の機能です。",
+      "say": "1番は汚泥処理の目的です。脱水などで水分を減らし、消化や焼却で固形物の量や状態を調整します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、濃縮分離液とともに汚泥成分が水処理側へ戻ると、返流負荷が増える。",
+      "say": "2番の濃縮タンクの分離液は、水処理へ戻ることがあります。分離液に汚泥が多いと、その分も戻ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、洗煙排水には沈降しやすい無機物が多くなります。適切に処理、管理すれば返流の影響を小さくできる。",
+      "say": "4番の洗煙排水は、焼却時の煙を洗った水です。沈みやすい無機物が多く、適切な管理で水処理への影響を抑えられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "濃縮、脱水による水分低減、消化、焼却による固形物減量、性状の安定化が汚泥処理の機能です。",
+      "say": "凝集剤によって、必要な注入量や脱水後に残る固形物への影響が異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,14 +189,14 @@
       "verdict": "incorrect",
       "judgement_span": "汚泥濃縮タンクからの分離液の水質悪化は、水処理施設へ汚泥を循環させる原因となる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "汚泥脱水機の凝集剤として用いられる高分子凝集剤は、無機凝集剤に比べて注入率が非常に高く、脱水汚泥量が増加する原因となる。",
-      "error_span": "汚泥脱水機の凝集剤として用いられる高分子凝集剤は、無機凝集剤に比べて注入率が非常に高く、脱水汚泥量が増加する原因となる。",
+      "judgement_span": "注入率が非常に高く",
+      "error_span": "注入率が非常に高く",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -214,6 +214,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "汚泥処理の薬剤と返流水",
+      "rows": [
+        [
+          "高分子凝集剤",
+          "比較的少量で粒をまとめる"
+        ],
+        [
+          "濃縮の分離液",
+          "水処理へ汚泥を戻す場合がある"
+        ],
+        [
+          "焼却の洗煙排水",
+          "沈みやすい無機物が多い"
+        ]
+      ],
+      "caption": "凝集剤によって、必要な注入量や脱水後に残る固形物への影響が異なります。"
     }
   ]
 }

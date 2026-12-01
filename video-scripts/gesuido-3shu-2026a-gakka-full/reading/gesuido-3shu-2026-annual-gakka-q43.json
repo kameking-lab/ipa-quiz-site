@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。汚泥貯留タンク内の水位を下げて、槽内の腐食を点検する。という記述です。",
+      "say": "正解は1番。水位を下げてタンクの内側の腐食を見るのは、一般的な日常点検から外れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水位を下げて槽内の腐食を詳しく確認するのは、運転を調整して行う点検です。通常の日常点検とは区別する。",
+      "say": "1番は、汚泥を貯めるタンクの水位を下げ、内側が傷んでいないかを見るという内容です。中を詳しく見るには運転を調整します。日常の見回りは、運転中でも確かめられる項目が中心です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、液位計の指示を確認すれば、過満水や計器異常などに気づきやすい。",
+      "say": "2番は液位計の値です。タンクに貯まった汚泥の高さがいつもと違わないか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、異音や振動は羽根の異常や軸受の不具合の兆候になるので、日常巡視で確認する。",
+      "say": "3番は、かき混ぜる機械から出る音や振動です。いつもと違う動きは故障の兆しになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、潤滑油量と電流値は、潤滑状態や負荷の異常を早く見つけるための指標になる。",
+      "say": "4番は、機械を滑らかに動かす油の量と電動機の電流です。電流の変化は負担の変化を示す場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の日常点検とは区別する。",
+      "say": "日常点検では普段の運転を観察し、運転を調整して詳しく見る点検も計画します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "汚泥貯留タンク内の水位を下げて、槽内の腐食を点検する。",
-      "error_span": "汚泥貯留タンク内の水位を下げて、槽内の腐食を点検する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "液位計の指示値を確認する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -204,6 +204,24 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "汚泥貯留タンクの点検",
+      "rows": [
+        [
+          "日常点検",
+          "液位・音・振動・油量・電流"
+        ],
+        [
+          "タンク内面の詳細点検",
+          "液位を下げるなど運転の調整が必要"
+        ]
+      ],
+      "caption": "日常点検では普段の運転を観察し、運転を調整して詳しく見る点検も計画します。"
     }
   ]
 }

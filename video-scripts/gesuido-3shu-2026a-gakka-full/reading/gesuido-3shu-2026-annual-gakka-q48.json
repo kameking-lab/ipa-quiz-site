@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。マンホール内の清掃は、オーバーホールに合わせて5年に1回程度の頻度で行うことを標準とする。という記述です。",
+      "say": "正解は3番。マンホール内の清掃を5年に1回とした記述が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "清掃は堆積や付着の状況に応じて行う。オーバーホールと合わせて5年に1回を標準とする説明は誤りです。",
+      "say": "3番は、ポンプを分解して整備する時期に合わせ、マンホールを5年に1回ほど掃除するという説明です。ごみや汚泥がたまる早さは場所によって違います。清掃は、たまり方を見て必要な時期に行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ポンプを引き上げて行う定期点検では、潤滑油や水位計も確認して性能を維持する。",
+      "say": "1番は、年に1回程度、ポンプを引き上げ、油の交換や水位計の調整などを済ませる整備点検です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、必要な巡回頻度は環境や負荷によって変わるため、実際の運転状況を見て見直す。",
+      "say": "2番は見回る回数です。水量や設置環境をもとに決め、運転の実績で見直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、分解整備を計画的に行うと、摩耗など通常の巡回で分からない劣化に対処できる。",
+      "say": "4番は、ポンプを分解して傷みを確かめる整備を、定期的に計画して行うという内容です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーバーホールと合わせて5年に1回を標準とする説明は誤りです。",
+      "say": "掃除は汚れのたまり方を見て決め、機械の分解整備は計画的に行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "定期点検では、ポンプの引上げ等を行い、性能維持のため 1 年に 1 回程度、潤滑油の交換や水位計の校正等の整備点検を行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -192,8 +192,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "マンホール内の清掃は、オーバーホールに合わせて 5 年に 1 回程度の頻度で行うことを標準とする。",
-      "error_span": "マンホール内の清掃は、オーバーホールに合わせて 5 年に 1 回程度の頻度で行うことを標準とする。",
+      "judgement_span": "5 年に 1 回程度",
+      "error_span": "5 年に 1 回程度",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -202,8 +202,30 @@
       "verdict": "incorrect",
       "judgement_span": "ポンプの性能維持のために、定期的かつ計画的にオーバーホールを実施する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "汚水ポンプ場の清掃と整備",
+      "rows": [
+        [
+          "整備点検",
+          "年1回程度。油交換や水位計の校正など"
+        ],
+        [
+          "清掃",
+          "堆積・付着の状況で判断"
+        ],
+        [
+          "分解整備",
+          "定期的・計画的に実施"
+        ]
+      ],
+      "caption": "掃除は汚れのたまり方を見て決め、機械の分解整備は計画的に行います。"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。水理学的滞留時間、エイチアールティー、は、最初沈殿池から最終沈殿池まで滞留する平均的な時間を表す。という記述です。",
+      "say": "正解は1番。水の滞留時間を、最初の沈殿池から最後の沈殿池までに限る説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -130,7 +130,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エイチアールティーは対象となる槽や工程の有効容積を通過流量で割った水の平均滞留時間です。最初沈殿池から最終沈殿池までに限定しない。",
+      "say": "1番は、エイチアールティーを最初沈殿池から最終沈殿池までの平均時間としています。これは、水が対象とするタンクや工程にいる平均時間です。反応タンクだけでも、容積を流量で割って求められます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、汚泥は返送されるため、水とは別に、系内で活性汚泥が滞留する時間をエスアールティーで表す。",
+      "say": "2番のエスアールティーは、固形物の滞留時間です。返送される活性汚泥が処理系にいる期間を示します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、硝化細菌の維持には好気状態での滞留が必要なので、エーエスアールティーを設計、管理に用いる。",
+      "say": "3番は、酸素がある部分の固形物滞留時間を、硝化の設計や管理に使うという説明です。硝化を担う微生物を保つには、酸素がある部分に十分長くいる必要があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ビーオーディー、エスエス負荷は反応タンク内の活性汚泥固形物の質量当たり、一日にかかるビーオーディー量です。",
+      "say": "4番のビーオーディー、エスエス負荷は、汚泥の重さあたり、1日にどれだけの有機物由来の汚れがかかるかを示します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最初沈殿池から最終沈殿池までに限定しない。",
+      "say": "水がとどまる時間と、戻しながら使う汚泥がとどまる期間を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "水理学的滞留時間（HRT）は、最初沈殿池から最終沈殿池まで滞留する平均的な時間を表す。",
-      "error_span": "水理学的滞留時間（HRT）は、最初沈殿池から最終沈殿池まで滞留する平均的な時間を表す。",
+      "judgement_span": "最初沈殿池から最終沈殿池まで",
+      "error_span": "最初沈殿池から最終沈殿池まで",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "反応タンクの単位汚泥量が1日あたり処理するBOD量を表したものが、BOD−SS負荷である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -260,6 +260,32 @@
       "literal": "BOD–SS",
       "meaning": "略語・単位",
       "reading": "ビーオーディー・エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "下水処理施設の運転指標",
+      "rows": [
+        [
+          "HRT",
+          "対象工程に水がいる平均時間"
+        ],
+        [
+          "SRT",
+          "系に活性汚泥がいる平均時間"
+        ],
+        [
+          "ASRT",
+          "酸素がある工程に着目した汚泥の滞留時間"
+        ],
+        [
+          "BOD−SS負荷",
+          "汚泥量あたりの1日のBOD"
+        ]
+      ],
+      "caption": "水がとどまる時間と、戻しながら使う汚泥がとどまる期間を分けます。"
     }
   ]
 }

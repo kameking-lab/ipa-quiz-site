@@ -118,7 +118,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。繊維工業の事業所は、ビーオーディーの高い排水の代表的な排出源のひとつである。という記述です。",
+      "say": "正解は3番。繊維工業は、ビーオーディーが高い排水の代表的な排出源のひとつです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -130,7 +130,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "繊維加工の工程では有機物を含む排水が発生するため、高ビーオーディー排水の代表的な排出源の一つです。",
+      "say": "3番は繊維工場から出る排水の話です。ビーオーディーは、微生物が有機物を分解するのに使う酸素量です。繊維加工で使われるのりなどの有機物が排水に入ると、この値が高くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、溶けている生分解性有機物のビーオーディーは、主として微生物を利用する生物処理で低減する。",
+      "say": "1番は、水に溶けた有機物を物理処理や化学処理で取り除くという内容です。分解されやすい有機物は、主に微生物を利用して処理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、浮遊性有機物が多い場合は、沈降、堆積や酸素消費が問題となり得る。浮遊性であることだけで膨化しやすいとはいえない。",
+      "say": "2番は浮いた有機物が多いと活性汚泥がふくらみやすいという記述です。浮いた物質の多さだけで、膨化とは判断できません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、管底への堆積を起こしやすいのは浮遊物や沈降性の固形物であり、溶解性有機物ではありません。",
+      "say": "4番は、溶けた有機物が管底にたまるとしています。管を狭くする堆積を起こしやすいのは、沈む固形物です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶けている生分解性有機物のビーオーディーは、主として微生物を利用する生物処理で低減する。",
+      "say": "水に溶ける汚れと、粒として沈んだりたまったりする汚れを分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "溶解性 BOD の高い排水の処理には、主として物理・化学的処理法が用いられる。",
-      "error_span": "溶解性 BOD の高い排水の処理には、主として物理・化学的処理法が用いられる。",
+      "judgement_span": "主として物理・化学的処理法",
+      "error_span": "主として物理・化学的処理法",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "多量の浮遊性有機物が流入すると、活性汚泥の膨化（バルキング）を引き起こしやすい。",
-      "error_span": "多量の浮遊性有機物が流入すると、活性汚泥の膨化（バルキング）を引き起こしやすい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -209,8 +209,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "多量の溶解性有機物が下水管きょ内へ流入すると、管底に堆積して断面積を狭め、閉塞につながりやすい。",
-      "error_span": "多量の溶解性有機物が下水管きょ内へ流入すると、管底に堆積して断面積を狭め、閉塞につながりやすい。",
+      "judgement_span": "管底に堆積",
+      "error_span": "管底に堆積",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -235,6 +235,28 @@
       "literal": ")",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ビーオーディーの高い排水",
+      "rows": [
+        [
+          "繊維工業",
+          "有機物を含む排水でBODが高くなることがある"
+        ],
+        [
+          "溶解性有機物",
+          "生物処理で分解できるものがある"
+        ],
+        [
+          "沈みやすい固形物",
+          "管底に堆積することがある"
+        ]
+      ],
+      "caption": "水に溶ける汚れと、粒として沈んだりたまったりする汚れを分けます。"
     }
   ]
 }

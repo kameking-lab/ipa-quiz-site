@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。無酸素、250から350、熱分解です。",
+      "say": "正解は1番。酸素がないか少ない環境で、250度から350度に加熱して熱分解します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "無酸素又は低酸素で250から350度に加熱して熱分解する。可燃性の炭化物を残す方式です。",
+      "say": "1番は、酸素がない状態、250度から350度、熱分解の組み合わせです。酸素を少なくして熱を加え、汚泥の一部を気体に変えます。残る炭のような固形物を燃料に使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、酸素を抑える点は合うが、低温炭化は熱溶融ではありません。温度もこの選択肢より低い。",
+      "say": "2番は無酸素の条件は合っています。400度から600度で溶かすという部分が、設問の方式と違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、250から350度は合うが、高酸素でなく無酸素又は低酸素で、処理は熱分解です。",
+      "say": "3番の温度は合います。高い酸素濃度と熱溶融が当てはまらず、酸素を抑えて熱分解させます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -188,7 +188,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、熱分解は合うが、高酸素という条件では燃焼が進む。温度範囲も設問の低温炭化と異なる。",
+      "say": "4番の熱分解は合いますが、高酸素と400度から600度はこの低温炭化の条件から外れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度もこの選択肢より低い。",
+      "say": "低温炭化では、酸素を抑えた加熱で熱分解を進め、燃料を残します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "無酸素 / 400〜600 / 熱溶融",
-      "error_span": "無酸素 / 400〜600 / 熱溶融",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "高酸素 / 250〜350 / 熱溶融",
-      "error_span": "高酸素 / 250〜350 / 熱溶融",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -234,8 +234,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "高酸素 / 400〜600 / 熱分解",
-      "error_span": "高酸素 / 400〜600 / 熱分解",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -299,6 +299,28 @@
       "literal": "/",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "下水汚泥の低温炭化",
+      "rows": [
+        [
+          "酸素",
+          "無酸素または低酸素"
+        ],
+        [
+          "加熱温度",
+          "250〜350°C"
+        ],
+        [
+          "処理",
+          "熱分解して炭化物を残す"
+        ]
+      ],
+      "caption": "低温炭化では、酸素を抑えた加熱で熱分解を進め、燃料を残します。"
     }
   ]
 }

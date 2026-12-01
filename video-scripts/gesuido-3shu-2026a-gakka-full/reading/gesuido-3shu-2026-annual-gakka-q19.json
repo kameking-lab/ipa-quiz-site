@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。界面活性剤による発泡物は粘性が高く、ビーカー等に採取すると消滅速度は極めて遅い。という記述です。",
+      "say": "正解は2番。粘りが強くなかなか消えない泡は、放線菌などが原因の場合に見られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "粘性が高く長く残る泡は放線菌などに由来する特徴で、界面活性剤による泡にそのまま当てはめられない。",
+      "say": "2番は、洗剤などに含まれる界面活性剤の泡が、ねばってなかなか消えないという記述です。この性質は放線菌などの微生物が作る泡に見られます。界面活性剤による泡は、一般に採取すると早く消えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、供用開始直後は界面活性剤の分解を担う汚泥が少なく、泡が発生しやすい。",
+      "say": "1番は使い始めたばかりのタンクの話です。汚泥が十分に育っていないと、界面活性剤が分解されにくく泡が出やすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、放線菌類による泡は菌体を取り込み、着色し粘りを持つことが多くなります。",
+      "say": "3番の放線菌などによる泡には、色がつき、粘りがある場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、反応タンクの泡は最終沈殿池に流れ、同時にスカムとして現れることがあります。",
+      "say": "4番は反応タンクに加え、最終沈殿池にも浮いたかたまりが出るという説明です。このかたまりをスカムと呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "供用開始直後は界面活性剤の分解を担う汚泥が少なく、泡が発生しやすい。",
+      "say": "異常な泡は、粘りや消える早さ、池に浮くスカムから原因を見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "界面活性剤による発泡物は粘性が高く、ビーカー等に採取すると消滅速度は極めて遅い。",
-      "error_span": "界面活性剤による発泡物は粘性が高く、ビーカー等に採取すると消滅速度は極めて遅い。",
+      "judgement_span": "消滅速度は極めて遅い",
+      "error_span": "消滅速度は極めて遅い",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "放線菌及びその類縁菌による発泡物は、茶白色、橙色、もしくは褐色で、粘着性を帯びる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,6 +204,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "反応タンクの発泡",
+      "rows": [
+        [
+          "界面活性剤",
+          "運転開始直後に出やすく、泡は消えやすい"
+        ],
+        [
+          "放線菌類",
+          "着色と粘りがあり、泡が長く残る"
+        ],
+        [
+          "最終沈殿池",
+          "放線菌類の発泡でスカムが出る場合"
+        ]
+      ],
+      "caption": "異常な泡は、粘りや消える早さ、池に浮くスカムから原因を見分けます。"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。消毒の各技術は、適用できる処理場の規模、現場の安全管理、接触時間の点でそれぞれ違いがあるが、放流先の水生生物への影響について違いはない。という記述です。",
+      "say": "正解は1番。放流先の生き物への影響も消毒方法によって変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "塩素の残留など、水生生物への作用は消毒方式で異なる。放流先への影響も方式選定に関係する。",
+      "say": "1番は、方法が違っても川などの生き物への影響が同じという記述です。たとえば塩素消毒では水に塩素が残る場合があり、放流先への影響を考えます。薬品の残り方などが方式で違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、薬品使用量が少ない小規模施設では、補充や管理が比較的容易な固形塩素が使える。",
+      "say": "2番の固形塩素は、小規模で使う量が少ない施設で、補充や管理のしやすさから選ばれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、紫外線照射後に可視光を受けると、細胞の修復機構で一部の微生物が光回復する場合があります。",
+      "say": "3番は紫外線消毒の光回復です。消毒後に光を受け、一部の微生物で働きが戻る場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、反応しなかったオゾンを大気にそのまま出さないよう、排オゾン処理設備を設ける。",
+      "say": "4番のオゾン消毒では、反応に使われなかったオゾンを排気から取り除く設備を設けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬品使用量が少ない小規模施設では、補充や管理が比較的容易な固形塩素が使える。",
+      "say": "消毒を選ぶときは、施設での管理と放流先の環境を両方考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,8 +176,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "消毒の各技術は、適用できる処理場の規模、現場の安全管理、接触時間の点でそれぞれ違いがあるが、放流先の水生生物への影響について違いはない。",
-      "error_span": "消毒の各技術は、適用できる処理場の規模、現場の安全管理、接触時間の点でそれぞれ違いがあるが、放流先の水生生物への影響について違いはない。",
+      "judgement_span": "放流先の水生生物への影響について違いはない",
+      "error_span": "放流先の水生生物への影響について違いはない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "小規模施設の場合、一般に塩素の使用量が少ないこと、無人運転の場合、薬品の補充が常時行われにくいこと、安全性、管理の容易さ等から固形塩素消毒が適している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -202,8 +202,30 @@
       "verdict": "incorrect",
       "judgement_span": "オゾン消毒では、オゾン反応タンクからの未反応のオゾンを処理するため、排オゾン処理設備を設ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "消毒方法ごとの違い",
+      "rows": [
+        [
+          "塩素",
+          "放流水への残留に注意"
+        ],
+        [
+          "紫外線",
+          "光回復が起こる場合がある"
+        ],
+        [
+          "オゾン",
+          "未反応のガスを処理"
+        ]
+      ],
+      "caption": "消毒を選ぶときは、施設での管理と放流先の環境を両方考えます。"
     }
   ]
 }

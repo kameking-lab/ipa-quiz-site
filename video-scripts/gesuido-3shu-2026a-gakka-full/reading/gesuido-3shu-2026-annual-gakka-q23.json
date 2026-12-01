@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。遠心分離式には、遠心脱水機や回転加圧脱水機がある。という記述です。",
+      "say": "正解は4番。回転加圧脱水機は、押して水をこし取る方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "回転加圧脱水機は加圧ろ過方式です。回転部を持っていても遠心分離式ではありません。",
+      "say": "4番は回転加圧脱水機を遠心分離式に入れています。この機械は圧力をかけ、水をろ材に通して分けます。部品が回っても、水の分け方はろ過です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、脱水によって汚泥中の水分を取り除くと、その後の乾燥、焼却に必要な熱や搬送量を減らせる。",
+      "say": "1番は、初めの沈殿池の汚泥や余った活性汚泥から水を除くという内容です。乾燥や焼却に送る前に水を減らします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、主な機械方式には、ろ材に水を通すろ過と、遠心力を用いる分離があります。",
+      "say": "2番は、脱水方式をろ過と遠心分離に分けています。遠心分離は高速回転で、重さの違いを使って分ける方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、スクリューや円板、ベルトを用いる各方式は、いずれも水分をろ過で分ける。",
+      "say": "3番のスクリュー、円板、ベルトは、いずれも水をろ材に通して汚泥から分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脱水によって汚泥中の水分を取り除くと、その後の乾燥、焼却に必要な熱や搬送量を減らせる。",
+      "say": "回る部品の有無より、水が押し出されてろ材を通るかを確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -196,14 +196,14 @@
       "verdict": "incorrect",
       "judgement_span": "ろ過式には、圧入式スクリュープレス脱水機、多重円板型脱水機、ベルトプレス脱水機等がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "遠心分離式には、遠心脱水機や回転加圧脱水機がある。",
-      "error_span": "遠心分離式には、遠心脱水機や回転加圧脱水機がある。",
+      "judgement_span": "回転加圧脱水機",
+      "error_span": "回転加圧脱水機",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -213,6 +213,24 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "汚泥脱水機の分類",
+      "rows": [
+        [
+          "ろ過式",
+          "回転加圧・スクリュープレス・ベルトプレスなど"
+        ],
+        [
+          "遠心分離式",
+          "遠心力で水と固形物を分ける"
+        ]
+      ],
+      "caption": "回る部品の有無より、水が押し出されてろ材を通るかを確認します。"
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。250ミリリットル毎グラムです。",
+      "say": "正解は2番。汚泥容量指標は、汚泥1グラムあたり250ミリリットルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エスブイ40パーセントは400ミリリットル毎リットル、エムエルエスエス1600ミリグラム毎リットルは1点6グラム毎リットルです。400割る1点6で250ミリリットル毎グラムとなります。",
+      "say": "2番の250を求めます。1リットルの混合液に汚泥が1600ミリグラムあります。30分置いた後の汚泥の体積は全体の40パーセントです。1リットルの40パーセントは400ミリリットルです。汚泥1600ミリグラムは1点6グラムです。体積400を重さ1点6で割ると、1グラムあたり250ミリリットルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "400割る1点6で250ミリリットル毎グラムとなります。",
+      "say": "汚泥容量指標は、30分沈めた汚泥の体積を、汚泥の重さで割って求めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "40mL/g",
-      "error_span": "40mL/g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "400mL/g",
-      "error_span": "400mL/g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -204,7 +204,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "640mL/g",
-      "error_span": "640mL/g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -274,6 +274,34 @@
       "literal": "÷",
       "meaning": "割る",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "汚泥容量指標の計算",
+      "rows": [
+        [
+          "沈んだ体積",
+          "1,000 × 0.40 ＝ 400 mL/L"
+        ],
+        [
+          "汚泥の重さ",
+          "1,600 mg/L ＝ 1.6 g/L"
+        ],
+        [
+          "汚泥容量指標",
+          "400 ÷ 1.6 ＝ 250 mL/g"
+        ]
+      ],
+      "caption": "汚泥容量指標は、30分沈めた汚泥の体積を、汚泥の重さで割って求めます。",
+      "progressive": true,
+      "pinned_numbers": [
+        "MLSS 1,600 mg/L",
+        "SV 40%",
+        "静置時間 30分"
+      ]
     }
   ]
 }
