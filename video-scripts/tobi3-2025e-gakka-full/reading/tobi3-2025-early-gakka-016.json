@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。帆布シートは、メッシュシートほど空気を通しません。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "網目のあるメッシュシートと比べ、帆布シートは空気が通りにくいものです。",
+      "say": "「帆布シートはメッシュシートより通気性が悪い」とありました。通気性とは、どれくらい風が通るかです。メッシュには網目の穴があります。密に織った帆布には、空気が通り抜ける大きな穴がありません。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "防護設備の種類によって通気性が異なるという比較は正しいものです。",
+      "say": "網目が開いているメッシュの方が、空気の通り道を多く持ちます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "飛来落下防護設備の工事用帆布シートは、メッシュシートよりも通気性が悪い。",
+      "judgement_span": "メッシュシートよりも通気性が悪い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "飛来落下防護設備の工事用帆布シートは、メッシュシートよりも通気性が悪い。",
+      "judgement_span": "メッシュシートよりも通気性が悪い",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "防護シートの空気の通り方",
+      "rows": [
+        [
+          "メッシュ",
+          "網目を風が通る"
+        ],
+        [
+          "帆布",
+          "風が通りにくい"
+        ]
+      ]
     }
   ]
 }

@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。型枠、鉄筋、コンクリートの工事を組み合わせて進めます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "型枠で形をつくり、鉄筋を配置し、コンクリートを打ち込んで部材を築きます。",
+      "say": "「3種類の工事が一体となって進む」とありました。型枠は、流し込んだ材料を所定の形に保つ型です。その中に補強用の鉄筋を配置します。コンクリートを流し、固まると鉄筋を含んだ部材になります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三つの工事を相互に関わる工程として進めるという記述は正しいものです。",
+      "say": "型で形を決め、鉄筋を入れ、コンクリートで包む工程がつながっています。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "鉄筋コンクリート工事は、型枠工事、鉄筋工事及びコンクリート工事が一体となって進められる。",
+      "judgement_span": "型枠工事、鉄筋工事及びコンクリート工事が一体",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -111,7 +111,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "鉄筋コンクリート工事は、型枠工事、鉄筋工事及びコンクリート工事が一体となって進められる。",
+      "judgement_span": "型枠工事、鉄筋工事及びコンクリート工事が一体",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -127,6 +127,27 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "鉄筋コンクリートを作る工程",
+      "rows": [
+        [
+          "型枠",
+          "出来上がりの形を作る"
+        ],
+        [
+          "鉄筋",
+          "補強する位置に配置"
+        ],
+        [
+          "コンクリート",
+          "型に流し込む"
+        ]
+      ]
     }
   ]
 }

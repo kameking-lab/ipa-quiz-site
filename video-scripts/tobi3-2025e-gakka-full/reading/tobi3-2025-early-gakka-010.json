@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。バールは、てこで重い物を持ち上げたり、釘を抜いたりする道具です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "バールを支点に当てて力を加えると、てこの作用で重量物の持上げやくぎ抜きができます。",
+      "say": "「バールは、てこの原理で持ち上げや釘抜きに使う」とありました。支点は、棒が回るときに支えとなる場所です。支点から遠い持ち手を押し下げると、短い先端に大きな力をかけられます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "力を加える位置、支点、荷に作用する位置を分けて考えます。",
+      "say": "柄の長さを利用して、先端で荷や釘を動かします。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "かじや(バール)は、てこの原理を利用して重量物を持ち上げたり、くぎ抜きに使用する工具である。",
+      "judgement_span": "てこの原理を利用して",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -113,7 +113,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "かじや(バール)は、てこの原理を利用して重量物を持ち上げたり、くぎ抜きに使用する工具である。",
+      "judgement_span": "てこの原理を利用して",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -139,6 +139,27 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "バールのてこ",
+      "rows": [
+        [
+          "長い柄",
+          "手で力を加える"
+        ],
+        [
+          "支点",
+          "棒が回るときに支える"
+        ],
+        [
+          "短い先端",
+          "荷や釘に力を伝える"
+        ]
+      ]
     }
   ]
 }

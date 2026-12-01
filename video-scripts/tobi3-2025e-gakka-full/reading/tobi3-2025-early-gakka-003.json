@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。手掘りでも、深さを無視して垂直には掘れません。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "掘削面を垂直にできるかは、地山の状態や掘削の深さなどに左右されます。",
+      "say": "「深さに関係なくまっすぐ下へ掘ってよい」とありました。土の壁が高くなるほど、崩れたときの危険は大きくなります。土が締まっているか、水を含んでいるかでも崩れやすさが変わります。深さと土の状態を見て掘り方を決めます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "深さに関係なく垂直に掘ってよい、と一律に認める点が誤りです。",
+      "say": "道具が手作業用でも、掘った後の土の壁の安全を考えます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,16 +103,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "手掘り掘削では、深さに関係なく垂直に掘ってよい。",
-      "error_span": "手掘り掘削では、深さに関係なく垂直に掘ってよい。",
+      "judgement_span": "深さに関係なく垂直に掘ってよい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "手掘り掘削では、深さに関係なく垂直に掘ってよい。",
-      "error_span": null,
+      "judgement_span": "深さに関係なく垂直に掘ってよい",
+      "error_span": "深さに関係なく垂直に掘ってよい",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
