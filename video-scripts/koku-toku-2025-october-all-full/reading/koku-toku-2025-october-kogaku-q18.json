@@ -1,0 +1,299 @@
+{
+  "question_id": "koku-toku-2025-october-kogaku-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/3/koku-toku-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述において空欄に入れるべき字句の正しい組合せを下の番号から選べ。\n\n回路の［A］を測定するときは、測定回路に直列に計器を接続し、［B］を測定するときは、測定回路に並列に計器を接続する。また、特に［C］を測定するときは、極性を間違わないよう注意しなければならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 電流、B 電圧、C 直流"
+      },
+      {
+        "label_official": "2",
+        "text": "A 電流、B 電圧、C 交流"
+      },
+      {
+        "label_official": "3",
+        "text": "A 電圧、B 電流、C 直流"
+      },
+      {
+        "label_official": "4",
+        "text": "A 電圧、B 電流、C 交流"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "測る値と計器のつなぎ方に関する、空欄の正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。電流と電圧の測定。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述において空欄に入れるべき字句の正しい組合せを下の番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "回路の空欄エーを測定するときは、測定回路に直列に計器を接続し、空欄ビーを測定するときは、測定回路に並列に計器を接続する。また、特に空欄シーを測定するときは、極性を間違わないよう注意しなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー 電流、ビー 電圧、シー 直流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー 電流、ビー 電圧、シー 交流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー 電圧、ビー 電流、シー 直流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー 電圧、ビー 電流、シー 交流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "測る値と計器のつなぎ方に関する、空欄の正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。エー 電流、ビー 電圧、シー 直流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直列は、同じ流れの道に計器を入れることです。並列は、同じ二つの点の間に別の枝をつなぐことです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エー 電流、ビー 電圧、シー 直流。電流計を直列に入れ、電圧計は測る二点間に並列につなぐ。直流の測定では計器の極性に注意する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q18.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エー 電流、ビー 電圧、シー 交流。電流と電圧の接続の組合せは合うが、正負の極性に注意するのは直流の測定です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q18.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー 電圧、ビー 電流、シー 直流。直流の極性に注意する点は合っているが、直列につなぐのは電流計、並列につなぐのは電圧計です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q18.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エー 電圧、ビー 電流、シー 交流。電流計と電圧計の接続を取り違えている。正負の極性を確認すべきなのも交流ではなく直流です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.c15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "直列で電流を、並列で電圧を測り、直流では極性を確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A 電流、B 電圧、C 直流",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q18.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A 電流、B 電圧、C 交流",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q18.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 電圧、B 電流、C 直流",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q18.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 電圧、B 電流、C 交流",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q18.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.c10",
+        "q18.c11",
+        "q18.c12",
+        "q18.c13",
+        "q18.c14"
+      ],
+      "kind": "compare",
+      "title": "電流と電圧の測定",
+      "rows": [
+        [
+          "A 電流、B 電圧、C 直流",
+          "電流計を直列に入れ、電圧計は測る二点間に並列につなぐ"
+        ],
+        [
+          "A 電流、B 電圧、C 交流",
+          "電流と電圧の接続の組合せは合うが、正負の極性に注意するのは直流の測定です"
+        ],
+        [
+          "A 電圧、B 電流、C 直流",
+          "直流の極性に注意する点は合っているが、直列につなぐのは電流計、並列につなぐのは電圧計です"
+        ]
+      ],
+      "caption": "電流と電圧の測定"
+    }
+  ]
+}
