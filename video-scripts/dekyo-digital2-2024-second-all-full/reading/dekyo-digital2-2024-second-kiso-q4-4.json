@@ -1,0 +1,251 @@
+{
+  "question_id": "dekyo-digital2-2024-second-kiso-q4-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674655697142a.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674656d805321.pdf"
+  },
+  "original": {
+    "prompt": "平衡対ケーブルにおける誘導回線の信号電力をPSミリワット、被誘導回線の漏話による電力をPXミリワットとすると、漏話減衰量は、［エ］デシベルである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 log₁₀(Pₓ/Pₛ)"
+      },
+      {
+        "label_official": "2",
+        "text": "10 log₁₀(Pₛ/Pₓ)"
+      },
+      {
+        "label_official": "3",
+        "text": "20 log₁₀(Pₓ/Pₛ)"
+      },
+      {
+        "label_official": "4",
+        "text": "20 log₁₀(Pₛ/Pₓ)"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ピーエスとピーエックスを使い、漏話減衰量を表す式はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。漏話と信号の電力。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平衡対ケーブルにおける誘導回線の信号電力をピーエスミリワット、被誘導回線の漏話による電力をピーエックスミリワットとすると、漏話減衰量は、空欄エデシベルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピーエックスをピーエスで割った値の常用対数に10を掛けた値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "17.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーエスをピーエックスで割った値の常用対数に10を掛けた値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーエックスをピーエスで割った値の常用対数に20を掛けた値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "17.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピーエスをピーエックスで割った値の常用対数に20を掛けた値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "17.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーエスとピーエックスを使い、漏話減衰量を表す式はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "17.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「ピーエスをピーエックスで割った値の常用対数に10を掛けた値」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ピーエスをピーエックスで割った値の常用対数に10を掛けた値」という内容でした。漏話の減衰量は、元の信号に比べて漏れた信号がどれだけ小さいかです。このため、電力が大きい元の信号を分子、漏れた信号を分母にします。電力が10倍変わるごとに10デシベル変わるので、常用対数に10を掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "17.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「常用対数に20を掛ける」という内容でした。20を使うのは、同じインピーダンスで電圧などの振幅の比を扱うときです。この問題は電力の比です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "17.11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "元の電力を漏れた電力で割り、常用対数の10倍を取ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10 log₁₀(Pₓ/Pₛ)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "17.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "10 log₁₀(Pₛ/Pₓ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20 log₁₀(Pₓ/Pₛ)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "17.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20 log₁₀(Pₛ/Pₓ)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "17.09",
+        "17.10",
+        "17.11"
+      ],
+      "kind": "steps",
+      "title": "漏話と信号の電力",
+      "rows": [
+        [
+          "分子",
+          "元の信号電力"
+        ],
+        [
+          "分母",
+          "漏話の電力"
+        ],
+        [
+          "電力比の変換",
+          "常用対数 × 10"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PS",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーエス"
+    },
+    {
+      "literal": "PX",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーエックス"
+    }
+  ]
+}
