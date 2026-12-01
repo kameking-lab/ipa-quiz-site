@@ -106,7 +106,7 @@
       "id": "reveal-3",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コンバータ・レンジでは、速度比に比例して伝達効率が上昇する。",
+      "say": "正解は3番。コンバータ・レンジで効率が速度比に比例するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "伝達効率と速度比の関係は単純な比例直線ではありません。",
+      "say": "3番では、速度比が倍になれば伝達効率も同じ割合で上がるとしていました。速度比は、エンジン側に対する出力側の回転の速さです。油を介して回すと、伝わる回す力の比も一緒に変わります。伝達効率は、速度比だけに比例する値ではありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。カップリング・レンジではステータによるトルク増大がなくなる。",
+      "say": "1番。カップリング・レンジで力を増幅しないという記述です。入出力の回転の差が小さくなり、油の流れを返して力を増す働きがなくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。タービン停止時は速度比ゼロでトルク比が最大。",
+      "say": "2番。出力側の羽根車が止まったときにトルク比が最大という記述です。出力側が止まっているので速度比は0でも、回そうとする力は出ています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クラッチ・ポイントは一般に速度比0.8から0.9程度。",
+      "say": "4番。クラッチ・ポイントの速度比はおよそ0.8から0.9という記述です。ここは、回す力を増幅する範囲から流体継手として働く範囲への境目です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "コンバータ・レンジで効率は変化するが、トルク比も変わる。",
+      "say": "油で力を伝えるときの効率は、速さの比と回す力の比の両方で決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "カップリング・レンジでは、トルクの増大作用は行われない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "トルク比は、タービン・ランナが停止（速度比ゼロ）しているときが最大である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -179,8 +179,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "コンバータ・レンジでは、速度比に比例して伝達効率が上昇する。",
-      "error_span": "コンバータ・レンジでは、速度比に比例して伝達効率が上昇する。",
+      "judgement_span": "速度比に比例して",
+      "error_span": "速度比に比例して",
       "reason_mode": "detailed",
       "covered_by": [
         "reason"
@@ -191,7 +191,7 @@
       "verdict": "correct",
       "judgement_span": "クラッチ・ポイントの速度比は、一般に0.8～0.9程度である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
@@ -207,6 +207,28 @@
       "literal": "～",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "速度比と伝達の状態",
+      "rows": [
+        [
+          "速度比0",
+          "出力は停止、トルク比は最大"
+        ],
+        [
+          "コンバータ・レンジ",
+          "速度比とトルク比が変わる"
+        ],
+        [
+          "速度比約0.8〜0.9",
+          "クラッチ・ポイント"
+        ]
+      ],
+      "caption": "効率は速度比だけに比例しない",
+      "after_segment": "reason"
     }
   ]
 }

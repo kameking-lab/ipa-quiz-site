@@ -102,7 +102,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。オクタン価を高めることで、高圧縮比でもノッキングが発生しにくくなる。",
+      "say": "正解は1番。オクタン価が高いと高い圧縮比でもノッキングしにくいという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "オクタン価は耐ノック性の指標。高いほど高圧縮比でもノッキングを起こしにくい。",
+      "say": "1番では、オクタン価が高い燃料は強く圧縮してもノックしにくいとしていました。ノックは、混合気の一部が予定より急に燃えて振動する現象です。オクタン価は、この異常燃焼への強さを表す値です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。改質は低オクタン価の原料を高オクタン価成分へ変える。",
+      "say": "2番。改質で高いオクタン価を低くするという記述です。改質では成分の構造を変えて、オクタン価を高めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。オクタン価は標準燃料との比較で定める値で、実際のイソオクタン含有率ではありません。",
+      "say": "3番。実際に含むイソオクタンの割合という記述です。オクタン価は、基準となる燃料と燃やし方を比べて決めた値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。直留ガソリンは一般にオクタン価が低く、そのままでは自動車用として最適ではありません。",
+      "say": "4番。原油をそのまま蒸留して得たガソリンは高いオクタン価だという記述です。直留ガソリンは一般に低く、他の成分や工程で調整します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "高オクタン価は耐ノック性が高い。",
+      "say": "オクタン価は燃料の中身の割合ではなく、ノックの起こりにくさを測る指標です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "改質ガソリンとは、高オクタン価のガソリンを低オクタン価のガソリンに転換したものである。",
       "error_span": "改質ガソリンとは、高オクタン価のガソリンを低オクタン価のガソリンに転換したものである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "オクタン価とは、そのガソリンに含まれるイソオクタンの混合割合をいう。",
       "error_span": "オクタン価とは、そのガソリンに含まれるイソオクタンの混合割合をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -185,10 +185,32 @@
       "verdict": "incorrect",
       "judgement_span": "直留ガソリンは、原油から直接蒸留して得られるガソリンで、オクタン価が高く自動車用としては最も適している。",
       "error_span": "直留ガソリンは、原油から直接蒸留して得られるガソリンで、オクタン価が高く自動車用としては最も適している。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "オクタン価の読み方",
+      "rows": [
+        [
+          "値が高い",
+          "ノックが起きにくい"
+        ],
+        [
+          "数値の決め方",
+          "基準燃料との比較"
+        ],
+        [
+          "ガソリンの改質",
+          "成分を変えてオクタン価を高める"
+        ]
+      ],
+      "caption": "実際のイソオクタン含有率とは別",
+      "after_segment": "reason"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-4",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは、0、ビーは、1、キューは、1です。",
+      "say": "正解は4番。入力エーが0、ビーが1で、出力キューを1とする行です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "長方形の1以上は、入力エーとビーの少なくとも一方が1なら成り立つという条件です。出口の小さな丸で、その判定を反転します。したがって、出力キューが1になるのは、入力が二つとも0のときだけです。4番はビーが1なのに出力を1としているため、不適切です。",
+      "say": "4番は、ビーだけが1のときに、出力も1になるという行です。中の判定は、入力に1が少なくとも1つあれば1になります。出口の丸は判定をひっくり返す印です。ビーが1なら中の判定は1なので、実際の出力は0になります。1番。エーが1、ビーが0で、出力は0という行です。エーだけでも、中の判定が1になり、出口では0です。2番。エーもビーも1で、出力は0という行です。1が2つあっても、中の判定は1ですから、出口では0です。3番。エーもビーも0で、出力は1という行です。中の判定が0になる唯一の組合せなので、出口で1になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "出力端に小さな丸が付く論理記号では、内部の判定が反転します。",
+      "say": "出力が1になるのは、2つの入力がどちらも0のときだけです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "A：1、B：0、Q：0",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "A：1、B：1、Q：0",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "A：0、B：0、Q：1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason"
       ]
@@ -189,8 +189,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "A：0、B：1、Q：1",
-      "error_span": "A：0、B：1、Q：1",
+      "judgement_span": "Q：1",
+      "error_span": "Q：1",
       "reason_mode": "detailed",
       "covered_by": [
         "reason"
@@ -242,5 +242,42 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "2つの入力と反転後の出力",
+      "rows": [
+        [
+          "A：1、B：0",
+          "中の判定1 → Qは0"
+        ],
+        [
+          "A：1、B：1",
+          "中の判定1 → Qは0"
+        ],
+        [
+          "A：0、B：0",
+          "中の判定0 → Qは1"
+        ],
+        [
+          "A：0、B：1",
+          "中の判定1 → Qは0"
+        ]
+      ],
+      "caption": "出口の丸は判定を反転",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/d1967c346a7a9f0e3a3c72cd4c25af9c992271b6d2b19b27e0aeeb4b499d8fb8.webp"
+  ],
+  "figure_regions": [
+    [
+      0.124,
+      0.391,
+      0.764,
+      0.568
+    ]
   ]
 }

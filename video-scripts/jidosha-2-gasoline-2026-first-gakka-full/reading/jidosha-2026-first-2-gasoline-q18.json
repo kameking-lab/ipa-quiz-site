@@ -130,7 +130,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "図はタイヤの一部分に生じた局部摩耗。過大なマイナス・キャンバなら内側ショルダが周方向に偏摩耗するため、図の原因としては合わない。",
+      "say": "4番は、車輪の上側が内へ傾き過ぎるという原因です。この傾きはタイヤの内側を強く路面に押し付けるため、内側の縁が1周にわたって減りやすくなります。問題のように、トレッドの限られた部分に斑点状の摩耗ができる場合とは減り方が違います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ドラム偏心で制動力が周期的に変わると局部摩耗を招く。",
+      "say": "1番。ブレーキ・ドラムの中心がずれるという原因です。車輪が回る中でブレーキの強さが周期的に変わり、一部が減りやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ベアリングのがたでタイヤの接地が不安定になり局部摩耗を招く。",
+      "say": "2番。車輪を支えるベアリングががたつくという原因です。車輪の向きや接地の力が安定せず、局所的に摩耗します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アンバランスによる振動は局部摩耗の原因となります。",
+      "say": "3番。車輪のバランスが悪いという原因です。回転に伴う振動で、路面への当たり方が場所によって変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "局部摩耗と片側一周の偏摩耗は、摩耗が広がる方向で見分けます。",
+      "say": "斑点状に減るのか、内側が1周にわたって減るのかで、原因を絞れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "ブレーキ・ドラムの偏心",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
       ]
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "ホイール・ベアリングのがた",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "ホイール・バランスの不良",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -216,5 +216,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "タイヤの減り方",
+      "rows": [
+        [
+          "斑点状の局部摩耗",
+          "ドラムの偏心・軸受のがた・車輪の振動"
+        ],
+        [
+          "内側の縁が1周減る",
+          "マイナス・キャンバが過大"
+        ]
+      ],
+      "caption": "タイヤが路面に強く当たる場所",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/7aac7022da075b91f179ed2606008ce7888dd0fb842d5935941fa3dc619f7f1a.webp"
+  ],
+  "figure_regions": [
+    [
+      0.527,
+      0.109,
+      0.759,
+      0.229
+    ]
   ]
 }

@@ -149,7 +149,7 @@
       "id": "reveal-2",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄イは、オン、空欄ロは、ロータ・コイル、空欄ハは、オフです。",
+      "say": "正解は2番。イはオン、ロはロータ・コイル、ハはオフです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "発電開始時はトランジスタ1を連続オンにしてロータ・コイルへ励磁電流を流す。ピー端子の電圧が上がるとトランジスタ2をオフにし、チャージ・ランプを消す。",
+      "say": "2番は、トランジスタ1がオン、電流が流れる先はロータ・コイル、トランジスタ2はオフです。ロータは回転する部分で、そこに電流を流すと発電に必要な磁石の働きが生まれます。発電が始まってピー端子の電圧が上がると、トランジスタ2が切れ、警告ランプが消えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "発電電圧が上がる過程では、励磁の回路と表示ランプの回路をそれぞれ追います。",
+      "say": "発電を始める電流は回転側に流れ、発電を検知すると表示の回路が切れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -292,5 +292,42 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "発電開始とランプの動き",
+      "rows": [
+        [
+          "トランジスタ1",
+          "ON"
+        ],
+        [
+          "ロータ・コイル",
+          "電流が流れて磁界ができる"
+        ],
+        [
+          "P端子",
+          "発電で電圧が上がる"
+        ],
+        [
+          "トランジスタ2",
+          "OFF・チャージランプ消灯"
+        ]
+      ],
+      "caption": "励磁と表示は別の経路",
+      "after_segment": "reason"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/automotive/6121c51a1a4263758cd5a6ed8f5b09cc760eb9e8d098e59361da984074f610d0.webp"
+  ],
+  "figure_regions": [
+    [
+      0.132,
+      0.482,
+      0.846,
+      0.747
+    ]
   ]
 }

@@ -103,7 +103,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。混合気の空燃比が大き過ぎる場合は、着火ミスは発生しないが、逆に小さ過ぎる場合は、燃焼が円滑に行われないため、着火ミスが発生する。",
+      "say": "正解は1番。空燃比が大き過ぎる場合は着火ミスが起きないという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "空燃比が大き過ぎて混合気が薄くなっても、火炎が維持できず着火ミスが起こります。",
+      "say": "1番では、空気が多過ぎても着火ミスは起きないとしていました。空燃比が大きいとは、燃料に対して空気の割合が大きいことです。燃料が薄過ぎると、火花を飛ばしても炎が育たず、着火に失敗することがあります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -121,7 +121,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。高熱価型は受熱面積とガス・ポケットが小さく、熱を逃がしやすい。",
+      "say": "2番。高熱価型は炎にさらされる面が小さいという記述です。ガス・ポケットも小さく、受けた熱を逃がしやすい構造です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。細い中心電極は電界を集中させ、放電と火炎核の成長を助ける。",
+      "say": "3番。中心電極を細くすると火花が飛びやすいという記述です。細い先端に電気の力が集中し、小さな炎が育ちやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -137,7 +137,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。電極が火炎核の熱を奪い過ぎたり、流速が速過ぎたりすると失火しやすい。",
+      "say": "4番。電極が炎を冷ます場合や混合気が速過ぎる場合に失火しやすいという記述です。小さな炎は熱を奪われたり流されたりすると消えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "濃過ぎる場合だけが原因ではありません。",
+      "say": "着火ミスは、混合気が濃過ぎるときにも、薄過ぎるときにも起こります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "高熱価型プラグは、低熱価型プラグと比較して、火炎にさらされる部分の表面積及びガス・ポケットの容積が小さい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
       ]
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "スパーク・プラグの中心電極を細くすると、飛火性が向上するとともに着火性も向上する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
       ]
@@ -186,10 +186,32 @@
       "verdict": "correct",
       "judgement_span": "着火ミスは、電極の消炎作用が強過ぎるとき、又は吸入混合気の流速が高過ぎる（速過ぎる）場合に起きやすい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "火花が飛んだ後の着火ミス",
+      "rows": [
+        [
+          "混合気が薄過ぎる",
+          "燃料が少なく炎が続かない"
+        ],
+        [
+          "電極の消炎作用",
+          "小さな炎から熱を奪う"
+        ],
+        [
+          "混合気の流れが速い",
+          "炎が育つ前に流される"
+        ]
+      ],
+      "caption": "火花が出ても炎が育つとは限らない",
+      "after_segment": "reason"
     }
   ]
 }
