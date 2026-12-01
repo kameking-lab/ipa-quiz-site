@@ -1,0 +1,248 @@
+{
+  "question_id": "radio21-general2-2026-09-kogaku-b-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/general2/2026-09/sogo-tu-2-kogaku-b-kaito.pdf"
+  },
+  "original": {
+    "prompt": "周波数が1.5〔MHz〕で電界強度が400〔μV/m〕の到来電波を、ループ面の面積が0.2〔m²〕で巻数10のループアンテナによって受信したとき、ループアンテナに誘起する電圧の値として、最も近いものを下の番号から選べ。",
+    "conditions": [
+      "ただし、ループ面の面積をS〔m²〕、巻数をN、波長をλ〔m〕とすれば、アンテナの実効高h_eは、次式で表されるものとする。また、電波の到来方向とループ面とのなす角度は60度とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "35〔μV〕"
+      },
+      {
+        "label_official": "2",
+        "text": "26〔μV〕"
+      },
+      {
+        "label_official": "3",
+        "text": "19〔μV〕"
+      },
+      {
+        "label_official": "4",
+        "text": "13〔μV〕"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ループアンテナの誘起電圧として、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問A10。ループアンテナの誘起電圧。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数が1.5メガヘルツで電界強度が400マイクロボルト毎メートルの到来電波を、ループ面の面積が0.2平方メートルで巻数10のループアンテナによって受信したとき、ループアンテナに誘起する電圧の値として、最も近いものを番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、ループ面の面積をエス、単位は平方メートル、巻数をエヌ、波長をラムダ、単位はメートルとすれば、アンテナの実効高エイチイーは次の式で表されるものとする。また、電波の到来方向とループ面とのなす角度は60度とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "full",
+      "role": "condition",
+      "source_ref": "formula-1",
+      "say": "実効高エイチイーは、2パイ、巻数エヌ、面積エスの積を波長ラムダで割った値です。単位はメートルです。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。35マイクロボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。26マイクロボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。19マイクロボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。13マイクロボルト。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ループアンテナの誘起電圧として、最も近いものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。13マイクロボルトです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "1.5メガヘルツの波長は200メートルです。2パイに10と0.2をかけ、200で割ると実効高は約0.0628メートル。到来方向とループ面のなす角60度のコサインは0.5なので、400に0.0628と0.5をかけ、約12.6マイクロボルトになります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "入射方向が傾いているときは、実効高に角度による係数をかけます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "35〔μV〕",
+      "error_span": "35〔μV〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "26〔μV〕",
+      "error_span": "26〔μV〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "19〔μV〕",
+      "error_span": "19〔μV〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "13〔μV〕",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μV/m",
+      "meaning": "単位または比",
+      "reading": "マイクロボルト毎メートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "略語または規格の記号",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "〔MHz〕",
+      "meaning": "単位",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": "ただし、ループ面の面積をS〔m²〕、巻数をN、波長をλ〔m〕とすれば、アンテナの実効高h_eは、次式で表されるものとする。また、電波の到来方向とループ面とのなす角度は60度とする。",
+      "meaning": "原文の式・参照・表記",
+      "reading": "ただし、ループ面の面積をエス、単位は平方メートル、巻数をエヌ、波長をラムダ、単位はメートルとすれば、アンテナの実効高エイチイーは次の式で表されるものとする。また、電波の到来方向とループ面とのなす角度は60度とする。"
+    },
+    {
+      "literal": "μV",
+      "meaning": "略語または規格の記号",
+      "reading": "マイクロボルト"
+    },
+    {
+      "literal": "h_e=2πNS/λ〔m〕",
+      "meaning": "原文の式・参照・表記",
+      "reading": "実効高エイチイーは、2パイ、巻数エヌ、面積エスの積を波長ラムダで割った値です。単位はメートルです。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "formula-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "original": "h_e=2πNS/λ〔m〕"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "問題に即した判定と計算",
+      "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q10"
+    }
+  ]
+}
