@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。板の厚さです。",
+      "say": "正解はロ。ノギスで板の厚さを測れます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "板を外側測定用のジョウで挟んで厚さを読み取れます。ノギスで直接測れる寸法に該当します。角度や形状の精度を調べる項目と、二面間の長さを測る項目を分けて考えます。",
+      "say": "ロの板の厚さは、板の表面から裏面までの距離です。ノギスは、動くつめで物を挟み、つめの間隔を目盛りから読める道具です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。定盤の真直度は、基準に対する形状のずれを調べるものです。板厚を測るようなノギスの用途とは異なります。",
+      "say": "ハの定盤の真直度は、面に沿った線がまっすぐかどうかです。板を挟むノギスで測る厚さとは、調べるものが違います。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。刃先角は角度の測定です。長さを測るノギスで、そのまま測定する項目ではありません。",
+      "say": "イの刃先角は、刃の2つの面の間の角度です。長さを読むノギスではなく角度を調べる道具を使います。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。回転軸の振れは、軸を回したときの変位を調べます。ノギスで静的な寸法を測ることとは異なります。",
+      "say": "ニの回転軸の振れは、軸を回したときの位置のずれです。よく使うのは、軸の表面の動きを測るダイヤルゲージです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "角度や形状の精度を調べる項目と、二面間の長さを測る項目を分けて考えます。",
+      "say": "ノギスは物を挟んだり、測る先を中へ入れたりして、長さを読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "刃先角",
-      "error_span": "刃先角",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "定盤の真直度",
-      "error_span": "定盤の真直度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -190,9 +190,35 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "回転軸の振れ",
-      "error_span": "回転軸の振れ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "測る量で道具を選ぶ",
+      "rows": [
+        [
+          "板の厚さ",
+          "ノギスで挟んで測る"
+        ],
+        [
+          "刃先角",
+          "角度を測る道具"
+        ],
+        [
+          "回転軸の振れ",
+          "位置の変化を測る道具"
+        ]
+      ]
     }
   ]
 }

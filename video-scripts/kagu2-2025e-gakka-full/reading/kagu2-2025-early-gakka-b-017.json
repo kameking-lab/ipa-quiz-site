@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。かんな刃の刃先回転円の下端です。",
+      "say": "正解はロ。かんな刃の刃先が回転して通る円の、最も低い位置です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "刃先回転円の下端が、加工で仕上がる面の高さを決めます。プレッシャバーの調整もこの切削基準に合わせて考えます。",
+      "say": "ロは刃先回転円の下端です。刃が回ると刃先は円を描き、その一番下で木を削ります。プレッシャバーは板を押さえる部品なので、削る位置を基準に高さを合わせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。チップブレーカは切削部の近くにある部品ですが、この問題のプレッシャバーの高さの基準としては選びません。",
+      "say": "イのチップブレーカは、削りくずを折って紛れ込みにくくする部品です。その下端は、刃が実際に通る最下点とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。上部送り込みローラは材を送るための部品です。この設問で指定されたプレッシャバー高さの基準ではありません。",
+      "say": "ハの上部送り込みローラは、上から板に当たって機械へ送る部品です。その下端は板を送る位置で、刃先が削る高さではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。下部ローラは材を支える部品です。切削高さを示す刃先回転円の下端とは役割が異なり、正答の基準ではありません。",
+      "say": "ニの下部ローラは、下から材を支えて送ります。上端は材を支える位置なので、刃先の最も低い位置とは区別します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "プレッシャバーの調整もこの切削基準に合わせて考えます。",
+      "say": "プレッシャバーの高さは、実際に板を削る刃先の位置を基準にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "チップブレーカの下端",
-      "error_span": "チップブレーカの下端",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "上部送り込みローラの下端",
-      "error_span": "上部送り込みローラの下端",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -190,9 +190,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "下部ローラの上端",
-      "error_span": "下部ローラの上端",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "自動一面かんな盤で高さを合わせる基準",
+      "rows": [
+        [
+          "刃先回転円の下端",
+          "実際に木を削る位置"
+        ],
+        [
+          "ローラ",
+          "材を送る位置"
+        ]
+      ]
     }
   ]
 }

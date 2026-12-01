@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。乾電池や蓄電池、バッテリ、の電流は、交流である。",
+      "say": "誤っているのはハ。電池から取り出す電流は直流です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "乾電池や蓄電池から取り出す電流は直流です。これを交流としている点が誤りで、この肢を選びます。電源の種類と電流の向きの変わり方を対応させて考えます。",
+      "say": "ハは乾電池や蓄電池から流れる電流を交流としています。電池はプラスとマイナスの端子の役割が決まっているため、回路を流れる電気は直流です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。直流は流れる向きが一方向です。電流の方向を周期的に変える交流と区別した、正しい記述です。",
+      "say": "イは、直流がいつも同じ向きに流れるという記述です。向きが同じでも、電流の大きさが変わることはあります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。交流は流れの向きが周期的に反転します。直流との違いを述べており、この記述は正しいです。",
+      "say": "ロは、交流の向きが周期的に変わるという記述です。周期的とは、一定の間隔で同じ変化を繰り返すことです。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。エーは電流の単位アンペアの記号です。電気抵抗のオーム、電圧のブイと区別した正しい記述です。",
+      "say": "ニは、電流の大きさをアンペアで表すという記述です。記号はエーで、電圧を表すボルトとは別の単位です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "電源の種類と電流の向きの変わり方を対応させて考えます。",
+      "say": "流れる向きが一方向なら直流で、向きが周期的に反転するなら交流です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "乾電池や蓄電池(バッテリ)の電流は、交流である",
-      "error_span": "乾電池や蓄電池(バッテリ)の電流は、交流である",
+      "judgement_span": "交流である",
+      "error_span": "交流である",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -213,6 +213,28 @@
       "literal": "V",
       "meaning": "英字の読み",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "電流が流れる方向",
+      "rows": [
+        [
+          "直流",
+          "同じ向き。電池など"
+        ],
+        [
+          "交流",
+          "向きが周期的に反転"
+        ]
+      ]
     }
   ]
 }
