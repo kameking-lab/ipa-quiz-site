@@ -1,0 +1,132 @@
+{
+  "question_id": "henatsuki-kumitate1-2024-early-gakka-a-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B37-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%A4%89%E5%9C%A7%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B37-%E9%9B%BB%E6%B0%97%E6%A9%9F%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E5%A4%89%E5%9C%A7%E5%99%A8%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。巻線の短絡時の力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同心配置されている二巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "短絡時には軸方向だけでなく半径方向にも電磁力が働きます。内外の巻線に圧縮、拡張の力が生じるため、半径方向の支持も必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "短絡時の巻線には、軸方向と半径方向の両方に力が働きます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "error_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "列挙の区切り",
+      "reading": "、"
+    }
+  ]
+}
