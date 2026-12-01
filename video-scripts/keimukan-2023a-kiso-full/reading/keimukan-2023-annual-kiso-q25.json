@@ -1,0 +1,257 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=22",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "我が国の天気に関する記述として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冬は、シベリア気団が発達すると、南高北低の気圧配置になり北西の偏西風が吹く。強い冬型の気圧配置が続くと太平洋側では大雪となることがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "春は、移動性高気圧と温帯高気圧が交互に通過して、晴れが続く安定した温暖な気候となる。また、黄砂が季節風に流されて飛来することがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "夏が近づく頃にオホーツク海気団と小笠原気団の境目にできる温暖前線を梅雨前線という。梅雨の初期に東から湿った空気が大量に流れ込むと、集中豪雨になりやすい。"
+      },
+      {
+        "label_official": "4",
+        "text": "夏は、強い日ざしにより地表付近の大気が温められると、局地的な上昇気流が生じ積乱雲が発達しやすい。積乱雲は、激しい雷雨をもたらすことがある。"
+      },
+      {
+        "label_official": "5",
+        "text": "秋は、台風が接近することが多く、北から湿った空気が大量に流れ込むと豪雨が発生することがある。台風は、日本の北方海上で発生し、偏西風に流されて南下してくる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "日本の季節と天気について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q25.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。日本の季節と天気。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q25.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "我が国の天気に関する記述として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q25.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冬は、シベリア気団が発達すると、南高北低の気圧配置になり北西の偏西風が吹く。強い冬型の気圧配置が続くと太平洋側では大雪となることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q25.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。春は、移動性高気圧と温帯高気圧が交互に通過して、晴れが続く安定した温暖な気候となる。また、黄砂が季節風に流されて飛来することがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q25.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。夏が近づく頃にオホーツク海気団と小笠原気団の境目にできる温暖前線を梅雨前線という。梅雨の初期に東から湿った空気が大量に流れ込むと、集中豪雨になりやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q25.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。夏は、強い日ざしにより地表付近の大気が温められると、局地的な上昇気流が生じ積乱雲が発達しやすい。積乱雲は、激しい雷雨をもたらすことがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q25.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。秋は、台風が接近することが多く、北から湿った空気が大量に流れ込むと豪雨が発生することがある。台風は、日本の北方海上で発生し、偏西風に流されて南下してくる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q25.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本の季節と天気について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q25.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。夏は、強い日ざしにより地表付近の大気が温められると、局地的な上昇気流が生じ積乱雲が発達しやすい。積乱雲は、激しい雷雨をもたらすことがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q25.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「夏は、強い日ざしにより地表付近の大気が温められると、局地的な上昇気流が生じ積乱雲が発達しやすい。積乱雲は、激しい雷雨をもたらすことがある」という内容でした。日射によって温められた地表付近の空気は上昇しやすくなる。水蒸気が十分にあると積乱雲が発達して、局地的な激しい雷雨となることがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q25.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「冬は、シベリア気団が発達すると、南高北低の気圧配置になり北西の偏西風が吹く。強い冬型の気圧配置が続くと太平洋側では大雪となることがある」という内容でした。冬型の気圧配置は西高東低である。北西の季節風が日本海を渡ると雪雲ができ、日本海側で降雪が多くなりやすい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q25.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「春は、移動性高気圧と温帯高気圧が交互に通過して、晴れが続く安定した温暖な気候となる。また、黄砂が季節風に流されて飛来することがある」という内容でした。春は移動性高気圧と温帯低気圧が交互に通過して天気が周期的に変わりやすい。黄砂は西方の乾燥地域から偏西風などで運ばれることがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q25.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「夏が近づく頃にオホーツク海気団と小笠原気団の境目にできる温暖前線を梅雨前線という。梅雨の初期に東から湿った空気が大量に流れ込むと、集中豪雨になりやすい」という内容でした。梅雨前線は異なる性質の気団の境界に停滞する前線であり、通常の温暖前線とは異なる。暖湿気が流入すると強い雨をもたらすことがある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q25.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「秋は、台風が接近することが多く、北から湿った空気が大量に流れ込むと豪雨が発生することがある。台風は、日本の北方海上で発生し、偏西風に流されて南下してくる」という内容でした。台風は通常、熱帯の暖かい海上で発生し、その後日本付近に北上する。日本の北で発生して南下するという説明は逆である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q25.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日射で地面近くの空気が温まり、水蒸気が多いと積乱雲が発達しやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "冬は、シベリア気団が発達すると、南高北低の気圧配置になり北西の偏西風が吹く。強い冬型の気圧配置が続くと太平洋側では大雪となることがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q25.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "春は、移動性高気圧と温帯高気圧が交互に通過して、晴れが続く安定した温暖な気候となる。また、黄砂が季節風に流されて飛来することがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q25.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "夏が近づく頃にオホーツク海気団と小笠原気団の境目にできる温暖前線を梅雨前線という。梅雨の初期に東から湿った空気が大量に流れ込むと、集中豪雨になりやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q25.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "夏は、強い日ざしにより地表付近の大気が温められると、局地的な上昇気流が生じ積乱雲が発達しやすい。積乱雲は、激しい雷雨をもたらすことがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q25.c10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "秋は、台風が接近することが多く、北から湿った空気が大量に流れ込むと豪雨が発生することがある。台風は、日本の北方海上で発生し、偏西風に流されて南下してくる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q25.c14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q25.c10",
+        "kiso.q25.c15"
+      ],
+      "kind": "table",
+      "title": "日本の季節と天気",
+      "rows": [
+        [
+          "判断のポイント",
+          "日射によって温められた地表付近の空気は上昇しやすくなる"
+        ]
+      ]
+    }
+  ]
+}

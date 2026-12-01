@@ -1,0 +1,320 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "表は、ある国の2015～2020年の穀物（米、小麦）と肉類（牛肉、豚肉、鶏肉）の生産量の推移を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2015年の「穀物生産量」を100とした指数でみると、2020年の「穀物生産量」の指数は、75を下回っている。"
+      },
+      {
+        "label_official": "2",
+        "text": "2019年において、「米」の対前年減少量（絶対値）は、「小麦」のそれを下回っている。"
+      },
+      {
+        "label_official": "3",
+        "text": "「肉類生産量」に占める「豚肉」の割合は、全ての年で8割を超えている。"
+      },
+      {
+        "label_official": "4",
+        "text": "2016～2020年において、「鶏肉」の対前年増加量が最も多いのは、2017年である。"
+      },
+      {
+        "label_official": "5",
+        "text": "「牛肉」の2015年に対する2017年の増加率は、「豚肉」のそれより大きい。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "生産量の増減について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。生産量の増減。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q20.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q20.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、ある国の2015から2020年の穀物、米、小麦、と肉類、牛肉、豚肉、鶏肉、の生産量の推移を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q20.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "列は2015年から2020年、単位は千トンです。穀物の合計は、17121、16510、17102、14721、14225、14130。米は8320、8270、8352、7890、7623、7560。小麦は8801、8240、8750、6831、6602、6570です。肉類の合計は2150、2330、2648、3077、3998、4412です。牛肉は151、191、202、254、231、212。豚肉は1571、1680、1951、2301、3228、3619。鶏肉は428、459、495、522、539、581です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q20.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2015年の「穀物生産量」を100とした指数でみると、2020年の「穀物生産量」の指数は、75を下回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q20.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2019年において、「米」の対前年減少量、絶対値、は、「小麦」のそれを下回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q20.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「肉類生産量」に占める「豚肉」の割合は、全ての年で8割を超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q20.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2016から2020年において、「鶏肉」の対前年増加量が最も多いのは、2017年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q20.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。「牛肉」の2015年に対する2017年の増加率は、「豚肉」のそれより大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q20.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生産量の増減について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q20.c11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。「牛肉」の2015年に対する2017年の増加率は、「豚肉」のそれより大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q20.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「「牛肉」の2015年に対する2017年の増加率は、「豚肉」のそれより大きい」という内容でした。2015年から2017年に、牛肉は151から202に増えました。差の51を151で割ると約33.8パーセントです。豚肉は1571から1951で、差の380を1571で割って約24.2パーセント。牛肉の増加率の方が大きくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q20.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2015年の「穀物生産量」を100とした指数でみると、2020年の「穀物生産量」の指数は、75を下回っている」という内容でした。2020年の値14130を2015年の17121で割って100を掛けると約82.5である。2015年を100としたとき75を下回らない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q20.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「2019年において、「米」の対前年減少量、絶対値、は、「小麦」のそれを下回っている」という内容でした。2018年から2019年の米の減少は7890引く7623イコール267千ティーである。小麦は229千ティー減っており、米の方が減少量は大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q20.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「「肉類生産量」に占める「豚肉」の割合は、全ての年で8割を超えている」という内容でした。2015年は肉類2150千ティーのうち豚肉は1571千ティーで約73パーセントである。8割を超えない年があるので、全ての年には当てはまらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q20.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2016から2020年において、「鶏肉」の対前年増加量が最も多いのは、2017年である」という内容でした。2017年の鶏肉の増加量は495引く459イコール36千ティーである。2020年には581引く539イコール42千ティー増えており、2017年より大きい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q20.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "増加率を比べるときは、増加した量を増える前の量で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2015年の「穀物生産量」を100とした指数でみると、2020年の「穀物生産量」の指数は、75を下回っている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q20.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2019年において、「米」の対前年減少量（絶対値）は、「小麦」のそれを下回っている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q20.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「肉類生産量」に占める「豚肉」の割合は、全ての年で8割を超えている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q20.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2016～2020年において、「鶏肉」の対前年増加量が最も多いのは、2017年である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q20.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "「牛肉」の2015年に対する2017年の増加率は、「豚肉」のそれより大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q20.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "t",
+      "meaning": "英字・略号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "列は2015年から2020年、単位は千トンです。穀物の合計は、17121、16510、17102、14721、14225、14130。米は8320、8270、8352、7890、7623、7560。小麦は8801、8240、8750、6831、6602、6570です。肉類の合計は2150、2330、2648、3077、3998、4412です。牛肉は151、191、202、254、231、212。豚肉は1571、1680、1951、2301、3228、3619。鶏肉は428、459、495、522、539、581です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2023/kiso/q20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q20.c12",
+      "kind": "calc",
+      "title": "生産量の増減",
+      "rows": [
+        [
+          "牛肉",
+          "(202−151)÷151≒33.8 %"
+        ],
+        [
+          "豚肉",
+          "(1951−1571)÷1571≒24.2 %"
+        ]
+      ],
+      "pinned_numbers": [
+        "2015年と2017年",
+        "牛肉151と202",
+        "豚肉1571と1951"
+      ],
+      "progressive": true
+    }
+  ]
+}

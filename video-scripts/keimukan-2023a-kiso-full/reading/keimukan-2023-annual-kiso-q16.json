@@ -1,0 +1,366 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=16",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "生年月日の数の和を考える。例えば、平成20年3月12日生まれの場合、生年月日の数の和は、20＋3＋12=35となる。いま、A、B、Cの3人について、次のことが分かっているとき、Bの生まれた日とCの生まれた月の組合せとして正しいのはどれか。",
+    "conditions": [
+      "○ A、B、Cは全員平成12年生まれである。",
+      "○ Aは6月生まれ、Bは12月生まれである。",
+      "○ AとCは、生まれた月は異なっているが生まれた日は同じである。",
+      "○ Aの生年月日の数の和は25の倍数である。",
+      "○ Bの生年月日の数の和は24の倍数である。",
+      "○ Cの生年月日の数の和は23の倍数である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "24日、3月"
+      },
+      {
+        "label_official": "2",
+        "text": "24日、4月"
+      },
+      {
+        "label_official": "3",
+        "text": "24日、5月"
+      },
+      {
+        "label_official": "4",
+        "text": "25日、3月"
+      },
+      {
+        "label_official": "5",
+        "text": "25日、4月"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "倍数と生年月日について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。倍数と生年月日。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生年月日の数の和を考える。例えば、平成20年3月12日生まれの場合、生年月日の数の和は、20足す3足す12イコール35となる。いま、エー、ビー、シーの3人について、次のことが分かっているとき、ビーの生まれた日とシーの生まれた月の組合せとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q16.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "○ エー、ビー、シーは全員平成12年生まれである。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "○ エーは6月生まれ、ビーは12月生まれである。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "○ エーとシーは、生まれた月は異なっているが生まれた日は同じである。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "○ エーの生年月日の数の和は25の倍数である。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "○ ビーの生年月日の数の和は24の倍数である。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "○ シーの生年月日の数の和は23の倍数である。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q16.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。24日、3月。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q16.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。24日、4月。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q16.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。24日、5月。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q16.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。25日、3月。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q16.c13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。25日、4月。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q16.c14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "倍数と生年月日について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q16.c15",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。24日、4月。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q16.c16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「24日、4月」という内容でした。ビーは年と月が12ずつなので、日が24なら合計48となる。エーの合計から日付は7日と分かり、シーは12プラス月プラス7が23になる4月である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q16.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「24日、3月」という内容でした。ビーの12月24日は合計48となり24の倍数である。ただし、シーが3月なら合計は12足す3足す7イコール22となり23の倍数ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q16.c18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「24日、5月」という内容でした。エーの合計は12足す6プラス日で、25となる日は7日である。シーが5月なら合計24になり、23の倍数を満たさない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q16.c19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「25日、3月」という内容でした。ビーが25日なら合計49になり、24で割り切れない。シーが3月なら合計22で、23の倍数にもならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q16.c20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「25日、4月」という内容でした。シーの4月は合計が23なので合っている。ビーは25日だと合計49になり、24の倍数にならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q16.c21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "日にちと月の取り得る範囲を使い、指定された倍数の候補を絞ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "24日、3月",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q16.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "24日、4月",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q16.c16"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "24日、5月",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q16.c18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "25日、3月",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q16.c19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "25日、4月",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q16.c20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q16.c16",
+      "kind": "calc",
+      "title": "倍数と生年月日",
+      "rows": [
+        [
+          "Bの年と月",
+          "12＋12＝24"
+        ],
+        [
+          "Bの和",
+          "48で、日は24"
+        ],
+        [
+          "Aの和",
+          "12＋6＋7＝25"
+        ],
+        [
+          "Cの和",
+          "12＋4＋7＝23"
+        ]
+      ],
+      "pinned_numbers": [
+        "平成12年",
+        "Aは6月",
+        "Bは12月"
+      ],
+      "progressive": true
+    }
+  ]
+}

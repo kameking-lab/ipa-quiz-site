@@ -1,0 +1,416 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "A～Dの4人のメンバーから成るXチームと、E～Hの4人のメンバーから成るYチームが卓球の対戦をした。試合形式には1対1で対戦するシングルスと2対2で対戦するダブルスがあり、両チームは、シングルス2試合（シングルス①、シングルス②）とダブルス3試合（ダブルス①、ダブルス②、ダブルス③）の合計5試合の対戦をした。次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "○ A～Hは、全員が2試合ずつ出場した。",
+      "○ Xチームは3勝2敗で、Xチームの4人の勝敗は全員1勝1敗であった。",
+      "○ Hは、出場した2試合にいずれも勝利した。",
+      "○ CとFが対戦した試合はなかった。",
+      "○ 各試合の出場者と勝利チームについて一部が分かっており、それは表のとおりである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは、シングルスでFに勝利した。"
+      },
+      {
+        "label_official": "2",
+        "text": "Cは、Aとダブルスに出場した。"
+      },
+      {
+        "label_official": "3",
+        "text": "Dは、シングルスでGに勝利した。"
+      },
+      {
+        "label_official": "4",
+        "text": "Gは、ダブルスで2試合に出場した。"
+      },
+      {
+        "label_official": "5",
+        "text": "Hは、シングルスでDに勝利した。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "試合の組合せについて、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。試合の組合せ。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q9.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q9.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからディーの4人のメンバーから成るエックスチームと、イーからエイチの4人のメンバーから成るワイチームが卓球の対戦をした。試合形式には1対1で対戦するシングルスと2対2で対戦するダブルスがあり、両チームは、シングルス2試合、シングルス①、シングルス②、とダブルス3試合、ダブルス①、ダブルス②、ダブルス③、の合計5試合の対戦をした。次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q9.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "○ エーからエイチは、全員が2試合ずつ出場した。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "○ エックスチームは3勝2敗で、エックスチームの4人の勝敗は全員1勝1敗であった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "○ エイチは、出場した2試合にいずれも勝利した。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "○ シーとエフが対戦した試合はなかった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "○ 各試合の出場者と勝利チームについて一部が分かっており、それは表のとおりである。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は試合、エックスチームの出場者、ワイチームの出場者、勝利チームです。シングルス1と2は、どちらの出場者も勝利チームも空欄です。ダブルス1にはエックスのエー、ビー、ワイのジー、エイチが出ます。ダブルス2で分かる出場者はワイのイーで、勝ったのはワイです。ダブルス3のエックスはビーとディー、ワイはイーと空欄で、勝利チームは空欄です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q9.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、シングルスでエフに勝利した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シーは、エーとダブルスに出場した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q9.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーは、シングルスでジーに勝利した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q9.c13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジーは、ダブルスで2試合に出場した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q9.c14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エイチは、シングルスでディーに勝利した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q9.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "試合の組合せについて、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q9.c16",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーは、シングルスでエフに勝利した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーは、シングルスでエフに勝利した」という内容でした。エイチが出るダブルス①と②はワイが勝ち、残る三試合はエックスが勝つ。シングルスはエックスのエー、シーとワイのエフ、ジーとなり、シーはエフと対戦しないのでエーがエフに勝つ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「シーは、エーとダブルスに出場した」という内容でした。エーは敗戦のダブルス①にビーと出場し、残る1試合は勝ったシングルスである。シーと出場したダブルスはない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q9.c19",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ディーは、シングルスでジーに勝利した」という内容でした。ディーは勝ったダブルス③に出場している。1勝1敗の条件からもう一試合は敗戦のダブルス②であり、シングルスには出ない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q9.c20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ジーは、ダブルスで2試合に出場した」という内容でした。ジーはダブルス①に出ているが、もう一試合はシーとのシングルスである。ダブルスに二度出るのは、例えばエイチやイーである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q9.c21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エイチは、シングルスでディーに勝利した」という内容でした。エイチはワイが勝った二つのダブルスに出場する。両チームの勝敗とエイチの2勝の条件から、エイチはシングルスに出ていない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q9.c22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出場者を確定できる試合から表を埋め、まだ対戦できる人を絞ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aは、シングルスでFに勝利した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q9.c17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Cは、Aとダブルスに出場した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Dは、シングルスでGに勝利した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c19"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Gは、ダブルスで2試合に出場した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Hは、シングルスでDに勝利した。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字・略号",
+      "reading": "エックス"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・略号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字・略号",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字・略号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字・略号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は試合、エックスチームの出場者、ワイチームの出場者、勝利チームです。シングルス1と2は、どちらの出場者も勝利チームも空欄です。ダブルス1にはエックスのエー、ビー、ワイのジー、エイチが出ます。ダブルス2で分かる出場者はワイのイーで、勝ったのはワイです。ダブルス3のエックスはビーとディー、ワイはイーと空欄で、勝利チームは空欄です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2023/kiso/q09.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q9.c17",
+        "kiso.q9.c22"
+      ],
+      "kind": "table",
+      "title": "試合の組合せ",
+      "rows": [
+        [
+          "ダブルス1と2",
+          "Yチームが勝つ"
+        ],
+        [
+          "残る3試合",
+          "Xチームが勝つ"
+        ],
+        [
+          "シングルス",
+          "XのAとC、YのFとG"
+        ],
+        [
+          "対戦",
+          "AがFに勝つ"
+        ]
+      ]
+    }
+  ]
+}

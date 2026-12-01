@@ -1,0 +1,335 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "図のように、半径がr［m］の動滑車と定滑車を使って重さF［N］の物体を引き上げるときに必要な、ひもを引く力の大きさ［N］は次のうちではどれか。",
+    "conditions": [
+      "ただし、滑車やひもの重さ、摩擦力などの影響は考えないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "F/4"
+      },
+      {
+        "label_official": "2",
+        "text": "F/3"
+      },
+      {
+        "label_official": "3",
+        "text": "F/2"
+      },
+      {
+        "label_official": "4",
+        "text": "F/r"
+      },
+      {
+        "label_official": "5",
+        "text": "2F/r"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "動滑車と定滑車について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q22.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。動滑車と定滑車。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q22.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q22.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように、半径がアール、エム、の動滑車と定滑車を使って重さエフ、エヌ、の物体を引き上げるときに必要な、ひもを引く力の大きさ、エヌ、は次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q22.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、滑車やひもの重さ、摩擦力などの影響は考えないものとする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q22.c05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ひもの左端は天井に固定されています。ひもは左から下に延びて、重さエフが付いた動滑車の下を回り、上の定滑車を通って右側へ下がります。右端を下向きに引きます。両方の車輪の半径はアールです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q22.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エフを4で割った力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q22.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エフを3で割った力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q22.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エフを2で割った力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q22.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エフをアールで割った力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q22.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エフの2倍をアールで割った力。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q22.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "動滑車と定滑車について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q22.c12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エフを2で割った力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q22.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エフを2で割った力」という内容でした。動滑車を上に引くひもは左右2本で、同じ1本のひもなので張力は同じです。荷物の重さエフを2本で等分して支えます。定滑車は引く向きを変えるので、手で引く力はエフの半分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q22.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エフを4で割った力」という内容でした。物体とともに動く滑車を支えるひもは二本である。重さを四本が分担する場合のエフ、4にはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q22.c15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エフを3で割った力」という内容でした。定滑車を通った後に引く部分は、動滑車を直接支える三本目のひもではない。物体の重さを分担するのは二本である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q22.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エフをアールで割った力」という内容でした。必要な力は滑車の半径ではなく、動滑車を支えるひもの本数と重さで決まる。エフ、アールは力を長さで割っており、求める力の単位とも合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q22.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「エフの2倍をアールで割った力」という内容でした。定滑車は力の向きを変え、動滑車を二本のひもが支える。半径アールに反比例する2ファラド、アールという値にはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q22.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "動滑車を直接支えているひもの本数を数えると、手で引く力を求められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "F/4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q22.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "F/3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q22.c15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "F/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q22.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "F/r",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q22.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2F/r",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q22.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "r",
+      "meaning": "英字・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・略号",
+      "reading": "エム"
+    },
+    {
+      "literal": "F",
+      "meaning": "数値の単位",
+      "reading": "ファラド"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・略号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式または区切りの記号",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ひもの左端は天井に固定されています。ひもは左から下に延びて、重さエフが付いた動滑車の下を回り、上の定滑車を通って右側へ下がります。右端を下向きに引きます。両方の車輪の半径はアールです。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2023/kiso/q22.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q22.c13",
+      "kind": "calc",
+      "title": "動滑車と定滑車",
+      "rows": [
+        [
+          "動滑車を支えるひも",
+          "2本"
+        ],
+        [
+          "それぞれにかかる力",
+          "F/2"
+        ],
+        [
+          "定滑車",
+          "力の向きを変える"
+        ]
+      ],
+      "pinned_numbers": [
+        "荷物の重さF",
+        "ひも2本"
+      ],
+      "progressive": true
+    }
+  ]
+}

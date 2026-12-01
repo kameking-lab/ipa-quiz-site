@@ -1,0 +1,302 @@
+{
+  "question_id": "keimukan-2023-annual-kiso-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010537.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000010537.pdf#page=31"
+  },
+  "original": {
+    "prompt": "図のような展開図となる立方体は、次のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の形"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の形"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の形"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の形"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の形"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "立方体の展開図について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。立方体の展開図。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q14.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような展開図となる立方体は、次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q14.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "展開図の中央は6の面です。左が3、右が2、上が5、下が1です。1の下に4がつながります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。上面は6、正面は1、右面は3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。上面は4、正面は2、右面は6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。上面は5、正面は3、右面は4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q14.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。上面は2、正面は4、右面は5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。上面は1、正面は5、右面は3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q14.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "立方体の展開図について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q14.c11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。上面は2、正面は4、右面は5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「上面は2、正面は4、右面は5。」という内容でした。反対の面は1と5、2と3、4と6である。上面を2、正面を4にして展開図の辺をたどると、右面に5が来る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「上面は6、正面は1、右面は3。」という内容でした。正面を1、上面を6にそろえると、右面は2になる。右面に3が来るこの並びは、面が巡る向きと一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「上面は4、正面は2、右面は6。」という内容でした。4と6は展開図を組み立てると向かい合う。右面の6と上面の4が接するこの並びにはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q14.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「上面は5、正面は3、右面は4。」という内容でした。上面を5、正面を3にすると、6が右面となる。4は6と向かい合うため、このときは左面に来る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q14.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「上面は1、正面は5、右面は3。」という内容でした。1と5は向かい合う面である。両方が上面と正面に見える配置はできない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q14.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず向かい合う面を決め、隣り合う面の左右の順も確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図4の形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q14.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図5の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "展開図の中央は6の面です。左が3、右が2、上が5、下が1です。1の下に4がつながります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2023/kiso/q14.webp",
+    "/questions/keimukan/2023/kiso/q14-1.webp",
+    "/questions/keimukan/2023/kiso/q14-2.webp",
+    "/questions/keimukan/2023/kiso/q14-3.webp",
+    "/questions/keimukan/2023/kiso/q14-4.webp",
+    "/questions/keimukan/2023/kiso/q14-5.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q14.c12",
+        "kiso.q14.c17"
+      ],
+      "kind": "table",
+      "title": "立方体の展開図",
+      "rows": [
+        [
+          "反対にくる面",
+          "1と5、2と3、4と6"
+        ],
+        [
+          "向きをそろえる",
+          "上は2、前は4、右は5"
+        ]
+      ]
+    }
+  ],
+  "choiceImageUrls": {
+    "1": "/questions/keimukan/2023/kiso/q14-1.webp",
+    "2": "/questions/keimukan/2023/kiso/q14-2.webp",
+    "3": "/questions/keimukan/2023/kiso/q14-3.webp",
+    "4": "/questions/keimukan/2023/kiso/q14-4.webp",
+    "5": "/questions/keimukan/2023/kiso/q14-5.webp"
+  }
+}
