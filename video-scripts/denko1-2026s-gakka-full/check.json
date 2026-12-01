@@ -1,7 +1,7 @@
 {
   "revision_baseline": "b8dec90a0f5a4827b7d5310843a4f2707a8fa932",
   "unitId": "denko1-2026s-gakka-full",
-  "checked_at": "2026-12-01T09:48:54.958952+00:00",
+  "checked_at": "2026-12-01T11:43:11.049515+00:00",
   "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
   "brief_revision": "5878e89f7ed48de00b80e3a51a2c5ea105fda62d",
   "status": "pass_with_warnings",
@@ -140,7 +140,7 @@
         "prompt"
       ],
       "answer_official_label": "ハ",
-      "sha256": "9ba2335d70d711d28a8c1f7d133a2ef8ef29ff3aef38107ed54a56b1ca302ca1"
+      "sha256": "59355dd032a213d2c8501a42eafa1b2dd0f1d596987754ba81605940887232bf"
     },
     {
       "question_id": "denko1-2026-second-gakka-q9",
@@ -179,7 +179,7 @@
         "prompt"
       ],
       "answer_official_label": "ニ",
-      "sha256": "d388fd78b93e4724ed55680b9cd394ec8c004bc2c14a98d7117c7449adddf073"
+      "sha256": "078e7bc417a001f12cffda8026363ebe0e43f4a831794cd6bb4c8ebed98e70cd"
     },
     {
       "question_id": "denko1-2026-second-gakka-q12",
@@ -705,5 +705,330 @@
     "language": "Python 3 (standard library)",
     "source": "import json,re,subprocess,pathlib,hashlib,datetime,collections\nROOT=pathlib.Path.cwd();D=ROOT/'video-scripts/denko1-2026s-gakka-full'\nm=json.loads((D/'manifest.json').read_text());rev=m['source_revision'];raw=subprocess.check_output(['git','show',rev+':'+m['source_path']],text=True);qs=json.loads(raw)\nu=json.loads(subprocess.check_output(['git','show',m['brief_revision']+':ops/video/cloud-units.json'],text=True))\nu=next(x for x in u[m['channel']] if x['unitId']==m['unitId'])\nBASELINE='b8dec90a0f5a4827b7d5310843a4f2707a8fa932'\nOFFICIAL='ハロイハハロハハロニニニニイニロハロイイロニハイロハイハニロイイハニハハロハハハロニハイロハニニニロ'\nfail=[];warn=[];results=[];roles={'title','figure_notice','prompt','condition','figure_overview','choice','ask','reveal','reason','summary','recap','opening_note','cta'}\ntrans={'format','label','number_unit','formula','figure','oral_reference','oral_syntax'}\nraw_re=re.compile(r'[⇒→←↔≦≧≤≥①-⑳ⓐ-ⓩΩμ²³⁰¹⁴⁵⁶⁷⁸⁹⁻₀-₉ₙ√πΔθ％%×÷＝=+*/<>\\[\\]{}_^]|[A-Za-z]')\nprotected=['正しい','誤っている','適切','不適切','適当でない','含まれない','できる','できない','しなければならない','してはならない','のみ','限り','必ず','原則','例外','除く','ただし','全て','いずれか','少なくとも','以上','超える','未満','以下','以前','以後','まで','から']\nlabel_read={'イ':'い','ロ':'ろ','ハ':'は','ニ':'に'}\nassert m['questionIds']==u['questionIds']\nfiles={p.stem for p in (D/'reading').glob('*.json')}\nif files!=set(m['questionIds']):fail.append({'check':'question_ids','missing':sorted(set(m['questionIds'])-files),'extra':sorted(files-set(m['questionIds']))})\nfor qid,q in zip(m['questionIds'],qs):\n f=D/'reading'/f'{qid}.json';d=json.loads(f.read_text());errors=[];segs=d.get('segments',[])\n def need(ok,msg):\n  if not ok:errors.append(msg)\n for k in ['question_id','source_revision','source','original','ask','segments','explanations']:need(bool(d.get(k)),'missing_or_empty:'+k)\n need(d['question_id']==qid,'question_id');need(d['source_revision']==rev,'source_revision')\n for k in ['paper_url','answer_url']:need(bool(d['source'].get(k)),'source.'+k)\n for k in ['text','direction','selection']:need(bool(d['ask'].get(k)),'ask.'+k)\n need(d['original']['prompt']==q['question'],'original_prompt')\n need(d['original']['choices']==[{'label_official':l,'label_data':dict(zip('イロハニ','アイウエ'))[l],'text':t} for l,t in q['choices'].items()],'original_choices')\n need(d['original']['answer_official_label']==q['officialAnswer'],'official_answer')\n need(d['original']['answer_data_label']==dict(zip('イロハニ','アイウエ'))[q['officialAnswer']],'mapped_answer')\n ids=[s['id'] for s in segs];need(len(ids)==len(set(ids)),'unique_segment_ids')\n refs={s['source_ref'] for s in segs if s['role'] in ['prompt','condition','choice']}\n expected={'prompt'}|{f'choices[{l}]' for l in q['choices']}|{f'conditions[{i}]' for i in range(len(d['original']['conditions']))}\n need(expected<=refs,'source_ref_coverage:'+str(expected-refs))\n for s in segs:\n  for k in ['id','role','source_ref','say','transform_codes']:need(bool(s.get(k)),s.get('id','?')+':empty:'+k)\n  need(not re.search(r'できるです|設けるです|するです|丸(?:11|16|21|23|112)(?!\\d)',s['say']),s['id']+':ambiguous_or_unnatural_reading')\n  need(s['role'] in roles,s['id']+':role');need(set(s['transform_codes'])<=trans,s['id']+':transform_codes')\n  bad=sorted(set(raw_re.findall(s['say'])))\n  need(not bad,s['id']+':raw_symbols:'+''.join(bad))\n  need(not re.search(r'3秒|三秒|考えてください|考える時間',s['say']),s['id']+':pause_in_script')\n  if s['role'] not in ['figure_notice']:\n   need(not re.search(r'ここを見て|こちらをご覧|この赤い|下の表を見',s['say']),s['id']+':screen_dependent')\n choices=[s for s in segs if s['role']=='choice'];need([s.get('choice_label') for s in choices]==list(q['choices']),'choice_order')\n for l in q['choices']:\n  found=[s for s in choices if s.get('choice_label')==l];need(len(found)==1,'choice_count:'+l)\n  if found:\n   s=found[0];need(s['say'].startswith(label_read[l]+'。'),'spoken_label:'+l)\n   for word in protected:\n    if word in q['choices'][l]:need(word in s['say'],'choice_protected_word:'+l+':'+word)\n   nums=re.findall(r'\\d+(?:\\.\\d+)?',q['choices'][l].replace(' ',''))\n   if q['number'] not in [1,8,9]:\n    for num in nums:need(num in s['say'],'choice_number:'+l+':'+num)\n p=''.join(s['say'] for s in segs if s['role']=='prompt')\n for word in protected:\n  if word in q['question']:need(word in p,'prompt_protected_word:'+word)\n for num in re.findall(r'\\d+(?:\\.\\d+)?',q['question'].replace(' ','')):need(num in p,'prompt_number:'+num)\n ask=[s for s in segs if s['role']=='ask'];reveal=[s for s in segs if s['role']=='reveal'];need(len(ask)==len(reveal)==1,'ask_reveal_count')\n if ask and reveal:\n  need(max(segs.index(s) for s in choices)<segs.index(ask[0])<segs.index(reveal[0]),'sequence')\n  need(reveal[0]['choice_label']==q['officialAnswer'],'reveal_label')\n  need(reveal[0]['say'].startswith('正解は、'+label_read[q['officialAnswer']]+'。'),'reveal_spoken_label')\n # Unit readings are checked against their numeric context, not merely absence of symbols.\n for original,spoken in [(q['question'],p)]+[(q['choices'][l],next(x['say'] for x in choices if x['choice_label']==l)) for l in q['choices']]:\n  for value,unit in re.findall(r'(\\d+(?:\\.\\d+)?)\\s*(V|A|W|m)(?![A-Za-z])',original):\n   need(value+{'V':'ボルト','A':'アンペア','W':'ワット','m':'メートル'}[unit] in spoken,'number_unit_reading:'+value+unit)\n for e in d['explanations']:\n  need(e['verdict']==('correct' if e['choice_label']==q['officialAnswer'] else 'incorrect'),'verdict:'+e['choice_label'])\n  for k in ['choice_label','verdict','judgement_span','reason_mode','covered_by']:need(bool(e.get(k)),'explanation_empty:'+k)\n  need('error_span' in e,'error_span_field');need(e['reason_mode'] in ['detailed','brief','omitted_trivial'],'reason_mode')\n  need(all(i in ids for i in e['covered_by']),'covered_by')\n need(len(d['explanations'])==len(q['choices']),'explanation_count')\n if q.get('imageUrls') or q.get('choiceImageUrls'):\n  need(any(s['role']=='figure_notice' and s['say']=='次は図の問題です。画面を見られる方は図をご覧ください。' for s in segs),'figure_notice')\n  need(any(s['role']=='figure_overview' and s['say'] for s in segs),'figure_overview')\n\n original=json.loads(subprocess.check_output(['git','show',f'{BASELINE}:{f.relative_to(ROOT).as_posix()}'],text=True))\n editable_roles={'reveal','reason','summary'}\n def protected_content(doc):\n  return {key:([dict(segment,say=None) if segment['role'] in editable_roles else segment for segment in value] if key=='segments' else value)\n          for key,value in doc.items() if key not in {'explanations','visuals','imageUrls'}}\n need(protected_content(d)==protected_content(original),'original_and_pre_answer_preserved')\n need(all(a['say']!=b['say'] for a,b in zip(segs,original['segments']) if a['role'] in editable_roles),'post_answer_revised')\n number=int(qid.rsplit('-q',1)[1])\n need(q['officialAnswer']==OFFICIAL[number-1],'official_answer_pdf')\n image_urls=list(dict.fromkeys(url for figure in original.get('figures',[]) for url in figure.get('image_urls',[])))\n need(d.get('imageUrls',[])==image_urls and all((ROOT/'public'/u.lstrip('/')).is_file() for u in image_urls),'original_figure_files')\n if len(d['ask']['text'])>60:\n  warn.append({'code':'preserved_ask_length','question_id':qid,'detail':'元台本の問い直しを保持。'})\n reason_ids={seg['id'] for seg in segs if seg['role']=='reason'}\n for exp in d['explanations']:\n  need(set(exp['covered_by'])<=reason_ids,'explanation_uses_reason_segment')\n eligible={seg['id'] for seg in segs if seg['role'] in {'reason','summary','recap'}}\n used=set()\n for v in d.get('visuals',[]):\n  refs_for_slide=v['after_segment'] if isinstance(v['after_segment'],list) else [v['after_segment']]\n  rows=v['rows']\n  need(bool(refs_for_slide) and set(refs_for_slide)<=eligible and not used.intersection(refs_for_slide),'valid_visual_references')\n  used.update(refs_for_slide)\n  need(1<=len(rows)<=4 and all(len(row)>=2 and all(row) for row in rows),'visual_rows')\n  shown=''.join([v['title'],v['caption'],*(cell for row in rows for cell in row)])\n  need(not re.search(r'[一二三四五六七八九十百千万]+(?=つ|回|倍|人|秒|個|段階|年)',shown),'visual_number_format')\n if number in {*range(1,11),47,50}:\n  need(any(v.get('pinned_numbers') for v in d.get('visuals',[])),'pinned_calculation_inputs')\n if errors:fail.append({'question_id':qid,'errors':errors})\n results.append({'question_id':qid,'status':'fail' if errors else 'pass','covered_source_refs':sorted(refs),'answer_official_label':q['officialAnswer'],'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})\nwarn.append({'code':'law_reference_date_unconfirmed','severity':'warning','detail':'問題データと受験案内に法令基準日の明記が見つからない。日付を推定せず、冒頭と法令問題のsourceに未確認と記録。','source':'https://www.shiken.or.jp/construction/upload/r8psimokiannai2.pdf'})\nlog={'revision_baseline':BASELINE,'unitId':m['unitId'],'checked_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_revision':rev,'brief_revision':m['brief_revision'],'status':'fail' if fail else 'pass_with_warnings','question_count':len(results),'passed_questions':sum(r['status']=='pass' for r in results),'failure_count':len(fail),'warning_count':len(warn),'checks':['公式正答PDFと元台本の保持','図の参照先・スライドと計算条件','必須項目の存在と非空（該当なしのconditions配列とerror_span:nullは許容）','正本のprompt・選択肢の完全一致','prompt・conditions・全選択肢の発話source_ref網羅','保護語と数字の保持（式は明示的な全式読みを別途確認）','sayの未変換記号・英字残留','公式正答・サイト用対応ラベル・reveal・verdictの一致','全肢の順序とaskからrevealの順序','図の案内・要点説明','説明のcovered_byが存在するsegmentを参照'],'verdict_semantics':'verdictは設問に対する選択の適否。誤りを選ぶ問題ではstatement_verdictに記述自体の正誤を別記。','failures':fail,'warnings':warn,'results':results,'not_performed':['音声合成、VOICEVOX query照合、ASR、無音検査','動画・BGM・表示の検査','別モデルによるF-1〜F-3の制作工程査読'],'checker':{'language':'Python 3 (standard library)','source':pathlib.Path(__file__).read_text() if '__file__' in globals() else json.loads((D/'check.json').read_text())['checker']['source'],'rerun':'python3 -c \\'import json; exec(compile(json.load(open(\"video-scripts/denko1-2026s-gakka-full/check.json\"))[\"checker\"][\"source\"], \"/tmp/check_denko_video.py\", \"exec\"))\\''}}\n(D/'check.json').write_text(json.dumps(log,ensure_ascii=False,indent=2)+'\\n')\nprint(json.dumps({'status':log['status'],'passed':log['passed_questions'],'failures':fail,'warnings':warn},ensure_ascii=False,indent=2))\n\nraise SystemExit(1 if fail else 0)\n\n",
     "rerun": "python3 -c 'import json; exec(compile(json.load(open(\"video-scripts/denko1-2026s-gakka-full/check.json\"))[\"checker\"][\"source\"], \"/tmp/check_denko_video.py\", \"exec\"))'"
+  },
+  "aud10": {
+    "checked_at": "2026-12-01T20:44:33+09:00",
+    "origin_main_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+    "revision_branch": "cx/rev37-20261201",
+    "checked_questions": 50,
+    "changed_questions": 2,
+    "held_questions": 0,
+    "choices": 200,
+    "diagram_questions": 28,
+    "questions_with_visuals": 39,
+    "calc_slides": 12,
+    "checks": [
+      "manifestの問IDと台本ファイル、必須項目、発話のないセグメント、本文と選択肢の参照",
+      "origin/mainの正答と補正、公式正答、台本の正答ラベルと正解発表のラベル",
+      "原図参照、画面だけを指す発話、読み上げ用テキストに残った記号の候補",
+      "スライドの発話参照、行数、画面表示の数字、calcのpinned_numbers",
+      "解説のcovered_by、問い直しと題名の長さ・形式"
+    ],
+    "unit_checker": "pass",
+    "results": [
+      {
+        "question_id": "denko1-2026-second-gakka-q1",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "071403cd34cb2633f0b1f3d00513aa1b2985ba2d20da52116e757ead2b5bd107"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q2",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "16ca4d9d4eb73f09903f43caef9a54f9ac6477fce2b9b68367053b161da061a5"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q3",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "38caf5e6afc54e253baea6caf45a64de0c67d56ce8d9bc660c60fe8934158102"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q4",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "e1010074aad6b0255359b4b545bdeb22717d517662dc085ec5dd047d9b72b5f5"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q5",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "059192c1bb1ac05678e5fb82512076a45ed56020c1c9cbcb1ce910c811717d5f"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q6",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "4d7a3c3e48ac437291969cea33135e51c87a33591701166652475d11b2fe554d"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q7",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "ddb2e53ada5ab19feae45b0f464babb99a610df3fef46f304c9e1f7eadde3758"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q8",
+        "official_answer_source": "公式正答PDF",
+        "changed": true,
+        "sha256": "59355dd032a213d2c8501a42eafa1b2dd0f1d596987754ba81605940887232bf"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q9",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "67382ab0299553528d20d274e538d524fcc5e54e8b958f951d04f6e34c5b3178",
+        "observations": [
+          "問い直しが60字を超過"
+        ]
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q10",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "c47b9cd0b6b8ddca92a7fef343643ee061032cc421a82ad6132beb611dd22e9c"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q11",
+        "official_answer_source": "公式正答PDF",
+        "changed": true,
+        "sha256": "078e7bc417a001f12cffda8026363ebe0e43f4a831794cd6bb4c8ebed98e70cd"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q12",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "48fce8f56e9b939b5cd636c6e4a80d31583813f2a33698609a32ce5264d66cc0"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q13",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "26b9d528c333f754df09f3c51dee601666a19c5c963675bbd458fae3b056a86a"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q14",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "7266fd55164c6cf993f18e9edf38e90e57806dc092e2e4227cb1117b059755df"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q15",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "3f61f17f566d9872da47d86d4ca887259bc659e216e7a5112cb44f5c1918f5fe"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q16",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "93de21f2183b2632b98306794eed65af410efeb13bb185fdfbeb1825cb690b81"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q17",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "4c7d80f197f56290b0390cf2b35c3743a04f59fb88437bd5ade6903c12f955a1"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q18",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "78baf9e6216efcbfc08d314c55fd2feb17e570e72853077903a304481130c897"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q19",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "6b4a6ded1f0222ed701a3a006291c2e42a72f5983b939ca021d85a2ad763b2d5"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q20",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "7a0695fb8d7df4f10dc789de1ca0971f4ef208e578ce48c587cee76dd26b0fc3"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q21",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "8ae9743e98273ed6ee88102c6f562a2a414f5083f09cf4d4f6b721ab86d102c8"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q22",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "1eb58360b183dd5fe98e16918abe092feb2d2ada9d256182ec173cff5c175b5a"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q23",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "28a650be05f72f116ba1121aad56c302e9d5fa9a807de3590c40670a451110e8"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q24",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "3c299fb181d4d9d5fc31903572216f45482c3df3a71062c38dca58e21c5c317e"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q25",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "be4f6cf310fdc9fdcb9d05cdb3eef51b6074088bfc8dff43a68d9f61646077ab"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q26",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "6192b122e0f336e0620efac34a0066fecca2d1b62ce8df229d95793794ad429f"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q27",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "8c3f1b2446619e30b2f7297e2c107947b15076da20fd25e7c77faff14d7a1039"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q28",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "a6dd7b31c1ce77e45c88b74dd36bd836370429e90f632d24b0041ca318896cfd"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q29",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "d0b98894f3d173d695c21b4d9d8df26556cb005e0bf28f9811cdd82982cdeaf6"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q30",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "77c1850df206849e51bd0f1bb4297395900ad0342f612264c141be95410b8dbf"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q31",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "635f28581752df86871554db1e9e7d051fb3292e1bb4fc613eb5999b8df61cf9"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q32",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "11b3ebbd54c69a725698562f82e85b728d20fb24e21c43ef3fa391ca05198565"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q33",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "9d5cd6ba58df92d50a5d9fc55253687f8c54aa3f51dccfc2f1bf7178a1a7e6c9"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q34",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "2b5212e1a51bb1db1d7778a9838269b55c4e132da5b31ae758465e37afad47e8"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q35",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "3663ea3a4cb0c43ca8de1514773c3ff56bdc3e04cd3dbfcd0b6fc302caac7ac2"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q36",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "6580d92bbd0634826502469388ed3015db58c302b471c0c8a7d104a8a519ab61"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q37",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "c69620823e90c642fa5c6f068bc812b12c5a750ddf58722cc4d621d0f511ed75"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q38",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "bfa414fec3418e3494228bf57d66f1106f21ae9adc3201bba25e07bd5cb426c9"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q39",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "09b53b022e233f1aad69fd3e748b7828ba6a5ac6f8b0742258a0256b365fb10b"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q40",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "50571d5638dc73255e9e8b6d4f41ecc48033248826afa8c4456bf3eea01a7907"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q41",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "c79aa3e12b2f9217d05a6479c022d4f54c6ee76fa1616cb825ddb6f65482a7bc"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q42",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "4c45a3ddba4f97d310283ac6405c32d113629227c119f0a94f1144f455da15dc"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q43",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "d218f28c5141c3cc2cbb086758b92b89f4b872f8cab425292db652835da09c9c"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q44",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "f0fc68d5d8646b266c5a791e8271d8aceba9c7190905cf2e7205ebc07130a281"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q45",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "209d37a21c3a48435fe1f24ea9007c494d40c53b68d29d80203e11279197260b"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q46",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "29b6a8a185cf5da35a4591d3d3c819604fd077d29ec49cc6e2a0a3dfc9d46c60"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q47",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "1cebac46aaa759185b2bfe111393ff570e3957c941a09b8e3221a4fb0c281d59"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q48",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "d585fe4bcb80114902acee7807c1aa4dd3897610c33ac51c4335c14e5f652371"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q49",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "a3b9ac092dbc0ca1364dd3d8753d0dda6df9ee5d912421a5b9b51894594c08b7"
+      },
+      {
+        "question_id": "denko1-2026-second-gakka-q50",
+        "official_answer_source": "公式正答PDF",
+        "changed": false,
+        "sha256": "6e4f945f254130a4397cbb60d455216be76152765b1af0de63af6763313f80c9"
+      }
+    ]
   }
 }
