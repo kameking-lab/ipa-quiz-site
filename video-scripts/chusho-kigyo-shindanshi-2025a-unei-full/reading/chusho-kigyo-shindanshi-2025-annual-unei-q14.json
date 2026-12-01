@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢イ。1人完結型セルを導入する場合には、対象製品の日々の必要生産数量に1個当たりの作業時間を乗じたものを、稼働可能時間で除すことでセルの数を求める、という選択肢です。",
+      "say": "正解は、イです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "一人完結型セルでは、一日の必要数量に一個当たりの作業時間を掛け、必要な総作業時間を出します。それを一つのセルの稼働可能時間で割って必要数を求めます。",
+      "say": "一人完結型では、一人が製品を最初から最後まで作ります。一日の必要個数に、一個を作る時間を掛け、必要な作業時間を出します。それを一つのセルで一日に使える時間で割ると、必要なセルの数が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。1人完結型は広い工程を担当するため多能工化した作業者が適する。",
+      "say": "アは経験の少ない人を優先しています。一人でいくつもの作業を受け持つので、複数工程をこなせる人が向いています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。大量、安定品はライン生産に向き、ピーキュー分析で単純に最多品からセルへ移すわけではない。",
+      "say": "ウは生産量が多い順に切り替える考え方です。大量に同じ製品を作る場合は、ライン生産が適することもあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。工程分割し作業者へ割り当てるのはラインバランシングの説明で巡回式セルの定義ではない。",
+      "say": "エは分割した工程を作業者にバランスよく割り当てています。これはラインの作業配分の考え方です。巡回式では作業者が複数の工程を順に回ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。作業時間が長く複雑な製品を無条件に1人完結型へ選ぶことはできない。",
+      "say": "オは工程数が多く時間の長い製品を選んでいます。一人で無理なく一連の工程を担当できるかを確認して選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "セルの必要数は作業時間の需要と、一つのセルが提供できる時間から求めます。",
+      "say": "セル数は、必要な作業時間を一つのセルで使える時間で割って求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -256,6 +256,24 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "必要なセルの数",
+      "rows": [
+        [
+          "①全体の作業時間",
+          "必要個数×1個当たりの時間"
+        ],
+        [
+          "②必要なセル数",
+          "全体の作業時間÷1セルの稼働可能時間"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

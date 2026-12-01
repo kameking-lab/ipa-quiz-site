@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢エ。ビーとシーです。",
+      "say": "正解は、エです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ビーは誤ったプログラムの選択を防ぎ、シーはドリルの動作を制約して不適合を防ぎます。エーとディーは不適合が発生してから検知し、次工程への流出を抑える仕組みです。",
+      "say": "ビーは仕様の違うプログラムを選べないようにするので、加工前に誤りを防ぎます。シーはドリルを垂直にしか動かせないようにして、斜めの穴ができるのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。エーは切削後の短すぎる寸法を検知する仕組みで発生予防ではない。",
+      "say": "アは切削後の測定で短すぎる品を見つけるエーを含みます。エーの目的は、できた不適合品を次へ渡さないことです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。ビー、シーは合うがエーは発生後の不適合検知。",
+      "say": "イはビーとシーにエーを加えています。エーは切った後で不適合を判断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。エー、ディーはともに発生後の検出や排除。",
+      "say": "ウはエーとディーです。どちらも不適合が起きてから見つけて排除します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。シーは正しいがディーは色むら発生後のラインアウト。",
+      "say": "オのディーは色むらを見つけて品物を外します。加工の不適合そのものを防ぐシーとは分類が異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "不適合が起きる前の対策か、起きた後の検知かを見ます。",
+      "say": "不適合が起こる前に作業を制限するか、起こってから品物を取り除くかを見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -276,6 +276,23 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "自工程保証の仕組み",
+      "rows": [
+        [
+          "発生を防ぐ",
+          "b 誤ったプログラムを選べない・c ドリルの方向を固定"
+        ],
+        [
+          "流出を防ぐ",
+          "a 短い品を検出・d 色むらのある品を除く"
+        ]
+      ]
     }
   ]
 }

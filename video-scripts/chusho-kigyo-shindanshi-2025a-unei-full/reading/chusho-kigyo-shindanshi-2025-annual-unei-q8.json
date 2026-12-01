@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢オ。導入した設備の停止ロスを調査する目的で、時間稼働率を算出した、という選択肢です。",
+      "say": "正解は、オです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "時間稼働率は、設備を動かせる負荷時間に対する、実際に動いた時間の割合です。設備が止まる時間が長いほどこの割合は下がります。",
+      "say": "時間稼働率は、設備を動かす予定だった時間のうち、実際に動いた時間の割合です。故障などで設備が止まる時間が増えると下がるので、停止による損失を調べられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。操業度差異は原価、固定費配賦の指標で無災害日数の比較に使わない。",
+      "say": "アは無災害で動いた日数に操業度差異を使っています。操業度差異は、設備などの利用の程度が予定と異なるときの原価の差を調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。平均活性示数は運搬物の活性度を測る指標で作業者効率そのものではない。",
+      "say": "イは従業員の作業効率に平均活性示数を使っています。これは運搬物がどの程度動かしやすい状態にあるかを見る指標です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。度数率は労働災害の発生頻度で適合品率ではない。",
+      "say": "ウは合格品の割合に度数率を使っています。度数率を使うのは、労働災害がどれくらいの頻度で起きたかを調べるときです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。工程能力指数は品質規格に対する工程のばらつきで最大生産数量ではない。",
+      "say": "エは最大生産数に工程能力指数を使っています。この指数は、製品のばらつきが品質規格の幅に収まるかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "管理したい損失を捉えられる指標を選びます。",
+      "say": "設備の停止を見るなら、予定した稼働時間に対する実際の稼働時間が手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,6 +249,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "設備の時間稼働率",
+      "rows": [
+        [
+          "分子",
+          "実際の稼働時間"
+        ],
+        [
+          "分母",
+          "負荷時間"
+        ],
+        [
+          "停止時間が増える",
+          "時間稼働率は下がる"
+        ]
+      ]
     }
   ]
 }

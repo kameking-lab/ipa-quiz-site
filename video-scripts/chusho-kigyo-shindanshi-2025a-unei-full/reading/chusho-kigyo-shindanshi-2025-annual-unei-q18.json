@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ウ。エーとビーとディーです。",
+      "say": "正解は、ウです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "時点アルファでは累積投入から累積産出を引いた縦の差が仕掛量です。同じ個数が投入されてから産出されるまでの横の差は通過時間です。時点ベータで投入が緩やかになるので、仕掛量が増加するというシーは誤りです。投入の状態が同じなら、通過時間の短縮で仕掛量も減らせます。",
+      "say": "エーは時点アルファで、投入した累計から出た累計を引いた縦の差です。まだ工程内にある数量を表します。ビーの横の差は、同じ累計の数に達する時刻の差で、通過にかかる時間です。時点ベータの後は投入が緩やかになるので、シーがいうように仕掛量は増えません。ディーのように通過時間が短くなれば、同じ投入のもとで仕掛量を減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "二本の累積線は、同時点の差と同じ累積量での時間差を使い分けます。",
+      "say": "同じ時点で縦に見ると数量、同じ数量で横に見ると時間が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -274,6 +274,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "figure_marks",
+      "title": "累積線の読み方",
+      "rows": [
+        [
+          "A 縦の間隔",
+          "ライン内に残る数量"
+        ],
+        [
+          "B 横の間隔",
+          "投入から産出までの時間"
+        ],
+        [
+          "時点βの後",
+          "投入ペースが低下"
+        ]
+      ]
     }
   ]
 }

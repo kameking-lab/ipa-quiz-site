@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ウ。定期発注方式を採用している場合、発注から納品までの調達期間を長くすると、発注のための需要予測量は多くなる、という選択肢です。",
+      "say": "正解は、ウです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "定期発注では、次回発注までの期間と、発注してから届くまでの調達期間を合わせた範囲の需要を見込みます。調達期間が長くなると、その分だけ見込みの対象期間も長くなります。",
+      "say": "決まった間隔で発注する場合、次の発注までの日数に、発注から品物が届くまでの日数を足して需要を予測します。届くまでが長いほど対象期間が延び、予測する需要も増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。欠品確率を下げるには安全係数を高める。",
+      "say": "アは欠品を減らすため安全係数を下げています。係数を上げれば、見込みより多く売れた場合に備える在庫を増やせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。ダブルビンの発注量は発注点相当の一定量で、補充点の2倍ではない。",
+      "say": "イは二つの容器を使うダブルビン方式で、補充点の二倍を発注するとしています。片方が空になった時点で、もう片方を使いながら一定量を補充します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。発注間隔を長くすると1回の補充対象期間が長くなり、発注量は通常増える。",
+      "say": "エは発注の間隔を延ばすと一回の注文が減るとしています。次の発注までにカバーする期間が長くなるので、一回で補う量は通常増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。定量発注は需要に応じ発注点到達時刻が変わるため発注間隔は一定でない。",
+      "say": "オは定量発注で間隔が一定になるとしています。決まっているのは一回に発注する量で、発注点に達する時期は売れ方で変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "発注間隔と調達期間の両方を在庫でカバーする必要があります。",
+      "say": "定期発注の予測期間は、発注の間隔と調達にかかる期間の合計です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,6 +249,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "発注方式",
+      "rows": [
+        [
+          "定期発注",
+          "決まった時期に、必要な量を注文"
+        ],
+        [
+          "定量発注",
+          "発注点に達した時期に、一定量を注文"
+        ],
+        [
+          "定期発注の予測期間",
+          "発注間隔＋調達期間"
+        ]
+      ]
     }
   ]
 }

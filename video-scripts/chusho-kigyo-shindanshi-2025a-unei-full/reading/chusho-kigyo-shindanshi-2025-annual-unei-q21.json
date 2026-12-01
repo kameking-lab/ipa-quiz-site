@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ウ。200秒以上、300秒未満です。",
+      "say": "正解は、ウです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "稼働20日に一日7時間を掛け、秒に直すと50万4000秒です。必要な2000個で割ると一個当たり252秒なので、200秒以上300秒未満に入ります。",
+      "say": "二十日の稼働日に、一日の七時間を掛けると百四十時間です。一時間は三千六百秒なので、全体で五十万四千秒です。必要な二千個で割ると、一個当たり二百五十二秒です。二百秒以上、三百秒未満の範囲に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。252秒なので100秒未満ではない。",
+      "say": "アは百秒未満です。二百五十二秒は上限を超えています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。252秒は200秒以上の範囲。",
+      "say": "イは百秒以上、二百秒未満です。二百五十二秒は二百秒より長くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。252秒は300秒未満。",
+      "say": "エは三百秒以上、四百秒未満です。二百五十二秒は下限の三百秒に達しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。252秒は400秒未満。",
+      "say": "オは四百秒以上です。計算結果は四百秒を下回ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "タクトタイムは、使える時間を必要生産数で割った値です。",
+      "say": "一個に使える時間を求めるには、稼働時間を問題の秒にそろえてから個数で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,6 +249,46 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "タクトタイム",
+      "rows": [
+        [
+          "月の実稼働時間",
+          "20日×7時間＝140時間"
+        ],
+        [
+          "秒に換算",
+          "140×3,600＝504,000秒"
+        ],
+        [
+          "1個当たり",
+          "504,000÷2,000＝252秒"
+        ],
+        [
+          "該当範囲",
+          "200秒以上300秒未満"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "稼働日",
+          "20日"
+        ],
+        [
+          "1日の時間",
+          "7時間"
+        ],
+        [
+          "必要数",
+          "2,000個"
+        ]
+      ]
     }
   ]
 }

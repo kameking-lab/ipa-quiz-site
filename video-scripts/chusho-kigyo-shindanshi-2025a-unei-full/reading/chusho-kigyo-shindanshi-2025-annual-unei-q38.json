@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢オ。包装商品の荷姿や販売促進の情報です。",
+      "say": "正解は、オです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "先頭のインジケータは、同じ商品でも、集合包装の入数や荷姿、販促用などの商品単位を区別するために使います。",
+      "say": "ジーティーアイエヌ十四は、まとめて包装した商品などの識別に使います。先頭のインジケータで、同じ商品でも中に入る数や包装の形、販促用といった取引単位の違いを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。価格はインジケータ自体が表す内容ではない。",
+      "say": "アは販売価格を表すとしています。インジケータは価格を示す桁ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。原産国の識別番号ではない。",
+      "say": "イは商品がどの国で作られたかを表すとしています。この桁で分かるのは、包装された取引単位の違いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。製造日の符号ではない。",
+      "say": "ウは製造日を表すとしています。この桁に日付の情報はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。誤読防止用の数字は末尾のチェックデジット。",
+      "say": "エは誤読や入力間違いを検出する数字を挙げています。それは末尾のチェックデジットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "インジケータは包装された取引単位を識別するための桁です。",
+      "say": "先頭の桁は包装した取引単位を見分け、末尾の桁は読み取りの誤りを検出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -261,6 +261,23 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "GTIN-14の桁",
+      "rows": [
+        [
+          "先頭",
+          "インジケータ・取引単位の識別"
+        ],
+        [
+          "末尾",
+          "チェックデジット・誤りの検出"
+        ]
+      ]
     }
   ]
 }

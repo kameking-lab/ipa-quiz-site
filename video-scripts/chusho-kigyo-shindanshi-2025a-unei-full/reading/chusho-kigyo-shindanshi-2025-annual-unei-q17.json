@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ア。シーエフピー算定では、製品のライフサイクル全体を通して排出されるさまざまな温室効果ガスのうちシーオーツーの排出量のみを算定対象とする、という選択肢です。",
+      "say": "正解は、不適切なアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "温室効果ガスは製品のライフサイクル全体で捉え、種類の違うガスは二酸化炭素相当量に換算します。二酸化炭素そのものの排出だけを対象にするという記述が不適切です。",
+      "say": "アは二酸化炭素だけを集計しています。実際は、原材料の調達から廃棄までに出るさまざまな温室効果ガスを扱います。ガスによって温暖化への影響が異なるので、二酸化炭素に換算して足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。重要度が低い一部のプロセスをルールに従って除外する場合がある。",
+      "say": "イは一部の工程を対象から外せるとしています。影響が小さい工程は、条件を満たせば除外できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。どのプロセスを算定範囲に含めるかシステム境界を明確にする必要がある。",
+      "say": "ウは製品がたどる工程を明らかにすることです。どこまでを集計に入れるか先に決めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。各活動量に対応排出係数を掛け、対象プロセス分を合算するのが基本。",
+      "say": "エは工程ごとに活動量に排出係数を掛け、足し合わせています。使った電力などから排出量を求める基本の方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。境界外の削減、吸収量で排出量を相殺する考え方はオフセット。",
+      "say": "オは算定範囲の外での削減や吸収で排出を埋め合わせます。この方法をオフセットと呼びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "何を集計するかと、何を共通の単位にして表すかを分けて考えます。",
+      "say": "数えるガスはいくつもあります。共通の単位は二酸化炭素相当量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -281,6 +281,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "排出量の算定",
+      "rows": [
+        [
+          "範囲",
+          "製品のライフサイクル"
+        ],
+        [
+          "対象",
+          "さまざまな温室効果ガス"
+        ],
+        [
+          "共通の単位",
+          "CO₂相当量"
+        ]
+      ]
     }
   ]
 }

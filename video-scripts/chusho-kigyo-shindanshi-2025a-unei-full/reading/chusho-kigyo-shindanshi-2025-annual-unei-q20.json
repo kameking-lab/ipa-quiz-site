@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢イ。300です。",
+      "say": "正解は、イの三百円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "追加注文は余っている生産能力の範囲です。月給と減価償却費は増えないため、追加一個に必要な材料費200円と変動加工費100円を合計した300円が最低単価です。",
+      "say": "月に千個まで作れる工場で、八百個に百個を足して九百個です。設備も人員もそのままで対応するため、月給二十万円と減価償却費二十万円は変わりません。追加の一個で増えるのは、材料費二百円と変動加工費百円です。二つを足して三百円です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。200円では変動加工費100円を回収できず利益が減る。",
+      "say": "アの二百円では、材料費しかまかなえません。加工費の百円が不足します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。500円は利益を増やすが損益を減らさない最小単価ではない。",
+      "say": "ウの五百円では一個当たり二百円の利益増になります。利益を減らさずに受けられる最低額はさらに低くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。700円は必要な増分費用300円より高い。",
+      "say": "エの七百円では、追加で必要な三百円を四百円上回ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。エー社の900円と同額にする必要はなく、余剰能力を使う追加注文では増分費用が基準。",
+      "say": "オの九百円は既存のエー社の単価です。空きがあるので、追加注文の最低単価は追加の費用で決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "余剰能力内での追加受注は、注文によって増える費用を取り出して判断します。",
+      "say": "空いている生産能力を使う場合は、注文を受けたときに増える費用を一個当たりで考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -261,6 +261,46 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "追加注文の最低単価",
+      "rows": [
+        [
+          "受注後の数量",
+          "800＋100＝900個"
+        ],
+        [
+          "材料費",
+          "200円／個"
+        ],
+        [
+          "変動加工費",
+          "100円／個"
+        ],
+        [
+          "最低単価",
+          "200＋100＝300円／個"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "月の生産上限",
+          "1,000個"
+        ],
+        [
+          "月給",
+          "20万円"
+        ],
+        [
+          "減価償却費",
+          "20万円"
+        ]
+      ]
     }
   ]
 }

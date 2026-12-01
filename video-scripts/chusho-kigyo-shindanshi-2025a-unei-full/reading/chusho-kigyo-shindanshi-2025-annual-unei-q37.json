@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢イ。ディーピーエスは摘み取り方式ピッキングで利用され、ディーエーエスは種まき方式ピッキングで利用される機器である、という選択肢です。",
+      "say": "正解は、イです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ディーピーエスは摘み取り方式で、取り出す商品と個数を表示します。ディーエーエスは種まき方式で、どの仕分け先にいくつ入れるかを表示します。",
+      "say": "摘み取り方式は、注文ごとに品物を集めます。ディーピーエスが商品を取る棚と個数を表示します。種まき方式は、まとめて集めた品物を注文先ごとに配ります。ディーエーエスが入れ先と個数を表示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。エーエスエヌは出荷側が荷受側へ送る事前出荷情報で、荷受側が作成するものではない。",
+      "say": "アは荷物を受け取る側がエーエスエヌを作るとしています。事前出荷情報は、送り出す側から受け取る側に送ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。予約受付は到着の集中を緩和して荷待ちを減らす。集中させる目的ではない。",
+      "say": "ウはトラックを特定の時刻に集中させるための予約としています。予約受付は到着を分散して、荷待ちを減らすために使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。パレタイザは貨物をパレットへ積み付ける。取り卸しはデパレタイザ。",
+      "say": "エは荷をパレットから取り下ろす装置をパレタイザとしています。パレタイザは荷を積み、デパレタイザは荷を下ろします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。物流エービーシーは活動に基づき物流コストを算定する方法で、管理不可能な費用だけを求めない。",
+      "say": "オは管理できない費用を調べるとしています。物流エービーシーは、保管や仕分けなど行った活動ごとに物流費を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "表示が取り出し元を示すか、仕分け先を示すかで区別します。",
+      "say": "表示が、取り出す棚を示すか、品物を入れる仕分け先を示すかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -276,6 +276,23 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "ピッキングで使う表示",
+      "rows": [
+        [
+          "DPS・摘み取り",
+          "取り出し元と個数"
+        ],
+        [
+          "DAS・種まき",
+          "配る先と個数"
+        ]
+      ]
     }
   ]
 }

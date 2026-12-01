@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢イ。記述エー、正記述ビーは正しい、 記述シーは誤り、 記述ディーは誤りです。",
+      "say": "正解は、イです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "生産量を制約する工程を改善すると、別の工程が新しい制約になることがあります。他の工程はこの制約に合わせて動かすので、エーとビーが正しく、制約工程を改善せず他だけを速くするシーとディーは誤りです。",
+      "say": "エーのように、最も流れを遅くしている工程を改善すれば、次は別の工程が全体の制約になることがあります。ビーのように、他の工程の動きをその制約に合わせます。制約を残したまま他の工程だけを速くするシーとディーは誤りです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "選択肢ア。ディーを正とするが非ボトルネックの局所改善だけではシステム全体の制約は残る。",
+      "say": "アはディーを正しいとしています。制約のない工程を改善しても、全体を遅くしている工程がそのままなら、生産量はすぐには増えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。ビーを誤、ディーを正としているが、流れはボトルネックに従属させ、非制約改善は全体スループットを直接上げない。",
+      "say": "ウはビーを誤りとし、ディーを正しいとしています。作りすぎを防ぐには、他の工程を制約の処理能力に合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。エーを誤、シーを正とするが制約は移り得て、下流の速度だけでは制約は解消しない。",
+      "say": "エは制約が移ることを否定し、下流の改善だけで生産量が増えるとしています。現在の制約を改善するからこそ、次の制約が現れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。エー、ビー、シー、ディーの判断が制約工程の考え方と合わない。",
+      "say": "オはエーとビーを誤り、シーとディーを正しいとしています。全体に影響するのは、今の流れを最も強く制約している工程です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "全体の生産量を増やすには、現在の制約を見つけて改善します。",
+      "say": "ボトルネックを見つけて手を入れ、その後にどこが制約になったかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：正　　ｂ：誤　　ｃ：誤　　ｄ：正",
       "error_span": "ａ：正　　ｂ：誤　　ｃ：誤　　ｄ：正",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -276,6 +276,28 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "制約理論",
+      "rows": [
+        [
+          "①特定",
+          "全体を制約する工程を見つける"
+        ],
+        [
+          "②調整",
+          "他の工程を制約に合わせる"
+        ],
+        [
+          "③改善後",
+          "新しい制約を探す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

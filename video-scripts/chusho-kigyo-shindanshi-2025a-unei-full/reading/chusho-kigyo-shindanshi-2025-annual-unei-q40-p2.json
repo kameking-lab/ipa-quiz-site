@@ -144,7 +144,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢オ。5分の6です。",
+      "say": "正解は、オの五分の六です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "エーを買ったときのビーの購入割合は5分の3です。全レシートでビーを買った割合は、200足す1200足す1000足す600の3000枚を6000枚で割り、2分の1です。5分の3を2分の1で割ると5分の6です。",
+      "say": "エーを買ったときにビーも買う割合は、前の設問で求めた五分の三です。レシート全体でビーを買った人は、二百枚、千二百枚、千枚、六百枚を足して三千枚です。全体の六千枚で割ると二分の一です。五分の三を二分の一で割るため、五分の三に二を掛けると五分の六になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "リフト値は、条件付きの購入割合を、全体での購入割合と比べたものです。",
+      "say": "リフト値が一を超えるので、ビーは全体よりも、エーを買ったときの方が買われやすいと読めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -267,6 +267,46 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "AとBを買うパターンのリフト値",
+      "rows": [
+        [
+          "Bを含む",
+          "200＋1,200＋1,000＋600＝3,000枚"
+        ],
+        [
+          "全体でBを買う割合",
+          "3,000÷6,000＝1/2"
+        ],
+        [
+          "Aを買ったときのBの割合",
+          "3/5"
+        ],
+        [
+          "リフト値",
+          "(3/5)÷(1/2)＝6/5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全体",
+          "6,000枚"
+        ],
+        [
+          "Bを含む",
+          "3,000枚"
+        ],
+        [
+          "信頼度",
+          "3/5"
+        ]
+      ]
     }
   ]
 }

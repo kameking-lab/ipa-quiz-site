@@ -162,7 +162,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢イ。記述エー、正記述ビーは誤り、 記述シーは正しい、という選択肢です。",
+      "say": "正解は、イです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "運搬ごとの距離と回数を掛けて足すと現状は284です。逆行はフライス盤から旋盤への16回です。旋盤とフライス盤を入れ替えると距離と回数の積の合計は272なので12減ります。",
+      "say": "エーは、各経路の距離に運搬回数を掛け、すべて足した値です。今の配置では二百八十四です。ビーの逆行はフライス盤から旋盤に戻る十六回です。シーでは二つの盤を入れ替えると合計が二百七十二になります。二百八十四から二百七十二を引くと、十二減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "レイアウトの比較には、回数だけでなくその回数で移動する距離も使います。",
+      "say": "配置を比べるときは、運ぶ回数の多い経路が何メートルになるかも合わせて見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -275,6 +275,46 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "距離と運搬回数の比較",
+      "rows": [
+        [
+          "現状",
+          "各経路の距離×回数を合計して284"
+        ],
+        [
+          "逆行",
+          "フライス盤から旋盤への16回"
+        ],
+        [
+          "入れ替え後",
+          "同じ方法で272"
+        ],
+        [
+          "減少分",
+          "284−272＝12"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "現状",
+          "284"
+        ],
+        [
+          "変更後",
+          "272"
+        ],
+        [
+          "逆行",
+          "16回"
+        ]
+      ]
     }
   ]
 }

@@ -204,7 +204,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ア。商品の総移動距離、20利用する保管棚の数、3です。",
+      "say": "正解は、アです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "商品1から5を開始時刻順に、棚1、2、3、3、1に割り当てます。商品3の出庫後に棚3を商品4に、商品1の出庫後に棚1を商品5に使います。片道の距離の合計は10なので、入庫と出庫で20です。使用する棚は3つです。",
+      "say": "商品一から五を、保管を始める時刻の順に置きます。空いている棚で通用口に一番近い棚を選ぶと、一、二、三、三、一です。棚三は商品三の後で商品四に、棚一は商品一の後で商品五に使えます。片道は一、二、三、三、一を足して十です。入庫と出庫で十の二倍の二十になり、使う棚は三つです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "保管時間が重ならない商品は同じ棚を時間差で利用できます。",
+      "say": "保管する時間が重ならないときは、同じ棚を使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -290,6 +290,42 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "calc",
+      "title": "保管開始時刻順",
+      "rows": [
+        [
+          "商品1・2・3・4・5",
+          "棚1・2・3・3・1"
+        ],
+        [
+          "片道の合計",
+          "1＋2＋3＋3＋1＝10"
+        ],
+        [
+          "入庫と出庫の合計",
+          "10×2＝20"
+        ],
+        [
+          "利用する棚",
+          "3カ所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "片道合計",
+          "10"
+        ],
+        [
+          "移動回数",
+          "2回"
+        ]
+      ]
     }
   ]
 }

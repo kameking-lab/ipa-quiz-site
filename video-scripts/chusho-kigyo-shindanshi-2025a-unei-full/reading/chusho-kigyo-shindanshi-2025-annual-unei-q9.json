@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢ア。工程稼働の調整を通じて仕掛在庫を削減するために、かんばん方式を導入した、という選択肢です。",
+      "say": "正解は、アです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "かんばん方式では後工程が使った分を前工程が補充するため、必要量を超えて生産しにくくなり、仕掛在庫の削減につながります。",
+      "say": "かんばんで後の工程が使った品物と数量を前の工程に伝えます。前の工程がその分を補充すると、作りすぎを防ぎ、作りかけの品物の在庫を減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イ。ユー字ラインは多工程持ちなどに用いられ、振り向き動作の抑制を当然の目的とはしない。",
+      "say": "イは振り向く動作を減らすためにラインをユー字にしています。ユー字化は、一人が複数の工程を担当しやすくするためなどに使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "選択肢ウ。平準化は品種、量の変動をならし、段取り替え回数を単純に減らす施策とは異なる。",
+      "say": "ウは段取り替えの回数を減らすための平準化です。平準化が目指すのは、日によって作る品種や数量が大きく偏らないようにすることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "選択肢エ。異常の即時周知にはアンドン等を用いる。カムアップシステムの説明ではない。",
+      "say": "エは異常を伝える仕組みをカムアップシステムと呼んでいます。現場で異常をすぐ知らせる設備の例は、表示灯などを使うアンドンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "選択肢オ。内段取りの外段取り化は設備停止時間を減らすが、総工数の削減と同義ではない。",
+      "say": "オは外段取りにすると総工数が減るとしています。設備を動かしながら準備することの直接の効果は、設備を止める時間が短くなることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "かんばんは引き取りと補充のタイミング、数量を伝える手段です。",
+      "say": "仕掛品を減らしたいときは、次の工程で使った量に合わせて補充します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -256,6 +256,28 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "かんばん方式",
+      "rows": [
+        [
+          "①後工程",
+          "使った分を引き取る"
+        ],
+        [
+          "②かんばん",
+          "品目・数量を伝える"
+        ],
+        [
+          "③前工程",
+          "引き取った分を補充する"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

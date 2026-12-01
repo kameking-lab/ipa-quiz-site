@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、選択肢エ。6です。",
+      "say": "正解は、エの六です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ジョンソン法ではエー、シー、ディー、ビーの順に処理します。第一工程は18稼働して、第二工程は14稼働し、最後の仕事が終わるのは時点19です。非稼働時間はそれぞれ1と5なので、合計6です。",
+      "say": "作業時間が最も短い工程から選ぶジョンソン法を使います。第一工程の時間が最短なら前から、第二工程が最短なら後ろから置くと、エー、シー、ディー、ビーの順です。第一工程の作業時間は三、五、六、四で合計十八です。第二工程は四、七、二、一で合計十四です。第二工程で各仕事が終わる時点は七、十五、十七、十九です。全体の十九から作業時間を引くと、設備が止まる時間はそれぞれ一と五で、合わせて六です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "各機械の非稼働時間は、メイクスパンからその機械の作業時間合計を引いて求めます。",
+      "say": "メイクスパンは全体の終了時点です。そこから各機械が実際に働く時間を引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -245,6 +245,46 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jf-cmca.jp/attach/test/r07/1ji_seikai/d_v2_20250902.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "2台の非稼働時間",
+      "rows": [
+        [
+          "処理順",
+          "a → c → d → b"
+        ],
+        [
+          "第2工程の終了時点",
+          "7 → 15 → 17 → 19"
+        ],
+        [
+          "各機械の非稼働",
+          "19−18＝1、19−14＝5"
+        ],
+        [
+          "合計",
+          "1＋5＝6"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "第1工程の作業合計",
+          "18"
+        ],
+        [
+          "第2工程の作業合計",
+          "14"
+        ],
+        [
+          "メイクスパン",
+          "19"
+        ]
+      ]
     }
   ]
 }
