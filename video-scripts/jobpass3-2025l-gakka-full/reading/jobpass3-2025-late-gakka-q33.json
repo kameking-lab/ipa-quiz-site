@@ -1,0 +1,265 @@
+{
+  "question_id": "jobpass3-2025-late-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-3.pdf#page=19",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_07second-ans.pdf#page=1",
+    "attribution": "出典：職業教育・キャリア教育財団「ビジネス能力検定 ジョブパス」2025年度 問33。",
+    "official_question_label": "問題7(3)"
+  },
+  "original": {
+    "prompt": "＜資料２＞に関する記述について、適切なものを選択肢から選べ。",
+    "conditions": [
+      "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。Ａ店、Ｂ店、Ｃ店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ店の利益率は、すべての商品カテゴリーにおいて他の店舗よりも高い。"
+      },
+      {
+        "label_official": "イ",
+        "text": "同一の商品カテゴリーで、店舗間の利益率の差がもっとも大きいのは「化粧品」     である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "商品カテゴリーごとの利益率をみると、すべての店舗で、もっとも高いのは「医薬品」、もっとも低いのは「食品」である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "商品カテゴリーごとの利益率に関する記述として、適切なものを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問33。商品カテゴリー別利益率。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2024年の資料2は、店舗・商品カテゴリーごとの利益率です。エー店、ビー店、シー店の順に、医薬品は40パーセント、38パーセント、30パーセント。化粧品は30パーセント、30パーセント、20パーセント。日用品は25パーセント、20パーセント、20パーセント。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "食品は21パーセント、15パーセント、10パーセント。利益率のパーセント表示は、利益を売上高で割って100を掛けた値です。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ドラッグストア3店舗の資料です。資料1は売上高を示す積み上げ棒グラフ、資料2は利益率を示す棒グラフです。確かめる項目の数値を読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "資料2に関する記述について、適切なものを選択肢から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー店の利益率は、すべての商品カテゴリーにおいて他の店舗よりも高い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。同一の商品カテゴリーで、店舗間の利益率の差がもっとも大きいのは化粧品である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。商品カテゴリーごとの利益率をみると、すべての店舗で、もっとも高いのは医薬品、もっとも低いのは食品である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商品カテゴリーごとの利益率に関する記述として、適切なものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はウ。商品カテゴリーごとの利益率をみると、すべての店舗で、もっとも高いのは医薬品、もっとも低いのは食品であるです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "各店の利益率を比べると、エー店、ビー店、シー店のいずれでも最も高いのは医薬品、最も低いのは食品です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー店とビー店の化粧品はともに30パーセントです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。化粧品の差は10ポイントですが、食品では21パーセントと10パーセントで11ポイントの差があります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "店内の順位と、店舗間の差を分けて整理します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ店の利益率は、すべての商品カテゴリーにおいて他の店舗よりも高い",
+      "error_span": "Ａ店の利益率は、すべての商品カテゴリーにおいて他の店舗よりも高い",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "同一の商品カテゴリーで、店舗間の利益率の差がもっとも大きいのは「化粧品」     である",
+      "error_span": "同一の商品カテゴリーで、店舗間の利益率の差がもっとも大きいのは「化粧品」     である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "商品カテゴリーごとの利益率をみると、すべての店舗で、もっとも高いのは「医薬品」、もっとも低いのは「食品」である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "reading": "エー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "B",
+      "reading": "ビー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "C",
+      "reading": "シー",
+      "meaning": "英字のラベルまたは略語"
+    },
+    {
+      "literal": "＜資料２＞",
+      "reading": "資料2",
+      "meaning": "本文中の表記の読み"
+    },
+    {
+      "literal": "ア",
+      "reading": "ア",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "イ",
+      "reading": "イ",
+      "meaning": "公式選択肢ラベル"
+    },
+    {
+      "literal": "ウ",
+      "reading": "ウ",
+      "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ]
+}
