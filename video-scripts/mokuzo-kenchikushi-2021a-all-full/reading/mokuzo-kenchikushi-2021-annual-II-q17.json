@@ -1,0 +1,363 @@
+{
+  "question_id": "mokuzo-kenchikushi-2021-annual-II-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2021-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/mk/mk-mondai/mk-2021-1st-gokakukijun.pdf",
+    "law_reference_date": "2021-01-01"
+  },
+  "original": {
+    "prompt": "図のような敷地において、建築基準法上、新築することができる建築物の延べ面積（同法第52条第1項に規定する容積率の算定の基礎となる延べ面積）の最高限度は、次のうちどれか。ただし、特定道路の影響はないものとする。また、図に記載されているものを除き、地域、地区等及び特定行政庁の指定・許可等はないものとし、川を除き、図に示す範囲に高低差はないものとする。\n\n計算式 ／ 延べ面積の最高限度",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(9× 10) × (4× 4/10) ＋ (10× 10) × (6× 6/10) ／ 504 m²"
+      },
+      {
+        "label_official": "2",
+        "text": "(9× 10) × 20/10＋ (10× 10) × (6× 6/10) ／ 540 m²"
+      },
+      {
+        "label_official": "3",
+        "text": "(9× 11) × 20/10＋ (10× 11) × 40/10／ 638 m²"
+      },
+      {
+        "label_official": "4",
+        "text": "(9× 12) × 20/10＋ (10× 12) × (6× 6/10) ／ 648 m²"
+      },
+      {
+        "label_official": "5",
+        "text": "(9× 12) × 20/10＋ (10× 12) × 40/10／ 696 m²"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "容積率について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。容積率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような敷地において、建築基準法上、新築することができる建築物の延べ面積、同法第52条第1項に規定する容積率の算定の基礎となる延べ面積、の最高限度は、次のうちどれか。ただし、特定道路の影響はないものとする。また、図に記載されているものを除き、地域、地区等及び特定行政庁の指定、許可等はないものとし、川を除き、図に示す範囲に高低差はないものとする。計算式、次に、延べ面積の最高限度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "幅12メートルの敷地。上側の奥行9メートルは第二種住居地域で、指定容積率は10分の20。下側の奥行10メートルは近隣商業地域で、指定容積率は10分の40。左側は幅2メートルの建築基準法第42条第2項による指定道路に接し、その向こうに川がある。下側は幅6メートルの道路に接する。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。9かける 10、かける、4かける 10分の4、足す、10かける 10、かける、6かける 10分の6、次に、504 平方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9かける 10、かける 10分の20足す、10かける 10、かける、6かける 10分の6、次に、540 平方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9かける 11、かける 10分の20足す、10かける 11、かける 10分の40、638 平方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9かける 12、かける 10分の20足す、10かける 12、かける、6かける 10分の6、次に、648 平方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。9かける 12、かける 10分の20足す、10かける 12、かける 10分の40、696 平方メートル。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "容積率について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。9かける 10、かける 10分の20足す、10かける 10、かける、6かける 10分の6、次に、540 平方メートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「9かける 10、かける 10分の20足す、10かける 10、かける、6かける 10分の6、次に、540 平方メートル」という内容でした。川の側で後退した後の幅は10メートルです。第2種住居地域は90平方メートル、近隣商業地域は100平方メートルです。容積率は、土地に対し全階の床面積を何倍までにできるかの割合です。第2種住居地域に200パーセントを使います。近隣商業地域は道路幅による上限360パーセントを使います。180平方メートルと360平方メートルを足し、上限は540平方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「9かける 10、かける、4かける 10分の4」という内容でした。二つの前面道路のうち幅が最大の6メートルを使う。第二種住居地域で幅4メートルを使うと上限を過小に見積もる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「9かける 11、かける 10分の20足す、10かける 11、かける 10分の40、638 平方メートル」という内容でした。川側の後退は2メートル。近隣商業地域では指定400パーセントより幅員制限360パーセントの方が厳しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「9かける 12、かける 10分の20足す、10かける 12、かける、6かける 10分の6、次に、648 平方メートル」という内容でした。容積率の計算に２項道路の後退部分を含めない。奥行に使うのは12メートルではなく10メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「9かける 12、かける 10分の20足す、10かける 12、かける 10分の40、696 平方メートル」という内容でした。道路後退を考慮しておらず、近隣商業地域の幅員による容積率の上限も適用していない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q17.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "180平方メートルと360平方メートルを足し、上限は540平方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(9× 10) × (4× 4/10) ＋ (10× 10) × (6× 6/10) ／ 504 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(9× 10) × 20/10＋ (10× 10) × (6× 6/10) ／ 540 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(9× 11) × 20/10＋ (10× 11) × 40/10／ 638 m²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q17.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(9× 12) × 20/10＋ (10× 12) × (6× 6/10) ／ 648 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(9× 12) × 20/10＋ (10× 12) × 40/10／ 696 m²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q17.16"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000201?asof=2021-01-01"
+    },
+    {
+      "claim": "設問と解説の照合資料",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/325CO0000000338?asof=2021-01-01"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/mokuzo-kenchikushi/2021-law-q17-figure.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.12",
+        "q17.17"
+      ],
+      "kind": "calc",
+      "title": "容積率",
+      "rows": [
+        [
+          "第2種住居地域",
+          "90 × 2.0 ＝ 180 m²"
+        ],
+        [
+          "近隣商業地域",
+          "100 × 3.6 ＝ 360 m²"
+        ],
+        [
+          "延べ面積の上限",
+          "180 ＋ 360 ＝ 540 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "後退後の幅",
+          "10 m"
+        ],
+        [
+          "第2種住居地域",
+          "90 m²・200%"
+        ],
+        [
+          "近隣商業地域",
+          "100 m²・360%"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "平方メートル",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "／",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ]
+}
