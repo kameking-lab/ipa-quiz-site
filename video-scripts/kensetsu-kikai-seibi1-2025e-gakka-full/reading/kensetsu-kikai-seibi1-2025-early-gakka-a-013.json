@@ -1,0 +1,139 @@
+{
+  "question_id": "kensetsu-kikai-seibi1-2025-early-gakka-a-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B48-%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%EF%BC%88%E5%BB%BA%E8%A8%AD%E6%A9%9F%E6%A2%B0%E6%95%B4%E5%82%99%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×",
+    "question_label_official": "A群 13"
+  },
+  "ask": {
+    "text": "バルブすきまと開弁時間の記述は正しいですか、誤りですか。まるかばつか、一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。バルブすきまと開弁時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バルブすきまと開弁時間の記述は正しいですか、誤りですか。まるかばつか、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "バルブクリアランスを小さくすると、弁を押す機構の動きが早く弁に伝わります。その分、開いている時間は短くなるのではなく、長くなります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "すきまが小さいと、弁の動き始めが早く、閉じるのが遅くなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "error_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "error_span": "エンジンのバルブクリアランスを少なくすると、バルブの開いている時間が短くなる。",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しいを選ぶ公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "誤りを選ぶ公式ラベル",
+      "reading": "ばつ"
+    }
+  ]
+}

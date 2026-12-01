@@ -1,0 +1,186 @@
+{
+  "question_id": "sequence1-2025-late-gakka-b-013",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B11-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "PLCの接地に関する記述として、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "他の機器の接地とは分離した専用接地とした。"
+      },
+      {
+        "label_official": "ロ",
+        "text": "接地工事は、電気設備技術基準のD種接地とした。"
+      },
+      {
+        "label_official": "ハ",
+        "text": "感電防止を目的とする機器が多くつながれた接地極への接地は避けた。"
+      },
+      {
+        "label_official": "ニ",
+        "text": "接地線を長くし、接地点をPLCからできるだけ離した。"
+      }
+    ],
+    "answer_official_label": "ニ",
+    "question_label_official": "B群 13"
+  },
+  "ask": {
+    "text": "ピーエルシーの接地について、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。ピーエルシーの接地。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーエルシーの接地に関する記述として、適切でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。他の機器の接地とは分離した専用接地とした。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。接地工事は、電気設備技術基準のディー種接地とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。感電防止を目的とする機器が多くつながれた接地極への接地は避けた。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。接地線を長くし、接地点をピーエルシーからできるだけ離した。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピーエルシーの接地について、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。接地線を長くし、接地点をピーエルシーからできるだけ離すという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "接地線が長くなると、高周波の雑音に対する接地の効果が下がります。接地点をピーエルシーからできるだけ離すという選択肢が不適切です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接地線はできるだけ短くして、接地の経路を確保します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "他の機器の接地とは分離した専用接地とした。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "接地工事は、電気設備技術基準のD種接地とした。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "感電防止を目的とする機器が多くつながれた接地極への接地は避けた。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "接地線を長くし、接地点をPLCからできるだけ離した。",
+      "error_span": "接地線を長くし、接地点をPLCからできるだけ離した。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PLC",
+      "meaning": "原文の英字表記",
+      "reading": "ピーエルシー"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の英字表記",
+      "reading": "ディー"
+    }
+  ]
+}
