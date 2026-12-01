@@ -1,0 +1,144 @@
+{
+  "question_id": "building-cleaning2-2025-annual-gakka-a-03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=1",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100755/2%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf#page=8"
+  },
+  "original": {
+    "prompt": "鉄筋コンクリート造では、コンクリートが酸性であることから、中の鉄筋が錆びるのを防いでいる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問エー群3。鉄筋コンクリートの性質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉄筋コンクリート造では、コンクリートが酸性であることから、中の鉄筋が錆びるのを防いでいる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "鉄筋を保護するのはコンクリートのアルカリ性です。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "酸性が誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "酸性とアルカリ性を逆に覚えないようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造では、コンクリートが酸性であることから、中の鉄筋が錆びるのを防いでいる。",
+      "error_span": "正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "鉄筋コンクリート造では、コンクリートが酸性であることから、中の鉄筋が錆びるのを防いでいる。",
+      "error_span": "鉄筋コンクリート造では、コンクリートが酸性であることから、中の鉄筋が錆びるのを防いでいる。",
+      "reason_mode": "detailed",
+      "covered_by": "s06"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "正",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "まる"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤を表す解答欄",
+      "reading": "ばつ"
+    }
+  ]
+}
