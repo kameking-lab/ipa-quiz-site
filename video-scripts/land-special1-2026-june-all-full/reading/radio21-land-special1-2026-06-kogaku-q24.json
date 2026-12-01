@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エーは、エーディー変換器。空欄ビーは、メモリ回路。空欄シーは、2分の1。",
+      "say": "正解は5番。エーディー変換器、メモリ回路、サンプリング周波数の2分の1です。",
       "transform_codes": [
         "format",
         "label",
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "入力はエーディー変換器でデジタル値に変換されてメモリ回路に保存され、標本化定理から観測上限はサンプリング周波数の2分の1となるため正しい。",
+      "say": "5番はエーディー変換器、メモリ回路、サンプリング周波数の2分の1でした。エーディー変換器は一定の間隔で信号を数字にします。メモリはその数字を保存します。サンプリング周波数は1秒に値を取る回数で、観測できる周波数の上限はその半分になります。",
       "transform_codes": [
         "format",
         "label",
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。入力アナログ信号にはエーディー変換器を用い、直接観測できる上限はサンプリング周波数の2分の1なので、エーとシーが誤りである。",
+      "say": "1番はディーエー変換器とサンプリング周波数の2倍でした。信号を数字に変える向きはエーディーで、上限は半分です。",
       "transform_codes": [
         "format",
         "label",
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。シーは正しいが、入力はエーディー変換器でデジタル化し、測定値はメモリ回路に記憶するためエーとビーが誤りである。",
+      "say": "2番はディーエー変換器、トリガ回路、半分でした。上限は合っていますが、信号はエーディー変換し、保存にはメモリを使います。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーとビーは正しいが、標本化定理による上限はサンプリング周波数の2分の1であり、2倍ではない。",
+      "say": "3番はエーディー変換器とメモリ回路でしたが、上限は2倍としました。観測できる上限は、値を取る周波数の半分です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。入力をエーディー変換する点だけが正しく、測定値はメモリ回路に保存され、上限はサンプリング周波数の2分の1である。",
+      "say": "4番はエーディー変換器、トリガ回路、上限は2倍でした。トリガは観測のきっかけをそろえる機能で、値の保存はメモリが行います。",
       "transform_codes": [
         "format",
         "label",
@@ -199,7 +199,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "入力はエーディー変換器でデジタル値に変換されてメモリ回路に保存され、標本化定理から観測上限はサンプリング周波数の2分の1となるため正しい。",
+      "say": "デジタルオシロスコープは波形を数字にして保存するため、後から一度きりの変化も表示できます。",
       "transform_codes": [
         "format",
         "label",
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "A D-A 変換器／B メモリ回路／C 2 倍",
       "error_span": "A D-A 変換器／B メモリ回路／C 2 倍",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "A D-A 変換器／B トリガ回路／C 1/2",
       "error_span": "A D-A 変換器／B トリガ回路／C 1/2",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "A A-D 変換器／B メモリ回路／C 2 倍",
       "error_span": "A A-D 変換器／B メモリ回路／C 2 倍",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "A A-D 変換器／B トリガ回路／C 2 倍",
       "error_span": "A A-D 変換器／B トリガ回路／C 2 倍",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -275,6 +275,32 @@
       "literal": "B",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "デジタルオシロスコープの仕組み",
+      "rows": [
+        [
+          "A/D変換器",
+          "一定間隔で信号を数字に変える"
+        ],
+        [
+          "メモリ回路",
+          "入力した波形の値を保存"
+        ],
+        [
+          "観測できる周波数の上限",
+          "サンプリング周波数の1/2"
+        ]
+      ],
+      "caption": "保存したデータから単発の現象も表示できる"
     }
   ]
 }

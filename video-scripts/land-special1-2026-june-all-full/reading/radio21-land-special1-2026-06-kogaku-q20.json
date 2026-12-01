@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄エーは、大きく。空欄ビーは、大きい。空欄シーは、10ギガヘルツ以上。",
+      "say": "正解は2番。雨が多いほど、波長が短いほど減衰が大きく、10ギガヘルツ以上で影響が目立ちます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "降雨量の増加および波長の短縮に伴って降雨減衰は大きくなり、雨の影響は概ね10ギガヘルツ以上で著しいため正しい。",
+      "say": "2番は雨が多いほど減衰が大きく、波長が短いほど大きく、おおむね10ギガヘルツ以上で目立つでした。減衰とは、届く電波が弱くなることです。雨粒が電波を吸収したり、別の方向へ散らしたりして弱くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。降雨量が多いほど減衰が大きくなる点は正しいが、短波長ほど減衰も大きくなり、雨の影響は概ね10ギガヘルツ以上で著しいため誤りである。",
+      "say": "1番は雨が多いほど大きくなる点は合っています。波長が短いほど減衰は大きく、10ギガヘルツ未満より高いほうで目立ちます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。短波長ほど減衰が大きい点以外が逆であり、降雨量が多いほど減衰は大きく、影響は概ね10ギガヘルツ以上で著しい。",
+      "say": "3番は雨が多いほど弱まり方が小さく、10ギガヘルツ未満で目立つでした。雨が多ければ大きくなり、周波数が高いほうで目立ちます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。周波数範囲は正しいが、降雨量が多いほど、また波長が短いほど減衰は大きくなるためエーとビーが誤りである。",
+      "say": "4番は10ギガヘルツ以上とする点は合っています。雨が多いほど、波長が短いほど、どちらも減衰は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "降雨量の増加および波長の短縮に伴って降雨減衰は大きくなり、雨の影響は概ね10ギガヘルツ以上で著しいため正しい。",
+      "say": "同じ雨の中でも、短い波長のマイクロ波ほど弱くなりやすくなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 大きく／B 小さい／C 10〔GHz〕未満",
       "error_span": "A 大きく／B 小さい／C 10〔GHz〕未満",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 小さく／B 大きい／C 10〔GHz〕未満",
       "error_span": "A 小さく／B 大きい／C 10〔GHz〕未満",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "A 小さく／B 小さい／C 10〔GHz〕以上",
       "error_span": "A 小さく／B 小さい／C 10〔GHz〕以上",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -225,6 +225,32 @@
       "literal": "B",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "雨でマイクロ波が弱くなる条件",
+      "rows": [
+        [
+          "雨の量が多い",
+          "減衰が大きくなる"
+        ],
+        [
+          "波長が短い",
+          "減衰が大きくなる"
+        ],
+        [
+          "周波数",
+          "おおむね10 GHz以上で影響が著しい"
+        ]
+      ],
+      "caption": "雨粒による吸収や散乱で弱まる"
     }
   ]
 }

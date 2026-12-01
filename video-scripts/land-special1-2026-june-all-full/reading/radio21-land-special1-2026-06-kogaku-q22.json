@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、鉛蓄電池は、整流装置の出力側に負荷と並列に接続するという記述です。",
+      "say": "正解は2番。鉛蓄電池は、整流装置の出力側で負荷と並列です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "図のとおり、整流装置の直流出力に負荷と鉛蓄電池を並列接続するため正しい。",
+      "say": "2番は整流装置の出力側で鉛蓄電池と負荷を並列につなぐでした。整流装置は交流を直流に変え、負荷とは電気を使う装置です。通常は整流装置が負荷に電力を送り、電池も充電します。停電すれば、つながったままの蓄電池が負荷に電力を送ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。通常時は整流装置が負荷へ給電しながら蓄電池を浮動充電するので誤りである。",
+      "say": "1番は通常も電力の大半を鉛蓄電池から取るでした。停電していないときの主な供給元は整流装置です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。蓄電池が負荷変動を吸収することで直流出力電圧は安定化されるため、不安定、は誤りである。",
+      "say": "3番は蓄電池が負荷の変動を吸収すると直流電圧が不安定になるでした。変動を吸収できるなら、直流の出力を安定させるほうに働きます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。浮動充電では蓄電池を所定の浮動充電電圧に保つものであり、負荷電流に比例した電流で充電する方式ではない。",
+      "say": "4番は負荷電流に比例した電流で充電するでした。負荷が使う電流の大きさが、そのまま蓄電池の充電電流を決めるわけではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -182,7 +182,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。蓄電池が常時負荷と並列接続されているため、停電時には瞬断なく給電を継続できるので誤りである。",
+      "say": "5番は停電時に供給が一瞬切れるでした。蓄電池は普段から同じ出力側につながっているため、切替えによる瞬断を避けられます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "図のとおり、整流装置の直流出力に負荷と鉛蓄電池を並列接続するため正しい。",
+      "say": "浮動充電では、停電前から蓄電池を負荷につないでおくので、電源が途切れにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "通常(非停電時)、負荷への電力の大部分は鉛蓄電池から供給される。",
       "error_span": "通常(非停電時)、負荷への電力の大部分は鉛蓄電池から供給される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉛蓄電池が負荷電流の大きな変動を吸収するため、直流出力電圧が不安定である。",
       "error_span": "鉛蓄電池が負荷電流の大きな変動を吸収するため、直流出力電圧が不安定である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉛蓄電池には、負荷電流に比例した電流で充電を行う。",
       "error_span": "鉛蓄電池には、負荷電流に比例した電流で充電を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "停電などの非常時において、鉛蓄電池から負荷に電力を供給するときの瞬断がある。",
       "error_span": "停電などの非常時において、鉛蓄電池から負荷に電力を供給するときの瞬断がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -243,6 +243,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "浮動充電で負荷に電力を送る",
+      "rows": [
+        [
+          "通常時",
+          "整流装置から負荷へ給電し蓄電池を充電"
+        ],
+        [
+          "停電時",
+          "つながった蓄電池から負荷へ給電"
+        ]
+      ],
+      "caption": "蓄電池と負荷は整流装置の出力側で並列"
     }
   ]
 }
