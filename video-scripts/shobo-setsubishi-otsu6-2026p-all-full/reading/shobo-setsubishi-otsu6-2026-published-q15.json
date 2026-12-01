@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。焼入れです。",
+      "say": "正解は二番。炭素鋼を加熱してから急冷する、焼入れです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "判断の軸は、加熱後の冷やし方です。高温に加熱した炭素鋼を急冷する処理は、焼入れと呼びます。",
+      "say": "熱処理は、金属の温め方や冷まし方を変えて、性質を調整する方法です。二番は焼入れでした。加熱した炭素鋼を急に冷やして、硬さを増す処理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番の焼なましは、一般に加熱した鋼をゆっくり冷やして軟らかくする処理です。急冷する焼入れと、冷やし方を比べて覚えましょう。",
+      "say": "一番は焼なましでした。加熱してからゆっくり冷やし、鋼を軟らかくする処理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番の焼ならしは、加熱後に空気中で冷やして組織を整える処理です。",
+      "say": "三番は焼ならしでした。加熱した鋼を空気中で冷まし、内部の組織を整える処理です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番の焼もどしは、焼入れした鋼を再び加熱して、硬さや粘り強さを調整する処理です。急冷する工程と、その後の再加熱を区別してください。",
+      "say": "四番は焼もどしでした。焼入れの後に加熱し直し、硬さともろさのバランスを調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "高温に加熱して急冷する熱処理は、焼入れです。",
+      "say": "炭素鋼を加熱した後に急冷する、という手順が焼入れの目印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "焼なまし",
-      "error_span": "焼なまし",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -205,7 +205,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "焼ならし",
-      "error_span": "焼ならし",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "焼もどし",
-      "error_span": "焼もどし",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
@@ -258,6 +258,43 @@
       "literal": "4",
       "meaning": "公式選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "炭素鋼の熱処理を手順で比べる",
+      "rows": [
+        [
+          "焼入れ",
+          "加熱後に急冷"
+        ],
+        [
+          "焼なまし",
+          "加熱後にゆっくり冷却"
+        ],
+        [
+          "焼ならし",
+          "加熱後に空気中で冷却"
+        ],
+        [
+          "焼もどし",
+          "焼入れ後に再加熱"
+        ]
+      ],
+      "caption": "最初の加熱の後に何をするか",
+      "active": {
+        "reason-main": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
     }
   ]
 }

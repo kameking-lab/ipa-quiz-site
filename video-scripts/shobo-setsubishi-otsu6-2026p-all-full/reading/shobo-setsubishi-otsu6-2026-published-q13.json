@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は二番。記述アと記述ウのみです。",
+      "say": "正解は二番。霧状の強化液を使うアと、りん酸塩類などの粉末を使うウのみです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "地下街には、二酸化炭素を放射する消火器を設置してはならないと定められています。したがって記述イは入りません。霧状の強化液を放射する記述アと、りん酸塩類等の消火粉末を使う記述ウが設置できる組み合わせで、選択肢二番です。",
+      "say": "二番は、強化液を霧にして出すアと、りん酸塩類などの粉を出すウでした。どちらも、この問の地下街に設置できます。イの二酸化炭素消火器は、消防法施行令で地下街への設置が禁じられています。イを含む一番、三番、四番は、この条件を満たしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "地下街では、二酸化炭素消火器を組み合わせに含めないことが判断の軸です。",
+      "say": "地下街への設置を問われたら、まず二酸化炭素消火器を含む組み合わせを外します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,8 +156,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ア、イ のみ",
-      "error_span": "ア、イ のみ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -176,8 +176,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ、ウ のみ",
-      "error_span": "イ、ウ のみ",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -186,8 +186,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ア、イ、ウ すべて",
-      "error_span": "ア、イ、ウ すべて",
+      "judgement_span": "イ",
+      "error_span": "イ",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -250,6 +250,28 @@
       "literal": "(16の2)",
       "meaning": "消防法施行令別表第一の項番号",
       "reading": "十六の二の項"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "地下街に設置できる消火器",
+      "rows": [
+        [
+          "ア｜霧状の強化液",
+          "設置できる"
+        ],
+        [
+          "ウ｜りん酸塩類などの消火粉末",
+          "設置できる"
+        ],
+        [
+          "イ｜二酸化炭素",
+          "設置できない"
+        ]
+      ],
+      "caption": "該当するのはアとウのみ"
     }
   ]
 }

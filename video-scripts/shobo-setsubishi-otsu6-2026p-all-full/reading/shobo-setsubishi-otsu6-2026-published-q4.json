@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は四番。連結散水設備です。",
+      "say": "正解は四番。連結散水設備です。消防隊の活動を支える施設に分類されます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "法令上の分類を問う問題です。連結散水設備は、消防隊が消火活動を行うための、消火活動上必要な施設に分類されます。屋内消火栓設備、スプリンクラー設備、動力消防ポンプ設備は、いずれも消火設備です。",
+      "say": "四番は、連結散水設備でした。消防隊が外から水を送り、建物の中で散水するための施設です。消防法令では、消防隊の活動を支える施設に分類します。一番の屋内消火栓設備、二番のスプリンクラー設備、三番の動力消防ポンプ設備は、消火設備に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "連結散水設備の分類は、消火活動上必要な施設です。",
+      "say": "連結散水設備は、消防隊の消火活動を支える施設として分類されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "verdict": "correct",
       "judgement_span": "屋内消火栓設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "スプリンクラー設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "動力消防ポンプ設備",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -230,5 +230,23 @@
       "reading": "四番"
     }
   ],
-  "verdict_basis": "消火設備の区分に当たるか"
+  "verdict_basis": "消火設備の区分に当たるか",
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "消防法令での設備の分類",
+      "rows": [
+        [
+          "消火設備",
+          "屋内消火栓・スプリンクラー・動力消防ポンプ"
+        ],
+        [
+          "消火活動上必要な施設",
+          "連結散水設備"
+        ]
+      ],
+      "caption": "設問は法令上の分類を問う"
+    }
+  ]
 }

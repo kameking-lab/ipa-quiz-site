@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は三番。五百キロジュールです。",
+      "say": "正解は三番。トラックの運動エネルギーは五百キロジュールです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "まず速度を秒速に直します。時速三十六キロメートルは、三千六百秒で三万六千メートル進むので、秒速十メートルです。運動エネルギーは、質量かける速度の二乗を、二で割ります。一万かける十かける十、割る二で、五十万ジュール。キロジュールに直すと、五百キロジュールです。",
+      "say": "条件は、トラックの質量が一万キログラム、速さが時速三十六キロメートルです。動いている物が持つエネルギーを、運動エネルギーと呼びます。計算に使う速さは、秒速に直します。三万六千メートルを三千六百秒で割ると、秒速十メートルです。質量の一万に十を二回かけ、二で割ります。五十万ジュールです。千ジュールが一キロジュールなので、三番の五百キロジュールになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "速度を秒速に直し、質量かける速度の二乗を二で割りましょう。",
+      "say": "速さを秒速に直し、質量に速さを二回かけて、その半分を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "250 kJ",
-      "error_span": "250 kJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "360 kJ",
-      "error_span": "360 kJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "720 kJ",
-      "error_span": "720 kJ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-main"
@@ -258,6 +258,33 @@
       "literal": "10,000",
       "meaning": "桁区切り付きの数値",
       "reading": "一万"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "トラックの運動エネルギー",
+      "rows": [
+        [
+          "速度を換算",
+          "36,000 m ÷ 3,600 s ＝ 10 m/s"
+        ],
+        [
+          "質量と速度で計算",
+          "10,000 × 10 × 10 ÷ 2 ＝ 500,000 J"
+        ],
+        [
+          "エネルギーを換算",
+          "500,000 J ＝ 500 kJ"
+        ]
+      ],
+      "caption": "速さは m/s にそろえる",
+      "progressive": true,
+      "pinned_numbers": [
+        "質量 10,000 kg",
+        "速さ 36 km/h"
+      ]
     }
   ]
 }
