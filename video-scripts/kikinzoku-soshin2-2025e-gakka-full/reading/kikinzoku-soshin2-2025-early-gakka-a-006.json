@@ -86,7 +86,7 @@
       "id": "06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。同じ長さなら、重さは元の四分の一です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "同じ材質・長さなら重量は断面積に比例します。",
+      "say": "直径を半分にすると同じ長さの重さが半分になる、という記述でした。条件は、材質と比べる長さが同じです。重さは丸い切り口の面積に比例します。面積は半径を二回掛けるので、半径が半分なら、二分の一掛ける二分の一で四分の一です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -109,7 +109,7 @@
       "id": "08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "丸線の断面積は直径の二乗に比例するため、直径を2分の1にすると重量は4分の1となり、半分ではありません。",
+      "say": "丸線の重さは、同じ長さと材質なら、直径の二乗に比例します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,18 +120,18 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "丸線の直径を1/2に線引きすると、同じ長さの重量は、もとの半分になる。",
-      "error_span": "丸線の直径を1/2に線引きすると、同じ長さの重量は、もとの半分になる。",
+      "judgement_span": "もとの半分になる",
+      "error_span": "もとの半分になる",
       "reason_mode": "omitted_trivial",
-      "covered_by": "×"
+      "covered_by": "07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "丸線の直径を1/2に線引きすると、同じ長さの重量は、もとの半分になる。",
+      "judgement_span": "もとの半分になる",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "07"
     }
   ],
   "symbols": [
@@ -144,6 +144,33 @@
       "literal": "1/4",
       "meaning": "分数",
       "reading": "4分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "丸線の直径と重さの関係",
+      "rows": [
+        [
+          "直径",
+          "元の1/2"
+        ],
+        [
+          "断面積",
+          "1/2 × 1/2 ＝ 元の1/4"
+        ],
+        [
+          "重さ",
+          "断面積と同じく元の1/4"
+        ]
+      ],
+      "caption": "同じ材質・長さなら断面積で決まる",
+      "progressive": true,
+      "after_segment": "07",
+      "pinned_numbers": [
+        "直径は元の1/2",
+        "材質・比べる長さは同じ"
+      ]
     }
   ]
 }

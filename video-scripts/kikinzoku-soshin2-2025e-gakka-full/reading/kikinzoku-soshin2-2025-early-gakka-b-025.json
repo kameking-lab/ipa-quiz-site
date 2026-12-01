@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この中で不活性ガスに分類するのは窒素です。燃焼に用いる他の三つのガスと区別します。",
+      "say": "ハの窒素は、空気に多く含まれるガスです。ふつうの条件で反応しにくく、この中では不活性ガスに当たります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。メタンは可燃性ガスであり、本問の不活性ガスではありません。",
+      "say": "イのメタンは、都市ガスなどに含まれる燃えるガスです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アセチレンは可燃性ガスで、不活性ガスには当たりません。",
+      "say": "ロのアセチレンは、金属加工の熱源などに使われる燃えるガスです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。水素は可燃性ガスなので、不活性ガスを選ぶ条件に当たりません。",
+      "say": "ニの水素も、酸素と反応して燃えるガスです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ガスの名称だけでなく、燃える性質を持つかどうかで整理します。",
+      "say": "提示された中では、通常の条件で反応しにくい窒素が不活性ガスです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "メタン",
-      "error_span": "メタン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "アセチレン",
-      "error_span": "アセチレン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,38 @@
       "judgement_span": "窒素",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "水素",
-      "error_span": "水素",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "不活性ガスと可燃性ガス",
+      "rows": [
+        [
+          "不活性ガス",
+          "窒素"
+        ],
+        [
+          "可燃性ガス",
+          "メタン・アセチレン・水素"
+        ]
+      ],
+      "caption": "通常の条件で燃えるかを見分ける",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

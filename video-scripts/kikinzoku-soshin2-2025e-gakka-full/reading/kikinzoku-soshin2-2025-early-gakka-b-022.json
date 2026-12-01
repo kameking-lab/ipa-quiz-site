@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "見える部分の形状は太い実線の外形線で表します。",
+      "say": "ロの太い実線は、見える輪郭をはっきり示すために使います。実線とは、切れ目のない線です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。細い一点鎖線は外形線ではありません。太い実線との線種の違いに着目します。",
+      "say": "ニの細い一点鎖線は、中心線などを表します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。見える外形を表す線としては細い実線ではなく、太い実線を選びます。",
+      "say": "イの細い実線は、寸法線などの情報に使います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。破線は、見える外形を示す線としての正答ではありません。",
+      "say": "ハの破線は、手前の部分に隠れた輪郭などを示します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "線の種類と太さを組み合わせて確認します。",
+      "say": "見える輪郭は太い実線、隠れた輪郭は破線で区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "細い実線",
-      "error_span": "細い実線",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ロ",
@@ -202,23 +202,23 @@
       "judgement_span": "太い実線",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "細い破線又は太い破線",
-      "error_span": "細い破線又は太い破線",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "細い一点鎖線",
-      "error_span": "細い一点鎖線",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -226,6 +226,37 @@
       "literal": "JIS",
       "meaning": "略語、元素又は記号",
       "reading": "ジェーアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "図面の線と用途",
+      "rows": [
+        [
+          "太い実線",
+          "見える輪郭"
+        ],
+        [
+          "細い1点鎖線",
+          "中心線など"
+        ],
+        [
+          "細い実線",
+          "寸法線など"
+        ],
+        [
+          "破線",
+          "見えない輪郭など"
+        ]
+      ],
+      "caption": "太さと切れ目を確かめる",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "特別な記念に結び付くジュエリーはメモリアルジュエリーです。名称と用途を対応させます。",
+      "say": "イのメモリアルは記念を表します。大切な出来事を思い出すための装身具です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。エステートジュエリーは、特別な記念を表す名称としての正答ではありません。メモリアルとの区別が要点です。",
+      "say": "ロのエステートジュエリーは、以前に誰かが所有していた装身具です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。コスチュームジュエリーという分類は、特別な記念を表すものではありません。",
+      "say": "ハのコスチュームジュエリーは、衣装に合わせて楽しむ装身具です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ファインジュエリーという分類と、記念という目的を示すメモリアルジュエリーは異なります。",
+      "say": "ニのファインジュエリーは、貴金属や宝石などを使う装身具です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "記念という目的を示す名称であり、素材による分類を尋ねているのではありません。",
+      "say": "記念の目的、以前の所有、衣装との組合せ、材料という分類の基準を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,62 @@
       "judgement_span": "メモリアルジュエリー",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "エステートジュエリー",
-      "error_span": "エステートジュエリー",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "コスチュームジュエリー",
-      "error_span": "コスチュームジュエリー",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ファインジュエリー",
-      "error_span": "ファインジュエリー",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "ジュエリーの種類",
+      "rows": [
+        [
+          "メモリアル",
+          "特別な記念を表す"
+        ],
+        [
+          "エステート",
+          "以前に所有者がいた"
+        ],
+        [
+          "コスチューム",
+          "衣装に合わせる"
+        ],
+        [
+          "ファイン",
+          "貴金属や宝石などを用いる"
+        ]
+      ],
+      "caption": "呼び名が表す用途や特徴を見る",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

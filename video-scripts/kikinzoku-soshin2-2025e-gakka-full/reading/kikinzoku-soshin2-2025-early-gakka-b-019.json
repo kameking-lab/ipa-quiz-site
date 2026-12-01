@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。点光源の照明を当てると6条の星彩線を現すスター効果がある、スタールビーです。",
+      "say": "正解はハ。六本の光の筋が見えるスタールビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "アステリズムはスター効果です。点光源で星彩線が現れるスタールビーの説明が該当します。",
+      "say": "ハのスタールビーは、小さな光を当てると六本の筋が星形に見える、でした。石の中の細い物質が複数の向きに並び、その反射が星を作ります。これをアステリズムと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。猫の目状の光の線は、設問が求める星状のアステリズムとは異なります。",
+      "say": "イのキャッツ・アイは、猫の目のように一本の光の帯が見えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。内包物によるきらめきと、星の形の光が現れる効果は異なります。",
+      "say": "ロのサンストーンは、内側にある小さな結晶などがきらきら光ります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。傾けたときに七色にきらめく説明は、星状の光を示すアステリズムとは異なります。",
+      "say": "ニのブラック・オパールは、傾けるといろいろな色がきらめきます。遊色効果と呼びます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "一本の光の線や七色のきらめきとは、現れる光の形が異なります。",
+      "say": "宝石の効果は、光が一本の帯か、星の筋か、色が変わるかなどで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "猫の目のような白い光の線が見える効果がある、クリソベリル・キャッツ・アイ",
-      "error_span": "猫の目のような白い光の線が見える効果がある、クリソベリル・キャッツ・アイ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "内包物によりきらきら輝く光の効果を持つ、サンストーン",
-      "error_span": "内包物によりきらきら輝く光の効果を持つ、サンストーン",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,46 @@
       "judgement_span": "点光源の照明を当てると6条の星彩線を現すスター効果がある、スタールビー",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "石をわずかに傾けると七色にきらめく光の効果がある、ブラック・オパール",
-      "error_span": "石をわずかに傾けると七色にきらめく光の効果がある、ブラック・オパール",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "宝石の光の効果",
+      "rows": [
+        [
+          "スタールビー",
+          "星形の光の筋"
+        ],
+        [
+          "キャッツ・アイ",
+          "猫の目のような光の帯"
+        ],
+        [
+          "サンストーン",
+          "内部のきらめき"
+        ],
+        [
+          "ブラック・オパール",
+          "動かすと色が変わる遊色"
+        ]
+      ],
+      "caption": "光の形や色の変化を見分ける",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

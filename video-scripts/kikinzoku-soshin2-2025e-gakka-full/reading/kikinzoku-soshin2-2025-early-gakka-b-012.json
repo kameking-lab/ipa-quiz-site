@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。銀925パーミル、銅75パーミルです。",
+      "say": "正解はハ。銀が千分の九百二十五、銅が千分の七十五です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "銀925パーミル・銅75パーミルが正しい組合せです。",
+      "say": "ハは、銀が千分の九百二十五、銅が千分の七十五でした。全体を千として表すと、銀が九十二点五パーセントで、銅が七点五パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。銀970パーミル・銅30パーミルではありません。銀925パーミル・銅75パーミルがスターリングシルバーです。",
+      "say": "イは、銀九百七十、銅三十でした。銀が九百二十五より多い配合です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。銀950パーミルは、本問のスターリングシルバーの配合とは異なります。",
+      "say": "ロは、銀九百五十、銅五十でした。この組も銀が九百二十五より多いです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。銀900パーミルでは、スターリングシルバーの銀含有率に当たりません。",
+      "say": "ニは、銀九百、銅百でした。この組では銀が九百二十五より少ないです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "千分率の合計が1000になることと、スターリングの銀含有率の両方を確認します。",
+      "say": "千分率の九百二十五は、銀が九十二点五パーセントという意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "銀970‰、銅30‰",
-      "error_span": "銀970‰、銅30‰",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "銀950‰、銅50‰",
-      "error_span": "銀950‰、銅50‰",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "ハ",
@@ -210,15 +210,15 @@
       "judgement_span": "銀925‰、銅75‰",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "銀900‰、銅100‰",
-      "error_span": "銀900‰、銅100‰",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,24 @@
       "literal": "‰",
       "meaning": "単位",
       "reading": "パーミル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "スターリングシルバーの配合",
+      "rows": [
+        [
+          "銀",
+          "925‰、92.5%"
+        ],
+        [
+          "銅",
+          "75‰、7.5%"
+        ]
+      ],
+      "caption": "全体を1,000として比べる",
+      "after_segment": "09"
     }
   ]
 }
