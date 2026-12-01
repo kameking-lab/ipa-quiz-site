@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。目地深さの調整です。",
+      "say": "正解はニ。バックアップ材は、目地へ詰める材料の深さを調整します。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "バックアップ材を所定の位置へ詰めることで、充填するシーリング材の深さを調整します。",
+      "say": "目地は、部材と部材の間に残したすき間です。ニのバックアップ材を奥に入れると、その上にどれだけシーリング材を詰めるかを決められます。底に付かず両側だけに付けば、部材の動きに合わせて変形しやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "目地の幅は部材間のすき間で決まり、バックアップ材で調整するものではありません。",
+      "say": "イの目地幅は、左右の部材がどれだけ離れているかで決まります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "接着面を保護することが、この設問で問うバックアップ材の使用目的ではありません。",
+      "say": "ロの接着面の保護は、底に入れて詰める深さを決める役割とは異なります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "バックアップ材は、底面への接着を避け、2面接着にするために使います。防ぐのは3面接着です。",
+      "say": "ハは2面接着を防ぐとしています。バックアップ材によって底への接着を防ぎ、両側の2面に付けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "バックアップ材を入れる位置で、シーリング材の厚さを調整できます。",
+      "say": "底の位置を作るので、調整するのはすき間の幅ではなく深さです。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -156,7 +156,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "目地幅の調整",
-      "error_span": "目地幅の調整",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "接着面の保護",
-      "error_span": "接着面の保護",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -176,7 +176,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "2面接着の防止",
-      "error_span": "2面接着の防止",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -190,6 +190,27 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "目地に詰めるシーリング材の深さ",
+      "rows": [
+        [
+          "目地",
+          "部材の間のすき間"
+        ],
+        [
+          "バックアップ材",
+          "底に入れて詰める深さを決める"
+        ],
+        [
+          "接着",
+          "両側の2面にする"
+        ]
       ]
     }
   ]

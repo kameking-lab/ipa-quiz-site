@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。通気がなく湿気のあることです。",
+      "say": "正解はハ。空気が通らず、湿気がこもる場所での保管は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "湿気がこもる場所は、腐食や汚れの原因になります。通気がなく湿気がある状態は保管に不適切です。",
+      "say": "サッシは現場に届いてから、取り付けるまで保管します。ハのような場所では湿気がこもり、金属を傷めたり、汚れが付きやすくなったりします。空気が通る乾いた場所に置き、製品も傷つかないように支えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "転倒や風による飛散を防ぐ対策は、安全な保管に必要な条件です。",
+      "say": "イの転倒や飛散の防止は、風などで製品が動いて人や物に当たらないようにする対策です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "製品に無理な荷重をかけず、変形や傷を防ぐ支持と養生が必要です。",
+      "say": "ロの変形や傷を防ぐには、重さが偏らない支え方や保護が必要です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "取付け順序に合わせた保管は、取り出す際の手戻りや製品の損傷を減らします。",
+      "say": "ニの取付け順を考えた保管なら、必要な製品を出すために他を動かす回数が減り、傷を防げます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "サッシは保管中の湿気、変形、転倒、飛散を防ぐ必要があります。",
+      "say": "壊れにくい置き方と、湿気がこもらない場所の両方を確かめます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -156,8 +156,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "製品の転倒や飛散防止策を考慮すること。",
-      "error_span": "製品の転倒や飛散防止策を考慮すること。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "製品に変形、傷等を生じないこと。",
-      "error_span": "製品に変形、傷等を生じないこと。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "取付け順序を考慮した合理的な保管を行うこと。",
-      "error_span": "取付け順序を考慮した合理的な保管を行うこと。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "現場でサッシを保管する条件",
+      "rows": [
+        [
+          "置く場所",
+          "空気が通り湿気がこもらない"
+        ],
+        [
+          "支え方",
+          "転倒・飛散・変形を防ぐ"
+        ],
+        [
+          "並べ方",
+          "取付け順を考える"
+        ]
       ]
     }
   ]

@@ -107,7 +107,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。日射熱取得性です。",
+      "say": "正解はニ。日射熱取得性は、サッシの選択性能です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "日射熱取得性は選択性能です。気密性・耐風圧性・開閉繰返しと同じ必須項目には分類されません。",
+      "say": "日射熱取得性は、日光が当たったとき、室内にどれだけ熱が入るかを表します。ニの項目は、使う場所などに応じて選ぶ性能です。日本産業規格で必ず確認する項目とは区分が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "気密性は、すき間から出入りする空気の量に関わるサッシの必須性能です。",
+      "say": "イの気密性は、閉めたすき間を空気がどれだけ通るかを調べる必須項目です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "耐風圧性は、風圧に対して使用に支障を生じないことを確認する必須性能です。",
+      "say": "ロの耐風圧性は、風の圧力を受けても使えるかを調べる必須項目です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "開閉繰返しは、繰り返し操作した後も機能を保つことを確認する必須性能です。",
+      "say": "ハの開閉繰返しは、何度も動かした後に機能を保てるかを調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "日本産業規格では、サッシの必須性能と選択性能を分けています。",
+      "say": "必ず試す性能と、使う条件に応じて選ぶ性能を区別します。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "気密性",
-      "error_span": "気密性",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -169,7 +169,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "耐風圧性",
-      "error_span": "耐風圧性",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -179,7 +179,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "開閉繰返し",
-      "error_span": "開閉繰返し",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -211,6 +211,23 @@
       "literal": ")",
       "reading": "、",
       "meaning": "補足・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "サッシの必須性能と選択性能",
+      "rows": [
+        [
+          "必須",
+          "気密性・耐風圧性・開閉繰返し"
+        ],
+        [
+          "選択",
+          "日射熱取得性"
+        ]
+      ]
     }
   ]
 }

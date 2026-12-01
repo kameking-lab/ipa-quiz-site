@@ -79,7 +79,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。水密性の等級は、ダブリュー2の方がダブリュー1より高いです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "水密性は、雨水の浸入に耐えられる圧力で評価します。ダブリューハイフン2の方がダブリューマイナス1より高い水密性能を表すため、問題文の大小関係は逆です。",
+      "say": "水密性とは、窓の外から雨水が入らないようにする性能です。試験では雨水に加えて圧力がかかったとき、水が入りにくいかを調べます。等級の比較では、ダブリュー2の方がダブリュー1より高い性能を示します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "水密性の等級が高いほど、より大きな圧力の下で雨水の浸入を防ぎます。",
+      "say": "この水密等級では、数字が大きいダブリュー2の方が上です。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "W-1は、W-2よりも水密性が高い",
+      "error_span": "W-1は、W-2よりも水密性が高い",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -119,7 +119,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "W-1は、W-2よりも水密性が高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -162,6 +162,23 @@
       "literal": "-",
       "reading": "マイナス",
       "meaning": "負の符号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "table",
+      "title": "サッシの水密性の等級",
+      "rows": [
+        [
+          "水密性",
+          "圧力がかかっても雨水が入りにくい性能"
+        ],
+        [
+          "等級",
+          " W-2の方がW-1より高い"
+        ]
+      ]
     }
   ]
 }

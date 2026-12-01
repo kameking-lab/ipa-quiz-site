@@ -78,7 +78,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。中間部を700から900ミリメートルの間隔で固定する、という説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "中間部のアンカー間隔を700から900ミリメートルとする記述は不適切です。枠を確実に保持できるよう、施工仕様で定めた間隔と配置で固定します。",
+      "say": "サッシアンカーは、枠を建物の骨組みに留める金物です。ピッチとは、隣の金物までの間隔です。間隔が広いと、金物の間で枠が動きやすくなります。中間部も、枠を支えられるよう、施工仕様の位置と間隔に合わせて留めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -98,7 +98,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "アンカーの間隔は、施工仕様で定めた配置と合わせて確認します。",
+      "say": "アンカーの位置と間隔は、枠をどこで支えるかに関わります。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -107,8 +107,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "中間部で700～900mm",
+      "error_span": "中間部で700～900mm",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -117,7 +117,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "中間部で700～900mm",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -135,6 +135,27 @@
       "literal": "0mm",
       "reading": "0ミリメートル",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "term_list",
+      "title": "サッシアンカーの配置",
+      "rows": [
+        [
+          "アンカー",
+          "枠を躯体につなぐ金物"
+        ],
+        [
+          "ピッチ",
+          "金物どうしの間隔"
+        ],
+        [
+          "中間部",
+          "施工仕様の所定間隔を確保"
+        ]
+      ]
     }
   ]
 }

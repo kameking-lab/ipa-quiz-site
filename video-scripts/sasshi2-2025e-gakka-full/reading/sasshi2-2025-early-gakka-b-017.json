@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。加工性が良いです。",
+      "say": "正解はイ。一般に加工性が良いとする説明が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ステンレス鋼は加工硬化しやすいなど、加工に注意が必要な材料です。一般的に加工性が良いとする記述は適切ではありません。",
+      "say": "ステンレス鋼は、種類によっては曲げたり削ったりして変形させると、硬くなることがあります。これを加工硬化といいます。イのように一律に加工しやすいと考えると、この性質を見落とします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ステンレス鋼には耐熱性があり、この設問では適切な特質として扱います。",
+      "say": "ロの耐熱性は、熱にさらされる用途で役立つ性質です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "表面に保護皮膜を形成するため、ステンレス鋼は耐食性が高い材料です。",
+      "say": "ハの耐食性は、表面にできる薄い保護膜が、周囲との反応を抑えることで得られます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ステンレス鋼は、軟鋼に劣らない強度を持つ建築用金属材料です。",
+      "say": "ニは軟鋼に劣らない強度という説明です。設問で扱う建材としては適切です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ステンレス鋼は、耐食性などの特性と加工のしやすさを分けて考えます。",
+      "say": "さびにくさや強さと、加工のしやすさは別の性質です。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "耐熱性がある。",
-      "error_span": "耐熱性がある。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "耐食性が高い。",
-      "error_span": "耐食性が高い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "軟鋼に劣らない強度がある。",
-      "error_span": "軟鋼に劣らない強度がある。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "ステンレス鋼の性質",
+      "rows": [
+        [
+          "加工",
+          "曲げるなどで硬くなりやすい"
+        ],
+        [
+          "耐食性",
+          "表面の膜で保護"
+        ],
+        [
+          "他の特質",
+          "耐熱性と強度がある"
+        ]
       ]
     }
   ]

@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。使用しているゴンドラの定期自主検査は、3か月に1回行うです。",
+      "say": "正解はイ。使用中の自主検査は、3か月ごとではなく、1月以内ごとに行います。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "使用中のゴンドラは、1月以内ごとに1回の定期自主検査が必要です。3か月ごとでは間隔が長すぎます。",
+      "say": "ゴンドラは、つった作業床を上下に動かします。イは、この設備を自分たちで定期的に確かめる間隔を3か月としています。使用中の定期自主検査は1月以内ごとに1回です。時間がたって異常が出たまま使うのを防ぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "性能検査は通常、登録性能検査機関が実施します。定期自主検査とは別の検査です。",
+      "say": "ロの性能検査は、設備の性能を調べる別の検査です。通常は登録性能検査機関が行います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "作業床上で脚立やはしごを使うと、手すりによる墜落防止が有効に働かなくなるため禁止されています。",
+      "say": "ハのとおり、作業床では脚立やはしごを使えません。足元を高くすると手すりが効きにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ゴンドラの操作業務には、その業務に関する特別教育を受けた者を就かせます。",
+      "say": "ニの操作業務は、決められた安全の特別教育を終えた人が行います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "毎月の定期自主検査と登録機関の性能検査は、それぞれ目的と実施者が異なります。",
+      "say": "日常的に使うゴンドラの自主検査は、1月以内ごとです。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ゴンドラの性能検査は、通常は、登録性能検査機関が行う。",
-      "error_span": "ゴンドラの性能検査は、通常は、登録性能検査機関が行う。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -176,7 +176,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ゴンドラの作業床の上で、脚立やはしご等を使用して作業してはならない。",
-      "error_span": "ゴンドラの作業床の上で、脚立やはしご等を使用して作業してはならない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -186,10 +186,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ゴンドラの操作は、当該業務に関する安全のための特別の教育を修了した者が行う。",
-      "error_span": "ゴンドラの操作は、当該業務に関する安全のための特別の教育を修了した者が行う。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "ゴンドラの2種類の検査",
+      "rows": [
+        [
+          "定期自主検査",
+          "使用中は1月以内ごとに1回"
+        ],
+        [
+          "性能検査",
+          "通常は登録性能検査機関"
+        ]
       ]
     }
   ]

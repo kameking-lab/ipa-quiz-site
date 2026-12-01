@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。沓摺です。",
+      "say": "正解はニ。取付け前にモルタルを詰めるのは、床のところの沓摺です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "床面側の沓摺は、設置後に内部へ充填しにくいため、取付け前にモルタルを詰める箇所です。",
+      "say": "沓摺は戸の下で、床の敷居に当たる部材です。取り付けて床と接すると、後から中にモルタルを入れにくくなります。ニでは、取り付ける前にその中へ詰めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "枠の四方すべてに取付け前のモルタル充填を行うという指定ではありません。",
+      "say": "イは枠の四方を全て先に詰めるとしています。問題で先詰めするのは床面側の沓摺です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "上枠は、設問で問う取付け前の先詰めを行う箇所ではありません。",
+      "say": "ロの上枠は戸の一番上です。この設問で床と接する先詰めの箇所ではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "たて枠は、設問で問う取付け前の先詰めを行う箇所ではありません。",
+      "say": "ハのたて枠は両脇の縦の枠です。先詰めする沓摺とは位置が違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "取付け後に詰めにくい床面側の枠は、取付け前に処理します。",
+      "say": "床に接する深い部分は、取り付けて手が届きにくくなる前に詰めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -156,7 +156,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "枠四方",
-      "error_span": "枠四方",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "上枠",
-      "error_span": "上枠",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "たて枠",
-      "error_span": "たて枠",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -190,6 +190,23 @@
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "鋼製ドアの沓摺に先に詰める理由",
+      "rows": [
+        [
+          "先に詰める部位",
+          "床面側の沓摺"
+        ],
+        [
+          "理由",
+          "取り付けると内部に材料を入れにくい"
+        ]
       ]
     }
   ]

@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。複層ガラスです。",
+      "say": "正解はロ。断熱に最も優れるのは、板の間に空間がある複層ガラスです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "複層ガラスは、複数のガラスの間に中空層を設けて熱を伝えにくくしているため、この中で断熱性に優れます。",
+      "say": "断熱性は、外と中の熱を伝えにくくする性能です。ロの複層ガラスでは、複数の板の間に空気などを含む空間を設けます。ガラスを1枚通り抜けた熱も、この層があることで次の板まで伝わりにくくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "強化ガラスは、強度や破損時の性状を改善したガラスで、強化だけで高い断熱性になるものではありません。",
+      "say": "イの強化ガラスは割れにくさなどを改善した板です。強化しただけでは中空の層ができません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "フロート板ガラスは平滑な板ガラスです。単板のままでは、複層ガラスのような中空層がありません。",
+      "say": "ハのフロート板ガラスは平らな板です。1枚で使うと熱を遮る中空層がありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "型板ガラスは表面の模様で視線を遮るなどの用途に使い、その模様自体が断熱性を大きく高めるわけではありません。",
+      "say": "ニの型板ガラスは表面の模様で視線を通しにくくします。板の間に空間を作る加工ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ガラスの中空層は、室内外の熱を伝えにくくします。",
+      "say": "板の数だけでなく、間の層が熱を伝えにくくします。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -156,7 +156,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "強化ガラス",
-      "error_span": "強化ガラス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -176,7 +176,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "フロート板ガラス",
-      "error_span": "フロート板ガラス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "型板ガラス",
-      "error_span": "型板ガラス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "ガラスの主な性能",
+      "rows": [
+        [
+          "複層ガラス",
+          "板の間の中空層が熱を伝えにくくする"
+        ],
+        [
+          "強化ガラス",
+          "強さを高める"
+        ],
+        [
+          "型板ガラス",
+          "模様で視線を遮る"
+        ]
       ]
     }
   ]

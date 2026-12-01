@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。開口部に修正が生じた場合、はつり墨は、主に総合工事業者が墨出しするという記述です。",
+      "say": "正解はハ。開口部を直すはつり墨を、主に総合工事業者が出すという説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "開口部の修正に使う墨は、取付け基準の墨とは区別します。主に総合工事業者が墨出しする、という担当の記述が、この設問では不適切です。",
+      "say": "墨は工事で位置を示す線です。ハのはつり墨は、コンクリートなどを削って開口部を直すための線です。全体の位置を合わせる基準墨と、サッシを入れるための開口部の修正の線では、誰が出すかが異なります。",
       "transform_codes": [
         "format"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "全体工事の位置を合わせる基準墨は、総合工事業者が設定するため適切です。",
+      "say": "イの基準墨は工事全体が同じ位置を使うため、総合工事業者が出します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "基準墨から取付けに必要な逃げ墨や割付墨を出すのは、サッシ取付け業者の作業です。",
+      "say": "ロの逃げ墨や割付墨は、サッシをどこに付けるかを、基準墨から移した位置に示します。取付け業者が出します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "高さ・左右・出入りの位置を決めるため、陸墨、芯墨、出入り墨が必要です。",
+      "say": "ニの陸墨、芯墨、出入り墨は、高さ、左右、奥行の位置をそれぞれ決めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "工事全体の基準となる墨と、開口部の修正や取付けに使う墨を区別します。",
+      "say": "基準を示す墨と、サッシの納まりを現場で直す墨を分けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     }
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "取付けの基準墨は、総合工事業者が墨出しする。",
-      "error_span": "取付けの基準墨は、総合工事業者が墨出しする。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -168,7 +168,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "取付け用の逃げ墨や割付墨は、サッシ取付け業者が墨出しする。",
-      "error_span": "取付け用の逃げ墨や割付墨は、サッシ取付け業者が墨出しする。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -188,7 +188,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "取付けには、陸墨、芯墨、出入り墨の3次元方向の墨が必要である。",
-      "error_span": "取付けには、陸墨、芯墨、出入り墨の3次元方向の墨が必要である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -205,6 +205,27 @@
       "literal": "」",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "サッシを取り付けるための墨",
+      "rows": [
+        [
+          "基準墨",
+          "総合工事業者が全体の位置を合わせる"
+        ],
+        [
+          "逃げ墨・割付墨",
+          "サッシ取付け業者が付ける"
+        ],
+        [
+          "はつり墨",
+          "開口部で削って直す範囲の印"
+        ]
+      ]
     }
   ]
 }

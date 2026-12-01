@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。外部の壁面詳細の確認です。",
+      "say": "正解はイ。室内の展開図からは、建物の外側の壁の詳細を読み取りません。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "展開図は室内の各壁面を広げて表す図です。建物外部の壁面詳細は、立面図や詳細図などで確認します。",
+      "say": "展開図は、室内の壁を面ごとに正面から見て、横へ並べた図です。どの面のどこに窓があるかを読み取れます。イの建物の外側については、外から見た立面図や必要な詳細図を確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "室内の壁面にある窓や扉の配置は、展開図で確認できます。",
+      "say": "ロの窓や戸の位置は、室内から見た壁のどこに開口があるかで読み取れます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "室内の各面の形状や仕上げ材、仕上げ範囲は、展開図から読み取れます。",
+      "say": "ハの室内の形や仕上げは、壁の各面の形と、どの範囲に何を張るかで確認できます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "展開図は、建物内部の壁面を面ごとに示すため、その確認に使えます。",
+      "say": "ニの建物内部の壁面は、展開図で面ごとに確認する内容です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "展開図は、主に室内側の壁面を順に示す図面です。",
+      "say": "展開図は室内の各壁を広げる図なので、対象は部屋の内側です。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "窓及びとびら等の配置の確認",
-      "error_span": "窓及びとびら等の配置の確認",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "室内の形状及び仕上げの確認",
-      "error_span": "室内の形状及び仕上げの確認",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "建物内部の壁面の確認",
-      "error_span": "建物内部の壁面の確認",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "室内の展開図と建物外部の図",
+      "rows": [
+        [
+          "室内の展開図",
+          "各壁面、窓と戸の位置、仕上げ"
+        ],
+        [
+          "外部の壁面の詳細",
+          "立面図・詳細図などで確認"
+        ]
       ]
     }
   ]

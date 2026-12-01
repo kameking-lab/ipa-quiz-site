@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。間仕切壁です。",
+      "say": "正解はニ。この設問で主要構造部に含まれないのは、間仕切壁です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この設問では間仕切壁を選びます。法令上は、間仕切壁のうち構造上重要でないものが主要構造部から除かれます。",
+      "say": "主要構造部は、建築基準法が定める部位の区分です。室内を仕切る壁のうち、建物の構造上重要でないものは除かれます。ニの間仕切壁は、この除外に当てはまります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "柱は、建築基準法で挙げる主要構造部に含まれます。構造上重要でない間柱などは除きます。",
+      "say": "イの柱は、建物を支える縦の部材として主要構造部に挙げられています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "壁は主要構造部に含まれます。ただし、構造上重要でない間仕切壁は除かれます。",
+      "say": "ロの壁は主要構造部の種類です。その中でも構造上重要でない間仕切壁は除かれます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "はりは主要構造部に含まれます。構造上重要でない小ばりなどは除きます。",
+      "say": "ハのはりは、床などの力を柱へ伝える横の部材で、主要構造部に挙げられます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "主要構造部の判断では、法令の区分と構造上の重要性を確認します。",
+      "say": "壁の中でも、構造上重要でない間仕切壁は主要構造部から除かれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -156,7 +156,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "柱",
-      "error_span": "柱",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "壁",
-      "error_span": "壁",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "はり",
-      "error_span": "はり",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -197,6 +197,23 @@
     {
       "claim": "主要構造部の定義から構造上重要でない間仕切壁を除く",
       "source": "建築基準法第2条第5号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "主要構造部の部位と除外",
+      "rows": [
+        [
+          "含まれる部位の例",
+          "柱・壁・はり"
+        ],
+        [
+          "除かれる例",
+          "構造上重要でない間仕切壁"
+        ]
+      ]
     }
   ]
 }

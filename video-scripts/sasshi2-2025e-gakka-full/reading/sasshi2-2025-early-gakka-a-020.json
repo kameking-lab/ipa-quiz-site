@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。ドアクローザは、開いた扉を自動で閉じる装置です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ドアクローザは、開いた扉を自動的に閉じ、閉じる速度などを調整する装置です。扉を自動で開ける機能まで備えるという意味ではありません。",
+      "say": "問題は、自動で開けることまで含めています。ドアクローザは、人が扉を開けた後、手を離すと扉を閉じる側に動かします。急に閉まらないよう、閉じる速さなども調整します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "ドアクローザは、開いた扉を適切な速さで閉じるための装置です。",
+      "say": "クローザという名前のとおり、自動で行うのは閉じる側の動きです。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,8 +103,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "とびらを自動開閉",
+      "error_span": "とびらを自動開閉",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
@@ -113,11 +113,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "とびらを自動開閉",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "compare",
+      "title": "ドアクローザがすること",
+      "rows": [
+        [
+          "人が扉を開ける",
+          "クローザは開ける装置ではない"
+        ],
+        [
+          "手を離す",
+          "自動で閉まり、閉まる速さを調整"
+        ]
       ]
     }
   ]

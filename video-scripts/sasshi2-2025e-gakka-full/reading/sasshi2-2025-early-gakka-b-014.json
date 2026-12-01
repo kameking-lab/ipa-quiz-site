@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。外倒しです。",
+      "say": "正解はイ。同じ面積の窓なら、排煙に最も適するのは外倒しです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "外倒しは、上部側に煙を逃がす開口を確保しやすく、この設問の形式の中で排煙に最も適しています。",
+      "say": "排煙窓は、室内の煙を外へ逃がす窓です。煙は上の方にたまりやすいです。イの外倒しは、下側を軸にして窓の上部が外へ倒れます。上の方で煙が外へ通る開口を取りやすいので、この比較では有利です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "開き窓でも換気はできますが、この比較では外倒しが排煙に最も適した形式です。",
+      "say": "ロの開き窓は横を軸に回して開けます。煙がたまる上側の開口を重視するこの比較では、外倒しを選びます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "すべり出し窓は、障子と枠のすき間から換気する形式で、比較では外倒しを選びます。",
+      "say": "ハのすべり出し窓では、窓枠と動く部分の間のすき間に煙が通ります。設問の比較では外倒しが上です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "引違い窓は障子が重なるため、窓全体の面積をそのまま開口にすることができません。",
+      "say": "ニの引違い窓は、開けると2枚が重なるため、窓全体の幅をそのまま開けられません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "排煙窓では、上部にたまる煙を逃がせる開口部が必要です。",
+      "say": "排煙では、窓の面積に加え、開いたときに煙が抜ける位置と広さを考えます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "開き",
-      "error_span": "開き",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -176,7 +176,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "すべり出し",
-      "error_span": "すべり出し",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "引違い",
-      "error_span": "引違い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "煙を出す窓の開き方",
+      "rows": [
+        [
+          "外倒し",
+          "外側へ倒して上側に排煙の開口"
+        ],
+        [
+          "引違い",
+          "戸が重なり全幅は開かない"
+        ],
+        [
+          "比較条件",
+          "同じ窓面積"
+        ]
       ]
     }
   ]

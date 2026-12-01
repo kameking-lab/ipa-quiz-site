@@ -96,7 +96,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。正しい墨は、二つの斜線が横切っている右の線です。",
       "transform_codes": [
         "label"
       ],
@@ -106,7 +106,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "平行な二本の縦線のうち、右の縦線を二本の斜線が横切っています。にじり墨では、このように斜線がかかる右側が正しい墨です。",
+      "say": "にじり墨は、どちらの線を基準にするか分かるようにした印です。問題の形は、左の縦線の点から、2本の斜線が右へ開きます。斜線が右の縦線を横切っています。この横切る印が付いた右の線を基準にします。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -114,7 +114,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "にじり墨では、二股の斜線がどちらの線にかかるかで正しい墨を見分けます。",
+      "say": "斜線が伸び始める所ではなく、斜線が横切って印を付けた線を読みます。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -123,8 +123,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "正しい",
-      "error_span": "正しい",
+      "judgement_span": "正しい墨は、左",
+      "error_span": "正しい墨は、左",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-9"
@@ -133,7 +133,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
+      "judgement_span": "正しい墨は、左",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -147,6 +147,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "にじり墨で採る基準線",
+      "rows": [
+        [
+          "左の縦線",
+          "斜線が出る位置"
+        ],
+        [
+          "右の縦線",
+          "2本の斜線が横切る、採用する墨"
+        ]
+      ]
     }
   ]
 }

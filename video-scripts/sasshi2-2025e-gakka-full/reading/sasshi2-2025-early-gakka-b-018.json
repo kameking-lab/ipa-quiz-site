@@ -108,7 +108,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。開き窓、以下同じ、カムラッチハンドルです。",
+      "say": "正解はロ。開き窓とカムラッチハンドルの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "カムラッチハンドルは、開き窓の障子を枠に引き寄せて閉鎖・施錠するために使います。",
+      "say": "開き窓は、片側を軸に回して開閉します。ロのハンドルを回すと、金物が動く窓枠を外側の枠へ引き寄せ、閉じた位置で保持します。こうした動きに合う金物です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "クレセントは、引違い窓などの召合せ部で施錠する金物です。開き戸との組合せではありません。",
+      "say": "イのクレセントは、主に引違い窓などの重なる所を締める金物です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ピボットヒンジは扉を軸回りに回転させて支持する金物で、横に移動する引き戸には対応しません。",
+      "say": "ハのピボットヒンジは軸の周りに回す扉を支えます。横へ滑る引き戸とは動きが違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "たて軸回転窓は縦軸回りに回転する形式です。一般的な丁番で片側を支持する開き窓とは異なります。",
+      "say": "ニのたて軸回転窓は縦の軸を中心に回ります。片端を一般の丁番で支える開き窓とは取り付け方が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -150,7 +150,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "建具の付属金物は、窓や扉の開き方と固定方法に合わせます。",
+      "say": "開き窓を閉じるとき、枠に引き寄せて固定するのがカムラッチハンドルです。",
       "transform_codes": [],
       "choice_label": "ロ"
     }
@@ -160,7 +160,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "開き戸 …… クレセント",
-      "error_span": "開き戸 …… クレセント",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -180,7 +180,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "引き戸 …… ピボットヒンジ",
-      "error_span": "引き戸 …… ピボットヒンジ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "たて軸回転窓 …… 丁番",
-      "error_span": "たて軸回転窓 …… 丁番",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -202,6 +202,27 @@
       "literal": "……",
       "reading": "、以下同じ、",
       "meaning": "省略記号"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "窓や戸の動きに合った金物",
+      "rows": [
+        [
+          "開き窓",
+          "カムラッチハンドルで枠へ引き寄せる"
+        ],
+        [
+          "引違い窓",
+          "クレセントで締める"
+        ],
+        [
+          "回転の支持",
+          "ヒンジなど"
+        ]
+      ]
     }
   ]
 }

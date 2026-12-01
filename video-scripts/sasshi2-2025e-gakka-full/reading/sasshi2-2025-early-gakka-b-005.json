@@ -104,7 +104,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。下げ振りです。",
+      "say": "正解はイ。下げ振りは、上下の高さではなく、鉛直な向きを確かめる工具です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "下げ振りは鉛直を確認する道具です。高さの基準を移すための測定には適していません。",
+      "say": "下げ振りは、糸につるしたおもりです。糸が地面へ向かって垂れるので、柱などが真っすぐ立つ向きを確認できます。高さを合わせるには、同じ高さの基準を取るか、基準から何センチ離れているかを測ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "さしがねは、基準線からの寸法を測り、位置を確認する際に使えます。",
+      "say": "ロのさしがねには目盛りがあり、基準線から枠までの距離を測れます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "レベルは、水平な基準を取り、取付け高さを合わせるために使います。",
+      "say": "ハのレベルは水平を確かめ、離れた場所にも同じ高さを伝えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "直尺は、基準からの距離を測って高さを合わせる際に使えます。",
+      "say": "ニの直尺は目盛りのある真っすぐな定規で、高さの基準からの距離を測れます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "高さを決める測定と、垂直かどうかの確認は別の作業です。",
+      "say": "鉛直の向きが分かることと、基準の高さが分かることは別です。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -166,8 +166,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "さしがね",
-      "error_span": "さしがね",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
       ]
@@ -176,8 +176,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "レベル",
-      "error_span": "レベル",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
       ]
@@ -186,10 +186,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "直尺",
-      "error_span": "直尺",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "高さと鉛直を調べる道具",
+      "rows": [
+        [
+          "下げ振り",
+          "糸で鉛直を確かめる"
+        ],
+        [
+          "レベル",
+          "水平な高さの基準を得る"
+        ],
+        [
+          "さしがね・直尺",
+          "基準からの長さを測る"
+        ]
       ]
     }
   ]

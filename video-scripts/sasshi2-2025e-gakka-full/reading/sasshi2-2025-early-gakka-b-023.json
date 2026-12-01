@@ -127,7 +127,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。両開きとびらです。",
+      "say": "正解はニ。左右から2枚が回って開く、両開きとびらです。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "左右の二枚の扉と、それぞれの回転軌跡を示す円弧が描かれているため、両開きとびらです。",
+      "say": "平面表示は、建具を上から見て動き方を伝えます。問題の開口は、左端と右端から、それぞれ中央へ向かって円弧があります。左右の戸が、端の軸を中心に1枚ずつ回るので、ニの両開きです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "引違い戸は、戸が横方向に移動することを示す記号です。この図の回転する二枚の扉とは異なります。",
+      "say": "イの引違い戸は、横へ滑らせて開きます。左右から回る円弧は使いません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -153,7 +153,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "シャッターの記号ではありません。図では二枚の扉と、その開閉軌跡が示されています。",
+      "say": "ロのシャッターは、開口に沿って上下などに動く部材です。円弧が示す回転の戸とは異なります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -161,7 +161,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "単に出入り口を示すだけでなく、二枚の扉が開く形式まで描かれています。",
+      "say": "ハの出入り口一般という表示より具体的に、問題では左右の戸が回る形式まで示しています。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -169,7 +169,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "扉の回転軌跡は、開き方と扉の枚数を見分ける手がかりです。",
+      "say": "回って開く範囲の円弧が2つあれば、2枚の開き戸だと読み取れます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -179,7 +179,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "引違い戸",
-      "error_span": "引違い戸",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -189,7 +189,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "シャッター",
-      "error_span": "シャッター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -199,8 +199,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "出入り口一般",
-      "error_span": "出入り口一般",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -239,6 +239,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "戸の平面表示記号",
+      "rows": [
+        [
+          "両開きとびら",
+          "開口の両端から中央へ向かう2本の円弧"
+        ],
+        [
+          "円弧の意味",
+          "それぞれの戸が回って開く範囲"
+        ]
+      ]
     }
   ]
 }

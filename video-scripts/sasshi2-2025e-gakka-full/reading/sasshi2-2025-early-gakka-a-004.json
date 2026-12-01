@@ -76,7 +76,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。湿式で後から取り付ける場合は、枠を溶接で固定した後にモルタルを詰めます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "湿式工法では、枠の位置や建付けを決めて溶接固定した後、躯体とのすき間にモルタルを充填します。固定と充填の順序を押さえます。",
+      "say": "問題は、枠を固定する順番です。躯体という建物の骨組みに対して、先に枠の高さや傾きを合わせ、溶接で位置を決めます。その後、骨組みと枠の間に残るすき間を、モルタルというセメントを使う材料で埋めます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -94,7 +94,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "湿式の後付けでは枠を溶接で固定してから、枠と躯体のすき間を埋めます。",
+      "say": "湿式の後付けでは、先に枠を固定し、後からすき間を埋めます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -103,7 +103,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "溶接固定した後、建具枠と躯体間にモルタルを詰める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -113,11 +113,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "溶接固定した後、建具枠と躯体間にモルタルを詰める",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-7"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-7",
+      "kind": "steps",
+      "title": "湿式のサッシ後付け工法",
+      "rows": [
+        [
+          "枠の位置を合わせる",
+          "高さや傾きを確認"
+        ],
+        [
+          "溶接固定",
+          "枠を動かないようにする"
+        ],
+        [
+          "すき間を埋める",
+          "躯体との間にモルタルを詰める"
+        ]
       ]
     }
   ]

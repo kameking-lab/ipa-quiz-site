@@ -105,7 +105,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。溶接棒は、溶接する母材が鉄でもステンレスでも同じものを使用するという記述です。",
+      "say": "正解はニ。鉄でもステンレスでも同じ溶接棒を使う、という説明は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "溶接棒は母材の材質などに適合するものを選びます。鉄とステンレスで一律に同じ棒を使うことはできません。",
+      "say": "母材は、溶接される側の金属です。ニは母材が変わっても同じ棒を使うとしています。鉄とステンレスでは溶け方や成分が違います。つなぎ目が必要な性質を持つよう、母材に適した溶接棒を選びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -123,7 +123,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "モルタルで覆わない溶接箇所は、スラグを落とし、錆止め処理をするのが適切です。",
+      "say": "イのスラグは、溶接部に固まって残るかすです。モルタルで覆わなければ、取り除いてさび止めを塗ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "アンカー間を短く連結することで、固定部の不要な曲がりや変形を抑えられます。",
+      "say": "ロはアンカー間を短い距離でつなぐ方法です。余分に長くしないことで、固定部の曲がりを抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "建具枠の固定で使う連結鉄筋についての記述で、この設問では適切な施工として扱います。",
+      "say": "ハの直径9ミリメートルの連結鉄筋は、この設問で建具枠を固定する施工として適切です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -147,7 +147,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "溶接棒は母材に合わせて選び、溶接部の仕上げも仕様に合わせます。",
+      "say": "溶接棒の種類は、溶接する材料を確かめて決めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -157,7 +157,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "溶接後、モルタルを充填しない場合、スラグを除去し、錆止め塗料を塗布する。",
-      "error_span": "溶接後、モルタルを充填しない場合、スラグを除去し、錆止め塗料を塗布する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "溶接用鉄筋は、サッシアンカーと埋め込みアンカーの最短距離で取る方が望ましい。",
-      "error_span": "溶接用鉄筋は、サッシアンカーと埋め込みアンカーの最短距離で取る方が望ましい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-11"
@@ -177,7 +177,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "建具枠の溶接は、一般に、9mm径の鉄筋で連結する。",
-      "error_span": "建具枠の溶接は、一般に、9mm径の鉄筋で連結する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
@@ -199,6 +199,27 @@
       "literal": "9mm",
       "reading": "9ミリメートル",
       "meaning": "数値の単位"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "サッシ固定の溶接で確認すること",
+      "rows": [
+        [
+          "溶接棒",
+          "母材に合わせる"
+        ],
+        [
+          "露出する溶接部",
+          "スラグを除いてさび止め"
+        ],
+        [
+          "アンカー",
+          "短い距離でつなぐ"
+        ]
+      ]
     }
   ]
 }
