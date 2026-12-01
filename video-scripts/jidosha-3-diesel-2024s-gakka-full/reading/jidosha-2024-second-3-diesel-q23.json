@@ -1,0 +1,314 @@
+{
+  "question_id": "jidosha-2024-second-3-diesel-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_3d.pdf#page=7",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示すA–B間の合成抵抗が9 Ωの場合、Rの抵抗値として、適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "9 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "18 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "36 Ω"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "抵抗回路について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。抵抗回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すエーとビー間の合成抵抗が9オームの場合、アールの抵抗値として、適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "抵抗回路の回路図です。抵抗のつながりを示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。18オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。36オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗回路について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。36オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、36オーム、という内容でした。条件は、9オームです。並列の3枝はアール、7プラス11に等しい18オーム、28プラス8に等しい36オームです。1、アールに等しい9分の1引く18分の1引く36分の1に等しい36分の1よりアールは36オームです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "1、アールに等しい9分の1引く18分の1引く36分の1に等しい36分の1よりアールは36オームです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "9 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "18 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "36 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "–",
+      "meaning": "端点の区間",
+      "reading": "と"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "R",
+      "meaning": "英字または略語",
+      "reading": "アール"
+    },
+    {
+      "literal": "1/9",
+      "meaning": "分数",
+      "reading": "9分の1"
+    },
+    {
+      "literal": "1/18",
+      "meaning": "分数",
+      "reading": "18分の1"
+    },
+    {
+      "literal": "1/36",
+      "meaning": "分数",
+      "reading": "36分の1"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": " 引く "
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "抵抗回路の回路図です。抵抗のつながりを示します。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/2ce61b8cfeb1fa99171b9c7709e61324b11d9659c7409718ccca69780cc8b301.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "抵抗回路の計算",
+      "pinned_numbers": [
+        "9 Ω"
+      ],
+      "rows": [
+        [
+          "条件",
+          "9 Ω"
+        ],
+        [
+          "式 1",
+          "7+11=18"
+        ],
+        [
+          "式 2",
+          "28+8=36"
+        ],
+        [
+          "式 3",
+          "1/9−1/18−1/36=1/36"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
