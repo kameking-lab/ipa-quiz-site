@@ -135,7 +135,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。40度です。",
+      "say": "正解はニ。ベルト断面のアルファの添字ビーは40度です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "問われているのは、台形のベルト断面の二つの斜面を延長して作る角度です。細幅ブイベルトのこの角度は40度です。",
+      "say": "ニは40度でした。ブイベルトの断面は、上側が広い台形です。アルファの添字ビーは、左右にある斜面を細い側に延長したとき、2本の線が作る角度です。この細幅ブイベルトの断面では40度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ベルト自体の断面角とプーリの溝の角度は、測る対象が違います。",
+      "say": "ロ。36度という選択肢でした。ここで求めているのはプーリの溝でなく、ベルト自体の断面角です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -163,7 +163,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベルト自体の断面角と、プーリの溝の角度を区別します。",
+      "say": "ベルト本体の断面角と、ベルトを受ける車の溝の角度は別の寸法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "36°",
       "error_span": "36°",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "correct",
       "judgement_span": "40°",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -231,6 +231,27 @@
       "literal": "°",
       "meaning": "計量単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "細幅Vベルトの断面角",
+      "rows": [
+        [
+          "角度を作る線",
+          "台形の左右の斜面"
+        ],
+        [
+          "ベルト断面の角度",
+          "40°"
+        ]
+      ]
     }
   ]
 }

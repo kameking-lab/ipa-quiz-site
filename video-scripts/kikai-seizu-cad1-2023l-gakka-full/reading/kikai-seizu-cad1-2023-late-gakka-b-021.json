@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同期速度は、120に60をかけて、極数の6で割り、毎分1200回転です。すべり率が5パーセントなので、1200に0.95をかけると、毎分1140回転になります。",
+      "say": "ハは毎分1140回転です。条件は、電動機が6極、電源が60ヘルツ、すべり率が5パーセントです。磁界が回る速さを同期速度と呼びます。120に60をかけ、極数6で割ると毎分1200回転です。電動機は磁界より5パーセント遅く回ります。1200に残りの割合0.95をかけると、毎分1140回転です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同期速度を求めた後に、すべり率を反映します。",
+      "say": "電動機の回転速度は、磁界の回転速度からすべりの分を引いて求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "verdict": "correct",
       "judgement_span": "1140min⁻¹（rpm）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -200,6 +200,41 @@
     {
       "claim": "問題に示された条件からの導出。同期速度は、120に60をかけて、極数の6で割り、毎分1200回転です。すべり率が5パーセントなので、1200に0.95をかけると、毎分1140回転になります。",
       "source": "https://www.kentei.javada.or.jp/pdf/R05-2-B59%2CB60-%E6%A9%9F%E6%A2%B0%E3%83%BB%E3%83%97%E3%83%A9%E3%83%B3%E3%83%88%E8%A3%BD%E5%9B%B3%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3%E6%89%8B%E6%9B%B8%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E6%A9%9F%E6%A2%B0%E8%A3%BD%E5%9B%B3CAD%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "calc",
+      "title": "誘導電動機の回転速度",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 60 ÷ 6 ＝ 1,200 rpm"
+        ],
+        [
+          "回転速度",
+          "1,200 × 0.95 ＝ 1,140 rpm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "極数",
+          "6極"
+        ],
+        [
+          "周波数",
+          "60 Hz"
+        ],
+        [
+          "すべり率",
+          "5%"
+        ]
+      ]
     }
   ]
 }

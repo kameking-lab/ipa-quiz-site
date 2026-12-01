@@ -107,7 +107,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。真空中の潤滑には適さない、という記述です。",
+      "say": "正解はニ。真空中の潤滑には適さないという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "真空中で利用できる固体潤滑剤もあり、適さないと一律に述べた点が誤りです。",
+      "say": "ニは、固体潤滑は真空中に適さないという記述でした。固体潤滑では、接する面に滑りやすい固体を使います。油が蒸発しやすい真空では、使える固体潤滑剤があります。真空に向かないと一律には言えません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,15 +125,25 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。固体潤滑剤も、使い方が不適切であれば摩耗の増大を招くことがあります。",
+      "say": "イ。使い方を誤ると、かえって摩耗が増えるという記述でした。摩耗はこすれて削れることで、潤滑剤は条件に合うものを選びます。",
       "transform_codes": [],
       "choice_label": "イ"
+    },
+    {
+      "id": "rev11-reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。経年変化が少ないという記述でした。経年変化は時間の経過による性質の変化です。固体潤滑は一般に変化が少ないとされます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
     },
     {
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。幅広い温度条件に対応する用途があるという説明です。",
+      "say": "ハ。幅広い温度で使えるという記述でした。固体の種類を選べば、油を使いにくい温度でも潤滑できます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "潤滑剤の選定には、温度だけでなく真空かどうかも関係します。",
+      "say": "潤滑剤は、空気の有無や温度など、実際に使う条件に合わせて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,15 +172,15 @@
       "verdict": "incorrect",
       "judgement_span": "経年変化が少ない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "detailed",
+      "covered_by": "rev11-reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "使用される温度範囲が広い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -178,8 +188,35 @@
       "verdict": "correct",
       "judgement_span": "真空中の潤滑には適さない。",
       "error_span": "真空中の潤滑には適さない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "rev11-reason-2",
+        "reason-3",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "固体潤滑剤を選ぶ条件",
+      "rows": [
+        [
+          "真空",
+          "使用できる種類がある"
+        ],
+        [
+          "温度",
+          "用途に合わせる"
+        ],
+        [
+          "使い方を誤ると",
+          "摩耗が増える場合がある"
+        ]
+      ]
     }
   ]
 }

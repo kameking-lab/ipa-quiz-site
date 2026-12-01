@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。円の上に頂点が外向きの黒い三角形があり、上下の接続線、円を横切る斜め矢印、右側の回転矢印があります。",
+      "say": "正解はニ。円に外向きの黒い三角形と斜め矢印がある記号です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "外向きの黒い三角形は油圧ポンプ、丸を横切る斜めの矢印は容量が可変であることを表します。",
+      "say": "ニには、円の外を向く黒い三角形と、円を横切る斜め矢印がありました。三角形の黒は油を、外向きはポンプとして油を送り出すことを示します。斜め矢印は、ポンプが送り出す容量を変えられる印です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロの三角形は白抜きで、頂点が円の内側を向いています。油圧ポンプの外向きの黒い三角形とは異なります。",
+      "say": "ロ。白い三角形が円の内側を向いていました。黒で外向きの油圧ポンプとは、色も向きも異なります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -162,7 +162,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三角形で流れの向きを、斜めの矢印で容量を変えられるかを読み取ります。",
+      "say": "油圧ポンプの記号では、三角形の色と向き、斜め矢印を順に見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "図ニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -235,6 +235,32 @@
       "literal": "図ニ",
       "meaning": "公式の図の選択肢",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "可変容量形の油圧ポンプ",
+      "rows": [
+        [
+          "三角形の色",
+          "黒は油圧"
+        ],
+        [
+          "三角形の向き",
+          "外向きはポンプ"
+        ],
+        [
+          "斜め矢印",
+          "容量を変えられる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

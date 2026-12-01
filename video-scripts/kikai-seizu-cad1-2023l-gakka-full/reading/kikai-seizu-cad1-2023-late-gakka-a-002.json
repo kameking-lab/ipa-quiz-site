@@ -83,7 +83,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。エー列の短辺と長辺は約1対ルート2です。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エー列の用紙は短辺と長辺の比が1対ルート2です。長辺を半分にして次の大きさの用紙にしても、この縦横比が保たれます。",
+      "say": "エー列用紙の縦横比が1対ルート2、という記述でした。長辺を半分に切って用紙を横に回すと、元の短辺が新しい長辺になります。新しい短辺は元の長辺の半分です。長辺と短辺の比は切る前と同じです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -105,7 +105,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エー列の用紙は半分に折っても相似な形になります。",
+      "say": "エー列は長辺を半分にしても用紙の形が保たれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -118,7 +118,7 @@
       "verdict": "correct",
       "judgement_span": "日本産業規格（JIS）に規定するA列の製図用紙では、用紙の短辺と長辺との長さの比は、約1：√2である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -155,6 +155,30 @@
       "literal": "×",
       "meaning": "正答表の真偽ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "A列用紙を半分にしたとき",
+      "rows": [
+        [
+          "元の短辺と長辺",
+          "1 : √2"
+        ],
+        [
+          "半裁後の短辺と長辺",
+          "√2/2 : 1"
+        ],
+        [
+          "縦横比",
+          "どちらも 1 : √2"
+        ]
+      ]
     }
   ]
 }
