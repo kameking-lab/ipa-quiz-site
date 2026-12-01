@@ -127,13 +127,13 @@ describe("SC cx-k2 choice explanations", () => {
     }
   });
 
-  it("covers all 225 previously unexplained questions except seven missing figures or tables", () => {
+  it("covers the previously unexplained questions except the remaining documented skips", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2019 && q.year <= 2025 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(225);
+    expect(targets).toHaveLength(223);
     expect(Object.keys(overlay).filter(id => original.get(id)!.year >= 2019)).toHaveLength(218);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
       "sc-2019a-am2-q22", // State diagram and device specification.
@@ -141,8 +141,6 @@ describe("SC cx-k2 choice explanations", () => {
       "sc-2020a-am2-q24", // TCO cost table.
       "sc-2021a-am2-q12", // Evidence items a–d.
       "sc-2021a-am2-q21", // Referenced database schema.
-      "sc-2022a-am2-q21", // Source rows of tables R and S (despite hasImage=false).
-      "sc-2022a-am2-q22", // Program flowchart.
     ]);
   });
 

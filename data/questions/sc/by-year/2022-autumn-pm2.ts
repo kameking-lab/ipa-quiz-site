@@ -57,7 +57,7 @@ export const SC_QUESTIONS_2022_AUTUMN_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問1（公式PDF 1ページ）"
     ],
-    "explanation": "マルウェアの解析環境では、検体の通信先と外部への影響を分けて確認する。CTFの認証処理は、ハッシュ処理・IDの生成規則・ロックアウト条件をコードから追い、ログに認証情報を残す危険も点検する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf)",
+    "explanation": "**調査環境と実務環境を分ける**\nマルウェアは機器に害を与えるプログラムです。調べる際は、どの外部機器と通信しようとするかを記録します。仮想環境と実機では動き方が違う場合があります。実機で確認する際も、外の環境に影響しないよう隔離が必要です。\n\n**認証の記録から秘密を漏らさない**\nハッシュは、パスワードなどから照合用の値を作る方法です。失敗が続いたときに一時停止すると、同じ利用者への試行を抑えられます。試験用や調査用のログに認証情報をそのまま出すと、ログを読める人に秘密が渡るので、必要な結果だけを残します。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2022年秋期 情報処理安全確保支援士 午後II",
@@ -120,7 +120,7 @@ export const SC_QUESTIONS_2022_AUTUMN_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問2（公式PDF 2ページ）"
     ],
-    "explanation": "検知結果だけで侵害範囲を決めず、ファイルの読込み、上書き、通信を時刻と端末ごとに関連付ける。EDRで不足する情報はメール・プロキシ・USBの記録で補い、新しい事実が判明するたびに影響度を再評価する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf)",
+    "explanation": "**設問1～3　いつ、どの端末で何が起きたか**\nEDRは、端末上のファイル操作や接続などを記録し、異常を探す仕組みです。同じ名前のファイルでも、端末や保存場所が異なることがあります。端末、時刻、ファイルの置き場所を照合します。あるファイルを読み込んだ後、1分以内に同じ場所のファイルが上書きされたなら、一連の処理として調べる手掛かりになります。\n\n**設問4～6　足りない証拠を補う**\nメールの添付名と大きさ、プロキシの行き先と送信量、接続したUSBの識別番号を調べます。圧縮などでファイル名や大きさが変わることもあるので、1項目だけを頼りにしません。影響を最初に小さいと判断しても、別の端末や外部への影響が見つかれば判定を更新します。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_sc_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2022年秋期 情報処理安全確保支援士 午後II",

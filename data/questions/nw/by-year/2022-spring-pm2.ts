@@ -53,7 +53,7 @@ export const NW_QUESTIONS_2022_SPRING_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問1（公式PDF 1ページ）"
     ],
-    "explanation": "証明書の署名を検証する鍵と本人が保持する秘密鍵を区別する。SSL-VPNの認証情報をVDIの接続先制御へ引き継ぎ、冗長化では経路・コスト・負荷分散単位と障害時の優先度変更を別々に追う。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf)",
+    "explanation": "**証明書と、本人だけが持つ鍵**\n署名は本人の秘密鍵で作り、他の人が公開鍵で確かめます。ルート証明書は、どの発行元を信頼するかの出発点です。偽のVPN装置を信用しないように、接続する装置の証明書を確認します。仮想PCを利用する仕組みでは、本人確認で得た利用者IDを、その人の仮想PCのIPと対応付けます。\n\n**経路を増やし、順番を保つ**\n通信ごとに同じ回線を使うフローモードなら、同じ通信の荷物が別々の経路に分かれて到着順が逆になることを抑えられます。障害で次の経路へ送れなくなった機器のVRRP優先度を下げ、出口の役割を正常な機器に引き継がせます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2022年春期 ネットワークスペシャリスト 午後II",
@@ -114,7 +114,7 @@ export const NW_QUESTIONS_2022_SPRING_PM2: Question[] = [
     "answerImageAltTexts": [
       "IPA公式解答例 問2（公式PDF 2ページ）"
     ],
-    "explanation": "仮想サーバが同じホストに集中すると、ホスト障害で同時停止する。コンテナ移行では外部公開アドレス、ポート転送、HTTPのホストヘッダを整理し、監視失敗の層と切替時のDNSキャッシュの影響を確認する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf)",
+    "explanation": "**設問1～3　同じ故障で2台とも止めない**\n仮想サーバは、1台の物理サーバを複数台のように使う仕組みです。予備と本番が同じ物理サーバにいると、その物理機器の故障で両方が止まります。コンテナへ移すときは、外から見える住所と、中で実際に処理する住所・ポートを分けて考えます。WebのHost欄には、同じ装置にあるどのWebサービスを呼ぶかを示す名前があります。\n\n**設問4・5　どの段階まで動くか調べる**\n機器から応答があること、通信がつながること、Webアプリが正しい返事を返すことを別々に試します。新しい接続先の試験では、確認するPCだけで名前と住所の対応を指定できます。DNSの保存時間を短くすると、切替え後に古い接続先へ行き続ける時間を抑えられます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm2_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2022年春期 ネットワークスペシャリスト 午後II",
