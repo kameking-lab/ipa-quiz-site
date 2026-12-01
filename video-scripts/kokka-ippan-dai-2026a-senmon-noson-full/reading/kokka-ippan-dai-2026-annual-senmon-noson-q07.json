@@ -128,7 +128,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。19点75ミリメートルです。",
+      "say": "正解は4番。引っ張った後の直径は19.75ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "引張力を断面積300平方ミリメートルとヤング率8点0キロニュートン毎平方ミリメートルで順に割ると軸ひずみは24分の1となります。横ひずみは24分のマイナス0点3なので、直径は20かけるかっこ1マイナス0点0125、かっこ閉じイコール19点75ミリメートルです。",
+      "say": "円柱の直径は20ミリメートル、引く力は100キロニュートンです。円周率を3とすると、半径10ミリメートルの断面積は300平方ミリメートルです。力の100を300で割ると、断面にかかる応力です。伸びにくさを表すヤング率8.0で割ると、長さ方向の伸びる割合は24分の1です。ポアソン比0.3は、伸ばしたときに横がどれだけ縮むかの比です。24分の1に0.3を掛けると、横は0.0125縮みます。直径20の0.0125倍は0.25ミリメートル。20から引いて19.75です。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。軸ひずみはかっこ300かける8点0、かっこ閉じ分の100イコール24分の1です。横ひずみはその0点3倍の大きさなので、直径が4ミリメートル縮むことはありません。",
+      "say": "1番は直径が4ミリメートル縮みます。縮むのは、もとの直径20の約1.25パーセントです。",
       "transform_codes": [
         "format",
         "formula",
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。横ひずみはマイナス0点0125です。20ミリメートルに適用した直径の減少は2点77ミリメートルではなく0点25ミリメートルとなります。",
+      "say": "2番は直径が2.77ミリメートル縮みます。横が縮む割合0.0125を、もとの直径20に掛けると0.25ミリメートルです。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。断面積300平方ミリメートルから求める応力は3分の1キロニュートン毎平方ミリメートルです。ポアソン比を適用すると直径は0点69ミリメートルも減らない。",
+      "say": "3番の19.31だと縮みは0.69ミリメートルです。長さ方向の伸びにポアソン比0.3を掛けると、横の変化はもっと小さくなります。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。軸方向に引っ張ると正のポアソン比をもつ円柱は横方向に縮む。20点25ミリメートルは横ひずみの符号を逆にした値です。",
+      "say": "5番は直径が0.25ミリメートル増えています。正のポアソン比の材料は、長く引くと横に縮みます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引張力を断面積300平方ミリメートルとヤング率8点0キロニュートン毎平方ミリメートルで順に割ると軸ひずみは24分の1となります。",
+      "say": "長さ方向に伸ばしたとき、横に縮む割合は、長さの伸びる割合にポアソン比を掛けて求めます。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "16.00 mm",
       "error_span": "16.00 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "17.23 mm",
       "error_span": "17.23 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -231,14 +231,14 @@
       "verdict": "incorrect",
       "judgement_span": "19.31 mm",
       "error_span": "19.31 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "19.75 mm",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "20.25 mm",
       "error_span": "20.25 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -321,6 +321,38 @@
       "literal": "1/3",
       "meaning": "分数",
       "reading": "3分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "引っ張ると円柱が細くなる",
+      "rows": [
+        [
+          "断面積",
+          "3×10²＝300 mm²"
+        ],
+        [
+          "長さ方向のひずみ",
+          "100÷(300×8.0)＝1/24"
+        ],
+        [
+          "横方向のひずみ",
+          "−0.3÷24＝−0.0125"
+        ],
+        [
+          "変形後の直径",
+          "20×(1−0.0125)＝19.75 mm"
+        ]
+      ],
+      "caption": "正のポアソン比なら、伸ばすと横に縮む",
+      "pinned_numbers": [
+        "直径20 mm、引張力100 kN",
+        "ヤング率8.0 kN/mm²",
+        "ポアソン比0.3、円周率3"
+      ],
+      "progressive": true
     }
   ]
 }

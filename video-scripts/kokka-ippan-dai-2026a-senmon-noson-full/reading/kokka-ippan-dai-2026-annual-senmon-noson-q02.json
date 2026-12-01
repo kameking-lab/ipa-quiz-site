@@ -127,7 +127,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。マイナス5、3です。",
+      "say": "正解は2番。エーがマイナス5か3なら、ゼロでないベクトルが解になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同次連立方程式に非零解があるには行列式かっこエープラス3、かっこ閉じかけるかっこエーマイナス5、かっこ閉じプラス4エーが0であればよい。これを因数分解するとかっこエープラス5、かっこ閉じかけるかっこエーマイナス3、かっこ閉じイコール0となります。",
+      "say": "行列は、エックスとワイの係数を並べたものです。2つの式が独立なら、両方がゼロになるのはエックスもワイもゼロの場合だけです。独立かどうかは、左上と右下の積から、右上と左下の積を引いた値で分かります。それが行列式です。この問題では、エー足す3とエー引く5の積に、4エーを足します。整理すると、エー足す5とエー引く3の積です。ゼロにするには、エーがマイナス5か3です。",
       "transform_codes": [
         "format",
         "formula",
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーイコールマイナス10および6では、行列式かっこエープラス5、かっこ閉じかけるかっこエーマイナス3、かっこ閉じはいずれも0にならない。",
+      "say": "1番のマイナス10と6では、エー足す5もエー引く3もゼロになりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。マイナス5では行列式が0になるが、エーイコール1ではかっこ1プラス5、かっこ閉じかけるかっこ1マイナス3、かっこ閉じイコールマイナス12となります。",
+      "say": "3番のマイナス5は合っています。1を入れると、6かけるマイナス2でマイナス12になります。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。マイナス3と5は対角成分それぞれを0にする値です。非対角成分の積を含む行列式はどちらでも0にならない。",
+      "say": "4番のマイナス3や5は、左上と右下の積をゼロにしますが、もう一方の対角線の積も引くので、行列式はゼロになりません。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーイコール3は条件を満たすが、エーイコール1の行列式は0にならない。",
+      "say": "5番の3は合っています。もう一方は1ではなく、エー足す5をゼロにするマイナス5です。",
       "transform_codes": [
         "format",
         "formula",
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同次連立方程式に非零解があるには行列式かっこエープラス3、かっこ閉じかけるかっこエーマイナス5、かっこ閉じプラス4エーが0であればよい。",
+      "say": "ゼロでない解があるのは、2つの式が別々の条件を課せなくなるときです。",
       "transform_codes": [
         "format",
         "formula",
@@ -224,7 +224,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "−5、3",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "−3、5",
       "error_span": "−3、5",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -313,6 +313,33 @@
       "literal": "(1−3)",
       "meaning": "式の括弧",
       "reading": "かっこ1−3、かっこ閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "行列式を0にする値",
+      "rows": [
+        [
+          "対角成分の積の差",
+          "(a＋3)(a−5)−(−2)(2a)"
+        ],
+        [
+          "整理",
+          "a²＋2a−15＝(a＋5)(a−3)"
+        ],
+        [
+          "行列式が0",
+          "a＝−5、3"
+        ]
+      ],
+      "caption": "ゼロでない解を求めるときの条件",
+      "pinned_numbers": [
+        "行1：a＋3、−2",
+        "行2：2a、a−5"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。25パーセントです。",
+      "say": "正解は4番。試料の中で空気が占める割合は約25パーセントです。",
       "transform_codes": [
         "format",
         "label",
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "乾燥土は1点55分の65約イコール41点94グラムで、固相は約16点77立方センチメートル、加水後の液相は約43点06立方センチメートルです。残り約20点16立方センチメートルを80立方センチメートルで割ると約25パーセントとなります。",
+      "say": "元の湿った土は65グラムで、含水比は55パーセントです。これは、乾いた土1に対して水が0.55という意味です。65を1.55で割って、乾いた土は約41.94グラムです。密度は1立方センチメートル当たり2.5グラムなので、土粒子の体積は約16.77立方センチメートルです。水は元の65から41.94を引いた約23.06グラムに、加えた20を足して、43.06グラムです。水の密度が1なので体積も43.06です。全体の80から土と水の体積を引くと、空気は約20.16です。80で割って約25パーセントです。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。固相は約16点8立方センチメートル、液相は約43点1立方センチメートルです。80立方センチメートルから両者を引くと空気は約20点2立方センチメートルある。",
+      "say": "1番は空気が11パーセントです。土と水を合わせて約60立方センチメートルなので、全体80の約4分の1が空気です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。含水比は湿った土壌全体の質量に対する比ではなく、乾燥土の質量に対する水の質量比です。この定義で固相と液相を求めると約25パーセントになる。",
+      "say": "2番は16パーセントです。含水比の55パーセントは、湿った土65グラム全体に対する割合ではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。約20は空気の体積をシー、エムの3乗で表した値です。80立方センチメートルに対する割合に換算する必要があります。",
+      "say": "3番の20は、空気の体積を立方センチメートルで表した数に近いです。全体の80で割ると、約25パーセントです。",
       "transform_codes": [
         "formula",
         "label",
@@ -195,7 +195,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。加水後の液相だけでも約43点1立方センチメートルを占め、さらに固相が約16点8立方センチメートルある。気相が全体の40パーセントを占める余地はありません。",
+      "say": "5番は空気が40パーセントです。水だけで体積の半分を超え、さらに土粒子が約17立方センチメートルを占めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乾燥土は1点55分の65約イコール41点94グラムで、固相は約16点77立方センチメートル、加水後の液相は約43点06立方センチメートルです。",
+      "say": "土の粒と水をそれぞれ体積に直し、全体から引いた残りが空気です。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "11％",
       "error_span": "11％",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "16％",
       "error_span": "16％",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -238,14 +238,14 @@
       "verdict": "incorrect",
       "judgement_span": "20％",
       "error_span": "20％",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "25％",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "40％",
       "error_span": "40％",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -298,6 +298,38 @@
       "literal": "cm",
       "meaning": "英字または変数の読み",
       "reading": "シー、エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "土と水を除いた分が空気",
+      "rows": [
+        [
+          "乾いた土の質量",
+          "65÷1.55 ≈ 41.94 g"
+        ],
+        [
+          "土粒子の体積",
+          "41.94÷2.5 ≈ 16.77 cm³"
+        ],
+        [
+          "加水後の水の体積",
+          "(65−41.94＋20)÷1 ≈ 43.06 cm³"
+        ],
+        [
+          "空気の割合",
+          "(80−16.77−43.06)÷80 ≈ 25%"
+        ]
+      ],
+      "caption": "含水比は乾いた土の質量に対する水の比",
+      "pinned_numbers": [
+        "湿った土65 g・含水比55%",
+        "水を20 g加える、全体80 cm³",
+        "密度：土粒子2.5、水1.0 g/cm³"
+      ],
+      "progressive": true
     }
   ]
 }

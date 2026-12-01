@@ -147,7 +147,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。70、160、184です。",
+      "say": "正解は2番。最初の水圧が70、有効応力が160、水位が下がった後は184キロニュートン毎平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "初期の水圧は10かけるかっこ12マイナス5、かっこ閉じイコール70キロニュートン毎平方メートルで、全応力18かける5プラス20かける7イコール230キロニュートン毎平方メートルから引くと有効応力は160キロニュートン毎平方メートルとなります。低下後の有効応力は18かける8プラス20かける4マイナス10かける4イコール184キロニュートン毎平方メートルです。",
+      "say": "調べる位置は地表から12メートルです。地下水面は初め5メートル、あとで8メートルになります。水の重さは1立方メートル当たり10キロニュートン。水面より上の湿った土は18、下の水を含んだ土は20です。最初の位置は地下水面から7メートル下なので、水圧は10かける7の70です。土の全体の圧力は、上の5メートルに18、下の7メートルに20を掛けて足した230です。水の70を引いて、土の粒の受け持ち分は160です。水面が8メートルへ下がると、湿った土が8メートル、水に満ちた土が4メートルです。18かける8と20かける4を足し、水圧10かける4を引くと184です。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。水柱の高さは地下水面から着目点までの7メートルで、間隙水圧は70キロニュートン毎平方メートルとなります。230キロニュートン毎平方メートルは水圧を引く前の全応力です。",
+      "say": "1番の水圧は50ですが、水面から求める点まで7メートルあるので70です。230は水圧を引く前です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。初期の二値は合っている。低下後は8メートルの湿潤層と4メートルの飽和層から全応力を求め、さらに40キロニュートン毎平方メートルの水圧を差し引く。",
+      "say": "3番の最初の70と160は合っています。水位が下がった後は、全体の圧力224から水圧40を引きます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。水圧の70キロニュートン毎平方メートルは合っているが、230キロニュートン毎平方メートルは全応力です。有効応力を求めるには水圧を引かなければならない。",
+      "say": "4番の70は妥当です。230は土と水を合わせた圧力で、土の粒だけの分は70を引いた160です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。地表から地下水面までの5メートルは水圧を計算する水柱に含まれない。初期の全応力230キロニュートン毎平方メートルから正しい水圧70キロニュートン毎平方メートルを引く必要があります。",
+      "say": "5番は地表から12メートルをそのまま水の高さとしています。水圧は地下水面からの7メートルで決まります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "初期の水圧は10かけるかっこ12マイナス5、かっこ閉じイコール70キロニュートン毎平方メートルで、全応力18かける5プラス20かける7イコール230キロニュートン毎平方メートルから引くと有効応力は160キロニュートン毎平方メートルとなります。",
+      "say": "土の粒が実際に受け持つ力は、土と水を合わせた重さによる圧力から、水が受け持つ分を引きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -230,14 +230,14 @@
       "verdict": "incorrect",
       "judgement_span": "50、230、216",
       "error_span": "50、230、216",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "70、160、184",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "70、160、216",
       "error_span": "70、160、216",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "70、230、216",
       "error_span": "70、230、216",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "120、230、184",
       "error_span": "120、230、184",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -388,6 +388,33 @@
       "literal": "+",
       "meaning": "演算・関係の記号",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "地下水位が下がったときの有効応力",
+      "rows": [
+        [
+          "初めの水圧",
+          "10×(12−5)＝70 kN/m²"
+        ],
+        [
+          "初めの有効応力",
+          "18×5＋20×7−70＝160 kN/m²"
+        ],
+        [
+          "低下後の有効応力",
+          "18×8＋20×4−10×4＝184 kN/m²"
+        ]
+      ],
+      "caption": "地下水面より下の長さだけを水圧に使う",
+      "pinned_numbers": [
+        "着目点の深さ12 m、地下水面5 m→8 m",
+        "単位体積重量：水10、湿潤土18、飽和土20 kN/m³"
+      ],
+      "progressive": true
     }
   ]
 }

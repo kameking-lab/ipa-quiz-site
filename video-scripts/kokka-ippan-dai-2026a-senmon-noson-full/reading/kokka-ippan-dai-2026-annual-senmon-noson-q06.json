@@ -149,7 +149,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。上の梁は下側で左から右へ増え、右の柱は内側で下から上へ増えます。左の柱には分布がありませんです。",
+      "say": "正解は1番。左柱は曲がらず、梁は下側、右柱は左側の引張が右上へ向けて増えます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーの反力は鉛直のみでエー、シーの曲げは0となります。梁シー、ディーでは下側、柱ビー、ディーでは左側が引張で、どちらもディーに向けて曲げが直線的に増す。",
+      "say": "ラーメンは柱と梁が角でしっかりつながる骨組みです。右上のディーを、力ピーで左に押しています。左下のエーはローラーで、上下には支えますが横には支えません。だから左柱は長さ方向に力を受け、曲げはゼロです。右下の支点ビーが力ピーを右向きに受け止めます。ビーはピンなので、曲げはゼロです。そこから上へ行くほど横の力の腕が長くなり、右柱の左側に引張が出ます。梁ではシーの曲げはゼロで、右上のディーへ進むほど曲げが増え、下側が引っ張られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーは水平反力をもたないので柱エー、シーに曲げは生じない。水平反力を受ける柱ビー、ディーには曲げが生じる。",
+      "say": "2番は、左柱にも曲げを描いています。エーは横向きの反力を出さないため、左柱には曲げが生じません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。柱ビー、ディーの分布は合っているが、梁シー、ディーの曲げはシーで0になりディーで最大となります。図ではこの梁の分布が逆向きです。",
+      "say": "3番では、右柱の曲げは合っています。梁は左のシーでゼロから始まり、右のディーで最大になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。柱ビー、ディーの引張側は左側であり、ディーに向けて曲げが増す。この図はビー、ディーの引張側を逆に描いている。",
+      "say": "4番では右柱の曲げの線を右側に描いています。この条件で引っ張られるのは右柱の左側です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ピン支点ビーで曲げは0になる。梁シー、ディーも、左端シーで0となりディーに向けて増す必要があります。",
+      "say": "5番はピンで支えられたビーで曲げがゼロになる条件や、梁のシーからディーへ増える条件に合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーの反力は鉛直のみでエー、シーの曲げは0となります。",
+      "say": "梁や柱に横から働く力が一定なら、曲げは支点からの距離に応じて直線的に増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "図1の曲げモーメント分布",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "図2の曲げモーメント分布",
       "error_span": "図2の曲げモーメント分布",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "図3の曲げモーメント分布",
       "error_span": "図3の曲げモーメント分布",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "図4の曲げモーメント分布",
       "error_span": "図4の曲げモーメント分布",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "図5の曲げモーメント分布",
       "error_span": "図5の曲げモーメント分布",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -336,6 +336,28 @@
       "literal": "B",
       "meaning": "英字または変数の読み",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "梁と柱の曲げを描く側",
+      "rows": [
+        [
+          "左柱AC",
+          "ローラーに水平反力がなく、曲げは0"
+        ],
+        [
+          "上の梁CD",
+          "Cで0、Dに向かって下側の引張が増える"
+        ],
+        [
+          "右柱BD",
+          "Bで0、Dに向かって左側の引張が増える"
+        ]
+      ],
+      "caption": "曲げ図は引っ張られる側に描く"
     }
   ]
 }

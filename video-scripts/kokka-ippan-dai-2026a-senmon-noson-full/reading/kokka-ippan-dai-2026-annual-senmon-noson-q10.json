@@ -152,7 +152,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。6点0ニュートンです。",
+      "say": "正解は4番。高い側のピストン2にかかる力は約6.0ニュートンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピストン1の圧力は0点0012分の3点0イコール2500パスカルで、ピストン2の圧力はこれから998かける9点8かける0点03を引いた値です。これにピストン2の断面積0点0027平方メートルを掛けると約6点0ニュートンとなります。",
+      "say": "2つのピストンの直径は4と6センチメートルです。右の2番は3センチメートル高く、左の1番を3.0ニュートンで押します。面積は円周率3に、半径2と3センチメートルの2乗をそれぞれ掛けます。平方メートルで表すと0.0012と0.0027です。1番の力3.0を0.0012で割ると、押す圧力は2,500パスカルです。水の密度998に、重力加速度9.8と、高さの差0.03メートルを掛けます。約293パスカルを2,500から引くと、右の圧力は約2,207です。右の面積を掛けると約6ニュートンです。",
       "transform_codes": [
         "format",
         "formula",
@@ -176,7 +176,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ピストン2の断面積はピストン1の2点25倍です。高低差による圧力低下は約293パスカルであり、力が2点2ニュートンまで小さくなることはありません。",
+      "say": "1番は2.2ニュートンです。2.2に近いのは2番のピストンの圧力をキロパスカルで表した数字です。力には面積が必要です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。高低差によるピストン2の力の補正は約0点79ニュートンです。同じ高さと見なした場合の6点75ニュートンから引くと約6点0ニュートンとなります。",
+      "say": "2番は2.6ニュートンです。同じ高さなら6.75ニュートンで、3センチメートル分の補正は約0.79ニュートンです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ピストン2の圧力は約2207パスカルです。断面積0点0027平方メートルを掛けると3点6ニュートンより大きくなる。",
+      "say": "3番は3.6ニュートンです。高い側でも約2,207パスカルあり、面積0.0027平方メートルを掛けると約6ニュートンです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。6点7ニュートンは両ピストンを同じ高さとして計算した力に近い。高い位置にあるピストン2では水柱3センチメートル分の圧力を差し引く。",
+      "say": "5番の6.7は高さの差を無視した値に近くなります。高い側では水柱3センチメートル分だけ圧力が下がります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピストン1の圧力は0点0012分の3点0イコール2500パスカルで、ピストン2の圧力はこれから998かける9点8かける0点03を引いた値です。",
+      "say": "水圧は高いところほど小さくなり、ピストンの力は水圧と面積の積で決まります。",
       "transform_codes": [
         "format",
         "formula",
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.2 N",
       "error_span": "2.2 N",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.6 N",
       "error_span": "2.6 N",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -252,14 +252,14 @@
       "verdict": "incorrect",
       "judgement_span": "3.6 N",
       "error_span": "3.6 N",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "6.0 N",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.7 N",
       "error_span": "6.7 N",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -349,6 +349,38 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "U字管の高い側の力を求める",
+      "rows": [
+        [
+          "ピストンの面積",
+          "A₁＝0.0012 m²、A₂＝0.0027 m²"
+        ],
+        [
+          "1側の圧力",
+          "3.0÷0.0012＝2,500 Pa"
+        ],
+        [
+          "2側の圧力",
+          "2,500−998×9.8×0.03 ≈ 2,207 Pa"
+        ],
+        [
+          "2側の力",
+          "2,207×0.0027 ≈ 6.0 N"
+        ]
+      ],
+      "caption": "ピストン2は1より高いので圧力を引く",
+      "pinned_numbers": [
+        "直径4 cmと6 cm",
+        "高さの差3 cm、P₁＝3.0 N",
+        "水の密度998 kg/m³、重力加速度9.8 m/s²"
+      ],
+      "progressive": true
     }
   ]
 }

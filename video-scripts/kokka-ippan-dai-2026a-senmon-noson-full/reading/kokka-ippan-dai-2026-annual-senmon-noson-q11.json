@@ -150,7 +150,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。16キロニュートンです。",
+      "say": "正解は3番。水が曲面に与える力は16キロニュートンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "質量流量は1000かける0点040かける20イコール800キログラム毎秒です。向きが60度異なる二つの速度ベクトルの差の大きさは20メートル毎秒なので、合力は16キロニュートンとなります。",
+      "say": "水の密度は1立方メートル当たり1,000キログラムです。流れの断面積は0.040平方メートル、速さは毎秒20メートルです。3つを掛けると、毎秒800キログラムの水が当たります。水は同じ速さで60度向きを変えます。入り口と出口の速さを矢印で描き、先端どうしの距離を取ると、60度の二等辺三角形の底辺です。この場合は残りの角も60度なので、差も毎秒20メートルです。毎秒800キログラムに、この差20を掛けて、力は16,000ニュートンです。",
       "transform_codes": [
         "format",
         "formula",
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。8キロニュートンはロー、エー、ブイの2乗かっこ1マイナスシー、オー、エス60度、かっこ閉じで求めた入射方向成分の大きさです。力の大きさにはこれと直交する成分も含める。",
+      "say": "1番の8キロニュートンは、初めの流れに沿う方向の力です。横へ曲げる方向の力もあります。",
       "transform_codes": [
         "formula",
         "label",
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。14キロニュートンはロー、エー、ブイの2乗エス、アイ、エヌ60度で求めた直交方向成分の大きさに近い。入射方向の成分もあるため、合力はさらに大きい。",
+      "say": "2番の14キロニュートンは、流れを横へ向ける成分に近い値です。最初の方向に沿う成分と合わせます。",
       "transform_codes": [
         "formula",
         "label",
@@ -200,7 +200,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。向きが60度変わるとき、速度差の大きさは2かける20かけるエス、アイ、エヌ30度イコール20メートル毎秒となります。800キログラム毎秒を掛けると16キロニュートンです。",
+      "say": "4番は20キロニュートンです。向きが変わる速さの差は毎秒20メートルで、これに毎秒800キログラムを掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -214,7 +214,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。入射方向と直交方向の運動量変化を二乗和で合成する。成分をそのまま足した約22キロニュートンは合力の大きさにならない。",
+      "say": "5番の22は、8と約14を足した値です。2つの力は直角なので、2乗を足して平方根を取ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "質量流量は1000かける0点040かける20イコール800キログラム毎秒です。",
+      "say": "速さが同じでも、向きが変われば運動量が変わり、曲面に力が働きます。",
       "transform_codes": [
         "format",
         "formula",
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "8 kN",
       "error_span": "8 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -249,14 +249,14 @@
       "verdict": "incorrect",
       "judgement_span": "14 kN",
       "error_span": "14 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "16 kN",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "20 kN",
       "error_span": "20 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "22 kN",
       "error_span": "22 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -364,6 +364,33 @@
       "literal": "sin",
       "meaning": "英字または変数の読み",
       "reading": "エス、アイ、エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "速度の向きの変化から力を出す",
+      "rows": [
+        [
+          "1秒に当たる水の質量",
+          "1,000×0.040×20＝800 kg/s"
+        ],
+        [
+          "速度の差の大きさ",
+          "2×20×sin 30°＝20 m/s"
+        ],
+        [
+          "力の大きさ",
+          "800×20＝16,000 N＝16 kN"
+        ]
+      ],
+      "caption": "速さが変わらなくても、方向が変われば力が働く",
+      "pinned_numbers": [
+        "密度1,000 kg/m³、断面積0.040 m²",
+        "速さ20 m/s、向きの変化60°"
+      ],
+      "progressive": true
     }
   ]
 }

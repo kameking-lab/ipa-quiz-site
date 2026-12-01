@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。18ミリメートルです。",
+      "say": "正解は2番。1日平均の減水深は18ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "取水200ミリメートルに湛水深の減少60ミリメートルを加え、排水路への地表流出80ミリメートルを差し引くと期間の減水深は180ミリメートルです。10日間の平均は18ミリメートルとなります。",
+      "say": "雨のない10日間です。田に入れた水は200ミリメートル、排水路へ流れた水は80です。初めの水の深さは190、終わりは130なので、たまった水は60減りました。最初の190に入れた200を足し、排水路へ出た80と、最後に残る130を引きます。残り180が、蒸発や作物からの蒸散、土への浸透で失われた量です。10日で割ると1日18ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。10ミリメートルは収支で逆算した蒸発散のみの日平均です。減水深には鉛直方向などへの浸透による損失も含む。",
+      "say": "1番の10ミリメートルは、土へしみた80を除いた蒸発散だけの1日平均です。減水深には浸透も入ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。取水200ミリメートルと湛水深の減少60ミリメートルを足しただけでは、排水路への80ミリメートルの流出を含んでしまう。",
+      "say": "3番の26ミリメートルは、入れた200に残量の減少60を足して10で割った値です。排水路への80を引きます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。100ミリメートルは10日間の蒸発散量です。日平均に直し、土中への浸透分も含める必要があります。",
+      "say": "4番の100ミリメートルは、10日間の蒸発散だけです。浸透を足して、1日分に直します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。180ミリメートルは期間全体の減水深です。問題が求める日平均はこの値を10で割る。",
+      "say": "5番の180ミリメートルが、10日間を通した減水深です。日平均を聞かれたので10で割ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "取水200ミリメートルに湛水深の減少60ミリメートルを加え、排水路への地表流出80ミリメートルを差し引くと期間の減水深は180ミリメートルです。",
+      "say": "水路から入った水と外へ出た水を分け、蒸発や浸透で減った分だけを求めます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -228,14 +228,14 @@
       "verdict": "incorrect",
       "judgement_span": "10 mm",
       "error_span": "10 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "18 mm",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "100 mm",
       "error_span": "100 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "180 mm",
       "error_span": "180 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -276,6 +276,34 @@
       "literal": "mm",
       "meaning": "単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "10日間の水収支から日平均へ",
+      "rows": [
+        [
+          "水深の減少",
+          "190−130＝60 mm"
+        ],
+        [
+          "入水と地表排水を反映",
+          "200＋60−80＝180 mm"
+        ],
+        [
+          "1日平均",
+          "180÷10＝18 mm/日"
+        ]
+      ],
+      "caption": "蒸発散と浸透は両方含める",
+      "pinned_numbers": [
+        "無降雨10日間",
+        "取水200 mm、地表排水80 mm",
+        "水深190 mm → 130 mm"
+      ],
+      "progressive": true
     }
   ]
 }

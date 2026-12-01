@@ -152,7 +152,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0点062立方メートル毎秒です。",
+      "say": "正解は3番。穴を通る水は1秒に0.062立方メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "潜りオリフィスの流量は0点62かける0点25かける0点10かけるルートかっこ2かける10かけるかっこ3点2マイナス2点4、かっこ閉じ、かっこ閉じイコール0点062立方メートル毎秒です。",
+      "say": "オリフィスとは、水が通る小さな穴です。幅0.25メートル、高さ0.10メートルなので、面積は0.025平方メートルです。穴の中心までの水深は左が3.2、右が2.4メートルです。左右から押されるので、水を動かすのは差の0.8メートルです。重力加速度10とこの差を掛けて2倍し、平方根を取ると、理論上の速さは毎秒4メートルです。穴の面積を掛けると毎秒0.10立方メートルです。実際の流量の比を示す係数0.62を掛けて、毎秒0.062立方メートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -176,7 +176,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。水位差0点8メートルによる理論流速は4メートル毎秒で、開口面積は0点025平方メートルです。流量係数を掛けた流量は0点0062立方メートル毎秒の10倍となります。",
+      "say": "1番は0.0062です。開口は0.025平方メートルで、毎秒4メートルを掛けて0.10、そこに0.62を掛けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。左右の水位差に対応する理論流速はルート、かっこ2かける10かける0点8、かっこ閉じイコール4メートル毎秒です。開口面積と流量係数を用いると0点0079立方メートル毎秒にはならない。",
+      "say": "2番は0.0079です。左と右の深さの差は0.8メートルで、ここから毎秒4メートルが出ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -200,7 +200,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。上流側の水位3点2メートルだけを駆動水頭とすることはできません。下流側にも水圧があるため、用いる水頭は差の0点8メートルです。",
+      "say": "4番の0.12は、左の水深3.2だけを使うと近い値になります。右の水も押し返すので、2.4を引きます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。損失を無視しても流量は0点025かける4イコール0点10立方メートル毎秒です。流量係数0点62を適用すると、それより小さくなる。",
+      "say": "5番は0.16です。流れの損失を無視しても0.10で、係数0.62を掛けるとさらに小さくなります。",
       "transform_codes": [
         "format",
         "formula",
@@ -224,7 +224,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "潜りオリフィスの流量は0点62かける0点25かける0点10かけるルートかっこ2かける10かけるかっこ3点2マイナス2点4、かっこ閉じ、かっこ閉じイコール0点062立方メートル毎秒です。",
+      "say": "穴にかかる力の差は、上流の水深だけでなく、両側の水深の差から決まります。",
       "transform_codes": [
         "format",
         "formula",
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.0062 m³/s",
       "error_span": "0.0062 m³/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -248,14 +248,14 @@
       "verdict": "incorrect",
       "judgement_span": "0.0079 m³/s",
       "error_span": "0.0079 m³/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "0.062 m³/s",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.12 m³/s",
       "error_span": "0.12 m³/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.16 m³/s",
       "error_span": "0.16 m³/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -373,6 +373,38 @@
       "literal": "√(2×10×0.8)",
       "meaning": "根号の範囲",
       "reading": "ルート、かっこ2×10×0.8、かっこ閉じ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "穴を流れる水を測る",
+      "rows": [
+        [
+          "左右の水深差",
+          "3.2−2.4＝0.8 m"
+        ],
+        [
+          "理論流速",
+          "√(2×10×0.8)＝4 m/s"
+        ],
+        [
+          "開口面積",
+          "0.25×0.10＝0.025 m²"
+        ],
+        [
+          "流量",
+          "0.62×0.025×4＝0.062 m³/s"
+        ]
+      ],
+      "caption": "両側が水に浸かるので水深の差を使う",
+      "pinned_numbers": [
+        "幅0.25 m、高さ0.10 m",
+        "水深3.2 mと2.4 m",
+        "流量係数0.62、重力加速度10 m/s²"
+      ],
+      "progressive": true
     }
   ]
 }

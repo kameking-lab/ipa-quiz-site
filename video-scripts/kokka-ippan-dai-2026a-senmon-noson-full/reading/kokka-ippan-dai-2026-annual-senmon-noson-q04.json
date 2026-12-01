@@ -153,7 +153,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。マイナス15キロニュートン、150キロニュートンメートルです。",
+      "say": "正解は3番。せん断力はマイナス15キロニュートン、曲げモーメントはプラス150キロニュートンメートルです。",
       "transform_codes": [
         "formula",
         "label",
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "左反力は35キロニュートンで、シー左側の鉛直力の合計は35マイナス20マイナス30イコールマイナス15キロニュートンとなります。シー回りの曲げモーメントは280マイナス60マイナス40マイナス30イコール150キロニュートンメートルです。",
+      "say": "梁は長さ12メートルです。左から2メートルと4メートルに、下向き10キロニュートンずつ。6から10メートルには、毎メートル15キロニュートンです。目標のシーは左から8メートルです。分布した荷重全体は、中央の8メートルの位置に60キロニュートンとしてまとめられます。右端からの距離は4メートルです。右端まわりで回すはたらきを合わせると、左の反力は、10かける10と、10かける8と、60かける4を足し、12で割って35です。シーの左側だけを見ると、下向きは10が2つと分布荷重30です。35から引いて、せん断力はマイナス15です。回すはたらきは、上向き反力の35かける8から、10かける6、10かける4、30かける1を引きます。プラス150です。",
       "transform_codes": [
         "format",
         "formula",
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シーの左側の分布荷重は2メートル分の30キロニュートンです。左反力35キロニュートンから集中荷重20キロニュートンと30キロニュートンを引くとマイナス15キロニュートンとなります。",
+      "say": "1番はせん断力をマイナス45としています。シーの左に入る分布荷重は2メートル分、30キロニュートンです。",
       "transform_codes": [
         "formula",
         "label",
@@ -192,7 +192,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。せん断力のマイナス15キロニュートンは正しいが、シー回りでは35かける8マイナス10かける6マイナス10かける4マイナス30かける1イコール150キロニュートンメートルとなります。",
+      "say": "2番のマイナス15は合っています。曲げはシーの左の力に距離を掛けて合計すると、マイナスでなくプラス150です。",
       "transform_codes": [
         "format",
         "formula",
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。シーの左側には50キロニュートンの下向き荷重があり、左反力35キロニュートンとの差はマイナス15キロニュートンです。曲げも正の150キロニュートンメートルとなります。",
+      "say": "4番はせん断をプラス15としています。上向き35より下向き50の方が大きく、指定された符号ではマイナスです。",
       "transform_codes": [
         "formula",
         "label",
@@ -219,7 +219,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。曲げモーメントは150キロニュートンメートルで合っているが、左反力から左側の荷重を引いたせん断力はマイナス15キロニュートンです。",
+      "say": "5番の曲げ150は合っています。せん断は上向き35から下向き50を引くので、マイナス15です。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -231,7 +231,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "左反力は35キロニュートンで、シー左側の鉛直力の合計は35マイナス20マイナス30イコールマイナス15キロニュートンとなります。",
+      "say": "梁を調べたい場所で切ったと考え、その片側の力と、それぞれの力が回すはたらきを足します。",
       "transform_codes": [
         "format",
         "formula",
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "−45 kN、120 kN·m",
       "error_span": "−45 kN、120 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -256,14 +256,14 @@
       "verdict": "incorrect",
       "judgement_span": "−15 kN、−150 kN·m",
       "error_span": "−15 kN、−150 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "−15 kN、150 kN·m",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -272,7 +272,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 kN、−150 kN·m",
       "error_span": "15 kN、−150 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -280,7 +280,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 kN、150 kN·m",
       "error_span": "15 kN、150 kN·m",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -331,6 +331,38 @@
       "literal": "×",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "断面Cのせん断力と曲げ",
+      "rows": [
+        [
+          "梁全体から反力",
+          "R_A＝(10×10＋10×8＋60×4)/12＝35 kN"
+        ],
+        [
+          "Cより左の分布荷重",
+          "15×2＝30 kN。Cの左1 mに作用"
+        ],
+        [
+          "せん断力",
+          "35−10−10−30＝−15 kN"
+        ],
+        [
+          "曲げモーメント",
+          "35×8−10×6−10×4−30×1＝150 kN·m"
+        ]
+      ],
+      "caption": "分布荷重は区間の中央に作用する合力に置き換える",
+      "pinned_numbers": [
+        "梁12 m、CはAから8 m",
+        "集中荷重 10 kNずつ",
+        "分布荷重 15 kN/m、Aから6〜10 m"
+      ],
+      "progressive": true
     }
   ]
 }

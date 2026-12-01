@@ -146,7 +146,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。約1200分の1です。",
+      "say": "正解は4番。閉合比は約1,200分の1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -157,7 +157,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "緯距の差0点40メートルと経距の差マイナス0点30メートルを合成すると閉合差は0点50メートルです。総距離610点82メートルで割ると約1200分の1となります。",
+      "say": "閉合は、測量して出発点へ戻ることです。総距離は610.82メートル。北へ進んだ合計213.84から、南へ進んだ213.44を引くと、北へ0.40メートルずれます。東の192.00から西の192.30を引くと、東の符号でマイナス0.30メートルです。南北と東西は直角です。2つを2乗して足し、平方根を取ると0.50メートルです。ずれ0.50を測った全体の610.82で割るので、比は約1,200分の1です。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。総距離610点82メートルに対して6100分の1なら閉合差は約0点10メートルとなります。実際には南北方向の差だけで0点40メートルある。",
+      "say": "1番の約6,100分の1だと、ずれは約0.10メートルです。南北のずれだけでも0.40メートルあります。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。閉合差は0点40メートルと0点30メートルの直交成分を合成した0点50メートルです。2400分の1はこの閉合差に対して小さすぎる。",
+      "say": "2番は約2,400分の1です。南北と東西のずれを合わせた長さは0.50メートルで、総距離の約1,200分の1です。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -193,7 +193,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。東西成分の0点30メートルだけを使うと約2000分の1になる。閉合差には南北方向の成分も含める。",
+      "say": "3番は約2,000分の1です。東西の0.30だけを使うと近いですが、南北の0.40も含めます。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -205,7 +205,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。二方向の差の絶対値をそのまま足すと0点70メートルになる。二つは直交するので閉合差は二乗和の平方根で求める。",
+      "say": "5番は約870分の1です。0.40と0.30を足した0.70ではなく、直角なずれを三平方の定理でまとめます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "緯距の差0点40メートルと経距の差マイナス0点30メートルを合成すると閉合差は0点50メートルです。",
+      "say": "出発点と戻った点のずれを、南北と東西で合成し、総距離で割ります。",
       "transform_codes": [
         "formula",
         "number_unit",
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "約1/6100",
       "error_span": "約1/6100",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "約1/2400",
       "error_span": "約1/2400",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -247,14 +247,14 @@
       "verdict": "incorrect",
       "judgement_span": "約1/2000",
       "error_span": "約1/2000",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "約1/1200",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "約1/870",
       "error_span": "約1/870",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -309,6 +309,38 @@
       "literal": "−",
       "meaning": "負号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "測った道筋と終点のずれ",
+      "rows": [
+        [
+          "南北方向",
+          "213.84−213.44＝0.40 m"
+        ],
+        [
+          "東西方向",
+          "192.00−192.30＝−0.30 m"
+        ],
+        [
+          "直線のずれ",
+          "√(0.40²＋0.30²)＝0.50 m"
+        ],
+        [
+          "閉合比",
+          "0.50÷610.82 ≈ 1/1,200"
+        ]
+      ],
+      "caption": "直角な2方向のずれはそのまま足さない",
+      "pinned_numbers": [
+        "総距離610.82 m",
+        "北213.84 m、南213.44 m",
+        "東192.00 m、西192.30 m"
+      ],
+      "progressive": true
     }
   ]
 }

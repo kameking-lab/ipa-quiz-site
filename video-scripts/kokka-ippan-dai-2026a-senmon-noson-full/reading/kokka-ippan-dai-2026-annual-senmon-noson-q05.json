@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。27点2かける円周率、立方センチメートルです。",
+      "say": "正解は2番。断面係数は、27.2パイ立方センチメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "断面二次モーメントはパイ4分のかっこ5の4乗マイナス3の4乗、かっこ閉じイコール136パイシー、エムの4乗です。エックスからエックス軸から最外縁までの5センチメートルで割ると27点2パイシー、エムの3乗となります。",
+      "say": "輪の外側の半径は5センチメートル、穴の半径は3センチメートルです。断面二次モーメントは、材料が曲げの基準軸から離れているほど大きくなる量です。円では半径の4乗に、パイ割る4を掛けます。輪の形なので、外側を埋めた円の分から内側の穴の分を引きます。5の4乗は625、3の4乗は81です。差の544にパイ割る4を掛けて、136パイです。断面係数にするには、軸からいちばん遠い外周までの5センチメートルで割ります。27.2パイ立方センチメートルです。",
       "transform_codes": [
         "format",
         "formula",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。円形断面の断面二次モーメントは半径の4乗に比例する。外円と内円を別々に計算すると1点7パイシー、エムの3乗にはならない。",
+      "say": "1番は1.7パイです。図の5と3は直径ではなく、軸から測った半径なので、半分にしてはいけません。",
       "transform_codes": [
         "formula",
         "label",
@@ -179,7 +179,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。外円から内円の断面二次モーメントを差し引く。その値を最外縁距離で割った値は30点6パイではなく27点2パイです。",
+      "say": "3番は30.6パイです。穴の分も引いた値は136パイで、それを外半径5で割ると27.2パイです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。136パイシー、エムの4乗を割る距離は外半径5センチメートルです。54点4パイシー、エムの3乗ではこの距離を適切に反映していない。",
+      "say": "4番は54.4パイです。軸から外周までの距離は5センチメートルなので、136パイを5で割ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。136パイシー、エムの4乗は断面二次モーメントです。断面係数を得るにはさらに最外縁距離で割る。",
+      "say": "5番の136パイは、断面二次モーメントです。外側の半径で割って初めて断面係数になります。",
       "transform_codes": [
         "formula",
         "label",
@@ -215,7 +215,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面二次モーメントはパイ4分のかっこ5の4乗マイナス3の4乗、かっこ閉じイコール136パイシー、エムの4乗です。",
+      "say": "断面二次モーメントを求めてから、軸からいちばん離れた表面までの距離で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -231,14 +231,14 @@
       "verdict": "incorrect",
       "judgement_span": "1.7π cm³",
       "error_span": "1.7π cm³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "27.2π cm³",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "30.6π cm³",
       "error_span": "30.6π cm³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "54.4π cm³",
       "error_span": "54.4π cm³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "136.0π cm³",
       "error_span": "136.0π cm³",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -324,6 +324,33 @@
       "literal": "–",
       "meaning": "音声での表記",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "中空断面の断面係数",
+      "rows": [
+        [
+          "外円から内円を引く",
+          "I＝π(5⁴−3⁴)/4＝136π cm⁴"
+        ],
+        [
+          "軸から外周まで",
+          "5 cm"
+        ],
+        [
+          "断面係数",
+          "Z＝I/5＝27.2π cm³"
+        ]
+      ],
+      "caption": "軸は中空円の中心を通る",
+      "pinned_numbers": [
+        "外半径 5 cm",
+        "内半径 3 cm"
+      ],
+      "progressive": true
     }
   ]
 }
