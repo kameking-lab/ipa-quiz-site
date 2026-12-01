@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。4です。",
+      "say": "正解はイ。1周ごとに右端側で1個の位置が決まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "5要素では1回ごとに末尾が一つ確定し、最大4回で全体が整列する。",
+      "say": "イは4回です。5要素のうち4個の位置が決まれば、残る1個の位置も決まっています。最大でも5引く1で4周です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "5要素では1回ごとに末尾が一つ確定し、最大4回で全体が整列する。",
+      "say": "最後に残る1要素のための空の周回は要りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -207,6 +207,33 @@
       "literal": "n",
       "meaning": "文字のラベル",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "並べ替えに必要な周回",
+      "rows": [
+        [
+          "決める位置",
+          "右から各周1個"
+        ],
+        [
+          "必要な最大周回数",
+          "5 − 1 = 4回"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "要素数",
+          "5個"
+        ]
+      ]
     }
   ]
 }

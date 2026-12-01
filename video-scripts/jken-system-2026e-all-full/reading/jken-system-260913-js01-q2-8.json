@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。0です。",
+      "say": "正解はア。割り切れたとき、余りはどうなるかを確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "合計30を10で割った余りは0です。",
+      "say": "アは余り0です。前の計算で出た合計は30で、割る数は10です。30は10の3倍なので、余る分はありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "合計30を10で割った余りは0です。",
+      "say": "余りを尋ねているので、商の3ではなく0を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -187,6 +187,37 @@
       "literal": "-",
       "meaning": "引き算",
       "reading": " 引く "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "10で割った余り",
+      "rows": [
+        [
+          "式",
+          "30 = 10 × 3 ＋ 0"
+        ],
+        [
+          "答える値",
+          "余り0"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "重み付き合計",
+          "30"
+        ],
+        [
+          "割る数",
+          "10"
+        ]
+      ]
     }
   ]
 }

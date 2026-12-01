@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。192点168点1点100です。",
+      "say": "正解はイ。戻ってきたデータは、最初に送信した内部の端末へ届けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "戻りの宛先アイピーは内部端末の192点168点1点100となります。",
+      "say": "イは192、168、1、100のアドレスです。問題の対応表を戻る方向にたどると、この内部端末が元の送信元です。そこで返事の宛先に使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "戻りの宛先アイピーは内部端末の192点168点1点100となります。",
+      "say": "送信時の内部側の住所が、応答時の内部側の宛先になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -232,5 +232,28 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "返事を届ける内部端末",
+      "rows": [
+        [
+          "変換の向き",
+          "外側から内側へ"
+        ],
+        [
+          "内部の宛先アドレス",
+          "192.168.1.100"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs03-p7.png"
   ]
 }

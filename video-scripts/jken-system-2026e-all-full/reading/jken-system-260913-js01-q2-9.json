@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。0です。",
+      "say": "正解はア。計算した値を、検査用の1桁に直す決まりがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "10 引く 0 イコール 10だが、指定の例外規則によりチェックディジットは0とする。",
+      "say": "アは0です。余り0を10から引くと10になります。ただし問題の規則は、結果が10なら1桁の0を使うとしています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "10 引く 0 イコール 10だが、指定の例外規則によりチェックディジットは0とする。",
+      "say": "引き算の結果10をそのまま使わず、指定どおり0にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -192,6 +192,33 @@
       "literal": "-",
       "meaning": "差または識別子の区切り",
       "reading": " 引く "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "検査用の1桁",
+      "rows": [
+        [
+          "差を求める",
+          "10 − 0 = 10"
+        ],
+        [
+          "1桁に直す規則",
+          "10なら0"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "直前の余り",
+          "0"
+        ]
+      ]
     }
   ]
 }

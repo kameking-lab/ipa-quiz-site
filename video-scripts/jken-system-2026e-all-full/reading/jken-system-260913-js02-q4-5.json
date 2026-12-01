@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。真です。",
+      "say": "正解はイ。最終の状態が、受け付けるための条件を満たすかを確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "最終状態がシーなのでresultをtrueへ変更する。",
+      "say": "イは真です。最後に状態Cへ着いたため、結果を表す変数に真を入れます。途中でどこを通ったとしても、ここでは最後の状態で判断します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "最終状態がシーなのでresultをtrueへ変更する。",
+      "say": "入力をすべて読んでCにいれば、結果は真です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -242,5 +242,28 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "受理の条件",
+      "rows": [
+        [
+          "最後の状態",
+          "C"
+        ],
+        [
+          "結果 result",
+          "真"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs02-p16.png"
   ]
 }

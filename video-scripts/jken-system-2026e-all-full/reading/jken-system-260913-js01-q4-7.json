@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。5です。",
+      "say": "正解はア。全部で必要な命令を、1秒に実行できる数で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "100億命令 割る 20億命令、秒 イコール 5秒です。",
+      "say": "アは5秒です。必要な100億命令を、1秒に処理する20億命令で割ると5になります。億という単位は上下で消えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "100億命令 割る 20億命令、秒 イコール 5秒です。",
+      "say": "命令数を処理速度で割ると時間になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -197,6 +197,33 @@
       "literal": "/",
       "meaning": "組合せの区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "100億命令の処理",
+      "rows": [
+        [
+          "時間",
+          "100億 ÷ 20億 = 5秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "全命令数",
+          "100億"
+        ],
+        [
+          "処理速度",
+          "20億命令/s"
+        ]
+      ]
     }
   ]
 }

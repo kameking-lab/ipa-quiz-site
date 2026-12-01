@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。奇数個のビット誤りを検出できるが、誤っているビットの特定はできない。",
+      "say": "正解はア。全体の個数が変わったことと、どこが変わったかは別の情報です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "単一のパリティは奇数個の反転を検出するが、位置の特定はできません。",
+      "say": "アの「奇数個のビット誤り」では、1の個数の偶奇が変わります。偶奇だけの情報では、どの桁が変わったかは分かりません。偶数個の反転では偶奇も変わりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "単一のパリティは奇数個の反転を検出するが、位置の特定はできません。",
+      "say": "1方向のパリティで分かるのは、偶奇の食い違いです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -212,6 +212,30 @@
       "literal": "」",
       "meaning": "引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "パリティ検査の範囲",
+      "rows": [
+        [
+          "奇数個の反転",
+          "偶奇が変わり検出"
+        ],
+        [
+          "偶数個の反転",
+          "偶奇が同じ"
+        ],
+        [
+          "位置の特定",
+          "1組の偶奇だけでは困難"
+        ]
+      ]
     }
   ]
 }

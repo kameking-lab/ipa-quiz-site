@@ -228,7 +228,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。ティービーエルの添字5です。",
+      "say": "正解はオ。決めた候補が埋まっているとき、続く番号を順に見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "ティービーエルの添字3以降は4が使用中、5が最初の空きなのでティービーエル、5、へ格納する。",
+      "say": "オは表の添字5です。2番目の候補3は使用中です。次の4にも値があり、続く5が最初に空いています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "ティービーエルの添字3以降は4が使用中、5が最初の空きなのでティービーエル、5、へ格納する。",
+      "say": "走査では空きが見つかったところで止まり、5を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -462,6 +462,30 @@
       "literal": "]",
       "meaning": "括弧による区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "空きを順に確認",
+      "rows": [
+        [
+          "添字3",
+          "使用中"
+        ],
+        [
+          "添字4",
+          "使用中"
+        ],
+        [
+          "添字5",
+          "最初の空き"
+        ]
+      ]
     }
   ]
 }

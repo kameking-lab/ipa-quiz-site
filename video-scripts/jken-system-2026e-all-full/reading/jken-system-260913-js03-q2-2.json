@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ク]",
-      "say": "正解はク。115です。",
+      "say": "正解はク。全体の規模を出すために、分類ごとの点数を合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "各機能は24、34、23、17、17エフピー。全体の合計は115エフピーとなります。",
+      "say": "クは115点です。各分類の小計は24、34、23、17、17点です。24と34で58、23を足して81、残る17を2つ足すと115点です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ク]",
-      "say": "各機能は24、34、23、17、17エフピー。",
+      "say": "1分類分の34点だけでなく、5分類すべてを合計します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -317,6 +317,33 @@
       "literal": "FP",
       "meaning": "略語の読み",
       "reading": "エフピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "機能の点数の小計を足す",
+      "rows": [
+        [
+          "最初の3分類",
+          "24 ＋ 34 ＋ 23 = 81 FP"
+        ],
+        [
+          "全体",
+          "81 ＋ 17 ＋ 17 = 115 FP"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "5分類の小計",
+          "24・34・23・17・17 FP"
+        ]
+      ]
     }
   ]
 }

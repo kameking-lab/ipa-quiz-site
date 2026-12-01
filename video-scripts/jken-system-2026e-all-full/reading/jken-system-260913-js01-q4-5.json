@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[キ]",
-      "say": "正解はキ。10です。",
+      "say": "正解はキ。1命令に掛かる時間から、1秒で実行できる個数を出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "1秒 割る 10のマイナス9乗秒 イコール 10の9乗回 イコール 10億回です。",
+      "say": "キの10は10億回を表す数です。1命令は平均1ナノ秒です。1秒は10億ナノ秒なので、その間に平均10億命令を実行できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[キ]",
-      "say": "1秒 割る 10のマイナス9乗秒 イコール 10の9乗回 イコール 10億回です。",
+      "say": "1ナノ秒あたり1命令を、1秒あたりに換算します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -357,6 +357,33 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "1秒で実行できる命令",
+      "rows": [
+        [
+          "時間",
+          "1秒 = 10⁹ ns"
+        ],
+        [
+          "個数",
+          "10⁹ ÷ 1 = 10億命令"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "平均命令時間",
+          "1 ns"
+        ]
+      ]
     }
   ]
 }

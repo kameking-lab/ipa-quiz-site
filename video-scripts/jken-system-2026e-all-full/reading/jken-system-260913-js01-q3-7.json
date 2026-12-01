@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。規則その1から番号3です。",
+      "say": "正解はウ。表から探すときは、格納するときと同じ順に候補を見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "102はhash1 イコール 3、hash2 イコール 6では見つからず、規則3で添字8に到達する。",
+      "say": "ウは規則1から3までです。102から最初の式で添字3、次の式で添字6になります。どちらにも102がないので、順を追う規則3で添字8まで進んで見つけます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "102はhash1 イコール 3、hash2 イコール 6では見つからず、規則3で添字8に到達する。",
+      "say": "候補の2か所にないだけで終了せず、決められた順序を続けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -247,6 +247,30 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "102を探す順序",
+      "rows": [
+        [
+          "規則1",
+          "添字3"
+        ],
+        [
+          "規則2",
+          "添字6"
+        ],
+        [
+          "規則3",
+          "添字8で見つかる"
+        ]
+      ]
     }
   ]
 }

@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。0点5です。",
+      "say": "正解はア。1秒に起きる回数から、1回に掛かる時間を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "2ギガヘルツの周期は1 割る 、2 掛ける 10の9乗、秒 イコール 0点5ナノ秒です。",
+      "say": "アは0.5ナノ秒です。2ギガヘルツは1秒間に20億回です。1秒を20億で割ると、0.5ナノ秒です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "2ギガヘルツの周期は1 割る 、2 掛ける 10の9乗、秒 イコール 0点5ナノ秒です。",
+      "say": "周波数の逆数が周期です。1ナノ秒は10億分の1秒です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -357,6 +357,33 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "クロックの周期",
+      "rows": [
+        [
+          "周波数を直す",
+          "2 GHz = 2 × 10⁹回/s"
+        ],
+        [
+          "周期",
+          "1 ÷ (2 × 10⁹) s = 0.5 ns"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "周波数",
+          "2 GHz"
+        ]
+      ]
     }
   ]
 }

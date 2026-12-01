@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。50です。",
+      "say": "正解はイ。1人が1か月に進められる仕事量を基準にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "工数は600エフピー 割る 12エフピー、人月 イコール 50人月です。",
+      "say": "イは50人月です。総量は600点で、1人月あたり12点を処理できます。600を12で割ると、必要な作業量は50人月です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "工数は600エフピー 割る 12エフピー、人月 イコール 50人月です。",
+      "say": "人月は人数と期間を掛けた仕事量の単位です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -202,6 +202,33 @@
       "literal": "/",
       "meaning": "組合せの区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "規模から作業量に換算",
+      "rows": [
+        [
+          "工数",
+          "600 ÷ 12 = 50人月"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "機能の規模",
+          "600 FP"
+        ],
+        [
+          "処理できる量",
+          "12 FP/人月"
+        ]
+      ]
     }
   ]
 }

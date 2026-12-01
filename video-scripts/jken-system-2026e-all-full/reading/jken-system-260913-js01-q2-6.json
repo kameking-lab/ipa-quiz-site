@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。4です。",
+      "say": "正解はエ。縦にも偶数の約束があります。列ごとに1を数えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "列4だけは1の個数が1個で奇数になるため、誤りがあるのは列4です。",
+      "say": "エは4列目です。この列だけ1が1個なので奇数です。先に分かった行の情報と合わせると、1個の誤りがある場所は2行目の4列目です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "列4だけは1の個数が1個で奇数になるため、誤りがあるのは列4です。",
+      "say": "行と列の両方を調べると、1個の誤りでは交点が分かります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,6 +217,30 @@
       "literal": "X",
       "meaning": "文字のラベル",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "縦横パリティ",
+      "rows": [
+        [
+          "該当する行",
+          "2行目"
+        ],
+        [
+          "該当する列",
+          "4列目"
+        ],
+        [
+          "1ビットの誤り",
+          "行と列の交点"
+        ]
+      ]
     }
   ]
 }

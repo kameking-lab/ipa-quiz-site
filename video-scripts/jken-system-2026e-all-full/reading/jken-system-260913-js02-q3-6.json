@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。最大値です。",
+      "say": "正解はイ。左から隣同士を比べ、順序が逆なら交換します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "先頭から隣接要素を比較、交換すると最大値が末尾へ運ばれる。",
+      "say": "イは最大値です。大きい方を右へ送るので、全てを比べ終わると、最大の値が右端まで移動します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "先頭から隣接要素を比較、交換すると最大値が末尾へ運ばれる。",
+      "say": "最初に位置が確定するのは、いちばん右に送られた最大値です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -212,6 +212,26 @@
       "literal": "・",
       "meaning": "列挙または節の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "昇順バブルソートの1周目",
+      "rows": [
+        [
+          "交換",
+          "大きい値を右へ"
+        ],
+        [
+          "右端に確定",
+          "全体の最大値"
+        ]
+      ]
     }
   ]
 }

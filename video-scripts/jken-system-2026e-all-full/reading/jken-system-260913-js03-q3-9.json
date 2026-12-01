@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。192点168点10点10です。",
+      "say": "正解はア。サブネットでは、機器に渡せる住所と、範囲全体を示す住所を分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "28の。0ネットワークのホスト範囲は。1から。14で、候補のうち。10が該当する。",
+      "say": "アは末尾10です。先頭28ビットを固定すると、残りは4ビットです。末尾0は範囲の名前、15は一斉送信用。端末に使えるのは1から14で、10は入ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "28の。0ネットワークのホスト範囲は。1から。14で、候補のうち。10が該当する。",
+      "say": "16個分の範囲から、先頭と末尾を除いて機器に割り当てます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -222,6 +222,37 @@
       "literal": "/",
       "meaning": "組合せの区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "/28のホストアドレス",
+      "rows": [
+        [
+          "末尾4ビット",
+          "0〜15"
+        ],
+        [
+          "予約される末尾",
+          "0と15"
+        ],
+        [
+          "割り当て可能",
+          "1〜14なので .10"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "ネットワーク",
+          "192.168.10.0/28"
+        ]
+      ]
     }
   ]
 }

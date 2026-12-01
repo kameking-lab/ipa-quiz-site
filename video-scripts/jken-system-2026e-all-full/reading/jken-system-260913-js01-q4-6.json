@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ギップスです。",
+      "say": "正解はウ。処理の性能と通信の速さでは、数えているものが違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ギップスは10の9乗命令、秒の指標。フロップスは浮動小数点演算、bpsはビット伝送の指標です。",
+      "say": "「GIPS」は1秒に10億命令を数える単位です。FLOPSは小数を扱う演算の回数、bpsは通信で送るビット数を数えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ギップスは10の9乗命令、秒の指標。",
+      "say": "命令の回数を尋ねる設問ではGIPSを使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -207,6 +207,30 @@
       "literal": "/",
       "meaning": "組合せの区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "1秒あたりの指標",
+      "rows": [
+        [
+          "GIPS",
+          "10億命令"
+        ],
+        [
+          "FLOPS",
+          "浮動小数点の演算回数"
+        ],
+        [
+          "bps",
+          "伝送ビット数"
+        ]
+      ]
     }
   ]
 }

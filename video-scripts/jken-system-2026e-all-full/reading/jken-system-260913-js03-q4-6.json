@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。受注表は受注番号と商品コードを主キーとしです。",
+      "say": "正解はウ。表を分けるときは、それぞれの値が何の番号で決まるかを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "数量は受注番号と商品コードの組に、商品属性は商品コードに、メーカ名はメーカコードに依存する。受注明細、商品、メーカの3表へ分ける。",
+      "say": "ウの受注明細では数量が受注番号と商品コードの組で決まります。商品名と単価は商品コードで決まります。メーカー名はメーカーコードで決まるので、3つの表に分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "数量は受注番号と商品コードの組に、商品属性は商品コードに、メーカ名はメーカコードに依存する。",
+      "say": "同じ商品名やメーカー名を注文のたびに書かず、対応する表に1度置きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,5 +217,32 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "値を決めるキー",
+      "rows": [
+        [
+          "数量",
+          "受注番号と商品コード"
+        ],
+        [
+          "商品名・単価",
+          "商品コード"
+        ],
+        [
+          "メーカー名",
+          "メーカーコード"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs03-p13.png"
   ]
 }

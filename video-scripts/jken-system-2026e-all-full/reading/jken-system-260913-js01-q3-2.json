@@ -228,7 +228,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ティービーエルの添字4です。",
+      "say": "正解はエ。計算した場所がすでに使われていると、同じ場所に書けません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "303のhash1は4であり、ティービーエルの添字4は203が使用中です。",
+      "say": "エは表の添字4です。303を100で割った余り3に1を足して4です。添字4には203が入っているので、次の規則を試します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "303のhash1は4であり、ティービーエルの添字4は203が使用中です。",
+      "say": "最初の候補が衝突したら、値を上書きせず次の候補を調べます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -452,6 +452,33 @@
       "literal": "TBL[100]",
       "meaning": "配列の添字または要素の項目",
       "reading": "TBLの添字100"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "303の1番目の候補",
+      "rows": [
+        [
+          "余り",
+          "303を100で割る → 3"
+        ],
+        [
+          "添字4",
+          "203が使用中"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "値と割る数",
+          "303・100"
+        ]
+      ]
     }
   ]
 }

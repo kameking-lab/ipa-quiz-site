@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。0 と 100です。",
+      "say": "正解はウ。境目にぴったりの値が使えるかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "正常範囲は0から100で、両端の0と100は正常値となります。",
+      "say": "ウは下限の0と上限の100です。問題では0以上100以下なので、0も100も範囲に入ります。「以上」と「以下」は境目を含みます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "正常範囲は0から100で、両端の0と100は正常値となります。",
+      "say": "正常側の境界値は最小の0と最大の100です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -202,6 +202,26 @@
       "literal": "~",
       "meaning": "原文の記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "正常側の境界",
+      "rows": [
+        [
+          "許される最小値",
+          "0"
+        ],
+        [
+          "許される最大値",
+          "100"
+        ]
+      ]
     }
   ]
 }

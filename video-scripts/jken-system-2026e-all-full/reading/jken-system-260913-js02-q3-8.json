@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。値の大きいです。",
+      "say": "正解はア。昇順では左から小さい順です。右端側には大きい値が並びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "先頭から走査する昇順バブルソートでは大きな値の順に末尾側が確定する。",
+      "say": "アは「値の大きい」です。左から順に比べて交換すると、毎周、未整列範囲でいちばん大きい値がその右端に定まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "先頭から走査する昇順バブルソートでは大きな値の順に末尾側が確定する。",
+      "say": "大きいものから右側の位置が決まっていきます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -207,6 +207,26 @@
       "literal": "n",
       "meaning": "文字のラベル",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "バブルソートで確定する順",
+      "rows": [
+        [
+          "各周に確定",
+          "残りの最大値"
+        ],
+        [
+          "確定する場所",
+          "残りの右端"
+        ]
+      ]
     }
   ]
 }

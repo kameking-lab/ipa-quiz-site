@@ -228,7 +228,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[キ]",
-      "say": "正解はキ。ティービーエルの添字7です。",
+      "say": "正解はキ。最初に求めた場所が埋まっているので、別の式で候補を出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "303のhash2は306 mod 100 足す 1 イコール 7なのでティービーエル、7、へ格納する。",
+      "say": "キは表の添字7です。2番目の規則は値303に3を足してから100で割ります。余り6に1を足した7が空いています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[キ]",
-      "say": "303のhash2は306 mod 100 足す 1 イコール 7なのでティービーエル、7、へ格納する。",
+      "say": "303は最初の候補4に入れられず、2番目の候補7に入ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -472,6 +472,33 @@
       "literal": "]",
       "meaning": "括弧による区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "303の2番目の候補",
+      "rows": [
+        [
+          "加えてから割る",
+          "303 ＋ 3 = 306"
+        ],
+        [
+          "余りに1を足す",
+          "6 ＋ 1 = 7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "値・加える数・割る数",
+          "303・3・100"
+        ]
+      ]
     }
   ]
 }

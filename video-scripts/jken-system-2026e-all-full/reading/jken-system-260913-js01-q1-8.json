@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。組、0と11、 と 組、11と0です。",
+      "say": "正解はイ。2組の入力で、実行できる全ての命令を通れるかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "組、0と11、でビーとシー、組、11と0、でエーを通り、実行可能な全命令を2件で通せる。",
+      "say": "イの最初の組は0と11です。入力から分岐をたどるとBとCを通ります。次の11と0はAを通ります。2組を合わせてA、B、Cを全部実行できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "組、0と11、でビーとシー、組、11と0、でエーを通り、実行可能な全命令を2件で通せる。",
+      "say": "同じ命令ばかり試さないよう、2つの通り道を組にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -267,5 +267,32 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "命令を通る入力",
+      "rows": [
+        [
+          "入力 (0, 11)",
+          "BとC"
+        ],
+        [
+          "入力 (11, 0)",
+          "A"
+        ],
+        [
+          "2組の合計",
+          "A・B・C"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs01-p4.png"
   ]
 }

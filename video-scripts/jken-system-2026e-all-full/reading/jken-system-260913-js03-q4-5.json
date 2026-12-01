@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。部署表に、新たに部署 アイディー が ケー01、部署名が広報部である行を追加する処理。",
+      "say": "正解はイ。社員が参照する部署の番号は、部署表に実在する必要があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "未参照の新部署ケー01の追加は既存社員の参照を壊さない。参照中のジェー01削除やエス01変更は参照制約に反する。",
+      "say": "イは新しい部署ケー01を部署表に足します。今の社員の参照先は残り、新しい行の番号も重複しません。参照中の部署を消したり番号を変えたりする場合は、つながりが切れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "未参照の新部署ケー01の追加は既存社員の参照を壊さない。",
+      "say": "既存の参照先を壊さず、新しい部署だけを追加する操作を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -227,5 +227,28 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "参照先が残るか",
+      "rows": [
+        [
+          "新部署 K01 の追加",
+          "既存の参照先を保つ"
+        ],
+        [
+          "参照中の部署を削除・変更",
+          "参照先を失う場合がある"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs03-p12.png"
   ]
 }

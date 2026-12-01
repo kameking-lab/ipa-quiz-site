@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。1点0です。",
+      "say": "正解はウ。合図が平均何回必要かを、1回の時間に掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "平均命令時間は2点0 掛ける 0点5 イコール 1点0ナノ秒となります。",
+      "say": "ウは1.0ナノ秒です。命令1つに平均2.0クロックが必要で、1クロックは0.5ナノ秒です。掛けると1命令あたり1.0ナノ秒です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "平均命令時間は2点0 掛ける 0点5 イコール 1点0ナノ秒となります。",
+      "say": "クロックの長さに、1命令に要る回数を掛ければ時間になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -347,6 +347,33 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "命令1つの平均時間",
+      "rows": [
+        [
+          "式",
+          "2.0 × 0.5 = 1.0 ns"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "平均クロック数",
+          "2.0回/命令"
+        ],
+        [
+          "1クロックの周期",
+          "0.5 ns"
+        ]
+      ]
     }
   ]
 }

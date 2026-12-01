@@ -194,7 +194,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。34です。",
+      "say": "正解はエ。ファンクションポイントは、ソフトウェアの機能の規模を点数で表す方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "外部出力は高4 掛ける 5 足す 中4 掛ける 3 足す 低2 掛ける 1 イコール 34エフピーです。",
+      "say": "エは外部出力の34点です。高い分類4件は各5点、中は4件で各3点、低い分類2件は各1点です。20、12、2点を足すと34点です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -217,7 +217,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "外部出力は高4 掛ける 5 足す 中4 掛ける 3 足す 低2 掛ける 1 イコール 34エフピーです。",
+      "say": "出力の件数に、難しさに応じた点数を掛けてから足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -322,6 +322,37 @@
       "literal": "+",
       "meaning": "原文の記号",
       "reading": " 足す "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "外部出力の点数",
+      "rows": [
+        [
+          "高・中・低",
+          "4 × 5、4 × 3、2 × 1"
+        ],
+        [
+          "合計",
+          "20 ＋ 12 ＋ 2 = 34 FP"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "件数（高・中・低）",
+          "4・4・2件"
+        ],
+        [
+          "1件の点数",
+          "5・3・1 FP"
+        ]
+      ]
     }
   ]
 }

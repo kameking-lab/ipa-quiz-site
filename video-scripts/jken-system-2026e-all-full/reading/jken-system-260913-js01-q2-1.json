@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。パリティビットです。",
+      "say": "正解はイ。データに1つ印を付けて、届いたときの変化に気付きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "誤り検査のために加える1ビットはパリティビットです。",
+      "say": "「パリティビット」は誤りの検査用に足す1桁です。データと印を合わせて1の個数を数え、送るときに決めた偶数か奇数の約束を確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。非同期通信などでデータの開始を示すビット。",
+      "say": "アの「スタートビット」は、非同期通信などでデータの開始を示すビット。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。数の正負などを表すビット。",
+      "say": "ウの「符号ビット」は、数の正負などを表すビット。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "誤り検査のために加える1ビットはパリティビットです。",
+      "say": "追加する1ビットで、1の個数の偶奇を検査できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -213,6 +213,26 @@
       "literal": "」",
       "meaning": "引用の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "パリティビット",
+      "rows": [
+        [
+          "送信時",
+          "偶奇を合わせて1ビットを付ける"
+        ],
+        [
+          "受信時",
+          "受け取った1の個数を数える"
+        ]
+      ]
     }
   ]
 }

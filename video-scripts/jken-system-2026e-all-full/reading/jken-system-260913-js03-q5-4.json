@@ -93,7 +93,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。不正アクセスに該当しない。",
+      "say": "正解はイ。障害対応でも、誰が何を許可したかで判断します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -104,7 +104,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "出題時点の法令による。管理者から承諾を得たトラブル対応のアクセスなので該当しない。",
+      "say": "イは不正アクセスに該当しないという判断です。管理者の承諾を得て、障害対応に必要な許可の範囲内で接続した事例です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "出題時点の法令による。",
+      "say": "障害対応だから自動で許されるわけではありません。管理者の承諾を確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -174,6 +174,26 @@
     {
       "claim": "不正アクセス行為の定義と承諾がある場合の扱い",
       "source": "https://laws.e-gov.go.jp/law/411AC0000000128"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "障害対応の着目点",
+      "rows": [
+        [
+          "アクセス管理者の承諾",
+          "あり"
+        ],
+        [
+          "範囲",
+          "許可された障害対応"
+        ]
+      ]
     }
   ]
 }

@@ -228,7 +228,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[カ]",
-      "say": "正解はカ。ティービーエルの添字6です。",
+      "say": "正解はカ。ハッシュは、値から棚の番号を決める計算です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "105のhash1は105 mod 100 足す 1 イコール 6で、ティービーエルの添字6は空いている。",
+      "say": "カは表の添字6です。105を100で割ると余りは5。最初の規則は余りに1を足すので6です。そこは空なので値を入れられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -251,7 +251,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[カ]",
-      "say": "105のhash1は105 mod 100 足す 1 イコール 6で、ティービーエルの添字6は空いている。",
+      "say": "余りが0の場合も棚の番号が1になるよう、最後に1を足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -462,6 +462,37 @@
       "literal": "+",
       "meaning": "原文の記号",
       "reading": " 足す "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "105の1番目の場所",
+      "rows": [
+        [
+          "余り",
+          "105を100で割る → 5"
+        ],
+        [
+          "添字",
+          "5 ＋ 1 = 6"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "入れる値",
+          "105"
+        ],
+        [
+          "割る数",
+          "100"
+        ]
+      ]
     }
   ]
 }

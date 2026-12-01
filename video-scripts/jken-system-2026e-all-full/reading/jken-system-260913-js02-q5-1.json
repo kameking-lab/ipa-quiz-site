@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。5です。",
+      "say": "正解はウ。最大ヒープは、親の値が子の値以上になるよう整えた木です。まず最後の親を探します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "最後の親の添字は6 割る 2 引く 1 イコール 2で、アールの添字2の値は5です。",
+      "say": "ウは5です。配列の添字は0から始まり、要素は6個あります。最後の親の添字は6を2で割って1を引いた2です。添字2に入る値は5です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "最後の親の添字は6 割る 2 引く 1 イコール 2で、アールの添字2の値は5です。",
+      "say": "親の場所を計算してから、その場所の値を読みます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -317,5 +317,39 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "最後の親の位置",
+      "rows": [
+        [
+          "添字",
+          "6 ÷ 2 − 1 = 2"
+        ],
+        [
+          "添字2の値",
+          "5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "要素数",
+          "6個"
+        ],
+        [
+          "添字の開始",
+          "0"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs02-p19.png"
   ]
 }

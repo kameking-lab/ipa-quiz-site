@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。5です。",
+      "say": "正解はア。同じ作業量を何人で分担するかで、月数を見積もります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "期間は50人月 割る 10人 イコール 5か月です。",
+      "say": "アは5か月です。作業量は50人月、担当は10人です。均等に分担できると仮定し、50を10で割ると5か月になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "期間は50人月 割る 10人 イコール 5か月です。",
+      "say": "人月を人数で割ると、必要な期間が月で求まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -197,6 +197,33 @@
       "literal": "FP",
       "meaning": "略語の読み",
       "reading": "エフピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "calc",
+      "title": "工数から作業期間に換算",
+      "rows": [
+        [
+          "期間",
+          "50 ÷ 10 = 5か月"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "作業量",
+          "50人月"
+        ],
+        [
+          "人数",
+          "10人"
+        ]
+      ]
     }
   ]
 }

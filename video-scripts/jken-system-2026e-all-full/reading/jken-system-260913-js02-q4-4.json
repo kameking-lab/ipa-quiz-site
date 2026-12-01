@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エー、エー、ビー、エー、ビー、エー、ビー、ディー、シーです。",
+      "say": "正解はア。状態を変えながら、左から入力を1個ずつ読みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "0、1、0、1、0、1、1、1を順に与えるとエー、エー、ビー、エー、ビー、エー、ビー、ディー、シーとなります。",
+      "say": "アは状態の順番です。出発はA。入力0、1、0、1、0、1で、A、Bを繰り返します。次の1はBからDへ進み、最後の1でDからCになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "0、1、0、1、0、1、1、1を順に与えるとエー、エー、ビー、エー、ビー、エー、ビー、ディー、シーとなります。",
+      "say": "同じ1でも、直前の状態がA、B、Dなら次の状態は異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -262,5 +262,32 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "状態の変化",
+      "rows": [
+        [
+          "開始",
+          "A"
+        ],
+        [
+          "入力の前半",
+          "A → B → A → B → A → B"
+        ],
+        [
+          "最後の入力1・1",
+          "B → D → C"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/jken-system/260913_mondaijs02-p16.png"
   ]
 }
