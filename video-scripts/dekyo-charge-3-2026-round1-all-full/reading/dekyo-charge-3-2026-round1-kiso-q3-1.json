@@ -1,0 +1,249 @@
+{
+  "question_id": "dekyo-charge-3-2026-round1-kiso-q3-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16296b0b81b.pdf#page=4",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162abe64221.pdf"
+  },
+  "original": {
+    "prompt": "下に示す三つのベン図において、Ａ、Ｂ及びＣが、それぞれの円の内部を表すとき、図１、図２及び図３の斜線部分を示すそれぞれの論理式の論理和は、(ア)と表すことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A̅・B̅・C"
+      },
+      {
+        "label_official": "2",
+        "text": "A・B̅＋A̅・C＋B・C̅"
+      },
+      {
+        "label_official": "3",
+        "text": "A・B̅＋B・C̅＋B̅・C"
+      },
+      {
+        "label_official": "4",
+        "text": "A・C̅＋B・C̅＋A̅・B̅・C"
+      },
+      {
+        "label_official": "5",
+        "text": "A・B̅・C̅＋A̅・B・C"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "斜線部分の論理和を表す式を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ベン図と論理和。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3つのベン図において、エー、ビー及びシーがそれぞれの円の内部を表すとき、図1、図2及び図3の斜線部分を示すそれぞれの論理式の論理和は、空欄アと表すことができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "3つのベン図には、エーを上、ビーを左、シーを右に置いた円が描かれています。図1はシーのうち、エー、ビー、シーの共通部分を除いた領域です。図2はビーのうちシーに入らない領域と、エーとシーが重なりビーに入らない領域です。図3はエーのうちシーに入らない領域と、シーのうちエーにもビーにも入らない領域です。",
+      "transform_codes": [
+        "figure",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エーの否定と、ビーの否定と、シーの論理積。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エーとビーの否定の論理積、または、エーの否定とシーの論理積、または、ビーとシーの否定の論理積。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エーとビーの否定の論理積、または、ビーとシーの否定の論理積、または、ビーの否定とシーの論理積。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エーとシーの否定の論理積、または、ビーとシーの否定の論理積、または、エーの否定とビーの否定とシーの論理積。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、エーとビーの否定とシーの否定の論理積、または、エーの否定とビーとシーの論理積。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "斜線部分の論理和を表す式を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーとビーの否定の論理積、または、エーの否定とシーの論理積、または、ビーとシーの否定の論理積という記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "三つの斜線部分を重ねると、円すべての外側と、三つの円に共通する部分だけが残ります。選択肢の式は、残った部分のいずれも含まず、そのほかの円の内側をすべて含みます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "円の内部に一つか二つだけ属する領域に着目します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A̅・B̅・C",
+      "error_span": "A̅・B̅・C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A・B̅＋A̅・C＋B・C̅",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A・B̅＋B・C̅＋B̅・C",
+      "error_span": "A・B̅＋B・C̅＋B̅・C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A・C̅＋B・C̅＋A̅・B̅・C",
+      "error_span": "A・C̅＋B・C̅＋A̅・B̅・C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "A・B̅・C̅＋A̅・B・C",
+      "error_span": "A・B̅・C̅＋A̅・B・C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "上線",
+      "meaning": "上線の対象となる変数の否定",
+      "reading": "否定"
+    },
+    {
+      "literal": "・",
+      "meaning": "論理積",
+      "reading": "論理積"
+    },
+    {
+      "literal": "＋",
+      "meaning": "論理和",
+      "reading": "または"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

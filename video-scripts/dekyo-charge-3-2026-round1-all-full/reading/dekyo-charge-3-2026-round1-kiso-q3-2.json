@@ -1,0 +1,243 @@
+{
+  "question_id": "dekyo-charge-3-2026-round1-kiso-q3-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16296b0b81b.pdf#page=4",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162abe64221.pdf"
+  },
+  "original": {
+    "prompt": "表に示す2進数のX₁、X₂を用いて、計算式（乗算）X₀＝X₁X₂からX₀を求め、これを16進数で表すと、(イ)になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "１８Ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "１９Ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "２９Ｂ"
+      },
+      {
+        "label_official": "4",
+        "text": "２Ａ３"
+      },
+      {
+        "label_official": "5",
+        "text": "３９Ｂ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "空欄イに最も適したものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。二進数の乗算と十六進表記。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表の二進数、エックスの添字1とエックスの添字2を用います。エックスの添字0は、エックスの添字1かけるエックスの添字2です。エックスの添字0を求めて十六進数で表すと、空欄イになります。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "表の値は、二進数のエックスの添字1が、1、1、1、0、1。エックスの添字2が、1、0、1、1、1です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1、8、ビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1、9、ディー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、2、9、ビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、2、エー、3。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、3、9、ビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄イに最も適したものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。十六進数で2、9、ビーです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "二進数の11101は十進数で29、10111は23です。29かける23で667。667は、256の2倍と16の9倍と11を足した値です。十六進数の11はビーなので、2、9、ビーになります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "十六進数では各桁の重みは右から1、16、256です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "１８Ｂ",
+      "error_span": "１８Ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "１９Ｄ",
+      "error_span": "１９Ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "２９Ｂ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "２Ａ３",
+      "error_span": "２Ａ３",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "３９Ｂ",
+      "error_span": "３９Ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-11"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X₀",
+      "meaning": "乗算結果",
+      "reading": "エックスの添字0"
+    },
+    {
+      "literal": "X₁",
+      "meaning": "第1の二進数",
+      "reading": "エックスの添字1"
+    },
+    {
+      "literal": "X₂",
+      "meaning": "第2の二進数",
+      "reading": "エックスの添字2"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

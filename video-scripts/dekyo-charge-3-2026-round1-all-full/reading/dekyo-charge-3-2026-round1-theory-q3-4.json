@@ -1,0 +1,241 @@
+{
+  "question_id": "dekyo-charge-3-2026-round1-theory-q3-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16296b0b81b.pdf#page=10",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162abe64221.pdf"
+  },
+  "original": {
+    "prompt": "情報システムにおけるセキュリティの調査などには各種のログ情報が用いられる。ＵＮＩＸ系ＯＳにおいて、リモートホストにログをリアルタイムに送信するために、一般に、(エ)が用いられている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ｓｙｓｌｏｇ"
+      },
+      {
+        "label_official": "2",
+        "text": "ＭＩＢ"
+      },
+      {
+        "label_official": "3",
+        "text": "イベントログ"
+      },
+      {
+        "label_official": "4",
+        "text": "ＳＮＭＰ"
+      },
+      {
+        "label_official": "5",
+        "text": "アプリケーションログ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空欄エに最も適したものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。遠隔ホストへのログ転送。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報システムにおけるセキュリティの調査などには各種のログ情報が用いられる。ユニックス系オーエスにおいて、リモートホストにログをリアルタイムに送信するために、一般に、空欄エが用いられている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、シスログ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エムアイビー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、イベントログ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、エスエヌエムピー。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、アプリケーションログ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄エに最も適したものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。シスログです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ユニックス系でログメッセージを遠隔ホストへ送る用途には、シスログが使われます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "遠隔ホストへのログ転送の答えは、シスログです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ｓｙｓｌｏｇ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ＭＩＢ",
+      "error_span": "ＭＩＢ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "イベントログ",
+      "error_span": "イベントログ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＳＮＭＰ",
+      "error_span": "ＳＮＭＰ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "アプリケーションログ",
+      "error_span": "アプリケーションログ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(エ)",
+      "meaning": "対象の空欄",
+      "reading": "空欄エ"
+    },
+    {
+      "literal": "UNIX",
+      "meaning": "略称または名称",
+      "reading": "ユニックス"
+    },
+    {
+      "literal": "OS",
+      "meaning": "英字の記号、略号またはラベル",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "syslog",
+      "meaning": "略称または名称",
+      "reading": "シスログ"
+    },
+    {
+      "literal": "MIB",
+      "meaning": "英字の記号、略号またはラベル",
+      "reading": "エムアイビー"
+    },
+    {
+      "literal": "SNMP",
+      "meaning": "英字の記号、略号またはラベル",
+      "reading": "エスエヌエムピー"
+    }
+  ]
+}
