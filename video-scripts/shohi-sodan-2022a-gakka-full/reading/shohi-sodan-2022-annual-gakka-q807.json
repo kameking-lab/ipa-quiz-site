@@ -1,0 +1,277 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q807",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=14",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "2022（令和４）年５月１日に締結した売買契約において代金の支払いが遅れ、買主が遅延損害金の支払義務を負う場合、遅延損害金についての特約がなければ、買主は、㋐ **年５％** の法定利率に基づく遅延損害金を支払わなければならない。地震などの不可抗力によって代金の支払いが遅れた場合、買主は遅延損害金の支払義務を㋑ **負う** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "ア",
+    "official_question_label": "大問9 小問7"
+  },
+  "ask": {
+    "text": "民法の契約について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q807.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9の7。民法の契約。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q807.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q807.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2022、令和4、年5月1日に締結した売買契約において代金の支払いが遅れ、買主が遅延損害金の支払義務を負う場合、遅延損害金についての特約がなければ、買主は、下線部ア。年5パーセント。下線部終わり。の法定利率に基づく遅延損害金を支払わなければならない。地震などの不可抗力によって代金の支払いが遅れた場合、買主は遅延損害金の支払義務を下線部イ。負う。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q807.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q807.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q807.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q807.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法の契約について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q807.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は記号ア。下線部アが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q807.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「年5パーセント」という下線部を誤りとしています。記号アについて、2022年5月1日の法定利率は年3パーセントであり、改正前の年5パーセントをそのまま適用することはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q807.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、2022年5月1日の法定利率は年3パーセントであり、改正前の年5パーセントをそのまま適用することはできない。記号イ、金銭債務の不履行では、債務者は地震等の不可抗力で履行できなかったことを理由に遅延損害金を免れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q807.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「負う」という下線部を誤りとしています。記号イについて、金銭債務の不履行では、債務者は地震等の不可抗力で履行できなかったことを理由に遅延損害金を免れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q807.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2022年5月1日の法定利率は年3パーセントであり、改正前の年5パーセントをそのまま適用することはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q807.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q807.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q807.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q807.09",
+        "q807.10",
+        "q807.11"
+      ],
+      "kind": "term_list",
+      "title": "民法の契約",
+      "rows": [
+        [
+          "アの下線部が誤っている",
+          "㋐について、2022年5月1日の法定利率は年3％であり、改正前の年5％をそのまま適用することはできない"
+        ],
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：2022年5月1日の法定利率は年3％であり、改正前の年5％をそのまま適用することはできない"
+        ],
+        [
+          "イの下線部が誤っている",
+          "㋑について、金銭債務の不履行では、債務者は地震等の不可抗力で履行できなかったことを理由に遅延損害金を免れない"
+        ]
+      ],
+      "active": {
+        "q807.09": 0,
+        "q807.10": 1,
+        "q807.11": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **年５％**",
+      "meaning": "下線部ア。年５％。下線部終わり。",
+      "reading": "下線部ア。年５％。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **負う**",
+      "meaning": "下線部イ。負う。下線部終わり。",
+      "reading": "下線部イ。負う。下線部終わり。"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}

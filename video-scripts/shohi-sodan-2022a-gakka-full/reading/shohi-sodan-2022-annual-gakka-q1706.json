@@ -1,0 +1,272 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1706",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=27",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "保険業法は、保険会社等に対し、保険契約の締結に関し、保険契約者等の保護に資する情報（契約の内容、商品の仕組み、その他参考となるべき情報）の提供を義務づけ、㋐ **情報提供義務に違反した場合の損害賠償責任を定めている** 。また、顧客の意向を把握し、当該意向に沿った保険契約の提案とその説明、顧客の意向と提案した保険契約の内容が合致しているかについて㋑ **顧客が確認する機会の提供** を義務づけている。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "ア",
+    "official_question_label": "大問18 小問6"
+  },
+  "ask": {
+    "text": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1706.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の6。消費生活に関する制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1706.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1706.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "保険業法は、保険会社等に対し、保険契約の締結に関し、保険契約者等の保護に資する情報、契約の内容、商品の仕組み、その他参考となるべき情報、の提供を義務づけ、下線部ア。情報提供義務に違反した場合の損害賠償責任を定めている。下線部終わり。また、顧客の意向を把握し、当該意向に沿った保険契約の提案とその説明、顧客の意向と提案した保険契約の内容が合致しているかについて下線部イ。顧客が確認する機会の提供。下線部終わり。を義務づけている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1706.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1706.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1706.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1706.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1706.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は記号ア。下線部アが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1706.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「情報提供義務に違反した場合の損害賠償責任を定めている」という下線部を誤りとしています。損害賠償とは、相手に生じた損害をお金などで埋め合わせることです。記号アについて、保険業法は情報提供義務を設けるが、違反した場合の損害賠償を直接定める規定とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1706.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、保険業法は情報提供義務を設けるが、違反した場合の損害賠償を直接定める規定とは区別します。記号イ、保険募集では、顧客が提案された契約内容と自らの意向が合っているかを確認する機会を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1706.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「顧客が確認する機会の提供」という下線部を誤りとしています。記号イについて、保険募集では、顧客が提案された契約内容と自らの意向が合っているかを確認する機会を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1706.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "保険業法は情報提供義務を設けるが、違反した場合の損害賠償を直接定める規定とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1706.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1706.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1706.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1706.09",
+        "q1706.10",
+        "q1706.11"
+      ],
+      "kind": "term_list",
+      "title": "消費生活に関する制度",
+      "rows": [
+        [
+          "アの下線部が誤っている",
+          "㋐について、保険業法は情報提供義務を設けるが、違反した場合の損害賠償を直接定める規定とは区別します"
+        ],
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：保険業法は情報提供義務を設けるが、違反した場合の損害賠償を直接定める規定とは区別します"
+        ],
+        [
+          "イの下線部が誤っている",
+          "㋑について、保険募集では、顧客が提案された契約内容と自らの意向が合っているかを確認する機会を設ける"
+        ]
+      ],
+      "active": {
+        "q1706.09": 0,
+        "q1706.10": 1,
+        "q1706.11": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **情報提供義務に違反した場合の損害賠償責任を定めている**",
+      "meaning": "下線部ア。情報提供義務に違反した場合の損害賠償責任を定めている。下線部終わり。",
+      "reading": "下線部ア。情報提供義務に違反した場合の損害賠償責任を定めている。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **顧客が確認する機会の提供**",
+      "meaning": "下線部イ。顧客が確認する機会の提供。下線部終わり。",
+      "reading": "下線部イ。顧客が確認する機会の提供。下線部終わり。"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}

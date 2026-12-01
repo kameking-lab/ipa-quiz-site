@@ -1,0 +1,271 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1705",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=27",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "2021（令和３）年に改正された預託法では、販売を伴う預託等取引については原則禁止とされ、㋐ **その違反には罰則が規定されている** 。同法上、㋑ **原則禁止の対象となる契約を民事的に無効とする規定はない** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "イ",
+    "official_question_label": "大問18 小問5"
+  },
+  "ask": {
+    "text": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1705.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の5。消費生活に関する制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1705.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1705.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "2021、令和3、年に改正された預託法では、販売を伴う預託等取引については原則禁止とされ、下線部ア。その違反には罰則が規定されている。下線部終わり。同法上、下線部イ。原則禁止の対象となる契約を民事的に無効とする規定はない。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1705.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1705.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1705.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1705.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1705.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。下線部イが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1705.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「原則禁止の対象となる契約を民事的に無効とする規定はない」という下線部を誤りとしています。記号イについて、禁止に違反して締結した販売を伴う預託等取引に関する契約について、同法は民事上も無効を定めている。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1705.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、認められていない販売を伴う預託等取引に違反した場合には、預託法に罰則が定められています。記号イ、禁止に違反して締結した販売を伴う預託等取引に関する契約について、同法は民事上も無効を定めている。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1705.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「その違反には罰則が規定されている」という下線部を誤りとしています。記号アについて、認められていない販売を伴う預託等取引に違反した場合には、預託法に罰則が定められています。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1705.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "認められていない販売を伴う預託等取引に違反した場合には、預託法に罰則が定められています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1705.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1705.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1705.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1705.09",
+        "q1705.10",
+        "q1705.11"
+      ],
+      "kind": "term_list",
+      "title": "消費生活に関する制度",
+      "rows": [
+        [
+          "イの下線部が誤っている",
+          "㋑について、禁止に違反して締結した販売を伴う預託等取引に関する契約について、同法は民事上も無効を定めている"
+        ],
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：認められていない販売を伴う預託等取引に違反した場合には、預託法に罰則が定められています"
+        ],
+        [
+          "アの下線部が誤っている",
+          "㋐について、認められていない販売を伴う預託等取引に違反した場合には、預託法に罰則が定められています"
+        ]
+      ],
+      "active": {
+        "q1705.09": 0,
+        "q1705.10": 1,
+        "q1705.11": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **その違反には罰則が規定されている**",
+      "meaning": "下線部ア。その違反には罰則が規定されている。下線部終わり。",
+      "reading": "下線部ア。その違反には罰則が規定されている。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **原則禁止の対象となる契約を民事的に無効とする規定はない**",
+      "meaning": "下線部イ。原則禁止の対象となる契約を民事的に無効とする規定はない。下線部終わり。",
+      "reading": "下線部イ。原則禁止の対象となる契約を民事的に無効とする規定はない。下線部終わり。"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    }
+  ]
+}

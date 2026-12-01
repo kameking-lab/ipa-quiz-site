@@ -1,0 +1,266 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1204",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=21",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n ※誤っている箇所がある場合は、１ヵ所である。\n ※以下は、特定商取引法に関する問題である。",
+    "conditions": [
+      "インターネット上で、海外在住の消費者が、日本の事業者と商品購入契約をした場合には、通信販売の規定は㋐ **適用されない** 。インターネット上で、日本在住の消費者が、金融商品取引法上必要な登録をしていない事業者から金融商品を購入した場合には、通信販売の規定は㋑ **適用されない** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "イ",
+    "official_question_label": "大問13 小問4"
+  },
+  "ask": {
+    "text": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1204.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13の4。特定商取引法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1204.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。以下は、特定商取引法に関する問題である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1204.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "インターネット上で、海外在住の消費者が、日本の事業者と商品購入契約をした場合には、通信販売の規定は下線部ア。適用されない。下線部終わり。インターネット上で、日本在住の消費者が、金融商品取引法上必要な登録をしていない事業者から金融商品を購入した場合には、通信販売の規定は下線部イ。適用されない。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1204.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1204.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1204.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1204.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定商取引法について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1204.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。下線部イが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1204.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「適用されない」という下線部を誤りとしています。特定商取引法は、訪問販売や通信販売などの取引を規律する法律です。記号イについて、金融商品取引業による適用除外は登録業者等の取引が対象であり、無登録業者だから通信販売の規定が一律に外れるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1204.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、本邦外にいる者に対する販売は、特定商取引法の通信販売規制の適用除外になります。記号イ、金融商品取引業による適用除外は登録業者等の取引が対象であり、無登録業者だから通信販売の規定が一律に外れるわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1204.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「適用されない」という下線部を誤りとしています。記号アについて、本邦外にいる者に対する販売は、特定商取引法の通信販売規制の適用除外になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1204.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "本邦外にいる者に対する販売は、特定商取引法の通信販売規制の適用除外になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1204.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1204.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1204.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1204.10",
+        "q1204.11"
+      ],
+      "kind": "term_list",
+      "title": "特定商取引法",
+      "rows": [
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：本邦外にいる者に対する販売は、特定商取引法の通信販売規制の適用除外になります"
+        ],
+        [
+          "アの下線部が誤っている",
+          "㋐について、本邦外にいる者に対する販売は、特定商取引法の通信販売規制の適用除外になります"
+        ]
+      ],
+      "active": {
+        "q1204.10": 0,
+        "q1204.11": 1
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **適用されない**",
+      "meaning": "下線部ア。適用されない。下線部終わり。",
+      "reading": "下線部ア。適用されない。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **適用されない**",
+      "meaning": "下線部イ。適用されない。下線部終わり。",
+      "reading": "下線部イ。適用されない。下線部終わり。"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    }
+  ]
+}

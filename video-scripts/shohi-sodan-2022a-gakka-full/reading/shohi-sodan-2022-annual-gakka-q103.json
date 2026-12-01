@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q103",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=4",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n （マーク）しなさい。",
+    "conditions": [
+      "第４期消費者基本計画において重点的な施策の一つとされる消費者教育の推進等に関し、2021（令和３）年度の「地方消費者行政の現況調査」によれば、\n 2020（令和２）年度において、講習等（出前講座を含む）を実施している都道府県は、全体の約８割である。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問2 小問3"
+  },
+  "ask": {
+    "text": "消費者教育について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q103.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2の3。消費者教育。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "第4期消費者基本計画において重点的な施策の一つとされる消費者教育の推進等に関し、2021、令和3、年度の「地方消費者行政の現況調査」によれば、2020、令和2、年度において、講習等、出前講座を含む、を実施している都道府県は、全体の約8割である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q103.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費者教育について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q103.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q103.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "消費者教育について、本文のポイントは「2020、令和2、年度において、講習等、出前講座を含む、を実施している都道府県は、全体の約8割である」です。当該調査では都道府県での講習等の実施は全体の約8割とする記述より多く、調査の年度と行政区分をそろえて比較します。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q103.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "当該調査では都道府県での講習等の実施は全体の約8割とする記述より多く、調査の年度と行政区分をそろえて比較します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "第4期消費者基本計画において重点的な施策の1つとされる消費者教育の推進等に関し、2021（令和3）年度の「地方消費者行政の現況調査」によれば、 2020（令和2）年度において、講習等（出前講座を含む）を実施している都道府県は、全体の約8割である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q103.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "第4期消費者基本計画において重点的な施策の1つとされる消費者教育の推進等に関し、2021（令和3）年度の「地方消費者行政の現況調査」によれば、 2020（令和2）年度において、講習等（出前講座を含む）を実施している都道府県は、全体の約8割である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q103.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q103.08",
+        "q103.09"
+      ],
+      "kind": "compare",
+      "title": "消費者教育",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "当該調査では都道府県での講習等の実施は全体の約8割とする記述より多く、調査の年度と行政区分をそろえて比較します"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

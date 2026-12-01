@@ -1,0 +1,190 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q102",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=4",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n （マーク）しなさい。",
+    "conditions": [
+      "国は、国の重要消費者政策等に取り組む地方公共団体を支援するための強化事業については、地方消費者行政強化交付金を交付しているが、その交付率は、原則として、当該事業に必要な経費の 10 割とされている。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問2 小問2"
+  },
+  "ask": {
+    "text": "地方消費者行政について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q102.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2の2。地方消費者行政。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q102.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q102.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "国は、国の重要消費者政策等に取り組む地方公共団体を支援するための強化事業については、地方消費者行政強化交付金を交付しているが、その交付率は、原則として、当該事業に必要な経費の 10 割とされている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q102.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q102.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q102.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地方消費者行政について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q102.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q102.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "本文のポイントは「地方消費者行政強化交付金を交付しているが、その交付率は、原則として、当該事業に必要な経費の 10 割とされている」です。地方消費者行政強化交付金の強化事業は、原則として対象経費の2分の1が交付率であり、全額交付とは限らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q102.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地方消費者行政強化交付金の強化事業は、原則として対象経費の2分の1が交付率であり、全額交付とは限らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "国は、国の重要消費者政策等に取り組む地方公共団体を支援するための強化事業については、地方消費者行政強化交付金を交付しているが、その交付率は、原則として、当該事業に必要な経費の 10 割とされている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q102.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "国は、国の重要消費者政策等に取り組む地方公共団体を支援するための強化事業については、地方消費者行政強化交付金を交付しているが、その交付率は、原則として、当該事業に必要な経費の 10 割とされている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q102.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q102.08",
+        "q102.09"
+      ],
+      "kind": "compare",
+      "title": "地方消費者行政",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "地方消費者行政強化交付金の強化事業は、原則として対象経費の2分の1が交付率であり、全額交付とは限らない"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}

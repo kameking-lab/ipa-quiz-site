@@ -1,0 +1,271 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1005",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=17",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "消費者Ａが、サプリメント５箱を１箱１万円（合計５万円）で購入し、代金を支払ったが、６ヵ月後、２箱を費消した後になって、勧誘の際に、当該サプリメントに含まれるアレルギー成分の不実告知により誤認して契約していたことが判明した。Ａが㋐ **当該契約を締結した時から** １年間取消権を行使しないときは、取消権は時効によって消滅する。Ａが、取消権の時効消滅前に、申込みの意思表示を取り消した場合には、㋑ **未費消の３箱分についてのみ** 返還義務を負う。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "ア",
+    "official_question_label": "大問11 小問5"
+  },
+  "ask": {
+    "text": "意思表示について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1005.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11の5。意思表示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1005.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1005.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "消費者エーが、サプリメント5箱を1箱1万円、合計5万円、で購入し、代金を支払ったが、6ヵ月後、2箱を費消した後になって、勧誘の際に、当該サプリメントに含まれるアレルギー成分の不実告知により誤認して契約していたことが判明した。エーが下線部ア。当該契約を締結した時から。下線部終わり。 1年間取消権を行使しないときは、取消権は時効によって消滅する。エーが、取消権の時効消滅前に、申込みの意思表示を取り消した場合には、下線部イ。未費消の3箱分についてのみ。下線部終わり。返還義務を負う。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1005.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1005.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1005.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1005.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "意思表示について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1005.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は記号ア。下線部アが誤っているという内容です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1005.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号アでは「当該契約を締結した時から」という下線部を誤りとしています。記号アについて、1年の期間は追認をすることができる時から起算し、契約締結時からの期間は5年です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1005.10",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、1年の期間は追認をすることができる時から起算し、契約締結時からの期間は5年です。記号イ、取消しができると知らずに受領した場合の返還義務は現に受けた利益の範囲に限られるので、設問では未費消の3箱を返せばよい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1005.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "記号イでは「未費消の3箱分についてのみ」という下線部を誤りとしています。記号イについて、取消しができると知らずに受領した場合の返還義務は現に受けた利益の範囲に限られるので、設問では未費消の3箱を返せばよい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1005.12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1年の期間は追認をすることができる時から起算し、契約締結時からの期間は5年です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1005.10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1005.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1005.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1005.09",
+        "q1005.10"
+      ],
+      "kind": "term_list",
+      "title": "意思表示",
+      "rows": [
+        [
+          "アの下線部が誤っている",
+          "㋐について、1年の期間は追認をすることができる時から起算し、契約締結時からの期間は5年です"
+        ],
+        [
+          "○（下線部の両方が正しい）",
+          "㋐：1年の期間は追認をすることができる時から起算し、契約締結時からの期間は5年です"
+        ]
+      ],
+      "active": {
+        "q1005.09": 0,
+        "q1005.10": 1
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **当該契約を締結した時から**",
+      "meaning": "下線部ア。当該契約を締結した時から。下線部終わり。",
+      "reading": "下線部ア。当該契約を締結した時から。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **未費消の３箱分についてのみ**",
+      "meaning": "下線部イ。未費消の３箱分についてのみ。下線部終わり。",
+      "reading": "下線部イ。未費消の３箱分についてのみ。下線部終わり。"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}

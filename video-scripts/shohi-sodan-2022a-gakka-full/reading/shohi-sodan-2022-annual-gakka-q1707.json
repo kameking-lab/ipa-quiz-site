@@ -1,0 +1,216 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1707",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=28",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の文章のうち、下線部が２ヵ所とも正しい場合は○を、下線部のうち誤っている箇所がある場合は、誤っている箇所（１ヵ所）の記号を解答用紙の解答欄に記入（マーク）しなさい。\n  ※誤っている箇所がある場合は、１ヵ所である。",
+    "conditions": [
+      "預金口座の残高や利用履歴等の情報を銀行から取得・集計し、自動的に家計簿を作成するサービスは、銀行法上の㋐ **「電子決済等代行業」** に該当し、当該事業を営むためには内閣総理大臣の登録を受ける必要がある。登録事業者は、サービスを提供する前に、利用者に損害が生じた場合の賠償責任に関する事項を情報提供することが㋑ **義務づけられている** 。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（下線部の両方が正しい）"
+      },
+      {
+        "label_official": "ア",
+        "text": "アの下線部が誤っている"
+      },
+      {
+        "label_official": "イ",
+        "text": "イの下線部が誤っている"
+      }
+    ],
+    "answer_official_label": "○",
+    "official_question_label": "大問18 小問7"
+  },
+  "ask": {
+    "text": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1707.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18の7。消費生活に関する制度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章のうち、下線部が2ヵ所とも正しい場合はまるを、下線部のうち誤っている箇所がある場合は、誤っている箇所、1ヵ所、の記号を選びなさい。誤っている箇所がある場合は、1ヵ所である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "預金口座の残高や利用履歴等の情報を銀行から取得・集計し、自動的に家計簿を作成するサービスは、銀行法上の下線部ア。「電子決済等代行業」。下線部終わり。に該当し、当該事業を営むためには内閣総理大臣の登録を受ける必要がある。登録事業者は、サービスを提供する前に、利用者に損害が生じた場合の賠償責任に関する事項を情報提供することが下線部イ。義務づけられている。下線部終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1707.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。下線部が2か所とも正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1707.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。下線部アが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1707.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "記号イ。下線部イが誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1707.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費生活に関する制度について、下線部は両方とも正しいか、誤っている箇所があるか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1707.08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。下線部が2か所とも正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1707.09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "まるは「下線部が2か所とも正しい」という内容でした。記号ア、本人の同意に基づき銀行から口座情報を取得して家計簿を作る業務は、銀行法上の電子決済等代行業に該当し得る。記号イ、電子決済等代行業者には、利用者に損害が生じた場合の賠償責任に関する事項などをあらかじめ情報提供する義務があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q1707.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "本人の同意に基づき銀行から口座情報を取得して家計簿を作る業務は、銀行法上の電子決済等代行業に該当し得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "○（下線部の両方が正しい）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1707.09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1707.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "イの下線部が誤っている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1707.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "㋐ **「電子決済等代行業」**",
+      "meaning": "下線部ア。「電子決済等代行業」。下線部終わり。",
+      "reading": "下線部ア。「電子決済等代行業」。下線部終わり。"
+    },
+    {
+      "literal": "㋑ **義務づけられている**",
+      "meaning": "下線部イ。義務づけられている。下線部終わり。",
+      "reading": "下線部イ。義務づけられている。下線部終わり。"
+    },
+    {
+      "literal": "㋐",
+      "meaning": "記号ア",
+      "reading": "記号ア"
+    },
+    {
+      "literal": "㋑",
+      "meaning": "記号イ",
+      "reading": "記号イ"
+    }
+  ]
+}

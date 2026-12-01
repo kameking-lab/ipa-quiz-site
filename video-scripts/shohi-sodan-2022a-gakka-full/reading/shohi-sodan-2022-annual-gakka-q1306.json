@@ -1,0 +1,191 @@
+{
+  "question_id": "shohi-sodan-2022-annual-gakka-q1306",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=22",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/22shiken_mondai.pdf#page=36",
+    "law_reference_date": "2022-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄に記入\n （マーク）しなさい。",
+    "conditions": [
+      "割賦販売法には、販売業者等から商品の引渡しがない等の場合に、購入者等は、販売業者等との間で生じている事由をもって、与信業者に対抗することができる旨の規定があるが、当該規定が定められているのは、個別信用購入あっせん、包括信用購入あっせん及び割賦販売である。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×",
+    "official_question_label": "大問14 小問6"
+  },
+  "ask": {
+    "text": "割賦販売法について、文章が正しければまる、誤っていればばつ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1306.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14の6。割賦販売法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1306.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1306.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "割賦販売法には、販売業者等から商品の引渡しがない等の場合に、購入者等は、販売業者等との間で生じている事由をもって、与信業者に対抗することができる旨の規定があるが、当該規定が定められているのは、個別信用購入あっせん、包括信用購入あっせん及び割賦販売である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1306.04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1306.05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1306.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "割賦販売法について、文章が正しければまる、誤っていればばつ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1306.07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。本文は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1306.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "割賦販売法について、本文のポイントは「当該規定が定められているのは、個別信用購入あっせん、包括信用購入あっせん及び割賦販売である」です。割賦とは、代金などを何回かに分けて支払うことです。支払停止の抗弁の接続は割賦販売、包括・個別信用購入あっせんのほか、所定のローン提携販売にも定められています。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q1306.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "支払停止の抗弁の接続は割賦販売、包括・個別信用購入あっせんのほか、所定のローン提携販売にも定められています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "割賦販売法には、販売業者等から商品の引渡しがない等の場合に、購入者等は、販売業者等との間で生じている事由をもって、与信業者に対抗することができる旨の規定があるが、当該規定が定められているのは、個別信用購入あっせん、包括信用購入あっせん及び割賦販売である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1306.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "割賦販売法には、販売業者等から商品の引渡しがない等の場合に、購入者等は、販売業者等との間で生じている事由をもって、与信業者に対抗することができる旨の規定があるが、当該規定が定められているのは、個別信用購入あっせん、包括信用購入あっせん及び割賦販売である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1306.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1306.08",
+        "q1306.09"
+      ],
+      "kind": "compare",
+      "title": "割賦販売法",
+      "rows": [
+        [
+          "本文の判定 ×",
+          "支払停止の抗弁の接続は割賦販売、包括・個別信用購入あっせんのほか、所定のローン提携販売にも定められています"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "ば×",
+      "meaning": "ばばつ",
+      "reading": "ばばつ"
+    }
+  ]
+}
