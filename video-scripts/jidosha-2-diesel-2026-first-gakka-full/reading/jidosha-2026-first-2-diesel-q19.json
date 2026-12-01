@@ -1,0 +1,206 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=9",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "電子制御式エア・サスペンション（エア・スプリング制御式）に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をECUに入力している。"
+      },
+      {
+        "label_official": "2",
+        "text": "ハイト・センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をECUに入力している。"
+      },
+      {
+        "label_official": "3",
+        "text": "レベリング制御では、各ハイト・センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション・バルブを作動させて基準車高に調整する。"
+      },
+      {
+        "label_official": "4",
+        "text": "ベローズ型のエア・スプリングは、ストロークに応じてベローズ（ゴム層）が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電子制御式エア・サスペンション、エア・スプリング制御式、に関する記述として、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問19。電子制御式エアサスペンション。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御式エア・サスペンション、エア・スプリング制御式、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をイーシーユーに入力している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ハイト・センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をイーシーユーに入力している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。レベリング制御では、各ハイト・センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション・バルブを作動させて基準車高に調整する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ベローズ型のエア・スプリングは、ストロークに応じてベローズ、ゴム層、が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子制御式エア・サスペンション、エア・スプリング制御式、に関する記述として、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-2",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ハイト・センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をイーシーユーに入力している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "ハイト・センサは車体側フレームと車軸側アクスルの相対変位をレバー角で読み、車高信号としてイーシーユーへ送る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。プレッシャ・センサはエア・スプリング側の圧力などを検出するもので、タンク内圧のみとする説明は違う。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。レベリングには給排気用の電磁バルブを用い、プロテクション・バルブで車高調整しない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。反転する構造はダイヤフラム型で、ベローズ型の説明ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "レバー角で車高の変化を検出する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をECUに入力している。",
+      "error_span": "プレッシャ・センサは、エア・タンク内のエア圧を検出し、その信号をECUに入力している。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ハイト・センサは、フレームとアクスルの相対位置をレバーの角度として検出し、その信号をECUに入力している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "レベリング制御では、各ハイト・センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション・バルブを作動させて基準車高に調整する。",
+      "error_span": "レベリング制御では、各ハイト・センサの信号から車高を検出しており、基準車高値から規定範囲以上外れた場合は、プロテクション・バルブを作動させて基準車高に調整する。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ベローズ型のエア・スプリングは、ストロークに応じてベローズ（ゴム層）が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。",
+      "error_span": "ベローズ型のエア・スプリングは、ストロークに応じてベローズ（ゴム層）が反転する構造のため、必要なばね定数やばね特性は得られるが、耐久性はダイヤフラム型より劣る。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ECU",
+      "meaning": "英字の読み",
+      "reading": "イーシーユー"
+    }
+  ]
+}

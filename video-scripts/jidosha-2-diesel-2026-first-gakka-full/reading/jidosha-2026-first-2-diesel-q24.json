@@ -1,0 +1,195 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=11",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "フレーム及びボデーに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "モノコック・ボデーは、サスペンションなどからの振動や騒音は伝わりにくいため、防音、防振のための工夫は不要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "フロント・バンパ・リーインフォースメントは、衝突エネルギーを効率よく左右のフロント・サイド・メンバに分散させる働きをする。"
+      },
+      {
+        "label_official": "3",
+        "text": "フレームに亀裂が発生すると、どんな小さなものでも次第に大きくなるので、部分的に補強材（当て板）を当てるだけの修正が推奨される。"
+      },
+      {
+        "label_official": "4",
+        "text": "スケルトン構造は、フレームとボデーを組み合わせた骨格構造で応力を保持し、ボデー外板に作用している応力についても全て許容応力以下の大きさになるように作られている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "フレーム及びボデーに関する記述として、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問24。フレームとボデー。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フレーム及びボデーに関する記述として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。モノコック・ボデーは、サスペンションなどからの振動や騒音は伝わりにくいため、防音、防振のための工夫は不要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フロント・バンパ・リーインフォースメントは、衝突エネルギーを効率よく左右のフロント・サイド・メンバに分散させる働きをする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フレームに亀裂が発生すると、どんな小さなものでも次第に大きくなるので、部分的に補強材、当て板、を当てるだけの修正が推奨される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。スケルトン構造は、フレームとボデーを組み合わせた骨格構造で応力を保持し、ボデー外板に作用している応力についても全て許容応力以下の大きさになるように作られている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フレーム及びボデーに関する記述として、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-2",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。フロント・バンパ・リーインフォースメントは、衝突エネルギーを効率よく左右のフロント・サイド・メンバに分散させる働きをする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "フロント・バンパの補強材は衝突荷重を左右のサイド・メンバへ分散・伝達する。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。モノコックでも振動・騒音の伝達があり、防音・防振対策が必要です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。亀裂は原因と損傷範囲を調べて適切に修復し、当て板だけで済ませない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。スケルトン構造では骨格が主に応力を受け持ち、外板の応力に関する説明が不適切。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "衝突エネルギーを左右のフロント・サイド・メンバに分散する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "モノコック・ボデーは、サスペンションなどからの振動や騒音は伝わりにくいため、防音、防振のための工夫は不要である。",
+      "error_span": "モノコック・ボデーは、サスペンションなどからの振動や騒音は伝わりにくいため、防音、防振のための工夫は不要である。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "フロント・バンパ・リーインフォースメントは、衝突エネルギーを効率よく左右のフロント・サイド・メンバに分散させる働きをする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フレームに亀裂が発生すると、どんな小さなものでも次第に大きくなるので、部分的に補強材（当て板）を当てるだけの修正が推奨される。",
+      "error_span": "フレームに亀裂が発生すると、どんな小さなものでも次第に大きくなるので、部分的に補強材（当て板）を当てるだけの修正が推奨される。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "スケルトン構造は、フレームとボデーを組み合わせた骨格構造で応力を保持し、ボデー外板に作用している応力についても全て許容応力以下の大きさになるように作られている。",
+      "error_span": "スケルトン構造は、フレームとボデーを組み合わせた骨格構造で応力を保持し、ボデー外板に作用している応力についても全て許容応力以下の大きさになるように作られている。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ]
+}

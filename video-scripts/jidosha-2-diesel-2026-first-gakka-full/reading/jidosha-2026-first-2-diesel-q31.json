@@ -1,0 +1,234 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=14",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路において、スイッチの接点が閉じたときに電圧計Vが15Vを示す場合、スイッチの接点の接触抵抗値として、適切なものは次のうちどれか。ただし、バッテリ、配線等の抵抗はないものとし、電圧計Vの内部抵抗は無限大とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.4Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "3.0Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "3.2Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "8.0Ω"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "スイッチの接触抵抗で、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問31。スイッチの接触抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気回路において、スイッチの接点が閉じたときに電圧計ブイが15ボルトを示す場合、スイッチの接点の接触抵抗値として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、バッテリ、配線等の抵抗はないものとし、電圧計ブイの内部抵抗は無限大とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "24ボルトの電源からスイッチを経由し、二つの抵抗の枝に分かれます。一方は7オームと5オームが直列、他方は6オームと2オームが直列で、二つの枝は並列です。電圧計ブイはスイッチの接点の両端につながります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2.4オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3.0オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.2オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8.0オーム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スイッチの接触抵抗で、適切なものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。8.0オームです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "二つの枝の抵抗はそれぞれ12オームと8オームです。並列部分の合成抵抗は、その積96を和20で割った4.8オーム。電源の24ボルトから接点の15ボルトを引くと、並列部分には9ボルトかかるので、回路の電流は9を4.8で割った1.875アンペアです。接点の抵抗は15ボルトを1.875アンペアで割った8オームです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "接点の抵抗は、接点両端の電圧を、並列部分を含む回路全体の電流で割って求めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.4Ω",
+      "error_span": "2.4Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3.0Ω",
+      "error_span": "3.0Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.2Ω",
+      "error_span": "3.2Ω",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "8.0Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "数量の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数量の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "A",
+      "meaning": "数量の単位",
+      "reading": "アンペア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

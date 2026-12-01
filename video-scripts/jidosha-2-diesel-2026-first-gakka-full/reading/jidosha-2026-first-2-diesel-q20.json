@@ -1,0 +1,213 @@
+{
+  "question_id": "jidosha-2026-first-2-diesel-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2d.pdf#page=9",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf"
+  },
+  "original": {
+    "prompt": "ホイールに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "一般的に、ホイール質量の1kgの軽量化は、ばね下荷重の20kgの軽量化に匹敵するといわれている。"
+      },
+      {
+        "label_official": "2",
+        "text": "大型車では、ホイール・ナット（ボルト）を締め付けたあとの初期なじみにより、ホイール・ナット（ボルト）の緩みが発生することがあるため、規定トルクで締め付け後は500kmの走行を目安に増し締めをする必要がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "ホイールに用いられる材質のうちマグネシウムは、比重が1.7でアルミニウムより軽く、強度は鋼よりも固くて強い。"
+      },
+      {
+        "label_official": "4",
+        "text": "アルミ・ホイールは、スチール・ホイールに比べて比較的リム幅を大きくとることができるので、リム幅の増加分がコーナリング・フォースの増大につながる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ホイールに関する記述として、適切なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問20。自動車のホイール。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホイールに関する記述として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般的に、ホイール質量の1キログラムの軽量化は、ばね下荷重の20キログラムの軽量化に匹敵するといわれている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大型車では、ホイール・ナット、ボルト、を締め付けたあとの初期なじみにより、ホイール・ナット、ボルト、の緩みが発生することがあるため、規定トルクで締め付け後は500キロメートルの走行を目安に増し締めをする必要がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ホイールに用いられる材質のうちマグネシウムは、比重が1.7でアルミニウムより軽く、強度は鋼よりも固くて強い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アルミ・ホイールは、スチール・ホイールに比べて比較的リム幅を大きくとることができるので、リム幅の増加分がコーナリング・フォースの増大につながる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ホイールに関する記述として、適切なものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-4",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。アルミ・ホイールは、スチール・ホイールに比べて比較的リム幅を大きくとることができるので、リム幅の増加分がコーナリング・フォースの増大につながる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "リム幅を広く取れるアルミ・ホイールでは、タイヤの横方向の変形が抑えられコーナリング・フォースの増大につながります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ホイール質量の1キログラム減をばね下荷重20キログラム減に換算する数値は成り立たない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。大型車の初期なじみ後の増し締めはもっと早い走行距離を目安に行い、500キロメートルは遅い。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。マグネシウムは軽いが、鋼より硬く強いとはいえない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "大きいリム幅が横剛性・コーナリング・フォースに寄与する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般的に、ホイール質量の1kgの軽量化は、ばね下荷重の20kgの軽量化に匹敵するといわれている。",
+      "error_span": "一般的に、ホイール質量の1kgの軽量化は、ばね下荷重の20kgの軽量化に匹敵するといわれている。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "大型車では、ホイール・ナット（ボルト）を締め付けたあとの初期なじみにより、ホイール・ナット（ボルト）の緩みが発生することがあるため、規定トルクで締め付け後は500kmの走行を目安に増し締めをする必要がある。",
+      "error_span": "大型車では、ホイール・ナット（ボルト）を締め付けたあとの初期なじみにより、ホイール・ナット（ボルト）の緩みが発生することがあるため、規定トルクで締め付け後は500kmの走行を目安に増し締めをする必要がある。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ホイールに用いられる材質のうちマグネシウムは、比重が1.7でアルミニウムより軽く、強度は鋼よりも固くて強い。",
+      "error_span": "ホイールに用いられる材質のうちマグネシウムは、比重が1.7でアルミニウムより軽く、強度は鋼よりも固くて強い。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "アルミ・ホイールは、スチール・ホイールに比べて比較的リム幅を大きくとることができるので、リム幅の増加分がコーナリング・フォースの増大につながる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "数量の単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "km",
+      "meaning": "数量の単位",
+      "reading": "キロメートル"
+    }
+  ]
+}
