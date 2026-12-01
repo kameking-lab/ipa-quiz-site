@@ -1,0 +1,268 @@
+{
+  "question_id": "kenki2-2025-annual-共通-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/②２級第一次検定（択一式共通）試験問題.pdf#page=3",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/⑱２級第一次検定（択一式共通）正解.pdf"
+  },
+  "original": {
+    "prompt": "路面に期待する性能・機能と舗装の種類の組合せとして次のうち、適切でないものはどれか。（路面に期待する性能・機能）（舗装の種類）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "交差点部等での耐流動性／半たわみ性舗装"
+      },
+      {
+        "label_official": "2",
+        "text": "排水性／グースアスファルト舗装"
+      },
+      {
+        "label_official": "3",
+        "text": "騒音低減機能／ポーラスアスファルト舗装"
+      },
+      {
+        "label_official": "4",
+        "text": "路面温度上昇抑制機能／保水性舗装"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "記述の組合せから、適切でないものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。舗装の性能と種類。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "路面に期待する性能・機能と舗装の種類の組合せとして次のうち、適切でないものはどれか。路面に期待する性能・機能、舗装の種類。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。交差点部等での耐流動性、半たわみ性舗装。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。排水性、グースアスファルト舗装。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。騒音低減機能、ポーラスアスファルト舗装。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。路面温度上昇抑制機能、保水性舗装。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述の組合せから、適切でないものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。排水性、グースアスファルト舗装。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "水を通す舗装では、混合物のすき間が水の通り道になります。流し込んですき間を埋める舗装とは、構造が異なります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、交差点部等での耐流動性、半たわみ性舗装、という内容でした。半たわみ性舗装は空隙にセメントミルクを充填し、耐流動性を高める。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、排水性、グースアスファルト舗装、という内容でした。グースは流動性に富む密実な混合物であり、排水性舗装ではありません。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、騒音低減機能、ポーラスアスファルト舗装、という内容でした。ポーラス舗装は空隙によりタイヤ騒音を低減する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、路面温度上昇抑制機能、保水性舗装、という内容でした。保水した水の蒸発で路面の温度上昇を抑える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "排水性舗装は、つながった空隙で水を逃がす。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "交差点部等での耐流動性／半たわみ性舗装",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "排水性／グースアスファルト舗装",
+      "error_span": "排水性／グースアスファルト舗装",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "騒音低減機能／ポーラスアスファルト舗装",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "路面温度上昇抑制機能／保水性舗装",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "舗装の性能と種類",
+      "rows": [
+        [
+          "排水性舗装",
+          "つながった空隙で水を逃がす"
+        ],
+        [
+          "グース舗装",
+          "流動性が高く密実"
+        ]
+      ],
+      "progressive": false,
+      "caption": "排水性舗装の確認"
+    }
+  ]
+}

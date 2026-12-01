@@ -1,0 +1,280 @@
+{
+  "question_id": "kenki2-2025-annual-共通-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/②２級第一次検定（択一式共通）試験問題.pdf#page=10",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/⑱２級第一次検定（択一式共通）正解.pdf"
+  },
+  "original": {
+    "prompt": "車両制限令上、車両の幅等の最高限度に関する次の記述のうち、適切でないものはどれか。ただし、道路管理者が道路の構造の保全及び交通の危険の防止上支障がないと認めて指定した道路を通行する車両、セミトレーラ連結車及びフルトレーラ連結車に係るものを除く。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "車両の長さについては、12mである。"
+      },
+      {
+        "label_official": "2",
+        "text": "最小回転半径については、車両の最も外側のわだちについて12mである。"
+      },
+      {
+        "label_official": "3",
+        "text": "車両の高さについては、3.8mである。"
+      },
+      {
+        "label_official": "4",
+        "text": "車両の輪荷重については、10tである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "車両制限令について、適切でないものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。車両制限令の通行基準。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "車両制限令上、車両の幅等の最高限度に関する次の記述のうち、適切でないものはどれか。ただし、道路管理者が道路の構造の保全及び交通の危険の防止上支障がないと認めて指定した道路を通行する車両、セミトレーラ連結車及びフルトレーラ連結車に係るものを除く。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。車両の長さについては、12メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。最小回転半径については、車両の最も外側のわだちについて12メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。車両の高さについては、3.8メートルである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。車両の輪荷重については、10トンである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "車両制限令について、適切でないものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。車両の輪荷重については、10トンである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "輪荷重は1つの車輪にかかる荷重です。軸重は、1本の車軸にかかる左右の車輪分を合わせた荷重です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、車両の長さについては、12メートルである、という内容でした。設問の一般的制限で長さの上限は12メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、最小回転半径については、車両の最も外側のわだちについて12メートルである、という内容でした。最外側のわだちの最小回転半径の上限は12メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、車両の高さについては、3.8メートルである、という内容でした。設問の一般的な高さ制限は3.8メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、車両の輪荷重については、10トンである、という内容でした。輪荷重は5トンが一般的制限であり、10トンは軸重の制限値。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "輪荷重は、一般限度5トン。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "車両の長さについては、12mである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "最小回転半径については、車両の最も外側のわだちについて12mである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "車両の高さについては、3.8mである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "車両の輪荷重については、10tである",
+      "error_span": "車両の輪荷重については、10tである",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "compare",
+      "title": "車両制限令の通行基準",
+      "rows": [
+        [
+          "輪荷重",
+          "一般限度5 t"
+        ],
+        [
+          "軸重",
+          "一般限度10 t"
+        ]
+      ],
+      "progressive": false,
+      "caption": "輪荷重の確認"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "長さ",
+      "reading": "メートル"
+    },
+    {
+      "literal": "t",
+      "meaning": "質量",
+      "reading": "トン"
+    }
+  ]
+}
