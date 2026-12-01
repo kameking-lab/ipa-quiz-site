@@ -1,0 +1,246 @@
+{
+  "question_id": "tohan-kitakanto-koshinetsu-2026-annual-gakka-q43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/712491.pdf#page=24",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/712493.pdf"
+  },
+  "original": {
+    "prompt": "消化器系に関する次の記述の正誤について、正しい組合せはどれか。",
+    "conditions": [
+      "ａ 小腸において、タンパク質は消化酵素の作用によって単糖類に分解されて吸収される。",
+      "ｂ 腸内に放出された胆汁酸塩の大部分は、小腸で再吸収されて肝臓に戻される。",
+      "ｃ 大腸の腸内細菌は、血液凝固や骨へのカルシウム定着に必要なビタミンＫ等の物質を産生している。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ誤　ｂ正　ｃ誤"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ誤　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ正　ｂ誤　ｃ誤"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ誤　ｂ正　ｃ正"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消化器系について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。消化器系。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消化器系に関する次の記述の正誤について、正しい組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。小腸において、タンパク質は消化酵素の作用によって単糖類に分解されて吸収される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。腸内に放出された胆汁酸塩の大部分は、小腸で再吸収されて肝臓に戻される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。大腸の腸内細菌は、血液凝固や骨へのカルシウム定着に必要なビタミンケー等の物質を産生している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは誤り、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは誤り、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは正しい、ビーは誤り、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは誤り、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化器系について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーは誤り、ビーは正しい、シーは正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エー。タンパク質はアミノ酸などに分解され、単糖類は炭水化物の分解によって生じる。ビー。胆汁酸塩の大部分は小腸から再吸収され、肝臓へ戻る。シー。大腸の腸内細菌は凝固や骨の代謝に関わるビタミンケーなどを産生する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "消化器系の問題では、4番の記述が問いの条件に当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ誤",
+      "error_span": "ｃ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ誤",
+      "error_span": "ｂ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正",
+      "error_span": "ａ正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ａ誤　ｂ正　ｃ正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "K",
+      "meaning": "変数・略語・ラベル",
+      "reading": "ケー"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ タンパク質はアミノ酸などに分解され、単糖類は炭水化物の分解によって生じる。\nｂ 胆汁酸塩の大部分は小腸から再吸収され、肝臓へ戻る。\nｃ 大腸の腸内細菌は凝固や骨の代謝に関わるビタミンKなどを産生する。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}

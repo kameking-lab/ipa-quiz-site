@@ -1,0 +1,242 @@
+{
+  "question_id": "tohan-kitakanto-koshinetsu-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/712491.pdf#page=6",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/712493.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "保健機能食品等の食品に関する次の記述の正誤について、正しい組合せはどれか。",
+    "conditions": [
+      "ａ 保健機能食品は、健康の保持増進を目的として摂取される食品であるため、これまで健康被害が発生した例はない。",
+      "ｂ 外形上、食品として販売等されている製品であっても、その成分本質、効能効果の標榜内容等に照らして医薬品とみなされる場合には、無承認無許可医薬品として取締りの対象となる。",
+      "ｃ 機能性表示食品は、消費者庁長官の個別の許可又は承認を受けることが必要である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ誤　ｂ正　ｃ正"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ誤　ｂ誤　ｃ誤"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ正　ｂ誤　ｃ正"
+      },
+      {
+        "label_official": "4",
+        "text": "ａ誤　ｂ正　ｃ誤"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "保健機能食品等の食品について、正しい組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。保健機能食品等の食品。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "保健機能食品等の食品に関する次の記述の正誤について、正しい組合せはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。保健機能食品は、健康の保持増進を目的として摂取される食品であるため、これまで健康被害が発生した例はない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。外形上、食品として販売等されている製品であっても、その成分本質、効能効果の標榜内容等に照らして医薬品とみなされる場合には、無承認無許可医薬品として取締りの対象となる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。機能性表示食品は、消費者庁長官の個別の許可又は承認を受けることが必要である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは誤り、ビーは正しい、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは誤り、ビーは誤り、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは正しい、ビーは誤り、シーは正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは誤り、ビーは正しい、シーは誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "保健機能食品等の食品について、正しい組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーは誤り、ビーは正しい、シーは誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "エー。保健機能食品でも摂取によって健康被害が発生した例がある。ビー。食品を称していても成分や標榜する効能で医薬品と判断されれば、無承認無許可医薬品として取り締まられる。シー。機能性表示食品は、事業者が科学的根拠などを届け出る制度である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "保健機能食品等の食品の問題では、4番の記述が問いの条件に当てはまります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ正",
+      "error_span": "ｃ正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ誤",
+      "error_span": "ｂ誤",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ正",
+      "error_span": "ａ正",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ａ誤　ｂ正　ｃ誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "記述ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "誤",
+      "meaning": "記述の正誤",
+      "reading": "誤り"
+    },
+    {
+      "literal": "正",
+      "meaning": "記述の正誤",
+      "reading": "正しい"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａ 保健機能食品でも摂取によって健康被害が発生した例がある。\nｂ 食品を称していても成分や標榜する効能で医薬品と判断されれば、無承認無許可医薬品として取り締まられる。\nｃ 機能性表示食品は、事業者が科学的根拠などを届け出る制度である。",
+      "source": "https://www.mhlw.go.jp/content/001692425.pdf"
+    }
+  ]
+}
