@@ -1,0 +1,240 @@
+{
+  "question_id": "koku-toku-2026-june-kogaku-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku-kaito.pdf",
+    "attribution": "出典：日本無線協会 航空特殊無線技士 2026年6月 無線工学 問20（問題・正答）。解説と図の切出しは過去問AIによる学習用の改変。"
+  },
+  "original": {
+    "prompt": "GPS(Global Positioning System) についての記述として、誤っているのはどれか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "GPS では、地上からの高度が約20,000〔km〕の異なる６つの軌道上に衛星が配置されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "各衛星は、一周約12 時間で周回している。"
+      },
+      {
+        "label_official": "3",
+        "text": "一般に、任意の4 個の衛星からの電波が受信できれば、測位は可能である。"
+      },
+      {
+        "label_official": "4",
+        "text": "測位に使用している周波数は、長波(LF)帯である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ジーピーエスについて誤っている記述はどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。衛星測位システム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジーピーエス、Global Positioning System、についての記述として、誤っているのはどれか。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ジーピーエスでは、地上からの高度が約20000キロメートルの異なる6つの軌道上に衛星が配置されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。各衛星は、一周約12時間で周回している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一般に、任意の4個の衛星からの電波が受信できれば、測位は可能である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。測位に使用している周波数は、長波、エルエフ、帯である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジーピーエスについて誤っている記述はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、測位に使用している周波数は、長波、エルエフ、帯であるという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ジーピーエスの測位信号は長波、エルエフ、帯ではなく、エル帯に属する極超短波、ユーエイチエフ、帯を用いる。したがって誤っているのはこの肢である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ジーピーエス公式資料では衛星高度を約20200キロメートル、配置を六つの軌道面と説明している。設問の、約20000キロメートル、と、6つの軌道、はこの概略構成に対応する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ジーピーエス公式資料は各衛星が1日に2周すると説明しており、公転周期を約12時間とする記述は正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。一般的なジーピーエス測位では、受信機の三次元位置3成分と時計誤差の計4未知量を、4衛星からの測距情報で求める。衛星の幾何配置など測位に必要な条件が満たされることを前提とした設問の記述である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "したがって誤っているのはこの肢である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "GPS では、地上からの高度が約20,000〔km〕の異なる６つの軌道上に衛星が配置されている。",
+      "error_span": "GPS では、地上からの高度が約20,000〔km〕の異なる６つの軌道上に衛星が配置されている。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "各衛星は、一周約12 時間で周回している。",
+      "error_span": "各衛星は、一周約12 時間で周回している。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "一般に、任意の4 個の衛星からの電波が受信できれば、測位は可能である。",
+      "error_span": "一般に、任意の4 個の衛星からの電波が受信できれば、測位は可能である。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "測位に使用している周波数は、長波(LF)帯である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GPS",
+      "meaning": "原文の記号または識別子",
+      "reading": "ジーピーエス"
+    },
+    {
+      "literal": "〔km〕",
+      "meaning": "数値または単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "LF",
+      "meaning": "原文の記号または識別子",
+      "reading": "エルエフ"
+    },
+    {
+      "literal": "UHF",
+      "meaning": "原文の記号または識別子",
+      "reading": "ユーエイチエフ"
+    },
+    {
+      "literal": "L",
+      "meaning": "原文の記号または識別子",
+      "reading": "エル"
+    },
+    {
+      "literal": "km",
+      "meaning": "数値または単位",
+      "reading": "キロメートル"
+    }
+  ]
+}

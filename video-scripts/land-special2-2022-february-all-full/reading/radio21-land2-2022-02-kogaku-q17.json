@@ -1,0 +1,189 @@
+{
+  "question_id": "radio21-land2-2022-02-kogaku-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/riku-toku-2-kogaku.pdf",
+    "answer_url": "https://www.nichimu.or.jp/vc-files/kshiken/pdf/siken/2/riku-toku-2-kogaku-kaito.pdf",
+    "attribution": "出典：公益財団法人日本無線協会 第二級陸上特殊無線技士試験 2022年2月期筆記 無線工学 問17（問題・正答）。解説は過去問AIが独自作成。図は原典から切り出し。"
+  },
+  "original": {
+    "prompt": "端子電圧6〔V〕、容量(10 時間率)30〔Ah〕の充電 済みの鉛蓄電池に、3〔A〕で動作する装置を接続す ると、通常何時間まで連続動作をさせることができ るか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10 時間"
+      },
+      {
+        "label_official": "2",
+        "text": "5 時間"
+      },
+      {
+        "label_official": "3",
+        "text": "2 時間"
+      },
+      {
+        "label_official": "4",
+        "text": "1 時間"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "条件の鉛蓄電池で装置を通常何時間まで連続動作させることができますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。鉛蓄電池の連続動作時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "端子電圧6ボルト、容量、10時間率、30アンペア時の充電済みの鉛蓄電池に、3アンペアで動作する装置を接続すると、通常何時間まで連続動作をさせることができるか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1時間。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件の鉛蓄電池で装置を通常何時間まで連続動作させることができますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、10時間です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "10時間率で30アンペア時の容量を、装置が使う3アンペアで割ると、10時間です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "アンペア時をアンペアで割ると、連続動作時間を求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "10 時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5 時間",
+      "error_span": "5 時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2 時間",
+      "error_span": "2 時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1 時間",
+      "error_span": "1 時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〔V〕",
+      "meaning": "数値または単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "〔Ah〕",
+      "meaning": "数値または単位",
+      "reading": "アンペア時"
+    },
+    {
+      "literal": "〔A〕",
+      "meaning": "数値または単位",
+      "reading": "アンペア"
+    }
+  ]
+}

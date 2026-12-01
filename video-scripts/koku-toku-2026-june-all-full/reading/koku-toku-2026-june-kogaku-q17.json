@@ -1,0 +1,217 @@
+{
+  "question_id": "koku-toku-2026-june-kogaku-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku-kaito.pdf",
+    "attribution": "出典：日本無線協会 航空特殊無線技士 2026年6月 無線工学 問17（問題・正答）。解説と図の切出しは過去問AIによる学習用の改変。"
+  },
+  "original": {
+    "prompt": "図に示す整流回路の名称とa点に現れる整流電圧の極性との組合せで、正しいのはどれか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "名称：全波整流回路　a点の極性：正"
+      },
+      {
+        "label_official": "2",
+        "text": "名称：全波整流回路　a点の極性：負"
+      },
+      {
+        "label_official": "3",
+        "text": "名称：半波整流回路　a点の極性：正"
+      },
+      {
+        "label_official": "4",
+        "text": "名称：半波整流回路　a点の極性：負"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "整流回路の名称とエー点の整流電圧の極性の正しい組合せはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。整流回路の名称と極性。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "100ボルトの交流が変圧器ティーに入ります。二次巻線の両端はそれぞれダイオードのディーのアノードにつながり、両カソードはエー点で合流します。巻線の中点はビー点で、エー点とビー点の間に抵抗があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "変圧器とダイオードを用いた整流回路の名称と、エー点に現れる整流電圧の極性との組合せで、正しいのはどれか。次のうちから選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。回路の名称は全波整流回路。エー点の極性は正。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。回路の名称は全波整流回路。エー点の極性は負。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。回路の名称は半波整流回路。エー点の極性は正。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。回路の名称は半波整流回路。エー点の極性は負。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "整流回路の名称とエー点の整流電圧の極性の正しい組合せはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、回路の名称は全波整流回路です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "センタタップ付き変圧器の二次巻線と2個のダイオードにより両半周期を利用する全波整流回路であり、図のダイオード方向では共通出力側のa点がb点に対して正になる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。回路名称は全波整流回路だが、図のダイオード方向からa点は正極性となるため、負とする極性が誤りである。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。a点の正極性は合うが、二次巻線の両半周期を2個のダイオードで利用しているため半波整流回路ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。回路は全波整流であり、a点も正極性なので、名称と極性の双方が図と一致しない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "センタタップ付き変圧器の二次巻線と2個のダイオードにより両半周期を利用する全波整流回路であり、図のダイオード方向では共通出力側のa点がb点に対して正になる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "名称：全波整流回路　a点の極性：正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "名称：全波整流回路　a点の極性：負",
+      "error_span": "名称：全波整流回路　a点の極性：負",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "名称：半波整流回路　a点の極性：正",
+      "error_span": "名称：半波整流回路　a点の極性：正",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "名称：半波整流回路　a点の極性：負",
+      "error_span": "名称：半波整流回路　a点の極性：負",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ]
+}
