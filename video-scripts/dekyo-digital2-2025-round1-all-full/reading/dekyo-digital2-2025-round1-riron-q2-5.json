@@ -1,0 +1,204 @@
+{
+  "question_id": "dekyo-digital2-2025-round1-riron-q2-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364923751aa.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a0adc803.pdf"
+  },
+  "original": {
+    "prompt": "IPv6のマルチキャストアドレスは、128ビット列の上位8ビットが(オ)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "11001100"
+      },
+      {
+        "label_official": "2",
+        "text": "11110000"
+      },
+      {
+        "label_official": "3",
+        "text": "11111111"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アイピーブイ6のマルチキャストアドレスは、上位8ビットが何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。アイピーブイ6の先頭8ビット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ6のマルチキャストアドレスは、128ビット列の上位8ビットが空欄オである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イチ、イチ、ゼロ、ゼロ、イチ、イチ、ゼロ、ゼロ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "32.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イチ、イチ、イチ、イチ、ゼロ、ゼロ、ゼロ、ゼロ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "32.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イチ、イチ、イチ、イチ、イチ、イチ、イチ、イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "32.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイピーブイ6のマルチキャストアドレスは、上位8ビットが何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「イチ、イチ、イチ、イチ、イチ、イチ、イチ、イチ」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "32.08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「イチ、イチ、イチ、イチ、イチ、イチ、イチ、イチ」という内容でした。マルチキャストは、同じデータを受け取りたい相手のグループに送る方法です。アイピーブイ6では、アドレスの先頭8ビットがすべてイチなら、その種別であることが分かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "32.09",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "先頭8ビットが全部イチなら、マルチキャストです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "11001100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "11110000",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "11111111",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "32.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "32.08",
+        "32.09"
+      ],
+      "kind": "table",
+      "title": "アイピーブイ6の先頭8ビット",
+      "rows": [
+        [
+          "アドレス全体",
+          "128ビット"
+        ],
+        [
+          "先頭8ビット",
+          "11111111"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv6",
+      "meaning": "記号、単位または略称",
+      "reading": "アイピーブイ6"
+    }
+  ]
+}

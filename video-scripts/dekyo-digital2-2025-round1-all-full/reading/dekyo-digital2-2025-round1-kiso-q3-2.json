@@ -1,0 +1,226 @@
+{
+  "question_id": "dekyo-digital2-2025-round1-kiso-q3-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364923751aa.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a0adc803.pdf"
+  },
+  "original": {
+    "prompt": "16進数のある数Xが次式で示されるとき、この数を2進数で表すと、(イ)になる。",
+    "conditions": [
+      "X＝49"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "110001"
+      },
+      {
+        "label_official": "2",
+        "text": "1001001"
+      },
+      {
+        "label_official": "3",
+        "text": "10001001"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "16進数のよん、きゅうを、2進数にするとどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。16進数と2進数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数のある数エックスが次式で示されるとき、この数を2進数で表すと、空欄イになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エックスは、16進数の、よん、きゅうです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イチ、イチ、ゼロ、ゼロ、ゼロ、イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イチ、ゼロ、ゼロ、イチ、ゼロ、ゼロ、イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イチ、ゼロ、ゼロ、ゼロ、イチ、ゼロ、ゼロ、イチ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "11.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "16進数のよん、きゅうを、2進数にするとどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "11.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「イチ、ゼロ、ゼロ、イチ、ゼロ、ゼロ、イチ」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「イチ、ゼロ、ゼロ、イチ、ゼロ、ゼロ、イチ」という内容でした。条件は16進数の上の桁が4、下が9です。1桁を2進数4桁に対応させます。4はゼロ、イチ、ゼロ、ゼロです。9は8たす1なので、イチ、ゼロ、ゼロ、イチです。上の桁からつなぎ、先頭のゼロを省きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "11.10",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "16進数の各桁を4ビットに変え、上の桁から並べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "110001",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1001001",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10001001",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "11.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "11.09",
+        "11.10"
+      ],
+      "kind": "calc",
+      "title": "16進数と2進数",
+      "rows": [
+        [
+          "上の桁4",
+          "0100"
+        ],
+        [
+          "下の桁9",
+          "1001"
+        ],
+        [
+          "先頭の0を省く",
+          "1001001"
+        ]
+      ],
+      "pinned_numbers": [
+        "16進数 49"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    }
+  ]
+}
