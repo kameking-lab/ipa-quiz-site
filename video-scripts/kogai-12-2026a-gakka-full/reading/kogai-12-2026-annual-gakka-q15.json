@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、5番。中心周波数4キロヘルツのオクターブバンド音圧レベルは、約63デシベルである、という選択肢です。",
+      "say": "正解は5番。4キロヘルツのオクターブ帯域が約63デシベル、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ホワイトノイズは単位周波数幅当たりのパワーが一定です。4キロヘルツのオクターブ帯域は1キロヘルツの帯域の4倍の幅なので、レベルはおよそ6デシベル上がります。63デシベルという記述が誤りです。",
+      "say": "5番は、1キロヘルツで60デシベルなら、4キロヘルツで63デシベルになるとしています。ホワイトノイズは、同じ幅の帯域なら、どの高さでも同じエネルギーが入る音です。同じオクターブ幅なら、中心周波数が4倍になると実際の帯域の幅も4倍です。エネルギーは4倍で、増加は3デシベルではなく約6デシベルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3分の1オクターブ帯域は狭いため1キロヘルツで約55デシベルです。",
+      "say": "1番は、1キロヘルツで幅の狭い3分の1オクターブ帯域を選んでいます。エネルギーが小さくなるので、約55デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。1点25キロヘルツでは帯域幅増加に応じて約56デシベルです。",
+      "say": "2番は、3分の1オクターブで中心周波数を1点25倍にする例です。帯域幅も1点25倍になり、約1デシベル増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。2キロヘルツの3分の1オクターブは約58デシベルになります。",
+      "say": "3番は、中心周波数を2キロヘルツにする例です。幅が2倍なので、55から約3デシベル増えて58です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2点5キロヘルツの3分の1オクターブは約59デシベルです。",
+      "say": "4番は、中心周波数が2点5キロヘルツの例です。帯域幅が2点5倍になり、約4デシベル増えて59です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "定比帯域では、中心周波数が上がるにつれて帯域幅も広くなります。",
+      "say": "ホワイトノイズの帯域の音圧レベルは、中心の高さだけでなく、含まれる周波数の幅で変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心周波数1 kHz の1/3 オクターブバンド音圧レベルは，約55 dB である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -272,6 +272,44 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "calc",
+      "title": "中心周波数を4倍にしたオクターブ帯域",
+      "rows": [
+        [
+          "帯域幅とエネルギー",
+          "それぞれ4倍"
+        ],
+        [
+          "レベルの差",
+          "10 log₁₀(4) ≒ 6 dB"
+        ],
+        [
+          "4 kHzのレベル",
+          "60 ＋ 6 ≒ 66 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準の帯域",
+          "中心1 kHz・60 dB"
+        ],
+        [
+          "比較する帯域",
+          "中心4 kHz"
+        ]
+      ]
     }
   ]
 }

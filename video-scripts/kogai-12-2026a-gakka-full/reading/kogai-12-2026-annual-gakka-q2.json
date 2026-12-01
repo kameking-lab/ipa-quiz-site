@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番。伝達損失は、吸音材料の吸音率を一定にしたとき、ダクトの長さに反比例し、 ダクトの断面積とダクトの周長に比例する、という選択肢です。",
+      "say": "正解は1番。吸音ダクトが長いほど伝達損失が小さくなる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ダクトの内面に音が当たると、吸音材が音のエネルギーを吸収します。同じ断面と吸音率なら、長いほど減衰は大きくなります。単位長さ当たりの減衰は周長と断面積の比にも関係します。",
+      "say": "1番は、吸音材が同じなら、ダクトが長いほど音が減りにくいと述べています。伝達損失は、音が通過する間に、どれだけ弱くなったかを表します。吸音材を内側に張ったダクトが長いほど、音は進む間により多く吸収されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。吸音率が高い材料ほど音のエネルギーを吸収します。",
+      "say": "2番は、音を吸収しやすい材料ほど、通り抜ける音が少なくなるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。断面寸法と波長との関係で有効な周波数帯が変わります。",
+      "say": "3番は、断面の一辺と音の波長の関係を述べています。波長と通り道の寸法がどの程度近いかで、弱くしやすい音の高さが変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。多孔質材料で内部の音のエネルギーを散逸させます。",
+      "say": "4番は、グラスウールなどの小さな穴が多い材料を使うという説明です。穴の中で空気が動くときの摩擦などで、音のエネルギーが失われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。内張りした曲がり部では音が吸音面に作用しやすくなります。",
+      "say": "5番は、吸音材を張った強い曲がりで、音がより弱くなるという説明です。曲がりに沿って進む音が、吸音材に当たりやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "吸音ダクトの減衰は、音が吸音材に接する範囲で変わります。",
+      "say": "断面の形と材料が同じなら、吸音ダクトが長いほど通り抜ける音が弱まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "音波の波長をλ とすると，ダクトの一辺の長さがλ/2 ～λ に等しくなる周 波数付近で，最大の伝達損失が得られる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般的な吸音材料としては，ロックウールやグラスウールなどの多孔質吸音 材料が用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -257,6 +257,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "吸音ダクトで音が減る条件",
+      "rows": [
+        [
+          "ダクトの長さ",
+          "長いほど吸音する範囲が増える"
+        ],
+        [
+          "吸音材",
+          "吸音率が高いほど減衰が大きい"
+        ],
+        [
+          "断面寸法",
+          "周長と断面積の関係も影響"
+        ]
+      ]
     }
   ]
 }

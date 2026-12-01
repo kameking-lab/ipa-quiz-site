@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。直接音の音圧レベルは、音源からの距離アールが2倍になると3デシベル小さくなる、という選択肢です。",
+      "say": "正解は3番。距離を2倍にすると、直接音が3デシベル小さくなる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "点音源からの直接音の強さは、距離の二乗に反比例します。距離を二倍にすると強さは4分の1になり、デシベルでは約6低下します。3デシベル小さくなるという説明が誤りです。",
+      "say": "3番は、音源から2倍離れると直接音が3デシベル下がるとしています。条件は、点から広がる音で、方向係数は2です。直接音は壁に当たる前に届く音です。距離を2倍にすると、同じ音が4倍の面積に広がり、強さは4分の1になります。4分の1の常用対数に10を掛けると、約マイナス6デシベルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。パワー4倍は10エルオージー104およそ6デシベルの増加です。",
+      "say": "1番は、音源の出すパワーが4倍なら、直接音も反射音も約6デシベル増えるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。キュー割る、4パイアール2、と4割るアールを等置するとアールイコールルート、アール割る、8パイ、です。",
+      "say": "2番は、直接音と反射音が同じ強さになる距離についての式です。距離で弱まる直接音と、部屋全体に広がる反射音を等しくすると求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。拡散反射音の項は音源からの距離に依存しません。",
+      "say": "4番は、部屋全体に広がった反射音は、音源からの距離で変わらないとみなすという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。室定数2倍で反射音のエネルギー項は半分となります。",
+      "say": "5番は、室定数が2倍なら反射音が3デシベル下がるという説明です。部屋が音を吸いやすくなれば、反射音のエネルギーは半分になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "拡散音場では、距離で変化する直接音と、反射音を分けて考えます。",
+      "say": "点音源の直接音は距離の2乗で弱まり、拡散した反射音は部屋の吸音の条件に左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "音源の音響パワーが4 倍になると，直接音と反射音は共に6 dB 大きくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "音源からの距離r ＝ √{R/（8π）}において，直接音と反射音の音圧レベルは同 じ値になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "反射音の音圧レベルは，室定数が2 倍になると3 dB 小さくなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -317,6 +317,38 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "距離を2倍にしたときの直接音",
+      "rows": [
+        [
+          "広がる面積",
+          "2² ＝ 4倍"
+        ],
+        [
+          "直接音の強さ",
+          "1/4になる"
+        ],
+        [
+          "レベルの変化",
+          "10 log₁₀(1/4) ≒ −6 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "3番の距離",
+          "2倍"
+        ],
+        [
+          "室内の方向係数",
+          "2"
+        ]
+      ]
     }
   ]
 }

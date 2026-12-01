@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。問題地点での調査においては、音の伝搬経路を考慮しなくてすむように、機械の近くで騒音を聴く、という選択肢です。",
+      "say": "正解は4番。機械の近くで聞けば音の伝わり方を考えなくてよい、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "被害のある地点で聞こえる騒音は、音源から受音点までの伝搬経路にも左右されます。機械の近くで聞けば伝搬を考えなくてよい、という説明が不適当です。",
+      "say": "4番は、発生源のそばで聞けば、問題地点への音の伝わり方を考えずに済むとしています。音が届くまでには、距離、壁を回り込む経路、反射などが影響します。機械のそばでよく聞こえる音が、苦情のあった場所でも強いとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。設備と問題地点の位置関係が診断の出発点です。",
+      "say": "1番は、設備と問題地点の位置関係を調べるという手順です。音が通る経路の見当を付けられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。聴感による音源の探索も手掛かりになります。",
+      "say": "2番は、耳で音の違いを聞き分けて、どの機械が出した音かを探すという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。運転状態を変えて比較すると寄与する機械を絞れます。",
+      "say": "3番は、機械の運転状態を変えて前後の音を比べるという説明です。機械の運転に合わせて変わる音が、発生源を絞る手掛かりです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。聴感と測定結果を照合して定量的に確認します。",
+      "say": "5番は、耳で判断した結果を騒音計で数値として確かめるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "原因を調べるときは、音源、伝搬経路、問題が起きている地点を結び付けます。",
+      "say": "原因を特定するには、どの機械から、どの経路を通って、問題の地点に音が届くかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "機械を止めるなど，できるだけ運転状態を変えて聴き比べる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -250,6 +250,33 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "工場騒音の調査",
+      "rows": [
+        [
+          "位置を確認",
+          "設備と問題地点の位置関係を把握"
+        ],
+        [
+          "音を比較",
+          "運転状態を変え、聞こえ方を比べる"
+        ],
+        [
+          "測定",
+          "問題地点で耳の判断を数値で確かめる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

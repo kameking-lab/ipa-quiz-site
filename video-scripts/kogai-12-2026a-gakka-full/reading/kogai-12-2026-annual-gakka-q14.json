@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。約65デシベルです。",
+      "say": "正解は3番。10分間の等価騒音レベルは約65デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "60デシベルが6分、70デシベルが2分、65デシベルが2分です。それぞれ線形の量に戻し、10の六乗を6倍、10の七乗を2倍、10の6点5乗を2倍して足します。10分で割り、デシベルに戻すと約65点1です。",
+      "say": "3番の65デシベルは、1分ごとの音を、エネルギーが等しい一定の音にまとめた値です。条件です。60デシベルは6分、70デシベルは2分、65デシベルは2分です。60、70、65をそれぞれ10の6乗、7乗、6点5乗に戻します。それぞれの時間を掛けて足し、全体の10分で割ると、1分当たりの平均です。その常用対数を10倍すると、約65点1デシベルになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "時間が異なる騒音は、音のエネルギーを時間で重み付けします。",
+      "say": "時間をまとめた等価騒音レベルは、それぞれの音のエネルギーを、続いた時間に応じて平均します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,6 +240,38 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "10分間の音をエネルギーで平均",
+      "rows": [
+        [
+          "デシベルを換算",
+          "60、70、65 dBを10⁶、10⁷、10⁶·⁵に換算"
+        ],
+        [
+          "時間で平均",
+          "(6 × 10⁶ ＋ 2 × 10⁷ ＋ 2 × 10⁶·⁵) ÷ 10"
+        ],
+        [
+          "デシベルに戻す",
+          "約65.1 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "各レベルの時間",
+          "60 dBで6分・70 dBで2分・65 dBで2分"
+        ],
+        [
+          "合計時間",
+          "10分"
+        ]
+      ]
     }
   ]
 }

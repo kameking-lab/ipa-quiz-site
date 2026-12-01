@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。4点5秒です。",
+      "say": "正解は4番。残響時間は4点5秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "残響時間は音圧レベルが60デシベル低下する時間です。同じ傾きで低下するなら、測った3点0秒を60割る40倍します。答えは4点5秒です。",
+      "say": "4番の4点5秒は、音が60デシベル下がるまでの時間です。条件は、レベルが40デシベル下がるのに3点0秒かかったことです。同じ速さで減り続けるとすると、60は40の1点5倍です。時間も1点5倍なので、3点0秒に掛けると4点5秒になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "記録した減衰量が60デシベルと異なるときは、傾きを使って換算します。",
+      "say": "残響時間は、記録した時間を、60デシベル分の低下に換算した値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,6 +240,42 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "残響時間に換算",
+      "rows": [
+        [
+          "観測",
+          "40 dB下がるのに3.0秒"
+        ],
+        [
+          "60 dBまでの倍率",
+          "60 ÷ 40 ＝ 1.5"
+        ],
+        [
+          "残響時間",
+          "3.0 × 1.5 ＝ 4.5秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "測った低下量",
+          "40 dB"
+        ],
+        [
+          "測った時間",
+          "3.0秒"
+        ],
+        [
+          "残響時間の基準",
+          "60 dB"
+        ]
+      ]
     }
   ]
 }

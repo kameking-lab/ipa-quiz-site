@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。弾性板が空気音加振される場合には、制振材料の質量増加分による音の増幅が見込まれる、という選択肢です。",
+      "say": "正解は3番。制振材で板が重くなると、空気音で励起された音が増幅する、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "制振材は振動のエネルギーを熱などに変え、板の振動を減衰させます。空気音で板を振動させる場合に、質量の増加によって音が増幅するという説明が不適当です。",
+      "say": "3番は、制振材の重さが加わることで音が増えると述べています。制振は、板などが振動し続けるのを抑えることです。材料の内部で、振動のエネルギーが熱などに変わります。重さが増えることを理由に、音の増幅が見込めるとはいえません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。減衰を増やして振動の持続を短くします。",
+      "say": "1番は、振動の振れ幅が早く小さくなるという説明です。板の振動が長く続かなくなるので、そこから出る音が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。打撃で励起された板の振動を抑えます。",
+      "say": "2番は、板を繰り返したたく音を、制振材を張って抑えるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ひずみが大きい部分に材料を置くと効果を得やすくなります。",
+      "say": "4番は、曲がり方が大きい場所に材料を付けるという説明です。板と一緒に材料が変形して、振動のエネルギーを失わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。機械的な加振で発生する板などの振動に有効です。",
+      "say": "5番は、機械の力で板などが揺れて発生する音を、制振によって減らすという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "固体表面から発する音を抑えるには、音を発生させる振動に着目します。",
+      "say": "機械の音を抑えるときは、どの部分が揺れて音を出すのかを見つけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "制振処理をすると弾性体の減衰係数が大きくなるため振動振幅が早く減衰し， 弾性体から発生する音が低減される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "制振処理の際には，弾性板の曲げ変形の大きいところに制振材料を取り付け る必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -250,6 +250,32 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "制振で音を弱める仕組み",
+      "rows": [
+        [
+          "板が変形",
+          "制振材も一緒に変形する"
+        ],
+        [
+          "エネルギーが減る",
+          "材料の中で熱などに変わる"
+        ],
+        [
+          "音が弱まる",
+          "板の振動が早く収まる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

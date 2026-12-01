@@ -143,7 +143,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。エル添字10は57デシベル、エル添字50は50デシベル、エル添字90は44デシベルです。",
+      "say": "正解は2番。エル10は57、エル50は50、エル90は44デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "時間率レベルは、それより大きい測定値が所定の割合を占める境目です。小さい方から見て、エル添字10は90番目前後、エル添字50は50番目前後、エル添字90は10番目前後です。累積度数がその順位に届く値は、順に57、50、44デシベルです。",
+      "say": "2番は、測った振動の大きさを3種類の時間率で表しています。条件として、測定値が100個あります。エル10は、大きい側が10パーセントとなる境なので、小さい方から数えると約90番目です。56デシベルまでは88個、57デシベルまでで92個なので、約90番目は57です。同じように約50番目は、49で47個、50で53個なので50です。約10番目は、43で9個、44で13個なので44です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "超過する側の割合を、小さい方から数えた順位に置き換えます。",
+      "say": "時間率の数字が表すのは大きい側の割合で、累積度数で探すときは小さい側に置き換えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -224,6 +224,38 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "時間率を累積度数から読む",
+      "rows": [
+        [
+          "L10",
+          "小さい方から約90番目、57 dB"
+        ],
+        [
+          "L50",
+          "小さい方から約50番目、50 dB"
+        ],
+        [
+          "L90",
+          "小さい方から約10番目、44 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "測定値の個数",
+          "100個"
+        ],
+        [
+          "探す順位",
+          "90・50・10番目"
+        ]
+      ]
     }
   ]
 }

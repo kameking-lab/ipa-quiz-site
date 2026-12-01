@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。消音器、ビー、の伝達損失は、340ヘルツとその整数倍の周波数で最大になる、という選択肢です。",
+      "say": "正解は3番。消音器ビーが、340ヘルツのすべての整数倍で最大になる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "短管を挿入すると、短管を通る音の位相によって損失の周波数特性が変わります。ビーでは680ヘルツで損失が0になるので、340ヘルツの整数倍ですべて最大になるという説明が誤りです。",
+      "say": "3番は、短管を入れたビーが340ヘルツの整数倍すべてで、音を最もよく弱めると述べています。両方の空洞は0点5メートル、ビーの短管は0点25メートル、音速は毎秒340メートルです。短管があると、音の波の山と谷が重なる条件が変わります。340の2倍は680ですが、ビーでは680ヘルツで損失がゼロになります。したがって、すべての整数倍で最大とはいえません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。340割る、4かける0点5、イコール170ヘルツと、その奇数倍が極大です。",
+      "say": "1番は、短管のないエーの損失が170ヘルツとその奇数倍で最大になるという説明です。音速340を、空洞0点5メートルの4倍で割ると170ヘルツになります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。340割る、2かける0点5、イコール340ヘルツの整数倍で極小となります。",
+      "say": "2番は、エーの損失が340ヘルツの整数倍でゼロになるという説明です。340を空洞の長さの2倍で割った値が、その間隔になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。短管をもつ図の構造では680ヘルツの整数倍が極小です。",
+      "say": "4番は、短管を入れたビーで680ヘルツの整数倍がゼロになるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。短管の挿入によって最大の伝達損失を大きくできます。",
+      "say": "5番は、短管を入れたビーの方が、損失の最大値が大きいという比較です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "消音器の伝達損失には、空洞の長さと、挿入した短管の長さが関わります。",
+      "say": "消音器を比べるときは、どの周波数で音が弱くなり、どの周波数では弱くならないかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "消音器（ａ）の伝達損失は，170 Hz とその奇数倍の周波数で最大になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "消音器（ａ）の伝達損失は，340 Hz とその整数倍の周波数で0 になる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -324,6 +324,47 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "calc",
+      "title": "短管の有無と損失が変わる周波数",
+      "rows": [
+        [
+          "Aの最大",
+          "340 ÷ (4 × 0.5) ＝ 170 Hzとその奇数倍"
+        ],
+        [
+          "Aのゼロ",
+          "340 ÷ (2 × 0.5) ＝ 340 Hzとその整数倍"
+        ],
+        [
+          "Bのゼロ",
+          "680 Hzとその整数倍"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "音速",
+          "340 m/s"
+        ],
+        [
+          "両方の空洞長",
+          "0.5 m"
+        ],
+        [
+          "Bの短管長",
+          "0.25 m"
+        ]
+      ]
     }
   ]
 }

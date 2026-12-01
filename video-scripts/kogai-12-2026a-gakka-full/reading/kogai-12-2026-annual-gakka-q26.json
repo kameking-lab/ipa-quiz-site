@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。使用周波数範囲は、1から80ヘルツである、という選択肢です。",
+      "say": "正解は2番。使用する周波数の範囲は1ヘルツから80ヘルツです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "この規格の振動レベル計の使用周波数範囲は1ヘルツから80ヘルツです。基準加速度や時間重み付けはそれぞれ別に規定されています。",
+      "say": "2番は、振動レベル計を使う周波数の範囲を示しています。1ヘルツは、1秒に1回揺れる速さです。この規格では、公害振動などを測る振動レベル計の使用範囲が、1ヘルツから80ヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。振動レベルの基準加速度は10マイナス5メートル毎秒2です。",
+      "say": "1番は、振動加速度の基準を10のマイナス6乗としています。この計器の基準は、毎秒毎秒10のマイナス5乗メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。鉛直方向だけでなく水平方向の特性も扱います。",
+      "say": "3番は、水平方向の基準レスポンスがないとしています。レスポンスは計器の応答のことで、水平と鉛直の両方に基準があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。許容差を一律に最大プラスマイナス1デシベルとはしません。",
+      "say": "4番は、計器の応答のずれをすべて最大プラスマイナス1デシベルとしています。そのように一律に決まっているわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。振動レベル計の時間重み付けを1秒とはしません。",
+      "say": "5番は、変動への応答の速さを表す時定数を1秒としています。この振動レベル計の規定に合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "振動レベル計の周波数範囲と、ほかの測定器の範囲を混同しないようにします。",
+      "say": "振動レベル計の規格では、測れる周波数の範囲と、加速度や応答の基準を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "基準振動加速度は，10⁻⁶ m/s² である。",
       "error_span": "基準振動加速度は，10⁻⁶ m/s² である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "水平方向の基準レスポンスは示されていない。",
       "error_span": "水平方向の基準レスポンスは示されていない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -282,6 +282,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "振動レベル計の規定の例",
+      "rows": [
+        [
+          "使用周波数範囲",
+          "1〜80 Hz"
+        ],
+        [
+          "基準振動加速度",
+          "10⁻⁵ m/s²"
+        ],
+        [
+          "方向",
+          "鉛直・水平の応答を規定"
+        ]
+      ]
     }
   ]
 }
