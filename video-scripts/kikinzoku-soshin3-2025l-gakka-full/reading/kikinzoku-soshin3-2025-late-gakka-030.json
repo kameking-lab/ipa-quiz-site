@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。静電気の火花は、可燃性ガスや粉じんに着火するおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "静電気の放電も着火源になります。",
+      "say": "静電気の火花で火災や爆発が起きる危険がある、という説明が合っています。静電気がたまると、電気が移るときに火花が出ることがあります。燃えやすいガスや、空気中に浮いた細かな粉が近くにあれば、その火花で燃え始めるおそれがあります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "目に見える炎だけでなく、周囲の可燃性ガスや粉じんと小さな火花の組合せにも注意する必要があります。",
+      "say": "可燃性のガスや細かな粉がある場所では、静電気の火花も着火源になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "静電気による火花で、周辺の可燃性ガスや粉じんが、爆発や火災を起こす危険がある。",
+      "judgement_span": "静電気による火花で、周辺の可燃性ガスや粉じんが、爆発や火災を起こす危険",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,28 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "steps",
+      "title": "静電気が着火源になる流れ",
+      "rows": [
+        [
+          "帯電",
+          "物に電気がたまる"
+        ],
+        [
+          "放電",
+          "火花が出る場合がある"
+        ],
+        [
+          "着火",
+          "燃えやすいガスや粉に火が付く危険"
+        ]
+      ],
+      "caption": "静電気も火災の原因になる"
     }
   ]
 }

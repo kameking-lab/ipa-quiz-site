@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。地金や宝石、デザインを決めて特別に作る一品ものの説明です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "同じ仕様を大量に生産する製品に対し、使う素材や意匠を限定して特別に製作するものです。",
+      "say": "地金や宝石を決めて特別に作る、というところが合っています。地金は、製品のもとになる金属です。量産では同じ仕様を繰り返し作ります。一品ものでは、使う石や形などをその品に合わせて決めます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "数量だけでなく、製作の性格に注目します。",
+      "say": "一品ものかどうかは、個数に加え、その品のために仕様を決める作り方に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "一品ものとは、量産品でなく、地金や宝石、デザインが限定されていて、特別に作る製品のことである。",
+      "judgement_span": "地金や宝石、デザインが限定されていて、特別に作る",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "製品の作り方",
+      "rows": [
+        [
+          "一品もの",
+          "石や地金、意匠を個別に決める"
+        ],
+        [
+          "量産品",
+          "同じ仕様で繰り返し作る"
+        ]
+      ],
+      "caption": "使う素材と設計に着目"
     }
   ]
 }

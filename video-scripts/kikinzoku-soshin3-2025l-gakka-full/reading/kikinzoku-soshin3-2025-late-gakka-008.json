@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。ステップろう付は、溶ける温度の高いろうから使います。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "先に付けた部分が再び溶けないよう、後の工程では融点の低いろうを使います。",
+      "say": "高融点のろうを先に、低融点のろうを後に使うという記述が合っています。ろうは、部品をつなぐために溶かす金属です。融点は、金属が固体から液体に変わる温度です。後の作業を低い温度で行えば、先につないだ場所が溶け直しにくくなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "複数箇所の接合順序と、ろうの融点を組み合わせて考えます。",
+      "say": "すでに付けた継ぎ目を守るため、溶ける温度が高いろうから低いろうへ移ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ステップろう付とは、高融点ろうから順次、低融点ろうを使用し、融点の差を利用して複数の箇所に段階的に行うろう付のことをいう。",
+      "judgement_span": "高融点ろうから順次、低融点ろうを使用し",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "timeline",
+      "title": "ステップろう付の順序",
+      "rows": [
+        [
+          "先の継ぎ目",
+          "高融点のろうを使う"
+        ],
+        [
+          "後の継ぎ目",
+          "低融点のろうを使う"
+        ]
+      ],
+      "caption": "後の工程で先のろうを溶かさない"
     }
   ]
 }

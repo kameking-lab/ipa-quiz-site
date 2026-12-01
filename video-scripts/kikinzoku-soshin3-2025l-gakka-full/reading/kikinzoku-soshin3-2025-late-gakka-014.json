@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。表面の一部を保護して残すエッチング加工です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "防食剤で保護した部分を残し、保護していない部分を腐食させて図柄をつくります。",
+      "say": "防食剤を塗っていないところを腐食させる、という記述が合っています。防食剤は、金属が反応して傷むのを防ぐ覆いです。覆いがある部分は残り、ない部分は表面が浅く削れます。その高低差で模様ができます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "保護する所と腐食させる所の関係を逆にしないことが大切です。",
+      "say": "エッチングでは、防食剤を置いた模様の部分が残ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "エッチング加工は、金属の表面に防食剤で図柄を描き、硝酸などの強酸に浸して防食剤を塗布した以外の部分を腐食させて、図柄を表現する方法である。",
+      "judgement_span": "防食剤を塗布した以外の部分を腐食させて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "エッチング後の表面",
+      "rows": [
+        [
+          "防食剤あり",
+          "金属の表面が残る"
+        ],
+        [
+          "防食剤なし",
+          "腐食して低くなる"
+        ]
+      ],
+      "caption": "残った部分と低くなった部分が模様を作る"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。抵抗が一定なら、電流は電圧に比例します。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "抵抗が一定の場合、オームの法則では電流は電圧に比例します。",
+      "say": "電圧に反比例するという点が誤りです。電圧は電流を流そうとする働きで、抵抗は流れにくさです。オームの法則では、電圧を抵抗で割ると電流になります。抵抗を変えなければ、電圧を2倍にしたとき、電流も2倍になります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "電圧を上げるほど電流が小さくなるという反比例の関係ではありません。",
+      "say": "電圧と電流の関係を見るときは、抵抗を一定とした条件を忘れないようにしましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "電流は、電圧に反比例する。",
-      "error_span": "電流は、電圧に反比例する。",
+      "judgement_span": "電圧に反比例する",
+      "error_span": "電圧に反比例する",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "抵抗を変えないとき",
+      "rows": [
+        [
+          "電圧",
+          "2倍にする"
+        ],
+        [
+          "電流",
+          "2倍になる"
+        ]
+      ],
+      "caption": "電流 = 電圧 ÷ 抵抗"
     }
   ]
 }

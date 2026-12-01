@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。かくれ線は、直接見えない部分を表します。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "視点から直接見えない輪郭や稜線などを示します。",
+      "say": "日本産業規格では、かくれ線は、見えないところの形を示す線です。例えば正面から見たとき、手前の面に隠れた奥の輪郭があります。見える輪郭と区別して、隠れた輪郭も図面に示せます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "見える部分を表す外形線と区別して、図面に示された内部の形を読み取ります。",
+      "say": "かくれ線が示すのは、描いている向きからは直接見えない形です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、かくれ線とは、対象物の見えない部分の形を表す線をいう。",
+      "judgement_span": "かくれ線とは、対象物の見えない部分の形を表す線",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -141,6 +141,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "図面の輪郭を読む",
+      "rows": [
+        [
+          "見える輪郭",
+          "見る側から直接見える形"
+        ],
+        [
+          "かくれ線",
+          "手前に隠れた形"
+        ]
+      ],
+      "caption": "対象物を見る向きに着目"
     }
   ]
 }
