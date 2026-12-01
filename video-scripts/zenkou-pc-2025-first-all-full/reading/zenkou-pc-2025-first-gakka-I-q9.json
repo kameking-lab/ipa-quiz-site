@@ -1,0 +1,148 @@
+{
+  "question_id": "zenkou-pc-2025-first-gakka-I-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=27"
+  },
+  "original": {
+    "prompt": "PCI Express 1.1は、１レーンあたり８ビットのデータを送るのにクロック信号など２ビットを付加した10ビットのデータを片方向2.5Gbpsで転送している。片方向の実効データ転送速度［MB/s］を求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "250"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピーシーアイ Express 1点1は、1レーンあたり8ビットのデータを送るのにクロック信号など2ビットを付加した10ビットのデータを片方向2点5 ギガビット毎秒で転送している。片方向の実効データ転送速度［エムビー割るエス］を求めなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、毎秒250メガバイト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは毎秒250メガバイトです。10ビットを送っても実データは8ビットです。1秒に2点5ギガビット送れるので、8割の2ギガビットが実データです。2ギガビットは2000メガビットです。8ビットで1バイトなので、2000を8で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実データだけの速度に直してから、ビットをバイトに換算します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q12.05",
+      "kind": "calc",
+      "title": "データベース",
+      "pinned_numbers": [
+        [
+          "実データ",
+          "8ビット"
+        ],
+        [
+          "付加後",
+          "10ビット"
+        ],
+        [
+          "物理速度",
+          "2.5 Gbps"
+        ]
+      ],
+      "rows": [
+        [
+          "実データの速度",
+          "2.5 × 8 ÷ 10 = 2 Gbps"
+        ],
+        [
+          "メガビットに換算",
+          "2 Gbps = 2,000 Mbps"
+        ],
+        [
+          "バイトに換算",
+          "2,000 ÷ 8 = 250 MB/s"
+        ]
+      ],
+      "progressive": true,
+      "caption": "実データだけの速度に直してから、ビットをバイトに換算します"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

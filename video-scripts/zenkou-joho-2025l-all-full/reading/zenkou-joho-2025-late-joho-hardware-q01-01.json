@@ -1,0 +1,139 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q01-01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "負数ではない2進数 (b₂b₁b₀)₂ を18倍した数を、b₂、b₁、b₀、1、0のいずれかを各けたに使い、最も簡潔な2進数で表しなさい。元の数のb₂、b₁、b₀は1または0であり、18倍した数の各けたは式では表さない。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "b₂b₁b₀b₂b₁b₀0"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "負数ではない2進数、ビー2、ビー1、ビー0を18倍します。その数を、ビー2、ビー1、ビー0、1、0のいずれかを各けたに使い、最も簡潔な2進数で表しなさい。もとのビー2、ビー1、ビー0は、1または0です。ただし、18倍した数の各けたは式では表さない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、ビー2、ビー1、ビー0、ビー2、ビー1、ビー0、ゼロ。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは、ビー2、ビー1、ビー0、ビー2、ビー1、ビー0、ゼロです。元の数は3けたの2進数で、18倍します。2進数では左に1けた動かすと2倍です。18を16と2に分けます。16倍は左へ4けた、2倍は左へ1けた動かした結果です。3けたのまとまりが重ならないので、そのまま並びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ3けたを2回並べて、最後にゼロを付けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q1.05",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "元の幅",
+          "3ビット"
+        ],
+        [
+          "倍率",
+          "18 = 16 + 2"
+        ]
+      ],
+      "rows": [
+        [
+          "16倍",
+          "b₂b₁b₀0000"
+        ],
+        [
+          "2倍",
+          "b₂b₁b₀0"
+        ],
+        [
+          "2つを加える",
+          "b₂b₁b₀b₂b₁b₀0"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ3けたを2回並べて、最後にゼロを付けます"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字2",
+      "reading": "添字2"
+    }
+  ]
+}

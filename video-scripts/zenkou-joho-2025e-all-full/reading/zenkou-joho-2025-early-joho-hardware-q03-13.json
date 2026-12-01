@@ -1,0 +1,147 @@
+{
+  "question_id": "zenkou-joho-2025-early-joho-hardware-q03-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=59"
+  },
+  "original": {
+    "prompt": "4相位相変移変調（PSK）では一回の変調で4通りの位相を使い、2ビットを伝送する。変調速度を2400 baudとする。 1344キロバイトのデータを伝送するために必要な秒数を求めなさい。伝送効率は80％、1キロバイト＝1000バイトとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "2800"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4相位相変移変調、ピーエスケー、では一回の変調で4通りの位相を使い、2ビットを伝送する。変調速度を2400 baudとする。 1344キロバイトのデータを伝送するために必要な秒数を求めなさい。伝送効率は80パーセント、1キロバイトイコール1000バイトとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、2800秒。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは2800秒です。データは1344キロバイト、1キロバイトは1000バイトです。1バイトを8ビットとして、全体は1075万2000ビットです。毎秒2400回の変調で、1回に2ビット送ります。効率は80パーセントなので、毎秒3840ビットが有効です。データ量を有効な速さで割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "データをビットに直し、効率を反映した実効速度で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q13.05",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "データ量",
+          "1,344 KB"
+        ],
+        [
+          "変調速度",
+          "2,400 baud"
+        ],
+        [
+          "1回",
+          "2ビット"
+        ],
+        [
+          "効率",
+          "80%"
+        ]
+      ],
+      "rows": [
+        [
+          "データ量",
+          "1,344 × 1,000 × 8 = 10,752,000ビット"
+        ],
+        [
+          "有効速度",
+          "2,400 × 2 × 0.8 = 3,840 bps"
+        ],
+        [
+          "所要時間",
+          "10,752,000 ÷ 3,840 = 2,800秒"
+        ]
+      ],
+      "progressive": true,
+      "caption": "データをビットに直し、効率を反映した実効速度で割ります"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

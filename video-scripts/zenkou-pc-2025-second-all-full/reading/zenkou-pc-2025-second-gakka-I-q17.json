@@ -1,0 +1,147 @@
+{
+  "question_id": "zenkou-pc-2025-second-gakka-I-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/50pc_kekka.pdf#page=28"
+  },
+  "original": {
+    "prompt": "プライベートIPアドレスのサブネットマスクを255.255.255.192と設定した場合、割当可能なホスト数を答えなさい。ただし、ネットワークアドレスとブロードキャストアドレスを除くこと。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "62"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プライベートアイピーアドレスのサブネットマスクを255点255点255点192と設定した場合、割当可能なホスト数を答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、ネットワークアドレスとブロードキャストアドレスを除くこと。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q14.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、62台分。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは62台分です。サブネットマスクは255、255、255、192です。末尾192を2進数にすると、1、1、0、0、0、0、0、0です。最後のゼロ6個がホスト部です。1桁に0か1が入るので、2の6乗で64通りです。全部ゼロと全部1は指定どおり除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ホスト部の組合せから、ネットワーク用と一斉送信用を1つずつ引きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q14.06",
+      "kind": "calc",
+      "title": "データベース",
+      "pinned_numbers": [
+        [
+          "サブネットマスク",
+          "255.255.255.192"
+        ],
+        [
+          "末尾の2進数",
+          "11000000"
+        ],
+        [
+          "除外",
+          "2アドレス"
+        ]
+      ],
+      "rows": [
+        [
+          "ホスト部",
+          "末尾の0が6ビット"
+        ],
+        [
+          "全組合せ",
+          "2⁶ = 64"
+        ],
+        [
+          "割当可能数",
+          "64 − 2 = 62"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ホスト部の組合せから、ネットワーク用と一斉送信用を1つずつ引きます"
+    }
+  ],
+  "symbols": []
+}

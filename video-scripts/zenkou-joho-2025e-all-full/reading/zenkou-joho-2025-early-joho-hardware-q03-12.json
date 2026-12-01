@@ -1,0 +1,131 @@
+{
+  "question_id": "zenkou-joho-2025-early-joho-hardware-q03-12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=24",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/74joho_kekka.pdf#page=59"
+  },
+  "original": {
+    "prompt": "4相位相変移変調（PSK）では一回の変調で4通りの位相を使い、2ビットを伝送する。変調速度を2400 baudとする。 データ信号速度は何bpsか。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "4800"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4相位相変移変調、ピーエスケー、では一回の変調で4通りの位相を使い、2ビットを伝送する。変調速度を2400 baudとする。 データ信号速度は何bpsか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、毎秒4800ビット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは毎秒4800ビットです。波のずれ方を4通りに変え、1回に2ビットを送ります。変調速度は毎秒2400回です。1回に2ビットなので、2400かける2で毎秒4800ビットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変調1回に送れるビット数を、1秒あたりの変調回数に掛けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q12.05",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "変調速度",
+          "2,400 baud"
+        ],
+        [
+          "変調1回",
+          "2ビット"
+        ]
+      ],
+      "rows": [
+        [
+          "信号速度",
+          "2,400 × 2 = 4,800 bps"
+        ]
+      ],
+      "progressive": true,
+      "caption": "変調1回に送れるビット数を、1秒あたりの変調回数に掛けます"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}

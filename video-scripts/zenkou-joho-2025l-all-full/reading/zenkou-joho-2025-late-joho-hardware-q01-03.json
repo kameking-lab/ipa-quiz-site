@@ -1,0 +1,159 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q01-03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "16進数の小数 (0.E8)₁₆ を10進数の分数で表しなさい。ただし、分数は約分して分母が最も小さな整数になるように表しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "29/32"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数の小数 16進数の、0.イー、8、を10進数の分数で表しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q3.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、分数は約分して分母が最も小さな整数になるように表しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q3.04",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、32分の29。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.06",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは32分の29です。16進数の小数はゼロ点イー8です。イーは10進数の14です。小数点直後は16分の1、その次は256分の1の位です。16分の14を256分の224に直して、256分の8を足します。分子と分母を8ずつで割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.07",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "16進数の各桁に、位の重みを掛けてから足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q3.06",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "元の値",
+          "0.E8（16進）"
+        ],
+        [
+          "小数部の重み",
+          "1/16、1/256"
+        ],
+        [
+          "E",
+          "14"
+        ]
+      ],
+      "rows": [
+        [
+          "同じ分母にそろえる",
+          "14/16 + 8/256 = 232/256"
+        ],
+        [
+          "約分",
+          "(232 ÷ 8) / (256 ÷ 8) = 29/32"
+        ]
+      ],
+      "progressive": true,
+      "caption": "16進数の各桁に、位の重みを掛けてから足します"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ]
+}

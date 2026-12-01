@@ -1,0 +1,139 @@
+{
+  "question_id": "zenkou-joho-2025-late-joho-hardware-q01-04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=22",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/75joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "各バイトごとに番地が割り振られている10¹⁰バイトの容量の記憶装置で、番地を識別するのに最低何ビット必要か。log₁₀2＝0.301とする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "34"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。1級・ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各バイトごとに番地が割り振られている10の10乗バイトの容量の記憶装置で、番地を識別するのに最低何ビット必要か。底が10の対数で2イコール0点301とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、34ビット。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは34ビットです。10の10乗バイトあり、1バイトごとに番地が必要です。ビットにはゼロと1の2通りがあるので、エヌビットで2のエヌ乗通りを作れます。これが10の10乗以上になるようにします。底が10の対数を取ると、0点301かけるエヌが10以上です。10を0点301で割って、およそ33点22です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "小数のままでは足りないので、次の整数の34ビットにします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q4.05",
+      "kind": "calc",
+      "title": "1級・ハードウェアの基礎知識",
+      "pinned_numbers": [
+        [
+          "アドレス数",
+          "10¹⁰"
+        ],
+        [
+          "底が10の対数",
+          "log₁₀ 2 = 0.301"
+        ]
+      ],
+      "rows": [
+        [
+          "必要な組合せ",
+          "2ⁿ ≥ 10¹⁰"
+        ],
+        [
+          "両辺の対数",
+          "0.301n ≥ 10"
+        ],
+        [
+          "整数に切上げ",
+          "n ≥ 約33.22 → 34ビット"
+        ]
+      ],
+      "progressive": true,
+      "caption": "小数のままでは足りないので、次の整数の34ビットにします"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ]
+}

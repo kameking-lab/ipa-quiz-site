@@ -1,0 +1,144 @@
+{
+  "question_id": "zenkou-pc-2025-first-gakka-I-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/49pc_kekka.pdf#page=27"
+  },
+  "original": {
+    "prompt": "500GBのハードディスク装置を４台１組でRAID-5として使用する場合、データを格納できる容量は何［TB］になるか計算しなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1.5"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。データベース。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "500ジービーのハードディスク装置を4台1組でアールエーアイディー引く5として使用する場合、データを格納できる容量は何［ティービー］になるか計算しなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_seconds": 0.6
+    },
+    {
+      "id": "q13.03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "求められた答えを言ってください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.04",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "公式の解答は、1点5テラバイト。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.05",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "答えは1点5テラバイトです。1台500ギガバイトで、4台使います。レイド5は、故障に備えた復元用の情報を各台に分けて保存する方式です。全部で1台分を復元に使うので、データには3台分です。500かける3は1500ギガバイトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.06",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4台全体の容量から、復元に使う1台分を差し引きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "ask": {
+    "text": "求められた答えを言ってください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "visuals": [
+    {
+      "after_segment": "q13.05",
+      "kind": "calc",
+      "title": "データベース",
+      "pinned_numbers": [
+        [
+          "1台の容量",
+          "500 GB"
+        ],
+        [
+          "台数",
+          "4台"
+        ],
+        [
+          "方式",
+          "RAID-5"
+        ]
+      ],
+      "rows": [
+        [
+          "データに使える容量",
+          "500 × (4 − 1) = 1,500 GB"
+        ],
+        [
+          "テラバイトに換算",
+          "1,500 ÷ 1,000 = 1.5 TB"
+        ]
+      ],
+      "progressive": true,
+      "caption": "4台全体の容量から、復元に使う1台分を差し引きます"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ]
+}
