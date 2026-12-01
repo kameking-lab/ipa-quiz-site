@@ -126,7 +126,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。小中勾です。",
+      "say": "正解は、記号ニ。この基本図に示されていないのは、小中勾です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "勾、殳、玄と内側の補助線は描かれていますが、小中勾はこの図に示されていません。",
+      "say": "ニは小中勾です。規矩術は、直角三角形を使い、木を加工する角度などを求めます。大きい三角形には、縦の勾、横の殳、斜めの玄があります。斜辺の途中から出る補助線もありますが、小中勾を表す線はありません。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。基本の直角三角形の縦方向の辺に対応します。図中にある要素です。",
+      "say": "イの勾は、右端にある縦の辺です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -154,7 +154,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。基本の直角三角形の横方向の辺に対応します。図中にある要素です。",
+      "say": "ロの殳は、直角に交わる二辺のうち、下を横に伸びる辺です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -162,7 +162,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。基本の直角三角形の斜辺に対応します。図中にある要素です。",
+      "say": "ハの玄は、水平な辺の左端から縦の辺の上端へ向かう斜辺です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -170,7 +170,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "斜辺から下ろした補助線と、さらに小さな三角形の有無を見ます。",
+      "say": "基本の三角形の3辺と、内側の補助線の名前を分けて読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "勾",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "殳",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "玄",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "小中勾",
       "error_span": "小中勾",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -242,6 +242,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "規矩術の三角形の3辺",
+      "rows": [
+        [
+          "勾",
+          "縦の辺"
+        ],
+        [
+          "殳",
+          "横の辺"
+        ],
+        [
+          "玄",
+          "斜辺"
+        ]
+      ]
     }
   ]
 }

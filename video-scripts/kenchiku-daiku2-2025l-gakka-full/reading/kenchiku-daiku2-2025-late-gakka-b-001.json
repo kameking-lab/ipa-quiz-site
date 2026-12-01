@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。枠組壁構法です。",
+      "say": "正解は、記号ロ。木の枠と合板を使って壁や床を作る枠組壁構法です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "木材の枠に合板などを打ち付け、床と壁の面を組み立てる枠組壁構法が該当します。",
+      "say": "ロは枠組壁構法でした。細い木材を組んで枠を作り、合板などを固定すると、力を受ける面ができます。その壁や床を組み合わせて、建物全体を支えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。柱とはりなどで軸組を構成する方法で、設問の床枠組、壁枠組を一体化する構造とは異なります。",
+      "say": "イは在来軸組構法です。主に柱と梁で骨組みを作るため、設問の枠と板を一体化する構法と区別します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。集成材という材料に着目した構法であり、設問の枠組を使う構造の名称としては枠組壁構法を選びます。",
+      "say": "ニは集成材構法です。集成材は木材を接着して作る材料の名前で、設問の面を組み立てる方式の名称とは違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -142,7 +142,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床枠組や壁枠組を一体化する点に着目します。",
+      "say": "柱や梁の骨組みだけでなく、枠と板で作った面が力を受けるのが特徴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "在来軸組構法",
-      "error_span": "在来軸組構法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -161,14 +161,14 @@
       "verdict": "correct",
       "judgement_span": "枠組壁構法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "丸太組構法",
-      "error_span": "丸太組構法",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -176,7 +176,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "集成材構法",
-      "error_span": "集成材構法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -206,6 +206,23 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "建物の力を受ける部分",
+      "rows": [
+        [
+          "在来軸組",
+          "主に柱と梁の骨組み"
+        ],
+        [
+          "枠組壁",
+          "木の枠と合板で作る壁や床の面"
+        ]
+      ]
     }
   ]
 }

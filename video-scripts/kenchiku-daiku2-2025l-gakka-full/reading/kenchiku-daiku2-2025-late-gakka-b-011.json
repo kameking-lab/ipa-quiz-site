@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。実行予算です。",
+      "say": "正解は、記号ハ。この設問で工程表を作る直接の条件に当てはまらないのは、実行予算です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この設問の公式正答です。",
+      "say": "ハは実行予算でした。実行予算は、工事の費用を計画するものです。工程表は、工事をどの順でいつ行うかの計画です。この設問では、順序や日付を直接決める条件を選び分けます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。天候や季節は施工できる時期や作業日数に関係するため、工程表で考慮します。",
+      "say": "イは気候と季節です。外で作業できる日や、取れる作業時間を考える条件です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。必要な時点に材料が届くよう、搬入時期を作業予定と合わせます。",
+      "say": "ロは材料が現場に入る時期です。材料が届くより前に、その材料を使う工事はできません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。先に行う工事と後から行う工事の順序は、工程表の基本となる条件です。",
+      "say": "ニは工事どうしの順番です。先に終わらせる必要がある工事などを考えて日程を決めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業の時期や前後関係を組む工程表に対し、実行予算は費用を扱う項目です。",
+      "say": "費用をまとめる計画と、作業の順や期間をまとめる計画を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "材料の現場搬入時期",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "実行予算",
       "error_span": "実行予算",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "工程表に直接関わる条件",
+      "rows": [
+        [
+          "気候・季節",
+          "施工できる時期"
+        ],
+        [
+          "材料の搬入",
+          "工事を始められる日"
+        ],
+        [
+          "工事の順序",
+          "前の工事が終わる時期"
+        ]
+      ]
     }
   ]
 }

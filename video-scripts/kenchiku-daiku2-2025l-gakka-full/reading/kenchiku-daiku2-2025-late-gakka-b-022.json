@@ -133,7 +133,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。開口部に細い平行線が通り、片側から出る一本の直線と一つの円弧があります。",
+      "say": "正解は、記号イ。片側の軸から1枚が開く窓を表す、記号イです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "一枚の窓が片側を軸として開く表示の図イが片開き窓です。",
+      "say": "イは、開口を横切る細い線のところに、片側を中心とした円弧と直線が一組あります。平面記号は上から見た開き方を示します。円弧は、窓の先端が回って通る道を表します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。左右に二枚が開く表示であり、一枚の窓が開く片開きとは異なります。",
+      "say": "ハは開口の両端に軸があり、二つの円弧が中央で接しています。左右から二枚が開く形です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -159,7 +159,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "壁と窓の線の位置を確認します。",
+      "say": "片開き窓は、片側の軸から窓が1枚だけ回るかどうかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,14 +170,14 @@
       "verdict": "correct",
       "judgement_span": "図イ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -185,7 +185,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -193,7 +193,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -236,6 +236,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "窓が開く平面記号",
+      "rows": [
+        [
+          "片開き",
+          "片側の軸、円弧1つ"
+        ],
+        [
+          "両側に開く形式",
+          "両端に軸、円弧2つ"
+        ]
+      ]
     }
   ]
 }

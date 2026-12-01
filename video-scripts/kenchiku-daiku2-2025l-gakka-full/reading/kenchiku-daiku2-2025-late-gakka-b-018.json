@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。ひねり金物は、柱と横架材の接合に使用されるです。",
+      "say": "正解は、記号イ。柱と横架材をひねり金物でつなぐ、という用途が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ひねり金物を柱と横架材の接合に用いるとした用途が誤りです。",
+      "say": "イは、柱と梁などの横の材の接合にひねり金物を使うとしています。ひねり金物は、垂木などを受け材に結ぶ場合などに使います。柱を横の材へ確実に固定するための金物とは用途が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。柱と基礎、土台を緊結するホールダウン金物の用途として適切です。",
+      "say": "ロのホールダウン金物は、柱が土台や基礎から引き抜けないようにする金物です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。通し柱と胴差しの接合に羽子板ボルトを用いる記述は適切です。",
+      "say": "ハの羽子板ボルトは、羽子板のような板とボルトを持ち、通し柱と胴差しなどを結びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。床組や小屋組の隅角部を補強する火打金物の用途として適切です。",
+      "say": "ニの火打金物は、床組や屋根の下の骨組みの角を斜めにつなぎ、形が崩れるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ほかの三つの接合金物の用途は適切です。",
+      "say": "接合金物は、つなぐ2つの材と、どちらに引かれるかを考えて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "verdict": "correct",
       "judgement_span": "ひねり金物は、柱と横架材の接合に使用される。",
       "error_span": "ひねり金物は、柱と横架材の接合に使用される。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "ホールダウン金物は、柱と基礎（土台）の接合に使用される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "火打金物は、床組及び小屋組の隅角部の補強に使用される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -220,6 +220,31 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "軸組の金物で支える場所",
+      "rows": [
+        [
+          "ひねり金物",
+          "垂木と受け材など"
+        ],
+        [
+          "ホールダウン",
+          "柱の引抜きを抑える"
+        ],
+        [
+          "羽子板ボルト",
+          "通し柱と胴差しなどを結ぶ"
+        ],
+        [
+          "火打金物",
+          "骨組みの隅を斜めに補強"
+        ]
+      ]
     }
   ]
 }

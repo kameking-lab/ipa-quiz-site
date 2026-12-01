@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。屋根です。",
+      "say": "正解は、記号イ。建築基準法の主要構造部に含まれるのは屋根です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "屋根は、建築基準法の主要構造部に含まれます。ここでは法令上の定義を問うています。",
+      "say": "イは屋根でした。主要構造部は、建築基準法で壁、柱、床、梁、屋根、階段などを挙げた名称です。ただし、構造上重要でない一部は除かれます。屋根は、この選択肢の中で定義に含まれます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。付け柱は、主要構造部から除かれる部分です。",
+      "say": "ロは付け柱です。壁などに付ける柱で、主要構造部の定義から除かれています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。間柱は、主要構造部から除かれる部分です。",
+      "say": "ハは間柱です。柱の間に入れる細い縦材で、この定義では除かれます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。小ばりは、主要構造部から除かれる部分です。",
+      "say": "ニは小ばりです。梁を補助する材で、法令のこの区分では除かれます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "構造上主要な部分という日常の表現から推測せず、定義に含まれる部分を選びます。",
+      "say": "法令の用語では、普段の呼び方と違って、含まれる部位と除かれる部位が定義されています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "付け柱",
-      "error_span": "付け柱",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "間柱",
-      "error_span": "間柱",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "小ばり",
-      "error_span": "小ばり",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -207,6 +207,29 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "主要構造部を法令の定義で区別",
+      "rows": [
+        [
+          "含む",
+          "屋根など"
+        ],
+        [
+          "設問で除くもの",
+          "付け柱、間柱、小ばり"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "主要構造部の定義に屋根を含み、付け柱、間柱、小ばりを除く。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201#Mp-At_2"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。小さな段のあと外にふくらむ丸みが続き、右側面につながります。",
+      "say": "正解は、記号ロ。小さな段に続いて丸みが外へふくらむ、記号ロです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "丸みの付いた輪郭に段が付く図ロが、ぎんなん面です。",
+      "say": "ロはぎんなん面でした。面取りは、板の鋭い角を削って形を変える加工です。このぎんなん面は、小さな段と外向きにふくらむ丸みが続く形です。丸みだけの加工と、段の有無で区別できます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。図ロと曲線の輪郭が異なります。ぎんなん面に対応するのは図ロです。",
+      "say": "ニは内側にくぼむ曲線で、ぎんなん面の外へふくらむ線とは向きが逆です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "断面の曲線と段の組合せを見ます。",
+      "say": "ぎんなん面の輪郭は、段と、その後のふくらんだ曲線を組にして見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -177,14 +177,14 @@
       "verdict": "correct",
       "judgement_span": "図ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -192,7 +192,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -225,6 +225,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "板の角の輪郭を見分ける",
+      "rows": [
+        [
+          "ロのぎんなん面",
+          "小さな段の後、外へふくらむ"
+        ],
+        [
+          "ニの形",
+          "曲線が内へくぼむ"
+        ]
+      ]
     }
   ]
 }

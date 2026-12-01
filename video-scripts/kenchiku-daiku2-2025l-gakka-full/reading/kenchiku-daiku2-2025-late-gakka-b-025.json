@@ -126,7 +126,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。40です。",
+      "say": "正解は、記号ロ。設問の足場の作業床の幅は、40センチメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "一側足場及びわく組足場を除く設問の条件では、作業床の幅は40センチメートル以上です。",
+      "say": "ロは40センチメートルです。作業床は、足場で人が立って作業する板の面です。高さ2メートル以上で、一側足場など設問の例外を除く条件では、その横幅に最低限の寸法が定められています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。30センチメートルでは、設問の作業床の幅の下限40センチメートルを満たしません。",
+      "say": "イの30センチメートルは、幅の下限である40センチメートルに届きません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問が除外している足場の種類と、幅の最低値を合わせて確認します。",
+      "say": "床を設ける高さの条件と、床板の幅の下限の数値を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,8 +166,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,14 +175,14 @@
       "verdict": "correct",
       "judgement_span": "40",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "60",
-      "error_span": "60",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -230,6 +230,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "高い足場に設ける作業床",
+      "rows": [
+        [
+          "設問の高さ",
+          "2 m以上"
+        ],
+        [
+          "幅の下限",
+          "40 cm"
+        ]
+      ]
     }
   ]
 }

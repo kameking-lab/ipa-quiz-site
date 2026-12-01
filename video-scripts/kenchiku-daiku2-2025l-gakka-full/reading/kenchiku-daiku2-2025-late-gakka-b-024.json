@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。建築面積を敷地面積で割った値です。",
+      "say": "正解は、記号ハ。建蔽率は、建築面積を敷地面積で割った割合です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "建蔽率は建築面積割る敷地面積で求めます。",
+      "say": "ハは、建築面積割る敷地面積です。土地を真上から見て、建物が覆う範囲を考えます。その範囲を表す建築面積を、土地全体の敷地面積で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。延床面積を敷地面積で割るのは容積率の考え方です。建蔽率と区別します。",
+      "say": "ロは、延べ床面積を敷地面積で割ります。各階の床を合わせて考えるので、容積率です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。分母が延床面積になっており、敷地面積に対する割合を表していません。",
+      "say": "ニは、建築面積を延べ床面積で割っています。建蔽率は土地全体との比較なので、分母は敷地面積です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "百分率で表す場合は、この比に100を掛けます。",
+      "say": "建蔽率は、土地全体のうち建物が平面的にどれだけ占めるかです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -158,7 +158,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "延床面積÷建築面積",
-      "error_span": "延床面積÷建築面積",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -166,7 +166,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "延床面積÷敷地面積",
-      "error_span": "延床面積÷敷地面積",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -175,14 +175,14 @@
       "verdict": "correct",
       "judgement_span": "建築面積÷敷地面積",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "建築面積÷延床面積",
-      "error_span": "建築面積÷延床面積",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -212,6 +212,29 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "敷地に対する2つの割合",
+      "rows": [
+        [
+          "建蔽率",
+          "建築面積 ÷ 敷地面積"
+        ],
+        [
+          "容積率",
+          "延べ面積 ÷ 敷地面積"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築面積の敷地面積に対する割合を建蔽率とする。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201#Mp-At_53"
     }
   ]
 }

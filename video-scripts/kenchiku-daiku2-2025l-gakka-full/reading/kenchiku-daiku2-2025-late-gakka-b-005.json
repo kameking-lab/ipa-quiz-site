@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。大きさ、方向、向き、作用点です。",
+      "say": "正解は、記号イ。力の三要素は、大きさ、向き、作用点です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "力の三要素は、大きさ、方向、作用点です。",
+      "say": "イは、大きさ、方向、作用点です。力はどれだけ強いか、どちらへ向くかに加え、どこに働くかで結果が変わります。例えば扉は、同じ強さで押しても、ちょうつがいの近くと取っ手では開けやすさが違います。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。支点は物体を支持する点です。力が働く位置を表す作用点と取り違えています。",
+      "say": "ロは作用点の代わりに支点を選んでいます。支点は物を支える位置で、力を加える位置とは限りません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。大きさを応力に、作用点を支点に置き換えており、力の三要素の組合せになっていません。",
+      "say": "ニは大きさの代わりに応力を、作用点の代わりに支点を選んでいます。応力は材料内部の面積当たりにかかる力です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どれだけの力が、どちらへ、どこに働くかを示します。",
+      "say": "力の作用点は、その力が物体に実際にかかる位置です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,14 +157,14 @@
       "verdict": "correct",
       "judgement_span": "大きさ　方向（向き）　作用点",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "大きさ　方向（向き）　支点",
-      "error_span": "大きさ　方向（向き）　支点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "応力　方向（向き）　作用点",
-      "error_span": "応力　方向（向き）　作用点",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "応力　方向（向き）　支点",
-      "error_span": "応力　方向（向き）　支点",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -220,6 +220,27 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "力を指定する3つの情報",
+      "rows": [
+        [
+          "大きさ",
+          "力の強さ"
+        ],
+        [
+          "方向",
+          "どちらへ押すか引くか"
+        ],
+        [
+          "作用点",
+          "力をかける位置"
+        ]
+      ]
     }
   ]
 }

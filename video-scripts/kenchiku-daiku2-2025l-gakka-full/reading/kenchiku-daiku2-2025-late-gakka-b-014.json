@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。60です。",
+      "say": "正解は、記号ニ。設問の条件で、床下防湿コンクリートは60ミリメートル以上です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "床下防湿コンクリートの厚さは60ミリメートル以上です。",
+      "say": "ニは60ミリメートルでした。防湿コンクリートは、地面の湿気が木の床下へ上がるのを抑えます。この設問はべた基礎の場合を除いているので、その条件での厚さの下限を選びます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "べた基礎の場合を除くという設問の条件も合わせて読みます。",
+      "say": "床下の防湿の基準では、べた基礎かどうかと、コンクリートの厚さを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "40",
-      "error_span": "40",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "50",
-      "error_span": "50",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "60",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -214,6 +214,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "床下防湿コンクリートの条件",
+      "rows": [
+        [
+          "設問の厚さ",
+          "60 mm以上"
+        ],
+        [
+          "条件",
+          "べた基礎の場合を除く"
+        ]
+      ]
     }
   ]
 }

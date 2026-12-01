@@ -128,7 +128,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。隅長玄勾配です。",
+      "say": "正解は、記号ニ。桁芯方向のたすき墨には、隅長玄勾配を使います。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "棒隅木上端に山勾配がない場合の桁芯方向のたすき墨は、隅長玄勾配を使います。",
+      "say": "ニは隅長玄勾配です。さしがねは直角に曲がった定規です。棒隅木は屋根の角に斜めに伸びるため、桁の方向を上端に写す角度は普通の垂木と同じではありません。上端に山勾配がないという条件では、隅長玄勾配を使って斜めの墨を引きます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。矩勾配ではなく、図の棒隅木のたすき墨には隅長玄勾配を用います。",
+      "say": "イの矩勾配は、縦と横の長さが等しい勾配です。隅木へ斜めに方向を写すこの指定とは異なります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -154,7 +154,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。長玄勾配と隅長玄勾配を区別します。設問の桁芯方向のたすき墨に対応するのは後者です。",
+      "say": "ロの長玄勾配は、長玄の名を持つ勾配です。設問で使うのは、屋根の隅方向を扱う隅長玄勾配です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -162,7 +162,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。中勾勾配では、設問のたすき墨に対応しません。図の入中、本中、出中の並びも確認します。",
+      "say": "ハの中勾勾配は、基本の三角形で中勾を使う勾配です。設問のたすき墨の取り方とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "山勾配の有無と墨の方向が、使う勾配を決める条件です。",
+      "say": "たすき墨の勾配は、隅木の上端の形と、写す桁芯の方向を合わせて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,15 +182,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "矩勾配",
-      "error_span": "矩勾配",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "長玄勾配",
-      "error_span": "長玄勾配",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -198,7 +198,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "中勾勾配",
-      "error_span": "中勾勾配",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -207,7 +207,7 @@
       "verdict": "correct",
       "judgement_span": "隅長玄勾配",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -249,6 +249,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "隅木のたすき墨を引く条件",
+      "rows": [
+        [
+          "部材",
+          "山勾配がない棒隅木"
+        ],
+        [
+          "写す向き",
+          "桁芯方向"
+        ],
+        [
+          "用いる勾配",
+          "隅長玄勾配"
+        ]
+      ]
     }
   ]
 }

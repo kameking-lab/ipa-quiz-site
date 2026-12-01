@@ -112,7 +112,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。85センチメートル以上です。",
+      "say": "正解は、記号ハ。手すりの高さの下限は、85センチメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "手すりの高さは85センチメートル以上です。",
+      "say": "ハは85センチメートル以上です。設問は、2メートル以上の作業床で、人が落ちるおそれのある所です。ここで聞いているのは床の地上からの高さではなく、作業床から手すりまでの高さです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。65センチメートルを下限とする値は、設問の手すりの高さに合いません。",
+      "say": "イの65センチメートルでは、手すりの下限の85センチメートルに足りません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。70センチメートルを下限とする値は、設問の手すりの高さに合いません。",
+      "say": "ロの70センチメートルも、作業床の端に設ける手すりの下限より低くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業床の高さ2メートル以上という条件と、手すり自体の高さを区別します。",
+      "say": "2メートルは作業床の条件、85センチメートルは手すりの高さの下限です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -164,16 +164,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "65cm以上",
-      "error_span": "65cm以上",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "70cm以上",
-      "error_span": "70cm以上",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -181,14 +181,14 @@
       "verdict": "correct",
       "judgement_span": "85cm以上",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "95cm以上",
-      "error_span": "95cm以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -223,6 +223,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "高い作業床に設ける手すり",
+      "rows": [
+        [
+          "問題の作業床の高さ",
+          "2 m以上"
+        ],
+        [
+          "手すりの高さ",
+          "85 cm以上"
+        ]
+      ]
     }
   ]
 }

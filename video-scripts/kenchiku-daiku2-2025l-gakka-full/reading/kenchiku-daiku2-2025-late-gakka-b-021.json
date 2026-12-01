@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。エフ、星四つです。",
+      "say": "正解は、記号イ。ホルムアルデヒドに関する使用面積の制限がないのは、エフの星4つです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エフ、星四つは、ホルムアルデヒドに関する内装材の使用面積制限を受けない等級です。",
+      "say": "イはエフの星4つです。ホルムアルデヒドは、建材などから空気中に出ることがある物質です。この等級は出る量が小さい区分を示し、設問の内装の使用面積の制限を受けません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。エフ、星二つは内装で使える面積に制限のある等級です。",
+      "say": "ハはエフの星2つです。内装に使える面積に、この設問の制限がある等級です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内装材の等級は、エフに続く星の数で区別します。",
+      "say": "星の数は、材料が室内へ放つ量の区分を見分ける手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,14 +147,14 @@
       "verdict": "correct",
       "judgement_span": "F☆☆☆☆",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "F☆☆☆",
-      "error_span": "F☆☆☆",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "F☆☆",
-      "error_span": "F☆☆",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "F☆",
-      "error_span": "F☆",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     }
@@ -195,6 +195,23 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "ホルムアルデヒドの等級と内装使用",
+      "rows": [
+        [
+          "F☆☆☆☆",
+          "設問の面積制限を受けない"
+        ],
+        [
+          "F☆☆",
+          "設問の面積制限を受ける"
+        ]
+      ]
     }
   ]
 }

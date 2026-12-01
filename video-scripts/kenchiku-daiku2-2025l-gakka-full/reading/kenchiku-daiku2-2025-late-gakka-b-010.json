@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は記号ハ。玄能の柄、スギです。",
+      "say": "正解は、記号ハ。玄能の柄をスギとした組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "玄能の柄にスギを組み合わせる選択肢が不適切です。",
+      "say": "ハは玄能の柄とスギの組合せです。玄能は金属の頭で打つ道具です。柄には、何度も衝撃を受けても折れにくい木が向きます。スギより硬く粘りのあるカシなどが使われます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。シラカシとかんな台の組合せは適切です。台として使う材の性質との対応を確認します。",
+      "say": "イはかんな台にシラカシを使う組合せです。かんなを木に当てて引く台には、摩耗しにくい材が向きます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。ヒノキとのこぎりの柄の組合せは適切です。",
+      "say": "ロはのこぎりの柄にヒノキを使う組合せです。持って刃を動かすための柄の材料です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。ケヤキと墨つぼの組合せは適切です。",
+      "say": "ニは墨つぼにケヤキを使う組合せです。線を引く墨つぼの木製の本体に使われます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "打撃を受ける柄に使う材との対応が問われています。",
+      "say": "道具に使う木を選ぶときは、刃を保つ台か、打撃を受ける柄かで必要な性質が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "correct",
       "judgement_span": "玄能の柄 …… スギ",
       "error_span": "玄能の柄 …… スギ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -221,6 +221,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "大工道具と材の組合せ",
+      "rows": [
+        [
+          "かんな台",
+          "シラカシ"
+        ],
+        [
+          "のこぎりの柄",
+          "ヒノキ"
+        ],
+        [
+          "墨つぼ",
+          "ケヤキ"
+        ]
+      ]
     }
   ]
 }

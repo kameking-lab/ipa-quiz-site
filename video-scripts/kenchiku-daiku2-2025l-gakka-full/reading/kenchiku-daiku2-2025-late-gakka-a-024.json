@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。建地は、けた行方向が1.85メートル以下、はり間方向が1.5メートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "単管足場の建地間隔は、けた行方向1.85メートル以下、はり間方向1.5メートル以下です。",
+      "say": "設問は、単管足場を支える縦の柱の間隔を聞いています。建地は足場の縦の鋼管です。建物に沿うけた行方向と、それに直角なはり間方向で、それぞれの間隔の上限が違います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -101,7 +101,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの方向と、それぞれの上限を取り違えないようにします。",
+      "say": "足場の間隔の数値は、建物に沿う方向と奥行きの方向を組にして覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、単管足場（単管足場用鋼管規格に適合する鋼管を用いて構成される鋼管足場）の建地の間隔は、けた行方向を1.85m以下、はり間方向を1.5m以下とすることとされている。",
+      "judgement_span": "けた行方向を1.85m以下、はり間方向を1.5m以下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によれば、単管足場（単管足場用鋼管規格に適合する鋼管を用いて構成される鋼管足場）の建地の間隔は、けた行方向を1.85m以下、はり間方向を1.5m以下とすることとされている。",
-      "error_span": "労働安全衛生法関係法令によれば、単管足場（単管足場用鋼管規格に適合する鋼管を用いて構成される鋼管足場）の建地の間隔は、けた行方向を1.85m以下、はり間方向を1.5m以下とすることとされている。",
+      "judgement_span": "けた行方向を1.85m以下、はり間方向を1.5m以下",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -154,6 +154,29 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "table",
+      "title": "単管足場の建地間隔",
+      "rows": [
+        [
+          "けた行方向",
+          "1.85 m以下"
+        ],
+        [
+          "はり間方向",
+          "1.5 m以下"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "単管足場の建地間隔は、けた行1.85 m以下、はり間1.5 m以下。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_571"
     }
   ]
 }

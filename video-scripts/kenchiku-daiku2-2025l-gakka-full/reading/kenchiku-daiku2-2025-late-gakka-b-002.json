@@ -130,7 +130,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解は記号ロ。蹴上げは下段上面から上段上面まで。踏面は下段の段鼻から上段の段鼻まで。",
+      "say": "正解は、記号ロ。段の上面どうしの高さと、段鼻どうしの水平距離を測る記号ロです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "図ロは段の上面どうしの高さと、段鼻から次の段鼻までの水平距離を示しています。",
+      "say": "ロは縦の寸法を下段の上面から上段の上面まで、横を段鼻から次の段鼻まで測っています。蹴上げは一段の高さの差で、踏面は一段で水平方向へ進む長さです。段鼻とは、段の手前の先端です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。図イは蹴上げを上面どうしで測っていますが、踏面の横寸法に上段の張出し分を含めています。踏面は段鼻から次の段鼻までの水平距離で測ります。",
+      "say": "イの蹴上げは正しいですが、踏面は上段の手前端でなく、奥の立った板まで測っています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。図ハは縦寸法が上面どうしの高さになっておらず、蹴上げの測り方が違います。",
+      "say": "ハは上段の下面までを高さとしています。足を置くのは上面なので、上面どうしを比べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -164,7 +164,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。図ニは踏面を段鼻間で測っていますが、蹴上げの上側の基準が上段の下面になっています。蹴上げは段の上面どうしの高さで測ります。",
+      "say": "ニは横の踏面は合いますが、蹴上げの上側を上段の下面に取っています。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -172,7 +172,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "蹴上げと踏面の測り方がともに正しい図です。",
+      "say": "蹴上げは上面どうしを縦に、踏面は段鼻どうしを横に測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -191,14 +191,14 @@
       "verdict": "correct",
       "judgement_span": "図ロ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図ハ",
-      "error_span": "図ハ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -206,7 +206,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
@@ -239,6 +239,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "階段の段の寸法を測る",
+      "rows": [
+        [
+          "蹴上げ",
+          "上面から上面までの高さ"
+        ],
+        [
+          "踏面",
+          "段鼻から次の段鼻までの水平距離"
+        ]
+      ]
     }
   ]
 }

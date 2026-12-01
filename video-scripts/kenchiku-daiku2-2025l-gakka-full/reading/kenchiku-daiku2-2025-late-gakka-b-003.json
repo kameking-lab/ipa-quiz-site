@@ -106,7 +106,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。御柱です。",
+      "say": "正解は、記号ニ。木造住宅の部材の名称として選ばないのは、御柱です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "御柱は、大黒柱や通し柱のような木造住宅の部材を指す名称ではありません。",
+      "say": "ニは御柱でした。住宅の柱は、置く位置や支える範囲に応じて名前が付きます。御柱という語は神事などで用いられ、この設問の住宅の部材名には入りません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。木造住宅で用いられる柱の名称です。使用しない柱を問うため、選びません。",
+      "say": "イの大黒柱は、住宅の中心部を支える太い柱を指します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。複数階を通して設ける柱で、木造住宅に用いられます。",
+      "say": "ロの通し柱は、例えば1階から2階まで、途中で切れずに通る柱です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。床の間に設ける柱で、木造住宅に用いられます。",
+      "say": "ハの床柱は、床の間の脇に立てる柱です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大黒柱や通し柱は軸組に、床柱は床の間に関わります。",
+      "say": "大工の用語では、柱がどこに立ち、何を支えるかを名前と結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "通柱",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "床柱",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "御柱",
       "error_span": "御柱",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -207,6 +207,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "term_list",
+      "title": "住宅で使う柱の名称",
+      "rows": [
+        [
+          "大黒柱",
+          "建物の中心部を支える太い柱"
+        ],
+        [
+          "通し柱",
+          "複数階を通る柱"
+        ],
+        [
+          "床柱",
+          "床の間の脇の柱"
+        ]
+      ]
     }
   ]
 }

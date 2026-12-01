@@ -100,7 +100,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。中央の長い棟を持つ屋根を方形屋根とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -110,7 +110,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "図は中央の棟線を挟んで二つの屋根面が並ぶ形です。",
+      "say": "設問の伏図は、屋根を真上から見た形です。中央の長い棟を挟んで二つの面が並ぶので、切妻屋根です。方形屋根なら、四方の面が一つの頂点へ集まります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -118,7 +118,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方形屋根のように四方の屋根面が一つの頂点へ集まる形ではありません。",
+      "say": "長い棟の両側に面があるか、四方の面が一点に集まるかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -127,17 +127,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図の屋根伏図は、方形屋根である。",
-      "error_span": "次図の屋根伏図は、方形屋根である。",
+      "judgement_span": "方形屋根である",
+      "error_span": "方形屋根である",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図の屋根伏図は、方形屋根である。",
-      "error_span": "次図の屋根伏図は、方形屋根である。",
-      "reason_mode": "brief",
+      "judgement_span": "方形屋根である",
+      "error_span": "方形屋根である",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
   ],
@@ -169,6 +169,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "屋根を真上から見たとき",
+      "rows": [
+        [
+          "切妻",
+          "長い棟の両側に2つの屋根面"
+        ],
+        [
+          "方形",
+          "4つの屋根面が1つの頂点に集まる"
+        ]
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は記号ニ。土台はヒノキ、柱はスギ、小屋ばりはマツです。",
+      "say": "正解は、記号ニ。土台にヒノキ、柱にスギ、小屋ばりにマツを使う組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "土台にヒノキ、柱にスギ、小屋ばりにマツを使う組合せが適切です。",
+      "say": "ニはヒノキ、スギ、マツの順です。地面に近い土台は湿気や虫に強い材を選びます。柱は真っすぐで加工しやすい材が向きます。屋根を受ける小屋ばりは曲げに耐える材を使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "記号イ。設問で適切とされる土台、柱、小屋ばりの組合せではありません。土台にはヒノキ、小屋ばりにはマツを対応させます。",
+      "say": "イは、柱のスギは合っていますが、マツを土台、ヒノキを小屋ばりとしています。設問の組合せではヒノキが土台、マツが小屋ばりです。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。小屋ばりのマツは正答と共通ですが、土台と柱の組合せが異なります。",
+      "say": "ハは小屋ばりのマツは合います。土台をスギ、柱をヒノキとしていて、設問の選び方と異なります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -158,7 +158,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "部位ごとに木材を対応させます。",
+      "say": "部位ごとに、湿気への強さ、加工のしやすさ、曲げへの強さを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "マツ　スギ　ヒノキ",
-      "error_span": "マツ　スギ　ヒノキ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -176,7 +176,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スギ　マツ　ヒノキ",
-      "error_span": "スギ　マツ　ヒノキ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "スギ　ヒノキ　マツ",
-      "error_span": "スギ　ヒノキ　マツ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "ヒノキ　スギ　マツ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -232,6 +232,27 @@
       "literal": "・",
       "meaning": "列挙または語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "木材を使う場所と材の例",
+      "rows": [
+        [
+          "土台",
+          "ヒノキ、湿気や虫の影響を考える"
+        ],
+        [
+          "柱",
+          "スギ、加工しやすい"
+        ],
+        [
+          "小屋ばり",
+          "マツ、曲げへの強さを考える"
+        ]
+      ]
     }
   ]
 }

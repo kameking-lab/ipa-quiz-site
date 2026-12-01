@@ -107,7 +107,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は記号イ。柱の間隔が広い場合、2階ばりを柱間の中央で、鎌継ぎにする。",
+      "say": "正解は、記号イ。柱間中央で2階ばりを鎌継ぎにする、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "柱間中央は、はりを支える条件と継手位置への配慮が必要な場所です。",
+      "say": "イは、柱と柱が離れているとき、梁の中央で材を鎌形にかみ合わせて継ぐ方法です。支えから離れた中央付近は、荷重を受けると大きく曲がりやすい場所です。そこで断面を欠き取る継手を選ぶと、梁が力を受けにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "記号ロ。母屋の転止めを合掌に打ち付ける記述は適切で、この設問の誤りには当たりません。",
+      "say": "ロは、屋根を受ける横材の母屋が転がらないよう、止め材を斜めの合掌に取り付けます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "記号ハ。火打土台を傾ぎ大入れにして大釘で止める記述は適切です。",
+      "say": "ハの火打土台は、角に入れる斜めの材です。傾ぎ大入れで納め、大釘で留めて角が変形しにくくします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "記号ニ。真束を陸ばりの下から箱金物で締める記述は適切です。",
+      "say": "ニは中央の縦材である真束を、陸ばりの下から金物で締める方法です。部材が離れにくい接合にします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "柱間隔が広い場合に、そこで鎌継ぎにする記述が誤りです。",
+      "say": "梁を継ぐ位置は、どこで大きな曲げを受けるかを考えて決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "correct",
       "judgement_span": "柱の間隔が広い場合、2階ばりを柱間の中央で、鎌継ぎにする。",
       "error_span": "柱の間隔が広い場合、2階ばりを柱間の中央で、鎌継ぎにする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
@@ -208,6 +208,27 @@
       "literal": "ニ",
       "meaning": "選択肢の公式ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "木構造で力を受ける部分",
+      "rows": [
+        [
+          "2階ばり",
+          "曲げが大きい場所の継手に注意"
+        ],
+        [
+          "母屋",
+          "転止めで横倒れを防ぐ"
+        ],
+        [
+          "火打土台",
+          "角に斜め材を入れて補強"
+        ]
+      ]
     }
   ]
 }

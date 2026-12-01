@@ -78,7 +78,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。この記述は正しいです。",
+      "say": "正解はまる。柱の見える面の割れを抑えるのが、背割りの目的の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "背割りは、乾燥に伴う割れをあらかじめ設けた切込み側に生じさせ、見付面の割れを抑えるために行います。",
+      "say": "記述は、見付面に割れを出さないようにする処理です。見付面とは、完成後に表から見える面です。木が乾くと縮み、割れが出る場合があります。あらかじめ目立たない面に切込みを入れ、割れをそこへ誘導します。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -96,7 +96,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "見える面を保つ目的との対応が正しい記述です。",
+      "say": "背割りは木の収縮をなくすのではなく、割れが出る場所を選ぶ処理です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,16 +105,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "柱に背割りをする目的の一つは、見付面の割れを防ぐためである。",
+      "judgement_span": "見付面の割れを防ぐ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "柱に背割りをする目的の一つは、見付面の割れを防ぐためである。",
-      "error_span": "柱に背割りをする目的の一つは、見付面の割れを防ぐためである。",
+      "judgement_span": "見付面の割れを防ぐ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -139,6 +139,28 @@
       "literal": "×",
       "meaning": "選択肢の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-07",
+      "kind": "steps",
+      "title": "柱の背割りが働くしくみ",
+      "rows": [
+        [
+          "施工前",
+          "目立たない側に切込みを作る"
+        ],
+        [
+          "乾燥で木が縮む",
+          "切込み側に割れを誘導"
+        ],
+        [
+          "結果",
+          "表から見える面の割れを抑える"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

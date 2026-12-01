@@ -98,7 +98,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。この記述は誤りです。",
+      "say": "正解はばつ。ディーからイーへの水平な線を小勾とした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ディーからイーまでは、斜辺上のディーから縦の辺に向かって引いた水平な線分です。これを小勾とする記述は誤りです。",
+      "say": "記述は、斜辺上のディーから縦の辺のイーへ伸びる水平線を小勾としています。規矩術の勾は縦方向の長さ、殳は横方向の長さです。この小さな三角形では、ディーからイーは横の短い辺です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -116,7 +116,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規矩術では、勾と殳を辺の向きに対応させます。",
+      "say": "小勾は縦側の長さで、水平に走るディーからイーの線とは区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -125,16 +125,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図におけるD－Eは、小勾である。",
-      "error_span": "次図におけるD－Eは、小勾である。",
+      "judgement_span": "D－Eは、小勾である",
+      "error_span": "D－Eは、小勾である",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図におけるD－Eは、小勾である。",
-      "error_span": "次図におけるD－Eは、小勾である。",
+      "judgement_span": "D－Eは、小勾である",
+      "error_span": "D－Eは、小勾である",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -167,6 +167,29 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "compare",
+      "title": "規矩術の小さい三角形",
+      "rows": [
+        [
+          "横の辺",
+          "水平なD–E、小殳"
+        ],
+        [
+          "縦の辺",
+          "鉛直なE–C、小勾"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "勾・殳・玄の基本図では、小三角形の横の辺は小殳。",
+      "source": "https://www.tetras.uitec.jeed.go.jp/files/database/futsuu/reidai_31-1.pdf#page=42"
     }
   ]
 }
