@@ -132,7 +132,7 @@
       "id": "q42.reason1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算で使う数を確認します。5ミリアンペア、20マイクロアンペアです。",
+      "say": "コレクタの電流が5ミリアンペアで、ベースの電流は20マイクロアンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -178,7 +178,7 @@
       "id": "q42.reason5",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エミッタ電流はコレクタ電流とベース電流の和です。5足す0.02イコール5.02ミリアンペアとなります。",
+      "say": "コレクタとベースに流れる電流は、もう1つの端子のエミッタで合流します。20マイクロアンペアを0.02ミリアンペアに直してから5に足すと、5.02ミリアンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -260,7 +260,7 @@
       "id": "q42.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ニ、単位換算と加減の両方が正しくありません。",
+      "say": "電流の単位をそろえ、コレクタとベースを足した値がエミッタ電流です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -351,19 +351,23 @@
         "q42.summary1"
       ],
       "kind": "calc",
-      "title": "トランジスタの電流増幅率の条件と式",
+      "title": "トランジスタのエミッタ電流",
       "rows": [
         [
-          "式 1",
-          "5+0.02=5.02mAとなります"
+          "単位をそろえる",
+          "20 μA = 0.02 mA"
+        ],
+        [
+          "エミッタ電流",
+          "5 mA + 0.02 mA = 5.02 mA"
         ]
       ],
       "progressive": true,
       "pinned_numbers": [
-        "5 mA",
-        "20 μA"
+        "コレクタ 5 mA",
+        "ベース 20 μA"
       ],
-      "caption": "与えられた値と求める量"
+      "caption": ""
     }
   ],
   "display_title": "問42。トランジスタの電流増幅率。"
