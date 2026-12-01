@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄イ、安全弁、空欄ロ、計測、空欄ハ、停電等、空欄ニ、支持物、空欄ホ、埋設されたです。",
+      "say": "正解は5番です。安全弁、計測、停電等、支持物、埋設された部分です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "安全弁、計測、停電等、支持物、埋設された部分のすべてが一致する。",
+      "say": "5番の「安全弁」は圧力が上がりすぎたときに逃がす装置です。使用状態は「計測」または確認できるようにします。「停電等」で重要な設備が働かなくならないよう対策します。貯槽を支える「支持物」にも熱への対策が要ります。「埋設された」部分では、地中で腐食するおそれに備えます。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、安全弁、停電等、支持物は合うが、ロは計測、ホは埋設された部分である。",
+      "say": "1番の「記録」は、この空欄の動作とは違います。使用状態を計測または確認できる装置が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは安全弁、ロは計測、ニは支持物、ホは埋設された部分である。",
+      "say": "2番の「インターロック」は、条件がそろわないと動かさない仕組みです。過圧を逃がすために設けるのは安全弁です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -203,7 +203,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、安全弁と計測は合うが、ハは停電等、ニは支持物である。",
+      "say": "3番の「漏電等と防護柵」は違います。重要設備では停電等に備え、貯槽とその支持物は熱に備えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -211,7 +211,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、計測、支持物は合うが、イは安全弁、ハは停電等、ホは埋設された部分である。",
+      "say": "4番の「露出部に腐食対策」は、この空欄には合いません。ここでの対象は埋設された部分です。",
       "transform_codes": [
         "format"
       ],
@@ -221,7 +221,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設備ごとに、過圧や液化ガスの漏えいを防ぐ仕組みを確認しましょう。",
+      "say": "過圧、停電、熱、地中の腐食という異なる危険に、それぞれ対策を合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -230,8 +230,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ：安全弁、ロ：記録、ハ：停電等、ニ：支持物、ホ：露出している",
-      "error_span": "イ：安全弁、ロ：記録、ハ：停電等、ニ：支持物、ホ：露出している",
+      "judgement_span": "ロ：記録",
+      "error_span": "ロ：記録",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -240,8 +240,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ：インターロック機構、ロ：記録、ハ：停電等、ニ：防護柵、ホ：露出している",
-      "error_span": "イ：インターロック機構、ロ：記録、ハ：停電等、ニ：防護柵、ホ：露出している",
+      "judgement_span": "イ：インターロック機構",
+      "error_span": "イ：インターロック機構",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -250,8 +250,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ：安全弁、ロ：計測、ハ：漏電等、ニ：防護柵、ホ：埋設された",
-      "error_span": "イ：安全弁、ロ：計測、ハ：漏電等、ニ：防護柵、ホ：埋設された",
+      "judgement_span": "ハ：漏電等、ニ：防護柵",
+      "error_span": "ハ：漏電等、ニ：防護柵",
       "reason_mode": "brief",
       "covered_by": [
         "s18"
@@ -260,8 +260,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ：インターロック機構、ロ：計測、ハ：漏電等、ニ：支持物、ホ：露出している",
-      "error_span": "イ：インターロック機構、ロ：計測、ハ：漏電等、ニ：支持物、ホ：露出している",
+      "judgement_span": "ホ：露出している",
+      "error_span": "ホ：露出している",
       "reason_mode": "brief",
       "covered_by": [
         "s19"
@@ -319,6 +319,32 @@
       "literal": "［ロ］",
       "meaning": "空欄のラベル",
       "reading": "空欄ロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "ガス設備の安全措置",
+      "rows": [
+        [
+          "過圧",
+          "安全弁で圧力を逃がす"
+        ],
+        [
+          "停電等",
+          "重要設備の機能を保つ"
+        ],
+        [
+          "熱",
+          "貯槽と支持物を守る"
+        ],
+        [
+          "埋設部",
+          "腐食のおそれに対策"
+        ]
+      ],
+      "caption": "使用状態は計測・確認できるようにする"
     }
   ]
 }

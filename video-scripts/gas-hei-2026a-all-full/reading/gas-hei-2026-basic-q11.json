@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。比重が1を超えるガスが空気中に漏えいした場合、上方に拡散しやすいです。",
+      "say": "正解は3番です。空気より重いガスは、低い所へ広がりやすくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空気より重いガスは下方、低所へ広がりやすい。",
+      "say": "3番の「比重が1を超えるガスは上へ広がりやすい」は逆です。比重が1を超えるとは、同じ体積の空気より重いことです。地面に沿って流れ、低い所にたまりやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、質量割る体積が密度である。",
+      "say": "1番の「体積あたりの質量が密度」は正しいです。同じ広さにどれだけの質量があるかを示します。",
       "transform_codes": [
         "formula"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、同条件の空気に対する質量比はガス比重である。",
+      "say": "2番の「同じ温度、圧力、容積の空気と比べた質量比」は気体の比重です。温度と圧力をそろえて比べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、液体の比重は通常4度の水を基準にする。",
+      "say": "4番の「液体では4度の水を基準にする」は正しいです。基準の水に対し、その液体がどれだけ重いかを比べます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、液体プロパンは温度上昇で膨張するため液密度は下がる。",
+      "say": "5番の「液体のプロパンは温度が上がると密度が下がる」も妥当です。液体が膨らみ、同じ体積あたりの質量が小さくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密度は単位体積当たりの質量で、比重は基準との比です。",
+      "say": "気体の比重は空気との比較です。1より大きい場合は低い所に注意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "物質の単位容積あたりの質量を、密度という。",
+      "judgement_span": "単位容積あたりの質量",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "同温度、同圧力、同容積の空気の質量に対するガスの質量の比を、ガスの比重という。",
+      "judgement_span": "空気の質量に対するガスの質量の比",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,8 +203,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "比重が1を超えるガスが空気中に漏えいした場合、上方に拡散しやすい。",
-      "error_span": "比重が1を超えるガスが空気中に漏えいした場合、上方に拡散しやすい。",
+      "judgement_span": "上方に拡散しやすい",
+      "error_span": "上方に拡散しやすい",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "4 ℃の水の密度に対する液の密度の比を、液比重という。",
+      "judgement_span": "4 ℃の水の密度に対する液の密度の比",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,7 +223,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "飽和蒸気圧の下でのプロパンの液密度は、温度の上昇とともに低下する。",
+      "judgement_span": "温度の上昇とともに低下",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -246,6 +246,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "密度と比重",
+      "rows": [
+        [
+          "密度",
+          "体積あたりの質量"
+        ],
+        [
+          "ガス比重",
+          "同条件の空気との比"
+        ],
+        [
+          "液比重",
+          "4 ℃の水との比"
+        ]
+      ],
+      "caption": "空気より重いガスは低所へ広がりやすい"
     }
   ]
 }

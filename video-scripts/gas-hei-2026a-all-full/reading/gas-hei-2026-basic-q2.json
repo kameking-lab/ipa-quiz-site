@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。5.6立方メートルです。",
+      "say": "正解は2番、5.6立方メートルが最も近いです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "0.25 ケーエムオーエルかける22.4立方メートル割るケーエムオーエルイコール5.6立方メートル。",
+      "say": "2番の「5.6立方メートル」を確かめます。プロパンは11キロです。1キロモルの44キロで割ると、0.25キロモルです。0度、0.1メガパスカルの理想気体は、1キロモルで約22.7立方メートルです。これに0.25をかけて、約5.7立方メートルです。選択肢では5.6が最も近いです。",
       "transform_codes": [
         "formula",
         "label",
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、2.8立方メートルは計算値5.6立方メートルの半分である。",
+      "say": "1番の「2.8立方メートル」は、計算値のおよそ半分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、11.2立方メートルは計算値の2倍である。",
+      "say": "3番の「11.2立方メートル」は、計算した体積のおよそ2倍です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、22.4立方メートルは1 ケーエムオーエルの体積であり、11キログラムは0.25 ケーエムオーエルである。",
+      "say": "4番の「22.4立方メートル」は、標準大気圧で1キロモルに近い量です。今回は0.25キロモルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、44.8立方メートルは計算値の8倍である。",
+      "say": "5番の「44.8立方メートル」は、この温度と圧力で2キロモルに近く、量が多すぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "標準状態では、物質量に1モル当たりの体積をかけます。",
+      "say": "質量をキロモルに直し、その温度と圧力での体積をかけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "22.4",
       "error_span": "22.4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -279,6 +279,35 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "プロパン11 kgの気体の体積",
+      "rows": [
+        [
+          "物質量",
+          "11 ÷ 44 = 0.25 kmol"
+        ],
+        [
+          "理想気体の体積",
+          "(0.25 × 8.314 × 273.15) ÷ 100 ≈ 5.68 m³"
+        ],
+        [
+          "最も近い肢",
+          "5.6 m³"
+        ]
+      ],
+      "caption": "0.1 MPaは100 kPa",
+      "progressive": true,
+      "pinned_numbers": [
+        "プロパン11 kg",
+        "44 kg/kmol",
+        "0 ℃・0.1 MPa",
+        "8.314 kPa·m³/(kmol·K)"
+      ]
     }
   ]
 }

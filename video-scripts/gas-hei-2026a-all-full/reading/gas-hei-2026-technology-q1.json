@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。容器内のエルピーガスを自然気化させたときに出てくるガスの組成は、液の組成と同じであるという選択肢です。",
+      "say": "正解は2番です。自然に気化したガスと、残った液の成分の割合は異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正答。自然気化では揮発しやすい成分が先に気化するため、気相と液相の組成は同一にならない。",
+      "say": "2番の「自然に気化したガスの組成は液と同じ」は誤りです。組成とは、各成分の割合です。プロパンとブタンの混合液では、気体になりやすいプロパンが気体の側に多く出ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。比体積は密度の逆数で、気体プロパンの密度約2キログラム毎立方メートルの逆数は約0.5立方メートル割るキログラム。",
+      "say": "1番の「気体のプロパンの比体積は約0.5立方メートル毎キロ」は妥当です。比体積は、体積あたりの質量である密度を逆にした値です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。微量水分が氷や水和物となりノズルを詰まらせる内部凍結を指す。",
+      "say": "3番の「水分が氷などになってノズルが詰まる」は、内部凍結です。ガスに含まれるわずかな水分でも起きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。外気からの入熱と液の顕熱を利用するため、気化器用の動力を要しない。",
+      "say": "4番の「外気と液がもつ熱を使う」は正しいです。その熱を使って液が気体になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。バルク貯槽への補充方式は小容器をその都度交換する作業を減らせる。",
+      "say": "5番の「貯槽なら容器交換を省力化できる」は妥当です。多数の小容器を入れ替える方式と違い、貯槽にまとめて補充します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自然気化では揮発しやすい成分が先に気化するため、気相と液相の組成は同一にならない。",
+      "say": "自然気化に使う熱と、先に気体になりやすい成分を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,9 +184,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ガスの比体積とはガス密度の逆数のことであり、ガス状のプロパンの場合は約0.5m3/kgである。",
+      "judgement_span": "約0.5m3/kg",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -194,8 +194,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "容器内のLPガスを自然気化させたときに出てくるガスの組成は、液の組成と同じである。",
-      "error_span": "容器内のLPガスを自然気化させたときに出てくるガスの組成は、液の組成と同じである。",
+      "judgement_span": "ガスの組成は、液の組成と同じ",
+      "error_span": "ガスの組成は、液の組成と同じ",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -204,9 +204,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "LPガス中に含まれる微量の水分が氷又は固体水和物となって調整器のノズルを閉そくすることがあり、これを調整器の内部凍結現象という。",
+      "judgement_span": "調整器の内部凍結現象",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -214,9 +214,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "自然気化方式は、気化器や熱源、動力等が不要な比較的簡素なガス発生設備であって、外気温からの熱伝導とLPガスが有する顕熱によって、継続的にガスの発生が行われる。",
+      "judgement_span": "外気温からの熱伝導とLPガスが有する顕熱",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -224,9 +224,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "2.9tバルク貯槽(1基)を利用した強制気化方式では、50kg容器(29本x2系列)を利用した自然気化方式に比べ、容器交換作業が不要なため、省力化が可能である。",
+      "judgement_span": "容器交換作業が不要",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -272,6 +272,24 @@
       "literal": "x",
       "meaning": "英字・変数",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "混合LPガスが自然に気化",
+      "rows": [
+        [
+          "気体",
+          "気化しやすいプロパンが多く出る"
+        ],
+        [
+          "液体",
+          "ブタンの割合が上がりやすい"
+        ]
+      ],
+      "caption": "気体と液体の組成は異なる"
     }
   ]
 }

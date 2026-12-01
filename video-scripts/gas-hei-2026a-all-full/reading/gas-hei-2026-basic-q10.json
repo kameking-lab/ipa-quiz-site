@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。地球上で、質量1キログラムの物体には1ニュートンの重力が作用するという選択肢です。",
+      "say": "正解は5番です。質量1キログラムにはおよそ9.8ニュートンの重力が働きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "1キログラムかける9.8メートル毎秒毎秒およそイコール9.8ニュートンであり1ニュートンではない。",
+      "say": "5番の「質量1キログラムに1ニュートン」は誤りです。地表付近で物を落とすと、速さが1秒ごとに毎秒約9.8メートルずつ増えます。力は質量に加速度をかけます。1キログラムなら約9.8ニュートンです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ケルビンと摂氏の目盛り幅は同じなので1 ケーの差は1度の差。",
+      "say": "1番の「1ケルビンの上昇は摂氏1度の上昇と同じ」は正しいです。違うのはゼロの位置で、目盛りの間隔は同じです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0度基準で1度当たり約1割る273というシャルルの法則の近似に合う。",
+      "say": "2番の「圧力一定なら、1度ごとに0度の体積の273分の1増える」も正しいです。0度は約273ケルビンで、体積は絶対温度に比例します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、温度と熱運動のエネルギーの関係を述べている。",
+      "say": "3番の「物質の熱エネルギーと温度の関係」は、同じ種類と量、状態で考えます。量が違う物どうしを、熱エネルギーの総量だけで比べることはできません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、単位時間当たりの仕事、エネルギーは仕事率。",
+      "say": "4番の「仕事率は単位時間あたりのエネルギー」は正しいです。例えば1秒に1ジュールなら1ワットです。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度差と温度そのものでは、絶対温度への換算の扱いが違います。",
+      "say": "キログラムは質量、ニュートンは力です。重力の加速度をかけて直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "絶対温度が1 K上昇することは、摂氏温度が1 ℃上昇することに相当する。",
+      "judgement_span": "摂氏温度が1 ℃上昇",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -201,7 +201,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "シャルルの法則によれば、一定圧力のもとで気体の体積は、温度1 ℃の上昇につき、0 ℃における体積の1/273ずつ増加する。",
+      "judgement_span": "0 ℃における体積の1/273ずつ増加",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,7 +211,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ある物質の温度は、その物質の持つ熱エネルギーの量によって定まる。",
+      "judgement_span": "熱エネルギーの量によって定まる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -221,7 +221,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "仕事率とは、単位時間内にどれだけのエネルギーが使われているかを表す物理量である。",
+      "judgement_span": "単位時間内にどれだけのエネルギー",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -231,8 +231,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "地球上で、質量1 kgの物体には1 Nの重力が作用する。",
-      "error_span": "地球上で、質量1 kgの物体には1 Nの重力が作用する。",
+      "judgement_span": "1 Nの重力が作用",
+      "error_span": "1 Nの重力が作用",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -284,6 +284,29 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "地表付近で物にかかる重力",
+      "rows": [
+        [
+          "関係",
+          "重力の大きさ = 質量 × 重力加速度"
+        ],
+        [
+          "質量1 kgの重力",
+          "1 × 9.8 ≈ 9.8 N"
+        ]
+      ],
+      "caption": "kgは質量、Nは力",
+      "progressive": true,
+      "pinned_numbers": [
+        "質量1 kg",
+        "地表付近の重力加速度約9.8 m/s²"
+      ]
     }
   ]
 }

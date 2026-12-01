@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。ポリエチレン管は、最高使用圧力が1メガパスカル未満の導管材料として使用するという選択肢です。",
+      "say": "正解は1番です。ポリエチレン管の使用圧力を1メガパスカル未満まで広げた点が違います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "正答。ポリエチレン管の最高使用圧力は0.3メガパスカル未満の低、中圧用途を前提とし、1メガパスカル未満なら使用できるという範囲は広すぎる。",
+      "say": "1番の「ポリエチレン管は最高使用圧力が1メガパスカル未満なら使う」は範囲が広すぎます。この用途では、低圧と、0.3メガパスカル未満の中圧ビーまでを扱います。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。露出する鋼管には耐候性被覆が利用できる。",
+      "say": "2番の「露出する鋼管には耐候性のある塩化ビニル被覆」は妥当です。太陽や雨に触れる管を覆って守ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。スクイズオフでは管の変形復元性を使って流れを止める。",
+      "say": "3番の「スクイズオフで止められる」は妥当です。曲げても戻りやすい管の性質を使い、流れを止めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。融着と機械的接合はポリエチレン管の接合方法である。",
+      "say": "4番の「融着と機械的な接合がある」は正しいです。熱で一体化する方法と、継手で固定する方法があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。テーパねじとユニオンの平行ねじを用途に応じて使い分ける。",
+      "say": "5番の「一般は先細りのねじ、ユニオンは平行ねじ」も妥当です。ユニオンは管を外せる形でつなぐ継手です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポリエチレン管の最高使用圧力は0.3メガパスカル未満の低、中圧用途を前提とし、1メガパスカル未満なら使用できるという範囲は広すぎる。",
+      "say": "材料ごとに、圧力の範囲、外に露出できるか、接合方法を確認します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -183,8 +183,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ポリエチレン管は、最高使用圧力が1MPa未満の導管材料として使用する。",
-      "error_span": "ポリエチレン管は、最高使用圧力が1MPa未満の導管材料として使用する。",
+      "judgement_span": "最高使用圧力が1MPa未満",
+      "error_span": "最高使用圧力が1MPa未満",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -193,7 +193,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "露出配管用として耐候性に優れた塩化ビニル被覆鋼管がある。",
+      "judgement_span": "耐候性に優れた塩化ビニル被覆鋼管",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -203,7 +203,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ポリエチレン管は、高い復元性を有しておりスクイズオフで遮断できる等、作業性に優れている。",
+      "judgement_span": "スクイズオフで遮断",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -213,7 +213,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ポリエチレン管の接合方法は、融着接合と機械的接合がある。",
+      "judgement_span": "融着接合と機械的接合",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,7 +223,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "一般的なねじ接合には、管用テーパねじが使用されるが、ユニオンには、管用平行ねじが使用される。",
+      "judgement_span": "ユニオンには、管用平行ねじ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -241,6 +241,24 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "導管の最高使用圧力",
+      "rows": [
+        [
+          "設問の範囲",
+          "1 MPa未満では広すぎる"
+        ],
+        [
+          "対象のポリエチレン管",
+          "低圧・中圧Bの0.3 MPa未満まで"
+        ]
+      ],
+      "caption": "管の材料に合う条件を確認"
     }
   ]
 }

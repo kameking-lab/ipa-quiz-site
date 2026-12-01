@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空欄イ、高くなり、空欄ロ、低下するという選択肢です。",
+      "say": "正解は4番です。液のブタンの割合が上がり、蒸気圧は下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブタン濃度が高くなり、蒸気圧が低下する。",
+      "say": "4番の「ブタン濃度が高くなり、蒸気圧は低下」が正しいです。蒸気圧は、液と気体が釣り合ったときの圧力です。混合ガスを気体で使うと、気体になりやすいプロパンが多く出ます。液にはブタンの割合が高く残ります。ブタンはプロパンより蒸気圧が低いので、混合液の蒸気圧も下がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、蒸気圧の低下は合うが、液体中のブタン濃度は高くなる。",
+      "say": "1番の「ブタンの割合が低くなる」は逆です。気化しにくいブタンの割合は残った液で高くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブタン濃度は高くなり、蒸気圧は低下するので両方逆。",
+      "say": "2番の「ブタン濃度が下がり、蒸気圧が上がる」は両方逆です。ブタンが多い液が残ります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、優先的にプロパンが蒸発するため組成も蒸気圧も変化する。",
+      "say": "3番の「どちらも変わらない」は違います。プロパンとブタンは同じ割合で出ていかず、残りの組成も変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ブタン濃度は高くなるが、蒸気圧は上昇せず低下する。",
+      "say": "5番の「蒸気圧が上昇」は逆です。ブタンの割合が高い液は、同じ温度で蒸気圧が低くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消費が進むと液体に残る成分の割合が変わり、容器内の蒸気圧にも影響します。",
+      "say": "出ていく気体と残った液では、プロパンとブタンの割合が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,8 +188,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "イ：低くなり、ロ：低下する",
-      "error_span": "イ：低くなり、ロ：低下する",
+      "judgement_span": "イ：低くなり",
+      "error_span": "イ：低くなり",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -228,8 +228,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ：高くなり、ロ：上昇する",
-      "error_span": "イ：高くなり、ロ：上昇する",
+      "judgement_span": "ロ：上昇する",
+      "error_span": "ロ：上昇する",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -251,6 +251,28 @@
       "literal": "［ロ］",
       "meaning": "空欄のラベル",
       "reading": "空欄ロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "混合LPガスを気体で消費",
+      "rows": [
+        [
+          "先に減りやすい成分",
+          "プロパン"
+        ],
+        [
+          "残った液",
+          "ブタンの割合が上がる"
+        ],
+        [
+          "蒸気圧",
+          "同じ温度なら低下"
+        ]
+      ],
+      "caption": "残量だけでなく組成が変わる"
     }
   ]
 }

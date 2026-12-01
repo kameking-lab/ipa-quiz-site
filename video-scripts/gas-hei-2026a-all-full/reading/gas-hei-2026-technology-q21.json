@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。ガス衣類乾燥機は、用途による分類上、暖房機器に該当するという選択肢です。",
+      "say": "正解は5番です。ガス衣類乾燥機は、用途で見ると乾燥機器です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答。衣類乾燥機は用途別では乾燥機器であり、暖房機器ではない。",
+      "say": "5番の「ガス衣類乾燥機は暖房機器」は誤りです。火で熱を作っても、室内を暖めるための機器ではありません。衣類の水分を除く乾燥機器に分けます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。元止め式の点火消火には水流で動くダイヤフラム機構がある。",
+      "say": "1番の「元止め式にダイヤフラム式がある」は妥当です。ダイヤフラムという膜が水の流れに応じて動き、点火と消火に関わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。先止め式は器体の下流側に湯栓を置ける。",
+      "say": "2番の「先止め式は機器より先に配管や湯栓を付けられる」は妥当です。湯を使う側で開け閉めする方式です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。不完全燃焼防止と立ち消え検知は火炎検出部を兼用し得る。",
+      "say": "3番の「不完全燃焼防止のほとんどは立ち消え安全を兼ねる」は妥当です。炎の状態を検出する部分を共用できます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。エフエフ式はファンによって給排気し、許容範囲で配管を延長できる。",
+      "say": "4番の「曲がり2か所で給排気管を3から4メートル程度延長」は、ファンを使う機器の一般的な例です。実際の限度は機器の仕様で確認します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "衣類乾燥機は用途別では乾燥機器であり、暖房機器ではない。",
+      "say": "機器の分類は、使う燃料や熱の有無ではなく、何のために使うかで決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "元止め式瞬間湯沸器の点火・消火機構として、ダイヤフラム式がある。",
+      "judgement_span": "ダイヤフラム式",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -190,7 +190,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "先止め式瞬間湯沸器は、器体より下流に給湯配管を行い、湯栓を取り付けて使用することができる。",
+      "judgement_span": "器体より下流に給湯配管",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -200,7 +200,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ファンヒーターに搭載される不完全燃焼防止装置には、フレームロッド式と熱電対式があり、そのほとんどが立ち消え安全装置を兼用している。",
+      "judgement_span": "立ち消え安全装置を兼用",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -210,9 +210,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "強制給排気(FF)暖房機は、燃焼用ファンを内蔵しており、一般に、給排気管は曲がり2ヶ所の場合、最大3~4m程度延長できる。",
+      "judgement_span": "最大3~4m程度延長できる",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s14"
       ]
@@ -220,8 +220,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ガス衣類乾燥機は、用途による分類上、暖房機器に該当する。",
-      "error_span": "ガス衣類乾燥機は、用途による分類上、暖房機器に該当する。",
+      "judgement_span": "暖房機器に該当する",
+      "error_span": "暖房機器に該当する",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -249,5 +249,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

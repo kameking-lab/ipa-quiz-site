@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。電食を防止するための措置の一つとして、伝導率の高い導管材料の使用があるという選択肢です。",
+      "say": "正解は4番です。電気を通しやすい材料を選ぶだけでは、電食を防げません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正答。高い導電率の材料では迷走電流による電食を防げない。絶縁や電気防食などの措置が必要。",
+      "say": "4番の「伝導率が高い管で電食を防ぐ」は誤りです。電食は、外から流れ込んだ電流などが管から土へ出て金属を傷める現象です。別の経路から電流が入るのを防ぐ絶縁や、電気防食の措置を使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。金属表面の微小な電位差がミクロセル腐食を起こす。",
+      "say": "1番の「表面のわずかな違いでミクロセル腐食」は正しいです。金属の小さな範囲で電池のように電圧差ができ、腐食が進みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。比抵抗が低い土壌ほど腐食電流が流れやすい。",
+      "say": "2番の「土が電流を通しやすいと腐食が大きくなる」は妥当です。土壌比抵抗は土の電気の通りにくさです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。鉄筋との電気的接触がマクロセルを作り土中導管が腐食し得る。",
+      "say": "3番の「導管が鉄筋とつながると土の中の部分が腐食することがある」は正しいです。異なる環境にある金属が電気でつながるためです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。マグネシウムは鋼より卑で犠牲陽極として使える。",
+      "say": "5番の「流電陽極法にマグネシウムを使う」も妥当です。管より先に傷みやすい金属を使って、管を守ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "絶縁や電気防食などの措置が必要。",
+      "say": "土やほかの金属を通る電流の道を考え、管に腐食が集中しないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "土壌中に埋設された金属材料の表面状態、組成、環境等のわずかな違いにより形成された微視的電池による腐食をミクロセル腐食という。",
+      "judgement_span": "微視的電池による腐食",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -188,7 +188,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "一般に、土壌比抵抗が1000Ω・cm以下の土壌中に埋設された導管は、腐食が大きいといわれている。",
+      "judgement_span": "土壌比抵抗が1000Ω・cm以下",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -198,9 +198,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "鉄筋コンクリート構造物に引き込まれている導管が、貫通部等でコンクリート中の鉄筋と電気的に接触すると、導管埋設部で腐食することがある。",
+      "judgement_span": "鉄筋と電気的に接触",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -208,8 +208,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "電食を防止するための措置の一つとして、伝導率の高い導管材料の使用がある。",
-      "error_span": "電食を防止するための措置の一つとして、伝導率の高い導管材料の使用がある。",
+      "judgement_span": "伝導率の高い導管材料の使用",
+      "error_span": "伝導率の高い導管材料の使用",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -218,7 +218,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "流電陽極法による電気防食の陽極としてはマグネシウムが一般的である。",
+      "judgement_span": "陽極としてはマグネシウム",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -241,6 +241,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "土中の金属管の腐食",
+      "rows": [
+        [
+          "ミクロセル腐食",
+          "金属表面の小さな差で電流が流れる"
+        ],
+        [
+          "電食",
+          "迷い込んだ電流が管から出る所などで傷む"
+        ],
+        [
+          "流電陽極法",
+          "管の代わりに傷みやすい金属を使う"
+        ]
+      ],
+      "caption": "導電率の高い管だけでは防げない"
     }
   ]
 }

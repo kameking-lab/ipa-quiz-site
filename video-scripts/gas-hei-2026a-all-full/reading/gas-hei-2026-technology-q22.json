@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。開放燃焼式の液化石油ガス用ストーブ、ガス消費量が19キロワット以下のもの。は、液石法における特定液化石油ガス器具等に該当するという選択肢です。",
+      "say": "正解は5番です。書かれた開放燃焼式のストーブを、特定器具等の区分とした点が違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答。開放燃焼式ストーブは特定液化石油ガス器具等の区分ではない。密閉式等の対象区分と取り違えている。",
+      "say": "5番の「開放燃焼式のLPガスストーブは特定液化石油ガス器具等」は誤りです。液石法ではLPガス用の器具を細かく分けます。ガスを使う器具が、すべて特定の区分になるわけではありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。グリルには全一次空気式やブンゼン式のバーナーが用いられる。",
+      "say": "1番の「こんろのグリルには全一次空気式やブンゼン式」は妥当です。燃える前に混ぜる空気の取り入れ方が異なります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。入水温と水量から必要加熱量を先に計算するフィードフォワード制御である。",
+      "say": "2番の「入る水の量と温度を先に測ってガス量を決める」は正しいです。結果の湯温が変わる前に加熱を調整します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。ファンヒーターは開放式、エフエフ暖房機は密閉式で、どちらも温風暖房。",
+      "say": "3番の「ファンヒーターは開放、エフエフ暖房機は密閉」は正しいです。強制的に温風を送る点は共通でも、燃焼に使う空気と排気の経路が違います。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。家庭用シージーエスにはエンジン式と燃料電池式がある。",
+      "say": "4番の「家庭用の発電と排熱利用にはエンジン型と燃料電池型がある」も正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "密閉式等の対象区分と取り違えている。",
+      "say": "温風を出す仕組みと、燃焼の空気をどこから取るかは別に考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,9 +182,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ガステーブル(テーブルこんろ)のグリル部には、全一次空気式バーナーやブンゼンバーナーが用いられている。",
+      "judgement_span": "全一次空気式バーナーやブンゼンバーナー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -192,9 +192,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "給湯器のフィードフォワード制御方式は、事前に水量と水温を給水側のセンサーで検知して、設定温度に必要なガス量をマイコンで計算するものである。",
+      "judgement_span": "事前に水量と水温を給水側のセンサーで検知",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -202,9 +202,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ファンヒーター、強制給排気(FF)暖房機は、いずれも温風を強制対流させる暖房機器であるが、ファンヒーターは開放燃焼式、FF暖房機は密閉燃焼式の機器である。",
+      "judgement_span": "ファンヒーターは開放燃焼式、FF暖房機は密閉燃焼式",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -212,7 +212,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "家庭用コージェネレーションシステムには、ガスエンジンタイプと燃料電池タイプがある。",
+      "judgement_span": "ガスエンジンタイプと燃料電池タイプ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -222,8 +222,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "開放燃焼式の液化石油ガス用ストーブ（ガス消費量が19kW以下のもの。）は、液石法における特定液化石油ガス器具等に該当する。",
-      "error_span": "開放燃焼式の液化石油ガス用ストーブ（ガス消費量が19kW以下のもの。）は、液石法における特定液化石油ガス器具等に該当する。",
+      "judgement_span": "特定液化石油ガス器具等に該当する",
+      "error_span": "特定液化石油ガス器具等に該当する",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -245,6 +245,24 @@
       "literal": "kW",
       "meaning": "単位",
       "reading": "キロワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "compare",
+      "title": "温風を出す2種類の暖房機",
+      "rows": [
+        [
+          "ガスファンヒーター",
+          "開放燃焼式"
+        ],
+        [
+          "FF暖房機",
+          "密閉燃焼式"
+        ]
+      ],
+      "caption": "温風を送る点は共通"
     }
   ]
 }

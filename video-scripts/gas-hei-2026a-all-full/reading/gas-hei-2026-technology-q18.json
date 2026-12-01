@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。4個です。",
+      "say": "正解は4番です。イ、ロ、ハ、ニの4つが正しいです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "イはブロック化、ロは可とう継手、ハは事前の本部体制、ニは必要時の緊急停止で正しい。ホはテスト昇圧とパージの手順の記述が不適切で、正しいものは4つ。",
+      "say": "イの「導管網をブロックに分ける」は、復旧を区域ごとに進めるのに有効です。ロの「免震部には動きに追従する継手」も正しいです。ハの「災害対策本部の基準と分担をあらかじめ決める」も正しいです。ニの「重大な被害なら必要に応じて緊急停止」も正しいです。ホの「修理後にテスト昇圧を行い、そのまま十分にガスパージ」は、復旧作業の順序を正しく表していません。ガスの入れ替えと、昇圧して確かめる工程は別です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ホはテスト昇圧とパージの手順の記述が不適切で、正しいものは4つ。",
+      "say": "区域を分けて対策し、供給再開前は確認とガスの入れ替えを定めた手順で進めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -232,10 +232,36 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "地震に備える4つの記述",
+      "rows": [
+        [
+          "イ",
+          "導管網のブロック化"
+        ],
+        [
+          "ロ",
+          "免震部は動きに追従する継手"
+        ],
+        [
+          "ハ",
+          "対策本部の体制を事前に決定"
+        ],
+        [
+          "ニ",
+          "重大な被害で必要に応じ緊急停止"
+        ]
+      ],
+      "caption": "ホの復旧手順が不適切"
     }
   ]
 }

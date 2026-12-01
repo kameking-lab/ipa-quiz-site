@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。配管内に密封された液の熱膨張により異常な圧力を生じるおそれのある部分には、逆止弁を取付けるです。",
+      "say": "正解は5番です。閉じ込められた液の過圧には、圧を逃がす装置が必要です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "正答。液封部の熱膨張圧を逃がすには安全弁等の逃し装置が必要で、逆止弁では圧力を逃がせない。",
+      "say": "5番の「液の熱膨張で圧力が上がる場所に逆止弁」は誤りです。逆止弁は流れが逆になるのを防ぎます。閉じ込めた液が温まって膨らむ場合は、安全弁などで圧力を逃がします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。高圧配管には圧力配管用炭素鋼鋼管を用いる。",
+      "say": "1番の「LPガスの高圧配管には圧力配管用の炭素鋼管」は妥当です。高い圧力に耐えるものを使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。永久継手は漏えい箇所を減らすが、修理、清掃の余地は必要。",
+      "say": "2番の「修理や清掃できる範囲で永久継手」は妥当です。取り外さない継手を使うと、漏れ得る接続部を減らせます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。可とう継手は地震や温度変化の変位を吸収し貯槽ノズルの曲げを抑える。",
+      "say": "3番の「可とう継手で貯槽のノズルに曲げが伝わるのを防ぐ」も妥当です。可とうとは、曲がるなどの変形に対応できることです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。ガスケットはエルピーガスに侵されない耐油性材料を選ぶ。",
+      "say": "4番の「ニトリルゴム製はLPガスに侵されにくい」は妥当です。継ぎ目を密閉する材料には、ガスに対する耐性が要ります。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "液封部の熱膨張圧を逃がすには安全弁等の逃し装置が必要で、逆止弁では圧力を逃がせない。",
+      "say": "逆に流れるのを止める弁と、上がりすぎた圧力を逃がす弁は別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "LPガスの高圧配管には、一般に圧力配管用炭素鋼鋼管(STPG)が使われる。",
+      "judgement_span": "圧力配管用炭素鋼鋼管",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,7 +191,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高圧設備としてのLPガス配管には、バルブの取付け位置等と関連して、配管の修理清掃に不便を感じない範囲で永久継手を用いるほうが好ましい。",
+      "judgement_span": "配管の修理清掃に不便を感じない範囲で永久継手",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -201,9 +201,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "貯槽と配管との接続に可とう継手を利用すると、地震又は火災時の熱応力による曲げモーメントが貯槽ノズルに生じるのを防止することができる。",
+      "judgement_span": "可とう継手",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s13"
       ]
@@ -211,7 +211,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "LPガス用のガスケット・パッキンにはLPガスに侵されないことが必要であり、ニトリルゴム製のものはこの点で優れている。",
+      "judgement_span": "ニトリルゴム製",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -221,8 +221,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "配管内に密封された液の熱膨張により異常な圧力を生じるおそれのある部分には、逆止弁を取付ける。",
-      "error_span": "配管内に密封された液の熱膨張により異常な圧力を生じるおそれのある部分には、逆止弁を取付ける。",
+      "judgement_span": "逆止弁を取付ける",
+      "error_span": "逆止弁を取付ける",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -244,6 +244,24 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "役割の違う弁",
+      "rows": [
+        [
+          "逆止弁",
+          "逆流を防ぐ"
+        ],
+        [
+          "安全弁など",
+          "異常な圧力を逃がす"
+        ]
+      ],
+      "caption": "閉じ込めた液が温まると過圧になる"
     }
   ]
 }

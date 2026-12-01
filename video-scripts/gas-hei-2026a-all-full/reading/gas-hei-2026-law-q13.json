@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。空欄イ、両端、空欄ロ、ガス遮断装置、空欄ハ、圧力が異常に上昇、空欄ニ、防止、空欄ホ、地震です。",
+      "say": "正解は1番です。両端、ガス遮断装置、圧力上昇の防止、地震です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "五つの語句がすべて技術基準と一致する。",
+      "say": "1番の「両端」は、掘って露出した導管を支える部分です。地崩れしない地中で支えます。整圧器は圧力を調整する装置で、入口に「ガス遮断装置」を設けます。1人の利用者に供給するものは「圧力の異常な上昇」を「防止」します。制御用の配管などの支えは「地震」に耐えるようにします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは両端、ロはガス遮断装置、ハは圧力の異常上昇、ニは防止である。",
+      "say": "2番の「片端と逆流防止装置」は違います。露出した管を両端で支え、整圧器の入口に遮断装置を設けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、両端とガス遮断装置は合うが、ハ、ニ、ホが違う。",
+      "say": "3番の「流量の増加を検知」は違います。求めるのは圧力の異常な上昇を防ぐ装置です。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、両端と圧力上昇の防止は合うが、ロはガス遮断装置、ホは地震である。",
+      "say": "4番の「沈み方が場所で異なることに耐える」は、ここでの空欄と違います。地震に耐える支えを設けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ガス遮断装置、圧力上昇、地震は合うが、イは両端、ニは防止である。",
+      "say": "5番の「異常な圧力上昇を検知」だけでは足りません。異常な上昇を防ぐことが条件です。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掘削で地中の支えが失われた導管には、露出部分の保護が必要です。",
+      "say": "露出した管は両端で支え、整圧器では入口の遮断と出口側の過圧対策を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -220,8 +220,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "イ：片端、ロ：逆流防止装置、ハ：流量が異常に増加、ニ：検知、ホ：地震",
-      "error_span": "イ：片端、ロ：逆流防止装置、ハ：流量が異常に増加、ニ：検知、ホ：地震",
+      "judgement_span": "イ：片端、ロ：逆流防止装置",
+      "error_span": "イ：片端、ロ：逆流防止装置",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "イ：両端、ロ：ガス遮断装置、ハ：流量が異常に増加、ニ：検知、ホ：不等沈下",
-      "error_span": "イ：両端、ロ：ガス遮断装置、ハ：流量が異常に増加、ニ：検知、ホ：不等沈下",
+      "judgement_span": "ハ：流量が異常に増加、ニ：検知",
+      "error_span": "ハ：流量が異常に増加、ニ：検知",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -240,8 +240,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "イ：両端、ロ：逆流防止装置、ハ：圧力が異常に上昇、ニ：防止、ホ：不等沈下",
-      "error_span": "イ：両端、ロ：逆流防止装置、ハ：圧力が異常に上昇、ニ：防止、ホ：不等沈下",
+      "judgement_span": "ホ：不等沈下",
+      "error_span": "ホ：不等沈下",
       "reason_mode": "brief",
       "covered_by": [
         "s16"
@@ -250,8 +250,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "イ：片端、ロ：ガス遮断装置、ハ：圧力が異常に上昇、ニ：検知、ホ：地震",
-      "error_span": "イ：片端、ロ：ガス遮断装置、ハ：圧力が異常に上昇、ニ：検知、ホ：地震",
+      "judgement_span": "ニ：検知",
+      "error_span": "ニ：検知",
       "reason_mode": "brief",
       "covered_by": [
         "s17"
@@ -299,6 +299,32 @@
       "literal": "［ロ］",
       "meaning": "空欄のラベル",
       "reading": "空欄ロ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "導管と整圧器の保護",
+      "rows": [
+        [
+          "露出した導管",
+          "両端を安定した地中で支持"
+        ],
+        [
+          "整圧器入口",
+          "ガス遮断装置"
+        ],
+        [
+          "利用者への供給",
+          "圧力の異常上昇を防止"
+        ],
+        [
+          "附属設備",
+          "地震に耐える支持"
+        ]
+      ],
+      "caption": "遮断と圧力上昇防止を分ける"
     }
   ]
 }

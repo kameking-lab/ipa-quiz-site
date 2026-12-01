@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。半密閉式ガス機器には、自然排気式、シーエフ式、と自然給排気式、ビーエフ式、があるという選択肢です。",
+      "say": "正解は3番です。自然給排気式のビーエフは、密閉式に入ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正答。ビーエフ式は自然給排気の密閉式であり、半密閉式はシーエフ式とエフイー式である。",
+      "say": "3番の「半密閉式はシーエフとビーエフ」は違います。半密閉式は、室内の空気を燃焼に使い、排気は外へ出します。自然排気のシーエフと強制排気のエフイーです。ビーエフは給気も排気も外とつながる密閉式です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。小容量の開放式機器にも所定の換気口は必要。",
+      "say": "1番の「所定の小さな開放式機器にも天井近くに換気口」は妥当です。示された条件では機械換気を求めなくても、空気の通り道は必要です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。浴室内シーエフ式の取替えは密閉式を優先し、例外時も安全機能を要する。",
+      "say": "2番の「浴室内の自然排気式を替えるならできる限り密閉式」は妥当です。やむを得ず自然排気式なら、不完全燃焼を防ぐ機能付きにします。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、この肢は正答ではない。エフエフ式はファンで給排気するため屋根上立上げは必須でない。",
+      "say": "4番の「エフエフ式は給排気の先端を必ず屋根上へ出す必要はない」は妥当です。ファンで給排気します。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。アールエフ式は開口から排ガスが室内へ戻らない離隔が必要。",
+      "say": "5番の「屋外式は窓などと距離を取る」も妥当です。出た排気が屋内に戻らないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーエフ式は自然給排気の密閉式であり、半密閉式はシーエフ式とエフイー式である。",
+      "say": "燃やす空気を部屋から取るか屋外から取るかで、半密閉と密閉を見分けます。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "合計ガス消費量が6kW以下の開放式ガス機器を調理室以外の室に設置する場合、機械換気は必要ないが、天井に近い位置に容易に開閉できる換気口を設ける必要がある。",
+      "judgement_span": "天井に近い位置に容易に開閉できる換気口",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -197,9 +197,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "浴室内の自然排気式(CF式)ふろがまを取り替える場合は、できる限り密閉式のものとし、やむを得ない場合は不完全燃焼防止機能付きのものでなければならない。",
+      "judgement_span": "できる限り密閉式のもの",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -207,8 +207,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "半密閉式ガス機器には、自然排気式(CF式)と自然給排気式(BF式)がある。",
-      "error_span": "半密閉式ガス機器には、自然排気式(CF式)と自然給排気式(BF式)がある。",
+      "judgement_span": "自然排気式(CF式)と自然給排気式(BF式)",
+      "error_span": "自然排気式(CF式)と自然給排気式(BF式)",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -217,7 +217,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "強制給排気式(FF式)ガス機器は、給排気筒の延長が可能であるが、屋根上まで給排気筒トップを出す必要はない。",
+      "judgement_span": "屋根上まで給排気筒トップを出す必要はない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -227,7 +227,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "屋外式(RF式)ガス機器の設置の際は、燃焼排ガスが室内に流入しないよう建物開口部(窓等)との離隔距離に注意が必要である。",
+      "judgement_span": "建物開口部(窓等)との離隔距離",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -265,6 +265,24 @@
       "literal": "kW",
       "meaning": "単位",
       "reading": "キロワット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "屋内機器の給排気方式",
+      "rows": [
+        [
+          "半密閉式",
+          "室内から給気、屋外へ排気。CF・FE"
+        ],
+        [
+          "密閉式",
+          "屋外で給気・排気。BF・FF"
+        ]
+      ],
+      "caption": "CFとBFを区別"
     }
   ]
 }

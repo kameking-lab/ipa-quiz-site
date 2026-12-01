@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。5個です。",
+      "say": "正解は5番です。5つの記述がすべて正しいです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "公式解答は、5。イは貯槽間隔、ロは防消火設備、ハは漏えいガスの滞留防止、ニは周辺電気設備の防爆性能、ホは静電気除去と引火のおそれがない場合の例外をそれぞれ正しく述べる。五つとも正しいので5個。",
+      "say": "イの「貯槽同士を必要な距離だけ離す」は正しいです。漏れても他の貯槽に災害が広がりにくくします。ロの「規模に応じた防消火設備」も正しいです。ハの「漏れても部屋にガスがたまらない構造」も必要です。ニの「付近の電気設備には場所やガスに応じた防爆性能」も正しいです。ホの「液化ガスを通す設備は静電気を除く」も正しいです。静電気で引火するおそれがない場合は例外です。正しい数は5なので、1番の1個から4番の4個までは数が足りません。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガスの漏えい、着火、火災のそれぞれに備える設備が定められています。",
+      "say": "漏れた後にたまらないこと、火がつかないこと、災害を広げないことをそれぞれ考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "1",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "s15"
       ]
@@ -251,6 +251,32 @@
       "literal": "t",
       "meaning": "単位",
       "reading": "トン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "ガス設備の災害を防ぐ",
+      "rows": [
+        [
+          "貯槽",
+          "必要な間隔を取る"
+        ],
+        [
+          "製造所の設備",
+          "規模に応じた防消火設備"
+        ],
+        [
+          "設備のある部屋",
+          "漏れたガスをためない"
+        ],
+        [
+          "着火の防止",
+          "電気設備の防爆性能と静電気対策"
+        ]
+      ],
+      "caption": "規則ごとに対象と例外を確認"
     }
   ]
 }

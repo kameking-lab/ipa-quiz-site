@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。一般に、可燃性ガスは温度が一定であれば、圧力が上昇しても燃焼範囲は変わらないという選択肢です。",
+      "say": "正解は4番です。温度が同じでも、圧力が変わると燃焼範囲は変わり得ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正答。圧力が変わると燃焼範囲も変化するため、一定温度なら不変とはいえない。",
+      "say": "4番の「圧力が上がっても燃焼範囲は変わらない」は誤りです。燃焼範囲とは、燃料と空気の混ざり方のうち、火が伝わる範囲です。温度だけでなく圧力も、その範囲に影響します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。発熱量当たりの理論空気量はエルピーガスの炭化水素間でおおむね近い。",
+      "say": "1番の「同じ約4.19メガジュールなら、質の違うLPガスでも空気は約1立方メートル」は妥当です。必要な空気量を、体積ではなく同じ発熱量で比べています。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。過剰空気が増えるとシーオー2が希釈されるため無過剰空気時が最大。",
+      "say": "2番の「二酸化炭素の濃さは余分な空気がないとき最大」は正しいです。余計な空気が混ざると、二酸化炭素が薄まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。火炎温度は混合状態や周囲への放熱で変わる。",
+      "say": "3番の「炎の温度は混ざり方や周囲によって違う」は正しいです。周りからの冷やされ方なども関わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。噴流が一次空気を吸い込むのがブンゼン燃焼。",
+      "say": "5番の「ガスの勢いで、最初に混ぜる空気を吸い込む」は正しいです。ブンゼン燃焼式で空気を混ぜる仕組みです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力が変わると燃焼範囲も変化するため、一定温度なら不変とはいえない。",
+      "say": "気体の燃焼は、混ざり方だけでなく温度や圧力でも変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,9 +181,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "プロパン及びブタンの燃焼では、発熱量4.19MJ(1000kcal)につき、各々の理論空気量は約1m3とほぼ一定である。",
+      "judgement_span": "各々の理論空気量は約1m3",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s11"
       ]
@@ -191,9 +191,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ガスが完全燃焼した場合、燃焼ガス中の二酸化炭素の濃度は、過剰空気なしのときに最大となる。",
+      "judgement_span": "過剰空気なしのときに最大",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ガスの燃焼によって生じる炎の温度は、空気との混合状態や周囲の状況等によって異なり、一定ではない。",
+      "judgement_span": "空気との混合状態や周囲の状況等によって異なり",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,8 +211,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "一般に、可燃性ガスは温度が一定であれば、圧力が上昇しても燃焼範囲は変わらない。",
-      "error_span": "一般に、可燃性ガスは温度が一定であれば、圧力が上昇しても燃焼範囲は変わらない。",
+      "judgement_span": "圧力が上昇しても燃焼範囲は変わらない",
+      "error_span": "圧力が上昇しても燃焼範囲は変わらない",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -221,7 +221,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ブンゼン燃焼式では、ガスがノズルから噴出する時の運動エネルギーにより、空気孔から燃焼に必要な一次空気が吸い込まれる。",
+      "judgement_span": "空気孔から燃焼に必要な一次空気が吸い込まれる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -255,5 +255,6 @@
       "meaning": "単位",
       "reading": "立方メートル"
     }
-  ]
+  ],
+  "visuals": []
 }

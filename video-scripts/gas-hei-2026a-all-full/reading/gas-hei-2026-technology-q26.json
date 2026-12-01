@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。温水機器の空だき安全装置は、温水機器やふろがま内に水がない状態ではガス通路を開けず空だきしないようにするものであるという選択肢です。",
+      "say": "正解は4番です。空だき安全装置は、異常な温度上昇を検知して燃焼を止めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正答。空だき安全装置は空だきによる異常高温を検出してガスを遮断するもので、水がないと最初から通路を開けないという説明は誤り。",
+      "say": "4番の「水がなければ初めからガス通路を開けない」は、設問の空だき安全装置の説明として誤りです。水がなく温度が上がりすぎることを検知し、ガスを止めます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、この肢は正答ではない。ビーエフ式ふろがまの冠水検知は再点火事故を防ぐ。",
+      "say": "1番の「自然給排気式の風呂がまに冠水検知」は妥当です。機器が水につかったことを検知して、安全を守ります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、この肢は正答ではない。失火等で生ガスを放出させないためガス通路を閉じる。",
+      "say": "2番の「点火しなかったり炎が消えたりしたらガスを止める」は正しいです。燃えていないガスが出ることを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、この肢は正答ではない。シーオーセンサーで不完全燃焼を検知する機種がある。",
+      "say": "3番の「排気中の一酸化炭素を検出して燃焼を止める機器がある」も正しいです。不完全燃焼の検出に使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この肢は正答ではない。火炎温度やファン動作から給排気閉そくを診断する。",
+      "say": "5番の「ファンの負荷や風量などで通路の詰まりを調べる」も妥当です。空気が十分に流れているかを判定する手がかりです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空だき安全装置は空だきによる異常高温を検出してガスを遮断するもので、水がないと最初から通路を開けないという説明は誤り。",
+      "say": "何を検知する装置なのかと、異常のときにガスを止める仕組みを結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "現在販売されている自然給排気式(BF式)ふろがまには、冠水時の安全対策として冠水検知装置が搭載されている。",
+      "judgement_span": "冠水検知装置",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,7 +191,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "立ち消え安全装置は、不点火、吹き消え又は立ち消えの場合にガスの通路を遮断し、生ガスの放出を防止するものである。",
+      "judgement_span": "生ガスの放出を防止",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "強制給排気式(FF式)瞬間湯沸器には、燃焼排ガス中の一酸化炭素(co)濃度をcoセンサーにより検出し、燃焼を停止する不完全燃焼防止装置が搭載されているものがある。",
+      "judgement_span": "coセンサーにより検出し、燃焼を停止",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,8 +211,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "温水機器の空だき安全装置は、温水機器やふろがま内に水がない状態ではガス通路を開けず空だきしないようにするものである。",
-      "error_span": "温水機器の空だき安全装置は、温水機器やふろがま内に水がない状態ではガス通路を開けず空だきしないようにするものである。",
+      "judgement_span": "水がない状態ではガス通路を開けず",
+      "error_span": "水がない状態ではガス通路を開けず",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -221,7 +221,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "給湯器の自己診断装置における給排気通路の閉そく状態を検知する方法には、燃焼状態で火炎温度とCO発生量により診断する方法と、給気ファンの仕事量又は給気ファンの送風量から診断する方法がある。",
+      "judgement_span": "給気ファンの仕事量又は給気ファンの送風量",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -249,6 +249,28 @@
       "literal": "co",
       "meaning": "英字・変数",
       "reading": "シーオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "安全装置が検知する異常",
+      "rows": [
+        [
+          "空だき",
+          "水がないことで温度が上がりすぎる"
+        ],
+        [
+          "立ち消え",
+          "点火不良や炎が消える"
+        ],
+        [
+          "不完全燃焼",
+          "一酸化炭素濃度などの異常"
+        ]
+      ],
+      "caption": "異常を検知してガスを止める"
     }
   ]
 }
