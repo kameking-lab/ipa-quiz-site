@@ -158,7 +158,7 @@
       "id": "11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ビー、シー、ディーの組合せのみです。",
+      "say": "正解は4番。ビー、シー、ディーのみです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "所定の標識では、排水設備には立入りを禁ずる表示があり、排気設備と排水設備のいずれにも接触を禁ずる表示があります。エーのように、排気設備に立入りを禁ずる文言を組み合わせた標識は、ここでは該当しません。",
+      "say": "4番は、排水設備の立入り禁止と、排気設備と排水設備の接触禁止を選んだ組です。排気は気体を、排水は液体を外へ出す設備です。ビーとディーのとおり、排水設備には立入りと接触を禁じる表示があります。シーの排気設備は、許可なく触れることを禁じます。エーは、排気設備に立入りを禁じる言葉を組み合わせており、法令の標識の組み合わせに当たりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "設備の種類と、立入り禁止か接触禁止かを照合します。",
+      "say": "標識を判定するときは、設備の名前と禁止する行為を組にして確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ABCのみ",
-      "error_span": "ABCのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ABDのみ",
-      "error_span": "ABDのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ACDのみ",
-      "error_span": "ACDのみ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     },
@@ -224,7 +224,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ABCDすべて",
-      "error_span": "ABCDすべて",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "12"
     }
@@ -316,6 +316,24 @@
     {
       "claim": "使用、施設、測定、届出などの規則の細目。",
       "source": "https://laws.e-gov.go.jp/law/335M50000002056"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "排気設備・排水設備の標識",
+      "rows": [
+        [
+          "排気設備",
+          "許可なく触れることを禁ず"
+        ],
+        [
+          "排水設備",
+          "許可なく立入り・接触を禁ず"
+        ]
+      ],
+      "caption": "設備名と禁止する行為を合わせる",
+      "after_segment": "12"
     }
   ]
 }
