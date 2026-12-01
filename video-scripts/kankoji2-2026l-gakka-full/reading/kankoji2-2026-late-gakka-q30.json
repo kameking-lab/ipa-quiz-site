@@ -1,0 +1,376 @@
+{
+  "question_id": "kankoji2-2026-late-gakka-q30",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-late.json",
+    "question_number": 30,
+    "pdf_page": 11,
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（後期） No.30。解説は過去問AIが作成。",
+    "law_reference_date": "未確認（origin/main の問題データ、公式問題及び受検の手引に明記なし）"
+  },
+  "original": {
+    "prompt": "下図に示すネットワーク工程表に関する記述のうち、適当でないものはどれか。ただし、図中のイベント間のＡ～Ｈは作業内容、日数は作業日数を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_data": "ア",
+        "text": "作業Ｃは、作業Ａが完了しても作業Ｂが完了しないと開始できない。"
+      },
+      {
+        "label_official": "2",
+        "label_data": "イ",
+        "text": "作業Ｆ終了後、作業Ｈの着手が2 日遅れたが、クリティカルパスの本数は変わらない。"
+      },
+      {
+        "label_official": "3",
+        "label_data": "ウ",
+        "text": "作業Ｅの所要日数が2 日増えたが、全体の所要日数は変わらない。"
+      },
+      {
+        "label_official": "4",
+        "label_data": "エ",
+        "text": "クリティカルパスの所要日数は、15 日である。"
+      }
+    ],
+    "answer_official_label": "3",
+    "answer_data_label": "ウ"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q30-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問30。ネットワーク工程。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "q30-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "続けて説明する図に示すネットワーク工程表に関する記述のうち、適当でないものはどれか。ただし、図中のイベント間のエーからエイチは作業内容、日数は作業日数を表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "q30-figure",
+      "say": "イベントは1から7で、1から2が作業エーの5日、1から3がビーの3日、2から3は日数ゼロのダミー、2から6がディーの6日です。3から4がシーの2日、4から5がイーの2日、5から6がエフの3日、5から7がジーの5日、6から7がエイチの3日です。矢印は作業の順序を表します。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。作業シーは、作業エーが完了しても作業ビーが完了しないと開始できない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30-06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。作業エフ終了後、作業エイチの着手が2日遅れたが、クリティカルパスの本数は変わらない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30-07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。作業イーの所要日数が2日増えたが、全体の所要日数は変わらない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30-08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クリティカルパスの所要日数は、15日である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。作業イーを2日延ばしても全体日数は変わらないという記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30-11-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "クリティカルパスは、全体の完了までで最も長い経路です。作業エー、シー、イー、エフ、エイチの順に、5日、2日、2日、3日、3日を足すと15日になります。この経路上のイーを2日延ばすと17日となり、全体の所要日数も延びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30-12-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、作業エーの終了するイベント2から、シーの開始するイベント3へダミーの矢印があります。そのため、シーはエーとビーの両方が終わってから開始します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30-13-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エイチの着手を2日遅らせると、エフを通る最長経路がさらに長くなります。ほかの経路が追い付く変更ではないので、クリティカルパスの本数は変わりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の15日は、最長経路の作業日数の合計と一致します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30-15-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "最長経路にある作業を延ばすと、工期も延びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "作業Ｃは、作業Ａが完了しても作業Ｂが完了しないと開始できない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30-12-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "作業Ｆ終了後、作業Ｈの着手が2 日遅れたが、クリティカルパスの本数は変わらない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30-13-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｅの所要日数が2 日増えたが、全体の所要日数は変わらない。",
+      "error_span": "作業Ｅの所要日数が2 日増えたが、全体の所要日数は変わらない。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30-11-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "クリティカルパスの所要日数は、15 日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q30-14-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "q30-figure",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の種類・関係・必要なラベルを説明。位置の座標など判定に不要な細部は省略。",
+      "assets": [
+        "/images/questions/kankoji2/2026-late-q30.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "ラベルの範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "Ａ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "Ｂ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Ｃ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "Ｅ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "Ｆ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "Ｈ",
+      "meaning": "図又は選択肢のラベル",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "A",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "図中の文字又は解説で比較する記号",
+      "reading": "エイチ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文、選択肢、公式番号及び図の形と接続",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+      "locator": "No.30、PDF 11ページ"
+    },
+    {
+      "claim": "採用する正答番号。訂正がある問ではその扱いも参照",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+      "locator": "No.30"
+    },
+    {
+      "claim": "解説と各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=30].explanation,choiceExplanations"
+    }
+  ]
+}

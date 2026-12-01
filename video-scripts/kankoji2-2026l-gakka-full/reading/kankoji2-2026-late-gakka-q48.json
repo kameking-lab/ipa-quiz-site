@@ -1,0 +1,232 @@
+{
+  "question_id": "kankoji2-2026-late-gakka-q48",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-late.json",
+    "question_number": 48,
+    "pdf_page": 18,
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（後期） No.48。解説は過去問AIが作成。",
+    "law_reference_date": "未確認（origin/main の問題データ、公式問題及び受検の手引に明記なし）"
+  },
+  "original": {
+    "prompt": "用途が事務所である建築物の排水管として用いられていた硬質塩化ビニル管を改修工事で撤去して廃棄する場合、「廃棄物の処理及び清掃に関する法律」上、この管が該当する廃棄物の分類として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_data": "ア",
+        "text": "一般廃棄物（特別管理一般廃棄物を除く。）"
+      },
+      {
+        "label_official": "2",
+        "label_data": "イ",
+        "text": "特別管理一般廃棄物"
+      },
+      {
+        "label_official": "3",
+        "label_data": "ウ",
+        "text": "産業廃棄物（特別管理産業廃棄物を除く。）"
+      },
+      {
+        "label_official": "4",
+        "label_data": "エ",
+        "text": "特別管理産業廃棄物"
+      }
+    ],
+    "answer_official_label": "3",
+    "answer_data_label": "ウ"
+  },
+  "ask": {
+    "text": "正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q48-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問48。産業廃棄物。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "用途が事務所である建築物の排水管として用いられていた硬質塩化ビニル管を改修工事で撤去して廃棄する場合、廃棄物の処理及び清掃に関する法律上、この管が該当する廃棄物の分類として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一般廃棄物、特別管理一般廃棄物を除く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q48-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特別管理一般廃棄物。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q48-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。産業廃棄物、特別管理産業廃棄物を除く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特別管理産業廃棄物。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q48-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。産業廃棄物、特別管理産業廃棄物を除くです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "事業活動に伴って発生した硬質塩化ビニル管は廃プラスチック類に該当する。設問では特別管理に該当する条件がないため、通常の産業廃棄物となる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48-10-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "事業由来の廃プラスチック類は、産業廃棄物に分類されます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "一般廃棄物（特別管理一般廃棄物を除く。）",
+      "error_span": "一般廃棄物（特別管理一般廃棄物を除く。）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48-09-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特別管理一般廃棄物",
+      "error_span": "特別管理一般廃棄物",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48-09-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "産業廃棄物（特別管理産業廃棄物を除く。）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q48-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "特別管理産業廃棄物",
+      "error_span": "特別管理産業廃棄物",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q48-09-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文、選択肢、公式番号及び図の形と接続",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+      "locator": "No.48、PDF 18ページ"
+    },
+    {
+      "claim": "採用する正答番号。訂正がある問ではその扱いも参照",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+      "locator": "No.48"
+    },
+    {
+      "claim": "解説と各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=48].explanation,choiceExplanations"
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "question_id": "kankoji2-2026-late-gakka-q11",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-late.json",
+    "question_number": 11,
+    "pdf_page": 5,
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（後期） No.11。解説は過去問AIが作成。",
+    "law_reference_date": "未確認（origin/main の問題データ、公式問題及び受検の手引に明記なし）"
+  },
+  "original": {
+    "prompt": "暖房設備に関する記述のうち、適当でないものはどれか",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_data": "ア",
+        "text": "蒸気暖房のウォーミングアップにかかる時間は、温水暖房に比べて短い。"
+      },
+      {
+        "label_official": "2",
+        "label_data": "イ",
+        "text": "直接暖房に使用する蒸気用の放熱器は、温水用の放熱器に比べて、制御特性が優れている。"
+      },
+      {
+        "label_official": "3",
+        "label_data": "ウ",
+        "text": "蒸気暖房は、大気圧以上の飽和蒸気の凝縮の潜熱を利用している。"
+      },
+      {
+        "label_official": "4",
+        "label_data": "エ",
+        "text": "温水暖房は、温水の温度降下に伴う顕熱のみを利用している。"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_data_label": "イ"
+  },
+  "ask": {
+    "text": "適当でないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q11-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問11。蒸気暖房と温水暖房。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "暖房設備に関する記述のうち、適当でないものはどれか",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。蒸気暖房のウォーミングアップにかかる時間は、温水暖房に比べて短い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。直接暖房に使用する蒸気用の放熱器は、温水用の放熱器に比べて、制御特性が優れている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。蒸気暖房は、大気圧以上の飽和蒸気の凝縮の潜熱を利用している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。温水暖房は、温水の温度降下に伴う顕熱のみを利用している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適当でないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。蒸気用の放熱器のほうが制御特性が優れるという記述です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "温水暖房は温水量や温度による調節がしやすい。蒸気暖房は凝縮潜熱で熱を供給するため、直接暖房の放熱量を細かく制御する特性では温水より不利。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。蒸気は凝縮潜熱を利用して熱を運ぶため、一般に温水暖房より立上がりが速い。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11-11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。蒸気暖房では、飽和蒸気が凝縮して水になる際に放出する潜熱を利用する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11-12-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。温水暖房は水の相変化を伴わず、温度が下がる際の顕熱を利用する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "蒸気は凝縮潜熱、温水は温度降下による顕熱を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "蒸気暖房のウォーミングアップにかかる時間は、温水暖房に比べて短い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "直接暖房に使用する蒸気用の放熱器は、温水用の放熱器に比べて、制御特性が優れている。",
+      "error_span": "直接暖房に使用する蒸気用の放熱器は、温水用の放熱器に比べて、制御特性が優れている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11-09-reason"
+      ],
+      "is_official_answer": true
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "蒸気暖房は、大気圧以上の飽和蒸気の凝縮の潜熱を利用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "温水暖房は、温水の温度降下に伴う顕熱のみを利用している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11-12-reason"
+      ],
+      "is_official_answer": false
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文、選択肢、公式番号及び図の形と接続",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+      "locator": "No.11、PDF 5ページ"
+    },
+    {
+      "claim": "採用する正答番号。訂正がある問ではその扱いも参照",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+      "locator": "No.11"
+    },
+    {
+      "claim": "解説と各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=11].explanation,choiceExplanations"
+    }
+  ]
+}

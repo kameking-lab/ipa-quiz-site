@@ -1,0 +1,285 @@
+{
+  "question_id": "kankoji2-2026-late-gakka-q46",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+    "data_path": "data/questions/kankoji2/2026-late.json",
+    "question_number": 46,
+    "pdf_page": 18,
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級管工事施工管理技術検定 第一次検定（後期） No.46。解説は過去問AIが作成。",
+    "law_reference_date": "未確認（origin/main の問題データ、公式問題及び受検の手引に明記なし）"
+  },
+  "original": {
+    "prompt": "「測定項目」と「法律」の組合せのうち、当該測定項目がその法律上、定められていないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_data": "ア",
+        "text": "一酸化炭素の含有量 ― 建築物における衛生的環境の確保に関する法律"
+      },
+      {
+        "label_official": "2",
+        "label_data": "イ",
+        "text": "水素イオン濃度 ― 水質汚濁防止法"
+      },
+      {
+        "label_official": "3",
+        "label_data": "ウ",
+        "text": "生物化学的酸素要求量（BOD） ― 浄化槽法"
+      },
+      {
+        "label_official": "4",
+        "label_data": "エ",
+        "text": "化学的酸素要求量（COD） ― 大気汚染防止法"
+      }
+    ],
+    "answer_official_label": "4",
+    "answer_data_label": "エ"
+  },
+  "ask": {
+    "text": "定められていないものはどれか。",
+    "direction": "incorrect",
+    "selection": "one",
+    "required_selections": 1
+  },
+  "segments": [
+    {
+      "id": "q46-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問46。環境関係法令。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "測定項目と法律の組合せのうち、当該測定項目がその法律上、定められていないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。一酸化炭素の含有量、組合せは、建築物における衛生的環境の確保に関する法律。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水素イオン濃度、組合せは、水質汚濁防止法。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q46-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。生物化学的酸素要求量、ビーオーディー、組合せは、浄化槽法。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。化学的酸素要求量、シーオーディー、組合せは、大気汚染防止法。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q46-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "定められていないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46-08-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。化学的酸素要求量と大気汚染防止法の組合せです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q46-09-reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "シーオーディーは水中の有機物などによる汚濁を示す指標。大気汚染防止法上の測定項目とする組合せが誤り。水質と大気の指標を区別する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46-10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物環境衛生管理の空気環境の基準には、一酸化炭素の含有量がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46-11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。水質汚濁防止法による排水基準には、水素イオン濃度の項目がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q46-12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。浄化槽の処理性能の評価では、ビーオーディーを用いる基準が定められている。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46-13-summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "水質の指標と、大気の測定項目を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "一酸化炭素の含有量 ― 建築物における衛生的環境の確保に関する法律",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46-10-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水素イオン濃度 ― 水質汚濁防止法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46-11-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "生物化学的酸素要求量（BOD） ― 浄化槽法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46-12-reason"
+      ],
+      "is_official_answer": false
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "化学的酸素要求量（COD） ― 大気汚染防止法",
+      "error_span": "化学的酸素要求量（COD） ― 大気汚染防止法",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46-09-reason"
+      ],
+      "is_official_answer": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BOD",
+      "meaning": "生物化学的酸素要求量の略称",
+      "reading": "ビーオーディー"
+    },
+    {
+      "literal": "COD",
+      "meaning": "化学的酸素要求量の略称",
+      "reading": "シーオーディー"
+    },
+    {
+      "literal": "―",
+      "meaning": "左右の語の組合せを区切る線。型番SGP―VA内の線は型番として別に登録。",
+      "reading": "組合せは"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原文、選択肢、公式番号及び図の形と接続",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_mondaia.pdf",
+      "locator": "No.46、PDF 18ページ"
+    },
+    {
+      "claim": "採用する正答番号。訂正がある問ではその扱いも参照",
+      "source": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116k_seitou.pdf",
+      "locator": "No.46"
+    },
+    {
+      "claim": "解説と各肢の判断の元データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kankoji2/2026-late.json#questions[number=46].explanation,choiceExplanations"
+    }
+  ]
+}
