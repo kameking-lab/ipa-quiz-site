@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。イ、減少割るロ、電圧です。",
+      "say": "正解は3番。ランプが断線すると電流は減少し、検出抵抗の両端の電圧で分かります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電流減少を検出抵抗両端の電圧変化へ変える。",
+      "say": "3番は、電流が減り、それを電圧の変化として検出する組合せです。ランプ1つが切れると、その枝には電気が流れません。全体の電流は減ります。抵抗の値が同じなら、電流が減ると抵抗の両端の電圧も下がります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、電圧を測る点は正しいが、断線時の電流は増加しない。",
+      "say": "1番は電圧を見る点は合いますが、ランプが切れると電流は増えず減ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、断線で電流は増えず、検出する量も抵抗変化ではない。",
+      "say": "2番は電流を増加とし、検出する量を抵抗としていますが、減った電流は両端の電圧に表れます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電流減少は正しいが、抵抗アールの抵抗値が変わるわけではない。",
+      "say": "4番は電流の減少は合います。受け取る信号は抵抗の値そのものではなく、両端の電圧です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流減少を検出抵抗両端の電圧変化へ変える。",
+      "say": "ランプが切れて減った電流を、一定の検出抵抗で電圧の変化として読み取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -253,5 +253,44 @@
       "meaning": "記述のラベル",
       "reading": "イ。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "方向指示ランプの断線を検出",
+      "rows": [
+        [
+          "断線",
+          "ランプの枝に電流が流れなくなる"
+        ],
+        [
+          "全体",
+          "検出抵抗を通る電流が減る"
+        ],
+        [
+          "判定",
+          "抵抗の両端の電圧が下がる"
+        ]
+      ],
+      "caption": "検出抵抗の値は一定"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q29.png"
+  ],
+  "figure_regions": [
+    [
+      0.03,
+      0.01,
+      0.92,
+      0.53
+    ],
+    [
+      0.23,
+      0.44,
+      0.99,
+      0.99
+    ]
   ]
 }

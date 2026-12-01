@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。予測制御は、減速時に作動し、オイル消費量の低減、エンスト防止、運転性向上を図っているです。",
+      "say": "正解は3番。減速時に回転を保つ働きを、予測制御と呼ぶ点が不適切です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "減速時の回転維持は減速時制御で、予測制御という名称ではない。",
+      "say": "3番は、減速時のオイル消費やエンストを抑える働きを予測制御としています。この説明は、減速中にエンジンの回転が落ちすぎないようにする減速時制御です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、目標と実際の回転数の偏差を補正するのがフィードバック制御。",
+      "say": "1番のフィードバックは、実際の回転数を目標に近づけるため、差を測って直す制御です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コンプレッサ負荷が入る前に補正し、回転低下を防ぐ。",
+      "say": "2番では、冷房のコンプレッサが負荷をかける直前に回転を補い、エンストを防ぎます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、始動直後の回転を補助して始動性と安定性を高める。",
+      "say": "4番は、エンジンがかかった直後に回転を補助し、始動を安定させる制御です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "減速時の回転維持は減速時制御で、予測制御という名称ではない。",
+      "say": "減速、冷房の負荷、始動など、何が起きると作動するかで制御を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "フィードバック制御は、目標エンジン回転数と実回転数に差がある時に作動する。",
+      "judgement_span": "目標エンジン回転数と実回転数に差がある時",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -167,7 +167,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "エアコン制御は、コンプレッサON直前に作動し、エンストの防止やドライバビリティの向上を図っている。",
+      "judgement_span": "コンプレッサON直前に作動",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -177,8 +177,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "予測制御は、減速時に作動し、オイル消費量の低減、エンスト防止、運転性向上を図っている。",
-      "error_span": "予測制御は、減速時に作動し、オイル消費量の低減、エンスト防止、運転性向上を図っている。",
+      "judgement_span": "予測制御は、減速時に作動",
+      "error_span": "予測制御は、減速時に作動",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -187,7 +187,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "始動時補助制御は、エンジン始動直後に作動し、始動性の向上、フィーリングの向上を図っている。",
+      "judgement_span": "エンジン始動直後に作動",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -201,5 +201,6 @@
       "meaning": "略号",
       "reading": "オン"
     }
-  ]
+  ],
+  "visuals": []
 }

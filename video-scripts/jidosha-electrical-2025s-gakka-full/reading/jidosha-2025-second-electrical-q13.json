@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。ポールコアは回転するという選択肢です。",
+      "say": "正解は2番。ブラシレスオルタネータでも、ポールコアは回転します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ポールコアはロータとともに回転する。",
+      "say": "2番のポールコアは、磁力を出す磁極を形にする鉄の部品です。ロータと一緒に回ります。一方、磁界を作るフィールドコイルは固定できます。コイルを固定するので、回転するコイルへブラシで電流を送る必要がありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ロータコアは回転する。",
+      "say": "1番のロータコアは回転する側の鉄心です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、フィールドコイルは固定され、ブラシ、スリップリングが不要になる。",
+      "say": "3番のフィールドコイルは磁界を作る固定側のコイルです。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ステータコイルも固定されている。",
+      "say": "4番のステータコイルは、回転する磁界の変化を受けて発電する固定側のコイルです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポールコアはロータとともに回転する。",
+      "say": "ブラシレス式では、磁極は回り、磁界を作るコイルと発電するコイルは固定されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,8 +158,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ロータコアは回転しない。",
-      "error_span": "ロータコアは回転しない。",
+      "judgement_span": "ロータコアは回転しない",
+      "error_span": "ロータコアは回転しない",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -168,7 +168,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ポールコアは回転する。",
+      "judgement_span": "ポールコアは回転する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -178,8 +178,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "フィールドコイルは回転する。",
-      "error_span": "フィールドコイルは回転する。",
+      "judgement_span": "フィールドコイルは回転する",
+      "error_span": "フィールドコイルは回転する",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -188,8 +188,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ステータコイルは回転する。",
-      "error_span": "ステータコイルは回転する。",
+      "judgement_span": "ステータコイルは回転する",
+      "error_span": "ステータコイルは回転する",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -201,6 +201,43 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ブラシレス式の回転側と固定側",
+      "rows": [
+        [
+          "ポールコア",
+          "回転"
+        ],
+        [
+          "ロータコア",
+          "回転"
+        ],
+        [
+          "フィールドコイル",
+          "固定・磁界を作る"
+        ],
+        [
+          "ステータコイル",
+          "固定・発電する"
+        ]
+      ],
+      "caption": "固定のコイルにはブラシで給電しない",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

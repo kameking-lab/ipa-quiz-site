@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。エーの入力が0、ビーの入力が0のとき、出力キューは0であるという選択肢です。",
+      "say": "正解は3番。両方の入力が0のとき、出力は0ではなく1です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "0 オーアール 0イコール0を反転するのでキューイコール1。",
+      "say": "3番は、エーとビーが両方0でも出力が0だとしています。この記号は、どちらかが1なら1を出すオアの後で、結果を逆にします。両方0ならオアの結果は0なので、反転すると1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1 オーアール 0イコール1を反転してキューイコール0。",
+      "say": "1番はエーが1なので、オアで1、反転して0です。",
       "transform_codes": [
         "formula",
         "label"
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、1 オーアール 1イコール1を反転してキューイコール0。",
+      "say": "2番は両方が1で、オアは1、反転した出力は0です。",
       "transform_codes": [
         "formula",
         "label"
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、0 オーアール 1イコール1を反転してキューイコール0。",
+      "say": "4番はビーが1なので、オアの結果を反転して0です。",
       "transform_codes": [
         "formula",
         "label"
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "0 オーアール 0イコール0を反転するのでキューイコール1。",
+      "say": "ノア回路は、どの入力も1でない場合だけ1を出します。",
       "transform_codes": [
         "formula",
         "label"
@@ -190,7 +190,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "Aの入力が1、Bの入力が0のとき、出力Qは0である。",
+      "judgement_span": "Aの入力が1、Bの入力が0",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -200,7 +200,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Aの入力が1、Bの入力が1のとき、出力Qは0である。",
+      "judgement_span": "Aの入力が1、Bの入力が1",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -210,8 +210,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Aの入力が0、Bの入力が0のとき、出力Qは0である。",
-      "error_span": "Aの入力が0、Bの入力が0のとき、出力Qは0である。",
+      "judgement_span": "Aの入力が0、Bの入力が0のとき、出力Qは0",
+      "error_span": "Aの入力が0、Bの入力が0のとき、出力Qは0",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -220,7 +220,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "Aの入力が0、Bの入力が1のとき、出力Qは0である。",
+      "judgement_span": "Aの入力が0、Bの入力が1",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -262,5 +262,45 @@
       "meaning": "英字・変数",
       "reading": "キュー"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "NOR回路の入力と出力",
+      "rows": [
+        [
+          "A 0・B 0",
+          "1"
+        ],
+        [
+          "A 1・B 0",
+          "0"
+        ],
+        [
+          "A 1・B 1",
+          "0"
+        ],
+        [
+          "A 0・B 1",
+          "0"
+        ]
+      ],
+      "caption": "ORを計算してから0と1を反転",
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2,
+        "s14": 3
+      }
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q08.png"
   ]
 }

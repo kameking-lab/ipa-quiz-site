@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。エキスパンションバルブは、レシーバを通ってきた低温、高圧の液冷媒を急激に膨張させて、高温、低圧の霧状の冷媒にするという選択肢です。",
+      "say": "正解は3番。膨張弁の出口を高温の霧とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "膨張で圧力と温度は下がる。",
+      "say": "3番は、膨張弁で高温・低圧の霧にするとしています。膨張弁は冷媒という熱を運ぶ物質の圧力を下げます。流れ込んだ液の一部が気体に変わることで温度も下がります。出口は低温・低圧の霧状です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、圧縮後の冷媒は高温高圧ガスとなる。",
+      "say": "1番は圧縮後の冷媒を高温・高圧の気体としており、設問の冷凍サイクルに合います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、凝縮後にレシーバで気液分離する。",
+      "say": "2番では、コンデンサで冷やした後に、レシーバで気体と液体を分けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、感熱筒は出口側温度を検知し絞りを調整する。",
+      "say": "4番の感熱筒は配管の温度を取り、膨張弁の開き具合を自動で調整します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エアコンの冷凍サイクルの条件と用語の対応を確認しましょう。",
+      "say": "冷媒は圧縮機で高温・高圧になり、膨張弁で低温・低圧になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "コンプレッサで約1.7MPaに圧縮された冷媒は、約80℃の高温の気体の状態となる。",
+      "judgement_span": "約80℃の高温の気体",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -168,7 +168,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "コンデンサで冷却された冷媒は、液体と気体の混合状態であるので、これをレシーバに送り、気液分離する。",
+      "judgement_span": "レシーバに送り、気液分離",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -178,8 +178,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "エキスパンションバルブは、レシーバを通ってきた低温・高圧の液冷媒を急激に膨張させて、高温・低圧の霧状の冷媒にする。",
-      "error_span": "エキスパンションバルブは、レシーバを通ってきた低温・高圧の液冷媒を急激に膨張させて、高温・低圧の霧状の冷媒にする。",
+      "judgement_span": "高温・低圧の霧状の冷媒",
+      "error_span": "高温・低圧の霧状の冷媒",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -188,7 +188,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "感熱筒はパイプに密着されており、パイプの温度によりエキスパンションバルブの絞りを自動的に調整している。",
+      "judgement_span": "パイプの温度によりエキスパンションバルブの絞り",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,6 +211,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "冷媒が通る順と状態",
+      "rows": [
+        [
+          "コンプレッサ",
+          "高温・高圧の気体"
+        ],
+        [
+          "コンデンサ・レシーバ",
+          "冷却し気体と液体を分ける"
+        ],
+        [
+          "膨張弁",
+          "低温・低圧の霧状"
+        ]
+      ],
+      "caption": "膨張弁では圧力と温度が下がる"
     }
   ]
 }

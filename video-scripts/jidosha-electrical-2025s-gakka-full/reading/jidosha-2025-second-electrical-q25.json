@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。充電終期、常温、の端子電圧が15ボルト以上、かつ、各セルで十分にガスが発生している場合は、ショートまたは内部劣化の疑いがあるという選択肢です。",
+      "say": "正解は4番。終期電圧15ボルト以上で全セルからガスが出たことを、短絡などの根拠とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "全セルのガス発生と終期電圧だけを故障根拠にしてはならない。",
+      "say": "4番は、終期の電圧が高く各セルからガスが出る場合に短絡を疑う、としています。充電の終わりにいずれのセルからもガスが出ること自体は、充電に伴う反応で起こります。短絡を疑うときは、一部のセルの比重やガスの出方が違うかも確かめます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、一つのセルだけ比重が著しく低ければ短絡を疑う。",
+      "say": "1番のように特定のセルだけ比重が低く、ほかとの差が0点04以上なら、内部の短絡を疑う材料になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、短絡セルでは充電反応、ガス発生が弱く、比重も上がりにくい。",
+      "say": "2番は短絡で充電が進みにくいセルでは、比重が低く、ガスも出にくい場合がある説明です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、満充電でも比重が回復しなければサルフェーションや短絡を疑う。",
+      "say": "3番のように満充電でも比重が上がらないときは、極板に硫酸鉛が残るサルフェーションや短絡が疑われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全セルのガス発生と終期電圧だけを故障根拠にしてはならない。",
+      "say": "バッテリの診断では、全体の電圧だけでなく、セルごとの比重と充電の反応も比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "充電終期（常温）に特定のセルの比重が極端に低い場合（比重差0.04以上）においては、ショートの疑いがある。",
+      "judgement_span": "比重差0.04以上",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "充電終期においてガス発生が非常に少ない場合には、ショートを起こしている疑いがあり、このような状態では一般的に比重は低い。",
+      "judgement_span": "ガス発生が非常に少ない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -181,7 +181,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "完全に充電しても比重が1.240（20℃）以上に上昇しない場合は、極板がサルフェーションまたはショートを起こしている疑いがある。",
+      "judgement_span": "比重が1.240（20℃）以上に上昇しない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,8 +191,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "充電終期（常温）の端子電圧が15V以上、かつ、各セルで十分にガスが発生している場合は、ショートまたは内部劣化の疑いがある。",
-      "error_span": "充電終期（常温）の端子電圧が15V以上、かつ、各セルで十分にガスが発生している場合は、ショートまたは内部劣化の疑いがある。",
+      "judgement_span": "各セルで十分にガスが発生している場合は、ショートまたは内部劣化の疑い",
+      "error_span": "各セルで十分にガスが発生している場合は、ショートまたは内部劣化の疑い",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -215,5 +215,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。コイルエル1は指針を磁化し、コイルエル2はマグネットを磁化しているです。",
+      "say": "正解は2番。コイルに指針と磁石を別々に磁化させる役割を割り当てた点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エル1とエル2の役割を指針磁化と磁石磁化に分ける構造ではない。",
+      "say": "2番は、エル1が指針を、エル2が磁石を磁化するとしています。交差した2つのコイルは、それぞれ向きの違う磁界を作ります。それらを合わせた磁界の向きに、指針と一体になった永久磁石が向きます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、二つのコイル電流の関係を車速に応じて変える。",
+      "say": "1番では、車速に応じて2つのコイルの電流が変わり、合わせた磁界の向きも変わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、永久磁石と一体の指針は合成磁界の方向を示す。",
+      "say": "3番の合成磁界は、2つのコイルが作る磁界を足し合わせたものです。指針はその向きに従います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、直交するコイルの位相関係で回転磁界を作る。",
+      "say": "4番は、2つのコイルの電流の変化に90度のずれがあるという説明です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エル1とエル2の役割を指針磁化と磁石磁化に分ける構造ではない。",
+      "say": "指針は、交差した2つのコイルの磁界を足した向きを示します。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "コイルL1、コイルL2には、車速に応じて大きさと向きが変わる電流が流れる。",
+      "judgement_span": "車速に応じて大きさと向きが変わる電流",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,8 +191,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "コイルL1は指針を磁化し、コイルL2はマグネットを磁化している。",
-      "error_span": "コイルL1は指針を磁化し、コイルL2はマグネットを磁化している。",
+      "judgement_span": "コイルL1は指針を磁化し、コイルL2はマグネットを磁化",
+      "error_span": "コイルL1は指針を磁化し、コイルL2はマグネットを磁化",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "指針は二つのコイル（L1、L2）が作る合成磁界の方向を指す。",
+      "judgement_span": "合成磁界の方向を指す",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,7 +211,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "二つのコイル（L1、L2）には位相が90°ずれた電流が流れる。",
+      "judgement_span": "位相が90°ずれた電流",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -248,5 +248,30 @@
       "meaning": "添字",
       "reading": "、添字2、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "交差コイル式の指針が動く理由",
+      "rows": [
+        [
+          "車速",
+          "各コイルの電流が変わる"
+        ],
+        [
+          "コイル",
+          "2方向の磁界が合わさる"
+        ],
+        [
+          "指針",
+          "磁石と一緒に合成磁界の向きを示す"
+        ]
+      ],
+      "caption": "指針と磁石を別々に磁化する仕組みではない"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q31.png"
   ]
 }

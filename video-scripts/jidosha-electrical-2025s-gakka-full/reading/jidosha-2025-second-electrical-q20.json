@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。外部診断器でコード消去を行った場合は、ダイアグノーシスコード、フリーズフレームデータ、学習値が消去されるという選択肢です。",
+      "say": "正解は4番。故障コードを消すと学習値まで消えるという説明が不適切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ディーティーシーや関連フリーズフレームは消去対象でも、各種学習値の消去は別機能、別手順の場合がある。",
+      "say": "4番は、外部の診断器で故障コードと記録を消す操作に、学習値の消去も含めています。学習値は、制御装置が運転に合わせて覚えた補正値です。故障記録と用途が違うため、学習値を消すには別の機能や手順を使う場合があります。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、規格化された故障コードは共通の異常系統を識別できる。",
+      "say": "1番の共通化された故障コードでは、規格に基づく番号で異常の系統を識別できます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、桁数が増えるとより細かい故障系統の識別ができる。",
+      "say": "2番は、番号でより細かい区分を表せるようになり、異常箇所を絞り込みやすくなった説明です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、フリーズフレームは異常検出時の運転状態を記録し、再現条件を考える手掛かりになる。",
+      "say": "3番のフリーズフレームは、異常を検出したときの車の状態を写し取った記録で、再現試験の条件を考える手がかりです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーティーシーや関連フリーズフレームは消去対象でも、各種学習値の消去は別機能、別手順の場合がある。",
+      "say": "故障コードや異常時の記録と、制御装置が学習した補正値は、別の種類のデータです。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ダイアグノーシスコードは、ISO、SAEの規格に準拠した表示となっており、全世界の車両の異常系統が基本的に統一されている。",
+      "judgement_span": "ISO、SAEの規格に準拠",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -172,7 +172,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "車載の警告灯の点滅によるダイアグノーシスコードが2桁表示程度であったものが、4桁表示に変更されたことで、従来より異常箇所の絞り込みが容易になっている。",
+      "judgement_span": "4桁表示に変更",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -182,9 +182,9 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "外部診断器により、ECUで記憶しているフリーズフレームデータを読み取ることで、異常検出時の車両状態を推測することができるので、再現テストを効率よく行うことができる。",
+      "judgement_span": "フリーズフレームデータを読み取る",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
@@ -192,8 +192,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "外部診断器でコード消去を行った場合は、ダイアグノーシスコード、フリーズフレームデータ、学習値が消去される。",
-      "error_span": "外部診断器でコード消去を行った場合は、ダイアグノーシスコード、フリーズフレームデータ、学習値が消去される。",
+      "judgement_span": "フリーズフレームデータ、学習値が消去される",
+      "error_span": "フリーズフレームデータ、学習値が消去される",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -225,6 +225,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "外部診断器で扱うデータ",
+      "rows": [
+        [
+          "故障コード",
+          "異常の系統を表す"
+        ],
+        [
+          "フリーズフレーム",
+          "検出時の車両状態"
+        ],
+        [
+          "学習値",
+          "運転に合わせて記憶した補正値"
+        ]
+      ],
+      "caption": "学習値の消去には別手順の場合がある"
     }
   ]
 }

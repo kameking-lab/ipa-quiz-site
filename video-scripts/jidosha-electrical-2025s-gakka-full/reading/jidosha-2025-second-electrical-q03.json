@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。トランジスタの電流増幅率は、ベース電流をコレクタ電流で除して求めるです。",
+      "say": "正解は1番。電流増幅率の割り算で、ベース電流とコレクタ電流の順が逆です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "式の分子と分母が逆。電流増幅率はコレクタ電流割るベース電流。",
+      "say": "1番は、ベース電流をコレクタ電流で割るとしています。ベースは小さい電流を入れて動作を制御する端子です。コレクタ側に出る大きい電流が、入れた電流の何倍になったかを考えます。そのためコレクタ電流をベース電流で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エルイーディーの順方向電圧は低く、白熱表示灯に比べ必要電力と発熱も小さいため表示に用いられる。",
+      "say": "2番のエルイーディーは、白熱灯に比べ少ない電力で光るので、表示灯などで使います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、バイポーラ型はベース電流を要するため、電界効果型に比べ消費電力が大きくなる。",
+      "say": "3番のバイポーラ型は制御する端子にも電流を流すため、消費電力が大きくなる場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、受光で生じた電子と正孔が接合部の電界で分離され、光電流が生じる。",
+      "say": "4番のフォトダイオードは、光でできる電子と電子の抜けた穴が、接合付近で別方向へ動いて電流を生みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流増幅率はコレクタ電流割るベース電流。",
+      "say": "電流増幅率は、制御の電流に対して出力側の電流が何倍かです。",
       "transform_codes": [
         "formula"
       ],
@@ -162,8 +162,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "トランジスタの電流増幅率は、ベース電流をコレクタ電流で除して求める。",
-      "error_span": "トランジスタの電流増幅率は、ベース電流をコレクタ電流で除して求める。",
+      "judgement_span": "ベース電流をコレクタ電流で除して",
+      "error_span": "ベース電流をコレクタ電流で除して",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -172,9 +172,9 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "発光ダイオード（LED）は、発熱がほとんどなく、所要電圧が低いので、電子回路の表示灯などに利用されている。",
+      "judgement_span": "電子回路の表示灯などに利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "s10"
       ]
@@ -182,7 +182,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "一般に、バイポーラ型のトランジスタは、動作速度は速いが、消費電力が大きいという短所がある。",
+      "judgement_span": "消費電力が大きいという短所",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -192,7 +192,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "フォトダイオード（PD）は、光がPN接合近くに当ると、接合付近に発生した電子はN型に、正孔はP型にそれぞれ向かって移動するので、電流が流れる。",
+      "judgement_span": "電子はN型に、正孔はP型",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -230,6 +230,28 @@
       "literal": "÷",
       "meaning": "式・表記の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "トランジスタの電流増幅率",
+      "rows": [
+        [
+          "ベース",
+          "制御のために入れる電流"
+        ],
+        [
+          "コレクタ",
+          "増幅された側の電流"
+        ],
+        [
+          "増幅率",
+          "コレクタ電流 ÷ ベース電流"
+        ]
+      ],
+      "caption": "大きい側を小さい側で割る"
     }
   ]
 }

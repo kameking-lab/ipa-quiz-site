@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。イ、記載割るロ、2年間です。",
+      "say": "正解は4番。特定整備記録簿は、記載の日から2年間保存します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "記載の日から2年間保存する。",
+      "say": "4番は、記録に書き入れた日を起点に、2年間保つという組合せです。特定整備記録簿には、対象の整備を行ったことを記載します。いつから数えるかと、何年保管するかの両方が決められています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、起算日は点検日ではなく記載日で、保存は2年間。",
+      "say": "1番は点検の日を起点とし、1年間としています。法律では記載の日から2年間です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、起算日は合うが期間は2年間。",
+      "say": "2番は記載の日を起点とする点は合い、1年間とする期間が違います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、期間は合うが起算日は記載の日。",
+      "say": "3番は2年間は合い、点検の日を起点とする箇所が違います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "記載の日から2年間保存する。",
+      "say": "特定整備記録簿の保存は、記録を記載した日から2年間です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,6 +219,24 @@
       "literal": "（イ）",
       "meaning": "記述のラベル",
       "reading": "イ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "特定整備記録簿の保存",
+      "rows": [
+        [
+          "いつから",
+          "記載の日"
+        ],
+        [
+          "期間",
+          "2年間"
+        ]
+      ],
+      "caption": "点検の日を起点にしない"
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。イーディーユー、エレクトロニックドライビングユニット、は、エンジン回転数や噴射量などから適切な噴射時期を算出し、インジェクタから噴射する燃料のタイミングを制御しているです。",
+      "say": "正解は2番。燃料の噴射時期を計算する役割をイーディーユーに割り当てた点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イーディーユーは駆動回路であり、噴射時期の演算は主にエンジンイーシーユーが行う。",
+      "say": "2番は、イーディーユーが噴射する時刻まで計算するとしています。時期や量を計算するのはエンジンの電子制御装置です。イーディーユーは、その指令を受け、燃料を吹くインジェクタを動かすための電気を供給します。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、コモンレールは高圧燃料の蓄圧部である。",
+      "say": "1番のコモンレールは、ポンプで圧力を上げた燃料をため、各インジェクタへ届けます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、目標レール圧に合わせてサプライポンプの吐出量を制御する。",
+      "say": "3番は、必要な圧力になるよう、ポンプが送る燃料の量を調整する説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、回転数、アクセル開度等から必要噴射量を決め、インジェクタの開弁を制御する。",
+      "say": "4番は、回転数やアクセルの踏み具合などから、燃料を出す弁の開閉を制御する説明です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イーディーユーは駆動回路であり、噴射時期の演算は主にエンジンイーシーユーが行う。",
+      "say": "噴射時期などを計算する装置と、その指令でインジェクタを駆動する回路を区別します。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "コモンレールは、サプライポンプから圧送された高圧燃料を蓄える。",
+      "judgement_span": "高圧燃料を蓄える",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -172,8 +172,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "EDU（エレクトロニックドライビングユニット）は、エンジン回転数や噴射量などから適切な噴射時期を算出し、インジェクタから噴射する燃料のタイミングを制御している。",
-      "error_span": "EDU（エレクトロニックドライビングユニット）は、エンジン回転数や噴射量などから適切な噴射時期を算出し、インジェクタから噴射する燃料のタイミングを制御している。",
+      "judgement_span": "適切な噴射時期を算出",
+      "error_span": "適切な噴射時期を算出",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -182,7 +182,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "コモンレール内の適正圧力は、エンジン回転数や噴射量などから算出し、サプライポンプを制御することで適切量の燃料を吐出させ制御している。",
+      "judgement_span": "サプライポンプを制御",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -192,7 +192,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "噴射量制御は、主にエンジン回転数とアクセル開度からの信号を基にインジェクタ内部の電磁弁を制御している。",
+      "judgement_span": "回転数とアクセル開度からの信号",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -215,6 +215,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "コモンレール式の役割",
+      "rows": [
+        [
+          "ECU",
+          "噴射の時期や量を計算"
+        ],
+        [
+          "EDU",
+          "指令を受けてインジェクタを駆動"
+        ],
+        [
+          "コモンレール",
+          "圧力をかけた燃料を蓄える"
+        ]
+      ],
+      "caption": "計算と駆動は別の役割"
     }
   ]
 }

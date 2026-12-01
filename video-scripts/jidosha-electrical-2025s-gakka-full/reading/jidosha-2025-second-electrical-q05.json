@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。4ボルトです。",
+      "say": "正解は1番。マイコンへ入る電圧は4ボルトです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "5ボルトかけるかっこ、5キロオームプラス15キロオーム、かっこ閉じ割るかっこ、10キロオームプラス15キロオーム、かっこ閉じイコール4ボルト。",
+      "say": "1番の4ボルトは、電源5ボルトのうち信号点から基準点までの分です。可変抵抗は10キロオームです。開度が半分なので、上下に5キロオームずつあります。基準側の線には故障で15キロオーム増えています。信号点から下は5足す15で20、全体は25キロオームです。5ボルトに20割る25を掛け、4ボルトになります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、15キロオームを含む直列分圧のブイティーエーは4ボルトであり3.75ボルトではない。",
+      "say": "2番の3点75ボルトは、信号点の下の20と全体の25の比を使った結果にはなりません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、可変抵抗だけで単純に分圧せず、イー1―イー2の15キロオームを加える必要がある。",
+      "say": "3番の1点25ボルトでは、基準側の線の15キロオームを含めた分圧になりません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、1ボルトは上側5キロオームでの電圧降下に相当し、対地ブイティーエー電圧ではない。",
+      "say": "4番の1ボルトは、信号点の上の5キロオームにかかる分で、基準点から信号点までの電圧ではありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "5ボルトかけるかっこ、5キロオームプラス15キロオーム、かっこ閉じ割るかっこ、10キロオームプラス15キロオーム、かっこ閉じイコール4ボルト。",
+      "say": "電圧を分ける計算では、追加の抵抗も含め、基準点から信号点までの割合を求めます。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -301,5 +301,41 @@
       "meaning": "式・表記の記号",
       "reading": "割る"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "故障抵抗がある分圧回路",
+      "rows": [
+        [
+          "開度が半分",
+          "10 kΩ ÷ 2 = 上下各5 kΩ"
+        ],
+        [
+          "信号点の下",
+          "5 + 15 = 20 kΩ"
+        ],
+        [
+          "回路全体",
+          "5 + 20 = 25 kΩ"
+        ],
+        [
+          "入力電圧",
+          "5 × 20 ÷ 25 = 4 V"
+        ]
+      ],
+      "caption": "基準側の故障抵抗を分けて数える",
+      "progressive": true,
+      "pinned_numbers": [
+        "5 V（電源）",
+        "10 kΩ（可変抵抗）",
+        "開度1/2",
+        "15 kΩ（故障抵抗）"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q05.png"
   ]
 }

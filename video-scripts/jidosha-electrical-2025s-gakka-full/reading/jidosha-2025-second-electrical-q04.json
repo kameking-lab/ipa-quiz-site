@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。イ、ゲート、ロ、ドレイン、ハ、ソースです。",
+      "say": "正解は4番。イはゲート、ロはドレイン、ハはソースです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図のイ、ゲート、ロ、ドレイン、ハ、ソースに対応する。",
+      "say": "4番はイをゲート、ロをドレイン、ハをソースとしています。エフイーティーは、ゲートの電圧で電流の通り道を調整する部品です。イはその制御用の端子です。設問の接続では、ロがドレイン、ハがソースを示します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ゲートは合うが、ロ、とハ、のドレイン、ソースが逆。",
+      "say": "1番のイのゲートは合いますが、ロをソース、ハをドレインにしていて、通り道の両端が逆です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ、は制御端子のゲートであり、ドレインではない。",
+      "say": "2番はイをドレインとしていますが、イは電流を制御する側のゲートです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イ、はゲート、ハ、はソースであり、この組み合わせでは一致しない。",
+      "say": "3番はソースとゲートを取り違えています。制御するイがゲートで、ハはソースです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図の、イ、ゲート、ロ、ドレイン、ハ、ソースに対応する。",
+      "say": "まず電流の通り道を制御するゲートを見分け、残りの両端を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -182,8 +182,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（イ）ゲート・（ロ）ソース・（ハ）ドレイン",
-      "error_span": "（イ）ゲート・（ロ）ソース・（ハ）ドレイン",
+      "judgement_span": "（ロ）ソース・（ハ）ドレイン",
+      "error_span": "（ロ）ソース・（ハ）ドレイン",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -192,8 +192,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）ドレイン・（ロ）ゲート・（ハ）ソース",
-      "error_span": "（イ）ドレイン・（ロ）ゲート・（ハ）ソース",
+      "judgement_span": "（イ）ドレイン・（ロ）ゲート",
+      "error_span": "（イ）ドレイン・（ロ）ゲート",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -244,5 +244,30 @@
       "meaning": "記述のラベル",
       "reading": "イ。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "FETの3端子",
+      "rows": [
+        [
+          "イ",
+          "ゲート・電圧で制御"
+        ],
+        [
+          "ロ",
+          "ドレイン"
+        ],
+        [
+          "ハ",
+          "ソース"
+        ]
+      ],
+      "caption": "ドレインとソースは電流の通り道の両端"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q04.png"
   ]
 }

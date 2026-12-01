@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。マグネットスイッチのメイン接点、ビー端子とエム端子間、において、100アンペアで0.1ボルト以上の電圧降下を示す場合は、冬季に始動不良の恐れがあるため、交換が望ましいです。",
+      "say": "正解は2番。主接点で100アンペアのとき0点1ボルト以上なら交換が望ましい、とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "0.1ボルト以上を一律に交換要とする基準ではない。",
+      "say": "2番は、主接点の電圧降下が100アンペアで0点1ボルト以上なら交換だとしています。電圧降下は、接点などの抵抗で電圧を失うことです。大きいとスタータへ届く電力が減りますが、0点1ボルトを問題の交換判定値とする説明は合いません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、再始動を速める常時噛合式や独立制御式などがある。",
+      "say": "1番の常時かみ合い式や、歯車を押すことと回転を別々に制御する方式は、再始動を速めるためなどに使われます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、停止、再始動条件は車種ごとに異なる。",
+      "say": "3番は車種によって違う条件で停止し、運転者の発進操作を検知してまた始動する説明です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、コイルがアース短絡すると磁力の釣り合いが崩れ、戻り不良を生じ得る。",
+      "say": "4番はコイルの片方が接地側と短絡すると、戻る際に2つの磁力が打ち消し合わず、部品が戻りにくくなることを述べています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "0.1ボルト以上を一律に交換要とする基準ではない。",
+      "say": "主接点の電圧降下を見るときは、試験電流と指定の判定値を組み合わせます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "アイドリングストップ機構付き自動車のスタータには、ピニオンギヤ常時噛合式や、ピニオンの押し込みとモータの回転を独立制御としたものなどが用いられている。",
+      "judgement_span": "ピニオンギヤ常時噛合式",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -173,8 +173,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "マグネットスイッチのメイン接点（B端子とM端子間）において、100Aで0.1V以上の電圧降下を示す場合は、冬季に始動不良の恐れがあるため、交換が望ましい。",
-      "error_span": "マグネットスイッチのメイン接点（B端子とM端子間）において、100Aで0.1V以上の電圧降下を示す場合は、冬季に始動不良の恐れがあるため、交換が望ましい。",
+      "judgement_span": "100Aで0.1V以上の電圧降下",
+      "error_span": "100Aで0.1V以上の電圧降下",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -183,7 +183,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "アイドリングストップ機構のシステムは、メーカーや車種により動作基準は異なるが、車速の低下を検知してエンジンを停止し、ドライバーの発進操作を検知して再始動する。",
+      "judgement_span": "メーカーや車種により動作基準は異なる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -193,7 +193,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ホールディングコイル、プルインコイルのどちらかがアースにショートしていると、両コイルの磁力が相殺されないため、プランジャの戻り不良となる。",
+      "judgement_span": "両コイルの磁力が相殺されない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -227,5 +227,6 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
-  ]
+  ],
+  "visuals": []
 }

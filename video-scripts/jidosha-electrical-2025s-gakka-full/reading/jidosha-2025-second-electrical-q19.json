@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。エンジンイーシーユーは、カムポジションセンサの信号によりエンジン回転数を算出し、クランクポジションセンサの信号により気筒判別を行うです。",
+      "say": "正解は4番。エンジン回転数と気筒の判別に使う信号の組合せが逆です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "回転数はクランク信号、気筒判別はカム信号であり逆。",
+      "say": "4番は、カムの信号で回転数を出し、クランクでどの気筒かを判断するとしています。クランクはエンジンの主軸なので、その回転を測って回転数を出します。カムは弁の開閉と連動するので、どの気筒がどの工程かを判別できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エムエーピーセンサはシリコンのピエゾ抵抗効果で吸気圧を検出する。",
+      "say": "1番の吸気圧センサは、シリコンに力がかかると電気抵抗が変わる性質を使います。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、電子スロットル車では開度制御でアイドルを調節できる。",
+      "say": "2番では電子制御で空気の入口を動かし、その開き具合でアイドリングの回転を調整できます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、熱線を一定温度に保つための電流変化から吸入空気量を求める。",
+      "say": "3番の熱線式は、空気に奪われる熱を補う電流から、流れ込んだ空気の量を測ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回転数はクランク信号、気筒判別はカム信号であり逆。",
+      "say": "エンジン回転数はクランクの信号、気筒の判別はカムの信号を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "MAPS（マニホールド・アブソリュート・プレッシャ・センサ）は、シリコン（単結晶）に応力を加えると、その電気抵抗が変化する性質（ピエゾ抵抗効果）を利用した半導体センサである。",
+      "judgement_span": "ピエゾ抵抗効果",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "電子制御スロットルを搭載するエンジン制御システムでは、ISCV（アイドル・スピード・コントロール・バルブ）を使用せずに電子制御スロットルにてアイドル回転制御を行う。",
+      "judgement_span": "電子制御スロットルにてアイドル回転制御",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -181,7 +181,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "熱線式エアフロメータは、発熱抵抗、吸気温度補正用抵抗、吸気温センサ、制御回路部（基板）から構成され、発熱抵抗体の温度を一定に保つことで吸入空気量を検出している。",
+      "judgement_span": "発熱抵抗体の温度を一定に保つ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -191,8 +191,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "エンジンECUは、カムポジションセンサの信号によりエンジン回転数を算出し、クランクポジションセンサの信号により気筒判別を行う。",
-      "error_span": "エンジンECUは、カムポジションセンサの信号によりエンジン回転数を算出し、クランクポジションセンサの信号により気筒判別を行う。",
+      "judgement_span": "カムポジションセンサの信号によりエンジン回転数を算出",
+      "error_span": "カムポジションセンサの信号によりエンジン回転数を算出",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -224,6 +224,24 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "エンジンの2つの位置センサ",
+      "rows": [
+        [
+          "クランク",
+          "主軸の回転を測り回転数を求める"
+        ],
+        [
+          "カム",
+          "弁の開閉と連動し気筒を判別する"
+        ]
+      ],
+      "caption": "回転数と気筒の判別を区別"
     }
   ]
 }

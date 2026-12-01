@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。中性点ダイオード付きのオルタネータの出力電流は、中性点ダイオードが無いものと比較すると少ないという選択肢です。",
+      "say": "正解は4番。中性点ダイオード付きでは出力電流が少ない、とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中性点ダイオードによって利用できる発電成分が増え、出力電流を増やせる。",
+      "say": "4番は、中性点ダイオードがあると出せる電流が少なくなるとしています。ダイオードは一方向に電流を流す部品です。発電機の中性点にも電圧の変化が現れます。そこからも整流して取り出せるので、出力を増やせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ロータは界磁をつくり、ポールコアやフィールドコイルなどと回転する。",
+      "say": "1番のロータは、発電用の磁界を作る部品で、磁極やコイルなどが軸と一緒に回転します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、レギュレータで電圧を制御し過充電を防ぐ。",
+      "say": "2番の電圧調整器は、回転が上がっても電圧が高くなり過ぎないようにします。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、徐励発電は急激な発電負荷によるエンジン回転低下を抑える。",
+      "say": "3番の徐励発電は、発電に必要な力を少しずつ増やし、アイドリングの回転が急に下がるのを抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中性点ダイオードによって利用できる発電成分が増え、出力電流を増やせる。",
+      "say": "中性点ダイオードで、中性点に生じる電圧の変化も発電出力に使えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ロータは、界磁として働く部分でシャフトと一体となり回転し、ポールコア（磁極）、ロータコイル（フィールドコイル）、スリップリング、シャフトなどによって構成されている。",
+      "judgement_span": "ロータは、界磁として働く",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -167,7 +167,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "発生した電圧を直接電気負荷等に供給すると、回転が高くなった場合に過充電や故障の原因となることから、レギュレータを用いて出力電圧を一定に制御する必要がある。",
+      "judgement_span": "レギュレータを用いて出力電圧を一定",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "徐励発電機能は、アイドリング時にヘッドライトの作動等によりオルタネータ出力が急増する場合、発電量を徐々に増加させ一時的なエンジン回転の落ち込み量を低減させている。",
+      "judgement_span": "発電量を徐々に増加",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -187,12 +187,34 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "中性点ダイオード付きのオルタネータの出力電流は、中性点ダイオードが無いものと比較すると少ない。",
-      "error_span": "中性点ダイオード付きのオルタネータの出力電流は、中性点ダイオードが無いものと比較すると少ない。",
+      "judgement_span": "中性点ダイオードが無いものと比較すると少ない",
+      "error_span": "中性点ダイオードが無いものと比較すると少ない",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "オルタネータの部品の役割",
+      "rows": [
+        [
+          "ロータ",
+          "磁界を作りながら回る"
+        ],
+        [
+          "調整器",
+          "出力電圧を保つ"
+        ],
+        [
+          "中性点ダイオード",
+          "中性点の成分も整流して出力"
+        ]
+      ],
+      "caption": "取り出せる電流は増える"
     }
   ]
 }

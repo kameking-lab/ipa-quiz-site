@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。昼間走行灯の数は、2個又は4個であることという選択肢です。",
+      "say": "正解は2番。最高速度が毎時100キロメートルの四輪小型自動車で、昼間走行灯を4個まで可とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "四輪小型自動車の昼間走行灯を4個とする基準ではない。",
+      "say": "2番は、昼間走行灯の数を2個または4個としています。昼間走行灯は、日中に相手が車に気付きやすくする灯火です。設問の四輪小型自動車で規定される数は2個です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、光度上限は1、440カンデラである。",
+      "say": "1番の1440カンデラ以下は、光源から特定の方向への光の強さの上限です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、灯光の色は白色とする。",
+      "say": "3番の白色は、この灯火について決められた色です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、点滅しない灯火とする。",
+      "say": "4番のとおり、方向指示器のように点滅させない灯火です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四輪小型自動車の昼間走行灯を4個とする基準ではない。",
+      "say": "この条件の昼間走行灯は、2個、白色、点滅しないことを合わせて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "昼間走行灯の光度は、1,440cd以下であること。",
+      "judgement_span": "光度は、1,440cd以下",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -169,8 +169,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "昼間走行灯の数は、2個又は4個であること。",
-      "error_span": "昼間走行灯の数は、2個又は4個であること。",
+      "judgement_span": "昼間走行灯の数は、2個又は4個",
+      "error_span": "昼間走行灯の数は、2個又は4個",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -179,7 +179,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "昼間走行灯の灯光の色は、白色であること。",
+      "judgement_span": "灯光の色は、白色",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "昼間走行灯は、点滅するものでないこと。",
+      "judgement_span": "点滅するものでない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -223,6 +223,32 @@
       "literal": "km",
       "meaning": "単位",
       "reading": "キロメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "四輪小型自動車の昼間走行灯",
+      "rows": [
+        [
+          "数",
+          "2個"
+        ],
+        [
+          "光度",
+          "1,440 cd以下"
+        ],
+        [
+          "色",
+          "白色"
+        ],
+        [
+          "点灯",
+          "点滅しない"
+        ]
+      ],
+      "caption": "設問は最高速度100 km/hの車両"
     }
   ]
 }

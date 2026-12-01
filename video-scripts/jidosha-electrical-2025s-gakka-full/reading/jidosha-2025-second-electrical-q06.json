@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。1、0、0、1です。",
+      "say": "正解は1番。10進数の9は、2進数では1、0、0、1です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "10012イコール8プラス1イコール9。",
+      "say": "1番の1、0、0、1では、右から順に1、2、4、8の位です。左端と右端が1なので、8の位と1の位を足します。8足す1で、10進数の9になります。",
       "transform_codes": [
         "formula"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、10102イコール8プラス2イコール10。",
+      "say": "2番の1、0、1、0は8の位と2の位が1なので、10になります。",
       "transform_codes": [
         "formula"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、10112イコール8プラス2プラス1イコール11。",
+      "say": "3番の1、0、1、1は8と2と1を足し、11になります。",
       "transform_codes": [
         "formula"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、11002イコール8プラス4イコール12。",
+      "say": "4番の1、1、0、0は8と4を足し、12になります。",
       "transform_codes": [
         "formula"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "十進数と二進数の条件と用語の対応を確認しましょう。",
+      "say": "2進数では右から1、2、4、8の位を並べ、1が立つ位だけを足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,6 +212,33 @@
       "literal": "=",
       "meaning": "式・表記の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "10進数の9を2進数で表す",
+      "rows": [
+        [
+          "位",
+          "左から8、4、2、1"
+        ],
+        [
+          "9の内訳",
+          "8 + 1"
+        ],
+        [
+          "使う位",
+          "1 0 0 1"
+        ]
+      ],
+      "caption": "使う位を1、使わない位を0にする",
+      "progressive": true,
+      "pinned_numbers": [
+        "9（10進数）",
+        "位の値 8・4・2・1"
+      ]
     }
   ]
 }

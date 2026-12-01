@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。イ、公証割るロ、公害割るハ、福祉です。",
+      "say": "正解は2番。公証、公害、福祉の組合せです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "法律条文の3語をすべて満たす。",
+      "say": "2番は公証、公害、福祉です。道路運送車両法の目的は、車の所有権を公に確かなものとし、安全を確保し、公害を防いで環境を守ることなどです。整備の技術や事業を発達させることと合わせ、社会全体の福祉を高めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、公証は正しいが、事故、利益ではない。",
+      "say": "1番は公証は合いますが、条文の防止の対象は公害で、最後は公共の福祉です。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、証明、事故は条文と異なる。",
+      "say": "3番は福祉は合いますが、所有権には公証、環境の保全には公害の防止と書かれます。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、公害は正しいが、公証、福祉が異なる。",
+      "say": "4番の公害は合います。所有権は公証、最終の目的は公共の福祉です。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "法律条文の3語をすべて満たす。",
+      "say": "第1条では、所有権の公証、公害の防止、公共の福祉を結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,8 +166,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（イ）公証／（ロ）事故／（ハ）利益",
-      "error_span": "（イ）公証／（ロ）事故／（ハ）利益",
+      "judgement_span": "（ロ）事故／（ハ）利益",
+      "error_span": "（ロ）事故／（ハ）利益",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -186,8 +186,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ）証明／（ロ）事故／（ハ）福祉",
-      "error_span": "（イ）証明／（ロ）事故／（ハ）福祉",
+      "judgement_span": "（イ）証明／（ロ）事故",
+      "error_span": "（イ）証明／（ロ）事故",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -235,6 +235,28 @@
       "literal": "（イ）",
       "meaning": "記述のラベル",
       "reading": "イ。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "道路運送車両法第1条の語句",
+      "rows": [
+        [
+          "所有権",
+          "公証"
+        ],
+        [
+          "環境を守る",
+          "公害の防止"
+        ],
+        [
+          "最終の目的",
+          "公共の福祉"
+        ]
+      ],
+      "caption": "条文のそれぞれの箇所を確認"
     }
   ]
 }

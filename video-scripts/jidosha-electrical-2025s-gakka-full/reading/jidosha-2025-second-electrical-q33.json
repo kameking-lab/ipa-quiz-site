@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。感熱筒の接触不良は、低圧側の圧力が低すぎる原因となるという選択肢です。",
+      "say": "正解は2番。感熱筒の接触不良で低圧側の圧力が低くなる、とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "感熱筒の接触不良を低圧過低の直接原因とするのは逆である。",
+      "say": "2番は、感熱筒が配管から離れると低圧側の圧力が下がるとしています。感熱筒は配管の温度を調べて膨張弁の開きを変えます。冷たい配管の温度を正しく拾えず高めに感じると、弁が開き過ぎ、低圧側の圧力は高くなる方向です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、絞りが詰まると蒸発器への供給が減り低圧側が下がる。",
+      "say": "1番の弁が詰まると、冷媒が低圧側へ流れにくくなるので圧力が下がります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -131,7 +131,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、空気は凝縮しにくく高圧側を上げる。",
+      "say": "3番の空気は冷媒のように凝縮しないので、高圧側の圧力を上げる原因になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -139,7 +139,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、冷媒過充填は両側圧力を高め得る。",
+      "say": "4番の冷媒を入れ過ぎた状態では、双方の圧力が上がることがあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -147,7 +147,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感熱筒の接触不良を低圧過低の直接原因とするのは逆である。",
+      "say": "低圧側の圧力を診断するときは、弁が詰まる場合と、感熱筒のずれで開き過ぎる場合を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "エキスパンションバルブの詰まりは、低圧側の圧力が低すぎる原因となる。",
+      "judgement_span": "エキスパンションバルブの詰まり",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -166,8 +166,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "感熱筒の接触不良は、低圧側の圧力が低すぎる原因となる。",
-      "error_span": "感熱筒の接触不良は、低圧側の圧力が低すぎる原因となる。",
+      "judgement_span": "感熱筒の接触不良は、低圧側の圧力が低すぎる",
+      "error_span": "感熱筒の接触不良は、低圧側の圧力が低すぎる",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -176,7 +176,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "冷凍サイクルに空気が混入すると、高圧側の圧力が高すぎる原因となる。",
+      "judgement_span": "空気が混入すると、高圧側の圧力が高すぎる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -186,12 +186,30 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "冷媒の過充填は、高圧側、低圧側の圧力がともに高い原因となる。",
+      "judgement_span": "冷媒の過充填は、高圧側、低圧側の圧力がともに高い",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "膨張弁と低圧側の圧力",
+      "rows": [
+        [
+          "弁の詰まり",
+          "冷媒が通りにくく圧力が下がる"
+        ],
+        [
+          "感熱筒の接触不良",
+          "温度を高めに拾い弁が開き過ぎる"
+        ]
+      ],
+      "caption": "配管の温度を正しく伝える密着が必要"
     }
   ]
 }

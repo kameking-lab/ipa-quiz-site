@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。イ、カルシウムバッテリ割るロ、ハイブリッドバッテリ割るハ、アンチモンバッテリです。",
+      "say": "正解は1番。イはカルシウム、ロはハイブリッド、ハはアンチモンです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自己放電の少ない順がカルシウム、ハイブリッド、アンチモンと一致する。",
+      "say": "1番は、自己放電の少ない方から、この3種類を並べています。自己放電とは、バッテリを使わずに置いても電気が減っていくことです。25度で放置した場合、容量が下がりにくいイがカルシウムです。ロは中間で、ハのアンチモンが最も早く容量を失います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ、とロ、を逆にしている。",
+      "say": "2番はカルシウムを中間にしていますが、最も容量が残りやすいイに当たります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自己放電が最大のハ、をカルシウムとしている。",
+      "say": "3番は一番急に容量が下がるハをカルシウムとし、自己放電の大小が逆です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ロ、とハ、を逆にしている。",
+      "say": "4番は中間と最も減る種類を取り違えています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己放電の少ない順がカルシウム、ハイブリッド、アンチモンと一致する。",
+      "say": "放置後に容量がよく残る順は、カルシウム、ハイブリッド、アンチモンです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）ハイブリッドバッテリ／（ロ）カルシウムバッテリ／（ハ）アンチモンバッテリ",
-      "error_span": "（イ）ハイブリッドバッテリ／（ロ）カルシウムバッテリ／（ハ）アンチモンバッテリ",
+      "judgement_span": "（イ）ハイブリッドバッテリ／（ロ）カルシウムバッテリ",
+      "error_span": "（イ）ハイブリッドバッテリ／（ロ）カルシウムバッテリ",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -198,8 +198,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（イ）アンチモンバッテリ／（ロ）ハイブリッドバッテリ／（ハ）カルシウムバッテリ",
-      "error_span": "（イ）アンチモンバッテリ／（ロ）ハイブリッドバッテリ／（ハ）カルシウムバッテリ",
+      "judgement_span": "（ハ）カルシウムバッテリ",
+      "error_span": "（ハ）カルシウムバッテリ",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -208,8 +208,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ）カルシウムバッテリ／（ロ）アンチモンバッテリ／（ハ）ハイブリッドバッテリ",
-      "error_span": "（イ）カルシウムバッテリ／（ロ）アンチモンバッテリ／（ハ）ハイブリッドバッテリ",
+      "judgement_span": "（ロ）アンチモンバッテリ／（ハ）ハイブリッドバッテリ",
+      "error_span": "（ロ）アンチモンバッテリ／（ハ）ハイブリッドバッテリ",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -250,5 +250,30 @@
       "meaning": "記述のラベル",
       "reading": "イ。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "25 ℃で放置したときの容量",
+      "rows": [
+        [
+          "イ カルシウム",
+          "最も低下が小さい"
+        ],
+        [
+          "ロ ハイブリッド",
+          "中間"
+        ],
+        [
+          "ハ アンチモン",
+          "最も低下が大きい"
+        ]
+      ],
+      "caption": "容量の低下が大きいほど自己放電が多い"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q26.png"
   ]
 }

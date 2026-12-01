@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。イ、ティーアール1がオン、ロ、ロータコイル、ハ、0ボルトです。",
+      "say": "正解は3番。ティーアール1はオン、電流はロータコイルへ流れ、ピー端子は0ボルトです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ティーアール1がオン、ロータコイルに初期励磁、ピー端子は0ボルト。",
+      "say": "3番は、点火スイッチを入れてエンジンが停止中の組合せです。ティーアール1がオンになり、回転側のロータコイルへ最初に磁界を作る電流を流します。まだ発電機が回っていないので、発電を示すピー端子は0ボルトです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ロータコイルとピー端子0ボルトは合うが、初期励磁時のティーアール1はオン。",
+      "say": "1番ではティーアール1がオフなので、ロータに最初の電流を流せません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、励磁電流はステータでなくロータコイルに流れ、停止中ピー端子は0ボルト。",
+      "say": "2番のステータコイルは発電する側です。停止中に最初の磁界を作る電流はロータへ流れます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ティーアール1はオンだが、ステータコイル、ピー端子12ボルトの組み合わせが違う。",
+      "say": "4番はティーアール1がオンなのは合いますが、電流を流すコイルと停止中のピー端子の電圧が違います。",
       "transform_codes": [
         "format",
         "label",
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ティーアール1がオン、ロータコイルに初期励磁、ピー端子は0ボルト。",
+      "say": "停止中はロータを励磁して磁界を作りますが、まだ回っていないので発電は始まりません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -217,8 +217,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（イ）Tr1がOFF・（ロ）ロータコイル・（ハ）0V",
-      "error_span": "（イ）Tr1がOFF・（ロ）ロータコイル・（ハ）0V",
+      "judgement_span": "（イ）Tr1がOFF",
+      "error_span": "（イ）Tr1がOFF",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -227,8 +227,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（イ）Tr1がOFF・（ロ）ステータコイル・（ハ）12V",
-      "error_span": "（イ）Tr1がOFF・（ロ）ステータコイル・（ハ）12V",
+      "judgement_span": "（ロ）ステータコイル・（ハ）12V",
+      "error_span": "（ロ）ステータコイル・（ハ）12V",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -247,8 +247,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（イ）Tr1がON・（ロ）ステータコイル・（ハ）12V",
-      "error_span": "（イ）Tr1がON・（ロ）ステータコイル・（ハ）12V",
+      "judgement_span": "（ロ）ステータコイル・（ハ）12V",
+      "error_span": "（ロ）ステータコイル・（ハ）12V",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -324,5 +324,44 @@
       "meaning": "記述のラベル",
       "reading": "イ。"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "timeline",
+      "title": "発電を始める前の回路",
+      "rows": [
+        [
+          "点火スイッチ",
+          "ON・エンジン停止中"
+        ],
+        [
+          "Tr1",
+          "ONになりロータコイルに初期励磁"
+        ],
+        [
+          "P端子",
+          "発電前なので0 V"
+        ]
+      ],
+      "caption": "ロータの磁界とステータの発電を区別"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-electrical-2025s-gakka-full/figures/q14.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.03,
+      0.57,
+      0.95
+    ],
+    [
+      0.47,
+      0.02,
+      0.99,
+      0.95
+    ]
   ]
 }

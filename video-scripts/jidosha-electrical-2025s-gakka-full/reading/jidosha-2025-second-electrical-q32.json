@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。エス極とエヌ極をそれぞれ4極有するマグネットリングの場合、マグネットリング1回転で2パルスの信号が出力されるという選択肢です。",
+      "say": "正解は1番。エス極とエヌ極が4極ずつあるリングで、1回転に2パルスとした点が不適切です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エス極4極、エヌ極4極なら4組の磁極対があり、リング1回転で磁界変化は4周期となる。2パルスではない。",
+      "say": "1番は、エス極とエヌ極がそれぞれ4つあるリングで、1回転に2パルスとしています。条件の磁極は、エスとエヌを合わせて8つです。2つずつで1組なので、4組がセンサの前を通ります。磁界は4周期変わります。この回路では4パルスになります。",
       "transform_codes": [
         "format",
         "label"
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、磁極リングとエムアールイー内蔵アイシーで構成する。",
+      "say": "2番は、磁気の変化を読む集積回路と、回転して磁気を変えるリングを組み合わせた構造です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、磁界方向による抵抗変化を利用する。",
+      "say": "3番の磁気抵抗素子は、磁界がどちらから作用するかで電気抵抗が変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アナログ信号を比較器等でパルス信号に整形する。",
+      "say": "4番では比較器などが値をしきい値で分け、上下のはっきりしたパルスに整えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エス極4極、エヌ極4極なら4組の磁極対があり、リング1回転で磁界変化は4周期となる。",
+      "say": "回転あたりのパルスを数えるときは、エス極とエヌ極を組にして考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -164,8 +164,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "S極とN極をそれぞれ4極有するマグネットリングの場合、マグネットリング1回転で2パルスの信号が出力される。",
-      "error_span": "S極とN極をそれぞれ4極有するマグネットリングの場合、マグネットリング1回転で2パルスの信号が出力される。",
+      "judgement_span": "マグネットリング1回転で2パルス",
+      "error_span": "マグネットリング1回転で2パルス",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -174,7 +174,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "磁気抵抗素子を内蔵したハイブリッドICとドライブギヤにより駆動されるマグネットリングで構成されている。",
+      "judgement_span": "磁気抵抗素子を内蔵したハイブリッドIC",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -184,7 +184,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "磁気抵抗素子は、流れる電流の方向に対して、磁力線が作用する方向によって抵抗値が変化する性質をもっている。",
+      "judgement_span": "磁力線が作用する方向によって抵抗値が変化",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -194,7 +194,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "磁気抵抗素子で発生した信号は、増幅器内のコンパレータ及びトランジスタにより、デジタル信号に変換される。",
+      "judgement_span": "デジタル信号に変換",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -227,6 +227,34 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "磁極リング1回転のパルス",
+      "rows": [
+        [
+          "磁極の合計",
+          "4 + 4 = 8極"
+        ],
+        [
+          "磁極の組",
+          "8 ÷ 2 = 4組"
+        ],
+        [
+          "出力",
+          "4周期が4パルスになる"
+        ]
+      ],
+      "caption": "N極とS極を1組とする",
+      "progressive": true,
+      "pinned_numbers": [
+        "N極4つ",
+        "S極4つ",
+        "リング1回転"
+      ]
     }
   ]
 }

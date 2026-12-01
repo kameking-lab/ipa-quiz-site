@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。ロータとロータを貫通した2枚の直角に交わるベーン、及び円筒型のシリンダで構成されているです。",
+      "say": "正解は3番。ロータを直角に貫く2枚のベーンと、円筒のシリンダを使います。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直交する2枚の貫通ベーンが容積を変えて圧縮する。",
+      "say": "3番は、回るロータを2枚のベーンが直角に貫く構造です。ベーンは中の空間を仕切る羽根です。羽根で仕切られた部屋が、回るにつれて狭くなり、冷媒が圧縮されます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、これは片側斜板式ピストン型の説明。",
+      "say": "1番のピストンを片側だけに付ける構造は、片斜板式の説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、これはスクロール式の構成。",
+      "say": "2番は、うず巻き形の固定部品と動く部品を使うスクロール式です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、これは斜板式多気筒ピストン型の説明。",
+      "say": "4番は斜めの板で複数のピストンを動かす、斜板式の構造です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直交する2枚の貫通ベーンが容積を変えて圧縮する。",
+      "say": "スルーベーン式は、ロータを貫く羽根が部屋の体積を変えて圧縮します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,8 +157,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "両斜板式のピストンを片側だけに設けたものである。",
-      "error_span": "両斜板式のピストンを片側だけに設けたものである。",
+      "judgement_span": "ピストンを片側だけに設けた",
+      "error_span": "ピストンを片側だけに設けた",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -167,8 +167,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "一対のうず巻形をした固定スクロールと可動スクロールで構成されている。",
-      "error_span": "一対のうず巻形をした固定スクロールと可動スクロールで構成されている。",
+      "judgement_span": "固定スクロールと可動スクロール",
+      "error_span": "固定スクロールと可動スクロール",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ロータとロータを貫通した2枚の直角に交わるベーン、及び円筒型のシリンダで構成されている。",
+      "judgement_span": "ロータを貫通した2枚の直角に交わるベーン",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -187,12 +187,34 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "3対（6気筒）または5対（10気筒）のピストンが、斜板にセットされている。",
-      "error_span": "3対（6気筒）または5対（10気筒）のピストンが、斜板にセットされている。",
+      "judgement_span": "ピストンが、斜板にセット",
+      "error_span": "ピストンが、斜板にセット",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "コンプレッサの方式",
+      "rows": [
+        [
+          "スルーベーン",
+          "ロータを貫く羽根"
+        ],
+        [
+          "スクロール",
+          "固定と可動のうず巻き"
+        ],
+        [
+          "斜板式",
+          "斜めの板でピストンを動かす"
+        ]
+      ],
+      "caption": "冷媒を閉じ込める部品の形で区別"
     }
   ]
 }
