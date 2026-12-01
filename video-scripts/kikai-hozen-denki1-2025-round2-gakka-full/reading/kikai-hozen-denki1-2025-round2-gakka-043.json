@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はう。ビー種はイー種よりも許容最高温度が高いです。",
+      "say": "正解はウ。ビー種の許容最高温度は、イー種より高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "耐熱クラスの許容最高温度はエーより小さいイーより小さいビーより小さいエフの順です。",
+      "say": "ウの「ビー種がイー種より高い」が合っています。耐熱クラスは、絶縁の材料をどの温度で使えるかで分けた区分です。低い方からエー、イー、ビー、エフです。",
       "transform_codes": [
         "formula",
         "label"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。耐熱クラスの許容温度の順序はエー、イー、ビー、エフの順に高くなります。エーはイーより低いので不適切です。",
+      "say": "アの「エー種がイー種より高い」は、この並びを逆にしています。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。エーはエフより許容最高温度が低いクラスです。エーの方が高いという大小関係は逆です。",
+      "say": "イの「エー種がエフ種より高い」は、両端の高い方と低い方を逆にしています。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。ビーはエフより許容最高温度が低いため、ビーの方が高いという説明は誤りです。",
+      "say": "エの「ビー種がエフ種より高い」は誤りです。エフ種がビー種より高い側です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ビー種は130度、イー種は120度なので、ビーはイーより高いという比較が適切です。",
+      "say": "アルファベット順で覚えず、許容温度で並べるとイーの次にビーが来ます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "A種はE種よりも許容最高温度が高い",
       "error_span": "A種はE種よりも許容最高温度が高い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "A種はF種よりも許容最高温度が高い",
       "error_span": "A種はF種よりも許容最高温度が高い",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -251,6 +251,19 @@
     {
       "claim": "耐熱クラスの許容最高温度はA＜E＜B＜Fの順です。B種は130℃、E種は120℃なので、BはEより高いという比較が適切です。",
       "source": "https://www.orientalmotor.co.jp/ja/products/safety/overheating-protection"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "絶縁の耐熱クラスを低い方から",
+      "rows": [
+        [
+          "順序",
+          "A → E → B → F"
+        ]
+      ]
     }
   ]
 }

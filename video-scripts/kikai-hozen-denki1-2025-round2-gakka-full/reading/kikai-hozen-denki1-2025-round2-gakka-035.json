@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はう。750ボルトです。",
+      "say": "正解はウ。倍率器を付けると、最大750ボルトまで測れます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -121,7 +121,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "電圧計内部には、最大で300ボルトを30キロオームで割った10ミリアンペアが流れます。倍率器を直列につなぐと合計抵抗は75キロオームです。",
+      "say": "条件は、電圧計が30キロオームで最大300ボルト、追加する抵抗が45キロオームです。元の計器の限界は300を30,000で割って0.01アンペアです。直列のため、全体の抵抗は75キロオームです。75,000に0.01を掛けると750ボルトです。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "75キロオームで10ミリアンペアが流れるのは750ボルトのときです。",
+      "say": "最大電流を変えずに、直列抵抗を足した回路の電圧を求めます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -178,6 +178,33 @@
       "literal": "V",
       "meaning": "数値に付く単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "倍率器を付けた電圧計",
+      "rows": [
+        [
+          "最大電流",
+          "300 V ÷ 30,000 Ω ＝ 0.01 A"
+        ],
+        [
+          "合計抵抗",
+          "30 ＋ 45 ＝ 75 kΩ"
+        ],
+        [
+          "最大電圧",
+          "0.01 × 75,000 ＝ 750 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "内部抵抗 30 kΩ",
+        "元の最大 300 V",
+        "追加抵抗 45 kΩ"
+      ],
+      "progressive": true
     }
   ]
 }

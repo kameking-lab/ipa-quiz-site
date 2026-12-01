@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はう。フォトカプラです。",
+      "say": "正解はウ。光で信号を伝え、電気的につながないフォトカプラです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "フォトカプラは内部の発光素子と受光素子の間で光により信号を伝え、入力と出力を電気的に絶縁します。",
+      "say": "ウの「フォトカプラ」は、入力の電気信号で光を出し、出力の部品でその光を受けます。信号は伝わりますが、入力と出力の電線を直接つながなくてよい構造です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。トランジスタは増幅、スイッチングに用いますが、単体で入力と出力を電気的に絶縁する素子ではありません。",
+      "say": "アの「トランジスタ」は、電流を増幅したり切り替えたりする部品です。単体で光を介して絶縁する仕組みではありません。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。バリスタは電圧依存の抵抗特性でサージを抑える素子です。信号の入出力を絶縁して伝達する用途ではありません。",
+      "say": "イの「バリスタ」は、強い電圧の変化から回路を守る部品です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。発光ダイオードは電流を光に変換する発光素子です。受光素子との組合せであるフォトカプラとは異なります。",
+      "say": "エの「発光ダイオード」は光を出す部品です。光を受け取る部品と合わせてこそ、信号を反対側へ伝えられます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "入力と出力を電気的に絶縁します。",
+      "say": "信号を光に変えて渡すため、入力側と出力側の電気の道を分けられます。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "バリスタ",
       "error_span": "バリスタ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -198,6 +198,27 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "フォトカプラで信号を渡す",
+      "rows": [
+        [
+          "入力側",
+          "電気信号で発光"
+        ],
+        [
+          "間",
+          "光で伝える"
+        ],
+        [
+          "出力側",
+          "光を受けて電気信号に戻す"
+        ]
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。エーは、ソース出力ビーは、シンク入力です。",
+      "say": "正解はイ。エーはソース出力で、ビーはシンク入力です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エーは出力端子から負荷へ電流を送り出すソース出力です。ビーは外部の機器が入力回路からの電流を引き込む組合せで、試験での呼び方はシンク入力です。",
+      "say": "イの組合せを、電流が通る向きで確認します。エーでは、出力端子から負荷に電流を送り、その先が電源の負の側につながります。ビーでは、入力側の回路から出た電流を外側のトランジスタが負の側へ引き込みます。設問ではこれをシンク入力と呼びます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "出力のエーはソース出力、入力のビーはシンク入力です。",
+      "say": "端子と外の部品の間で、どちらが電流を出し、どちらが引き込むかをたどります。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -205,6 +205,23 @@
       "literal": "B",
       "meaning": "英字または略記",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "PLCと外部回路の電流",
+      "rows": [
+        [
+          "A",
+          "端子が負荷へ電流を送る"
+        ],
+        [
+          "B",
+          "外部の素子が負側へ電流を引き込む"
+        ]
+      ]
     }
   ]
 }

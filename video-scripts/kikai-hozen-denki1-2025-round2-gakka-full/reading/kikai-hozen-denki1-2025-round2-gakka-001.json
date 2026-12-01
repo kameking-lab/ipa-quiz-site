@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。ボール盤の振りは、取り付けられる工作物の最大径の目安です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ボール盤の振りは、主軸中心と支柱との距離の2倍で表す加工可能な工作物の最大径の目安です。",
+      "say": "「振りは工作物の最小直径」とありました。ボール盤はドリルで穴を開ける機械です。ドリルの中心から後ろの支柱までには距離があります。その距離の2倍が、中心を合わせて置ける円い材料の直径の目安になります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最小直径、とする点が逆です。",
+      "say": "振りは、支柱にぶつからずに置ける材料の大きさの上限を表します。",
       "transform_codes": [
         "format"
       ],
@@ -105,15 +105,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "直立ボール盤における振りとは、取り付けることができる工作物の最小直径のことである。",
-      "error_span": "直立ボール盤における振りとは、取り付けることができる工作物の最小直径のことである。",
+      "judgement_span": "取り付けることができる工作物の最小直径",
+      "error_span": "取り付けることができる工作物の最小直径",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "直立ボール盤における振りとは、取り付けることができる工作物の最小直径のことである。",
+      "judgement_span": "取り付けることができる工作物の最小直径",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -139,6 +139,23 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "直立ボール盤の振り",
+      "rows": [
+        [
+          "測る距離",
+          "主軸の中心から支柱まで"
+        ],
+        [
+          "振り",
+          "その距離の2倍"
+        ]
+      ]
     }
   ]
 }

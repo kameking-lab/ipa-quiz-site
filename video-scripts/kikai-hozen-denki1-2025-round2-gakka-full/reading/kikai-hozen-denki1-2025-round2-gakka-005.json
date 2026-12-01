@@ -98,7 +98,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。起動ボタンを離した後も動作を保つ、自己保持回路です。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ビーエス2を押してエムシーが励磁すると、ビーエス2に並列のエムシー接点が閉じます。",
+      "say": "「この接点の組合せは自己保持」とありました。起動ボタンのビーエス2を押すと、エムシーのコイルに電気が通ります。するとボタンと並列のエムシー接点が閉じます。ボタンを離してもその接点を通り、停止用のビーエス1を押すまで回路がつながります。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーエス2から手を離してもエムシーへの通電が続くため自己保持回路です。",
+      "say": "起動ボタンと並列の接点が、ボタンを離した後の電気の通り道になります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図に示す回路は、自己保持回路を形成している。",
+      "judgement_span": "自己保持回路を形成している",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図に示す回路は、自己保持回路を形成している。",
+      "judgement_span": "自己保持回路を形成している",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -170,6 +170,27 @@
       "literal": "MC",
       "meaning": "英字または略記",
       "reading": "エムシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "自己保持の回路",
+      "rows": [
+        [
+          "起動",
+          "BS2を押してMCが動作"
+        ],
+        [
+          "保持",
+          "MC接点を通って電流が続く"
+        ],
+        [
+          "停止",
+          "BS1で経路を切る"
+        ]
+      ]
     }
   ]
 }

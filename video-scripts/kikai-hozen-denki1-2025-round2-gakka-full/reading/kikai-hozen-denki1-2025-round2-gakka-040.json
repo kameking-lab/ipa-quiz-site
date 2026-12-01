@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はあ。空欄1は10、空欄2は100です。",
+      "say": "正解はア。漏電遮断器がない条件では、シー種は10オーム以下、ディー種は100オーム以下です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "漏電遮断器による緩和を適用しない基本値はシー種10オーム以下、ディー種100オーム以下です。",
+      "say": "アの「10と100」が基本の組合せです。接地は、漏電などのときに電気が地面へ逃げる通り道をつなぐことです。設問は遮断器を付けた場合の緩和を使わない条件です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。シー種10オームは合いますが、ディー種の基本値は100オーム以下です。設問条件では500オームへの緩和を適用しません。",
+      "say": "イの「10と500」はシー種が合いますが、ディー種は100までです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。ディー種100オームは合いますが、シー種の基本値は10オーム以下です。空欄1は、50という値が一致しません。",
+      "say": "ウの「50と100」はディー種が合いますが、シー種は10までです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。シー種50オームもディー種500オームも設問の基本値に一致しません。シー種10オーム、ディー種100オームを組み合わせます。",
+      "say": "エの「50と500」は、この設問のシー種とディー種のどちらの上限にも合いません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄1は、10、空欄2は、100の組合せが一致します。",
+      "say": "遮断器がない条件かを確認してから、接地の種別に対応する抵抗値を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "①10 ②500",
       "error_span": "①10 ②500",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "①50 ②100",
       "error_span": "①50 ②100",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "①50 ②500",
       "error_span": "①50 ②500",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -240,6 +240,23 @@
     {
       "claim": "漏電遮断器による緩和を適用しない基本値はC種10Ω以下、D種100Ω以下です。①10・②100の組合せが一致します。",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/electric/files/20231226-2.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "漏電遮断器を施設しない場合",
+      "rows": [
+        [
+          "C種の接地抵抗",
+          "10 Ω以下"
+        ],
+        [
+          "D種の接地抵抗",
+          "100 Ω以下"
+        ]
+      ]
     }
   ]
 }

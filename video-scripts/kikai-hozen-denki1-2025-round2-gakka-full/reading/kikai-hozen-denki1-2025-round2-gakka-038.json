@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はあ。開閉電流の電流過大です。",
+      "say": "正解はア。接点が開閉する負荷電流が過大なことは、設問で問う直接の原因ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "チャタリングは電磁石の吸引状態が不安定になる現象です。",
+      "say": "アの「開閉する電流が大きすぎる」は、負荷側の電流の話です。チャタリングは、電磁石が相手を安定して引き付けられず、接点がばたつく現象です。主に電磁石を動かす側の条件を見ます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -126,7 +126,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。操作電圧が低下すると吸引力が不足し、可動鉄心を安定保持できず振動する原因になります。",
+      "say": "イの「操作電圧が下がる」は、引き付ける力が足りなくなる原因です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。コイル端子ねじの緩みは接触不良や操作電圧の不安定を生じ、チャタリングの原因になります。",
+      "say": "ウの「コイル端子のねじが緩む」は、動かす電気が安定しなくなる原因です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。コイルの定格周波数と使用周波数が合わない場合、磁束や吸引状態に影響し、異常動作の原因になります。",
+      "say": "エの「周波数が合わない」は、電磁石の働きに影響し、ばたつきにつながることがあります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "主回路の開閉電流が過大というだけでは、その直接原因として適切ではありません。",
+      "say": "負荷を流れる電流と、電磁石を動かす側の電気を分けて考えます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "操作電圧の電圧降下",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "コイル端子ねじの緩み",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "定格周波数の不一致",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ]

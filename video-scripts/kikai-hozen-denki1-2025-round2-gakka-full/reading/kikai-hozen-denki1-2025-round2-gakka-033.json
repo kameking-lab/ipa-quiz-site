@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はあ。5です。",
+      "say": "正解はア。負帰還をかけた増幅度は、約5です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "負帰還をかけた増幅度は、分子が開放増幅度のエー、分母が1にエー掛けるベータを足した値です。分母は1足す1000掛ける0.2で201です。",
+      "say": "条件は、帰還なしの増幅度が1,000、戻す割合が0.2です。負帰還は、出力の一部を入力側へ戻して差し引きます。分母は、1に1,000かける0.2を足した201です。1,000を201で割ると、約4.98、選択肢では5です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "1000を201で割ると約4.98なので、もっとも近い値は5です。",
+      "say": "帰還なしの増幅度をそのまま使わず、戻す働きを含めた201で割ります。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -192,6 +192,28 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "負帰還増幅回路の増幅度",
+      "rows": [
+        [
+          "分母",
+          "1 ＋ 1,000 × 0.2 ＝ 201"
+        ],
+        [
+          "増幅度",
+          "1,000 ÷ 201 ≈ 4.98"
+        ]
+      ],
+      "pinned_numbers": [
+        "開放増幅度 1,000",
+        "帰還率 0.2"
+      ],
+      "progressive": true
     }
   ]
 }

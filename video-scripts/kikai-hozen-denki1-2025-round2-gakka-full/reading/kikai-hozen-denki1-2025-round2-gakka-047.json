@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はえ。針状ころ軸受は、一方向のアキシアル荷重を負荷できる、という記述です。",
+      "say": "正解はエ。針状ころ軸受が軸に沿う荷重を受けられる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "この設問の針状ころ軸受はラジアル荷重用です。",
+      "say": "エの「針状ころで一方向のアキシアル荷重」は不適切です。アキシアルは軸に沿う方向、ラジアルは横から軸を押す方向です。設問の針状ころ軸受は横からの荷重を支えます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。自動調心ころ軸受はラジアル荷重に加え両方向のアキシアル荷重を負担できます。記述は適切です。",
+      "say": "アの「自動調心ころは軸方向の両側を受ける」は適切です。軸の傾きに対応する構造も持ちます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。円すいころ軸受はラジアル荷重と一方向のアキシアル荷重を受ける構造です。組合せて両方向に対応させます。",
+      "say": "イの「円すいころは横向きと軸方向の片側を受ける」は、ころが円すい形のためです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。円筒ころ軸受はころと軌道輪の接触によりラジアル荷重を支えます。記述は適切です。",
+      "say": "ウの「円筒ころはラジアル荷重を受ける」は適切です。軸を横から押す力を支えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "一方向のアキシアル荷重を負荷できるという記述が不適切です。",
+      "say": "荷重が軸の向きか、軸を横から押す向きかを先に確認します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "円すいころ軸受は、ラジアル荷重や1方向のアキシアル荷重を負荷できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -179,10 +179,27 @@
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "針状ころ軸受は、一方向のアキシアル荷重を負荷できる。",
-      "error_span": "針状ころ軸受は、一方向のアキシアル荷重を負荷できる。",
+      "judgement_span": "一方向のアキシアル荷重を負荷できる。",
+      "error_span": "一方向のアキシアル荷重を負荷できる。",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "軸受にかかる荷重",
+      "rows": [
+        [
+          "ラジアル",
+          "軸に直角な方向"
+        ],
+        [
+          "アキシアル",
+          "軸に沿う方向"
+        ]
+      ]
     }
   ]
 }

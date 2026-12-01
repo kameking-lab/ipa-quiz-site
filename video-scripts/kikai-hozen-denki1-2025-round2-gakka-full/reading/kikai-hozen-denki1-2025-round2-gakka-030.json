@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。印加電圧を低くする、という記述です。",
+      "say": "正解はイ。電圧を低くすると、たくわえる電荷は増えません。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "キューイコールシーブイなので、静電容量が同じまま印加電圧を低くすると電荷は減ります。",
+      "say": "イの「印加電圧を低くする」は、電荷を増やす処置ではありません。電荷はたくわえた電気の量です。同じコンデンサでは、電圧を下げるとたくわえる量も減ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。極板間隔を狭くすると静電容量シーが増え、電圧が同じならキューイコールシーブイで蓄えられる電荷は増えます。",
+      "say": "アの「極板の間を狭くする」は、たくわえやすさを上げる処置です。",
       "transform_codes": [
         "formula",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。平行平板の静電容量は極板面積に比例します。面積を大きくすると同じ電圧でも蓄えられる電荷が増えます。",
+      "say": "ウの「極板の面積を大きくする」も、同じ電圧で電荷を多くたくわえられるようにします。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。誘電率を高くすると静電容量が増えます。同じ電圧で保持できる電荷を増やす処置として適切です。",
+      "say": "エの「誘電率が高い物を入れる」は、板の間の材料を替えて、たくわえやすさを上げる処置です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "増加させる処置として不適切です。",
+      "say": "同じ容量で電圧を下げると電荷は減り、同じ電圧で容量を増やすと電荷は増えます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "極板の間隔を狭くする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "極板の面積を大きくする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "極板間に誘電率が高い物質を挿入する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -211,6 +211,27 @@
       "literal": "C",
       "meaning": "英字または略記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "コンデンサの電荷",
+      "rows": [
+        [
+          "関係",
+          "電荷 ＝ 静電容量 × 電圧"
+        ],
+        [
+          "電圧を下げる",
+          "容量が同じなら電荷は減る"
+        ],
+        [
+          "容量を増やす",
+          "電圧が同じなら電荷は増える"
+        ]
+      ]
     }
   ]
 }

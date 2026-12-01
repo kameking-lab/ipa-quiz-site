@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はえ。電子が存在できる帯域を許容帯域といい、電子が存在できない帯域を伝導帯域といです。",
+      "say": "正解はエ。電子が存在できない帯域を、伝導帯域と呼んだ点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "電子が存在できない領域は禁制帯です。",
+      "say": "エの「電子が存在できないのが伝導帯域」は誤りです。電子が持てるエネルギーは範囲が決まっています。その間で電子が持てない範囲を禁制帯と呼びます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。光を当てた金属から電子が飛び出す現象を光電子放出といいます。現象と名称の対応は適切です。",
+      "say": "アの「金属に光を当てて電子が出る」は光電子放出です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。入射した電子の衝突により別の電子が表面から放出される現象は二次電子放出です。記述は適切です。",
+      "say": "イの「電子をぶつけて、表面から別の電子が出る」は二次電子放出です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。この組合せでは鉄が電子を受け取り負に帯電します。電子を失う側は正、得る側は負になることを押さえます。",
+      "say": "ウの「絹布でこすった鉄は負に帯電する」は、設問の組合せで鉄が電子を受け取る側であることを示します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "伝導帯は電子が存在でき、電気伝導に寄与する許容帯の一つです。",
+      "say": "伝導帯は電子が入れる帯で、電子が存在できないところは禁制帯です。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "金属の表面に光を当てると電子が放出される現象を光電子放出という。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "金属表面に衝突した電子によって励起された表面の電子が外部に放出される現象を二次電子放出という。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -174,16 +174,33 @@
       "verdict": "incorrect",
       "judgement_span": "絹布で静電気が発生するまで摩擦された鉄は、負電荷に帯電している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "電子が存在できる帯域を許容帯域といい、電子が存在できない帯域を伝導帯域とい",
-      "error_span": "電子が存在できる帯域を許容帯域といい、電子が存在できない帯域を伝導帯域とい",
+      "judgement_span": "電子が存在できない帯域を伝導帯域",
+      "error_span": "電子が存在できない帯域を伝導帯域",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "電子のエネルギーの範囲",
+      "rows": [
+        [
+          "伝導帯",
+          "電子が存在できる"
+        ],
+        [
+          "禁制帯",
+          "電子が存在できない"
+        ]
+      ]
     }
   ]
 }

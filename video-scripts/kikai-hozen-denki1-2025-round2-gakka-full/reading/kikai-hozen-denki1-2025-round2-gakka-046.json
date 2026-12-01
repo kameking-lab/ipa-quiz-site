@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はえ。毎分400回転です。",
+      "say": "正解はエ。大歯車は毎分400回転します。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "かみ合う二つの歯車の回転数は、歯数に反比例します。大歯車の歯数は小歯車の2倍なので、回転数は半分です。",
+      "say": "条件は小さい歯車が20歯で毎分800回転、大きい歯車が40歯です。かみ合う所では、同じ時間に送り合う歯の数が同じです。大きい歯車には2倍の歯があるので、回転は半分です。800に20を掛けて40で割ると400です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -126,7 +126,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "毎分800回転の半分で、大歯車は毎分400回転です。",
+      "say": "かみ合う歯車は、歯が多い方が、その割合に応じてゆっくり回ります。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -163,6 +163,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "歯車の回転数を比べる",
+      "rows": [
+        [
+          "歯数の比",
+          "20 ÷ 40 ＝ 1/2"
+        ],
+        [
+          "大歯車の回転数",
+          "800 × (1/2) ＝ 400 回/分"
+        ]
+      ],
+      "pinned_numbers": [
+        "小歯車 20歯・800 回/分",
+        "大歯車 40歯"
+      ],
+      "progressive": true
     }
   ]
 }

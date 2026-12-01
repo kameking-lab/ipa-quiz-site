@@ -98,7 +98,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。電源から流れる全電流は0.5アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "50オーム2本の並列抵抗は25オームで、5オームを加えると一方の枝は30オームです。30オームと20オームを並列につなぐと全体は12オームです。",
+      "say": "条件は電源が6ボルトです。50オーム2つの並列部分に5オームが直列で、その枝と20オームの枝が並列です。まず同じ50オームを2本並べると25オームです。そこに5を足した枝は30です。30と20の並列は、掛けた600を和の50で割り、12オームです。最後に6ボルトを12オームで割ると、0.5アンペアです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -116,7 +116,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源電圧6ボルトを12オームで割ると、全電流は0.5アンペアです。",
+      "say": "内側の並列を先にまとめ、枝を1つの抵抗にしてから全電流を求めます。",
       "transform_codes": [],
       "choice_label": "○"
     }
@@ -125,7 +125,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "下図に示す回路に流れる電流Iは、0.5Aである。",
+      "judgement_span": "電流Iは、0.5Aである",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -133,7 +133,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "下図に示す回路に流れる電流Iは、0.5Aである。",
+      "judgement_span": "電流Iは、0.5Aである",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -156,6 +156,38 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "枝をまとめて電流を求める",
+      "rows": [
+        [
+          "内側の並列",
+          "50 ÷ 2 ＝ 25 Ω"
+        ],
+        [
+          "片方の枝",
+          "25 ＋ 5 ＝ 30 Ω"
+        ],
+        [
+          "全体の抵抗",
+          "30 × 20 ÷ (30 ＋ 20) ＝ 12 Ω"
+        ],
+        [
+          "電流",
+          "6 V ÷ 12 Ω ＝ 0.5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源 6 V",
+        "並列 50 Ω・50 Ω",
+        "直列 5 Ω",
+        "別の枝 20 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

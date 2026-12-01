@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はえ。エーは9、ビーは19です。",
+      "say": "正解はエ。印字するのはエーが9、ビーが19です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ビーは最初に4、次に10になり、いずれも13以下です。その都度エーに3を足して続けます。エーが9のとき、ビーは10足す9で19になり、印字して終了します。",
+      "say": "条件は、最初のエーが3、ビーが1で、ビーが13を超えたら止まります。最初に3と1を足してビーは4です。13以下なのでエーを6にします。次はビーが4足す6で10です。続いてエーを9にし、ビーは10足す9で19です。13を超えたので、その時点の9と19を印字します。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "初めてビーが13を超えるときの値は、エーが9、ビーが19です。",
+      "say": "足した後で13を超えたかを確認し、超えた回の値を答えます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -188,6 +188,36 @@
       "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "条件を満たすまで繰り返す",
+      "rows": [
+        [
+          "最初",
+          "A 3・B 1"
+        ],
+        [
+          "1回目",
+          "A 3・B 4、続行"
+        ],
+        [
+          "2回目",
+          "A 6・B 10、続行"
+        ],
+        [
+          "3回目",
+          "A 9・B 19、印字"
+        ]
+      ],
+      "pinned_numbers": [
+        "初期値 A 3・B 1",
+        "停止条件 Bが13を超える"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。時間稼働率は90パーセントです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "時間稼働率は、負荷時間ひく停止時間、割る負荷時間です。",
+      "say": "使う条件は、負荷時間が2,000時間、止まった時間が200時間です。基準と実際のサイクルタイムや不良の個数は、作業速度や品質を見る別の数値です。2,000から200を引くと動いた時間は1,800です。2,000で割ると0.9で、90パーセントです。",
       "transform_codes": [
         "format",
         "formula"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2000ひく200、割る2000かける100イコール90パーセントとなり、80パーセントではありません。",
+      "say": "時間稼働率は、動かす予定だった時間のうち、実際に動いた時間の割合です。",
       "transform_codes": [
         "format",
         "formula",
@@ -112,15 +112,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ある設備において、基準サイクルタイムが1分30秒、実際サイクルタイムが3分、加工数量が18,000個、不良数量が100個、負荷時間が2,000時間、停止時間が200時間であった。このときの時間稼働率は、80%である。",
-      "error_span": "ある設備において、基準サイクルタイムが1分30秒、実際サイクルタイムが3分、加工数量が18,000個、不良数量が100個、負荷時間が2,000時間、停止時間が200時間であった。このときの時間稼働率は、80%である。",
+      "judgement_span": "時間稼働率は、80%",
+      "error_span": "時間稼働率は、80%",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ある設備において、基準サイクルタイムが1分30秒、実際サイクルタイムが3分、加工数量が18,000個、不良数量が100個、負荷時間が2,000時間、停止時間が200時間であった。このときの時間稼働率は、80%である。",
+      "judgement_span": "時間稼働率は、80%",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -171,6 +171,28 @@
       "literal": "=",
       "meaning": "演算、範囲または参照の記号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "時間稼働率",
+      "rows": [
+        [
+          "実際に動いた時間",
+          "2,000 − 200 ＝ 1,800 h"
+        ],
+        [
+          "割合",
+          "1,800 ÷ 2,000 × 100 ＝ 90 %"
+        ]
+      ],
+      "pinned_numbers": [
+        "負荷時間 2,000 h",
+        "停止時間 200 h"
+      ],
+      "progressive": true
     }
   ]
 }

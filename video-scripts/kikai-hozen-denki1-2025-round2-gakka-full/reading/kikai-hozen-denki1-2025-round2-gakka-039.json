@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はい。負荷と並列にシー方式の保護回路を使用する、という記述です。",
+      "say": "正解はイ。コンデンサだけを負荷と並列にするシー方式は不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コンデンサだけを負荷と並列に置くシー方式は、接点投入時の充電電流などの問題があります。",
+      "say": "イの「シー方式」は、コンデンサだけを入れる方式です。コンデンサは電気をためる部品です。接点を閉じたときに充電する電流が急に流れ、接点に負担がかかることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "あ。バリスタは電圧上昇時に抵抗が下がり、誘導負荷の遮断サージを抑える保護に使用できます。",
+      "say": "アの「バリスタ方式」は、電圧の急な上昇を抑える部品で保護します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "う。抵抗とコンデンサを組み合わせたシーアール方式は、遮断時の急な電圧変化を抑える接点保護に使えます。",
+      "say": "ウの「シーアール方式」は、コンデンサと抵抗を合わせ、急な電圧や電流の変化を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "え。直流誘導負荷に並列のダイオードは、遮断時にコイル電流の還流経路を作り、逆起電力を抑えます。",
+      "say": "エの「ダイオード方式」は、接点を切った後にコイルの電流の通り道を作り、電圧の跳ね上がりを抑えます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "この処置が不適切です。",
+      "say": "コイルへの電気を切った瞬間に出る高い電圧と、つないだ瞬間の電流を考えます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -161,14 +161,14 @@
       "verdict": "incorrect",
       "judgement_span": "負荷と並列にバリスタ方式の保護回路を使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "負荷と並列にC方式の保護回路を使用する。",
-      "error_span": "負荷と並列にC方式の保護回路を使用する。",
+      "judgement_span": "C方式の保護回路",
+      "error_span": "C方式の保護回路",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "負荷と並列にCR方式の保護回路を使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "負荷と並列にダイオード方式の保護回路を使用する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -205,6 +205,27 @@
     {
       "claim": "コンデンサだけを負荷と並列に置くC方式は、接点投入時の充電電流などの問題があります。この処置が不適切です。",
       "source": "https://www.fa.omron.co.jp/product/cautions/36/68/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "直流のコイルを切る接点の保護",
+      "rows": [
+        [
+          "バリスタ",
+          "高い電圧を抑える"
+        ],
+        [
+          "CR",
+          "抵抗とコンデンサを組み合わせる"
+        ],
+        [
+          "ダイオード",
+          "コイルの電流の戻り道を作る"
+        ]
+      ]
     }
   ]
 }
