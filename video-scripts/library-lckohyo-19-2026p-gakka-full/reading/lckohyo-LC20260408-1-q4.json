@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。舌付き座金と、厚みが変わる座金の図です。",
+      "say": "正解は四番。傾いた面に合わせて厚さが変わる座金を、舌付き座金とした組合せが不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -178,7 +178,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "原図、四、の座金は傾斜した部材面に合わせて厚さが変わる勾配座金であり、舌付き座金ではありません。舌付き座金は突き出した舌を折り曲げて、ナットなどの回転を機械的に止めるものです。一、は二つのナットを締め合わせるダブルナット、二、は切れ目とばね性のあるばね座金、三、は割りピンと組み合わせる溝付きナット、五、はばねナットです。",
+      "say": "四番は「舌付き座金」でしたが、金具の厚さが片側へ向かって変わる形です。これは傾いた面に合わせる勾配座金です。舌付き座金は、一部が舌のように突き出ています。その舌を折り曲げて、ナットなどが回らないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -190,7 +190,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "部材の傾斜を補う部品と、ねじの緩みを防ぐ部品の目的の違いを読み取ります。",
+      "say": "片側が厚いのが勾配座金で、折り曲げて回転を止める突起があるのが舌付き座金です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -227,8 +227,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "舌付き座金（図4）",
-      "error_span": "舌付き座金（図4）",
+      "judgement_span": "舌付き座金",
+      "error_span": "舌付き座金",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -254,6 +254,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "座金の形と使い方",
+      "rows": [
+        [
+          "勾配座金",
+          "片側が厚く、傾いた面に合わせる"
+        ],
+        [
+          "舌付き座金",
+          "突き出た舌を折って回転を止める"
+        ]
+      ],
+      "caption": "突起の有無と厚さに注目"
     }
   ]
 }
