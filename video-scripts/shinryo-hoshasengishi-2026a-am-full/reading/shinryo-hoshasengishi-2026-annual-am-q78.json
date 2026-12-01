@@ -1,0 +1,274 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q78",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "トモシンセシスで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "振り角は120 度以上である。"
+      },
+      {
+        "label_official": "2",
+        "text": "断層厚は振り角に依存しない。"
+      },
+      {
+        "label_official": "3",
+        "text": "循環器用X 線撮影装置で用いられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "回転中心と回転中心から離れた画像の空間分解能は同等である。"
+      },
+      {
+        "label_official": "5",
+        "text": "step and shoot 方式では一定の角度ごとにX 線管を止めて撮影する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "トモシンセシスで正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。トモシンセシス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トモシンセシスで正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。振り角は120度以上である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。断層厚は振り角に依存しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。循環器用エックス線撮影装置で用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。回転中心と回転中心から離れた画像の空間分解能は同等である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ステップ・アンド・シュート方式では一定の角度ごとにエックス線管を止めて撮影する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "トモシンセシスで正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。ステップ・アンド・シュート方式では一定の角度ごとにエックス線管を止めて撮影する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「一定角度ごとにエックス線管を止めて撮る」です。トモシンセシスは、限られた角度から撮った像を使って断面を作ります。この方法では、管を次の位置へ動かし、止まったところで撮ります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「振り角は120度以上」です。通常は数十度程度の限られた振り角で、120度以上を要する説明は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「断層の厚さは振り角によらない」です。断層厚や深さ方向の分解能は振り角に依存します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「循環器用装置で使う」です。循環器用装置での回転撮影によるコーンビームシー・ティーとは区別します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「中心と離れた場所で分解能が等しい」です。位置や幾何学条件の違いで空間分解能は変化し、回転中心と離れた位置で一律に同等とはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ステップ・アンド・シュートでは、管を動かす時間と、止めて撮る時間を分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "振り角は120 度以上である。",
+      "error_span": "振り角は120 度以上である。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "断層厚は振り角に依存しない。",
+      "error_span": "断層厚は振り角に依存しない。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "循環器用X 線撮影装置で用いられる。",
+      "error_span": "循環器用X 線撮影装置で用いられる。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "回転中心と回転中心から離れた画像の空間分解能は同等である。",
+      "error_span": "回転中心と回転中心から離れた画像の空間分解能は同等である。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "step and shoot 方式では一定の角度ごとにX 線管を止めて撮影する。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "step and shoot",
+      "meaning": "ステップ・アンド・シュート",
+      "reading": "ステップ・アンド・シュート"
+    },
+    {
+      "literal": "CT",
+      "meaning": "シー・ティー",
+      "reading": "シー・ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "ステップ・アンド・シュート",
+      "rows": [
+        [
+          "移動",
+          "次の角度へ動かす"
+        ],
+        [
+          "停止",
+          "止めて1枚撮影"
+        ],
+        [
+          "繰り返し",
+          "別の角度の画像を集める"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

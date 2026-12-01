@@ -1,0 +1,138 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=3",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "毒きのこによる食中毒の症状は、嘔吐、腹痛、下痢などを主とする胃腸型\n\n   と、散瞳、そう状態、筋肉硬直などを主とする神経型がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。毒きのこの中毒症状。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "毒きのこによる食中毒の症状は、嘔吐、腹痛、下痢などを主とする胃腸型と、散瞳、そう状態、筋肉硬直などを主とする神経型がある。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。問題の記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "「毒きのこの症状には胃腸型と神経型がある」は正しいです。胃腸型では吐き気や腹痛、下痢などが中心です。神経型では瞳孔が開く、筋肉が硬くなるなどの症状があります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "毒きのこは、種類によって胃腸にも神経にも症状を出します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "毒きのこによる食中毒の症状は、嘔吐、腹痛、下痢などを主とする胃腸型\n\n   と、散瞳、そう状態、筋肉硬直などを主とする神経型がある。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "毒きのこによる食中毒の症状は、嘔吐、腹痛、下痢などを主とする胃腸型\n\n   と、散瞳、そう状態、筋肉硬直などを主とする神経型がある。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "毒きのこの症状の例",
+      "rows": [
+        [
+          "胃腸型",
+          "嘔吐・腹痛・下痢など"
+        ],
+        [
+          "神経型",
+          "散瞳・筋肉硬直など"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

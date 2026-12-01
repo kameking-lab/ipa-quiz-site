@@ -1,0 +1,251 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "TEW 法で推定される散乱線成分を表す式はどれか。ただし、メインウインドウ幅をW1、低エネルギー側サブウインドウのカウントとウインドウ幅をClow、W2、高エネルギー側サブウインドウとウインドウ幅をChigh、W3 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(Clow＋Chigh)×W1/2"
+      },
+      {
+        "label_official": "2",
+        "text": "(Clow＋Chigh)×W1/(W2＋W3)"
+      },
+      {
+        "label_official": "3",
+        "text": "(Clow/W2＋Chigh/W3)×W1/2"
+      },
+      {
+        "label_official": "4",
+        "text": "(Clow/W2＋Chigh/W3)×W1"
+      },
+      {
+        "label_official": "5",
+        "text": "(W2/Clow＋W3/Chigh)×W1/2"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ティー・イー・ダブリュー法で推定される散乱線成分を表す式はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。散乱線の推定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティー・イー・ダブリュー法で推定される散乱線成分を表す式はどれか。ただし、メインウインドウ幅をダブリュー1とします。低エネルギー側サブウインドウのカウントとウインドウ幅を、それぞれシー・ロー、ダブリュー2とします。高エネルギー側サブウインドウのカウントとウインドウ幅を、それぞれシー・ハイ、ダブリュー3とします。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー・ローとシー・ハイの和にダブリュー1を掛け、2で割ります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シー・ローとシー・ハイの和にダブリュー1を掛け、ダブリュー2とダブリュー3の和で割ります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー・ローをダブリュー2で割った値と、シー・ハイをダブリュー3で割った値を足します。その和にダブリュー1を掛け、2で割ります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー・ローをダブリュー2で割った値と、シー・ハイをダブリュー3で割った値を足します。その和にダブリュー1を掛けます。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ダブリュー2をシー・ローで割った値と、ダブリュー3をシー・ハイで割った値を足します。その和にダブリュー1を掛け、2で割ります。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ティー・イー・ダブリュー法で推定される散乱線成分を表す式はどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。シー・ローをダブリュー2で割った値と、シー・ハイをダブリュー3で割った値を足します。その和にダブリュー1を掛け、2で割ります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「左右の計数を各幅で割って平均し、中央の幅を掛ける」です。条件は、外側の幅がダブリュー2と3、中央がダブリュー1です。まず両側の計数を幅で割ります。次に両方を足して2で割ります。最後に中央の幅を掛け、散乱線の計数を見積もります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "左右の測定値はそのまま平均せず、それぞれ幅1単位当たりの量にそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(Clow＋Chigh)×W1/2",
+      "error_span": "(Clow＋Chigh)×W1/2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(Clow＋Chigh)×W1/(W2＋W3)",
+      "error_span": "(Clow＋Chigh)×W1/(W2＋W3)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "(Clow/W2＋Chigh/W3)×W1/2",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(Clow/W2＋Chigh/W3)×W1",
+      "error_span": "(Clow/W2＋Chigh/W3)×W1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "(W2/Clow＋W3/Chigh)×W1/2",
+      "error_span": "(W2/Clow＋W3/Chigh)×W1/2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TEW",
+      "meaning": "ティー・イー・ダブリュー",
+      "reading": "ティー・イー・ダブリュー"
+    },
+    {
+      "literal": "(Clow＋Chigh)×W1/2",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シー・ローとシー・ハイの和にダブリュー1を掛け、2で割ります"
+    },
+    {
+      "literal": "(Clow＋Chigh)×W1/(W2＋W3)",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シー・ローとシー・ハイの和にダブリュー1を掛け、ダブリュー2とダブリュー3の和で割ります"
+    },
+    {
+      "literal": "(Clow/W2＋Chigh/W3)×W1/2",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シー・ローをダブリュー2で割った値と、シー・ハイをダブリュー3で割った値を足します。その和にダブリュー1を掛け、2で割ります"
+    },
+    {
+      "literal": "(Clow/W2＋Chigh/W3)×W1",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シー・ローをダブリュー2で割った値と、シー・ハイをダブリュー3で割った値を足します。その和にダブリュー1を掛けます"
+    },
+    {
+      "literal": "(W2/Clow＋W3/Chigh)×W1/2",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ダブリュー2をシー・ローで割った値と、ダブリュー3をシー・ハイで割った値を足します。その和にダブリュー1を掛け、2で割ります"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "TEW法で散乱線を見積もる",
+      "rows": [
+        [
+          "幅当たりの計数",
+          "Clow/W2 と Chigh/W3"
+        ],
+        [
+          "両側の平均",
+          "(Clow/W2 ＋ Chigh/W3) ÷ 2"
+        ],
+        [
+          "中央の散乱線",
+          "平均 × W1"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "中央の幅 W1",
+        "両側の幅 W2・W3",
+        "両側の計数 Clow・Chigh"
+      ]
+    }
+  ]
+}

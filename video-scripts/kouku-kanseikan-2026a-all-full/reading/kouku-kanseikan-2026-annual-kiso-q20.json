@@ -1,0 +1,231 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-kiso-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "ある仕事を仕上げるのに要する時間は、Aが1人で行うと6時間、BとCが2人で行うと4時間、AとCが2人で行うと3時間である。この仕事をA、B、Cの3人で行った場合、仕上げるのに要する時間はいくらか。\nただし、A、B、Cが1時間当たりに行う仕事の量は、それぞれ常に一定であるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1時間24分"
+      },
+      {
+        "label_official": "2",
+        "text": "1時間48分"
+      },
+      {
+        "label_official": "3",
+        "text": "2時間"
+      },
+      {
+        "label_official": "4",
+        "text": "2時間24分"
+      },
+      {
+        "label_official": "5",
+        "text": "2時間48分"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この仕事をエー、ビー、シーの3人で行った場合、仕上げるのに要する時間はいくらか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。共同作業の所要時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある仕事を仕上げるのに要する時間は、エーが1人で行うと6時間、ビーとシーが2人で行うと4時間、エーとシーが2人で行うと3時間である。この仕事をエー、ビー、シーの3人で行った場合、仕上げるのに要する時間はいくらか。ただし、エー、ビー、シーが1時間当たりに行う仕事の量は、それぞれ常に一定であるものとする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1時間24分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1時間48分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2時間24分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2時間48分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この仕事をエー、ビー、シーの3人で行った場合、仕上げるのに要する時間はいくらか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。2時間24分。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2時間24分」です。条件はエーが1人で6時間、ビーとシーで4時間です。仕事全体を1とすると、1時間でエーは6分の1、ビーとシーは4分の1進みます。足すと1時間に12分の5です。全体の1を12分の5で割ると、5分の12時間、つまり2時間24分です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "所要時間を足すのではなく、1時間に進む仕事の割合を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1時間24分",
+      "error_span": "1時間24分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1時間48分",
+      "error_span": "1時間48分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2時間",
+      "error_span": "2時間",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2時間24分",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2時間48分",
+      "error_span": "2時間48分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "3人で仕事を終える時間",
+      "rows": [
+        [
+          "1時間当たり",
+          "1/6 ＋ 1/4 ＝ 5/12"
+        ],
+        [
+          "全体に必要な時間",
+          "1 ÷ 5/12 ＝ 12/5時間"
+        ],
+        [
+          "時・分に換算",
+          "2時間24分"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A 1人で6時間",
+        "B・C 2人で4時間",
+        "仕事全体を1"
+      ]
+    }
+  ]
+}

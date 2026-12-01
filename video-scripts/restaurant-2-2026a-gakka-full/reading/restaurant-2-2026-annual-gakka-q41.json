@@ -1,0 +1,120 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=3",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "お客の不満や苦情はそれだけを捉えると、なんとかその場を処理できればと\n\n   いう考え方に陥りやすいが、対応や処理のしかた次第では、問題がさらに広\n\n   がる可能性を秘めている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。苦情の受け止めと処理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "お客の不満や苦情はそれだけを捉えると、なんとかその場を処理できればという考え方に陥りやすいが、対応や処理のしかた次第では、問題がさらに広がる可能性を秘めている。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。問題の記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "「不満や苦情は対応次第でさらに広がる」が正しいです。その場で話を終わらせても、原因が残れば問題は続きます。何が起きたかと、相手が何に困っているかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "苦情は起きた経緯を把握してから扱い、対応で問題を広げないようにします。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "お客の不満や苦情はそれだけを捉えると、なんとかその場を処理できればと\n\n   いう考え方に陥りやすいが、対応や処理のしかた次第では、問題がさらに広\n\n   がる可能性を秘めている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "お客の不満や苦情はそれだけを捉えると、なんとかその場を処理できればと\n\n   いう考え方に陥りやすいが、対応や処理のしかた次第では、問題がさらに広\n\n   がる可能性を秘めている。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ]
+}

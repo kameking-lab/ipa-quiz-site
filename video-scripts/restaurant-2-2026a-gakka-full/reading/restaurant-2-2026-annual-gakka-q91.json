@@ -1,0 +1,138 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q91",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=7",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "各種宴会等のセッティングにおいて、案内は入口付近にその日の宴会名と会\n\n   場名を見やすいように掲示し、場合によっては、案内係を入口近くのクロー\n\n   ク前や会場近くに配置して案内させる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問91。宴会の案内表示。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "各種宴会等のセッティングにおいて、案内は入口付近にその日の宴会名と会場名を見やすいように掲示し、場合によっては、案内係を入口近くのクローク前や会場近くに配置して案内させる。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。問題の記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "「入口に宴会名と会場名を掲示し、必要に応じて案内係も置く」が正しいです。宴会が複数あると、入口だけでは行き先が分かりません。名前の表示と、要所での人の案内を使い分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "宴会に来た人が入口から会場まで迷わないように案内します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "各種宴会等のセッティングにおいて、案内は入口付近にその日の宴会名と会\n\n   場名を見やすいように掲示し、場合によっては、案内係を入口近くのクロー\n\n   ク前や会場近くに配置して案内させる。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "各種宴会等のセッティングにおいて、案内は入口付近にその日の宴会名と会\n\n   場名を見やすいように掲示し、場合によっては、案内係を入口近くのクロー\n\n   ク前や会場近くに配置して案内させる。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "宴会の案内",
+      "rows": [
+        [
+          "入口",
+          "宴会名と会場名を掲示"
+        ],
+        [
+          "案内係",
+          "必要に応じて入口や会場の近くへ"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

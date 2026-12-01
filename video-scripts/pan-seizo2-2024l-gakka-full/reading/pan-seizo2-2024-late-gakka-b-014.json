@@ -1,0 +1,209 @@
+{
+  "question_id": "pan-seizo2-2024-late-gakka-b-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=6",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B37-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "B群 14"
+  },
+  "original": {
+    "prompt": "角形食パンにおいて、容積4800mLの食型に、型生地比容積が4になるように5個詰めで生地を詰める場合、1個当たりの生地重量として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "200g"
+      },
+      {
+        "label_official": "ロ",
+        "text": "220g"
+      },
+      {
+        "label_official": "ハ",
+        "text": "240g"
+      },
+      {
+        "label_official": "ニ",
+        "text": "260g"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "比容積を四にするには、生地一個当たりの重量はどれが正しいですか。一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。角形食パンの生地重量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "角形食パンにおいて、容積四千八百ミリリットルの食パンの型に、型生地比容積が四になるように五個詰めで生地を詰める場合、一個当たりの生地重量として、正しいものはどれか。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。二百グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。二百二十グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。二百四十グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。二百六十グラム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "比容積を四にするには、生地一個当たりの重量はどれが正しいですか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は、ハ。二百四十グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「240グラム」です。条件は、型が4800ミリリットル、比容積が4、詰める生地が5個です。比容積は生地1グラム当たりの型の容積です。4800を4で割ると、生地全体は1200グラムです。1200を5で割ると、1個当たり240グラムになります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "型の容積から全体の重さを出し、最後に生地の個数で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "200g",
+      "error_span": "200g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "220g",
+      "error_span": "220g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "240g",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "260g",
+      "error_span": "260g",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "体積の単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "g",
+      "meaning": "質量の単位",
+      "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "生地1個の重さ",
+      "rows": [
+        [
+          "全体の重さ",
+          "4,800 mL ÷ 4 mL/g ＝ 1,200 g"
+        ],
+        [
+          "1個の重さ",
+          "1,200 g ÷ 5 ＝ 240 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "型 4,800 mL",
+        "型生地比容積 4 mL/g",
+        "生地 5個"
+      ]
+    }
+  ]
+}

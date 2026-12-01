@@ -1,0 +1,243 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "1.5 T MRI 装置で最小バンド幅426 Hz、スライス選択傾斜磁場が最大20 mT･m⁻¹ のときの最小スライス厚［mm］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.2"
+      },
+      {
+        "label_official": "2",
+        "text": "0.5"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0"
+      },
+      {
+        "label_official": "4",
+        "text": "2.0"
+      },
+      {
+        "label_official": "5",
+        "text": "5.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "示した磁場と帯域幅での最小スライス厚はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。MRIのスライス厚。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1.5テスラエム・アール・アイ装置で最小バンド幅426ヘルツ、スライス選択傾斜磁場が最大20ミリテスラ毎メートルのときの最小スライス厚、単位はミリメートル、はどれか。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示した磁場と帯域幅での最小スライス厚はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。0.5。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「0.5ミリメートル」です。条件は、傾斜磁場が1メートル当たり0.020テスラ、帯域幅が426ヘルツです。周波数は1テスラ当たり約42.58メガヘルツ変化します。これを0.020倍して単位をそろえると、1ミリメートル当たり約852ヘルツです。帯域幅426を852で割って0.5ミリメートルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "周波数が位置によってどれだけ変わるかが分かれば、帯域幅から厚さを求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.2",
+      "error_span": "0.2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.5",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": "1.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": "2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5.0",
+      "error_span": "5.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁻¹",
+      "meaning": "指数",
+      "reading": "のマイナス1乗"
+    },
+    {
+      "literal": "T",
+      "meaning": "単位",
+      "reading": "テスラ"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "単位",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "mT･mのマイナス1乗",
+      "meaning": "単位",
+      "reading": "ミリテスラ毎メートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "エム・アール・アイ",
+      "reading": "エム・アール・アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "MRIで選ぶ断面の厚さ",
+      "rows": [
+        [
+          "周波数の勾配",
+          "42.58 MHz/T × 0.020 T/m ≒ 852 Hz/mm"
+        ],
+        [
+          "断面の厚さ",
+          "426 Hz ÷ 852 Hz/mm ≒ 0.5 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "傾斜磁場 0.020 T/m",
+        "帯域幅 426 Hz",
+        "水素の周波数係数 42.58 MHz/T"
+      ]
+    }
+  ]
+}

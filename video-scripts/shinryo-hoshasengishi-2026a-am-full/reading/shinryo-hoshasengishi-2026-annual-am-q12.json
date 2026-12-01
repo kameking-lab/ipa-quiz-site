@@ -1,0 +1,281 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "生物学的半減期をTb、物理的半減期をTp とすると有効半減期を表すのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Tb ＋Tp"
+      },
+      {
+        "label_official": "2",
+        "text": "Tb －Tp"
+      },
+      {
+        "label_official": "3",
+        "text": "1/Tb ＋1/Tp"
+      },
+      {
+        "label_official": "4",
+        "text": "（Tb ＋Tp）/2"
+      },
+      {
+        "label_official": "5",
+        "text": "TbTp/（Tb ＋Tp）"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "生物学的半減期をティー・ビー、物理的半減期をティー・ピーとすると有効半減期を表すのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。放射性物質の半減期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生物学的半減期をティー・ビー、物理的半減期をティー・ピーとすると有効半減期を表すのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ティー・ビー足すティー・ピー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ティー・ビー引くティー・ピー。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ティー・ビーの逆数とティー・ピーの逆数を足したもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ティー・ビーとティー・ピーを足して、2で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分子はティー・ビーとティー・ピーの積、分母はティー・ビーとティー・ピーの和。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生物学的半減期をティー・ビー、物理的半減期をティー・ピーとすると有効半減期を表すのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。分子はティー・ビーとティー・ピーの積、分母はティー・ビーとティー・ピーの和。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2つの半減期の積を、2つの半減期の和で割る」です。生物学的半減期と物理的半減期が条件です。半減期は量が半分になるまでの時間です。それぞれを逆数にすると減る速さに対応します。逆数を足してから、再び逆数を取ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「2つの逆数を足す式」です。逆数を足しただけでは、時間ではなく速さの形です。もう1度逆数を取って時間に戻します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体から消える速さと放射能が減る速さを足すと、有効半減期が求められます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Tb ＋Tp",
+      "error_span": "Tb ＋Tp",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Tb －Tp",
+      "error_span": "Tb －Tp",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1/Tb ＋1/Tp",
+      "error_span": "1/Tb ＋1/Tp",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（Tb ＋Tp）/2",
+      "error_span": "（Tb ＋Tp）/2",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "TbTp/（Tb ＋Tp）",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Tb",
+      "meaning": "ティー・ビー",
+      "reading": "ティー・ビー"
+    },
+    {
+      "literal": "Tp",
+      "meaning": "ティー・ピー",
+      "reading": "ティー・ピー"
+    },
+    {
+      "literal": "Te",
+      "meaning": "ティー・イー",
+      "reading": "ティー・イー"
+    },
+    {
+      "literal": "+",
+      "meaning": "正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "Tb ＋Tp",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ビー足すティー・ピー"
+    },
+    {
+      "literal": "Tb －Tp",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ビー引くティー・ピー"
+    },
+    {
+      "literal": "1/Tb ＋1/Tp",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ビーの逆数とティー・ピーの逆数を足したもの"
+    },
+    {
+      "literal": "（Tb ＋Tp）/2",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ティー・ビーとティー・ピーを足して、2で割ったもの"
+    },
+    {
+      "literal": "TbTp/（Tb ＋Tp）",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "分子はティー・ビーとティー・ピーの積、分母はティー・ビーとティー・ピーの和"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "有効半減期の式",
+      "rows": [
+        [
+          "速さを合わせる",
+          "1/Tb ＋ 1/Tp"
+        ],
+        [
+          "時間に戻す",
+          "Tb × Tp ÷ (Tb ＋ Tp)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "生物学的半減期 Tb",
+        "物理的半減期 Tp"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "question_id": "josanshi-2025-annual-pm-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "ジェンダー・アイデンティティについて正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "生涯にわたって固定的である。"
+      },
+      {
+        "label_official": "2",
+        "text": "最初に形成されるのは10～12 歳である。"
+      },
+      {
+        "label_official": "3",
+        "text": "「男である」\n「女である」のどちらかに自認される。"
+      },
+      {
+        "label_official": "4",
+        "text": "ジェンダー・アイデンティティの発達は社会的・文化的な影響を受ける。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ジェンダー・アイデンティティについて正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ジェンダー・アイデンティティ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジェンダー・アイデンティティについて正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。生涯にわたって固定的である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。最初に形成されるのは10から12歳である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。男である、女である、のどちらかに自認される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジェンダー・アイデンティティの発達は社会的・文化的な影響を受ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジェンダー・アイデンティティについて正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。ジェンダー・アイデンティティの発達は社会的・文化的な影響を受ける。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「社会的・文化的な影響を受ける」です。ジェンダー・アイデンティティは、自分の性別についての認識です。発達には、本人の経験だけでなく、周りの人や文化などの環境も関わります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「生涯にわたり固定」です。生涯を通じて必ず不変とはいえず、自己認識が変化する人もいる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「初めてできるのは10歳から12歳」です。幼児期から形成がみられ、10から12歳で初めて形成されるわけではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「男性か女性のどちらかだけ」です。男性・女性の二者択一に限らない性自認も存在します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "性別についての自分の認識の発達には、社会や文化も関わります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "生涯にわたって固定的である。",
+      "error_span": "生涯にわたって固定的である。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "最初に形成されるのは10～12 歳である。",
+      "error_span": "最初に形成されるのは10～12 歳である。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「男である」\n「女である」のどちらかに自認される。",
+      "error_span": "「男である」\n「女である」のどちらかに自認される。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ジェンダー・アイデンティティの発達は社会的・文化的な影響を受ける。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数量の範囲",
+      "reading": "から"
+    }
+  ]
+}

@@ -1,0 +1,271 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q86",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "DLP で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "撮影1 回当たりの実効線量である。"
+      },
+      {
+        "label_official": "2",
+        "text": "CT 画像の空間分解能を示す指標である。"
+      },
+      {
+        "label_official": "3",
+        "text": "スライス厚当たりの平均吸収線量である。"
+      },
+      {
+        "label_official": "4",
+        "text": "全撮影範囲のCTDIvol を積算した値である。"
+      },
+      {
+        "label_official": "5",
+        "text": "CT 画像のコントラスト分解能を示す指標である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ディー・エル・ピーで正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。CTの線量長積。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディー・エル・ピーで正しいのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。撮影1回当たりの実効線量である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シー・ティー画像の空間分解能を示す指標である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スライス厚当たりの平均吸収線量である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。全撮影範囲のシー・ティー・ディー・アイ・ボリュームを積算した値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー・ティー画像のコントラスト分解能を示す指標である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディー・エル・ピーで正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。全撮影範囲のシー・ティー・ディー・アイ・ボリュームを積算した値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「全撮影範囲のシー・ティー・ディー・アイ・ボリュームを積算」です。これは撮影装置の線量を示す指標です。ディー・エル・ピーは、その値を撮影した範囲全体で積み上げます。単位はミリグレイセンチメートルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「1回の実効線量」です。実効線量を推定するには部位別の換算等が必要で、ディー・エル・ピー自体とは異なる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「空間分解能」です。ディー・エル・ピーは線量指標で、空間分解能を表さない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「スライス厚当たりの平均吸収線量」です。スライス厚当たりの平均吸収線量という定義ではなく、線量長積です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「コントラスト分解能」です。線量指標であり、コントラスト分解能を表さない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "線量長積は、線量の指標を撮影した長さにわたって足し合わせた量です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "撮影1 回当たりの実効線量である。",
+      "error_span": "撮影1 回当たりの実効線量である。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CT 画像の空間分解能を示す指標である。",
+      "error_span": "CT 画像の空間分解能を示す指標である。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "スライス厚当たりの平均吸収線量である。",
+      "error_span": "スライス厚当たりの平均吸収線量である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "全撮影範囲のCTDIvol を積算した値である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CT 画像のコントラスト分解能を示す指標である。",
+      "error_span": "CT 画像のコントラスト分解能を示す指標である。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DLP",
+      "meaning": "ディー・エル・ピー",
+      "reading": "ディー・エル・ピー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "シー・ティー",
+      "reading": "シー・ティー"
+    },
+    {
+      "literal": "CTDIvol",
+      "meaning": "シー・ティー・ディー・アイ・ボリューム",
+      "reading": "シー・ティー・ディー・アイ・ボリューム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "CTの線量長積",
+      "rows": [
+        [
+          "線量の指標",
+          "CTDIvol"
+        ],
+        [
+          "撮影範囲を考慮",
+          "DLP・単位は mGy·cm"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

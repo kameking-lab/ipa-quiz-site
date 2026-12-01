@@ -1,0 +1,331 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-kiso-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "同一平面上にあるX駅、Y駅、Aの家、Bの家の位置関係について次のことが分かっているとき、確実にいえるのはどれか。\n\n○ X駅は、Y駅のちょうど南東の方角にある。\n○ Bの家は、Y駅の真東4kmの位置にある。\n○ Aの家は、Bの家の真南8kmの位置にある。\n○ Aの家から真北に2km進むと、X駅が真東に見える。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aの家から見ると、Y駅はちょうど北東の方角にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aの家からX駅までの距離は、X駅からY駅までの距離の半分である。"
+      },
+      {
+        "label_official": "3",
+        "text": "Aの家からY駅までの距離は、Bの家からX駅までの距離より大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "Bの家からY駅までの距離は、Aの家とBの家の中間点からY駅までの距離より大きい。"
+      },
+      {
+        "label_official": "5",
+        "text": "Bの家から見ると、X駅とY駅の中間点はちょうど南西の方角にある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "駅と家について、示した位置関係から確実にいえるのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。駅と家の位置関係。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同一平面上にあるエックス駅、ワイ駅、エーの家、ビーの家の位置関係について次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件。エックス駅は、ワイ駅のちょうど南東の方角にある。次の条件。ビーの家は、ワイ駅の真東4キロメートルの位置にある。次の条件。エーの家は、ビーの家の真南8キロメートルの位置にある。次の条件。エーの家から真北に2キロメートル進むと、エックス駅が真東に見える。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーの家から見ると、ワイ駅はちょうど北東の方角にある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの家からエックス駅までの距離は、エックス駅からワイ駅までの距離の半分である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーの家からワイ駅までの距離は、ビーの家からエックス駅までの距離より大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーの家からワイ駅までの距離は、エーの家とビーの家の中間点からワイ駅までの距離より大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビーの家から見ると、エックス駅とワイ駅の中間点はちょうど南西の方角にある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "駅と家について、示した位置関係から確実にいえるのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。エーの家からワイ駅までの距離は、ビーの家からエックス駅までの距離より大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーの家からワイ駅の方が、ビーの家からエックス駅より遠い」です。条件は東4キロ、南8キロ、北に戻る分が2キロです。直角三角形では、縦横の差の二乗の和が距離の二乗です。ワイ駅を基準にして、東と北を正とします。ビーの家は東に4キロメートル、エーの家はそこから南に8キロメートルです。エックス駅はエーの家より2キロメートル北で、ワイ駅の真南東にあるので、ワイ駅から東に6、南に6キロメートルです。エーの家からワイ駅までの距離の二乗は16足す64で80、ビーの家からエックス駅までの二乗は4足す36で40です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "「ワイ駅が北東にある」という向きから見ます。1番について。エーからワイは西に4キロメートル、北に8キロメートルであり、北東ではありません。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "「エーからエックスまでは、エックスからワイまでの半分」を確かめます。2番について。エーの家は東に4、南に8キロメートル、エックス駅は東に6、南に6キロメートルです。二地点の距離の二乗は2の二乗を二つ足して8です。一方、ワイ駅からエックス駅までの距離の二乗は6の二乗を二つ足して72で、距離は半分ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "「ビーからワイが、中間点からワイより遠い」という比較です。4番について。ビー・ワイイコール4キロメートル、中間点、4、マイナス4、からワイまでは平方根32キロメートルなので、大小関係は逆です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "「中間点はビーから真南西」という条件です。5番について。エックスとワイの中間点は、3、マイナス3。ビーから西に1キロメートル、南に3キロメートルなので、ちょうど南西45度ではありません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "距離の大小だけなら、東西と南北の差の2乗を足して比較できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aの家から見ると、Y駅はちょうど北東の方角にある。",
+      "error_span": "Aの家から見ると、Y駅はちょうど北東の方角にある。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aの家からX駅までの距離は、X駅からY駅までの距離の半分である。",
+      "error_span": "Aの家からX駅までの距離は、X駅からY駅までの距離の半分である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Aの家からY駅までの距離は、Bの家からX駅までの距離より大きい。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Bの家からY駅までの距離は、Aの家とBの家の中間点からY駅までの距離より大きい。",
+      "error_span": "Bの家からY駅までの距離は、Aの家とBの家の中間点からY駅までの距離より大きい。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Bの家から見ると、X駅とY駅の中間点はちょうど南西の方角にある。",
+      "error_span": "Bの家から見ると、X駅とY駅の中間点はちょうど南西の方角にある。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "ワイ",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "km",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "−",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "BY",
+      "meaning": "ビー・ワイ",
+      "reading": "ビー・ワイ"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": ",",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "2地点間の距離を比べる",
+      "rows": [
+        [
+          "X駅の位置",
+          "Y駅から東6 km・南6 km"
+        ],
+        [
+          "Aの家とY駅",
+          "4² ＋ 8² ＝ 80 km²"
+        ],
+        [
+          "Bの家とX駅",
+          "2² ＋ 6² ＝ 40 km²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "BはYの東4 km",
+        "AはBの南8 km",
+        "XはAより北2 km"
+      ]
+    }
+  ]
+}

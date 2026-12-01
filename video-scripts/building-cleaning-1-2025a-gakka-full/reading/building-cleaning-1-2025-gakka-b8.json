@@ -1,0 +1,204 @@
+{
+  "question_id": "building-cleaning-1-2025-gakka-b8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "official_question_label": "B群 問8"
+  },
+  "original": {
+    "prompt": "フロアーポリッシュの性能評価に関する記述として、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "床面に対する照明の良いところを選ぶ"
+      },
+      {
+        "label_official": "イ",
+        "text": "タイルの色調は単一色調を選ぶ"
+      },
+      {
+        "label_official": "ウ",
+        "text": "試験に使用する床は施工直後のものを選ぶ"
+      },
+      {
+        "label_official": "エ",
+        "text": "試験期間は最低１か月程度を予定する"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "フロアーポリッシュの性能評価に関する記述として、最も不適切なものはどれか。一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。床用ポリッシュの評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フロアーポリッシュの性能評価に関する記述として、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。床面に対する照明の良いところを選ぶ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。タイルの色調は単一色調を選ぶ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。試験に使用する床は施工直後のものを選ぶ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。試験期間は最低一か月程度を予定する。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フロアーポリッシュの性能評価に関する記述として、最も不適切なものはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。試験に使用する床は施工直後のものを選ぶです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの「施工直後の床を試験に使う」が不適切です。フロアーポリッシュは、床を保護して仕上げる剤です。施工直後は床自体の状態が変わり、仕上げ剤の効果を比べにくくなります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「タイルの色調を1色にする」です。下地が同じ色なら、仕上がりの違いを比べやすくなります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "床用仕上げ剤を比べるときは、下地の状態や見え方をそろえます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "床面に対する照明の良いところを選ぶ",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "タイルの色調は単一色調を選ぶ",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "試験に使用する床は施工直後のものを選ぶ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "試験期間は最低１か月程度を予定する",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "床用仕上げ剤の試験条件",
+      "rows": [
+        [
+          "下地",
+          "状態が安定した床"
+        ],
+        [
+          "色調",
+          "そろえて比較"
+        ],
+        [
+          "照明",
+          "違いが見える条件"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

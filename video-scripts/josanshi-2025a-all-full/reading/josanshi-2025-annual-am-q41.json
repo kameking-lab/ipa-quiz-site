@@ -1,0 +1,269 @@
+{
+  "question_id": "josanshi-2025-annual-am-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文を読み39～41 の問いに答えよ。\n　A さん（36 歳、未妊婦）は4 か月前から月経中の下腹部痛が強くなっていることを\n自覚し、近くの産婦人科を受診した。月経は規則的で量は正常。\n既往歴：特記すべきことはない。\n生活歴：半年前に結婚し、結婚後も仕事を継続している。\n家族歴：A さんの母親は乳癌の手術歴があり、母方の祖母が乳癌で死亡している。\n身体所見：身長157 cm、体重52 kg。\n検査所見： 内診にて骨盤内に強い癒着や圧痛はみられない。経腟超音波検査で左卵巣\n内に3 cm 大の子宮内膜症性囊胞が確認された。\n\nA さんは「乳がん検診や検査の方法について知りたい」と言う。\n　A さんへの説明で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「CT 検査で検診を行います」"
+      },
+      {
+        "label_official": "2",
+        "text": "「超音波検査で悪性の確定診断ができます」"
+      },
+      {
+        "label_official": "3",
+        "text": "「A さんの年齢では超音波検査の有効性は低くなります」"
+      },
+      {
+        "label_official": "4",
+        "text": "「医療機関での定期検診と乳房自己検診の両方をすることが大切です」"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エーさんへの説明で適切なのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。家族歴に応じた乳房の相談。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問39から問41までの共通事例です。エーさん、36歳、未妊婦、は4か月前から月経中の下腹部痛が強くなっていることを自覚し、近くの産婦人科を受診した。月経は規則的で量は正常。既往歴、特記すべきことはない。生活歴、半年前に結婚し、結婚後も仕事を継続している。家族歴、エーさんの母親は乳癌の手術歴があり、母方の祖母が乳癌で死亡している。身体所見、身長157センチメートル、体重52キログラム。検査所見、内診にて骨盤内に強い癒着や圧痛はみられない。経腟超音波検査で左卵巣内に3センチメートル大の子宮内膜症性囊胞が確認された。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは、乳がん検診や検査の方法について知りたい、と言う。エーさんへの説明で適切なのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シー・ティー検査で検診を行います。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。超音波検査で悪性の確定診断ができます。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーさんの年齢では超音波検査の有効性は低くなります。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医療機関での定期検診と乳房自己検診の両方をすることが大切です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんへの説明で適切なのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。医療機関での定期検診と乳房自己検診の両方をすることが大切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「定期検診と乳房自己検診の両方」です。家族歴がある場合、いつどんな検査を受けるかを医療機関で相談します。自分でも、ふだんの乳房と違うところがないかを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「シーティーで検診」です。シー・ティーは一般的な乳癌検診の基本検査ではなく、問診・視触診や年齢に応じた画像検査を相談します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「超音波で悪性を確定」です。超音波でしこりの性状を調べられるが、悪性の確定には組織診などが必要です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「この年齢では超音波の有効性が低い」です。比較的若年で乳腺濃度が高い場合には超音波検査が有用な場合もあり、36歳だから有効性が低いとはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医療機関で自分に合う検診を相談し、日頃の乳房の変化にも気を配ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「CT 検査で検診を行います」",
+      "error_span": "「CT 検査で検診を行います」",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「超音波検査で悪性の確定診断ができます」",
+      "error_span": "「超音波検査で悪性の確定診断ができます」",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「A さんの年齢では超音波検査の有効性は低くなります」",
+      "error_span": "「A さんの年齢では超音波検査の有効性は低くなります」",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "「医療機関での定期検診と乳房自己検診の両方をすることが大切です」",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "：",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "CT",
+      "meaning": "シー・ティー",
+      "reading": "シー・ティー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "家族歴の不安があるため、医療機関で個別に適切な検診方法・時期を相談し、乳房の変化を自分でも把握することが大切です。",
+      "source": "https://www.mhlw.go.jp/content/10901000/001724380.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "乳房の変化に気づく方法",
+      "rows": [
+        [
+          "医療機関",
+          "家族歴に応じて検診を相談"
+        ],
+        [
+          "日頃",
+          "自分の乳房の変化を把握"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

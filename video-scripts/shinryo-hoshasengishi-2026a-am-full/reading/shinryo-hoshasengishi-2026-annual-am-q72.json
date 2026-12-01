@@ -1,0 +1,312 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q72",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "GM 計数管の出力電圧と時間の関係を図に示す。図の説明で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "B は分解時間である。"
+      },
+      {
+        "label_official": "2",
+        "text": "A が短いほど数え落としが多くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "図からβ 線のエネルギーを取得できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "出力電圧の高さは放射能の強さに比例する。"
+      },
+      {
+        "label_official": "5",
+        "text": "波高弁別レベルを超えたパルスの数を計数する。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "ジー・エム計数管の出力の説明で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。GM計数管の出力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジー・エム計数管の出力電圧と時間の関係を図に示す。図の説明で正しいのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は時間、縦軸は出力電圧です。最初の大きいパルスの後に小さなパルスが現れ、その後、パルスの振幅は回復します。エーとビーは最初のパルスからの長さが違う区間で、水平の破線は波高弁別レベルです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーは分解時間である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーが短いほど数え落としが多くなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図からベータ線のエネルギーを取得できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。出力電圧の高さは放射能の強さに比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。波高弁別レベルを超えたパルスの数を計数する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジー・エム計数管の出力の説明で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番。波高弁別レベルを超えたパルスの数を計数する。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の「波高弁別レベルを超えたパルスを数える」です。パルスは短時間の電気信号です。波高はその信号の高さです。設定した高さに満たない小さな信号を除き、超えたものだけを数えます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「ビーが分解時間」です。分解時間は放電後に再び弁別レベルを超えるパルスを得られるまでの最短時間。図のビーの長い区間をそのまま分解時間とする説明は不適切。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「エーが短いほど数え落としが多い」です。計数できない区間が短いほど次の事象を検出しやすく、数え落としは少なくなる。短いほど多い、は逆。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「ベータ線のエネルギーが分かる」です。ジー・エム領域の波高は入射粒子のエネルギーに比例せず、ベータ線エネルギーを得られない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「出力電圧の高さが放射能の強さに比例」です。放射能の強さは主に単位時間の計数と関係し、各パルスの波高に比例しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計数管は、設定した高さを超えたパルスを1回として数えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "B は分解時間である。",
+      "error_span": "B は分解時間である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A が短いほど数え落としが多くなる。",
+      "error_span": "A が短いほど数え落としが多くなる。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図からβ 線のエネルギーを取得できる。",
+      "error_span": "図からβ 線のエネルギーを取得できる。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "出力電圧の高さは放射能の強さに比例する。",
+      "error_span": "出力電圧の高さは放射能の強さに比例する。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "波高弁別レベルを超えたパルスの数を計数する。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GM",
+      "meaning": "ジー・エム",
+      "reading": "ジー・エム"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "β",
+      "meaning": "ベータ",
+      "reading": "ベータ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2026-am-q72.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "GM計数管の放電後は回復までパルス波高が変化します。計数回路は設定した波高弁別レベルを超えるパルスを数えるので5が正しい。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "GM計数管の出力を数える",
+      "rows": [
+        [
+          "入力",
+          "放射線で短い信号が出る"
+        ],
+        [
+          "高さを比較",
+          "波高弁別レベルを超えたパルスを計数"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

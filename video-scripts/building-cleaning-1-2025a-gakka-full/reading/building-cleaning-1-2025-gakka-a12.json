@@ -1,0 +1,123 @@
+{
+  "question_id": "building-cleaning-1-2025-gakka-a12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "official_question_label": "A群 問12"
+  },
+  "original": {
+    "prompt": "ノンスリップに使われる真ちゅうは、酸化膜を生成することで変色しない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "誤"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。真ちゅうの表面変化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノンスリップに使われる真ちゅうは、酸化膜を生成することで変色しない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "せい。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "ご。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、ばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[誤]",
+      "say": "「真ちゅうは酸化膜で変色しない」が誤りです。真ちゅうは銅と亜鉛を混ぜた金属です。表面が空気などと反応して、色が変わることがあります。",
+      "transform_codes": [],
+      "choice_label": "誤"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[誤]",
+      "say": "真ちゅうは、表面の変化で色が変わることがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "ノンスリップに使われる真ちゅうは、酸化膜を生成することで変色しない。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "ノンスリップに使われる真ちゅうは、酸化膜を生成することで変色しない。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ]
+}

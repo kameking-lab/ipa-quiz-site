@@ -1,0 +1,270 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-tekisei-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018529.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000018529.pdf#page=15"
+  },
+  "original": {
+    "prompt": "図の透明な立方体を固定し、その表面にある三角形の板を、示された辺を回転軸として順に動かす。指定方向から見たとき、指定辺はどこに見えるか。辺が視線と平行な場合は点に見える。\n指定辺：◎\n回転軸：× → ○ → ◎ → ○\n指定方向：左",
+    "conditions": [
+      "正面を基準に、上、左、右、後ろのうち指定された向きから見ます。板は立方体の表面に沿って、指定された辺を軸に、順に回転します。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "下辺"
+      },
+      {
+        "label_official": "2",
+        "text": "左辺"
+      },
+      {
+        "label_official": "3",
+        "text": "左下の角"
+      },
+      {
+        "label_official": "4",
+        "text": "上辺"
+      },
+      {
+        "label_official": "5",
+        "text": "右辺"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "指定方向から見たとき、指定辺はどこに見えるか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。三角形の板の回転と辺の投影。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の透明な立方体を固定し、その表面にある三角形の板を、示された辺を回転軸として順に動かす。指定方向から見たとき、指定辺はどこに見えるか。辺が視線と平行な場合は点に見える。指定辺、二重丸。回転軸、ばつから次にまるから次に二重丸から次にまる。指定方向、左。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "正面を基準に、上、左、右、後ろのうち指定された向きから見ます。板は立方体の表面に沿って、指定された辺を軸に、順に回転します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "板は上の面にあります。手前左の角と奥左の角を結ぶ辺が二重丸、奥側の辺がばつ、手前左から奥右に伸びる対角線が丸です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。下辺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左辺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。左下の角。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。上辺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。右辺。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定方向から見たとき、指定辺はどこに見えるか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番。下辺。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「下辺」です。二重丸の辺の両端は、回転するとどちらも下の左です。片側が奥、もう片側が手前です。左からなら前後の違いが横に見えて、下辺になります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "左から見ると、下の前後方向の辺が下を横切る線に見えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "下辺",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左辺",
+      "error_span": "左辺",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "左下の角",
+      "error_span": "左下の角",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "上辺",
+      "error_span": "上辺",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "右辺",
+      "error_span": "右辺",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正面を基準に、上、左、右、後ろのうち指定された向きから見ます。板は立方体の表面に沿って、指定された辺を軸に、順に回転します。",
+      "source": "https://www.jinji.go.jp/content/000018529.pdf#page=8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "：",
+      "meaning": "、",
+      "reading": "、"
+    },
+    {
+      "literal": "◎",
+      "meaning": "二重丸",
+      "reading": "二重丸"
+    },
+    {
+      "literal": "→",
+      "meaning": "から次に",
+      "reading": "から次に"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/questions/kouku-kanseikan/2026/tekisei/triangle-10.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "左から見た二重丸の辺",
+      "rows": [
+        [
+          "回転後に共通",
+          "左・下"
+        ],
+        [
+          "前後の差",
+          "下辺として見える"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "question_id": "building-cleaning-1-2025-gakka-b7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "answer_url": "https://cdn.j-bma.or.jp/wp-content/uploads/2026/02/04100749/1%E7%B4%9A_%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93.pdf",
+    "official_question_label": "B群 問7"
+  },
+  "original": {
+    "prompt": "木質系床材に関する記述として、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "単層フローリングと複合フローリングに分類される"
+      },
+      {
+        "label_official": "イ",
+        "text": "単層フローリングはすべて1枚の板でできている"
+      },
+      {
+        "label_official": "ウ",
+        "text": "単層フローリングはアルカリ分で変色する"
+      },
+      {
+        "label_official": "エ",
+        "text": "表層仕上げ剤には樹脂塗装などがある"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "木質系床材に関する記述として、最も不適切なものはどれか。一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。木質系の床材。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "木質系床材に関する記述として、最も不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。単層フローリングと複合フローリングに分類される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。単層フローリングはすべて一枚の板でできている。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。単層フローリングはアルカリ分で変色する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。表層仕上げ剤には樹脂塗装などがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "木質系床材に関する記述として、最も不適切なものはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。単層フローリングはすべて一枚の板でできているです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの「単層フローリングは全て1枚の板」が不適切です。単層か複合かは、床材のもとになる部分の構成で見ます。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「アルカリ分で変色する」です。木質の床は変色することがあるため、洗剤を選ぶときに材質を確かめます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "単層フローリングの区分は、板が必ず1枚だけという意味ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "単層フローリングと複合フローリングに分類される",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "単層フローリングはすべて1枚の板でできている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "単層フローリングはアルカリ分で変色する",
+      "error_span": "",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "表層仕上げ剤には樹脂塗装などがある",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ]
+}

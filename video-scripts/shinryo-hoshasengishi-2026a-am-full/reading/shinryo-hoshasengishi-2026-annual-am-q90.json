@@ -1,0 +1,293 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q90",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "胸部正面X 線写真（別冊No. 10）を別に示す。心胸郭比〈CTR〉で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（A ＋B）/C"
+      },
+      {
+        "label_official": "2",
+        "text": "（B －A）/C"
+      },
+      {
+        "label_official": "3",
+        "text": "（C －B）/A"
+      },
+      {
+        "label_official": "4",
+        "text": "C/（A ＋B）"
+      },
+      {
+        "label_official": "5",
+        "text": "C/（B －A）"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "心胸郭比、シー・ティー・アール、で正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。胸部写真の心胸郭比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胸部正面エックス線写真。別冊の番号10に、その画像があります。心胸郭比、シー・ティー・アール、で正しいのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "別冊の番号10は胸部正面写真です。心陰影の横幅のうち、正中線の右側がエー、左側がビーです。シーは胸郭の内側の横幅です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビーの和を、シーで割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーからエーを引いた値を、シーで割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーからビーを引いた値を、エーで割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーを、エーとビーの和で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーを、ビーからエーを引いた値で割ったもの。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心胸郭比、シー・ティー・アール、で正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は、1番。エーとビーの和を、シーで割ったもの。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーとビーを足してシーで割る」です。条件は、エーとビーが心臓の影の左右の幅、シーが胸の内側の幅です。先にエーとビーを足して心臓全体の幅にし、それを胸の幅で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "心胸郭比は、胸の幅に対して心臓の影がどれだけ広いかを表します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（A ＋B）/C",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（B －A）/C",
+      "error_span": "（B －A）/C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（C －B）/A",
+      "error_span": "（C －B）/A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "C/（A ＋B）",
+      "error_span": "C/（A ＋B）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C/（B －A）",
+      "error_span": "C/（B －A）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "CTR",
+      "meaning": "シー・ティー・アール",
+      "reading": "シー・ティー・アール"
+    },
+    {
+      "literal": "（A ＋B）/C",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "エーとビーの和を、シーで割ったもの"
+    },
+    {
+      "literal": "（B －A）/C",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "ビーからエーを引いた値を、シーで割ったもの"
+    },
+    {
+      "literal": "（C －B）/A",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シーからビーを引いた値を、エーで割ったもの"
+    },
+    {
+      "literal": "C/（A ＋B）",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シーを、エーとビーの和で割ったもの"
+    },
+    {
+      "literal": "C/（B －A）",
+      "meaning": "選択肢の式、記号または単位",
+      "reading": "シーを、ビーからエーを引いた値で割ったもの"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2026-am-q90.png"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "心胸郭比は、心臓の影の最大の横幅を、胸郭の内側の最大の横幅で割った値です。エーとビーを足すと心臓の影の横幅になるので、その和を胸郭幅のシーで割ります。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "心胸郭比を求める",
+      "rows": [
+        [
+          "心臓の幅",
+          "A ＋ B"
+        ],
+        [
+          "胸の内側の幅",
+          "C"
+        ],
+        [
+          "心胸郭比",
+          "(A ＋ B)/C"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "心臓の左右の幅 A・B",
+        "胸郭の内側の幅 C"
+      ]
+    }
+  ]
+}

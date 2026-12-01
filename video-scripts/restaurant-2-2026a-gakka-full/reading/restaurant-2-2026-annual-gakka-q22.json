@@ -1,0 +1,157 @@
+{
+  "question_id": "restaurant-2-2026-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=2",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2026/gakkaq&a2.pdf#page=9"
+  },
+  "original": {
+    "prompt": "ノロウイルスの潜伏期間は、２４～４８時間である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正しい"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "正"
+  },
+  "ask": {
+    "text": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。ノロウイルスの潜伏期間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ノロウイルスの潜伏期間は、24から48時間である。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正しい、まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤っている、ばつ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "いまの記述は正しいですか、誤っていますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[正]",
+      "say": "正解は、まる。問題の記述は正しいです。",
+      "transform_codes": [],
+      "choice_label": "正"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[正]",
+      "say": "「ノロウイルスの潜伏期間は24時間から48時間」が正しいです。潜伏期間とは、感染してから症状が出るまでの時間です。食べた直後に症状が出る場合だけを考えると、原因を見落とします。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ノロウイルスでは、感染から症状が出るまで時間が空くことがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "correct",
+      "judgement_span": "ノロウイルスの潜伏期間は、２４～４８時間である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "incorrect",
+      "judgement_span": "ノロウイルスの潜伏期間は、２４～４８時間である。",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "数量の範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ノロウイルスの潜伏期間は一般に24～48時間です。原因となる食事の直後だけを見て判断せず、摂取から発症まで時間差があることを理解するための設問です。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/shokuhin/syokuchu/kanren/yobou/040204-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "ノロウイルスの潜伏期間",
+      "rows": [
+        [
+          "起点",
+          "感染した時点"
+        ],
+        [
+          "終点",
+          "症状が出た時点"
+        ],
+        [
+          "一般的な幅",
+          "24〜48時間"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

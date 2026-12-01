@@ -1,0 +1,242 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q71",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "照射線量が2.0×10⁻⁴ C/kgのとき、空気カーマ［Gy］に最も近いのはどれか。\nただし、空気のW値を34 eV、電気素量を1.6×10⁻¹⁹ C、1 eV＝1.6×10⁻¹⁹ Jとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.7×10⁻⁴⁰"
+      },
+      {
+        "label_official": "2",
+        "text": "5.9×10⁻⁶"
+      },
+      {
+        "label_official": "3",
+        "text": "1.1×10⁻³"
+      },
+      {
+        "label_official": "4",
+        "text": "6.8×10⁻³"
+      },
+      {
+        "label_official": "5",
+        "text": "4.3×10¹⁶"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "示した照射線量で、空気カーマに最も近いのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。照射線量と空気カーマ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "照射線量が2.0掛ける10のマイナス4乗クーロン毎キログラムのとき、グレイで表した空気カーマに最も近いのはどれか。ただし、空気のダブリュー値は34電子ボルト、電気素量は1.6掛ける10のマイナス19乗クーロン、1電子ボルトは1.6掛ける10のマイナス19乗ジュールとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.7掛ける10のマイナス40乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5.9掛ける10のマイナス6乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.1掛ける10のマイナス3乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6.8掛ける10のマイナス3乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4.3掛ける10の16乗。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示した照射線量で、空気カーマに最も近いのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。6.8掛ける10のマイナス3乗。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「6.8掛ける10のマイナス3乗グレイ」です。照射線量は1キログラム当たり2.0掛ける10のマイナス4乗クーロンです。空気中で電荷を作るには、1クーロン当たり34ジュールに相当するエネルギーが要ります。2つを掛けると、1キログラム当たり6.8掛ける10のマイナス3乗ジュールです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "照射線量が表す電気の量を、空気が受け取るエネルギーの量に換算します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.7×10⁻⁴⁰",
+      "error_span": "1.7×10⁻⁴⁰",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5.9×10⁻⁶",
+      "error_span": "5.9×10⁻⁶",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.1×10⁻³",
+      "error_span": "1.1×10⁻³",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "6.8×10⁻³",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "4.3×10¹⁶",
+      "error_span": "4.3×10¹⁶",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁻⁴⁰",
+      "meaning": "指数",
+      "reading": "のマイナス40乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛ける",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "⁻⁶",
+      "meaning": "指数",
+      "reading": "のマイナス6乗"
+    },
+    {
+      "literal": "⁻³",
+      "meaning": "指数",
+      "reading": "のマイナス3乗"
+    },
+    {
+      "literal": "¹⁶",
+      "meaning": "指数",
+      "reading": "の16乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "照射線量から空気カーマへ",
+      "rows": [
+        [
+          "エネルギーへの換算",
+          "34 J/C"
+        ],
+        [
+          "空気カーマ",
+          "2.0 × 10⁻⁴ C/kg × 34 J/C ＝ 6.8 × 10⁻³ Gy"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "照射線量 2.0 × 10⁻⁴ C/kg",
+        "空気のW値 34 eV"
+      ]
+    }
+  ]
+}

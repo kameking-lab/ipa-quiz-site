@@ -1,0 +1,213 @@
+{
+  "question_id": "josanshi-2025-annual-am-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "A さん（21 歳、アルバイト）はパートナーと2 人暮らし。パートナーの不在時に\n急な腹痛があり、近くに住む友人を呼んだ。友人が到着した直後に自宅で女児を出\n産し、そのまま胎盤も娩出された。A さんはしばらく月経が来ていないことには\n気が付いていたが、これまでも無月経だった時期があり、自分が妊娠しているとは\n思っておらず、妊婦健康診査は未受診であった。A さんと児は救急車で搬送され、\n救急外来で助産師が新生児と胎盤を受け取り、その後、医師が会陰裂傷部を縫合し\nた。\n　出生証明書を作成するのは誰か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A さん本人"
+      },
+      {
+        "label_official": "2",
+        "text": "病院の医師"
+      },
+      {
+        "label_official": "3",
+        "text": "A さんの友人"
+      },
+      {
+        "label_official": "4",
+        "text": "病院の助産師"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "出生証明書を作成するのは誰か。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。出生証明書。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、21歳、アルバイト、はパートナーと2人暮らし。パートナーの不在時に急な腹痛があり、近くに住む友人を呼んだ。友人が到着した直後に自宅で女児を出産し、そのまま胎盤も娩出された。エーさんはしばらく月経が来ていないことには気が付いていたが、これまでも無月経だった時期があり、自分が妊娠しているとは思っておらず、妊婦健康診査は未受診であった。エーさんと児は救急車で搬送され、救急外来で助産師が新生児と胎盤を受け取り、その後、医師が会陰裂傷部を縫合した。出生証明書を作成するのは誰か。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーさん本人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。病院の医師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーさんの友人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。病院の助産師。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生証明書を作成するのは誰か。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。エーさんの友人。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の「エーさんの友人」です。出生証明書は、いつどこで子どもが生まれたかを確かめる書類です。この事例で出産に立ち会ったのは、病院の職員ではなく友人です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の「エーさん本人」です。本人は出生届を提出する立場だが、出生時の事実を証明する出生証明書を自ら作成する者ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の「病院の医師」です。搬送先の医師は出生に立ち会っておらず、会陰裂傷の縫合をしたことだけでは出生の証明者になりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の「病院の助産師」です。病院の助産師は出生後に児と胎盤を受け取ったのであり、出生時の立会者ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出生証明書は、この事例では実際に出産に立ち会った友人が作成します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A さん本人",
+      "error_span": "A さん本人",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "病院の医師",
+      "error_span": "病院の医師",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A さんの友人",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "病院の助産師",
+      "error_span": "病院の助産師",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "友人が児の出生に立ち会い、病院の医師・助産師は出生に立ち会っていない。出生証明書は立会者として友人が作成します。",
+      "source": "https://www.city.kishiwada.lg.jp/page/21-syussei.html"
+    },
+    {
+      "claim": "友人が児の出生に立ち会い、病院の医師・助産師は出生に立ち会っていない。出生証明書は立会者として友人が作成します。",
+      "source": "https://www.es.emb-japan.go.jp/files/100877860.pdf"
+    }
+  ]
+}
