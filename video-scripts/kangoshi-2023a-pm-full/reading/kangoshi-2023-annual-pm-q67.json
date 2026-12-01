@@ -1,0 +1,249 @@
+{
+  "question_id": "kangoshi-2023-annual-pm-q67",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05c_01.pdf#page=27",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-05seitou.pdf#page=1",
+    "references": [
+      "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp240424-03_04_05.html"
+    ]
+  },
+  "original": {
+    "prompt": "A さん(78 歳、女性、要支援1)は1人で暮らしており、認知機能や嚥下機能の低下はない。訪問看護師は、内科と整形外科から朝2種類、夕3種類の合計5種類の内服薬が処方されていることを確認し、夕方に飲む薬だけが減っていることに気付いた。訪問看護師のA さんへの対応で最も適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "どの薬を何時に内服しているのかを聞く。"
+      },
+      {
+        "label_official": "2",
+        "text": "服薬用のゼリーを用いて内服することを勧める。"
+      },
+      {
+        "label_official": "3",
+        "text": "1日に5種類の薬を内服する必要があることを説明する。"
+      },
+      {
+        "label_official": "4",
+        "text": "介護予防訪問介護を利用して服薬の介助を依頼することを勧める。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問67。複数の医療機関からの内服薬。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、78 歳、女性、要支援1、は1人で暮らしており、認知機能や嚥下機能の低下はない。訪問看護師は、内科と整形外科から朝2種類、夕3種類の合計5種類の内服薬が処方されていることを確認し、夕方に飲む薬だけが減っていることに気付いた。訪問看護師のA さんへの対応で最も適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。どの薬を何時に内服しているのかを聞く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。服薬用のゼリーを用いて内服することを勧める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1日に5種類の薬を内服する必要があることを説明する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。介護予防訪問介護を利用して服薬の介助を依頼することを勧める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。どの薬を何時に内服しているのかを聞く。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "薬の残り方に気付いたときは、処方内容と本人が実際に飲んでいる内容を確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、どの薬を何時に内服しているのかを聞くという内容でした。まず本人が実際にどの薬をいつ飲んでいるか確認する。原因が分からないまま必要性を説明したり、介助を増やしたりしない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、服薬用のゼリーを用いて内服することを勧めるという内容でした。嚥下機能の低下はなく、ゼリーを用いる必要は示されていない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1日に5種類の薬を内服する必要があることを説明するという内容でした。本人の理解や服用状況を確認する前の一方的な説明になる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、介護予防訪問介護を利用して服薬の介助を依頼することを勧めるという内容でした。認知、嚥下機能に問題はなく、まず本人の服用状況を確認する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "まず本人が実際にどの薬をいつ飲んでいるか確認する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "どの薬を何時に内服しているのかを聞く。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "服薬用のゼリーを用いて内服することを勧める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1日に5種類の薬を内服する必要があることを説明する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "介護予防訪問介護を利用して服薬の介助を依頼することを勧める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "14-summary"
+      ],
+      "kind": "table",
+      "title": "複数の医療機関からの内服薬",
+      "rows": [
+        [
+          "薬が残っている",
+          "聞き取る"
+        ]
+      ]
+    }
+  ]
+}
