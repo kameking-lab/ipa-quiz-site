@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しいという選択肢です。",
+      "say": "正解は2番。過大な送信電力の影響を述べたビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーはエコーと鳴音を混同しています。ビーは過大な送信電力による発振状態と他回線への妨害についての説明で、ビーのみ正しい組合せです。",
+      "say": "2番のビーでは、端末から出す電力が大きすぎると、回線の4線部分で信号が回り続け、発振することがあります。別の回線にも雑音や漏話を生むことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーの遅れて戻る通話信号はエコーの説明で、鳴音ではありません。エーのみ正しいとはできません。",
+      "say": "1番のエーは、信号が跳ね返り遅れて聞こえることを鳴音と呼びます。遅れて戻る現象はエコーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーの現象名が誤っているため、両方正しいとはできません。",
+      "say": "3番の両方正しいでは、エーが現象名を取り違えている点を見落とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ビーは正しいため、両方誤りとはできません。",
+      "say": "4番の両方誤りでは、4線部分の発振が他の回線を妨げ得るビーを落とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーは過大な送信電力による発振状態と他回線への妨害についての説明で、ビーのみ正しい組合せです。",
+      "say": "遅れて戻る音と、回り続けて起きる発振を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,8 +208,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aのみ正しい",
-      "error_span": "Aのみ正しい",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -224,17 +224,38 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しい",
-      "error_span": "AもBも正しい",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しくない",
-      "error_span": "AもBも正しくない",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q5-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "アナログ電話回線の品質低下",
+      "rows": [
+        [
+          "A エコー",
+          "信号が反射して遅れて戻る"
+        ],
+        [
+          "B 発振",
+          "過大な送出電力で信号が回り続け、他回線に影響する場合がある"
+        ]
+      ],
+      "caption": "Aは現象名が誤り、Bは正しい"
     }
   ]
 }

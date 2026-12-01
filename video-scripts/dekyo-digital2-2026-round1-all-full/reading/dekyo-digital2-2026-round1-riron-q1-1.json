@@ -104,7 +104,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。オーエルティーからの下り方向の通信では、オーエルティーは、どのオーエヌユーに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のオーエヌユー用の識別子を埋め込んだものをネットワークに送出するという選択肢です。",
+      "say": "正解は2番。受け手を識別する情報を、宛先アドレス欄に入れるとした点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "オーエヌユーを識別するための情報とイーサネットフレームの宛先アドレスフィールドを混同しています。下りを放送形式で送り、オーエヌユー側で自分宛てを選別する構成と区別します。",
+      "say": "2番でいう宅内の光回線装置を識別する情報は、イーサネットの宛先アドレス欄とは別です。ジーイー・ピーオーエヌでは、論理リンク識別子という番号で、どの光回線装置に届けるかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。光スプリッタによる受動分岐で、1心を複数ユーザが共用する説明は正しいため、誤りとしては選びません。",
+      "say": "1番の光スプリッタは電気に変換せず光を分けます。複数の利用者が1本の光ファイバを共用できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。下り信号が全オーエヌユーに届き、各オーエヌユーで取捨選択する説明は適切です。",
+      "say": "3番の下り信号は光が分岐して各家庭側の装置に届きます。受け取った装置が自分宛てのものを選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "下りを放送形式で送り、オーエヌユー側で自分宛てを選別する構成と区別します。",
+      "say": "光の信号が届く先と、フレームを自分宛てとして受け取る装置を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,14 +160,14 @@
       "verdict": "incorrect",
       "judgement_span": "OLTとONUの間において光/電気変換を行わず、光スプリッタを用いて光信号を複数に分岐することにより、光ファイバの1心を複数のユーザで共用する方式を採っている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "OLTからの下り方向の通信では、OLTは、どのONUに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のONU用の識別子を埋め込んだものをネットワークに送出する。",
-      "error_span": null,
+      "error_span": "宛先アドレスフィールドに",
       "reason_mode": "brief",
       "covered_by": "s08"
     },
@@ -176,8 +176,33 @@
       "verdict": "incorrect",
       "judgement_span": "OLTからの下り信号は、放送形式で配下の全ONUに到達するため、各ONUは受信したフレームが自分宛であるかどうかを判断し、取捨選択を行う。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "GE-PONの下り通信",
+      "rows": [
+        [
+          "光の分岐",
+          "光スプリッタで1心を共有。各ONUに光が届く"
+        ],
+        [
+          "受け取りの区別",
+          "ONUが論理リンク識別子で選別"
+        ],
+        [
+          "誤りの箇所",
+          "イーサネットの宛先アドレス欄にONUの識別子を入れるという部分"
+        ]
+      ],
+      "caption": "OLTは事業者側、ONUは利用者側の光回線装置"
     }
   ]
 }

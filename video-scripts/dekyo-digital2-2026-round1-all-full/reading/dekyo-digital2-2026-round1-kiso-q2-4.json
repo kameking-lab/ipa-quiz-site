@@ -101,7 +101,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アールオーエムです。",
+      "say": "正解は1番。読み出し専用のロムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アールオーエムはリード・オンリー・メモリの略で、設問の読み出し専用メモリに該当します。アールエーエムである他の2肢と区別します。",
+      "say": "1番のロムは、設問のように、内容を変更せずに読み出して使うメモリです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ディーアールエーエムは情報を書き換えられるアールエーエムで、読み出し専用ではありません。",
+      "say": "2番のディーアールエーエムは、電気をためて値を記憶し、読み書きできます。保持には定期的な書き直しも行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エスアールエーエムも書換え可能なアールエーエムであり、設問の読み出し専用には該当しません。",
+      "say": "3番のエスアールエーエムも読み書きできます。電源がある間、回路の状態で値を保ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アールエーエムである他の2肢と区別します。",
+      "say": "設問で問うのは、読み出しはでき、記憶内容を書き換えないものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,17 +164,42 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "DRAM",
-      "error_span": "DRAM",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SRAM",
-      "error_span": "SRAM",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q2-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "半導体メモリの違い",
+      "rows": [
+        [
+          "ROM",
+          "設問の読み出し専用メモリ"
+        ],
+        [
+          "DRAM",
+          "読み書き可能。保持にはリフレッシュが必要"
+        ],
+        [
+          "SRAM",
+          "読み書き可能。通電中は回路の状態で保持"
+        ]
+      ],
+      "caption": "書き換えられるかと、どう保持するかを確認"
     }
   ]
 }

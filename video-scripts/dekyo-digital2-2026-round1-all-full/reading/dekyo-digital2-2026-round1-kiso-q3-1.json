@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーと否定シーの論理積、または、否定エーとシーの論理積、または、エーとビーとシーの論理積です。",
+      "say": "正解は3番。エーかシーだけの側と、3つすべての重なりを合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三つの図の斜線をすべて合わせると、エーには入るがシーには入らない領域、シーには入るがエーには入らない領域、エー、ビー、シーの三つすべてに入る領域が残ります。これら三つの論理和です。",
+      "say": "3番を確認します。エーに入ってシーに入らない範囲は、エーだけの所とエーとビーだけの所を合わせたものです。シーに入ってエーに入らない範囲は、シーだけの所とビーとシーだけの所です。中央の3つに共通する部分も、図1で塗られています。1番は中央を落とし、2番はビーとシーだけの重なりを落としています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "斜線を合わせたとき、円をまたぐ領域と三つの円の共通部分を分けて考えます。",
+      "say": "どれかの図で塗られていれば含め、塗られていない境目で式を区切ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,16 +159,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A・¬C＋¬A・C",
-      "error_span": "A・¬C＋¬A・C",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A・¬C＋A・B・C＋¬A・¬B・C",
-      "error_span": "A・¬C＋A・B・C＋¬A・¬B・C",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -198,6 +198,31 @@
     {
       "claim": "公式問題の図表または数式の記載",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf#page=4"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "3枚のベン図を重ねて読む",
+      "rows": [
+        [
+          "A・¬C",
+          "Aに入りCに入らない"
+        ],
+        [
+          "¬A・C",
+          "Cに入りAに入らない"
+        ],
+        [
+          "A・B・C",
+          "図1にある3円すべての共通部分"
+        ]
+      ],
+      "caption": "3つを論理和でつなぐ"
     }
   ]
 }

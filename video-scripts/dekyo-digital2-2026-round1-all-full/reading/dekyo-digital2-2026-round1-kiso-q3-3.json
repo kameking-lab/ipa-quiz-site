@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。論理積をそのまま出力する素子です。",
+      "say": "正解は4番。エムは両方が1のときに1を出すアンドです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーとビーが両方1のとき、上の枝と下の枝がともに1になります。それ以外は、上の枝はゼロです。二つの枝がそろって1のときだけ、図の出力シーは1なので、素子エムは論理積を取るアンドです。",
+      "say": "4番は、上と下の枝の両方が1の時だけ1を出します。上の枝はエーとビーがともに1の時だけ1です。その時、下の枝も1です。この区間だけシーが1になる波形と合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エヌオーアールを置くと、図のエーイコールビーイコール1の区間で出力が0となり、示された波形と一致しません。",
+      "say": "1番のノアは上か下が1なら0です。欲しい1の区間で0になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エヌエーエヌディーでは、エーイコールビーイコール1の区間に出力1を得られず、図の波形と合いません。",
+      "say": "2番のナンドは両方の枝が1なら0になり、必要な結果と逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。オーアールでは、上段のエー・ビーが0でも下段が1なら出力が1になるため、図の波形と合いません。",
+      "say": "3番のオアは片方だけが1でも1です。たとえばエーもビーも0のとき、下の枝だけが1になり、波形に合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの信号から得た出力を、各時間区間で波形と照らします。",
+      "say": "入力をエムへ入れるまえに、上下の枝がそれぞれ出す値を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,24 +205,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図の①の論理素子",
-      "error_span": "図の①の論理素子",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図の②の論理素子",
-      "error_span": "図の②の論理素子",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図の③の論理素子",
-      "error_span": "図の③の論理素子",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -245,6 +245,31 @@
     {
       "claim": "公式問題の図表または数式の記載",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf#page=5"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q3-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "論理素子Mに入る2つの値",
+      "rows": [
+        [
+          "上の枝",
+          "a・b。両方の入力が1なら1"
+        ],
+        [
+          "下の枝",
+          "¬(¬a・b)。aとbが両方1なら1"
+        ],
+        [
+          "Mの出力",
+          "両方の枝が1の時だけ1 → AND"
+        ]
+      ],
+      "caption": "上下の枝が出す値と、Mの出力を区別"
     }
   ]
 }

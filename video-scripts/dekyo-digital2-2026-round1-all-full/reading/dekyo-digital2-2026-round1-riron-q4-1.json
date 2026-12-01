@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しいという選択肢です。",
+      "say": "正解は2番。レイリー散乱の説明をしたビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーはマイクロベンディングロスの原因の説明が不適切です。ビーのレイリー散乱損失は屈折率の微小な揺らぎによる散乱なので、ビーのみ正しい組合せです。",
+      "say": "2番のビーでは、光ファイバの中で光の進み方に関わる屈折率がわずかに揺らぎ、光がばらけて失われます。これがレイリー散乱です。エーは過大な引っ張りを小さな曲がりによる損失と同じに扱っています。マイクロベンディングロスは、小さな凹凸や横からの圧力が作る細かな曲がりによる損失です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーのレイリー散乱損失は屈折率の微小な揺らぎによる散乱なので、ビーのみ正しい組合せです。",
+      "say": "光が通る道の細かな曲がりと、材料の中で光が散る現象を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aのみ正しい",
-      "error_span": "Aのみ正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -190,7 +190,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しい",
-      "error_span": "AもBも正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -198,9 +198,30 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しくない",
-      "error_span": "AもBも正しくない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "光ファイバの2つの損失の原因",
+      "rows": [
+        [
+          "マイクロベンディングロス",
+          "細かな曲がりによって光が漏れる"
+        ],
+        [
+          "レイリー散乱損失",
+          "屈折率の微小な揺らぎによって光が散る"
+        ]
+      ],
+      "caption": "Aは原因の説明が違う。Bは正しい"
     }
   ]
 }

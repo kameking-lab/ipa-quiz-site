@@ -104,7 +104,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。70マイクロアンペアです。",
+      "say": "正解は3番。ベース電流は70マイクロアンペアです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ベース電流はエミッタ電流からコレクタ電流を引いて求めます。2点55引く2点48は0点07ミリアンペアです。1ミリアンペアは1000マイクロアンペアなので、70マイクロアンペアです。",
+      "say": "3番を求めます。エミッタは2点55、コレクタは2点48ミリアンペアです。エミッタの量からコレクタの量を引いた0点07ミリアンペアがベースに対応します。1ミリアンペアは1000マイクロアンペアなので、0点07に1000を掛けて70です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コレクタ電流とエミッタ電流の差を、指定された単位に直します。",
+      "say": "1番の0点07はミリアンペアのままです。問題の単位に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,15 +137,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.07",
-      "error_span": "0.07",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s08"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5.03",
-      "error_span": "5.03",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -173,6 +173,33 @@
       "literal": "−",
       "meaning": "減算",
       "reading": "引く"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q2-5.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "calc",
+      "title": "エミッタからベース電流を求める",
+      "rows": [
+        [
+          "電流の差",
+          "2.55 − 2.48 = 0.07 mA"
+        ],
+        [
+          "単位換算",
+          "0.07 mA × 1,000 µA/mA = 70 µA"
+        ]
+      ],
+      "caption": "答えの単位はマイクロアンペア",
+      "pinned_numbers": [
+        "2.55 mA",
+        "2.48 mA",
+        "1 mA = 1,000 µA"
+      ],
+      "progressive": true
     }
   ]
 }

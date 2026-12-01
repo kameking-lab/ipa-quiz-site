@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。移動電話用設備とは、電話用設備であって、電気通信事業者の無線呼出用設備に接続し、その端末設備内において電波を使用するものをいうという選択肢です。",
+      "say": "正解は3番。移動電話用設備の接続の説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "移動電話用設備を無線呼出用設備に接続するものとしている点が誤りです。無線呼出しと移動電話の接続対象を区別します。",
+      "say": "3番は、移動電話用設備が無線呼出用設備につながると言います。規則では、端末設備や自営電気通信設備との接続に電波を使う電話用設備を指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アナログ信号を入出力し、2線式で接続されるアナログ電話端末等の説明は適切です。",
+      "say": "1番のアナログ電話端末等は、アナログ信号を入出力する電話用設備に2線式でつなぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。64キロビット毎秒を主な単位として情報を統合して伝送交換する総合デジタル通信端末等の説明は適切です。",
+      "say": "2番の総合デジタル通信端末等は、主に毎秒64キロビット単位で音声や画像などをまとめて送る設備につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無線呼出しと移動電話の接続対象を区別します。",
+      "say": "設備の内部で電波を使うことと、相手の設備への接続に電波を使うことを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "アナログ電話端末等とは、固定電話端末等であって、端末設備又は自営電気通信設備に接続する点においてアナログ信号を入出力する電話用設備に接続される点において2線式の接続形式で接続されるものをいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,14 +189,14 @@
       "verdict": "incorrect",
       "judgement_span": "総合デジタル通信端末等とは、固定電話端末等であって、端末設備又は自営電気通信設備を接続する点において主として64キロビット毎秒を単位とするデジタル信号の伝送速度により、符号、音声その他の音響又は影像を統合して伝送交換する事業用電気通信設備に接続されるものをいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "移動電話用設備とは、電話用設備であって、電気通信事業者の無線呼出用設備に接続し、その端末設備内において電波を使用するものをいう。",
-      "error_span": null,
+      "error_span": "電気通信事業者の無線呼出用設備に接続し",
       "reason_mode": "brief",
       "covered_by": "s10"
     }
@@ -205,6 +205,31 @@
     {
       "claim": "法規の基準日は試験実施日の2026年5月24日。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-houki-q3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "端末設備等規則での接続先と方式",
+      "rows": [
+        [
+          "アナログ電話端末等",
+          "アナログ信号を入出力する電話用設備に2線式で接続"
+        ],
+        [
+          "総合デジタル通信端末等",
+          "情報を統合して送る事業用設備につながる"
+        ],
+        [
+          "移動電話用設備",
+          "端末設備などとの接続で電波を使用"
+        ]
+      ],
+      "caption": "無線呼出用設備への接続とした3番が誤り"
     }
   ]
 }

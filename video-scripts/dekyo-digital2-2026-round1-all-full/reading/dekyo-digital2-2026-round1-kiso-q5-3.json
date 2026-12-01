@@ -100,7 +100,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。パリティチェックです。",
+      "say": "正解は1番。ビットの個数の偶数、奇数を確かめるパリティチェックです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1の個数の偶奇に対応する検査ビットを付け、受信側で確認する方式はパリティチェックです。シーアールシーとは検査の計算方法が異なります。",
+      "say": "1番は、送るデータの1を数え、検査用のビットを足して個数を偶数などにそろえる方法です。受信側で決めた偶数、奇数と違えば誤りを見つけられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。冗長度抑圧は、1の個数を検査ビットで確認する方式名ではありません。",
+      "say": "2番の冗長度抑圧は、余分な情報を減らす処理です。1を数えて誤りを検査する名前ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーアールシーは生成多項式に基づく検査で、設問の1の個数による検査はパリティチェックです。",
+      "say": "3番のシーアールシーも誤り検出ですが、決めた式で割った余りを使い、1の数の偶数、奇数だけでは判定しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シーアールシーとは検査の計算方法が異なります。",
+      "say": "送る前と後で、1の数の偶奇を比べるのがパリティチェックです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,17 +163,42 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "冗長度抑圧",
-      "error_span": "冗長度抑圧",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "CRC",
-      "error_span": "CRC",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q5-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "誤りを検出するパリティチェック",
+      "rows": [
+        [
+          "送る側",
+          "1の数を数え、検査ビットを加える"
+        ],
+        [
+          "受け取る側",
+          "1の数の偶奇が決まりと合うか確認"
+        ],
+        [
+          "CRCとの違い",
+          "CRCは決めた式で割った余りを使う"
+        ]
+      ],
+      "caption": "複数のビットが変わると検出できない場合もある"
     }
   ]
 }

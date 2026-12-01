@@ -103,7 +103,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。シーエスエムエー、スラッシュ、シーエーです。",
+      "say": "正解は1番。無線の衝突を避けるシーエスエムエー、シーエーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "送信前に電波の使用を確認し、衝突を避ける方式はシーエスエムエー、スラッシュ、シーエーです。無線では受信確認のエーシーケーも用います。",
+      "say": "1番では端末が送信する前に、他の通信があるかを確認します。空いてから送って衝突を避けます。送ったデータが届いたことは受信確認で確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。シーエスエムエー、スラッシュ、シーディーは衝突検出を用いる方式で、設問の無線エルエーエヌの方式名ではありません。",
+      "say": "2番のシーエスエムエー、シーディーは、送信しながら衝突を検出します。設問は送る前に避ける方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ティーシーピー、スラッシュ、アイピーは通信プロトコル群の名称であり、この媒体アクセス制御の方式名ではありません。",
+      "say": "3番のティーシーピー、アイピーは、通信を行う一連の手順の総称です。無線で送る順を決める方式名ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "無線では受信確認のエーシーケーも用います。",
+      "say": "名前の最後のシーエーは衝突の回避、シーディーは検出です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,17 +166,42 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "CSMA/CD",
-      "error_span": "CSMA/CD",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "TCP/IP",
-      "error_span": "TCP/IP",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q1-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "無線LANで送る順番を調整",
+      "rows": [
+        [
+          "CSMA/CA",
+          "送信前に使用状況を確認。衝突を回避"
+        ],
+        [
+          "ACK",
+          "受信側から受け取ったことを通知"
+        ],
+        [
+          "CSMA/CD",
+          "送信中に衝突を検出する方式"
+        ]
+      ],
+      "caption": "問いは無線での衝突回避"
     }
   ]
 }

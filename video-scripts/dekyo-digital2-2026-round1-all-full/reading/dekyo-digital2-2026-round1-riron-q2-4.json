@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。端末が送受信する信号レベルなどの電気的条件、コネクタ形状などの機械的条件などを規定しているという選択肢です。",
+      "say": "正解は3番。物理層は信号の電気的な条件やコネクタの形を扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "物理層は信号レベルなどの電気的条件やコネクタ形状などの機械的条件を扱います。経路選択やフレーム構成とは分けて考えます。",
+      "say": "3番の物理層では、ビットを実際に送るために、どの電圧や信号を使い、どうつなぐかを決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。アドレス付けや経路選択は、物理層の電気的・機械的条件の説明ではありません。",
+      "say": "1番の経路選択は、どの中継機器を通るかを決める機能です。ネットワーク層が扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。フレーム構成はデータリンク層に関する内容で、物理層の説明ではありません。",
+      "say": "2番のフレームは、通信するビットをひとまとまりにしたものです。まとめ方はデータリンク層が扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "経路選択やフレーム構成とは分けて考えます。",
+      "say": "接続と信号の条件、データのまとまり、宛先までの経路は別の層の役割です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,16 +167,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "異なる通信媒体上にある端末どうしでも通信できるように、端末のアドレス付けや中継装置も含めた端末相互間の経路選択などの機能を規定している。",
-      "error_span": "異なる通信媒体上にある端末どうしでも通信できるように、端末のアドレス付けや中継装置も含めた端末相互間の経路選択などの機能を規定している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "どのようなフレームを構成して通信媒体上でのデータ伝送を実現するかなどを規定している。",
-      "error_span": "どのようなフレームを構成して通信媒体上でのデータ伝送を実現するかなどを規定している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -186,6 +186,31 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q2-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "OSI参照モデルの下位3層",
+      "rows": [
+        [
+          "レイヤ1 物理層",
+          "信号の電圧など電気的条件、コネクタの形"
+        ],
+        [
+          "レイヤ2 データリンク層",
+          "フレームの構成や伝送"
+        ],
+        [
+          "レイヤ3 ネットワーク層",
+          "アドレス付けや経路選択"
+        ]
+      ],
+      "caption": "物理層は実際に信号を送る条件"
     }
   ]
 }

@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビーのみ正しいという選択肢です。",
+      "say": "正解は2番。資格の範囲に合った工事や実地の監督を述べたビーだけが正しいです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは自営電気通信設備を移動電話用設備に置き換えているため誤りです。ビーの、資格の種類に応じた工事又は実地の監督を受けるという記述は正しいので、ビーのみ正しい組合せです。",
+      "say": "2番のビーは、利用者が端末設備か自営電気通信設備をつなぐ場合です。原則、資格者証の種類に応じて工事を行わせるか、現場で監督させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーは対象設備を移動電話用設備としていますが、条文は端末設備又は自営電気通信設備について定めています。",
+      "say": "1番のエーは、資格で扱う工事範囲の対象を端末設備か移動電話用設備としています。条文の後者は自営電気通信設備です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーの対象設備の表現が誤っているため、両方正しいとはできません。",
+      "say": "3番は両方正しいとしますが、エーの工事対象が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ビーは正しいため、両方誤りとはできません。",
+      "say": "4番は両方誤りとしますが、ビーの資格に応じた施工や監督という説明は合います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーの、資格の種類に応じた工事又は実地の監督を受けるという記述は正しいので、ビーのみ正しい組合せです。",
+      "say": "何をつなぐ工事かと、誰が施工や監督をするかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,8 +218,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Aのみ正しい",
-      "error_span": "Aのみ正しい",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -234,16 +234,16 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しい",
-      "error_span": "AもBも正しい",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "AもBも正しくない",
-      "error_span": "AもBも正しくない",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -251,6 +251,27 @@
     {
       "claim": "法規の基準日は試験実施日の2026年5月24日。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-houki-q1-5.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "工事担任者の資格と接続の工事",
+      "rows": [
+        [
+          "資格と工事範囲",
+          "端末設備または自営電気通信設備への接続。総務省令で定める"
+        ],
+        [
+          "接続する場合",
+          "原則、資格の種類に応じて施工または実地で監督"
+        ]
+      ],
+      "caption": "移動電話用設備としたAが誤り"
     }
   ]
 }

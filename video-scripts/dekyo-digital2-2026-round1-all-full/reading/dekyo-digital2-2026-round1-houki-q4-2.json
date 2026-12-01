@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。低群周波数は、600ヘルツから900ヘルツまでの範囲内における特定の四つの周波数で規定されているという選択肢です。",
+      "say": "正解は3番。低群周波数の範囲を600から900ヘルツとした点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低群を600から900ヘルツの範囲内の四つの周波数とする記述が誤りです。信号の組合せ方やミニマムポーズの説明ではなく、この周波数範囲を選びます。",
+      "say": "3番の低群は、ボタンの番号を音で表す2つの周波数のうち、低い側の組です。実際に使う低群には941ヘルツもあるので、900まででは収まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。低群1周波数と高群1周波数を組み合わせる説明は適切です。",
+      "say": "1番の通り、押した番号は低群から1つ、高群から1つの周波数を組み合わせて表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ミニマムポーズを隣接信号間の最小休止時間とする説明は適切です。",
+      "say": "2番のミニマムポーズは、隣り合う番号の信号を分けるための、休む時間の最小値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "信号の組合せ方やミニマムポーズの説明ではなく、この周波数範囲を選びます。",
+      "say": "組み合わせる周波数の条件と、信号同士を離す時間の条件を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダイヤル番号の周波数は、低群周波数のうちの一つと高群周波数のうちの一つとの組合せで規定されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -188,14 +188,14 @@
       "verdict": "incorrect",
       "judgement_span": "ミニマムポーズとは、隣接する信号間の休止時間の最小値をいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "低群周波数は、600ヘルツから900ヘルツまでの範囲内における特定の四つの周波数で規定されている。",
-      "error_span": null,
+      "error_span": "600ヘルツから900ヘルツ",
       "reason_mode": "brief",
       "covered_by": "s10"
     }
@@ -211,6 +211,31 @@
     {
       "claim": "法規の基準日は試験実施日の2026年5月24日。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-houki-q4-2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "押しボタンダイヤルの周波数と休止時間",
+      "rows": [
+        [
+          "番号を表す",
+          "低群1つと高群1つを同時に送る"
+        ],
+        [
+          "低群の例",
+          "941 Hzも含むので900 Hzの上限では不足"
+        ],
+        [
+          "ミニマムポーズ",
+          "隣り合う信号同士の休止時間の最小値"
+        ]
+      ],
+      "caption": "低群を600〜900 Hzとした3番が誤り"
     }
   ]
 }

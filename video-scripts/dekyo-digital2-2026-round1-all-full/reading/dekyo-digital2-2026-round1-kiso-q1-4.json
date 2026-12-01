@@ -99,7 +99,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。最小です。",
+      "say": "正解は2番。直列回路のインピーダンスは最小です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "共振ではコイルの誘導性リアクタンスとコンデンサの容量性リアクタンスの大きさが等しく、互いに打ち消し合います。インピーダンスはアールの抵抗分だけとなり、最小になります。",
+      "say": "2番の共振では、コイルとコンデンサの交流を妨げる働きが、同じ大きさで逆向きになります。この2つを合わせると0です。残るのは抵抗の分で、回路全体では電流が最も流れやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インピーダンスはアールの抵抗分だけとなり、最小になります。",
+      "say": "共振で消えるのはコイルとコンデンサの差です。抵抗の分が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "最大",
-      "error_span": "最大",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     },
@@ -148,7 +148,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ゼロ",
-      "error_span": "ゼロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s08"
     }
@@ -158,6 +158,31 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q1-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "RLC直列回路の共振",
+      "rows": [
+        [
+          "共振する条件",
+          "コイルとコンデンサのリアクタンスが等しい"
+        ],
+        [
+          "差",
+          "逆向きのため打ち消し合い0 Ω"
+        ],
+        [
+          "全体",
+          "抵抗Rだけ残り、インピーダンスは最小"
+        ]
+      ],
+      "caption": "Rがある回路のインピーダンスは0にはならない"
     }
   ]
 }

@@ -102,7 +102,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アイピーアドレスです。",
+      "say": "正解は2番。相手のアイピーアドレスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピングでは相手のアイピーアドレスなどを指定し、アイシーエムピーの要求と応答によって到達性を確認します。この設問の空欄はアイピーアドレスです。",
+      "say": "2番のピングは、相手とネットワークでやりとりできるかを確かめる検査です。宛先のアイピーアドレスへ、応答を求めるアイシーエムピーのメッセージを送り、応答が返るかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エムエーシーアドレスは、このピングコマンドの宛先として指定するアドレスではありません。",
+      "say": "1番のエムエーシーアドレスは、同じリンクで機器などを識別する番号です。ピングでは宛先の指定に使いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ポート番号はティーシーピーやユーディーピーのサービス識別で使い、ここで問うアイシーエムピーのピングの宛先指定ではありません。",
+      "say": "3番のポート番号は、ティーシーピーなどで相手のサービスを指定します。ピングの宛先には不要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この設問の空欄はアイピーアドレスです。",
+      "say": "ピングで確認するのは、特定のサービスの動作よりも、相手のアドレスへの到達です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,8 +157,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "MACアドレス",
-      "error_span": "MACアドレス",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -173,9 +173,34 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ポート番号",
-      "error_span": "ポート番号",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q4-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "pingが確認するもの",
+      "rows": [
+        [
+          "宛先",
+          "相手のIPアドレスなど"
+        ],
+        [
+          "仕組み",
+          "ICMPの要求と応答"
+        ],
+        [
+          "確認する内容",
+          "相手との到達性"
+        ]
+      ],
+      "caption": "応答を返さない設定の場合もある"
     }
   ]
 }

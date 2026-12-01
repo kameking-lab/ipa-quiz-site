@@ -100,7 +100,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。橙です。",
+      "say": "正解は1番。ティー568ビーの2番ピンは橙色です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ティー568ビーの2番ピンには橙色の心線を接続します。指定された規格の心線色とピン番号を対応させる問題です。規格名とピン番号をセットで照合し、他の色の選択肢と区別します。",
+      "say": "1番はティー568ビーで、1番ピンの白と橙、2番ピンの橙を同じ対にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。緑色の心線は、ティー568ビーで問われた2番には接続しません。配線規格のエーとビーを混同しないようにします。",
+      "say": "2番の緑はティー568エーでは2番ですが、ビーでは橙に入れ替わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。青色の心線は、ティー568ビーの2番には該当しません。",
+      "say": "3番の青はビーでも中央側の4番ピンに使います。問われた2番ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規格名とピン番号をセットで照合し、他の色の選択肢と区別します。",
+      "say": "ピン番号だけでは決まりません。最初に配線規格がエーかビーか確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,17 +163,42 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "緑",
-      "error_span": "緑",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "青",
-      "error_span": "青",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q4-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ピン2の色はT568AとT568Bで違う",
+      "rows": [
+        [
+          "T568Bのピン1・2",
+          "白／橙・橙"
+        ],
+        [
+          "T568Aのピン1・2",
+          "白／緑・緑"
+        ],
+        [
+          "ピン4",
+          "青"
+        ]
+      ],
+      "caption": "T568Bのピン2を選ぶ"
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。絶縁耐力です。",
+      "say": "正解は3番。絶縁抵抗とともに絶縁耐力が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "電源回路と筐体、及び電源回路と事業用電気通信設備との間では、絶縁抵抗と絶縁耐力を確保します。感電や設備への障害を防ぐための要件です。",
+      "say": "3番の絶縁耐力は、電気を通さない部分に強い電圧がかかっても、その部分が壊れずに耐えられる力です。電源回路と機器の外側、電源回路と事業者側の設備との間などで求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この安全要件は、絶縁抵抗と直流抵抗を組にするものではありません。",
+      "say": "1番の直流抵抗は、直流を流したときの抵抗です。強い電圧にどこまで耐えるかとは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。接地抵抗ではなく、電源回路と筐体等との間の絶縁に関する耐力が問われています。",
+      "say": "2番の接地抵抗は、機器と大地をつなぐときの抵抗です。絶縁する部分の強さを表す語ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感電や設備への障害を防ぐための要件です。",
+      "say": "電気を漏らさない抵抗と、高い電圧に耐える強さの両方を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,16 +177,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "直流抵抗",
-      "error_span": "直流抵抗",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "接地抵抗",
-      "error_span": "接地抵抗",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,6 +202,27 @@
     {
       "claim": "法規の基準日は試験実施日の2026年5月24日。",
       "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-houki-q3-4.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "端末設備で求める絶縁の条件",
+      "rows": [
+        [
+          "絶縁抵抗",
+          "電流が漏れにくいことを確かめる"
+        ],
+        [
+          "絶縁耐力",
+          "所定の電圧を加えても絶縁が壊れないことを確かめる"
+        ]
+      ],
+      "caption": "接地抵抗とは目的が異なる"
     }
   ]
 }

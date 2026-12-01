@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。専用通信回線設備等端末です。",
+      "say": "正解は2番。ピーは専用通信回線設備等端末の認定番号の先頭です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "認定番号の最初の文字は、専用通信回線設備等端末がピーです。固定電話端末はジー、インターネットプロトコル移動電話端末はエイチです。",
+      "say": "2番の認定番号の先頭は、どんな種類の端末として認定を受けたかを示します。専用の回線やデジタルデータ伝送用設備につながるこの端末はピーです。1番の固定電話端末はジー、3番のアイピー移動電話端末はエイチです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "認定番号の最初の文字は、端末機器の種類を表します。",
+      "say": "番号の最初の1文字と、認定した端末の種類を対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,8 +143,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "固定電話端末",
-      "error_span": "固定電話端末",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -159,8 +159,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "インターネットプロトコル移動電話端末",
-      "error_span": "インターネットプロトコル移動電話端末",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
@@ -172,6 +172,31 @@
     {
       "claim": "技術基準適合認定番号の先頭文字は固定電話端末G、IP移動電話端末H、専用通信回線設備等端末P。",
       "source": "https://www.jate.or.jp/jp/tanmatsu/20260301_20260315.html"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-houki-q2-2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "端末の技術基準適合認定番号",
+      "rows": [
+        [
+          "P",
+          "専用通信回線設備等端末"
+        ],
+        [
+          "G",
+          "固定電話端末"
+        ],
+        [
+          "H",
+          "インターネットプロトコル移動電話端末"
+        ]
+      ],
+      "caption": "番号の先頭文字で区別"
     }
   ]
 }

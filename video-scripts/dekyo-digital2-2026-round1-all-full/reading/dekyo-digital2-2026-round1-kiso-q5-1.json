@@ -99,7 +99,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。幅です。",
+      "say": "正解は1番。四角いパルスの幅を変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ピーダブリューエムはパルスの幅を入力信号の振幅に応じて変える方式です。ウィズという名称と対応させます。位相やパルス位置ではなく、幅が変化する点を見分けます。",
+      "say": "1番の幅は、パルスが立ち上がってから下がるまでの時間です。入力信号の大きさに合わせ、その時間を長くしたり短くしたりします。これがピーダブリューエムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。位相を変える方式を、パルス・ウィズ・モジュレーションとは呼びません。",
+      "say": "2番の位相は山や谷の場所のずれを表します。ここでは幅を変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。パルス位置の変化と、パルスの幅の変化は区別します。ピーダブリューエムが変えるのは幅です。",
+      "say": "3番はパルスの出る位置を変える方式です。パルスが続く時間を変える方式とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "位相やパルス位置ではなく、幅が変化する点を見分けます。",
+      "say": "パルスの高さや開始の位置と、続く時間を分けて見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,17 +162,38 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "位相",
-      "error_span": "位相",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "位置",
-      "error_span": "位置",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q5-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "PWMで変えるもの",
+      "rows": [
+        [
+          "入力",
+          "元の信号の振幅"
+        ],
+        [
+          "出力パルス",
+          "続く時間、つまり幅を変える"
+        ]
+      ],
+      "caption": "Widthは幅を意味する"
     }
   ]
 }

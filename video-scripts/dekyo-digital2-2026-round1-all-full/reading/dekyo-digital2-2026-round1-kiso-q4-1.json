@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。7点8ミリワットです。",
+      "say": "正解は1番。電力計は7点8ミリワットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "回線の伝送損失は1点5デシベルに40を掛けて60デシベルです。増幅器で50デシベル加わるので、全体では10デシベルの損失です。電力は10分の1になり、78ミリワットから7点8ミリワットになります。",
+      "say": "1番を求めます。入力78ミリワットで、回線は40キロ、損失は1キロ当たり1点5デシベルです。回線で60デシベル減り、増幅器で50デシベル増えます。差し引き10デシベルの減少です。電力では10分の1なので、78を10で割って7点8ミリワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デシベルの利得と損失を合計してから、電力の比に戻します。",
+      "say": "回線の損失と増幅の利得を、デシベルで足し引きしてから電力に戻します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "78",
-      "error_span": "78",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "780",
-      "error_span": "780",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -200,6 +200,38 @@
     {
       "claim": "公式問題の図表または数式の記載",
       "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf#page=6"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "回線と増幅器を通った後の電力",
+      "rows": [
+        [
+          "回線の損失",
+          "1.5 dB/km × 40 km = 60 dB"
+        ],
+        [
+          "全体の変化",
+          "−60 dB + 50 dB = −10 dB"
+        ],
+        [
+          "出力電力",
+          "78 mW × 0.1 = 7.8 mW"
+        ]
+      ],
+      "caption": "電力計は増幅器の出力側",
+      "pinned_numbers": [
+        "78 mW",
+        "40 km",
+        "1.5 dB/km",
+        "50 dB"
+      ],
+      "progressive": true
     }
   ]
 }
