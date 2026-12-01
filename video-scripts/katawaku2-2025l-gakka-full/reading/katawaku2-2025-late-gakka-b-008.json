@@ -1,0 +1,230 @@
+{
+  "question_id": "katawaku2-2025-late-gakka-b-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=5",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる数値として、正しいものはどれか。\n日本建築学会建築工事標準仕様書(JASS)によれば、柱及び壁のせき板の存置期間は、原則として、計画供用期間の級が短期及び標準の場合、構造体コンクリートの圧縮強度が(　)N／mm²以上に達したことが確認されるまでとするとされている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ロ",
+        "text": "5"
+      },
+      {
+        "label_official": "ハ",
+        "text": "8"
+      },
+      {
+        "label_official": "ニ",
+        "text": "10"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "日本建築学会建築工事標準仕様書で、何以上の圧縮強度が必要ですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。柱と壁のせき板の存置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本建築学会建築工事標準仕様書、ジャス、によれば、柱及び壁のせき板の存置期間は、原則として、計画供用期間の級が短期及び標準の場合、構造体コンクリートの圧縮強度が空欄ニュートン毎平方ミリメートル以上に達したことが確認されるまでとするとされている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2ニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。5ニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。8ニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。10ニュートン毎平方ミリメートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本建築学会建築工事標準仕様書で、何以上の圧縮強度が必要ですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。5ニュートン毎平方ミリメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "本問は計画供用期間の級が短期及び標準で、対象は柱と壁のせき板です。この条件で基準となる圧縮強度は5ニュートン毎平方ミリメートルです。この値以上に達したことを確認してから、せき板を外します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "せき板取外しの判断には、部位と計画供用期間の級に対応する圧縮強度を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[イ]",
+        "text": "2"
+      },
+      "error_span": {
+        "source_ref": "choices[イ]",
+        "text": "2"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[ロ]",
+        "text": "5"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ハ]",
+        "text": "8"
+      },
+      "error_span": {
+        "source_ref": "choices[ハ]",
+        "text": "8"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ニ]",
+        "text": "10"
+      },
+      "error_span": {
+        "source_ref": "choices[ニ]",
+        "text": "10"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N／mm²",
+      "meaning": "ニュートン毎平方ミリメートル",
+      "reading": "ニュートン毎平方ミリメートル"
+    },
+    {
+      "literal": "JASS",
+      "meaning": "ジャス",
+      "reading": "ジャス"
+    }
+  ]
+}

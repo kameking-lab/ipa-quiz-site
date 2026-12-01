@@ -1,0 +1,243 @@
+{
+  "question_id": "katawaku2-2025-late-gakka-b-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)の建築製図通則によれば、次図の材料構造表示記号が表すものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "鉄骨"
+      },
+      {
+        "label_official": "ロ",
+        "text": "コンクリート"
+      },
+      {
+        "label_official": "ハ",
+        "text": "軽量壁一般"
+      },
+      {
+        "label_official": "ニ",
+        "text": "軽量ブロック壁"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "日本産業規格の建築製図通則で、材料構造表示記号が示すものはどれですか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。材料構造の表示記号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、の建築製図通則によれば、これから説明する材料構造表示記号が表すものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "上下に平行な二本の線があり、短い縦線でいくつかの長方形に区切られています。それぞれの区画には斜めの平行な短い線が入っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。鉄骨。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。コンクリート。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。軽量壁一般。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。軽量ブロック壁。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本産業規格の建築製図通則で、材料構造表示記号が示すものはどれですか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。軽量ブロック壁です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "短い縦線で繰り返し区切られた壁の帯と、その中の斜線を組み合わせています。建築製図通則のこの組合せは、軽量ブロック壁を表す記号です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "材料構造表示では、輪郭と内側の区切りや斜線を合わせて読みます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[イ]",
+        "text": "鉄骨"
+      },
+      "error_span": {
+        "source_ref": "choices[イ]",
+        "text": "鉄骨"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ロ]",
+        "text": "コンクリート"
+      },
+      "error_span": {
+        "source_ref": "choices[ロ]",
+        "text": "コンクリート"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "choices[ハ]",
+        "text": "軽量壁一般"
+      },
+      "error_span": {
+        "source_ref": "choices[ハ]",
+        "text": "軽量壁一般"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "choices[ニ]",
+        "text": "軽量ブロック壁"
+      },
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JIS",
+      "meaning": "ジス",
+      "reading": "ジス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

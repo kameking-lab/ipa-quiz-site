@@ -1,0 +1,201 @@
+{
+  "question_id": "katawaku2-2025-late-gakka-a-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B47-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "次図のような片持ち梁において、曲げモーメントは、A点よりもB点の方が大きい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "曲げモーメントはビー点の方が大きいという記述は、正しいですか、誤りですか。まるかばつを選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。片持ち梁の曲げモーメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "左端を固定し、右端に荷重をかけた片持ち梁において、曲げモーメントは、エー点よりもビー点の方が大きい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_1",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "左端を固定した片持ち梁です。自由な右端には、荷重ピーが下向きに作用します。固定端から右へ進むと、エー点、ビー点、荷重点の順です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。記述は正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。記述は誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "曲げモーメントはビー点の方が大きいという記述は、正しいですか、誤りですか。まるかばつを選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason_correct",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "右端の荷重で梁を曲げる力は、荷重点から各断面までの距離に比例します。固定端寄りのエー点は、ビー点よりも右端から遠くなります。したがって、曲げモーメントの大きさはエー点の方が大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先端に荷重をかける片持ち梁では、荷重点から遠い断面ほど曲げが大きくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": {
+        "source_ref": "prompt",
+        "text": "B点の方が大きい"
+      },
+      "error_span": {
+        "source_ref": "prompt",
+        "text": "B点の方が大きい"
+      },
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason_correct"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": {
+        "source_ref": "prompt",
+        "text": "B点の方が大きい"
+      },
+      "error_span": {
+        "source_ref": "prompt",
+        "text": "B点の方が大きい"
+      },
+      "reason_mode": "detailed",
+      "covered_by": "reason_correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字表記",
+      "reading": "ビー"
+    },
+    {
+      "literal": "○",
+      "meaning": "記述は正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "記述は誤り",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}
