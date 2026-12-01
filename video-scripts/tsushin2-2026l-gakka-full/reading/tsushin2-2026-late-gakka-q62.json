@@ -164,7 +164,7 @@
       "id": "q62-10-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは3、空欄イは1.5、空欄ウはころがし、空欄エは強電流電線です。",
+      "say": "正解は1番。ラックの水平部は3メートル以下、垂直部は1.5メートル以下です。天井内のころがし配線は強電流電線と接触させません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "q62-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "トレイ形を除くラックでは、水平部3メートル以下、垂直部1.5メートル以下の間隔ごとに固定します。支持しない二重天井内はころがし配線とし、強電流電線に触れないようにします。",
+      "say": "1番は、3メートル、1.5メートル、ころがし、強電流電線の組合せでした。トレイ形を除いたケーブルラックでは、水平部で3メートル以下、垂直部で1.5メートル以下の間隔ごとに固定します。二重天井の中でケーブルを支持せずに敷く方法を、ころがし配線と呼びます。その場合、電源などの強電流電線に触れないようにします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -188,7 +188,7 @@
       "id": "q62-12-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "配線の固定間隔と、他の電線との接触防止を押さえます。",
+      "say": "ラックでは向きによって固定間隔が違います。天井内で支持せずに敷く場合は、ほかの電線との接触も確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：3、イ：2.5、ウ：ちょう架、エ：強電流電線",
       "error_span": "ア：3、イ：2.5、ウ：ちょう架、エ：強電流電線",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q62-11-reason"
       ]
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：5、イ：1.5、ウ：ちょう架、エ：天井材",
       "error_span": "ア：5、イ：1.5、ウ：ちょう架、エ：天井材",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q62-11-reason"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：5、イ：2.5、ウ：ころがし、エ：天井材",
       "error_span": "ア：5、イ：2.5、ウ：ころがし、エ：天井材",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q62-11-reason"
       ]
@@ -293,6 +293,28 @@
       "claim": "ラックの固定間隔を2.7.1.2、支持しない二重天井内配線を2.7.1.5で確認。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888825.pdf#page=270",
       "verification": "公式資料本文で確認（法令の試験基準日を確定するものではない）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q62-11-reason",
+      "kind": "table",
+      "title": "屋内の通信ケーブルを敷設する条件",
+      "rows": [
+        [
+          "トレイ形を除くラックの水平部",
+          "3 m以下の間隔で固定"
+        ],
+        [
+          "同じラックの垂直部",
+          "1.5 m以下の間隔で固定"
+        ],
+        [
+          "二重天井のころがし配線",
+          "強電流電線と接触させない"
+        ]
+      ],
+      "caption": "垂直は水平より固定間隔が短い"
     }
   ]
 }

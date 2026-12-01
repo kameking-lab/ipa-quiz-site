@@ -156,7 +156,7 @@
       "id": "q11-10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。回路ビーは、ベース電流が流れるとコレクタ電流も流れるという記述です。",
+      "say": "正解は4番。回路ビーではベース電流が流れると、コレクタ電流も流れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "q11-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "回路エーではベースとエミッタがつながり、両者の間に順方向の電圧がありません。回路ビーではベース、エミッタ間に順方向の電圧が加わり、ベース電流に応じてコレクタ電流も流れます。",
+      "say": "4番は、回路ビーでベース電流を流すと、コレクタ電流も流れる、でした。ビーでは、ベースがエミッタより正になるように電源をつないでいます。この向きが順方向です。ベースを通る小さな電流で、コレクタを流れる電流を制御できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "q11-12-reason",
       "role": "reason",
       "source_ref": "explanations[1]",
-      "say": "1番は、回路エーのコレクタ、ベース間には逆方向の電圧が加わります。順電圧で空乏層が狭くなるという説明は合いません。",
+      "say": "1番は、回路エーのコレクタとベースの間を順方向とする記述でした。コレクタ側の電圧が高いので逆方向です。接合面の周りで電気を運ぶ粒子が少ない空乏層は、逆電圧で広がる方向です。2番も、エーではベースとエミッタが直接つながっているため、ベース電流が流れるという点が合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -192,7 +192,7 @@
       "id": "q11-13-reason",
       "role": "reason",
       "source_ref": "explanations[3]",
-      "say": "3番は、回路ビーのベース、エミッタ間は順方向です。逆電圧で空乏層が広がるという説明は合いません。",
+      "say": "3番は、回路ビーのベースとエミッタの間が逆方向、でした。電源のプラスがベースにつながるので、順方向です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -204,7 +204,7 @@
       "id": "q11-14-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "トランジスタは、各接合に加わる電圧の向きが要点です。",
+      "say": "エヌピーエヌ形では、ベースからエミッタに電流を流す向きの電圧をかけると、コレクタからエミッタにも電流が流れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -228,9 +228,9 @@
       "verdict": "incorrect",
       "judgement_span": "⒜の回路は，ベース電流が流れるがコレクタ電流は流れない。",
       "error_span": "⒜の回路は，ベース電流が流れるがコレクタ電流は流れない。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q11-11-reason"
+        "q11-12-reason"
       ]
     },
     {
@@ -335,5 +335,34 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q11"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11-11-reason",
+        "q11-12-reason",
+        "q11-13-reason"
+      ],
+      "kind": "table",
+      "title": "二つのNPN回路の違い",
+      "rows": [
+        [
+          "図(a)",
+          "ベースとエミッタは同じ電位。ベース電流はほぼ流れない"
+        ],
+        [
+          "図(a)のC–B間",
+          "逆方向の電圧"
+        ],
+        [
+          "図(b)",
+          "ベース側が正。ベース電流を流すとコレクタ電流も流れる"
+        ]
+      ],
+      "caption": "コレクタ側は両方とも正。B–E間の接続が違う"
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q11-figure.png"
   ]
 }

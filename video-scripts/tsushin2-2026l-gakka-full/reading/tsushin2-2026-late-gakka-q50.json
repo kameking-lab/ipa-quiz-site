@@ -165,7 +165,7 @@
       "id": "q50-10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。空欄アは5、空欄イは3です。",
+      "say": "正解は4番。車道の路面から5メートル以上、横断歩道橋の路面から3メートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -177,7 +177,7 @@
       "id": "q50-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "横断歩道橋の上にあるときを除く車道上は、路面から5メートル以上です。横断歩道橋の上では、その路面から3メートル以上なので、空欄アは5、空欄イは3です。",
+      "say": "4番は、アが5、イが3、でした。条件は、架空電線が道路の上にある場合と、横断歩道橋の上にある場合です。道路では車道の路面から5メートル以上を確保します。横断歩道橋の上では、その歩道橋の路面から3メートル以上です。それぞれ何を基準に測るかを確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -189,7 +189,7 @@
       "id": "q50-12-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "架空電線の高さは、どの路面から測るかを確かめます。",
+      "say": "電線の真下で車が通る場合と、横断歩道橋の上を人が通る場合で、測る路面と高さの基準が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：4、イ：2",
       "error_span": "ア：4、イ：2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q50-11-reason"
       ]
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：4、イ：3",
       "error_span": "ア：4、イ：3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q50-11-reason"
       ]
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：5、イ：2",
       "error_span": "ア：5、イ：2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q50-11-reason"
       ]
@@ -294,6 +294,24 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/328CO0000000131?asof=2026-11-15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q50-11-reason",
+      "kind": "table",
+      "title": "架空電線の高さを測る位置",
+      "rows": [
+        [
+          "道路上（横断歩道橋の上を除く）",
+          "車道の路面から5 m以上"
+        ],
+        [
+          "横断歩道橋の上",
+          "横断歩道橋の路面から3 m以上"
+        ]
+      ],
+      "caption": "車道と横断歩道橋で基準の路面が異なる"
     }
   ]
 }

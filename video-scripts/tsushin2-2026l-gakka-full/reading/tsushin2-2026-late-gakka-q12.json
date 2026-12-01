@@ -186,7 +186,7 @@
       "id": "q12-12-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは逆位相、空欄イは周波数特性です。",
+      "say": "正解は1番。入力と戻した信号は逆位相です。負帰還で改善するのは周波数特性です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -198,7 +198,7 @@
       "id": "q12-13-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "負帰還は、帰還信号を入力と逆位相にして打ち消す向きに戻します。利得は低下しますが動作が安定し、周波数特性を改善できます。",
+      "say": "1番は、逆位相と周波数特性でした。負帰還とは、出力の一部を入力へ、打ち消す向きで戻すことです。逆位相では、一方の波の山がもう一方の谷に当たります。増幅する倍率は下がりますが、周波数による倍率の変わり方を抑えられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -210,7 +210,7 @@
       "id": "q12-14-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番は、逆位相は合うが、入力信号に既に含まれる雑音を除去するという説明にはならない。",
+      "say": "2番も、逆位相は合っています。ただし、入力に既に混ざっている雑音は、回路から見ると入力信号の一部です。この仕組みで、入力の雑音だけを取り除くわけではありません。3番と4番の同位相は、打ち消す向きになりません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -222,7 +222,7 @@
       "id": "q12-15-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "負帰還は、逆位相に戻して特性を安定させます。",
+      "say": "出力の一部を打ち消す向きで戻すと、増幅する倍率が安定し、周波数による差を抑えられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -256,9 +256,9 @@
       "verdict": "incorrect",
       "judgement_span": "ア：同位相、イ：周波数特性",
       "error_span": "ア：同位相、イ：周波数特性",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q12-13-reason"
+        "q12-14-reason"
       ]
     },
     {
@@ -266,9 +266,9 @@
       "verdict": "incorrect",
       "judgement_span": "ア：同位相、イ：入力信号の雑音",
       "error_span": "ア：同位相、イ：入力信号の雑音",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
-        "q12-13-reason"
+        "q12-14-reason"
       ]
     }
   ],
@@ -333,5 +333,33 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q12"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12-13-reason",
+        "q12-14-reason"
+      ],
+      "kind": "steps",
+      "title": "負帰還で入力に戻す信号",
+      "rows": [
+        [
+          "出力から取り出す",
+          "増幅した信号の一部を使う"
+        ],
+        [
+          "戻す向き",
+          "入力を打ち消す逆位相"
+        ],
+        [
+          "効果",
+          "利得は下がるが安定し、周波数特性を改善"
+        ]
+      ],
+      "caption": "利得は増幅する倍率"
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q12-figure.png"
   ]
 }

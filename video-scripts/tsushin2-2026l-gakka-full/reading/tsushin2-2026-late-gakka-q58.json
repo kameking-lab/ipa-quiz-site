@@ -134,7 +134,7 @@
       "id": "q58-08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ネットワーク工程表は、各部分工事間の順序や関連性が明確であり、クリティカルパスを求めることができるという記述です。",
+      "say": "正解は3番。作業同士のつながりを示し、工事全体の日数を左右する経路が分かるのはネットワーク工程表です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q58-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "ネットワーク工程表は、作業同士の順序や依存関係を表します。全体工期を左右するクリティカルパスを求められるのが、3番を選ぶ理由です。",
+      "say": "3番は、ネットワーク工程表で作業の順序や関連が分かり、クリティカルパスを求められる、でした。クリティカルパスは、工事全体の日数を決める作業のつながりです。その経路上の作業が遅れると、そのままでは全体の完成が遅れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q58-10-reason",
       "role": "reason",
       "source_ref": "explanations[1]",
-      "say": "1番は、バーチャートは横棒の長さから各作業の日数を読み取れるので、日数がわからない点が不適当。",
+      "say": "1番は、バーチャートでは作業ごとに必要な日数が分からない、でした。時間の軸に横棒を引くので、その棒が占める区間から日数を読めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "q58-11-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番のガントチャートは、各部分工事の進捗度合いを示します。工事区間の位置と時間を結び付ける座標式工程表とは用途が異なります。",
+      "say": "2番は、ガントチャートで、線状の工事の着手位置や方向が分かる、でした。位置と時間を組み合わせるのは、座標式工程表です。ガントチャートは設問の分類では、作業ごとの進み具合を見るために使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q58-12-reason",
       "role": "reason",
       "source_ref": "explanations[4]",
-      "say": "4番は、斜線の勾配で施工速度を示すのは座標式工程表の説明で、タクト工程表ではない。",
+      "say": "4番は、タクト工程表で斜線の傾きから施工速度が分かる、でした。その読み方は座標式工程表に当たります。タクト工程表は、同じ作業が繰り返される工事を一定の周期で進めるときに使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -194,7 +194,7 @@
       "id": "q58-13-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "工程表は、日数、進捗、作業間の関係という用途で判断します。",
+      "say": "作業の前後関係をたどると、遅れが全体の工期に影響する作業を見つけられます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "バーチャートは，各部分工事に必要な日数はわからないが，各部分工事の進捗度合いはよくわかる。",
-      "error_span": "バーチャートは，各部分工事に必要な日数はわからないが，各部分工事の進捗度合いはよくわかる。",
+      "judgement_span": "各部分工事に必要な日数はわからない",
+      "error_span": "各部分工事に必要な日数はわからない",
       "reason_mode": "detailed",
       "covered_by": [
         "q58-10-reason"
@@ -216,8 +216,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ガントチャートは，工事区間が線状に長い工事に用いられ，作業の期間，着手地点や作業方向がわかりやすい。",
-      "error_span": "ガントチャートは，工事区間が線状に長い工事に用いられ，作業の期間，着手地点や作業方向がわかりやすい。",
+      "judgement_span": "作業の期間，着手地点や作業方向",
+      "error_span": "作業の期間，着手地点や作業方向",
       "reason_mode": "detailed",
       "covered_by": [
         "q58-11-reason"
@@ -226,7 +226,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ネットワーク工程表は，各部分工事間の順序や関連性が明確であり，クリティカルパスを求めることができる。",
+      "judgement_span": "クリティカルパスを求めることができる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -236,8 +236,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "タクト工程表は，各部分工事の工程を斜線で表し，勾配の緩急により施工速度が把握できる。",
-      "error_span": "タクト工程表は，各部分工事の工程を斜線で表し，勾配の緩急により施工速度が把握できる。",
+      "judgement_span": "勾配の緩急により施工速度が把握できる",
+      "error_span": "勾配の緩急により施工速度が把握できる",
       "reason_mode": "detailed",
       "covered_by": [
         "q58-12-reason"
@@ -275,6 +275,37 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q58"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q58-09-reason",
+        "q58-10-reason",
+        "q58-11-reason",
+        "q58-12-reason"
+      ],
+      "kind": "compare",
+      "title": "工程表ごとに読み取れるもの",
+      "rows": [
+        [
+          "ネットワーク工程表",
+          "作業の前後関係、全体工期を決める経路"
+        ],
+        [
+          "バーチャート",
+          "横棒を読むと作業の時期や日数が分かる"
+        ],
+        [
+          "ガントチャート（設問の分類）",
+          "作業ごとの進み具合"
+        ],
+        [
+          "座標式工程表",
+          "作業する位置と時間。傾きで施工速度が分かる"
+        ]
+      ],
+      "caption": "全体工期を決めるクリティカルパスを求めるのはネットワーク工程表"
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "q22-08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。オーエスアイ参照モデルのデータリンク層において動作する接続機器で、マックアドレスを基に接続するという記述です。",
+      "say": "正解は1番。ルータをデータリンク層でマックアドレスを基に接続する機器とした1番が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q22-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "ルータはネットワーク層で、宛先のアイピーアドレスや経路情報を基に転送します。データリンク層でマックアドレスを基に転送するという説明は、主にブリッジやレイヤ2スイッチのものです。",
+      "say": "1番は、データリンク層でマックアドレスを使う機器、でした。これは主にレイヤー2スイッチの説明です。ルータがパケットの行き先を判断するのは、その上のネットワーク層です。宛先のアイピーアドレスを見て、経路の一覧であるルーティングテーブルから次の送り先を決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q22-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "ルータは、ネットワーク層で経路を選びます。",
+      "say": "ルータはアイピーアドレスを基に、どのネットワークへ送るかを決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワークに追加や廃止される LAN もあるため，適宜，ルーティングテーブルを更新しなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q22-09-reason"
       ]
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "ネットワークの境界で，外部からのパケットを自分のネットワークに転送したり，別のネットワークに転送したりする。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q22-09-reason"
       ]
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "経路情報を自動的に交換しパケットの転送経路を決定するルーティング方法を，ダイナミックルーティングという。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q22-09-reason"
       ]
@@ -259,6 +259,24 @@
       "claim": "ルータのネットワーク層動作とIPアドレスによる転送を公共建築工事標準仕様書1.5.3で確認。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888825.pdf#page=223",
       "verification": "公式資料本文で確認（法令の試験基準日を確定するものではない）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q22-09-reason",
+      "kind": "compare",
+      "title": "宛先を判断するときに使う情報",
+      "rows": [
+        [
+          "ルータ",
+          "ネットワーク層。宛先IPアドレスで転送先を判断"
+        ],
+        [
+          "レイヤー2スイッチ",
+          "データリンク層。宛先MACアドレスで転送先を判断"
+        ]
+      ],
+      "caption": "ルータの経路選択ではルーティングテーブルを使う"
     }
   ]
 }

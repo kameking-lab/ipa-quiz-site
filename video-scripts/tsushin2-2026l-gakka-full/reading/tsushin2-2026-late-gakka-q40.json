@@ -135,7 +135,7 @@
       "id": "q40-08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。競争参加資格確認申請書です。",
+      "say": "正解は4番。競争参加資格確認申請書は、約款が定める設計図書に含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q40-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "設計図書には、図面、仕様書、現場説明書などが含まれます。競争参加資格確認申請書は入札参加資格の確認用なので、設計図書に含まれません。",
+      "say": "4番は、競争参加資格確認申請書でした。これは入札に参加する資格を確かめるための申請書です。1番の図面、2番の仕様書、3番の現場説明書は、どんな工事をするか、その条件は何かを示すので、公共工事標準請負契約約款でいう設計図書に含まれます。現場説明に対する質問回答書も、その定義に含まれます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q40-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "設計図書と、入札参加の資格確認書類を整理しましょう。",
+      "say": "工事の内容や条件を示す書類が設計図書です。入札に参加する資格を確かめる申請書は用途が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "図面",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ]
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "仕様書",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "現場説明書",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q40-09-reason"
       ]
@@ -254,6 +254,24 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://www.cgr.mlit.go.jp/chiki/kensei/kyoka/5/koukyou_yakkan.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q40-09-reason",
+      "kind": "compare",
+      "title": "工事を示す書類と入札資格を示す書類",
+      "rows": [
+        [
+          "設計図書",
+          "図面・仕様書・現場説明書・現場説明に対する質問回答書"
+        ],
+        [
+          "入札手続の書類",
+          "競争参加資格確認申請書"
+        ]
+      ],
+      "caption": "書類が示す内容で区別する"
     }
   ]
 }

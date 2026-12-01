@@ -17,6 +17,12 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 DATA_PATH = 'data/questions/tsushin2/2026-late.json'
+SOURCE_RECEIPT = 'data/questions/tsushin2/2026-late-sources.json'
+REV37_BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
+EDITABLE_ROLES = {'reveal', 'reason', 'summary'}
+VISUAL_ROLES = {'reason', 'summary', 'recap'}
+VISUAL_KINDS = {'steps', 'table', 'compare', 'calc', 'figure_marks', 'term_list', 'timeline'}
+CALCULATIONS = {1, 2, 3, 4, 24}
 LABELS = {'ア': '1', 'イ': '2', 'ウ': '3', 'エ': '4'}
 ROLES = set('title figure_notice prompt condition figure_overview choice ask reveal reason summary recap opening_note cta'.split())
 TRANSFORMS = set('format label number_unit formula figure oral_reference oral_syntax'.split())
@@ -91,10 +97,44 @@ def number_unit_audit(original, segments):
     return dict(scanned_segment_count=len(segments), source_grouped_numbers=grouped,
                 source_units=units, split_numeric_groups=split, metre_as_letter=metre)
 
+def protected_content(script):
+    content = {key: value for key, value in script.items()
+               if key not in {'segments', 'explanations', 'visuals', 'imageUrls'}}
+    content['segments'] = [
+        {key: value for key, value in segment.items()
+         if key != 'say' or segment['role'] not in EDITABLE_ROLES}
+        for segment in script['segments']
+    ]
+    return content
+
+
+def visual_checks(script, number):
+    allowed_ids = {s['id'] for s in script['segments'] if s['role'] in VISUAL_ROLES}
+    slides = script.get('visuals', [])
+    anchors = []
+    for slide in slides:
+        anchor = slide['after_segment']
+        ids = [anchor] if isinstance(anchor, str) else anchor
+        if not ids or not set(ids) <= allowed_ids:
+            return False
+        anchors.extend(ids)
+        if (slide.get('kind') not in VISUAL_KINDS or not slide.get('title') or not slide.get('caption')
+                or not 1 <= len(slide.get('rows', [])) <= 4
+                or not all(len(row) == 2 and all(cell.strip() for cell in row) for row in slide['rows'])):
+            return False
+    has_calc = any(slide['kind'] == 'calc' and slide.get('progressive')
+                   and any(re.search('[0-9]', pin) for pin in slide.get('pinned_numbers', []))
+                   for slide in slides)
+    return bool(slides) and len(anchors) == len(set(anchors)) and (number not in CALCULATIONS or has_calc)
+
+
 def main():
     manifest = json.loads((HERE / 'manifest.json').read_text())
     revision = manifest['source_revision']
     questions = {q['id']: q for q in git_json(revision, DATA_PATH)}
+    receipt = git_json(revision, SOURCE_RECEIPT)
+    official = receipt['officialAnswers']
+    figures = {figure['number']: figure for figure in receipt['figures']}
     cloud = git_json(manifest['brief_revision'], 'ops/video/cloud-units.json')
     unit = next(u for u in cloud[manifest['channel']] if u['unitId'] == manifest['unitId'])
     expected_ids = unit['questionIds']
@@ -174,6 +214,18 @@ def main():
             check('ask_direction_selection', ask['direction'] == ('other' if n == 65 else 'incorrect' if any(t in q['question'] for t in ['適当でない','誤っている','含まれない','必要としない','定められていない']) else 'correct') and ask['selection'] == ('count' if n == 65 else 'one'))
             answer = str(q['officialAnswerNumber'])
             check('answer_label_matches_data', original['answer_official_label'] == answer == LABELS[q['answer']] and original['answer_data_label'] == q['answer'])
+            check('rev37_official_answer', answer == str(official[n - 1]))
+            baseline = git_json(REV37_BASELINE, path.relative_to(ROOT))
+            check('rev37_protected_content', protected_content(d) == protected_content(baseline))
+            check('rev37_post_reveal_rewritten',
+                  all(s['say'] != old['say'] for s, old in zip(seg, baseline['segments'])
+                      if s['role'] in EDITABLE_ROLES) and d['explanations'] != baseline['explanations'])
+            check('rev37_visuals', visual_checks(d, n))
+            if q.get('hasImage'):
+                figure = figures[n]
+                image = ROOT / 'public' / figure['imageUrl'].lstrip('/')
+                check('rev37_official_figure', d.get('imageUrls') == q['imageUrls'] == [figure['imageUrl']]
+                      and image.is_file() and hashlib.sha256(image.read_bytes()).hexdigest() == figure['sha256'])
             reveal = [s for s in seg if s['role'] == 'reveal']
             check('reveal_label', len(reveal) == 1 and reveal[0]['choice_label'] == answer and reveal[0]['say'].startswith(f'正解は{answer}番。'))
             expected_verdicts = {str(i): ('correct' if (str(i) != answer if ask['direction'] == 'incorrect' else str(i) == answer) else 'incorrect') for i in range(1,5)}
@@ -204,9 +256,11 @@ def main():
         except (OSError, ValueError, KeyError, TypeError, IndexError) as exc:
             results.append(dict(question_id=qid,status='failed',checks=checks,errors=errors+[{'check':'parse_or_structure','detail':str(exc)}]))
     failed = sum(r['status']=='failed' for r in results)
-    report = dict(unitId=manifest['unitId'],checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),source_revision=revision,brief_revision=manifest['brief_revision'],checker='check.py',scope='台本JSONの機械チェック。意味の完全な同一性、ヒントの有無、音声・画面品質の保証ではない。',status='passed' if not failed and not overall_errors else 'failed',question_count=len(results),passed_count=len(results)-failed,failed_count=failed,overall_errors=overall_errors,warnings=[
+    report = dict(unitId=manifest['unitId'],rev37_baseline=REV37_BASELINE,
+                  official_answer_count=len(official),official_figure_count=len(figures),
+                  official_pdf_hashes={'questions': receipt['questionSha256'], 'answers': receipt['answerSha256']},checked_at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec='seconds'),source_revision=revision,brief_revision=manifest['brief_revision'],checker='check.py',scope='台本JSONの機械チェック。意味の完全な同一性、ヒントの有無、音声・画面品質の保証ではない。',status='passed' if not failed and not overall_errors else 'failed',question_count=len(results),passed_count=len(results)-failed,failed_count=failed,overall_errors=overall_errors,warnings=[
         '法令基準日は未確認。原データの公式法令参照URLの日付を法令基準日とはしていない。',
-        '公式問題PDFの再取得はWeb・curlとも失敗。本文・選択肢は指定origin/mainを使用。図7点は保存済みの公式切り出しと照合。公式正答PDFは取得でき、65問の番号を照合。',
+        'rev37で公式問題PDFと公式正答PDFを取得し、記録済みSHA-256と一致。公開正答の65問と公式図の切り出し7点を照合。',
         '音声合成・ASR・動画検査と、別モデルによる査読は今回の機械チェックには含まない。',
         '問38は原データで描画空欄が脱落しているため、読みでは空欄という語を補った。originalは変更していない。'
     ],empty_field_policy='conditionsとtransform_codesの空配列、非選択肢segmentのchoice_label=null、正しい肢のerror_span=nullは適用対象なし。必須内容の欠落とは扱わない。',results=results)

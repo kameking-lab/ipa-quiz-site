@@ -156,7 +156,7 @@
       "id": "q60-10-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ヒストグラムです。",
+      "say": "正解は1番。数値の区間ごとに、そこに入る個数を棒で表すヒストグラムです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "q60-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "データを区間に分け、各区間の度数を隣接する棒で表すのがヒストグラムです。分布の形、中心、ばらつきの様子をつかむために使います。",
+      "say": "1番は、ヒストグラムでした。横方向には値の区間が順に並び、縦方向にはその区間に入ったデータの個数を取ります。棒を並べると、データの中心やばらつきが見えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "q60-12-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番は、特性要因図は結果と原因の関係を魚の骨のように整理するもので、度数分布ではない。",
+      "say": "2番は、特性要因図でした。起きたことと、その原因の候補を枝分かれした線に整理します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -192,7 +192,7 @@
       "id": "q60-13-reason",
       "role": "reason",
       "source_ref": "explanations[3]",
-      "say": "3番は、管理図は時系列データと管理限界などから工程の状態を見る図である。",
+      "say": "3番は、管理図でした。データを時間や測定順で並べ、管理のための基準線と比べて、工程の様子を見ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -204,7 +204,7 @@
       "id": "q60-14-reason",
       "role": "reason",
       "source_ref": "explanations[4]",
-      "say": "4番は、パレート図は項目を度数の大きい順に並べ、累積比率などを併せて示す図である。",
+      "say": "4番は、パレート図でした。不良の理由などを件数順に並べ、合計に対する累積の割合などを示します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -216,7 +216,7 @@
       "id": "q60-15-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "品質管理の図は、分布、原因、時間変化などの目的で判断します。",
+      "say": "どの値の付近にデータが多いか、値がどのくらい広がるかを、棒の形から読み取れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "特性要因図",
       "error_span": "特性要因図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q60-12-reason"
       ]
@@ -307,5 +307,39 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q60"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q60-11-reason",
+        "q60-12-reason",
+        "q60-13-reason",
+        "q60-14-reason"
+      ],
+      "kind": "compare",
+      "title": "品質管理で使う4種類の図",
+      "rows": [
+        [
+          "ヒストグラム",
+          "値の区間ごとの個数を隣り合う棒で表示"
+        ],
+        [
+          "特性要因図",
+          "結果と考えられる原因を枝で整理"
+        ],
+        [
+          "管理図",
+          "時間順などの測定値を管理の基準線と比較"
+        ],
+        [
+          "パレート図",
+          "項目を件数順などに並べ、累積の割合も示す"
+        ]
+      ],
+      "caption": "横軸が数値の区間、縦軸がその個数というのが設問の手がかり"
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q60-figure.png"
   ]
 }

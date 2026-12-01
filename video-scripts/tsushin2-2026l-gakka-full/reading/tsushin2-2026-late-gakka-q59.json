@@ -149,7 +149,7 @@
       "id": "q59-09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オシロスコープです。",
+      "say": "正解は3番。電気信号を時間の流れに沿った波形で表示する、オシロスコープです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "q59-10-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "オシロスコープは、電気信号を時間軸に沿った波形として表示します。電圧に加えて周期、時間差、位相差などを観測できるため、設問の説明に合います。",
+      "say": "3番は、オシロスコープでした。電気信号の電圧がどう変わるかを時間の順に表示します。波が一回繰り返す時間が周期です。また、二つの波の山などが同じ周期の中でどれだけずれるかを比べると、位相差が分かります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "q59-11-reason",
       "role": "reason",
       "source_ref": "explanations[1]",
-      "say": "1番は、スペクトラムアナライザは主に周波数ごとの信号レベルを表示し、設問の時間波形とは異なる。",
+      "say": "1番は、スペクトラムアナライザでした。どの周波数に、どれくらい強い信号があるかを調べる測定器です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "q59-12-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番は、周波数カウンタは信号の繰返し数から周波数を数値で測るものである。",
+      "say": "2番は、周波数カウンタでした。信号の繰り返し回数などを基に、周波数を数値として測ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -197,7 +197,7 @@
       "id": "q59-13-reason",
       "role": "reason",
       "source_ref": "explanations[4]",
-      "say": "4番は、デジタルマルチメータは電圧、電流、抵抗などを数値で測るもので、設問の波形表示ではない。",
+      "say": "4番は、デジタルマルチメータでした。電圧、電流、抵抗などを数値で表示して測る機器です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -209,7 +209,7 @@
       "id": "q59-14-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "測定器は、時間波形を見るか周波数成分を見るかが軸です。",
+      "say": "波形の縦方向で電圧を、横方向で時間を読みます。周期や二つの信号のずれも測れます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "周波数カウンタ",
       "error_span": "周波数カウンタ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "q59-12-reason"
       ]
@@ -305,6 +305,37 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q59"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q59-10-reason",
+        "q59-11-reason",
+        "q59-12-reason",
+        "q59-13-reason"
+      ],
+      "kind": "compare",
+      "title": "測定器によって異なる表示",
+      "rows": [
+        [
+          "オシロスコープ",
+          "電圧が時間とともに変化する波形"
+        ],
+        [
+          "スペクトラムアナライザ",
+          "周波数ごとの信号の強さ"
+        ],
+        [
+          "周波数カウンタ",
+          "周波数の数値"
+        ],
+        [
+          "デジタルマルチメータ",
+          "電圧・電流・抵抗などの数値"
+        ]
+      ],
+      "caption": "時間を横軸にして波形を表示するのがオシロスコープ"
     }
   ]
 }

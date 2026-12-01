@@ -135,7 +135,7 @@
       "id": "q33-08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。金属ダクト工事は、使用電圧が300ボルト超過で、乾燥した点検できない隠ぺい場所に施設することができるという記述です。",
+      "say": "正解は1番。300ボルトを超える金属ダクト工事が、乾燥していても点検できない隠ぺい場所にできるとした1番が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q33-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "金属ダクト工事は、点検できない隠ぺい場所には施設できません。1番は、乾燥した場所であっても点検できないという条件に反するため、誤りです。",
+      "say": "1番は、使用電圧が300ボルトを超える金属ダクト工事を、乾燥しているが点検できない隠ぺい場所にできる、でした。金属ダクト工事は金属の箱状の通り道に電線を収めます。この設置場所では、乾燥していても点検できないため、金属ダクト工事は認められません。3番の合成樹脂管工事は別の工事方法なので、適用できる場所も変わります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q33-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "配線工事は、電圧と環境、点検の可否を合わせて判断します。",
+      "say": "屋内配線では、電圧、湿気、配線が見えるかや点検できるかで、工事方法の適否を判断します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "平形保護層工事は，使用電圧が 300 V 以下で，乾燥した点検できる隠ぺい場所に施設することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q33-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "合成樹脂管工事は，使用電圧が 300 V 以下で，湿気の多い点検できない隠ぺい場所に施設することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q33-09-reason"
       ]
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "金属管工事は，使用電圧が 300 V 超過で，湿気の多い展開した場所に施設することができる。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q33-09-reason"
       ]
@@ -259,6 +259,28 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/oshirase/2025/11/251120-23.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q33-09-reason",
+      "kind": "table",
+      "title": "低圧屋内配線の施工場所の条件",
+      "rows": [
+        [
+          "使用電圧",
+          "300 V以下か、300 V超か"
+        ],
+        [
+          "乾燥状態",
+          "乾燥しているか、湿気が多いか"
+        ],
+        [
+          "点検",
+          "露出しているか、隠れていて点検できるか"
+        ]
+      ],
+      "caption": "設問の点検できない隠ぺい場所には金属ダクト工事を適用できない"
     }
   ]
 }

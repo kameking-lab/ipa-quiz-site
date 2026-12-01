@@ -254,7 +254,7 @@
       "id": "q63-16-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述1と記述4です。",
+      "say": "正解は2番。適当なものは、記述1の契約条件の確認と、記述4の輸送ルートなどの調査です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -266,7 +266,7 @@
       "id": "q63-17-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "記述1の契約図書による工事内容と数量の確認、記述4の輸送ルートや交通条件の調査が適当です。不確定要素も調査対象にし、必要な関係者や専門家と現場条件を確認します。",
+      "say": "2番は、記述1と4の組合せでした。記述1は、契約書と設計図書で、工事内容や数量を確かめる、です。記述4は、資材や機械を運ぶ経路や交通規制、道路状況を調べる、です。記述2が外した経済や自然条件の変化も、工事に影響し得るため調べます。記述3は、精度のためにひとりで調査する、でした。必要な情報は、関係者や専門家にも確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -278,7 +278,7 @@
       "id": "q63-18-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "事前調査は、契約、現場、変化し得る条件まで含めます。",
+      "say": "事前調査では、契約で決まった内容と、現場で実際に工事を進める条件をそろえて確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -292,7 +292,7 @@
       "verdict": "incorrect",
       "judgement_span": "①②",
       "error_span": "①②",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q63-17-reason"
       ]
@@ -312,7 +312,7 @@
       "verdict": "incorrect",
       "judgement_span": "②③",
       "error_span": "②③",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q63-17-reason"
       ]
@@ -322,7 +322,7 @@
       "verdict": "incorrect",
       "judgement_span": "③④",
       "error_span": "③④",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q63-17-reason"
       ]
@@ -384,6 +384,32 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q63"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q63-17-reason",
+      "kind": "table",
+      "title": "施工計画の前に確認する内容",
+      "rows": [
+        [
+          "記述1",
+          "契約・設計図書から工事内容と数量を確認。適当"
+        ],
+        [
+          "記述2",
+          "経済や自然条件の変化も調べる。除外は不適当"
+        ],
+        [
+          "記述3",
+          "必要な関係者・専門家に確認。ひとりとするのは不適当"
+        ],
+        [
+          "記述4",
+          "輸送経路・交通規制・道路状況を調べる。適当"
+        ]
+      ],
+      "caption": "適当な記述は1と4"
     }
   ]
 }

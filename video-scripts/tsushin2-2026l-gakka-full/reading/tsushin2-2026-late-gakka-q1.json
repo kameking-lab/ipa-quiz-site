@@ -166,7 +166,7 @@
       "id": "q1-11-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。8倍のイー1。単位はボルト毎メートルです。",
+      "say": "正解は3番。最初の電界の強さをイー1とすると、イー2はその8倍です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -178,7 +178,7 @@
       "id": "q1-12-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "点電荷の電界は電荷量に比例し、距離の2乗に反比例します。電荷量を2倍にすると2倍、距離を0.5倍にすると4倍なので、合わせて8倍です。",
+      "say": "3番は、イー1の8倍でした。比べる条件は、元の電荷量がキュー、距離がアールメートルで、新しい電荷量がキューの2倍、距離がアールの0.5倍です。電界は電荷が及ぼす電気の力の強さを表します。点電荷の電界は、電荷量に比例し、距離の2乗に反比例します。電荷量で2倍。距離の0.5を2乗すると0.25なので、その逆数は4。2に4を掛けて8倍です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -190,7 +190,7 @@
       "id": "q1-13-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "電界は、電荷量と距離の2乗の両方を使って求めます。",
+      "say": "点電荷が2倍で、距離が半分です。電荷で2倍、距離で4倍になり、合わせて8倍です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "E₁［V/m］",
       "error_span": "E₁［V/m］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-12-reason"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "4E₁［V/m］",
       "error_span": "4E₁［V/m］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-12-reason"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "16E₁［V/m］",
       "error_span": "16E₁［V/m］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q1-12-reason"
       ]
@@ -351,5 +351,35 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q1"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q1-12-reason",
+      "kind": "calc",
+      "title": "点電荷の電界の強さを比較",
+      "rows": [
+        [
+          "電荷量の変化",
+          "2Q ÷ Q ＝ 2倍"
+        ],
+        [
+          "距離の変化",
+          "1 ÷ 0.5² ＝ 4倍"
+        ],
+        [
+          "電界の強さ",
+          "2 × 4 ＝ 8倍"
+        ]
+      ],
+      "caption": "E₂ ＝ 8E₁",
+      "pinned_numbers": [
+        "最初はQ C・r m",
+        "次は2Q C・0.5r m"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q01-figure.png"
   ]
 }

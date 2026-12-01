@@ -149,7 +149,7 @@
       "id": "q7-09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アは蓄積、空欄イはヘッダです。",
+      "say": "正解は3番。パケット交換は蓄積交換の一つで、宛先はヘッダに入れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "q7-10-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "パケット交換は、データをいったん蓄えてから転送する蓄積交換です。宛先などの制御情報を先頭側のヘッダに付けて、パケットごとに送り先を判断します。",
+      "say": "3番は、蓄積とヘッダの組合せでした。データをパケットという小さな単位に分けます。先頭に付けるヘッダに宛先などを書きます。途中の機器はパケットを一時的に保持し、宛先を見て次へ送ります。通信の間、回線を一組の相手で専用に使う回線交換とは、送り方が異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "q7-11-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "パケット交換は蓄積交換で、宛先情報はヘッダに置きます。",
+      "say": "データを小分けにし、その一つずつに宛先を付けるので、回線を複数の通信で共有できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：回線、イ：ヘッダ",
       "error_span": "ア：回線、イ：ヘッダ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q7-10-reason"
       ]
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：回線、イ：フッタ",
       "error_span": "ア：回線、イ：フッタ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q7-10-reason"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：蓄積、イ：フッタ",
       "error_span": "ア：蓄積、イ：フッタ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q7-10-reason"
       ]
@@ -264,6 +264,28 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7-10-reason",
+      "kind": "steps",
+      "title": "パケットを送り先へ届ける流れ",
+      "rows": [
+        [
+          "分割",
+          "データをパケットに分ける"
+        ],
+        [
+          "宛先情報",
+          "各パケットの先頭のヘッダに入れる"
+        ],
+        [
+          "転送",
+          "途中の機器が一時保持し、宛先に向けて送る"
+        ]
+      ],
+      "caption": "パケット交換は蓄積交換に分類される"
     }
   ]
 }

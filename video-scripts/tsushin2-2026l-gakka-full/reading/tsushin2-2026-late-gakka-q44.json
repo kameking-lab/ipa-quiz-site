@@ -135,7 +135,7 @@
       "id": "q44-08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。使用者は、原則として、労働者を解雇しようとする場合においては、少くとも20日前にその予告をしなければならないという記述です。",
+      "say": "正解は4番。解雇の予告は原則30日前までです。20日前とした4番は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q44-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "解雇予告は、原則として少なくとも30日前に行います。4番の20日前という日数が誤りです。",
+      "say": "4番は、原則として解雇を少なくとも20日前に予告する、でした。労働基準法で、原則として少なくとも30日が必要です。30日前までに予告しない場合は、予告日数と合わせて30日に達するよう、足りない日数分の平均賃金を支払います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q44-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "解雇予告は、原則として少なくとも30日前です。",
+      "say": "解雇を予告する日数の原則は30日です。短くする場合は、不足する日数分の平均賃金を支払う仕組みがあります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "労働契約は，期間の定めのないものを除き，一定の事業の完了に必要な期間を定めるもののほかは，原則として3 年を超える期間について締結してはならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-09-reason"
       ]
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "使用者は，労働契約の不履行について違約金を定め，又は損害賠償額を予定する契約をしてはならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "使用者は，労働契約の締結に際し，労働者に対して賃金，労働時間その他の労働条件を明示しなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q44-09-reason"
       ]
@@ -259,6 +259,24 @@
       "claim": "原則30日前の解雇予告を第20条で確認。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=73022000",
       "verification": "公式資料本文で確認（法令の試験基準日を確定するものではない）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q44-09-reason",
+      "kind": "table",
+      "title": "解雇予告の日数と手当",
+      "rows": [
+        [
+          "日数の原則",
+          "少なくとも30日前に予告"
+        ],
+        [
+          "予告期間が短い場合",
+          "不足日数分の平均賃金を支払う"
+        ]
+      ],
+      "caption": "20日前に予告すればよいとした4番が誤り"
     }
   ]
 }

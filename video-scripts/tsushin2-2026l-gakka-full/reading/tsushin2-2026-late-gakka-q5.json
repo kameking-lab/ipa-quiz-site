@@ -171,7 +171,7 @@
       "id": "q5-11-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エフは1、0、1、1です。",
+      "say": "正解は3番。四つの入力の順に、出力は1、0、1、1です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "q5-12-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "ビーが0ならノット回路から1が来るので、出力は1です。ビーが1ならノット回路の出力は0となり、出力はエーと同じ。入力の指定順では、1、0、1、1です。",
+      "say": "3番は、1、0、1、1でした。条件は、エーとビーの順で、0と0、0と1、1と0、1と1です。アンド回路は、入力が両方1のとき1を出します。ノット回路はビーの0と1を逆にします。オア回路は、どちらかから1が来ると1です。ビーが0の二つの場合はノット回路から1が来ます。ビーが1の二つの場合は、アンド回路の出力がエーと同じです。この順に並べると1、0、1、1になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q5-13-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "真理値表は、指定された入力の順に出力を並べます。",
+      "say": "ビーが0なら出力は1です。ビーが1なら出力はエーと同じになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "F：0, 0, 0, 1",
       "error_span": "F：0, 0, 0, 1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q5-12-reason"
       ]
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "F：0, 0, 1, 0",
       "error_span": "F：0, 0, 1, 0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q5-12-reason"
       ]
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "F：1, 1, 0, 1",
       "error_span": "F：1, 1, 0, 1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q5-12-reason"
       ]
@@ -330,5 +330,34 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q5"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5-12-reason",
+      "kind": "table",
+      "title": "入力から出力Fを求める",
+      "rows": [
+        [
+          "A=0、B=0",
+          "NOT側が1 → F=1"
+        ],
+        [
+          "A=0、B=1",
+          "AND側もNOT側も0 → F=0"
+        ],
+        [
+          "A=1、B=0",
+          "NOT側が1 → F=1"
+        ],
+        [
+          "A=1、B=1",
+          "AND側が1 → F=1"
+        ]
+      ],
+      "caption": "指定順の出力は1、0、1、1"
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q05-figure.png"
   ]
 }

@@ -134,7 +134,7 @@
       "id": "q25-08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。記憶媒体に磁気ディスクを使うという記述です。",
+      "say": "正解は3番。記録に磁気ディスクを使うとした3番が、エスエスディーには当てはまりません。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q25-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "エスエスディーの記憶媒体は半導体です。磁気ディスクを用いるのはハードディスクであり、3番が適当でない記述です。",
+      "say": "3番は、記憶媒体に磁気ディスクを使う、でした。回転する磁気ディスクに記録するのはハードディスクです。エスエスディーは通常、電源を切っても記録を保てるフラッシュメモリを使います。回転部がないので衝撃に強く、読み書きの位置を動かす待ち時間がありません。一方で、フラッシュメモリには書き換え回数の上限があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q25-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "記憶装置は、半導体か磁気ディスクかを押さえます。",
+      "say": "エスエスディーは電子部品に記録し、ハードディスクは磁気ディスクを回して読み書きします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "ハードディスクに比べて消費電力が小さく，衝撃に強い。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q25-09-reason"
       ]
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "書き換え回数に上限があるため，ファイルの書き込みを頻繁に行う用途には適していない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q25-09-reason"
       ]
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "ハードディスクに比べてアクセスが高速である。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q25-09-reason"
       ]
@@ -259,6 +259,28 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q25"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q25-09-reason",
+      "kind": "compare",
+      "title": "二つの保存装置が記録する場所",
+      "rows": [
+        [
+          "SSD",
+          "通常はフラッシュメモリ。回転部がない"
+        ],
+        [
+          "ハードディスク",
+          "回転する磁気ディスク"
+        ],
+        [
+          "SSDの特徴",
+          "衝撃に強く高速。書き換え回数の上限がある"
+        ]
+      ],
+      "caption": "SSDの記録媒体を磁気ディスクとした3番が不適当"
     }
   ]
 }

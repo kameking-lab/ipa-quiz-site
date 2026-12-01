@@ -135,7 +135,7 @@
       "id": "q42-08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。建設業者は、建設工事の注文者から請求があったときは、請負契約の成立後に、建設工事の見積書を交付しなければならないという記述です。",
+      "say": "正解は1番。注文者から求められた見積書を、契約成立後に渡すとした1番が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q42-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "注文者から請求があった見積書は、請負契約が成立する前に交付します。契約成立後とした1番は、交付の時期が逆です。",
+      "say": "1番は、注文者から請求された見積書を契約成立後に渡す、でした。建設業法では、請求があったときは、請負契約が成立する前に渡さなければなりません。注文者は、契約前に見積りを見て、金額や工事の内容を確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q42-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "見積書の交付は、契約成立前という時期が要点です。",
+      "say": "見積書は工事を頼むか決めるために使います。請求されたら、契約する前に渡します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "注文者は，その注文した建設工事を施工するために通常必要と認められる期間に比して著しく短い期間を工期とする請負契約を締結してはならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "委託その他いかなる名義をもってするかを問わず，報酬を得て建設工事の完成を目的として締結する契約は，建設工事の請負契約とみなして，建設業法の規定が適用される。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ]
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "建設工事の請負契約の当事者は，各々の対等な立場における合意に基いて公正な契約を締結し，信義に従って誠実にこれを履行しなければならない。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q42-09-reason"
       ]
@@ -254,6 +254,24 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/324AC0000000100?asof=2026-11-15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q42-09-reason",
+      "kind": "timeline",
+      "title": "見積書を注文者へ渡す時期",
+      "rows": [
+        [
+          "注文者が見積書を請求",
+          "建設業者が見積書を用意"
+        ],
+        [
+          "渡す時期",
+          "請負契約が成立する前"
+        ]
+      ],
+      "caption": "見積書は注文者が契約前に条件を確認するためのもの"
     }
   ]
 }

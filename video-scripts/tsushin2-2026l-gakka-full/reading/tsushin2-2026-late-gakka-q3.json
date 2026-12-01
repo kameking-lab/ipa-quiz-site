@@ -156,7 +156,7 @@
       "id": "q3-10-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。10オームです。",
+      "say": "正解は2番。回路全体のインピーダンスの大きさは10オームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "q3-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "抵抗と容量性リアクタンスは位相が異なり、成分が直交します。大きさは6の2乗と8の2乗の和の平方根で、10オームです。",
+      "say": "2番は、10オームでした。条件は、抵抗6オームと容量性リアクタンス8オームが直列です。インピーダンスは交流の流れにくさを表します。抵抗とコンデンサによる流れにくさには、交流の変化のタイミングに90度の差があります。そのため、大きさは6の2乗と8の2乗を足して平方根を取ります。36足す64が100。100の平方根は10です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -180,7 +180,7 @@
       "id": "q3-12-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "抵抗とリアクタンスは、二乗和の平方根で大きさを求めます。",
+      "say": "抵抗と容量性リアクタンスを、それぞれ直角三角形の辺と考えて合成します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "2［Ω］",
       "error_span": "2［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-11-reason"
       ]
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "14［Ω］",
       "error_span": "14［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-11-reason"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "100［Ω］",
       "error_span": "100［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q3-11-reason"
       ]
@@ -301,5 +301,35 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q3"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3-11-reason",
+      "kind": "calc",
+      "title": "RC直列回路のインピーダンス",
+      "rows": [
+        [
+          "抵抗とリアクタンスの2乗",
+          "6² ＝ 36、8² ＝ 64"
+        ],
+        [
+          "2乗の和",
+          "36 ＋ 64 ＝ 100"
+        ],
+        [
+          "全体の大きさ",
+          "√100 ＝ 10 Ω"
+        ]
+      ],
+      "caption": "抵抗成分と容量性リアクタンス成分は直角の関係",
+      "pinned_numbers": [
+        "抵抗 6 Ω",
+        "容量性リアクタンス 8 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q03-figure.png"
   ]
 }

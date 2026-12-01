@@ -171,7 +171,7 @@
       "id": "q2-11-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。4オームです。",
+      "say": "正解は2番。端子エーと端子ビーとの間の合成抵抗は4オームです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "q2-12-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "アール1、アール2、アール3は並列です。それぞれの抵抗の逆数を足すと1なので、並列部分は1オーム。アール4の3オームが直列につながり、合計4オームです。",
+      "say": "2番は、4オームでした。条件は、並列の抵抗が2、3、6オーム、その先の直列の抵抗が3オームです。並列では、抵抗の逆数を足します。2分の1、3分の1、6分の1を足すと1です。その逆数を取ると、並列部分は1オームです。直列の3オームを足して、4オームになります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "q2-13-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "抵抗は、同じ節点間の並列部分から順に合成します。",
+      "say": "並列の部分を一つの抵抗として求め、それと直列の3オームを足します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.4［Ω］",
       "error_span": "2.4［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-12-reason"
       ]
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.2［Ω］",
       "error_span": "6.2［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-12-reason"
       ]
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "14 ［Ω］",
       "error_span": "14 ［Ω］",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q2-12-reason"
       ]
@@ -331,5 +331,35 @@
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q2"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2-12-reason",
+      "kind": "calc",
+      "title": "並列部分をまとめてから直列分を足す",
+      "rows": [
+        [
+          "並列の逆数の和",
+          "1/2 ＋ 1/3 ＋ 1/6 ＝ 1"
+        ],
+        [
+          "並列部分",
+          "1 ÷ 1 ＝ 1 Ω"
+        ],
+        [
+          "AB間全体",
+          "1 ＋ 3 ＝ 4 Ω"
+        ]
+      ],
+      "caption": "並列で足すのは抵抗の逆数。直列では抵抗をそのまま足す",
+      "pinned_numbers": [
+        "並列 2 Ω・3 Ω・6 Ω",
+        "直列 3 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/images/tsushin2/2026-late/q02-figure.png"
   ]
 }

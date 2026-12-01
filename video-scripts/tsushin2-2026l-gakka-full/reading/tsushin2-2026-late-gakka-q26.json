@@ -134,7 +134,7 @@
       "id": "q26-08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ノズルの先からインクを霧状に用紙に吹き付けて印刷するという記述です。",
+      "say": "正解は4番。インクジェットプリンタは、ノズルからインクの細かい粒を用紙へ吹き付けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -146,7 +146,7 @@
       "id": "q26-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "インクジェットは、ノズルから微細なインクを吐出して用紙に文字や画像を作ります。インクリボンを叩いたり、紙を加熱して発色させたりする方式とは異なります。",
+      "say": "4番は、ノズルから霧のようにインクを吹き付ける、でした。ノズルはインクが出る小さな穴です。小さな滴を紙の決まった場所へ飛ばし、文字や画像を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "q26-10-reason",
       "role": "reason",
       "source_ref": "explanations[1]",
-      "say": "1番は、ピンでインクリボンを叩く説明は、ドットインパクト方式に対応する。",
+      "say": "1番は、ピンでインクリボンをたたいて紙へ色を移す、でした。ドットインパクト方式です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "q26-11-reason",
       "role": "reason",
       "source_ref": "explanations[2]",
-      "say": "2番は、熱でインクを気化させて転写する説明は、昇華型の印刷方式に対応する。",
+      "say": "2番は、固形の色材を加熱して気体に変え、紙へ色を移す、でした。昇華型の熱転写方式です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "q26-12-reason",
       "role": "reason",
       "source_ref": "explanations[3]",
-      "say": "3番は、用紙の薬品を熱で発色させる説明は、感熱方式に対応する。",
+      "say": "3番は、紙に付いた薬品を熱で変色させる、でした。感熱方式は、発色する薬品を塗った紙を使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -194,7 +194,7 @@
       "id": "q26-13-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "プリンタは、用紙に像を作る仕組みが判断の軸です。",
+      "say": "印刷の種類は、インクを紙へ届ける方法や、紙を発色させる仕組みで区別します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "細いピンが並ぶ印刷ヘッドでインクリボンを叩いて文字や図形を印刷する。",
-      "error_span": "細いピンが並ぶ印刷ヘッドでインクリボンを叩いて文字や図形を印刷する。",
+      "judgement_span": "インクリボンを叩いて",
+      "error_span": "インクリボンを叩いて",
       "reason_mode": "detailed",
       "covered_by": [
         "q26-10-reason"
@@ -216,8 +216,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "固形インクを熱によって気体に変化させて印刷用紙に転写する。",
-      "error_span": "固形インクを熱によって気体に変化させて印刷用紙に転写する。",
+      "judgement_span": "熱によって気体に変化させて",
+      "error_span": "熱によって気体に変化させて",
       "reason_mode": "detailed",
       "covered_by": [
         "q26-11-reason"
@@ -226,8 +226,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "紙についた薬品を熱で変色させることによって印刷する。",
-      "error_span": "紙についた薬品を熱で変色させることによって印刷する。",
+      "judgement_span": "薬品を熱で変色",
+      "error_span": "薬品を熱で変色",
       "reason_mode": "detailed",
       "covered_by": [
         "q26-12-reason"
@@ -236,7 +236,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ノズルの先からインクを霧状に用紙に吹き付けて印刷する。",
+      "judgement_span": "インクを霧状に用紙に吹き付けて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -275,6 +275,37 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q26"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26-09-reason",
+        "q26-10-reason",
+        "q26-11-reason",
+        "q26-12-reason"
+      ],
+      "kind": "compare",
+      "title": "プリンタが紙を発色させる方法",
+      "rows": [
+        [
+          "インクジェット",
+          "ノズルでインクの滴を飛ばす"
+        ],
+        [
+          "ドットインパクト",
+          "ピンでインクリボンを打つ"
+        ],
+        [
+          "昇華型熱転写",
+          "熱で気化した色材を移す"
+        ],
+        [
+          "感熱方式",
+          "感熱紙の薬品を熱で発色させる"
+        ]
+      ],
+      "caption": "インクジェットは液体のインクを細かい滴にする"
     }
   ]
 }

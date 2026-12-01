@@ -135,7 +135,7 @@
       "id": "q61-08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。開路した電路に通電するときは、当該電路を短絡接地器具を用いて確実に短絡接地するという記述です。",
+      "say": "正解は4番。通電するときに短絡接地器具を取り付けるとした4番が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "q61-09-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "通電するときは、作業者に感電の危険がないことや、短絡接地器具が取り外されていることを確認します。通電時に短絡接地するとした4番は、復電時の手順が逆です。",
+      "say": "4番は、開いた電路に電気を戻すとき、短絡接地する、でした。条件は、交流100ボルトの低圧の電路を開いて行う停電作業です。作業中の通電を防ぎ、作業の前に電気が止まっていることを確かめます。復電するときは作業者に感電のおそれがないことを確認します。短絡接地器具を使用していた場合は、取り外されていることも確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "q61-10-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "停電時の保護措置と、復電前の確認を順に押さえましょう。",
+      "say": "復電する前に作業者の安全を確かめ、短絡接地器具を使用していた場合は取り外されていることを確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "開路した開閉器に，作業中は通電禁止に関する所要事項を表示する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q61-09-reason"
       ]
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "検電器は，当該充電電路の電圧に応じた絶縁効力を有するものを使用する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q61-09-reason"
       ]
@@ -193,7 +193,7 @@
       "verdict": "correct",
       "judgement_span": "作業に着手する前に，開路した電路の停電の状態を確認する。",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q61-09-reason"
       ]
@@ -259,6 +259,28 @@
     {
       "claim": "法令・標準仕様等の参照先（原データに記録された公式資料）",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/347M50002000032?asof=2026-11-15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q61-09-reason",
+      "kind": "steps",
+      "title": "停電作業と通電を再開する前の確認",
+      "rows": [
+        [
+          "設問の電路",
+          "交流100 Vの低圧"
+        ],
+        [
+          "作業前",
+          "作業中の通電を防ぎ、停電を確認"
+        ],
+        [
+          "復電前",
+          "作業者の安全と、使用した短絡接地器具の取り外しを確認"
+        ]
+      ],
+      "caption": "通電を再開する時点で短絡接地するという4番が誤り"
     }
   ]
 }

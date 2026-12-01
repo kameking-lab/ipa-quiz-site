@@ -164,7 +164,7 @@
       "id": "q15-10-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄アは発呼信号、空欄イは選択信号、空欄ウは呼出信号です。",
+      "say": "正解は1番。発呼信号、選択信号、呼出信号の順です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "q15-11-reason",
       "role": "reason",
       "source_ref": "explanations",
-      "say": "受話器を上げたことを知らせるのが発呼信号です。次に選択信号で電話番号を伝え、接続先を特定した交換機が着信側へ呼出信号を送ります。",
+      "say": "1番は、発呼、選択、呼出の順でした。最初に受話器を上げると、電話を始めたいという発呼信号が交換機に伝わり、交換機が発信音を返します。番号を押すと、相手を選ぶ選択信号が交換機に届きます。交換機が接続先を特定すると、相手の電話へ呼出信号を送り、電話を鳴らします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -188,7 +188,7 @@
       "id": "q15-12-summary",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "発呼、選択、呼出しの順に、信号の相手と役割を押さえます。",
+      "say": "受話器を上げて通話を始め、番号で相手を指定し、最後に相手の電話を鳴らします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：選択信号、イ：発呼信号、ウ：呼出信号",
       "error_span": "ア：選択信号、イ：発呼信号、ウ：呼出信号",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q15-11-reason"
       ]
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：発呼信号、イ：呼出信号、ウ：応答信号",
       "error_span": "ア：発呼信号、イ：呼出信号、ウ：応答信号",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q15-11-reason"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "ア：呼出信号、イ：選択信号、ウ：応答信号",
       "error_span": "ア：呼出信号、イ：選択信号、ウ：応答信号",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "q15-11-reason"
       ]
@@ -279,6 +279,28 @@
     {
       "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
       "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q15-11-reason",
+      "kind": "steps",
+      "title": "内線電話が相手を呼び出すまで",
+      "rows": [
+        [
+          "受話器を上げる",
+          "発信側 → 交換機に発呼信号"
+        ],
+        [
+          "番号を押す",
+          "発信側 → 交換機に選択信号"
+        ],
+        [
+          "接続先を特定",
+          "交換機 → 着信側に呼出信号"
+        ]
+      ],
+      "caption": "発呼は通話の開始、選択で相手を指定、呼出で相手側に知らせる"
     }
   ]
 }
