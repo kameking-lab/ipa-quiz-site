@@ -1,0 +1,241 @@
+{
+  "question_id": "tekkin2-2025-late-gakka-b-021",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B48B49-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%E5%9B%B3%E4%BD%9C%E6%88%90%E4%BD%9C%E6%A5%AD%EF%BC%89%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-B49-%E9%89%84%E7%AD%8B%E6%96%BD%E5%B7%A5%EF%BC%88%E9%89%84%E7%AD%8B%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の(　)内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "コンクリート施工図における次の表示において、上段の500は、一般に、(　)を表す。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "梁せい"
+      },
+      {
+        "label_official": "ロ",
+        "text": "梁の天端レベル"
+      },
+      {
+        "label_official": "ハ",
+        "text": "梁幅"
+      },
+      {
+        "label_official": "ニ",
+        "text": "梁の天端フカシ"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "施工図の梁表示。空欄に入る語句で、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。施工図の梁表示。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "だ円を横線二本で三段に区切った記号です。上段は五百、中央はジー十二、ハイフン、百、下段は七百です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "コンクリート施工図における次の表示において、上段の500は、一般に、空欄を表す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、梁せい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、梁の天端レベル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、梁幅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-09",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、梁の天端フカシ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工図の梁表示。空欄に入る語句で、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解は記号ハ。梁幅です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "上段の500が梁幅を表します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "中央の部材記号や下段の700との配置を対応させます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "梁せい",
+      "error_span": "梁せい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "梁の天端レベル",
+      "error_span": "梁の天端レベル",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "梁幅",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "梁の天端フカシ",
+      "error_span": "梁の天端フカシ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(　)",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ニ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
