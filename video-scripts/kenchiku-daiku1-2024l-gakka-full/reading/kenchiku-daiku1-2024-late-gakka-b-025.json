@@ -1,0 +1,247 @@
+{
+  "question_id": "kenchiku-daiku1-2024-late-gakka-b-025",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B42-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=9",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-2-B42-%E5%BB%BA%E7%AF%89%E5%A4%A7%E5%B7%A5%EF%BC%88%E5%A4%A7%E5%B7%A5%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる数値として、正しいものはどれか。",
+    "conditions": [
+      "労働安全衛生法関係法令によれば、架設通路について、墜落の危険のある箇所には、高さ（　）cm以上の手すり又はこれと同等以上の機能を有する設備を設けることとされている。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "75"
+      },
+      {
+        "label_official": "ロ",
+        "text": "85"
+      },
+      {
+        "label_official": "ハ",
+        "text": "95"
+      },
+      {
+        "label_official": "ニ",
+        "text": "105"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "労働安全衛生法関係法令によれば、架設通路の手すりの高さとして、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q50.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。架設通路の手すり。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q50.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q50.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "労働安全衛生法関係法令によれば、架設通路について、墜落の危険のある箇所には、高さ空欄センチメートル以上の手すり又はこれと同等以上の機能を有する設備を設けることとされている。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q50.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "い。75センチメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q50.c05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ろ。85センチメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "は。95センチメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q50.c07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "に。105センチメートル。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q50.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働安全衛生法関係法令によれば、架設通路の手すりの高さとして、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q50.c09",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はろ。85センチメートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ろの肢は「85センチメートル」でした。架設通路は、工事の間に人が通る仮の道です。人が落ちる危険のある所では、高さ85センチメートル以上の手すりを使います。同じように墜落を防ぐ設備でもよいとされています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q50.c11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "工事用の通路で落ちるおそれのある場所には、85センチメートル以上の手すりなどを設けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "75",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q50.c10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "85",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q50.c10"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "95",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q50.c10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "105",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q50.c10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "空欄の位置",
+      "reading": "空欄"
+    },
+    {
+      "literal": "空欄cm以上",
+      "meaning": "空欄に入る数値の単位",
+      "reading": "空欄センチメートル以上"
+    },
+    {
+      "literal": "イ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "い"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "ろ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "は"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q50.c10",
+        "q50.c11"
+      ],
+      "kind": "table",
+      "title": "架設通路の手すり",
+      "rows": [
+        [
+          "対象",
+          "架設通路で墜落の危険がある箇所"
+        ],
+        [
+          "手すりの高さ",
+          "85 cm以上"
+        ],
+        [
+          "代替",
+          "同等以上の機能を持つ設備"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "架設通路の手すり",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ]
+}
