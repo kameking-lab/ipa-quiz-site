@@ -102,7 +102,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。階段を上から見たとき、段の境目が隠れ線になる図は合いません。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "第三角法では、正面図の上に平面図、右に右側面図を置きます。ビーの案は、段形の側面と長方形の正面の配置が両者の位置関係に合っていません。",
+      "say": "階段形の見取図を第三角法で描くと、ビーの配置案になる、という記述です。第三角法では、正面図の上に上から見た平面図を、右に右側面図を置きます。ビーの上の長方形には、段の境目が点線で描かれています。階段を上から見れば、踏む面と次の段の境目が見えます。見える線は実線で表すので、ビーの図は合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第三角法では、正面図を決めてから、上と右の図の向きと位置を確かめます。",
+      "say": "第三角法では図を置く場所を確かめ、それぞれの向きで見える線かどうかを判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "下図のAの見取図を第三角法で描くと、Bになる。",
+      "judgement_span": "第三角法で描くと、Bになる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -141,8 +141,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "Aの見取図",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -165,6 +165,29 @@
       "literal": "×",
       "meaning": "真偽法の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "階段形の第三角法での見え方",
+      "rows": [
+        [
+          "正面図の上",
+          "上から見た平面図"
+        ],
+        [
+          "正面図の右",
+          "右から見た側面図"
+        ],
+        [
+          "階段の平面図",
+          "上から見える段の境目は実線"
+        ]
+      ],
+      "progressive": true,
+      "caption": "平面図で段の境目を確認"
     }
   ]
 }

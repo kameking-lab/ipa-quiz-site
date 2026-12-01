@@ -102,7 +102,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。家庭用100ボルト交流の波の頂点は約141ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "家庭用100ボルト交流の100ボルトは実効値です。正弦波の最大値は、実効値の平方根2倍になります。",
+      "say": "波の頂点を100ボルトとした波形が正しい、という記述です。条件は家庭用の100ボルト交流で、波は正弦波です。100ボルトは実効値です。実効値は、同じ抵抗を同じように温める直流の電圧に置き換えた値です。正弦波の頂点は実効値の平方根2倍なので、100に約1.414を掛けます。結果は約141ボルトです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -122,7 +122,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大値は100ボルトに平方根2を掛けた、約141ボルトです。",
+      "say": "交流の実効値100ボルトと、波の頂点までの高さを分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "家庭用電灯線回路の電圧をオシロスコープで観察した。観察した波形として下図は正しい。",
+      "judgement_span": "観察した波形として下図は正しい",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
@@ -141,8 +141,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "誤り",
-      "error_span": "誤り",
+      "judgement_span": "家庭用電灯線回路の電圧",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -165,6 +165,35 @@
       "literal": "×",
       "meaning": "真偽法の選択肢ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "実効値から正弦波の頂点を求める",
+      "rows": [
+        [
+          "頂点の大きさ",
+          "実効値 × √2"
+        ],
+        [
+          "条件を代入",
+          "100 V × 1.414 ≈ 141 V"
+        ]
+      ],
+      "progressive": true,
+      "caption": "家庭用交流の100 Vは実効値",
+      "pinned_numbers": [
+        [
+          "実効値",
+          "100 V"
+        ],
+        [
+          "正弦波の倍率",
+          "√2 ≈ 1.414"
+        ]
+      ]
     }
   ]
 }
