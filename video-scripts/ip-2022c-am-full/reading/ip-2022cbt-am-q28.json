@@ -10,7 +10,6 @@
     "conditions": [
       "単位 百万円",
       "資産の部 | 負債の部",
-      "---|---",
       "流動資産 3,000 | 流動負債 1,500",
       "固定資産 4,500 | 固定負債 4,000",
       "| 純資産の部",
@@ -89,7 +88,7 @@
       "id": "q28.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "---、---。",
+      "say": "流動資産 3000、流動負債 1500。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -100,7 +99,7 @@
       "id": "q28.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "流動資産 3000、流動負債 1500。",
+      "say": "固定資産 4500、固定負債 4000。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -111,7 +110,7 @@
       "id": "q28.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "固定資産 4500、固定負債 4000。",
+      "say": "純資産の部。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -122,17 +121,6 @@
       "id": "q28.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "純資産の部。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q28.09",
-      "role": "condition",
-      "source_ref": "conditions[6]",
       "say": "株主資本 2000。",
       "transform_codes": [
         "format",
@@ -141,7 +129,7 @@
       "choice_label": null
     },
     {
-      "id": "q28.10",
+      "id": "q28.09",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、50。",
@@ -152,7 +140,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q28.11",
+      "id": "q28.10",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、100。",
@@ -163,7 +151,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q28.12",
+      "id": "q28.11",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、150。",
@@ -174,7 +162,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q28.13",
+      "id": "q28.12",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、200。",
@@ -185,7 +173,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q28.14",
+      "id": "q28.13",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
@@ -193,7 +181,7 @@
       "choice_label": null
     },
     {
-      "id": "q28.15",
+      "id": "q28.14",
       "role": "reveal",
       "source_ref": "choices[エ]",
       "say": "正解はエ。200。",
@@ -203,7 +191,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q28.16",
+      "id": "q28.15",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、200、という内容でした。短期の負債を流動資産でどの程度賄えるかを見ます。流動資産3000を流動負債1500で割って100を掛けると200パーセントです。",
@@ -213,7 +201,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q28.17",
+      "id": "q28.16",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、50、という内容でした。50パーセントは流動負債1500を流動資産3000で割った値です。短期の負債をどれだけ流動資産で賄えるかを見るので、分子と分母は逆です。",
@@ -223,7 +211,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q28.18",
+      "id": "q28.17",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、100、という内容でした。100パーセントなら、流動資産と流動負債が同額です。この表では流動資産3000に対して流動負債が1500なので、100パーセントより大きくなります。",
@@ -233,7 +221,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q28.19",
+      "id": "q28.18",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、150、という内容でした。流動資産と流動負債の差1500は金額であり、150パーセントではありません。流動負債に対する流動資産の割合を計算します。",
@@ -243,7 +231,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q28.20",
+      "id": "q28.19",
       "role": "summary",
       "source_ref": "choices[エ]",
       "say": "流動比率は、短期の支払能力を示す経営安全性指標であり、流動資産割る流動負債掛ける 100、で計算されます。",
@@ -261,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q28.17"
+        "q28.16"
       ]
     },
     {
@@ -271,7 +259,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q28.18"
+        "q28.17"
       ]
     },
     {
@@ -281,7 +269,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q28.19"
+        "q28.18"
       ]
     },
     {
@@ -291,7 +279,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q28.16"
+        "q28.15"
       ]
     }
   ],
@@ -308,11 +296,6 @@
     },
     {
       "literal": " | ",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -335,10 +318,10 @@
   "visuals": [
     {
       "after_segment": [
+        "q28.15",
         "q28.16",
         "q28.17",
-        "q28.18",
-        "q28.19"
+        "q28.18"
       ],
       "kind": "compare",
       "title": "ストラテジ",
@@ -361,10 +344,10 @@
         ]
       ],
       "active": {
-        "q28.16": 0,
-        "q28.17": 1,
-        "q28.18": 2,
-        "q28.19": 3
+        "q28.15": 0,
+        "q28.16": 1,
+        "q28.17": 2,
+        "q28.18": 3
       }
     }
   ]

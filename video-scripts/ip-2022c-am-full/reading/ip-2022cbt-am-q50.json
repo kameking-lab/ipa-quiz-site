@@ -10,7 +10,6 @@
     "conditions": [
       "単位 kステップ/人月",
       "工程 | 生産性",
-      "---|---",
       "設計 | 6.0",
       "製造 | 4.0"
     ],
@@ -87,7 +86,7 @@
       "id": "q50.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "---、---。",
+      "say": "設計、6.0。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -98,17 +97,6 @@
       "id": "q50.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "設計、6.0。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q50.07",
-      "role": "condition",
-      "source_ref": "conditions[4]",
       "say": "製造、4.0。",
       "transform_codes": [
         "format",
@@ -117,7 +105,7 @@
       "choice_label": null
     },
     {
-      "id": "q50.08",
+      "id": "q50.07",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、10。",
@@ -128,7 +116,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q50.09",
+      "id": "q50.08",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、12。",
@@ -139,7 +127,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q50.10",
+      "id": "q50.09",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、24。",
@@ -150,7 +138,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q50.11",
+      "id": "q50.10",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、50。",
@@ -161,7 +149,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q50.12",
+      "id": "q50.11",
       "role": "ask",
       "source_ref": "prompt",
       "say": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
@@ -169,7 +157,7 @@
       "choice_label": null
     },
     {
-      "id": "q50.13",
+      "id": "q50.12",
       "role": "reveal",
       "source_ref": "choices[エ]",
       "say": "正解はエ。50。",
@@ -179,7 +167,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q50.14",
+      "id": "q50.13",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、50、という内容でした。設計には120割る6.0イコール20人月、製造には120割る4.0イコール30人月がかかります。二つの工程を行うため、全体では50人月です。",
@@ -189,7 +177,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q50.15",
+      "id": "q50.14",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、10、という内容でした。設計20人月と製造30人月の差は10人月です。開発全体の工数は二工程にそれぞれ必要な量の合計なので、差ではなく和を求めます。",
@@ -197,7 +185,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q50.16",
+      "id": "q50.15",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、12、という内容でした。120を6.0と4.0の和で割ると12になりますが、両工程は同じ120kステップをそれぞれ処理します。単位工数当たりの生産性はそのまま足せません。",
@@ -205,7 +193,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q50.17",
+      "id": "q50.16",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、24、という内容でした。24人月は、単純平均の生産性5.0で120を割った値です。各工程で必要な工数を計算し、それらを合算します。",
@@ -213,7 +201,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q50.18",
+      "id": "q50.17",
       "role": "summary",
       "source_ref": "choices[エ]",
       "say": "生産性6と4を足して120割る10とする計算は、別々の工程の処理能力を混同しています。",
@@ -231,7 +219,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q50.15"
+        "q50.14"
       ]
     },
     {
@@ -241,7 +229,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q50.16"
+        "q50.15"
       ]
     },
     {
@@ -251,7 +239,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q50.17"
+        "q50.16"
       ]
     },
     {
@@ -261,7 +249,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q50.14"
+        "q50.13"
       ]
     }
   ],
@@ -273,11 +261,6 @@
     },
     {
       "literal": " | ",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -295,9 +278,9 @@
   "visuals": [
     {
       "after_segment": [
+        "q50.13",
         "q50.14",
-        "q50.15",
-        "q50.17"
+        "q50.16"
       ],
       "kind": "compare",
       "title": "マネジメント",
@@ -316,9 +299,9 @@
         ]
       ],
       "active": {
-        "q50.14": 0,
-        "q50.15": 1,
-        "q50.17": 2
+        "q50.13": 0,
+        "q50.14": 1,
+        "q50.16": 2
       }
     }
   ]

@@ -9,7 +9,6 @@
     "prompt": "与信限度額が3,000万円に設定されている取引先の5月31日業務終了時までの全取引が表のとおりであるとき、その時点での取引先の与信の余力は何万円か。ここで、受注分も与信に含めるものとし、満期日前の手形回収は回収とはみなさないものとする。",
     "conditions": [
       "取引 | 日付 | 取引内訳 | 取引金額 | 備考",
-      "---|---|---|---|---",
       "取引① | 4/2 | 売上計上 | 400万円 |",
       "| 5/31 | 現金回収 | 400万円 |",
       "取引② | 4/10 | 売上計上 | 300万円 |",
@@ -79,7 +78,7 @@
       "id": "q11.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "---、---、---、---、---。",
+      "say": "取引1、2分の4、売上計上、400万円。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -90,7 +89,7 @@
       "id": "q11.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "取引1、2分の4、売上計上、400万円。",
+      "say": "31分の5、現金回収、400万円。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -101,7 +100,7 @@
       "id": "q11.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "31分の5、現金回収、400万円。",
+      "say": "取引2、10分の4、売上計上、300万円。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -112,7 +111,7 @@
       "id": "q11.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "取引2、10分の4、売上計上、300万円。",
+      "say": "10分の5、手形回収、300万円、満期日、10分の6。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -123,7 +122,7 @@
       "id": "q11.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "10分の5、手形回収、300万円、満期日、10分の6。",
+      "say": "取引3、15分の5、売上計上、600万円。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -134,17 +133,6 @@
       "id": "q11.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "取引3、15分の5、売上計上、600万円。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q11.10",
-      "role": "condition",
-      "source_ref": "conditions[7]",
       "say": "取引4、20分の5、受注、200万円。",
       "transform_codes": [
         "format",
@@ -153,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.11",
+      "id": "q11.10",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、1100。",
@@ -164,7 +152,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q11.12",
+      "id": "q11.11",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、1900。",
@@ -175,7 +163,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q11.13",
+      "id": "q11.12",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、2200。",
@@ -186,7 +174,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q11.14",
+      "id": "q11.13",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、2400。",
@@ -197,7 +185,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q11.15",
+      "id": "q11.14",
       "role": "ask",
       "source_ref": "prompt",
       "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
@@ -205,7 +193,7 @@
       "choice_label": null
     },
     {
-      "id": "q11.16",
+      "id": "q11.15",
       "role": "reveal",
       "source_ref": "choices[イ]",
       "say": "正解はイ。1900。",
@@ -215,7 +203,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q11.17",
+      "id": "q11.16",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、1900、という内容でした。取引1は現金で回収済みです。満期前の手形300万円、未回収の売上600万円、受注200万円を限度額3000万円から引くと1900万円です。",
@@ -223,7 +211,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q11.18",
+      "id": "q11.17",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、1100、という内容でした。1100万円は取引234を足した与信の利用額です。求めるのは余力なので、限度額3000万円からこの金額を引きます。",
@@ -231,7 +219,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q11.19",
+      "id": "q11.18",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、2200、という内容でした。2200万円は、満期前の手形300万円を回収済みとして除外した値です。設問では満期日を過ぎていないので与信の利用額に含めます。",
@@ -239,7 +227,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q11.20",
+      "id": "q11.19",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、2400、という内容でした。2400万円は未回収の売上600万円だけを限度額から引いた値です。満期前の手形300万円と受注分200万円も含めます。",
@@ -247,7 +235,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q11.21",
+      "id": "q11.20",
       "role": "summary",
       "source_ref": "choices[イ]",
       "say": "また、受注分も与信に含めるため、取引4の200万円も計上されます。",
@@ -263,7 +251,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.18"
+        "q11.17"
       ]
     },
     {
@@ -273,7 +261,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.17"
+        "q11.16"
       ]
     },
     {
@@ -283,7 +271,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.19"
+        "q11.18"
       ]
     },
     {
@@ -293,18 +281,13 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q11.20"
+        "q11.19"
       ]
     }
   ],
   "symbols": [
     {
       "literal": " | ",
-      "meaning": "表の区切り",
-      "reading": "、"
-    },
-    {
-      "literal": "|",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -362,10 +345,10 @@
   "visuals": [
     {
       "after_segment": [
+        "q11.16",
         "q11.17",
         "q11.18",
-        "q11.19",
-        "q11.20"
+        "q11.19"
       ],
       "kind": "compare",
       "title": "ストラテジ",
@@ -388,10 +371,10 @@
         ]
       ],
       "active": {
-        "q11.17": 0,
-        "q11.18": 1,
-        "q11.19": 2,
-        "q11.20": 3
+        "q11.16": 0,
+        "q11.17": 1,
+        "q11.18": 2,
+        "q11.19": 3
       }
     }
   ]

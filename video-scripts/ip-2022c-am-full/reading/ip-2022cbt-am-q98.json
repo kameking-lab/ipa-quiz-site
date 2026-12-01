@@ -10,7 +10,6 @@
     "conditions": [
       "従業員",
       "従業員番号 | 氏名 | 所属コード",
-      "---|---|---",
       "H001 | 試験花子 | G02",
       "H002 | 情報太郎 | G01",
       "H003 | 高度次郎 | G03",
@@ -57,10 +56,11 @@
       "id": "q98.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "関係データベースで管理している“従業員”表から、氏名の列だけを取り出す操作を何というか。",
+      "say": "関係データベースで管理している、従業員、表から、氏名の列だけを取り出す操作を何というか。",
       "transform_codes": [
         "format",
-        "oral_reference"
+        "oral_reference",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -89,7 +89,7 @@
       "id": "q98.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "---、---、---。",
+      "say": "エイチ001、試験花子、ジー02。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -100,7 +100,7 @@
       "id": "q98.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "エイチ001、試験花子、ジー02。",
+      "say": "エイチ002、情報太郎、ジー01。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -111,7 +111,7 @@
       "id": "q98.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "エイチ002、情報太郎、ジー01。",
+      "say": "エイチ003、高度次郎、ジー03。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "q98.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "エイチ003、高度次郎、ジー03。",
+      "say": "エイチ004、午前桜子、ジー03。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -133,17 +133,6 @@
       "id": "q98.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "エイチ004、午前桜子、ジー03。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q98.10",
-      "role": "condition",
-      "source_ref": "conditions[7]",
       "say": "エイチ005、午後三郎、ジー02。",
       "transform_codes": [
         "format",
@@ -152,7 +141,7 @@
       "choice_label": null
     },
     {
-      "id": "q98.11",
+      "id": "q98.10",
       "role": "choice",
       "source_ref": "choices[ア]",
       "say": "ア、結合。",
@@ -163,7 +152,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q98.12",
+      "id": "q98.11",
       "role": "choice",
       "source_ref": "choices[イ]",
       "say": "イ、射影。",
@@ -174,7 +163,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q98.13",
+      "id": "q98.12",
       "role": "choice",
       "source_ref": "choices[ウ]",
       "say": "ウ、選択。",
@@ -185,7 +174,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q98.14",
+      "id": "q98.13",
       "role": "choice",
       "source_ref": "choices[エ]",
       "say": "エ、和。",
@@ -196,7 +185,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q98.15",
+      "id": "q98.14",
       "role": "ask",
       "source_ref": "prompt",
       "say": "データベースについて。条件に当てはまるものはどれか。1つ選んでください。",
@@ -204,7 +193,7 @@
       "choice_label": null
     },
     {
-      "id": "q98.16",
+      "id": "q98.15",
       "role": "reveal",
       "source_ref": "choices[イ]",
       "say": "正解はイ。射影。",
@@ -214,7 +203,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q98.17",
+      "id": "q98.16",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
@@ -222,7 +211,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q98.18",
+      "id": "q98.17",
       "role": "reason",
       "source_ref": "choices[イ]",
       "say": "イは、射影、という内容でした。行に条件を付けず、項目として氏名だけを指定して取り出します。表から必要な列だけを残す操作が射影です。",
@@ -230,7 +219,7 @@
       "choice_label": "イ"
     },
     {
-      "id": "q98.19",
+      "id": "q98.18",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "アは、結合、という内容でした。結合は、例えば共通する所属コードで別の表と行を対応付ける操作です。設問は一つの表から一つの列だけを取り出しています。",
@@ -238,7 +227,7 @@
       "choice_label": "ア"
     },
     {
-      "id": "q98.20",
+      "id": "q98.19",
       "role": "reason",
       "source_ref": "choices[ウ]",
       "say": "ウは、選択、という内容でした。選択は、例えばある所属コードに該当する従業員の行だけを取り出す操作です。設問では行ではなく氏名という列を取り出します。",
@@ -246,7 +235,7 @@
       "choice_label": "ウ"
     },
     {
-      "id": "q98.21",
+      "id": "q98.20",
       "role": "reason",
       "source_ref": "choices[エ]",
       "say": "エは、和、という内容でした。和は、同じ構造を持つ二つの表の行を合わせる集合演算です。従業員表から氏名の列だけを残す操作には別の名称があります。",
@@ -254,7 +243,7 @@
       "choice_label": "エ"
     },
     {
-      "id": "q98.22",
+      "id": "q98.21",
       "role": "summary",
       "source_ref": "choices[イ]",
       "say": "問題文の、氏名の列だけを取り出す、という記述は、この射影操作に該当します。",
@@ -270,7 +259,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q98.19"
+        "q98.18"
       ]
     },
     {
@@ -280,7 +269,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q98.18"
+        "q98.17"
       ]
     },
     {
@@ -290,7 +279,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q98.20"
+        "q98.19"
       ]
     },
     {
@@ -300,18 +289,23 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q98.21"
+        "q98.20"
       ]
     }
   ],
   "symbols": [
     {
-      "literal": " | ",
-      "meaning": "表の区切り",
+      "literal": "“",
+      "meaning": "原文の表記「“」",
       "reading": "、"
     },
     {
-      "literal": "|",
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
       "meaning": "表の区切り",
       "reading": "、"
     },
@@ -359,10 +353,10 @@
   "visuals": [
     {
       "after_segment": [
+        "q98.17",
         "q98.18",
         "q98.19",
-        "q98.20",
-        "q98.21"
+        "q98.20"
       ],
       "kind": "compare",
       "title": "データベース",
@@ -385,10 +379,10 @@
         ]
       ],
       "active": {
-        "q98.18": 0,
-        "q98.19": 1,
-        "q98.20": 2,
-        "q98.21": 3
+        "q98.17": 0,
+        "q98.18": 1,
+        "q98.19": 2,
+        "q98.20": 3
       }
     }
   ]

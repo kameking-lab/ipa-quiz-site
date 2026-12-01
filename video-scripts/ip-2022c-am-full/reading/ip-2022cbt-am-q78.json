@@ -55,7 +55,7 @@
       "id": "q78.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問78。関数 checkDigit。",
+      "say": "問78。各桁を足すチェックデジット。",
       "transform_codes": [
         "format"
       ],
@@ -77,9 +77,9 @@
       "id": "q78.03",
       "role": "condition",
       "source_ref": "conditions[0]",
-      "say": "手順。",
+      "say": "手順を読みます。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -87,9 +87,9 @@
       "id": "q78.04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "1、 配列 originalDigit の要素番号1から9の要素の値を合計する。",
+      "say": "配列オリジナル、ディジットの要素番号1から9の値を合計します。",
       "transform_codes": [
-        "format",
+        "formula",
         "number_unit"
       ],
       "choice_label": null
@@ -98,9 +98,9 @@
       "id": "q78.05",
       "role": "condition",
       "source_ref": "conditions[2]",
-      "say": "2、 合計した値が9より大きい場合は、合計した値を 10進の整数で表現したときの各桁の数字を合計する。この操作を、合計した値が9以下になるまで繰り返す。",
+      "say": "合計が9より大きい場合は、その合計を10進数で書いたときの各桁を足します。9以下になるまで繰り返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -108,9 +108,10 @@
       "id": "q78.06",
       "role": "condition",
       "source_ref": "conditions[3]",
-      "say": "3、 、2、 で得られた値をチェックデジットとする。",
+      "say": "手順2の値をチェック、ディジットとします。",
       "transform_codes": [
-        "format"
+        "formula",
+        "number_unit"
       ],
       "choice_label": null
     },
@@ -118,9 +119,9 @@
       "id": "q78.07",
       "role": "condition",
       "source_ref": "conditions[4]",
-      "say": "プログラム。",
+      "say": "プログラムを読みます。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -128,9 +129,9 @@
       "id": "q78.08",
       "role": "condition",
       "source_ref": "conditions[5]",
-      "say": "まる整数型、checkDigit、整数型の配列、 originalDigit。",
+      "say": "関数チェック、ディジットは、整数型の配列オリジナル、ディジットを受け取り、整数型を返します。",
       "transform_codes": [
-        "format",
+        "formula",
         "number_unit"
       ],
       "choice_label": null
@@ -139,10 +140,9 @@
       "id": "q78.09",
       "role": "condition",
       "source_ref": "conditions[6]",
-      "say": "整数型、アイ,ジェイ,ケー。",
+      "say": "変数アイ、ジェイ、ケーは整数型です。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -150,10 +150,9 @@
       "id": "q78.10",
       "role": "condition",
       "source_ref": "conditions[7]",
-      "say": "ジェイ、へ 0。",
+      "say": "ジェイに0を入れます。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -161,9 +160,9 @@
       "id": "q78.11",
       "role": "condition",
       "source_ref": "conditions[8]",
-      "say": "for 、iを1から originalDigitの要素数まで1ずつ増やす。",
+      "say": "アイを1から配列の要素数まで1ずつ増やして繰り返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -171,10 +170,9 @@
       "id": "q78.12",
       "role": "condition",
       "source_ref": "conditions[9]",
-      "say": "ジェイ、へジェイ + originalDigit、アイ。",
+      "say": "アイ番目の要素をジェイに足し、その合計をジェイに入れます。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -182,9 +180,9 @@
       "id": "q78.13",
       "role": "condition",
       "source_ref": "conditions[10]",
-      "say": "endfor。",
+      "say": "アイについての繰返しはここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -192,9 +190,9 @@
       "id": "q78.14",
       "role": "condition",
       "source_ref": "conditions[11]",
-      "say": "while 、jが 9より大きい。",
+      "say": "ジェイが9より大きい間、以下を繰り返します。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -202,10 +200,9 @@
       "id": "q78.15",
       "role": "condition",
       "source_ref": "conditions[12]",
-      "say": "ケー、へジェイ割る 10の商、または、* 10進9桁の数の場合、jが2桁を超えることはない *、または。",
+      "say": "ジェイを10で割った商をケーに入れます。注記として、10進9桁の数の場合、ジェイが2桁を超えることはありません。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -213,10 +210,9 @@
       "id": "q78.16",
       "role": "condition",
       "source_ref": "conditions[13]",
-      "say": "エー。",
+      "say": "空欄エーの処理を行います。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -224,9 +220,9 @@
       "id": "q78.17",
       "role": "condition",
       "source_ref": "conditions[14]",
-      "say": "endwhile。",
+      "say": "ジェイについての繰返しはここまでです。",
       "transform_codes": [
-        "format"
+        "formula"
       ],
       "choice_label": null
     },
@@ -234,10 +230,9 @@
       "id": "q78.18",
       "role": "condition",
       "source_ref": "conditions[15]",
-      "say": "return ジェイ。",
+      "say": "ジェイを返します。",
       "transform_codes": [
-        "format",
-        "number_unit"
+        "formula"
       ],
       "choice_label": null
     },
@@ -245,11 +240,11 @@
       "id": "q78.19",
       "role": "choice",
       "source_ref": "choices[ア]",
-      "say": "ア、ジェイへジェイ - 10掛けるケー。",
+      "say": "ア、ジェイから、10にケーを掛けた積を引き、その結果をジェイに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ア"
     },
@@ -257,11 +252,11 @@
       "id": "q78.20",
       "role": "choice",
       "source_ref": "choices[イ]",
-      "say": "イ、ジェイへケー + 、ジェイ - 10掛けるケー。",
+      "say": "イ、ジェイから、10にケーを掛けた積を引く。その差をケーに足し、ジェイに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "イ"
     },
@@ -269,11 +264,11 @@
       "id": "q78.21",
       "role": "choice",
       "source_ref": "choices[ウ]",
-      "say": "ウ、ジェイへケー + 、ジェイ - 10、 掛けるケー。",
+      "say": "ウ、ジェイから10を引き、その差にケーを掛ける。その積をケーに足し、ジェイに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "ウ"
     },
@@ -281,11 +276,11 @@
       "id": "q78.22",
       "role": "choice",
       "source_ref": "choices[エ]",
-      "say": "エ、ジェイへケー + ジェイ。",
+      "say": "エ、ケーにジェイを足し、ジェイに入れる。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": "エ"
     },
@@ -303,10 +298,9 @@
       "id": "q78.24",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ジェイへケー + 、ジェイ - 10掛けるケー。",
+      "say": "正解はイ。ジェイから、10にケーを掛けた積を引く。",
       "transform_codes": [
-        "label",
-        "number_unit"
+        "label"
       ],
       "choice_label": "イ"
     },
@@ -314,7 +308,7 @@
       "id": "q78.25",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ジェイへケー + 、ジェイ - 10掛けるケー、という内容でした。jを10で割った商kが10の位です。jから10掛けるkを引いた値は1の位なので、二つを足すと各桁の合計を得られます。",
+      "say": "イは、ジェイから、10にケーを掛けた積を引く、という内容でした。jを10で割った商kが10の位です。jから10掛けるkを引いた値は1の位なので、二つを足すと各桁の合計を得られます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -324,7 +318,7 @@
       "id": "q78.26",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、ジェイへジェイ - 10掛けるケー、という内容でした。jマイナス10掛けるkで得られるのは1の位だけです。例えばjが26のときは6になり、10の位の2が合計に入っていません。",
+      "say": "アは、ジェイから、10にケーを掛けた積を引き、その結果をジェイに入れる、という内容でした。jマイナス10掛けるkで得られるのは1の位だけです。例えばjが26のときは6になり、10の位の2が合計に入っていません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -334,7 +328,7 @@
       "id": "q78.27",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、ジェイへケー + 、ジェイ - 10、 掛けるケー、という内容でした。jから固定値10を引いてkを掛けても、1の位にはなりません。例えばjイコール26、ケーイコール2では34となり、各桁の和8と一致しません。",
+      "say": "ウは、ジェイから10を引き、その差にケーを掛ける、という内容でした。jから固定値10を引いてkを掛けても、1の位にはなりません。例えばjイコール26、ケーイコール2では34となり、各桁の和8と一致しません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -344,10 +338,8 @@
       "id": "q78.28",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、ジェイへケー + ジェイ、という内容でした。jにkを足すと、jが26なら28になります。求めるのは26と2の合計ではなく、二つの桁の値である2と6の合計です。",
-      "transform_codes": [
-        "number_unit"
-      ],
+      "say": "エは、ケーにジェイを足し、ジェイに入れる、という内容でした。jにkを足すと、jが26なら28になります。求めるのは26と2の合計ではなく、二つの桁の値である2と6の合計です。",
+      "transform_codes": [],
       "choice_label": "エ"
     },
     {
@@ -410,54 +402,9 @@
       "reading": "エー"
     },
     {
-      "literal": "~",
-      "meaning": "原文の表記「~」",
-      "reading": "から"
-    },
-    {
-      "literal": "○",
-      "meaning": "原文の表記「○」",
-      "reading": "まる"
-    },
-    {
-      "literal": ":",
-      "meaning": "原文の表記「:」",
+      "literal": "・",
+      "meaning": "原文の表記「・」",
       "reading": "、"
-    },
-    {
-      "literal": "i",
-      "meaning": "原文の表記「i」",
-      "reading": "アイ"
-    },
-    {
-      "literal": "j",
-      "meaning": "原文の表記「j」",
-      "reading": "ジェイ"
-    },
-    {
-      "literal": "k",
-      "meaning": "原文の表記「k」",
-      "reading": "ケー"
-    },
-    {
-      "literal": "←",
-      "meaning": "原文の表記「←」",
-      "reading": "へ"
-    },
-    {
-      "literal": "÷",
-      "meaning": "原文の表記「÷」",
-      "reading": "割る"
-    },
-    {
-      "literal": " /",
-      "meaning": "並列表記",
-      "reading": "、または、"
-    },
-    {
-      "literal": "/",
-      "meaning": "並列表記",
-      "reading": "、または、"
     },
     {
       "literal": "×",
@@ -470,9 +417,19 @@
       "reading": "マイナス"
     },
     {
+      "literal": "k",
+      "meaning": "原文の表記「k」",
+      "reading": "ケー"
+    },
+    {
       "literal": "=",
       "meaning": "原文の表記「=」",
       "reading": "イコール"
+    },
+    {
+      "literal": "j",
+      "meaning": "原文の表記「j」",
+      "reading": "ジェイ"
     }
   ],
   "visuals": [
@@ -484,7 +441,7 @@
         "q78.28"
       ],
       "kind": "compare",
-      "title": "関数 checkDigit",
+      "title": "各桁を足すチェックデジット",
       "rows": [
         [
           "イ",

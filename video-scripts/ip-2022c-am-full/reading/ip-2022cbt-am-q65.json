@@ -16,10 +16,8 @@
       "⑤ 1人の従業員が所属する部門は一つだけである。",
       "従業員",
       "従業員番号 | 従業員名 | 部門コード | 生年月日 | 住所",
-      "---|---|---|---|---",
       "部門",
-      "部門コード | 部門名 | 所在地",
-      "---|---|---"
+      "部門コード | 部門名 | 所在地"
     ],
     "choices": [
       {
@@ -61,7 +59,7 @@
       "id": "q65.02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "条件1から5によって、関係データベースで管理する“従業員”表と“部門”表を作成した。“従業員”表の主キーとして、最も適切なものはどれか。",
+      "say": "条件1から5によって、関係データベースで管理する、従業員、表と、部門、表を作成した。、従業員、表の主キーとして、最も適切なものはどれか。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -154,17 +152,6 @@
       "id": "q65.11",
       "role": "condition",
       "source_ref": "conditions[8]",
-      "say": "---、---、---、---、---。",
-      "transform_codes": [
-        "format",
-        "number_unit"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "q65.12",
-      "role": "condition",
-      "source_ref": "conditions[9]",
       "say": "部門。",
       "transform_codes": [
         "format"
@@ -172,9 +159,9 @@
       "choice_label": null
     },
     {
-      "id": "q65.13",
+      "id": "q65.12",
       "role": "condition",
-      "source_ref": "conditions[10]",
+      "source_ref": "conditions[9]",
       "say": "部門コード、部門名、所在地。",
       "transform_codes": [
         "format",
@@ -183,80 +170,76 @@
       "choice_label": null
     },
     {
-      "id": "q65.14",
-      "role": "condition",
-      "source_ref": "conditions[11]",
-      "say": "---、---、---。",
+      "id": "q65.13",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、従業員番号。",
       "transform_codes": [
         "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q65.14",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、従業員番号、と、部門コード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q65.15",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、従業員名。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q65.16",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、部門コード。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q65.17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "従業員、表の主キーとして、最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "q65.15",
-      "role": "choice",
+      "id": "q65.18",
+      "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "ア、“従業員番号”。",
+      "say": "正解はア。、従業員番号。",
       "transform_codes": [
-        "format",
-        "label"
+        "label",
+        "number_unit"
       ],
       "choice_label": "ア"
-    },
-    {
-      "id": "q65.16",
-      "role": "choice",
-      "source_ref": "choices[イ]",
-      "say": "イ、“従業員番号”と“部門コード”。",
-      "transform_codes": [
-        "format",
-        "label"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "q65.17",
-      "role": "choice",
-      "source_ref": "choices[ウ]",
-      "say": "ウ、“従業員名”。",
-      "transform_codes": [
-        "format",
-        "label"
-      ],
-      "choice_label": "ウ"
-    },
-    {
-      "id": "q65.18",
-      "role": "choice",
-      "source_ref": "choices[エ]",
-      "say": "エ、“部門コード”。",
-      "transform_codes": [
-        "format",
-        "label"
-      ],
-      "choice_label": "エ"
     },
     {
       "id": "q65.19",
-      "role": "ask",
-      "source_ref": "prompt",
-      "say": "“従業員”表の主キーとして、最も適切なものはどれか。1つ選んでください。",
-      "transform_codes": [],
-      "choice_label": null
-    },
-    {
-      "id": "q65.20",
-      "role": "reveal",
-      "source_ref": "choices[ア]",
-      "say": "正解はア。“従業員番号”。",
-      "transform_codes": [
-        "label"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "q65.21",
       "role": "reason",
       "source_ref": "choices[ア]",
       "say": "データベースは、後から探したり更新したりしやすく整理したデータの集まりです。",
@@ -264,39 +247,47 @@
       "choice_label": "ア"
     },
     {
-      "id": "q65.22",
+      "id": "q65.20",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、“従業員番号”、という内容でした。従業員番号は条件1で重複しないと決まっているため、一つの項目で従業員を識別できます。部門コードなどを足す必要はありません。",
-      "transform_codes": [],
+      "say": "アは、従業員番号、という内容でした。従業員番号は条件1で重複しないと決まっているため、一つの項目で従業員を識別できます。部門コードなどを足す必要はありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
       "choice_label": "ア"
+    },
+    {
+      "id": "q65.21",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、従業員番号、と、部門コード、という内容でした。組合せでも識別はできますが、従業員番号だけで一意に決まります。主キーの構成には、識別に不要な部門コードを含めない方が適切です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q65.22",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、従業員名、という内容でした。条件2では同姓同名の従業員が認められます。従業員名を主キーにすると、同じ名前の二人を別の行として識別できません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
     },
     {
       "id": "q65.23",
       "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは、“従業員番号”と“部門コード”、という内容でした。組合せでも識別はできますが、従業員番号だけで一意に決まります。主キーの構成には、識別に不要な部門コードを含めない方が適切です。",
-      "transform_codes": [],
-      "choice_label": "イ"
-    },
-    {
-      "id": "q65.24",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "ウは、“従業員名”、という内容でした。条件2では同姓同名の従業員が認められます。従業員名を主キーにすると、同じ名前の二人を別の行として識別できません。",
-      "transform_codes": [],
-      "choice_label": "ウ"
-    },
-    {
-      "id": "q65.25",
-      "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、“部門コード”、という内容でした。部門コードは部門を一意に識別しますが、同じ部門に複数の従業員が所属します。同一部門の従業員を区別する項目にはできません。",
-      "transform_codes": [],
+      "say": "エは、部門コード、という内容でした。部門コードは部門を一意に識別しますが、同じ部門に複数の従業員が所属します。同一部門の従業員を区別する項目にはできません。",
+      "transform_codes": [
+        "number_unit"
+      ],
       "choice_label": "エ"
     },
     {
-      "id": "q65.26",
+      "id": "q65.24",
       "role": "summary",
       "source_ref": "choices[ア]",
       "say": "条件1に、各従業員は重複のない従業員番号を一つもつ、とあるため、従業員番号、が従業員を一意に特定できます。",
@@ -312,7 +303,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q65.22"
+        "q65.20"
       ]
     },
     {
@@ -322,7 +313,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q65.23"
+        "q65.21"
       ]
     },
     {
@@ -332,7 +323,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q65.24"
+        "q65.22"
       ]
     },
     {
@@ -342,7 +333,7 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
-        "q65.25"
+        "q65.23"
       ]
     }
   ],
@@ -353,12 +344,17 @@
       "reading": "から"
     },
     {
-      "literal": " | ",
-      "meaning": "表の区切り",
+      "literal": "“",
+      "meaning": "原文の表記「“」",
       "reading": "、"
     },
     {
-      "literal": "|",
+      "literal": "”",
+      "meaning": "原文の表記「”」",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
       "meaning": "表の区切り",
       "reading": "、"
     }
@@ -366,9 +362,9 @@
   "visuals": [
     {
       "after_segment": [
-        "q65.23",
-        "q65.24",
-        "q65.25"
+        "q65.21",
+        "q65.22",
+        "q65.23"
       ],
       "kind": "compare",
       "title": "データベース",
@@ -387,9 +383,9 @@
         ]
       ],
       "active": {
-        "q65.23": 0,
-        "q65.24": 1,
-        "q65.25": 2
+        "q65.21": 0,
+        "q65.22": 1,
+        "q65.23": 2
       }
     }
   ]
