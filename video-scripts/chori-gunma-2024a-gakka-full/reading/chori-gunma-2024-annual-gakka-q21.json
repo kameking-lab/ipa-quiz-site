@@ -1,0 +1,284 @@
+{
+  "question_id": "chori-gunma-2024-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678267.pdf#page=7",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678265.pdf#page=1",
+    "law_reference_date": "2024-09-03"
+  },
+  "original": {
+    "prompt": "次の基礎代謝に関する記述で、 A ～ C にあてはまる正しい組合せを選びなさい。基礎代謝は、体重に A する。また、基礎代謝は低栄養状態では Bくなり、妊娠後期は C くなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正比例 低 高"
+      },
+      {
+        "label_official": "2",
+        "text": "反比例 高 低"
+      },
+      {
+        "label_official": "3",
+        "text": "反比例 低 高"
+      },
+      {
+        "label_official": "4",
+        "text": "正比例 高 低"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "基礎代謝について、正しい組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。基礎代謝。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の基礎代謝に関する記述で、アンペア、から、シー、にあてはまる正しい組合せを選びなさい。基礎代謝は、体重に、アンペア、する。また、基礎代謝は低栄養状態では、ビーくなり、妊娠後期は、シー、くなる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正比例低高。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。反比例高低。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。反比例低高。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。正比例高低。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "基礎代謝について、正しい組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。正比例低高。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、正比例低高、という内容でした。基礎代謝とは、安静にしていても生命を保つために使うエネルギーです。基礎代謝量は一般に体重が大きいと高く、低栄養で低下し、妊娠後期には増加します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、反比例高低、という内容でした。基礎代謝量は体重と一般に正の関係にあり、低栄養ではむしろ低下します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、反比例低高、という内容でした。低栄養と妊娠後期の関係は合うが、体重と反比例するわけではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、正比例高低、という内容でした。体重との関係は合うが、低栄養と妊娠後期の増減が逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基礎代謝量は一般に体重が大きいと高く、低栄養で低下し、妊娠後期には増加します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "正比例 低 高",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "反比例 高 低",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "反比例 低 高",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "正比例 高 低",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問21。基礎代謝。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "基礎代謝",
+      "rows": [
+        [
+          "1番",
+          "基礎代謝量は一般に体重が大きいと高く、低栄養で低下し、妊娠後期には増加する"
+        ],
+        [
+          "2番",
+          "基礎代謝量は体重と一般に正の関係にあり、低栄養ではむしろ低下する"
+        ],
+        [
+          "3番",
+          "低栄養と妊娠後期の関係は合うが、体重と反比例するわけではない"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "基礎代謝"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "ビー"
+    }
+  ]
+}
