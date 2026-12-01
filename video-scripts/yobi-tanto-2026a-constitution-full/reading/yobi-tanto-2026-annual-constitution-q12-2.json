@@ -93,7 +93,7 @@
       "id": "reveal-7",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。根拠となっていないという判定です。",
+      "say": "正解は2番。投票全体の過半数の賛成を求めるビーは、有効票を基準とするエーの根拠にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -103,7 +103,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは憲法96条1項の、過半数、を有効投票数の過半数とする見解である、日本国憲法の改正手続に関する法律126条1項・98条2項は、賛成票と反対票の合計を基準とする。ビーは積極的に賛成した者が投票全体の過半数であることを求めるもので、無効票も含めた投票総数を基準とする見解の根拠であり、エーの根拠にはなりません。",
+      "say": "エーは、有効な賛成票と反対票を合わせ、その半分を超えたかを判断します。無効票は数に入りません。ビーは、投票した人全体を基準にして、積極的な賛成が半分を超えるよう求めています。どこまでを全体として数えるかが変わるので、ビーからはエーの結論は出ません。",
       "transform_codes": [
         "format",
         "label"
@@ -114,7 +114,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "過半数の議論では、無効票を基準に含めるかどうかで二つの見解が分かれます。",
+      "say": "過半数という言葉では、何を分母にするのかを確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -123,8 +123,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "根拠となっている",
-      "error_span": "根拠となっている",
+      "judgement_span": "積極的に賛成の意思表示をしたものが投票の過半数",
+      "error_span": "積極的に賛成の意思表示をしたものが投票の過半数",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-8"
@@ -133,7 +133,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "根拠となっていない",
+      "judgement_span": "積極的に賛成の意思表示をしたものが投票の過半数",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -185,6 +185,23 @@
     {
       "claim": "正誤の判定に使う条文または判例",
       "source": "国会法68条の2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "国民投票の過半数の母数",
+      "rows": [
+        [
+          "A 有効投票数",
+          "賛成票と反対票の合計"
+        ],
+        [
+          "B 投票全体",
+          "無効票も含む投票総数"
+        ]
+      ]
     }
   ]
 }
