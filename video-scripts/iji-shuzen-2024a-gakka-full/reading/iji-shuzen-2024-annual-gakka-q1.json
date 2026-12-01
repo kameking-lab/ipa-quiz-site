@@ -1,0 +1,242 @@
+{
+  "question_id": "iji-shuzen-2024-annual-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R06/2024mondai.pdf#page=3",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R06/2024seikai.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "国土交通省が公表しているマンションに関する統計・データ等に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「分譲マンションストック数の推移」（2022年末時点）によれば、ストック総数は、約694.3万戸となっている。"
+      },
+      {
+        "label_official": "2",
+        "text": "「分譲マンションストック数の推移」（2022年末時点）によれば、旧耐震基準ストックは、約103万戸となっている。"
+      },
+      {
+        "label_official": "3",
+        "text": "「築40年以上のマンションストック数の推移」（2022年末時点）によれば、築40年以上の総戸数は、10年後（2032年末）には、現在の約2.1倍に増加する見込みとなっている。"
+      },
+      {
+        "label_official": "4",
+        "text": "「マンション建替え等の実施状況」（2023年3月時点）によれば、マンション建替えの実績は2004年以降の累計で500件を超えている。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "分譲マンションの統計について。最も不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。分譲マンションの統計。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国土交通省が公表しているマンションに関する統計、データ等に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、分譲マンションストック数の推移、2022年末時点、によれば、ストック総数は、約694.3万戸となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、分譲マンションストック数の推移、2022年末時点、によれば、旧耐震基準ストックは、約103万戸となっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、築40年以上のマンションストック数の推移、2022年末時点、によれば、築40年以上の総戸数は、10年後、2032年末、には、現在の約2.1倍に増加する見込みとなっている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、マンション建替え等の実施状況、2023年3月時点、によれば、マンション建替えの実績は2004年以降の累計で500件を超えている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分譲マンションの統計について。最も不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。マンション建替えの実績は2004年以降の累計で500件を超えている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、マンション建替えの実績は2004年以降の累計で500件を超えている、という内容でした。資料の建替え実績は2004年以降の累計で約300件規模であり、500件超ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、約694.3万戸となっている、という内容でした。2022年末のマンションストックは約694.3万戸です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、約103万戸となっている、という内容でした。旧耐震基準のストックは約103万戸です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、現在の約2.1倍に増加する見込みとなっている、という内容でした。築40年以上の戸数は2032年末には約2.1倍になる見込みです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "資料の建替え実績は2004年以降の累計で約300件規模であり、500件超ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約694.3万戸となっている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "約103万戸となっている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q1.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "現在の約2.1倍に増加する見込みとなっている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "マンション建替えの実績は2004年以降の累計で500件を超えている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.11",
+        "q1.12"
+      ],
+      "kind": "compare",
+      "title": "分譲マンションの統計",
+      "rows": [
+        [
+          "1",
+          "2022年末のマンションストックは約694.3万戸です"
+        ],
+        [
+          "2",
+          "旧耐震基準のストックは約103万戸です"
+        ],
+        [
+          "3",
+          "築40年以上の戸数は2032年末には約2.1倍になる見込みです"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.11": 1,
+        "q1.12": 2
+      }
+    }
+  ]
+}

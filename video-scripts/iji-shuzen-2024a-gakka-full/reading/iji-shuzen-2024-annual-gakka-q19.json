@@ -1,0 +1,247 @@
+{
+  "question_id": "iji-shuzen-2024-annual-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kanrikyo.or.jp/iji/iji_R06/2024mondai.pdf#page=12",
+    "answer_url": "https://www.kanrikyo.or.jp/iji/iji_R06/2024seikai.pdf",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "塗装仕様書に関する次の記述のうち、最も不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "塗装仕様書の構成は、塗装一般事項のほか、適用部位、工程（材料・使用量・乾燥時間等）及び注意事項等である。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般に改修工事の工程は、下地調整・下塗り・中塗り又は主材塗り・上塗りと表現される。"
+      },
+      {
+        "label_official": "3",
+        "text": "塗付け量とは、被塗物を仕上げるのに使用した単位面積あたりの原材料量で、施工時のロスを含む量である。"
+      },
+      {
+        "label_official": "4",
+        "text": "工程間隔時間とは、塗装の一工程から次の工程に移るまでの時間である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "塗装仕様書について。最も不適切なものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。塗装仕様書。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "塗装仕様書に関する次の記述のうち、最も不適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、塗装仕様書の構成は、塗装一般事項のほか、適用部位、工程、材料、使用量、乾燥時間等、及び注意事項等である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、一般に改修工事の工程は、下地調整、下塗り、中塗り又は主材塗り、上塗りと表現される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、塗付け量とは、被塗物を仕上げるのに使用した単位面積あたりの原材料量で、施工時のロスを含む量である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、工程間隔時間とは、塗装の一工程から次の工程に移るまでの時間である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "塗装仕様書について。最も不適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。塗付け量とは、被塗物を仕上げるのに使用した単位面積あたりの原材料量で、施工時のロスを含む量である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、塗付け量とは、被塗物を仕上げるのに使用した単位面積あたりの原材料量で、施工時のロスを含む量である、という内容でした。塗付け量は施工時のロスを含めない量です。ロスを含むのは所要量との区別になる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工程、材料、使用量、乾燥時間等、及び注意事項等である、という内容でした。塗装仕様書は一般事項、適用部位、材料、使用量、乾燥時間等の工程、注意事項等を定める。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、一般に改修工事の工程は、下地調整、下塗り、中塗り又は主材塗り、上塗りと表現される、という内容でした。改修の塗装工程は下地調整、下塗り、中塗り又は主材塗り、上塗り等から構成される。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、工程間隔時間とは、塗装の一工程から次の工程に移るまでの時間である、という内容でした。工程間隔時間は一つの工程から次の工程に移るまでの時間です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "ロスを含むのは所要量との区別になる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "工程（材料・使用量・乾燥時間等）及び注意事項等である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般に改修工事の工程は、下地調整・下塗り・中塗り又は主材塗り・上塗りと表現される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "塗付け量とは、被塗物を仕上げるのに使用した単位面積あたりの原材料量で、施工時のロスを含む量である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工程間隔時間とは、塗装の一工程から次の工程に移るまでの時間である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q19.09",
+        "q19.11",
+        "q19.12"
+      ],
+      "kind": "compare",
+      "title": "塗装仕様書",
+      "rows": [
+        [
+          "3",
+          "塗付け量は施工時のロスを含めない量です"
+        ],
+        [
+          "2",
+          "改修の塗装工程は下地調整、下塗り、中塗り又は主材塗り、上塗り等から構成される"
+        ],
+        [
+          "4",
+          "工程間隔時間は1つの工程から次の工程に移るまでの時間です"
+        ]
+      ],
+      "active": {
+        "q19.09": 0,
+        "q19.11": 1,
+        "q19.12": 2
+      }
+    }
+  ]
+}
