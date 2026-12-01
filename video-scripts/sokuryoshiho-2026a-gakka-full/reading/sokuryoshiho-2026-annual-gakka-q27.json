@@ -1,0 +1,335 @@
+{
+  "question_id": "sokuryoshiho-2026-annual-gakka-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000278974.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000278975.pdf",
+    "law_reference_date": "2026-05-17"
+  },
+  "original": {
+    "prompt": "図27に示すように，境界点A ～ 境界点Dで囲まれた四角形の土地があり，境界点A及び境界点Bは道路との境界となっている。土地を構成する各境界点の平面直角座標系（平成14年国土交通省告示第9号）に基づく座標値は表27のとおりである。\n道路が拡幅されることになり，新たな境界線PQが引かれることとなった。線分ABと線分PQは平行であり，拡幅の幅が3.000 mである場合，点P，点Q，境界点C，境界点Dで囲まれた四角形の土地の面積は幾らか。最も近いものを次の 1 ～ 5 の中から選べ。\nなお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+    "conditions": [
+      "表27（境界点：X座標値（m），Y座標値（m））\nA：−25.000，−5.000\nB：＋4.000，−5.000\nC：−21.000，＋20.000\nD：−25.000，＋19.000"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "328 m²"
+      },
+      {
+        "label_official": "2",
+        "text": "352 m²"
+      },
+      {
+        "label_official": "3",
+        "text": "386 m²"
+      },
+      {
+        "label_official": "4",
+        "text": "411 m²"
+      },
+      {
+        "label_official": "5",
+        "text": "432 m²"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "平成十四年国土交通省告示第九号の座標で、拡幅後の面積に最も近いものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。道路拡幅後の土地面積。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "道路に面した四角形の土地です。旧境界エービーと平行に、新境界ピーキューを取ります。ピーは辺エーディー上、キューは辺ビーシー上にあり、道路と反対側に点シーとディーが残ります。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "境界点エー から 境界点ディーで囲まれた四角形の土地があり、境界点エー及び境界点ビーは道路との境界となっている。土地を構成する各境界点の平面直角座標系、平成十四年国土交通省告示第九号、に基づく座標値は次に読み上げるとおりである。道路が拡幅されることになり、新たな境界線ピーキューが引かれることとなった。線分エービーと線分ピーキューは平行であり、拡幅の幅が三点〇〇〇メートルである場合、点ピー、点キュー、境界点シー、境界点ディーで囲まれた四角形の土地の面積は幾らか。最も近いものを次の 一 から 五 の中から選べ。なお、関数の値が必要な場合は、国土地理院の試験問題に収録されている巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "5",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "各境界点の値を、エックス座標、ワイ座標の順にメートルで読みます。エー、マイナス二十五点〇〇〇、マイナス五点〇〇〇。ビー、プラス四点〇〇〇、マイナス五点〇〇〇。シー、マイナス二十一点〇〇〇、プラス二十点〇〇〇。ディー、マイナス二十五点〇〇〇、プラス十九点〇〇〇。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。三百二十八平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。三百五十二平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。三百八十六平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "9",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。四百十一平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。四百三十二平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平成十四年国土交通省告示第九号の座標で、拡幅後の面積に最も近いものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。三百二十八平方メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "旧境界のワイ座標はマイナス五です。三メートル拡幅すると、新境界のワイ座標はマイナス二です。ピーのエックスはマイナス二十五、キューのエックスは一です。ピー、キュー、シー、ディーを順にたどり、隣り合う座標の交差した積の差を足すと、五十二、マイナス二十二、百一、五百二十五の合計で六百五十六です。その半分が面積、三百二十八平方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "新しい境界点の座標を先に決めてから、土地の面積を計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "328 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "352 m²",
+      "error_span": "352 m²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "386 m²",
+      "error_span": "386 m²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "411 m²",
+      "error_span": "411 m²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "432 m²",
+      "error_span": "432 m²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "13"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "測定値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の記号または略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "PQ",
+      "meaning": "英字の記号または略号",
+      "reading": "ピーキュー"
+    },
+    {
+      "literal": "AB",
+      "meaning": "英字の記号または略号",
+      "reading": "エービー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の記号または略号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Q",
+      "meaning": "英字の記号または略号",
+      "reading": "キュー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "m²",
+      "meaning": "測定値の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}
