@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2.6ボルト毎メートルです。",
+      "say": "正解は4番。平面波の電界強度は、約2点6ボルト毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自由空間では、平面波の磁界強度に固有インピーダンス120パイオームをかけると、電界強度になります。およそ377に、7かける10のマイナス3乗をかけると約2.64ボルト毎メートルです。",
+      "say": "4番は2点6ボルト毎メートルでした。条件は自由空間の平面波で、磁界強度は毎メートル0点007アンペアです。自由空間では、電界の値は磁界の値に約377オームを掛けた値になります。0点007に377を掛けると約2点639です。最も近い選択肢は2点6ボルト毎メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電界と磁界は、自由空間の固有インピーダンスで結び付きます。",
+      "say": "自由空間の平面波では、磁界の強さに約377オームを掛けると電界の強さになります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,9 @@
       "judgement_span": "0.1〔V/m〕",
       "error_span": "0.1〔V/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -156,7 +158,9 @@
       "judgement_span": "0.7〔V/m〕",
       "error_span": "0.7〔V/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -164,7 +168,9 @@
       "judgement_span": "1.5〔V/m〕",
       "error_span": "1.5〔V/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -172,7 +178,9 @@
       "judgement_span": "2.6〔V/m〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -201,6 +209,35 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "平面波の電界強度",
+      "rows": [
+        [
+          "固有インピーダンス",
+          "120π Ω ≈ 377 Ω"
+        ],
+        [
+          "電界強度",
+          "0.007 × 377 ≈ 2.6 V/m"
+        ]
+      ],
+      "caption": "自由空間では電界と磁界の比が一定",
+      "pinned_numbers": [
+        [
+          "磁界強度",
+          "7 × 10⁻³ A/m"
+        ],
+        [
+          "自由空間の固有インピーダンス",
+          "約377 Ω"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

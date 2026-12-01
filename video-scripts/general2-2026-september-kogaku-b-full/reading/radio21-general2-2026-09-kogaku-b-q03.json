@@ -155,7 +155,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは吸収。ビーは比例。シーは小さい。",
+      "say": "正解は2番。エーは吸収、ビーは比例、シーは小さいです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "実効面積は、受信できた電磁エネルギーを、到来波の電力密度で換算した面積です。波長が一定なら、利得は実効面積に比例します。実効面積は開口面積に開口効率をかけた値なので、一般に開口面積より小さくなります。",
+      "say": "2番は、吸収、比例、小さい、の組合せでした。アンテナが受け取る電力を、届いた電波が1平方メートル当たりに持つ電力で割ると、受け取った面積に換算できます。この面積が実効面積です。波長が一定なら、実効面積が大きいほど利得も大きくなります。ふつう開口の全部を同じように使えるわけではないので、実効面積は実際の開口面積より小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "開口の面積と、そのうち受信に実効的に寄与する面積を分けて考えます。",
+      "say": "波長が同じなら、実効面積が大きいほど、アンテナの利得も大きくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,9 @@
       "judgement_span": "A 吸収、B 反比例、C 大きい",
       "error_span": "A 吸収、B 反比例、C 大きい",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -196,7 +198,9 @@
       "judgement_span": "A 吸収、B 比例、C 小さい",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -204,7 +208,9 @@
       "judgement_span": "A 増幅、B 反比例、C 小さい",
       "error_span": "A 増幅、B 反比例、C 小さい",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -212,7 +218,9 @@
       "judgement_span": "A 増幅、B 比例、C 大きい",
       "error_span": "A 増幅、B 比例、C 大きい",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -236,6 +244,24 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q03"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "アンテナの実効面積と開口面積",
+      "rows": [
+        [
+          "開口面積",
+          "実際の開口部の面積"
+        ],
+        [
+          "実効面積",
+          "開口面積 × 開口効率"
+        ]
+      ],
+      "caption": "実効面積は受信電力を面積に換算した値"
     }
   ]
 }

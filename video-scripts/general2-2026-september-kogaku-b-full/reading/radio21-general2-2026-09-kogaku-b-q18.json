@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0.25ワットです。",
+      "say": "正解は3番。八木宇田アンテナに供給する電力は、約0点25ワットです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ点で電界強度が等しいなら、送信電力とアンテナ利得の積が等しくなります。2の常用対数を0.3とすると、8は2の3乗なので10倍した対数は9デシベルです。八木宇田アンテナの利得は約8倍なので、必要な電力は2ワットを8で割って0.25ワットです。",
+      "say": "3番は0点25ワットでした。条件は、半波長ダイポールの電力が2ワットで、八木宇田アンテナの相対利得が9デシベルです。同じ点で電界を同じにするには、電力と利得の積をそろえます。問題では2の常用対数を0点3とします。2の3乗の8は9デシベルに当たるので、八木宇田アンテナの利得は約8倍です。必要な電力は2ワットの8分の1、0点25ワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相対利得を真数に戻すと、同じ電界を得るために必要な電力の比が分かります。",
+      "say": "デシベルの利得を倍率に戻し、利得が高くなった分だけ必要な送信電力を減らせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,9 @@
       "judgement_span": "1.0〔W〕",
       "error_span": "1.0〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -156,7 +158,9 @@
       "judgement_span": "0.5〔W〕",
       "error_span": "0.5〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -164,7 +168,9 @@
       "judgement_span": "0.25〔W〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -172,7 +178,9 @@
       "judgement_span": "0.125〔W〕",
       "error_span": "0.125〔W〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -201,6 +209,39 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "同じ電界を作る給電電力",
+      "rows": [
+        [
+          "9 dBを倍率へ",
+          "9 ≈ 10 × log₁₀(2³)、約8倍"
+        ],
+        [
+          "給電電力",
+          "2 ÷ 8 ＝ 0.25 W"
+        ]
+      ],
+      "caption": "電力 × 利得が等しくなる条件",
+      "pinned_numbers": [
+        [
+          "基準アンテナの給電電力",
+          "2 W"
+        ],
+        [
+          "相対利得",
+          "9 dB"
+        ],
+        [
+          "log₁₀2",
+          "約0.3"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

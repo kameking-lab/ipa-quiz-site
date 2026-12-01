@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.2です。",
+      "say": "正解は4番。電圧反射係数の大きさは、0点2です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電圧反射係数の大きさは、電圧定在波比から1を引いた値を、1を足した値で割ります。1.5から1を引いて0.5、足して2.5。0.5を2.5で割り、0.2です。",
+      "say": "4番は0点2でした。条件は電圧定在波比が1点5です。定在波は、進む波と戻る波が重なり、強い場所と弱い場所ができる現象です。反射係数は、定在波比から1を引いた値を、1を足した値で割ります。引いた値は0点5、足した値は2点5です。0点5を2点5で割ると0点2になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定在波の電圧の最大と最小の差が大きいほど、反射係数も大きくなります。",
+      "say": "定在波比に対して、1を引いた値を分子、1を足した値を分母にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,9 @@
       "judgement_span": "0.8",
       "error_span": "0.8",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -156,7 +158,9 @@
       "judgement_span": "0.6",
       "error_span": "0.6",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -164,7 +168,9 @@
       "judgement_span": "0.4",
       "error_span": "0.4",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -172,7 +178,9 @@
       "judgement_span": "0.2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -186,6 +194,35 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q05"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "定在波比から反射係数を求める",
+      "rows": [
+        [
+          "分子",
+          "1.5 − 1 ＝ 0.5"
+        ],
+        [
+          "分母",
+          "1.5 ＋ 1 ＝ 2.5"
+        ],
+        [
+          "電圧反射係数の大きさ",
+          "0.5 ÷ 2.5 ＝ 0.2"
+        ]
+      ],
+      "caption": "反射係数は電圧の比",
+      "pinned_numbers": [
+        [
+          "電圧定在波比",
+          "1.5"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

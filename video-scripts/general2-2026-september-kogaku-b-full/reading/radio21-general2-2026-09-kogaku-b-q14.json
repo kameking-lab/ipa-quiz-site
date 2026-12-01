@@ -152,7 +152,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。220マイクロボルト毎メートルです。",
+      "say": "正解は1番。平面大地上の受信点では、約220マイクロボルト毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "相対利得4デシベルを真数に直すと約2.51です。半波長ダイポールの絶対利得1.64をかけると約4.12。30、40ワット、4.12を掛けた値の平方根を2万メートルで割ると、直接波は約3.52ミリボルト毎メートルです。波長は2メートル。4パイかける20かける10を、2かける2万で割った補正係数は約0.0628。直接波にかけて、約221マイクロボルト毎メートルです。",
+      "say": "1番は220マイクロボルト毎メートルでした。条件は距離20キロメートル、送信電力40ワット、周波数150メガヘルツです。送信と受信の高さは20メートルと10メートルです。半波長ダイポールに対する4デシベルを、倍率に戻すと約2点51です。ダイポールの絶対利得1点64を掛け、絶対利得は約4点12です。30と40と4点12を掛けて平方根を取り、2万メートルで割ります。これが直接波の約3点52ミリボルト毎メートルです。波長は2メートルです。問題の式に2つの高さを入れると、大地の補正係数は約0点0628です。直接波にこの係数を掛けると、約220マイクロボルト毎メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直接波を求めるときは絶対利得を使い、そのあと地上高に応じた補正を加えます。",
+      "say": "相対利得を絶対利得に直して直接波を求め、アンテナの高さで決まる大地の補正を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,9 @@
       "judgement_span": "220〔μV/m〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -193,7 +195,9 @@
       "judgement_span": "330〔μV/m〕",
       "error_span": "330〔μV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -201,7 +205,9 @@
       "judgement_span": "440〔μV/m〕",
       "error_span": "440〔μV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -209,7 +215,9 @@
       "judgement_span": "550〔μV/m〕",
       "error_span": "550〔μV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -271,6 +279,61 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q14-source-1.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q14-source-2.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p03.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p04.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "直接波と大地の補正を使う電界計算",
+      "rows": [
+        [
+          "絶対利得",
+          "10^(4/10) × 1.64 ≈ 4.12"
+        ],
+        [
+          "直接波",
+          "√(30 × 40 × 4.12) ÷ 20,000 ≈ 3.52 mV/m"
+        ],
+        [
+          "大地の補正",
+          "4π × 20 × 10 ÷ (2 × 20,000) ≈ 0.0628"
+        ],
+        [
+          "受信点の電界",
+          "3.52 × 0.0628 mV/m ≈ 220 µV/m"
+        ]
+      ],
+      "caption": "相対利得を絶対利得に直す",
+      "pinned_numbers": [
+        [
+          "相対利得",
+          "4 dB"
+        ],
+        [
+          "送信電力",
+          "40 W"
+        ],
+        [
+          "周波数・波長",
+          "150 MHz・2 m"
+        ],
+        [
+          "送信・受信の地上高",
+          "20 m・10 m"
+        ],
+        [
+          "距離",
+          "20 km"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

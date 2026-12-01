@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーは直流。ビーは交流。シーは半波長ダイポールアンテナ。",
+      "say": "正解は3番。直流、交流、半波長ダイポールアンテナの組合せです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直流を流すと、土中の電離物による成極が測定に影響します。交流ブリッジを使うとこの影響を抑えられます。超短波帯以下では、アンテナ利得の比較に半波長ダイポールを基準として使うのが一般的です。",
+      "say": "3番は直流、交流、半波長ダイポールでした。地面へ直流を流し続けると、土に含まれる電気を帯びた成分が片側へ寄り、測定値が変わる場合があります。向きが交互に変わる交流を用いると、その影響が抑えられます。超短波帯以下で利得を比べるときは、半波長ダイポールを基準にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ホーンアンテナは、マイクロ波で利得を比較するときの基準によく用いられます。",
+      "say": "ホーンアンテナは、より高い周波数のマイクロ波で、利得の比較に使う基準の一例です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接地抵抗では土中の成極、利得では測定周波数帯に合う基準が要点です。",
+      "say": "接地抵抗は交流で測って成極を抑え、利得測定では周波数帯に合う基準アンテナを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,9 @@
       "judgement_span": "A 交流、B 直流、C ホーンアンテナ",
       "error_span": "A 交流、B 直流、C ホーンアンテナ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -193,7 +195,9 @@
       "judgement_span": "A 交流、B 直流、C 半波長ダイポールアンテナ",
       "error_span": "A 交流、B 直流、C 半波長ダイポールアンテナ",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -201,15 +205,19 @@
       "judgement_span": "A 直流、B 交流、C 半波長ダイポールアンテナ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "A 直流、B 交流、C ホーンアンテナ",
       "error_span": "A 直流、B 交流、C ホーンアンテナ",
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
     }
   ],
   "symbols": [
@@ -238,6 +246,27 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "2種類の測定で使うもの",
+      "rows": [
+        [
+          "接地抵抗",
+          "交流で成極の影響を抑える"
+        ],
+        [
+          "超短波帯以下の利得",
+          "半波長ダイポールと比較"
+        ]
+      ],
+      "caption": "測る量と測定の基準を分ける"
     }
   ]
 }

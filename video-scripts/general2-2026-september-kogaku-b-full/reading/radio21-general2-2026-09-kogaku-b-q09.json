@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。10ミリボルト毎メートルです。",
+      "say": "正解は1番。30キロメートル先の電界は、10ミリボルト毎メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "最大放射方向の電界強度は、60パイ、電流、実効長を掛けたものを、波長と距離の積で割ります。実効長がパイ分のラムダなので、ラムダとパイを約分すると、60と電流の積を距離で割る式です。60に5をかけて3万で割ると、10ミリボルト毎メートルになります。",
+      "say": "1番は10ミリボルト毎メートルでした。条件は給電電流5アンペア、距離30キロメートル、実効長は波長をパイで割った値です。最大方向の電界は、60パイに電流と実効長を掛け、波長と距離の積で割ります。実効長を入れると、波長とパイが消え、60かける5を3万メートルで割った値になります。0点01ボルト毎メートルは、10ミリボルト毎メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実効長の式を代入すると、この条件では距離と給電点電流から電界を求められます。",
+      "say": "半波長の実効長を入れて波長を約分すると、電流と距離で電界を求められます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,9 @@
       "judgement_span": "10〔mV/m〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -170,7 +172,9 @@
       "judgement_span": "20〔mV/m〕",
       "error_span": "20〔mV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -178,7 +182,9 @@
       "judgement_span": "30〔mV/m〕",
       "error_span": "30〔mV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -186,7 +192,9 @@
       "judgement_span": "40〔mV/m〕",
       "error_span": "40〔mV/m〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -215,6 +223,43 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "半波長アンテナの遠方電界",
+      "rows": [
+        [
+          "実効長の代入",
+          "60πI × (λ/π) ÷ (λd) ＝ 60I/d"
+        ],
+        [
+          "電界強度",
+          "60 × 5 ÷ 30,000 ＝ 0.01 V/m"
+        ],
+        [
+          "単位を換算",
+          "10 mV/m"
+        ]
+      ],
+      "caption": "実効長を代入すると波長が約分される",
+      "pinned_numbers": [
+        [
+          "給電電流",
+          "5 A"
+        ],
+        [
+          "距離",
+          "30 km"
+        ],
+        [
+          "実効長",
+          "λ/π"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

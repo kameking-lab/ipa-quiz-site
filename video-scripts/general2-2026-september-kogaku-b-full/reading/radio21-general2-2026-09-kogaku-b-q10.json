@@ -139,7 +139,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。13マイクロボルトです。",
+      "say": "正解は4番。コイルの端子に生じる電圧は、約13マイクロボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1.5メガヘルツの波長は200メートルです。2パイに10と0.2をかけ、200で割ると実効高は約0.0628メートル。到来方向とループ面のなす角60度のコサインは0.5なので、400に0.0628と0.5をかけ、約12.6マイクロボルトになります。",
+      "say": "4番は約13マイクロボルトでした。条件は周波数1点5メガヘルツ、電界400マイクロボルト毎メートルです。ループの面積は0点2平方メートル、巻数は10、到来方向と面の角度は60度です。まず波長は、毎秒3億メートルを周波数で割って200メートルです。2パイに巻数10と面積0点2を掛け、200で割ると、実効高は約0点0628メートルです。電界に実効高と60度のコサイン、0点5を掛けます。約12点6マイクロボルトになり、13が最も近い値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入射方向が傾いているときは、実効高に角度による係数をかけます。",
+      "say": "ループの実効高を先に求め、電波が来る角度のコサインを掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,9 @@
       "judgement_span": "35〔μV〕",
       "error_span": "35〔μV〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +182,9 @@
       "judgement_span": "26〔μV〕",
       "error_span": "26〔μV〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +192,9 @@
       "judgement_span": "19〔μV〕",
       "error_span": "19〔μV〕",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +202,9 @@
       "judgement_span": "13〔μV〕",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -243,6 +251,51 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q10-source-1.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p03.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "ループアンテナに生じる電圧",
+      "rows": [
+        [
+          "波長",
+          "3 × 10⁸ ÷ (1.5 × 10⁶) ＝ 200 m"
+        ],
+        [
+          "実効高",
+          "2π × 10 × 0.2 ÷ 200 ≈ 0.0628 m"
+        ],
+        [
+          "誘起電圧",
+          "400 × 0.0628 × 0.5 ≈ 12.6 µV"
+        ]
+      ],
+      "caption": "角度の補正にcos 60度を使う",
+      "pinned_numbers": [
+        [
+          "周波数",
+          "1.5 MHz"
+        ],
+        [
+          "電界強度",
+          "400 µV/m"
+        ],
+        [
+          "ループ面積・巻数",
+          "0.2 m²・10回"
+        ],
+        [
+          "到来方向と面の角度",
+          "60度"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

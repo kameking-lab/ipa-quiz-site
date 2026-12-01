@@ -175,7 +175,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ルート2分の1、ビーム幅、イービー分のイーエフです。",
+      "say": "正解は2番。電界の最大値のルート2分の1、ビーム幅、前方の電界を後方で割った値です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "半値は電力が半分のところです。電力は電界強度の二乗に比例するので、電界強度では最大値のルート2分の1になります。その二方向の角度差がビーム幅です。前後比は、前方の電界を後方の電界で割ります。",
+      "say": "2番は、ルート2分の1、ビーム幅、前後の電界の比、の組合せでした。半値角の半値は、電力が最大の半分になるところを指します。電力は電界の2乗に比例するので、電界の比は2分の1の平方根です。この強さになる2方向に挟まれた角度がビーム幅です。前後比は前向きの電界を、後ろ向きの電界で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "放射効率は、供給した電力がどれだけ放射されたかを表す量です。ビームの角度幅とは意味が異なります。",
+      "say": "放射効率は、アンテナへ供給した電力のうち、電波として出ていく割合です。角度を表すビーム幅とは別の量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電力の半分と電界強度の半分は別の条件です。",
+      "say": "電力が半分になる方向を探すとき、電界で見るなら、最大値のルート2分の1を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,8 +217,10 @@
       "verdict": "incorrect",
       "judgement_span": "A 1/√2、B 放射効率、C Eb/Ef",
       "error_span": "A 1/√2、B 放射効率、C Eb/Ef",
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "2",
@@ -226,7 +228,9 @@
       "judgement_span": "A 1/√2、B ビーム幅、C Ef/Eb",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -234,7 +238,9 @@
       "judgement_span": "A 1/2、B 放射効率、C Ef/Eb",
       "error_span": "A 1/2、B 放射効率、C Ef/Eb",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -242,7 +248,9 @@
       "judgement_span": "A 1/2、B ビーム幅、C Eb/Ef",
       "error_span": "A 1/2、B ビーム幅、C Eb/Ef",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -298,6 +306,48 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q04"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q04-source-1.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q04-source-2.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p01.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "半値の電力を電界に換算する",
+      "rows": [
+        [
+          "半値の条件",
+          "電力が最大値の1/2"
+        ],
+        [
+          "電界の比",
+          "√(1/2) ＝ 1/√2"
+        ],
+        [
+          "ビーム幅",
+          "この強さになる2方向の角度差"
+        ]
+      ],
+      "caption": "電力は電界の2乗に比例",
+      "pinned_numbers": [
+        [
+          "基準となる電力",
+          "最大の電力"
+        ],
+        [
+          "半値の比",
+          "1/2"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

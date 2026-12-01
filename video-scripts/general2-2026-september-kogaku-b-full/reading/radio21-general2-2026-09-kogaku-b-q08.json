@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。距離エスが波長程度で、サイドローブが最も少なく単一指向性になるという記述です。",
+      "say": "正解は3番。素子から反射板までの距離が1波長程度で、単一指向性が最もよくなるとした記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "90度に開いた理想導体の反射板を考えると、実際の素子と三つの影像の電界が重なります。エスが1波長では、正面でそれぞれの位相が打ち消す向きにそろいます。したがって、その距離で単一指向性が最もよく得られるとはいえません。",
+      "say": "3番は、距離が波長程度で、横に出る小さなビームが最も少なくなるとしました。開き角が90度の反射板では、実際の素子と、板に映ったように考えられる3つの素子の波を足し合わせます。距離が1波長では、正面で山と谷が重なり、波を強め合う条件になりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "反射板の開き角を変えると、影像の位置と各経路の長さが変わり、利得や放射パターンも変わります。",
+      "say": "反射板の開く角度を変えるという記述では、波の通る長さや、鏡像として見える位置も変わり、波が強く出る方向が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反射板と素子の間隔や開き角は、直接波と反射波の重なり方を変えます。",
+      "say": "反射板と素子の距離によって、正面で直接の波と反射の波が強め合うかが変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,9 @@
       "judgement_span": "反射板の開き角が 90 度の場合、半波長ダイポールアンテナと反射板を鏡面とする 3 個の影像アンテナによる電界成分が合成される。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -186,7 +188,9 @@
       "judgement_span": "反射板の開き角が 90 度の場合、半波長ダイポールアンテナに比べ、 利得が大きい。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,15 +198,19 @@
       "judgement_span": "反射板の開き角が 90 度の場合、S ＝ λ 程度のとき、サイドローブは最も少なく、指向特性は単一指向性である。",
       "error_span": "反射板の開き角が 90 度の場合、S ＝ λ 程度のとき、サイドローブは最も少なく、指向特性は単一指向性である。",
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "反射板の開き角が変わると、利得及び指向特性(放射パターン)が変わる。",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
     }
   ],
   "symbols": [
@@ -238,6 +246,31 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q08"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/general2/2026/radio21-general2-2026-09-kogaku-b-q08-source-1.png",
+    "https://www.kakomon-ai.jp/questions/general2/2026/2026-09-kogaku-b-official-p02.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "コーナレフレクタの放射が変わる条件",
+      "rows": [
+        [
+          "板の開き角",
+          "反射波の経路が変わる"
+        ],
+        [
+          "素子と板の距離",
+          "波が重なったときの位相が変わる"
+        ]
+      ],
+      "caption": "素子と反射板の位置関係に着目"
     }
   ]
 }

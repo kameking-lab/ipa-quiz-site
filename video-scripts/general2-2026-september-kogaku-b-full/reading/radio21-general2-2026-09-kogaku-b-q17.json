@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは水平面。ビーは距離に関係しない一定の。",
+      "say": "正解は1番。水平面のビームを狭くし、反射波の強度が距離によらず一定になるようにします。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "方位方向に近い二つの物標を分けて見るには、水平面のビームを狭くします。一方、距離が遠いほどエコーは弱くなるので、垂直面のビーム形状で補い、地上の物標の反射波強度が距離によって大きく変わらないようにします。",
+      "say": "1番は、水平面と、距離に関係しない一定の値、の組合せでした。方位分解能は、横に近づいた2つのものを区別する能力です。水平のビームが細いと、別々に見分けやすくなります。また、遠くでは反射が弱くなるため、上下の放射の強さを距離による差が小さくなるように調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方位ごとの見分けやすさは水平面のビーム幅で決まります。",
+      "say": "横の分解能には水平のビーム幅、距離による反射の差には垂直面の放射の形が関係します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,9 @@
       "judgement_span": "A 水平面、B 距離に関係しない一定の",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -183,7 +185,9 @@
       "judgement_span": "A 水平面、B 距離レンジに応じた",
       "error_span": "A 水平面、B 距離レンジに応じた",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -191,7 +195,9 @@
       "judgement_span": "A 垂直面、B 距離に関係しない一定の",
       "error_span": "A 垂直面、B 距離に関係しない一定の",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
@@ -199,7 +205,9 @@
       "judgement_span": "A 垂直面、B 距離レンジに応じた",
       "error_span": "A 垂直面、B 距離レンジに応じた",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     }
   ],
   "symbols": [
@@ -223,6 +231,24 @@
     {
       "claim": "問題に即した判定と計算",
       "source": "data/questions/general2/two-sittings.json#radio21-general2-2026-09-kogaku-b-q17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "空港面を見分ける2方向のビーム",
+      "rows": [
+        [
+          "水平面",
+          "細いビームで近い方位を区別"
+        ],
+        [
+          "垂直面",
+          "遠近による地上物標の反射強度の差を補う"
+        ]
+      ],
+      "caption": "水平と垂直の役割を区別"
     }
   ]
 }
