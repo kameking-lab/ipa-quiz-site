@@ -1,0 +1,212 @@
+{
+  "question_id": "sa-2024h-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sa_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ストレージ仮想化技術のシンプロビジョニングに関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけること"
+      },
+      {
+        "label_official": "イ",
+        "text": "サーバの OS が利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと"
+      },
+      {
+        "label_official": "ウ",
+        "text": "複数の利用者が仮想化されたストレージを共有しているときに、利用者ごとに利用できる容量の上限を定めて割り当てておくこと"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者には意識させることなく、利用者間で重複しているデータを削除することによって、ストレージの使用効率を高めること"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ストレージ仮想化技術のシンプロビジョニングに関する記述として、適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。システムアーキテクチャ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ストレージ仮想化技術のシンプロビジョニングに関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サーバのOSが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。複数の利用者が仮想化されたストレージを共有しているときに、利用者ごとに利用できる容量の上限を定めて割り当てておくこと。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。利用者には意識させることなく、利用者間で重複しているデータを削除することによって、ストレージの使用効率を高めること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストレージ仮想化技術のシンプロビジョニングに関する記述として、適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけることです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけること」という内容でした。正しいです。シンプロビジョニングは大きな論理容量を提示し、実際に必要になった分の物理領域を割り当てます。初めから全容量を確保せず、物理容量を効率よく使います。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「サーバのOSが利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと」という内容でした。誤りです。複数の装置をまとめて大きな論理ボリュームを作るストレージ仮想化の説明です。利用に応じて物理領域を後から割り当てるシンプロビジョニングとは観点が異なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「複数の利用者が仮想化されたストレージを共有しているときに、利用者ごとに利用できる容量の上限を定めて割り当てておくこと」という内容でした。誤りです。利用者ごとの容量の上限を定めるのはクォータなどの容量管理です。実容量以上の論理容量を提示し、使う分を割り当てる方式の定義ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「利用者には意識させることなく、利用者間で重複しているデータを削除することによって、ストレージの使用効率を高めること」という内容でした。誤りです。重複するデータを取り除いて保存領域を減らすのは重複排除です。論理容量に対して物理領域を必要時に確保するシンプロビジョニングとは別の技術です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しいです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "アプリケーションに対して、物理ストレージの容量を実際よりも大きく見せかけること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバの OS が利用するボリュームとして、複数のストレージにまたがる大きな容量のボリュームを作成しておくこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "複数の利用者が仮想化されたストレージを共有しているときに、利用者ごとに利用できる容量の上限を定めて割り当てておくこと",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者には意識させることなく、利用者間で重複しているデータを削除することによって、ストレージの使用効率を高めること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ]
+}

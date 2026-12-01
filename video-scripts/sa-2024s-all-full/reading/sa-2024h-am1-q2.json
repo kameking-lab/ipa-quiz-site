@@ -1,0 +1,230 @@
+{
+  "question_id": "sa-2024h-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "符号長7ビット,情報ビット数4ビットのハミング符号による誤り訂正の方法を,次のとおりとする。\n\n受信した7ビットの符号語 x1 x2 x3 x4 x5 x6 x7 (xi= 0又は1)に対して\nc0 = x1 +x3 +x5 +x7\nc1 = x2 +x3 +x6 +x7\nc2 = x4 +x5 +x6 +x7\n(いずれも mod 2での計算)\nを計算し、c0, c1, c2の中に少なくとも一つは0でないものがある場合には,\ni = c0+c1×2+c2×4\nを求めて、左からiビット目を反転することによって誤りを訂正する。\n受信した符号語が1000101であった場合、誤り訂正後の符号語はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1000001"
+      },
+      {
+        "label_official": "イ",
+        "text": "1000101"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1001101"
+      },
+      {
+        "label_official": "エ",
+        "text": "1010101"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "受信した符号語が1000101であった場合、誤り訂正後の符号語はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。基礎理論。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "符号長7ビット、情報ビット数4ビットのハミング符号による誤り訂正の方法を、次のとおりとする。受信した7ビットの符号語x1 x2 x3 x4 x5 x6 x7 、xiイコール0又は1、に対して。c0イコールx1プラスx3プラスx5プラスx7。c1イコールx2プラスx3プラスx6プラスx7。c2イコールx4プラスx5プラスx6プラスx7。いずれもmod 2での計算、を計算し、c0、c1、c2の中に少なくとも一つは0でないものがある場合には、iイコールc0プラスc1かける2プラスc2かける4。を求めて、左からiビット目を反転することによって誤りを訂正する。受信した符号語が1000101であった場合、誤り訂正後の符号語はどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1000001。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1000101。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1001101。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。1010101。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受信した符号語が1000101であった場合、誤り訂正後の符号語はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。1010101です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「1010101」という内容でした。条件は、7ビット、4ビットです。受信符号語1000101からパリティビットc0イコールx1プラスx3プラスx5プラスx7イコール1プラス0プラス1プラス1イコール1 、mod 2、c1イコールx2プラスx3プラスx6プラスx7イコール0プラス0プラス0プラス1イコール1 、mod 2、c2イコールx4プラスx5プラスx6プラスx7イコール0プラス1プラス0プラス1イコール0 、mod 2、を計算します。これにより、誤り位置iイコールc0プラスc1かける2プラスc2かける4イコール1プラス1かける2プラス0かける4イコール3となります。したがって、受信符号語の左から3ビット目、x3、を反転させると、0が1に変わり、訂正後の符号語は1010101となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "受信符号語1000101からパリティビットc0イコールx1プラスx3プラスx5プラスx7イコール1プラス0プラス1プラス1イコール1 、mod 2、c1イコールx2プラスx3プラスx6プラスx7イコール0プラス0プラス0プラス1イコール1 、mod 2、c2イコールx4プラスx5プラスx6プラスx7イコール0プラス1プラス0プラス1イコール0 、mod 2、を計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "1000001",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1000101",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1001101",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "1010101",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "7 ビット、4 ビット"
+        ],
+        [
+          "途中式",
+          "これにより、誤り位置i = c0 + c1×2 + c2×4 = 1 + 1×2 + 0×4 = 3となります"
+        ],
+        [
+          "答え",
+          "1010101"
+        ]
+      ],
+      "pinned_numbers": [
+        "7 ビット",
+        "4 ビット"
+      ],
+      "progressive": true
+    }
+  ]
+}
